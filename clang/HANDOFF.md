@@ -25,6 +25,7 @@ The output does **not** have to match the original bytes here. Behaviour has to 
 
 - `clang/build.py` compiles the source with Clang for the Windows target (`x86_64-pc-windows-msvc`), on Windows or Linux, without Wine. It adapts a temporary
   copy of each file; a function that does not compile is left out and the rest of the file is tried again. Its report lists the first error of each.
+  `--list FILE` and `--again REPORT` compile only some files. A function that fails with the rest of its file is tried again alone and gets an object of its own (`name.N.obj`).
   With `--target linux` it compiles for native Linux (`x86_64-linux-gnu`) instead.
 - `clang/linux/` holds what the native target needs in place of Visual C++'s headers. Its functions are declarations: nothing implements them yet.
 - `clang/link_check.py FOLDER` reads the objects written with `--out FOLDER` and says what each name they need leads to.
@@ -45,12 +46,13 @@ Full runs, Clang 21.1.8 on Linux, all 15,037 files and 269,826 functions:
 | Target | Functions that compile | Files that compile whole |
 |---|---|---|
 | Windows, `build.py` as handed over | 258,606 (95.8%) | 12,795 |
-| Windows, now | 268,018 (99.3%) | 13,937 |
-| Native Linux, now | 266,301 (98.7%) | 13,359 |
+| Windows, now | 269,736 (99.97%) | 14,958 |
+| Native Linux, now | 268,387 (99.47%) | 14,542 |
 
-"Compiles" is all that says: the whole was not linked or run. One check went further: three functions (`setMulQH<4>`, `ReadUInt32fixlen`, `SwapOrder`), 33,188 calls
-with made-up input, linked with `lld-link` and run under Wine for Windows, and run natively on Linux. Both gave the same hash. `build.py` was not run on a Windows machine since these changes, only for the Windows target on
-Linux. A sample (`--sample 300`) is kinder than the full run, because it misses folders with their own kind of error; `--only src/bnet` and the like find those.
+"Compiles" is all that says; what links is below. One check went further: three functions (`setMulQH<4>`, `ReadUInt32fixlen`, `SwapOrder`), 33,188 calls
+with made-up input, linked with `lld-link` and run under Wine for Windows, and run natively on Linux. Both gave the same hash.
+The Windows builds of Python and Clang, run under Wine, compiled a sample of 60 files to the same code and constants as on Linux (59 objects compared).
+Nothing was tried on a real Windows machine since these changes. A sample (`--sample 300`) is kinder than the full run, because it misses folders with their own kind of error; `--only src/bnet` and the like find those.
 
 **Native Linux.** What stood in the way, and what `build.py` does about it, in the adapted copies only:
 
@@ -66,19 +68,29 @@ Linux. A sample (`--sample 300`) is kinder than the full run, because it misses 
   uses fixed offsets into it would be wrong. The fix is explicit padding at the end of the base. `std::string`, `std::vector` and so on differ as well.
 - `wchar_t` is 2 bytes (`-fshort-wchar`), so the C library's `wcs...` functions must not be used on it.
 
-**Both targets.** `build.py` now acts on Clang's own errors before it leaves a function out: it renames a declaration that clashes with a header or with data (`name__N`,
-as `part()` does), and adds a missing `template<>`. An error inside a header is put down to the function that led there. Files with `#line` are read without it first,
-because it moves the line numbers. DirectXMath's operators for `XMVECTOR` are taken out, since Clang has its own.
+- **Another way, probably the better one:** `--target=x86_64-pc-windows-msvc-elf` makes Clang write Linux object files with Windows' types, class layout and calls. A Linux
+  program with one such object linked in called a virtual function in it correctly. But Clang 21's back end stops on classes with run-time type information, on
+  `#pragma comment(lib)` and on some exception clean-up: 262 of 2,882 functions of a sample came through as things are. That was not taken further.
 
-Errors that are left, that need a decision and not only a fix:
+**Both targets.** `build.py` acts on Clang's own errors before it leaves a function out. `mend()` holds the repairs, each for one message; all of them
+change only the temporary copy, and only code that the original compiler took:
 
-- `operator new` or `operator delete` `cannot be declared inside a namespace`. Renaming or moving them compiles, but can change which allocator a `new` or `delete` uses.
-  Look at each.
-- `_InterlockedIncrement` and `_InterlockedDecrement` declared by hand with another type: a renamed one would not be the intrinsic any more.
+- A declaration that clashes with a header or with data gets a name of its own (`name__N`, as `part()` does). An unnamed namespace is called `f4_unnamed`.
+- A hand-made declaration of an `_Interlocked` intrinsic becomes a function around the intrinsic.
+- `operator new` or `delete` inside a namespace goes away only where that changes nothing: it is just declared, does exactly what the game's global one does, or
+  nothing uses it. Otherwise the function is left out.
+- A class whose `operator delete` is ambiguous gets one that is declared and never defined, so that code which really calls it does not link and is noticed.
+- A template specialized inside a namespace moves out of it; a temporary bound to a non-const reference goes through `f4_lvalue`.
 
-`python3 clang/link_check.py` on the Windows objects: 260,096 functions found under their name, 9,354 not.
-Nearly all of those were initializers of globals (`??__E...`), which Clang merges into one function, and functions of unnamed namespaces that Clang drops because the
-file does not call them. `clang/windows/first.h` and a name for the namespace (`f4_unnamed`) keep both; the counts above are from before that.
+An error inside a header is put down to the function that led there. Files with `#line` are read without it first, because it moves the line numbers. DirectXMath's
+operators for `XMVECTOR` are taken out, since Clang has its own. Both targets are compiled with `-fwrapv`, `-fno-delete-null-pointer-checks`,
+`-fno-strict-return` and the like (`SAFE`), because the source relies on what the old compiler left alone. `-msse4.1 -mpopcnt` let Clang use those instructions
+anywhere, so the result needs a processor that has them.
+
+**Linking.** `tools/clang_exe.py` of f4_decomp_exe (branch `clang`) links the Windows objects by address and puts them into a copy of the game's executable:
+267,376 of 269,826 functions (99.1%) link. Of the others 90 do not compile, about 190 are missing from their object under their name, and the rest need a
+name with no known address (often a destructor that the source only declares). A function that does not link keeps the game's code. A small program that stands in for the game (calls, globals, thread-local variables, imports,
+exceptions, virtual calls, jump tables) runs correctly with its functions replaced this way. **It has not been tried with the game yet.**
 
 ## How the source is built up, and why it matters for linking
 
@@ -89,25 +101,24 @@ file does not call them. `clang/windows/first.h` and a name for the namespace (`
 - The source has code, **not data**. Global variables, constants, vtables and strings mostly live in the owner's executable. The 96 objects needed 510 different
   addresses that only the executable has.
 - `f4_decomp_exe` (https://github.com/Yeet-Masta/f4_decomp_exe) already links the original compiler's objects by address and patches jumps into a copy of the
-  executable. It compares every function with the game and keeps the game's code when they differ, so with Clang it would keep nearly everything. Its reading, binding and
-  patching parts are worth reusing without that comparison. That also means that errors it catches today will only show when the game runs.
+  executable, and compares every function with the game. Its `clang_exe.py` does the same for Clang's objects without that comparison, so errors that the
+  comparison would catch only show when the game runs.
 
 ## Suggested order
 
-1. Done: full run of `build.py`. Fix the errors above by how many functions each costs.
-2. Give each function and global one name by address, for example with `llvm-objcopy --redefine-syms`, so that `lld-link` can link the objects. Functions
-   that do not compile keep the game's version.
-3. Build an executable that jumps into the Clang code, as `f4_decomp_exe` does. Switch functions over in groups, small leaf functions first, and test under Proton.
-   Keep a way to switch half of them off: that is how to find the one that breaks.
+1. Done: compile and link the Windows target (see above).
+2. Build an executable from the owner's own `Fallout4.exe` with `clang_exe.py` and test it under Proton. `--half`, `--only` and `--skip` switch functions over in groups:
+   that is how to find the one that breaks.
+3. Fix the rest: the reasons are in `.local/clang/clang.json` there and in the report of `build.py`.
 4. Only then native Linux.
 
 Watch for these when it runs:
 
-- **Exceptions:** the game's code uses `__CxxFrameHandler3`. Clang's Windows target writes compatible tables; check with a function that throws through both.
+- **Exceptions:** the game's code uses `__CxxFrameHandler3`. Clang's Windows target writes compatible tables; throwing and catching across both works in the stand-in program.
 - **Floating point:** many files use `/fp:fast`. Clang's version is not the same as Microsoft's.
-- **Undefined behaviour** that the old compiler left alone. Keep strict aliasing off, consider `-fwrapv` and `-fno-delete-null-pointer-checks`, and try `/Od` or `/O1` for a function that breaks.
+- **Undefined behaviour** that the old compiler left alone. See `SAFE` in `build.py`; try `/Od` or `/O1` for a function that breaks.
 - **Hand-written types** give only the fields a function needs. Sizes and offsets can be wrong where the function did not depend on them.
-- **Thread-local variables** (`etMemContextS` and others) have to use the game's slot.
+- **Thread-local variables** (`etMemContextS` and others) have to use the game's slot. `clang_exe.py` reads the offset from the game's own code and leaves a function out when that is not clear.
 
 For native Linux, more has to be decided, and it is a much larger job:
 
