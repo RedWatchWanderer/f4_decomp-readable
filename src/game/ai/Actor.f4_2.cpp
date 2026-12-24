@@ -1,0 +1,3847 @@
+// Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSExtraData.h"
+#include "BSFixedString.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include "NiExtraData.h"
+#include "NiPoint3.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include "TESForm.h"
+#include "TESObjectREFR.h"
+
+// @f4 0x140d76000
+namespace ns_Actor_InitHavok {
+extern __declspec(thread) unsigned int etMemContextS_2;
+extern __declspec(thread) bool bhkAutoWorldMark_UseEmptyMarks;
+
+// Helper names invented here: ScopedMemoryContext, WorldLock, CollisionFilter, CameraManager,
+// DeadHavokParams, LiveHavokParams, EmptyInteractionLambda, HandleEntry, HavokToWorld.
+struct ScopedMemoryContext {
+    unsigned int uiPrevious;
+    explicit ScopedMemoryContext(unsigned int auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
+    ~ScopedMemoryContext() { etMemContextS_2 = uiPrevious; }
+};
+
+class hknpBSWorld {
+  public:
+    unsigned char pad0[0x10];
+    unsigned char m_worldData;
+};
+extern void hknpBSWorld_markForWrite(const hknpBSWorld *self);
+extern void hknpBSWorld_unmarkForRead(const hknpBSWorld *self);
+extern void hknpBSWorld_unmarkForWrite(const hknpBSWorld *self);
+
+class bhkWorld {
+  public:
+    unsigned char pad0[0x60];
+    hknpBSWorld *spWorldNP;
+};
+
+struct WorldLock {
+    enum Mode { Read, Write, None };
+    hknpBSWorld *pWorld;
+    Mode eMode;
+    explicit WorldLock(bhkWorld *apOwner) : eMode(Write) {
+        if (!bhkAutoWorldMark_UseEmptyMarks) {
+            pWorld = apOwner ? apOwner->spWorldNP : 0;
+            if (pWorld)
+                hknpBSWorld_markForWrite(pWorld);
+        } else {
+            pWorld = 0;
+            eMode = None;
+        }
+    }
+    ~WorldLock() {
+        if (pWorld) {
+            if (eMode == Read)
+                hknpBSWorld_unmarkForRead(pWorld);
+            else
+                hknpBSWorld_unmarkForWrite(pWorld);
+        }
+    }
+};
+
+class __declspec(align(16)) hkVector4f {
+  public:
+    __m128 m_quad;
+    __forceinline void set(float a, float b, float c, float d) { m_quad = _mm_setr_ps(a, b, c, d); }
+};
+
+class __declspec(align(16)) hkTransformf {
+  public:
+    hkVector4f m_col0;
+    hkVector4f m_col1;
+    hkVector4f m_col2;
+    hkVector4f m_translation;
+};
+
+class CFilter {
+  public:
+    union {
+        unsigned int uiFilter;
+        struct {
+            unsigned short usFlags;
+            unsigned short usSystemGroup;
+        };
+    };
+    CFilter() : uiFilter(0) {}
+    explicit CFilter(unsigned int auiFilter) : uiFilter(auiFilter) {}
+};
+
+class NiIntegerExtraData : public NiExtraData {
+  public:
+    int m_iValue;
+};
+
+class BSXFlags : public NiIntegerExtraData {
+  public:
+    static BSXFlags *Find(class NiObjectNET *apObject);
+};
+
+class NiObjectNET : public NiRefObject {
+  public:
+    bool RemoveExtraData(const BSFixedString &kKey);
+    bool AddExtraData(NiExtraData *pkExtra);
+    NiExtraData *GetExtraData(const BSFixedString &kKey) const;
+};
+
+class NiAVObject : public NiObjectNET {};
+class NiNode : public NiAVObject {};
+
+class BGSLoadGameSubBuffer {
+  public:
+    void *pBuffer;
+};
+class RagDollData;
+class BGSObjectInstanceExtra;
+
+struct DismemberedLimb {
+    unsigned char pad0[0x24];
+    unsigned char cLimb;
+    unsigned char pad1[0xb];
+};
+
+template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+  public:
+    T &operator[](unsigned int i) { return static_cast<T *>(data)[i]; }
+};
+
+class ExtraDismemberedLimbs : public BSExtraData {
+  public:
+    unsigned short sLimbs;
+    unsigned short AppliedTo3D;
+    bool bEaten;
+    BSTArray<DismemberedLimb *> DismemberedLimbs;
+};
+
+class ExtraDataList {
+  public:
+    const BGSLoadGameSubBuffer &GetSavedHavokData() const;
+    RagDollData *GetRagDollData();
+};
+
+class TESForm {
+  public:
+    virtual ~TESForm();
+    unsigned char pad0[0xc];
+    unsigned int iFormID;
+    unsigned char padFormEnd[0x8];
+};
+
+class TESObjectCELL : public TESForm {
+  public:
+    unsigned char pad1[0x24];
+    unsigned char cCellState;
+    bhkWorld *GetHavokWorld();
+    float GetExteriorWaterHeight();
+};
+
+class TESDataHandler {
+  public:
+    bool IsFormIDCreated(unsigned int aiFormID);
+};
+
+struct CollisionFilter {
+    unsigned char pad0[0x1c];
+    unsigned int uiNextGroup;
+    unsigned int GetNextSystemGroup() {
+        uiNextGroup = (uiNextGroup + 1) & 0xffff;
+        if (uiNextGroup == 0)
+            uiNextGroup = 10;
+        return uiNextGroup;
+    }
+};
+
+struct CameraManager {
+    unsigned char pad0[0xa0];
+    class Actor *pTarget;
+};
+
+struct LOADED_REF_DATA {
+    unsigned char pad0[0x20];
+    union {
+        unsigned short iFlags;
+        unsigned char cFlags;
+    };
+    bool QActive() const { return cFlags & 1; }
+};
+
+class BSHandleRefObject {
+  public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    long m_uiRefCount;
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount() {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+struct ObjectRefHandle {
+    unsigned int iBits;
+};
+
+class BSAnimationGraphManager;
+template <class T> struct BSTSmartPointerIntrusiveRefCount {};
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+  public:
+    T *pPtr;
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(const BSTSmartPointer &rhs) : pPtr(rhs.pPtr) {
+        if (pPtr)
+            _InterlockedIncrement(reinterpret_cast<long *>(&pPtr->uiRefCount));
+    }
+    ~BSTSmartPointer() { Release(pPtr); }
+    static void Release(T *apPtr) {
+        if (apPtr && _InterlockedDecrement(reinterpret_cast<long *>(&apPtr->uiRefCount)) == 0)
+            delete apPtr;
+    }
+    BSTSmartPointer &operator=(T *apRhs) {
+        T *pOld = pPtr;
+        if (apRhs != pOld) {
+            if (apRhs)
+                _InterlockedIncrement(reinterpret_cast<long *>(&apRhs->uiRefCount));
+            pPtr = apRhs;
+            Release(pOld);
+        }
+        return *this;
+    }
+    T *operator->() const { return pPtr; }
+    operator T *() const { return pPtr; }
+};
+
+class BSAnimationGraphManager {
+  public:
+    virtual ~BSAnimationGraphManager();
+    unsigned int uiRefCount;
+};
+
+class IAnimationGraphManagerHolder {
+  public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void vslot1();
+    virtual void vslot2();
+    virtual void vslot3();
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager> &aspOut) const;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+  public:
+    unsigned char padRef1[0x18];
+    IAnimationGraphManagerHolder animGraph; // 0x48
+    unsigned char padRef2[0x68];
+    TESObjectCELL *pParentCell;             // 0xb8
+    unsigned char padRef3[0x20];
+    TESForm *pObjectReference;              // 0xe0
+    unsigned char padRef4[0x8];
+    LOADED_REF_DATA *pLoadedData;           // 0xf0
+    void *pInventoryList;                   // 0xf8
+    ExtraDataList *spExtraList;             // 0x100
+    unsigned char padRef5[0x8];             // 0x108..0x110
+
+    bool GetEditorDead() const;
+    virtual NiAVObject *Get3D() const;
+    void InitModHavok(NiAVObject *apRoot);
+    static void InitModHavok(bhkWorld *apWorld, NiAVObject *apRoot, const BGSObjectInstanceExtra *apExtra, bool abFormal);
+    void UpdateReference3DStencilRef();
+    bool Is3DActive() const {
+        if (pLoadedData)
+            return pLoadedData->QActive();
+        return false;
+    }
+
+
+};
+
+struct BIPOBJECT {
+    unsigned char pad0[0x10];
+    BGSObjectInstanceExtra *pModExtra; // 0x10
+    unsigned char pad1[0x18];
+    NiAVObject *spPartClone;           // 0x30
+    unsigned char pad2[0x20];
+};
+
+class BipedAnim : public BSIntrusiveRefCounted {
+  public:
+    ~BipedAnim();
+    static void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+    void *pRoot;                       // 0x08
+    BIPOBJECT object[44];              // 0x10
+    unsigned char pad1[0xf28];
+};
+
+class hknpCharacterState {
+  public:
+    enum hknpCharacterStateType {
+        HK_CHARACTER_INVALID = 11
+    };
+};
+
+class hknpCharacterContext {
+  public:
+    hknpCharacterState::hknpCharacterStateType getState() const;
+};
+
+class bhkCharacterStateChangeEvent {
+  public:
+    hknpCharacterState::hknpCharacterStateType eOldState;
+    hknpCharacterState::hknpCharacterStateType eNewState;
+};
+
+class bhkNPCollisionObject : public NiRefObject {
+  public:
+    NiAVObject *m_pSceneObject; // 0x10
+    CFilter GetCollisionFilterInfo() const;
+    bool GetTransform(hkTransformf &arTransf) const;
+    bool SetTransform(const hkTransformf &arTransf);
+    bool SetAngularVelocity(const hkVector4f &arAngVel);
+
+    void AddToWorld(bhkWorld *apWorld) {
+        struct Vt {
+            void *pad[0x168 / 8];
+            void (*fn)(bhkNPCollisionObject *, bhkWorld *);
+        };
+        (*reinterpret_cast<Vt **>(this))->fn(this, apWorld);
+    }
+    void SetCollisionFilterInfo(CFilter aFilter) {
+        struct Vt {
+            void *pad[0x180 / 8];
+            void (*fn)(bhkNPCollisionObject *, CFilter);
+        };
+        (*reinterpret_cast<Vt **>(this))->fn(this, aFilter);
+    }
+};
+
+class bhkCharacterController : public bhkNPCollisionObject {
+  public:
+    unsigned char pad0[0x18];               // 0x18..0x30
+    unsigned char moveFinishSource[0xb0];   // 0x30..0xe0
+    unsigned char stateChangeSource[0x1c0]; // 0xe0..0x2a0
+    hknpCharacterContext Context;           // 0x2a0
+    unsigned char pad1[0x5f];               // 0x2a1..0x300
+    unsigned int iFlags;                    // 0x300
+    hknpCharacterState::hknpCharacterStateType eWantState; // 0x304
+    unsigned char pad2[0x18];               // 0x308..0x320
+    float fWaterHeight;                     // 0x320
+    unsigned char pad3[0xbc];               // 0x324..0x3e0
+    void *pUserData;                        // 0x3e0
+    unsigned char pad4[0x68];               // 0x3e8..0x450
+
+    static void RemoveCharConWorldObjFrom3D(NiAVObject &ar3d);
+    void SetTrueState(hknpCharacterState::hknpCharacterStateType aeType);
+    void SetImmobile(bool abImmobile);
+    void SetLinearVelocity(const NiPoint3 &arLinVel);
+    void SetNiObject(NiAVObject *apObject);
+    void SetCollisionGroup(unsigned int aiGroup);
+};
+
+class __declspec(align(16)) bhkCharacterControllerCinfo {
+  public:
+    virtual ~bhkCharacterControllerCinfo();
+    NiAVObject *pObject;               // 0x08
+    CFilter iColFilter;                // 0x10
+    bhkWorld *pWorld;                  // 0x18
+    unsigned char pad0[0x80];          // 0x20..0xa0
+};
+
+class __declspec(align(16)) bhkCharRigidBodyControllerCinfo : public bhkCharacterControllerCinfo {
+  public:
+    bhkCharRigidBodyControllerCinfo();
+    virtual ~bhkCharRigidBodyControllerCinfo();
+    unsigned char rbPad[0xa0];         // 0xa0..0x140
+};
+
+class __declspec(align(16)) bhkCharProxyControllerCinfo : public bhkCharacterControllerCinfo {
+  public:
+    bhkCharProxyControllerCinfo();
+    virtual ~bhkCharProxyControllerCinfo();
+    unsigned char proxyPad[0xb0];      // 0xa0..0x150
+};
+
+class bhkCharRigidBodyController : public bhkCharacterController {
+  public:
+    static void *operator new(size_t n);
+    bhkCharRigidBodyController(const bhkCharRigidBodyControllerCinfo &arInfo);
+    unsigned char rbBodyPad[0x8a0 - sizeof(bhkCharacterController)];
+};
+
+class hknpCharacterProxyListener {
+  public:
+    virtual ~hknpCharacterProxyListener();
+    void *pad;
+};
+
+class bhkCharProxyController : public hknpCharacterProxyListener, public bhkCharacterController {
+  public:
+    static void *operator new(size_t n);
+    bhkCharProxyController(bhkCharProxyControllerCinfo &arInfo);
+    unsigned char proxyBodyPad[0x8c0 - sizeof(bhkCharacterController) - 0x10];
+};
+
+class bhkRagdollPenetrationUtil {
+  public:
+    virtual ~bhkRagdollPenetrationUtil();
+    static void *operator new(size_t n);
+    bhkRagdollPenetrationUtil();
+    unsigned int uiRefCount;           // 0x08
+    unsigned char pad0[0x40];          // 0x10..0x50
+    bool Initialize(NiAVObject *apRoot, int aiGroup);
+};
+
+class TESRace {
+  public:
+    unsigned char pad0[0x1a0];
+    unsigned int iFlags;               // 0x1a0
+    bool HasFlag(unsigned int bit) const { return (iFlags >> bit) & 1; }
+};
+
+class AIProcess {
+  public:
+    unsigned char pad0[0xdf];
+    unsigned char ucProcessLevel;      // 0xdf
+
+    bhkCharacterController *GetCharController();
+    void SetCharController(NiPointer<bhkCharacterController> apControl);
+    bool GetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil> &arOut) const;
+    void SetRagdollPenetrationUtil(BSTSmartPointer<bhkRagdollPenetrationUtil> &arIn);
+    bhkNPCollisionObject *GetPoseBound() const;
+    void SetupCharacterControllerForSitSleep(class Actor &arActor, TESObjectREFR *apFurniture, unsigned int aiFurnitureID);
+    void RefreshClothExtraDataCache(const class Actor &arActor);
+};
+
+namespace TESHavokUtilities {
+bool NotifyReferenceOfDynamicMovement(const TESObjectREFR &arRefr, bool aEnable);
+}
+
+namespace PowerArmor {
+bool QActorInPowerArmor(const class Actor &arActor);
+}
+
+namespace RagdollSystemUtils {
+struct HasRagdollFunctor {
+    bool bSuccess;
+    HasRagdollFunctor() : bSuccess(false) {}
+};
+struct SetRagdollGraphSyncFunctor {
+    bool bSuccess;
+    const bool bGraphSync;
+    explicit SetRagdollGraphSyncFunctor(bool abSync) : bSuccess(false), bGraphSync(abSync) {}
+};
+struct AddRagdollToWorldFunctor {
+    bool bSuccess;
+    AddRagdollToWorldFunctor() : bSuccess(false) {}
+};
+} // namespace RagdollSystemUtils
+
+class NiCamera;
+class NiUpdateData {
+  public:
+    float fTime;
+    NiCamera *pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+    NiUpdateData() : fTime(0), pCamera(0), Flags(0), RenderObjects(0), FadeNodeDepth(0) {}
+};
+
+// Q14: constructor initializes closure fields directly, eliminating 5 assignment temps so fWater stays in Pool #1.
+struct DeadHavokParams {
+    bhkWorld *pWorld;
+    unsigned int uiGroup;
+    bool bFlag;
+    hkVector4f *pInitialVel;
+    NiUpdateData *pNiUpdateData;
+    DeadHavokParams(bhkWorld *w, unsigned int g, bool f, hkVector4f *v, NiUpdateData *u)
+        : pWorld(w), uiGroup(g), bFlag(f), pInitialVel(v), pNiUpdateData(u) {}
+};
+
+struct LiveHavokParams {
+    int *pMotionPropId;
+    int *pDefaultLayer;
+    unsigned int *pDefaultActorGroup;
+    bool *pRagdollWithNoInitialPose;
+    NiUpdateData *pNiUpdateData;
+    hkVector4f *pInitialVel;
+    void *pWorldBase;
+};
+
+struct EmptyInteractionLambda {};
+
+extern BSFixedString BSXFlags_TagS;
+extern BSFixedString BSDismembermentLimbExtraData_sTag;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+extern float fBS2HkScaleSC_Actor;
+extern CollisionFilter *BSTSingletonSDMBase_pinstanceS_53;
+extern Actor *TESObjectREFR_pPlayerRefr;
+extern bool bhkCharacterController_bUseCharacterRBS_uValue_str;
+extern CameraManager *BSTSingletonSDMBase_pinstanceS_57;
+extern bool bUseCustomCCShapes_uValue_str;
+extern unsigned int Main_iSceneIsComplex;
+extern NiPoint3 NiPoint3_ZERO_2;
+extern hkVector4f g_vectorfConstants_2_m128_f32_0;
+extern hkVector4f g_vectorfConstants_29_m128_f32_0;
+extern hkVector4f g_vectorfConstants_30_m128_f32_0;
+extern hkVector4f g_vectorfConstants_31_m128_f32_0;
+
+extern void BSVisit_TraverseScenegraphNPCollision_lambda_4a732a31(NiAVObject *apRoot, const DeadHavokParams &arParams);
+extern void BSVisit_TraverseScenegraphNPCollision_lambda_547add61(NiAVObject *apRoot, LiveHavokParams *apParams);
+extern hknpCharacterState::hknpCharacterStateType GetCCWantState_Actor(const Actor &arActor);
+extern void FillCharacterControllerCInfo_Actor_bhkCharacterControllerCinfo_bool(const Actor &arActor, bhkCharacterControllerCinfo &arInfo, bool abAllowCustomShapes);
+extern void BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(void *self, void *pSink);
+extern void BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink(void *self, void *pSink);
+extern void BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(void *self, void *pSink);
+extern void BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(void *self, void *pSink);
+extern void BSTEventSource_bhkCharacterStateChangeEvent_Notify(void *self, const bhkCharacterStateChangeEvent &arEvent);
+extern void BipedAnim_InitHavok(BipedAnim *&apBiped, int aeBipedObject, NiAVObject *ap3d);
+extern ObjectRefHandle *AIProcess_GetOccupiedFurniture(const AIProcess *self, ObjectRefHandle *apRet);
+struct HandleEntry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// @f4-second-body 0x14000ac90
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle &aHandle, NiPointer<TESObjectREFR> &spOut) {
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spOut = static_cast<TESObjectREFR *>(static_cast<BSHandleRefObject *>(rEntry.spPointer));
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+            (static_cast<unsigned int>(spOut->m_uiRefCount) >> 11) != iIndex) {
+            spOut = 0;
+        }
+    } else {
+        spOut = 0;
+    }
+    return static_cast<TESObjectREFR *>(spOut) != 0;
+}
+extern unsigned int AIProcess_GetOccupiedFurnitureMarkerID(const AIProcess *self);
+extern void TESObjectREFR_ForEachInteraction_lambda_9a100de1(const TESObjectREFR *self, EmptyInteractionLambda lam);
+extern ExtraDismemberedLimbs *ExtraDataList_GetDismembermentExtra(ExtraDataList *self);
+extern NiNode *AIProcess_GetDamageNode(const AIProcess *self, int aeIndex);
+extern bool RemoveCollisionFromChildren_bhkWorld_NiNode_BGSBodyPartDefs_LIMB_ENUM(const bhkWorld *apWorld, NiNode &arParent, int aeLimb);
+extern bool IAnimationGraphManagerHolder_Retarget3D(IAnimationGraphManagerHolder *self, bool abRemapBones);
+extern void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::HasRagdollFunctor &arFunctor);
+extern void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollGraphSyncFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::SetRagdollGraphSyncFunctor &arFunctor);
+extern void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor(BSAnimationGraphManager *self, RagdollSystemUtils::AddRagdollToWorldFunctor &arFunctor);
+
+class Actor : public TESObjectREFR {
+  public:
+    struct RagdollInstantData {
+        TESObjectREFR *pTarget;
+        bool bChangeMotionOnAttachments;
+        bool bSetUnlockedBoneConstraintsEnabled;
+        bool bWarnOnFailure;
+        RagdollInstantData()
+            : pTarget(0), bChangeMotionOnAttachments(false), bSetUnlockedBoneConstraintsEnabled(false),
+              bWarnOnFailure(true) {}
+    };
+
+    unsigned char padAct0[0x24];       // 0x110..0x134
+    unsigned int uiActorStateFlags;    // 0x134
+    unsigned char padAct1[0x18];       // 0x138..0x150
+    unsigned char moveFinishSink[0x10]; // 0x150
+    unsigned char stateChangeSink[0x10]; // 0x160
+    unsigned char padAct2[0x160];      // 0x170..0x2d0
+    unsigned int m_uFlags;             // 0x2d0
+    bool QMovable() const { return (m_uFlags >> 1) & 1; }
+    unsigned char padAct3[0x2c];       // 0x2d4..0x300
+    AIProcess *pCurrentProcess;        // 0x300
+    unsigned char padAct4[0x70];       // 0x308..0x378
+    unsigned int eCriticalStage;       // 0x378
+    unsigned char padAct5[0x9c];       // 0x37c..0x418
+    TESRace *pRace;                    // 0x418
+    void *pPerks;                      // 0x420
+    BipedAnim *spBiped;                // 0x428
+    unsigned char padAct6[0xc];        // 0x430..0x43c
+    unsigned int uiFlags;              // 0x43c
+
+    virtual void InitHavok();
+
+    NiAVObject *GetRoot3D() const;
+    bool ShouldSwimAtSurface() const;
+    bool ShouldBeRagdolled() const;
+    void RagdollInstant(const RagdollInstantData &arData);
+
+    bool IsDead(bool abNotEssential) const {
+        struct Vt {
+            void *pad[0x600 / 8];
+            bool (*fn)(const Actor *, bool);
+        };
+        return (*reinterpret_cast<Vt *const *>(this))->fn(this, abNotEssential);
+    }
+    NiAVObject *Get3DVirtual() const {
+        struct Vt {
+            void *pad[0x460 / 8];
+            NiAVObject *(*fn)(const Actor *);
+        };
+        return (*reinterpret_cast<Vt *const *>(this))->fn(this);
+    }
+    void Update3DPosition(bool abWarp) {
+        struct Vt {
+            void *pad[0x558 / 8];
+            void (*fn)(Actor *, bool);
+        };
+        (*reinterpret_cast<Vt **>(this))->fn(this, abWarp);
+    }
+};
+
+// Q14: __forceinline Havok-to-world scale helper (same pattern as Actor::ProcessInWater 0x140d9c410).
+static __forceinline float HavokToWorld(float v) { return fBS2HkScaleSC_Actor * v; }
+
+// Our helper name: runs a functor over the holder's animation graphs.
+template <class Holder>
+static __forceinline void ForEachAnimationGraph(Holder &arHolder, RagdollSystemUtils::HasRagdollFunctor &arFunctor) {
+    BSTSmartPointer<BSAnimationGraphManager> spManager;
+    if (arHolder.GetAnimationGraphManagerImpl(spManager))
+        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(spManager, arFunctor);
+}
+template <class Holder>
+static __forceinline void ForEachAnimationGraph(Holder &arHolder, RagdollSystemUtils::SetRagdollGraphSyncFunctor &arFunctor) {
+    BSTSmartPointer<BSAnimationGraphManager> spManager;
+    if (arHolder.GetAnimationGraphManagerImpl(spManager))
+        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_SetRagdollGraphSyncFunctor(spManager, arFunctor);
+}
+template <class Holder>
+static __forceinline void ForEachAnimationGraph(Holder &arHolder, RagdollSystemUtils::AddRagdollToWorldFunctor &arFunctor) {
+    BSTSmartPointer<BSAnimationGraphManager> spManager;
+    if (arHolder.GetAnimationGraphManagerImpl(spManager))
+        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_AddRagdollToWorldFunctor(spManager, arFunctor);
+}
+
+// Our helper name: starts the live-actor Havok setup with its closure.
+static __forceinline void InitLiveHavok(NiAVObject *apRoot, int *apMotionPropId, int *apLayer, unsigned int *apGroup, bool *apNoPose, NiUpdateData *apUpdate, hkVector4f *apVel, void *apWorldBase) {
+    LiveHavokParams params;
+    params.pMotionPropId = apMotionPropId;
+    params.pDefaultLayer = apLayer;
+    params.pDefaultActorGroup = apGroup;
+    params.pRagdollWithNoInitialPose = apNoPose;
+    params.pNiUpdateData = apUpdate;
+    params.pInitialVel = apVel;
+    params.pWorldBase = apWorldBase;
+    BSVisit_TraverseScenegraphNPCollision_lambda_547add61(apRoot, &params);
+}
+
+// Our helper name: the reference for the furniture the process is using.
+static __forceinline NiPointer<TESObjectREFR> GetCurrentFurniture(const AIProcess *apProcess) {
+    ObjectRefHandle hFurniture;
+    ObjectRefHandle *pHandle = AIProcess_GetOccupiedFurniture(apProcess, &hFurniture);
+    NiPointer<TESObjectREFR> spRef;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(*pHandle, spRef);
+    return spRef;
+}
+
+// src: PC_PDB_2019 0x140d76000
+void Actor::InitHavok() {
+    ScopedMemoryContext kMemContext(0x38);
+    if (!pCurrentProcess || (pCurrentProcess->ucProcessLevel > 1 && !GetEditorDead()))
+        return;
+
+    TESObjectCELL *pCell = pParentCell;
+    if (!pCell)
+        return;
+    if ((unsigned char)(pCell->cCellState - 7) > 1)
+        return;
+    if (Is3DActive())
+        return;
+
+    bhkWorld *pw = pCell->GetHavokWorld();
+    NiAVObject *pRoot3D = GetRoot3D();
+    NiAVObject *p3D = TESObjectREFR::Get3D();
+    if (p3D != pRoot3D && p3D && pRoot3D) {
+        BSXFlags *pFlags3D = BSXFlags::Find(p3D);
+        BSXFlags *pFlagsRoot = BSXFlags::Find(pRoot3D);
+        if (pFlags3D && pFlags3D != pFlagsRoot) {
+            if (pFlagsRoot)
+                pRoot3D->RemoveExtraData(BSXFlags_TagS);
+            pRoot3D->AddExtraData(pFlags3D);
+        }
+    }
+
+    if (GetEditorDead() && pw) {
+        WorldLock kLock(pw);
+        if (p3D)
+            bhkCharacterController::RemoveCharConWorldObjFrom3D(*p3D);
+        bool bFlag = pObjectReference && BSTSingletonSDMBase_pinstanceS_17->IsFormIDCreated(pObjectReference->iFormID);
+        hkVector4f initialVel;
+        initialVel.set(0.0f, 0.0f, HavokToWorld(-1.0f), 0.0f);
+        bFlag = bFlag && spExtraList->GetSavedHavokData().pBuffer == 0 && spExtraList->GetRagDollData() == 0;
+        NiUpdateData updateData;
+        unsigned int uiGroup = BSTSingletonSDMBase_pinstanceS_53->GetNextSystemGroup();
+        TESHavokUtilities::NotifyReferenceOfDynamicMovement(*this, true);
+        BSVisit_TraverseScenegraphNPCollision_lambda_4a732a31(pRoot3D, DeadHavokParams(pw, uiGroup, bFlag, &initialVel, &updateData));
+        InitModHavok(pRoot3D);
+        if (pLoadedData)
+            pLoadedData->iFlags |= 1;
+        return;
+    }
+
+    switch (eCriticalStage) {
+    case 2:
+    case 4:
+        return;
+    default:
+        break;
+    }
+
+    bhkCharacterController *pCharCtrl = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
+    hknpCharacterState::hknpCharacterStateType eOldState = GetCCWantState_Actor(*this);
+    if (pCharCtrl) {
+        BSTEventSource_bhkCharacterMoveFinishEvent_UnregisterSink(pCharCtrl->moveFinishSource, moveFinishSink);
+        BSTEventSource_bhkCharacterStateChangeEvent_UnregisterSink(pCharCtrl->stateChangeSource, stateChangeSink);
+        eOldState = pCharCtrl->Context.getState();
+    }
+
+    TESRace *pRaceLocal = pRace;
+    int edefaultLayer = (pRaceLocal && pRaceLocal->HasFlag(18)) ? 0x21 : 8;
+
+    if (!pCharCtrl) {
+        if (this != TESObjectREFR_pPlayerRefr && bhkCharacterController_bUseCharacterRBS_uValue_str && (!pRaceLocal || !pRaceLocal->HasFlag(24)) &&
+            this != BSTSingletonSDMBase_pinstanceS_57->pTarget) {
+            bhkCharRigidBodyControllerCinfo info;
+            info.pWorld = pw;
+            FillCharacterControllerCInfo_Actor_bhkCharacterControllerCinfo_bool(*this, info, bUseCustomCCShapes_uValue_str);
+            pCharCtrl = new bhkCharRigidBodyController(info);
+        } else {
+            bhkCharProxyControllerCinfo info;
+            FillCharacterControllerCInfo_Actor_bhkCharacterControllerCinfo_bool(*this, info, bUseCustomCCShapes_uValue_str);
+            pCharCtrl = new bhkCharProxyController(info);
+        }
+
+        if (pRaceLocal && pObjectReference) {
+            if (pRaceLocal->HasFlag(10))
+                pCharCtrl->iFlags |= 0x10004000;
+            else
+                pCharCtrl->iFlags &= ~0x10004000;
+        }
+
+        pCurrentProcess->SetCharController(NiPointer<bhkCharacterController>(pCharCtrl));
+        float fWater = pCell->GetExteriorWaterHeight();
+        pCharCtrl->pUserData = this;
+        pCharCtrl->fWaterHeight = HavokToWorld(fWater);
+        if (Main_iSceneIsComplex)
+            pCharCtrl->iFlags |= 0x100000;
+        else
+            pCharCtrl->iFlags &= ~0x100000;
+        if (!PowerArmor::QActorInPowerArmor(*this))
+            pCharCtrl->iFlags |= 0x200000;
+
+        hknpCharacterState::hknpCharacterStateType eWant = GetCCWantState_Actor(*this);
+        pCharCtrl->eWantState = eWant;
+        pCharCtrl->SetTrueState(eWant);
+
+        if (!QMovable()) {
+            WorldLock kLock(pw);
+            pCharCtrl->SetImmobile(true);
+            pCharCtrl->SetLinearVelocity(NiPoint3_ZERO_2);
+            pCharCtrl->SetAngularVelocity(g_vectorfConstants_2_m128_f32_0);
+        }
+
+        if (ShouldSwimAtSurface())
+            pCharCtrl->iFlags |= 0x80000000;
+    }
+
+    if (TESObjectREFR::Get3D())
+        bhkCharacterController::RemoveCharConWorldObjFrom3D(*TESObjectREFR::Get3D());
+
+    // Q14: raw pointer with explicit addref/scoped single-load release instead of a 1-member smart pointer
+    // so spbiped stays in the pointer coloring list and coalesces into rbx (same pattern as 0x140c57280/0x14042fde0).
+    BipedAnim *spbiped = spBiped;
+    if (spbiped)
+        _InterlockedIncrement(reinterpret_cast<long *>(&spbiped->uiRefCount));
+    {
+    BipedAnim *pBiped = spbiped;
+    if (pBiped) {
+        for (unsigned int i = 0; i < 44; i++) {
+            if (pBiped->object[i].pModExtra)
+                TESObjectREFR::InitModHavok(pw, pBiped->object[i].spPartClone, pBiped->object[i].pModExtra, false);
+            BipedAnim_InitHavok(spbiped, i, pBiped->object[i].spPartClone);
+        }
+    }
+
+    InitModHavok(pRoot3D);
+
+    BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
+    if (!pCurrentProcess || !pCurrentProcess->GetRagdollPenetrationUtil(spragdollPenUtil)) {
+        spragdollPenUtil = new bhkRagdollPenetrationUtil();
+        pCurrentProcess->SetRagdollPenetrationUtil(spragdollPenUtil);
+    }
+
+    bhkNPCollisionObject *pPoseBound = pCurrentProcess->GetPoseBound();
+    if (pPoseBound && pw) {
+        pPoseBound->AddToWorld(pw);
+        WorldLock kLock(pw);
+        pPoseBound->SetCollisionFilterInfo(
+            CFilter(((unsigned int)pCharCtrl->GetCollisionFilterInfo().usSystemGroup << 16) | 8));
+        hkTransformf poseBoundTransf;
+        pPoseBound->GetTransform(poseBoundTransf);
+        poseBoundTransf.m_col0.m_quad = g_vectorfConstants_29_m128_f32_0.m_quad;
+        poseBoundTransf.m_col1.m_quad = g_vectorfConstants_30_m128_f32_0.m_quad;
+        poseBoundTransf.m_col2.m_quad = g_vectorfConstants_31_m128_f32_0.m_quad;
+        pPoseBound->SetTransform(poseBoundTransf);
+    }
+
+    NiAVObject *pOldNiObj = pCharCtrl->m_pSceneObject;
+    bool bShouldRagdoll = ShouldBeRagdolled();
+    BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollDetection;
+    if (bShouldRagdoll && pCurrentProcess && pCurrentProcess->GetRagdollPenetrationUtil(spragdollDetection)) {
+        edefaultLayer = !IsDead(true) ? 8 : 0x20;
+        bhkCharacterController *pCC2 = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
+        int iGroup = (pCC2 ? pCC2->GetCollisionFilterInfo() : CFilter(0)).usSystemGroup;
+        bhkRagdollPenetrationUtil *pPen = spragdollDetection;
+        pPen->Initialize(Get3DVirtual(), iGroup);
+    }
+
+    bool bIsDead = IsDead(true);
+    if (pOldNiObj != pRoot3D)
+        pCharCtrl->SetNiObject(pRoot3D);
+
+    Update3DPosition(false);
+
+    if ((uiActorStateFlags & 0xc0000) != 0) {
+        AIProcess *pProc = pCurrentProcess;
+        if (pProc) {
+            NiPointer<TESObjectREFR> spcurrfur(GetCurrentFurniture(pProc));
+            unsigned int uiMarker = AIProcess_GetOccupiedFurnitureMarkerID(pProc);
+            pProc->SetupCharacterControllerForSitSleep(*this, spcurrfur, uiMarker);
+        }
+    }
+
+    TESObjectREFR_ForEachInteraction_lambda_9a100de1(this, EmptyInteractionLambda());
+
+    if (pw) {
+        WorldLock kLock(pw);
+        int motionPropId = bShouldRagdoll ? 1 : 2;
+        bhkCharacterController *pCC2 = pCurrentProcess ? pCurrentProcess->GetCharController() : 0;
+        unsigned int defaultActorGroup = (pCC2 ? pCC2->GetCollisionFilterInfo() : CFilter(0)).usSystemGroup;
+        pCharCtrl->SetCollisionGroup(defaultActorGroup);
+        hkVector4f initialVel;
+        initialVel.set(0.0f, 0.0f, HavokToWorld(-1.0f), 0.0f);
+        bool ragdollWithNoInitialPose =
+            bShouldRagdoll && spExtraList->GetSavedHavokData().pBuffer == 0 && spExtraList->GetRagDollData() == 0;
+        NiUpdateData updateData;
+        InitLiveHavok(pRoot3D, &motionPropId, &edefaultLayer, &defaultActorGroup, &ragdollWithNoInitialPose,
+                      &updateData, &initialVel, &pw->spWorldNP->m_worldData);
+    }
+
+    ExtraDismemberedLimbs *pDism = ExtraDataList_GetDismembermentExtra(spExtraList);
+    if (pDism && pCurrentProcess) {
+        // Q14: C++11 [&] loop-lambda idiom (as in 0x140eadcd0) captures pw by reference so post-lock reloads match.
+        auto removeLimb = [&](DismemberedLimb *pLimb) {
+            NiNode *pNode = AIProcess_GetDamageNode(pCurrentProcess, pLimb->cLimb);
+            if (pNode) {
+                NiIntegerExtraData *pExtra = reinterpret_cast<NiIntegerExtraData *>(pNode->GetExtraData(BSDismembermentLimbExtraData_sTag));
+                if (!pExtra || pExtra->m_iValue != pLimb->cLimb)
+                    RemoveCollisionFromChildren_bhkWorld_NiNode_BGSBodyPartDefs_LIMB_ENUM(pw, *pNode, pLimb->cLimb);
+            }
+        };
+        unsigned int uiCount = pDism->DismemberedLimbs.size;
+        for (unsigned int i = 0; i < uiCount; i++) {
+            removeLimb(pDism->DismemberedLimbs[i]);
+        }
+    }
+
+    IAnimationGraphManagerHolder_Retarget3D(&animGraph, false);
+    RagdollSystemUtils::HasRagdollFunctor hasRagdollFunct;
+    ForEachAnimationGraph(animGraph, hasRagdollFunct);
+
+    RagdollInstantData data;
+    if (!hasRagdollFunct.bSuccess) {
+        TESHavokUtilities::NotifyReferenceOfDynamicMovement(*this, bIsDead);
+        if (!bShouldRagdoll) {
+            uiFlags |= 0x100;
+        } else {
+            uiFlags &= ~0x100;
+        }
+    } else {
+        RagdollSystemUtils::SetRagdollGraphSyncFunctor syncFunc(bShouldRagdoll);
+        ForEachAnimationGraph(animGraph, syncFunc);
+        if (bShouldRagdoll) {
+            data.bSetUnlockedBoneConstraintsEnabled = bIsDead;
+            data.bChangeMotionOnAttachments = true;
+            RagdollSystemUtils::AddRagdollToWorldFunctor attemptAddRagdoll;
+            ForEachAnimationGraph(animGraph, attemptAddRagdoll);
+        }
+    }
+    if (bShouldRagdoll)
+        RagdollInstant(data);
+
+    if (!Is3DActive())
+        UpdateReference3DStencilRef();
+    if (pLoadedData)
+        pLoadedData->iFlags |= 1;
+
+    BSTEventSource_bhkCharacterMoveFinishEvent_RegisterSink(pCharCtrl->moveFinishSource, moveFinishSink);
+    BSTEventSource_bhkCharacterStateChangeEvent_RegisterSink(pCharCtrl->stateChangeSource, stateChangeSink);
+    hknpCharacterState::hknpCharacterStateType eNewState = pCharCtrl->Context.getState();
+    if (eOldState != hknpCharacterState::HK_CHARACTER_INVALID && eOldState != eNewState) {
+        bhkCharacterStateChangeEvent stateChange;
+        stateChange.eOldState = eOldState;
+        stateChange.eNewState = eNewState;
+        BSTEventSource_bhkCharacterStateChangeEvent_Notify(pCharCtrl->stateChangeSource, stateChange);
+    }
+
+    pCurrentProcess->RefreshClothExtraDataCache(*this);
+    }
+    BipedAnim *pRelBiped = spbiped;
+    if (pRelBiped && _InterlockedDecrement(reinterpret_cast<long *>(&pRelBiped->uiRefCount)) == 0)
+        delete pRelBiped;
+}
+}   // namespace ns_Actor_InitHavok
+
+// @f4 0x140d7cc70
+namespace ns_Actor_UpdateMotionDrivenState {
+class BSAnimationGraphManager {
+public:
+    virtual ~BSAnimationGraphManager();
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&iRefCount) == 0)
+            delete this;
+    }
+
+    volatile long iRefCount;   // 08
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pObject(0) {}
+    ~BSTSmartPointer()
+    {
+        T* p = pObject;
+        if (p)
+            p->DecRefCount();
+    }
+
+    T* operator->() const { return pObject; }
+    operator T*() const { return pObject; }
+
+    T* pObject;
+};
+
+class IMovementInterface {
+public:
+    virtual ~IMovementInterface();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool IsMotionDriven() const;
+};
+
+class MovementControllerNPC {
+public:
+    virtual ~MovementControllerNPC();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual IMovementInterface* QueryInterface(const void* apID);
+};
+
+extern const char IMovementMotionDrivenControl_TypeString[];
+extern const char IMovementQueryTweenerState_TypeString[];
+extern bool bAllowGraphDrivenS_uValue_str;
+
+class AIProcess {
+public:
+    void GetLastGraphMotionVariables(bool& abAnimationDriven, bool& abGraphDriven) const;
+    void SetLastGraphMotionVariables(bool abAnimationDriven, bool abGraphDriven);
+};
+
+struct BSAnimationGraphEvent;
+template <class T> class BSTEventSource;
+enum BSEventNotifyControl { BSEventNotifyControl_Continue = 0 };
+
+template <class T>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+    virtual BSEventNotifyControl ProcessEvent(const T& aEvent, BSTEventSource<T>* apSource) = 0;
+};
+
+struct BSActiveGraphIfInactiveEvent;
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arGraph) const;
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual bool GetGraphVariableCacheBool(int aiIndex, bool& abValue) const;
+};
+
+namespace AnimationSystemUtils {
+    const BSAnimationGraphEvent& QMotionDrivenEvent();
+    const BSAnimationGraphEvent& QAnimationDrivenEvent();
+    const BSAnimationGraphEvent& QAllowRotationEvent();
+}
+
+class TESForm {
+public:
+    virtual void Unk000();
+    virtual void Unk001();
+    virtual void Unk002();
+    virtual void Unk003();
+    virtual void Unk004();
+    virtual void Unk005();
+    virtual void Unk006();
+    virtual void Unk007();
+    virtual void Unk008();
+    virtual void Unk009();
+    virtual void Unk010();
+    virtual void Unk011();
+    virtual void Unk012();
+    virtual void Unk013();
+    virtual void Unk014();
+    virtual void Unk015();
+    virtual void Unk016();
+    virtual void Unk017();
+    virtual void Unk018();
+    virtual void Unk019();
+    virtual void Unk020();
+    virtual void Unk021();
+    virtual void Unk022();
+    virtual void Unk023();
+    virtual void Unk024();
+    virtual void Unk025();
+    virtual void Unk026();
+    virtual void Unk027();
+    virtual void Unk028();
+    virtual void Unk029();
+    virtual void Unk030();
+    virtual void Unk031();
+    virtual void Unk032();
+    virtual void Unk033();
+    virtual void Unk034();
+    virtual void Unk035();
+    virtual void Unk036();
+    virtual void Unk037();
+    virtual void Unk038();
+    virtual void Unk039();
+    virtual void Unk040();
+    virtual void Unk041();
+    virtual void Unk042();
+    virtual void Unk043();
+    virtual void Unk044();
+    virtual void Unk045();
+    virtual void Unk046();
+    virtual void Unk047();
+    virtual void Unk048();
+    virtual void Unk049();
+    virtual void Unk050();
+    virtual void Unk051();
+    virtual void Unk052();
+    virtual void Unk053();
+    virtual void Unk054();
+    virtual void Unk055();
+    virtual void Unk056();
+    virtual void Unk057();
+    virtual void Unk058();
+    virtual void Unk059();
+    virtual void Unk060();
+    virtual void Unk061();
+    virtual void Unk062();
+    virtual void Unk063();
+    virtual void Unk064();
+    virtual void Unk065();
+    virtual void Unk066();
+    virtual void Unk067();
+    virtual void Unk068();
+    virtual void Unk069();
+    virtual void Unk070();
+    virtual void Unk071();
+    virtual void Unk072();
+    virtual void Unk073();
+    virtual void Unk074();
+    virtual void Unk075();
+    virtual void Unk076();
+    virtual void Unk077();
+    virtual void Unk078();
+    virtual void Unk079();
+    virtual void Unk080();
+    virtual void Unk081();
+    virtual void Unk082();
+    virtual void Unk083();
+    virtual void Unk084();
+    virtual void Unk085();
+    virtual void Unk086();
+    virtual void Unk087();
+    virtual void Unk088();
+    virtual void Unk089();
+    virtual void Unk090();
+    virtual void Unk091();
+    virtual void Unk092();
+    virtual void Unk093();
+    virtual void Unk094();
+    virtual void Unk095();
+    virtual void Unk096();
+    virtual void Unk097();
+    virtual void Unk098();
+    virtual void Unk099();
+    virtual void Unk100();
+    virtual void Unk101();
+    virtual void Unk102();
+    virtual void Unk103();
+    virtual void Unk104();
+    virtual void Unk105();
+    virtual void Unk106();
+    virtual void Unk107();
+    virtual void Unk108();
+    virtual void Unk109();
+    virtual void Unk110();
+    virtual void Unk111();
+    virtual void Unk112();
+    virtual void Unk113();
+    virtual void Unk114();
+    virtual void Unk115();
+    virtual void Unk116();
+    virtual void Unk117();
+    virtual void Unk118();
+    virtual void Unk119();
+    virtual void Unk120();
+    virtual void Unk121();
+    virtual void Unk122();
+    virtual void Unk123();
+    virtual void Unk124();
+    virtual void Unk125();
+    virtual void Unk126();
+    virtual void Unk127();
+    virtual void Unk128();
+    virtual void Unk129();
+    virtual void Unk130();
+    virtual void Unk131();
+    virtual void Unk132();
+    virtual void Unk133();
+    virtual void Unk134();
+    virtual void Unk135();
+    virtual void Unk136();
+    virtual void Unk137();
+    virtual void Unk138();
+    virtual void Unk139();
+    virtual void Unk140();
+    virtual void Unk141();
+    virtual void Unk142();
+    virtual void Unk143();
+    virtual void Unk144();
+    virtual void Unk145();
+    virtual void Unk146();
+    virtual void Unk147();
+    virtual void Unk148();
+    virtual void Unk149();
+    virtual void Unk150();
+    virtual void Unk151();
+    virtual void Unk152();
+    virtual void Unk153();
+    virtual void Unk154();
+    virtual void Unk155();
+    virtual void Unk156();
+    virtual void Unk157();
+    virtual void Unk158();
+    virtual void Unk159();
+    virtual void Unk160();
+    virtual void Unk161();
+    virtual void Unk162();
+    virtual void Unk163();
+    virtual void Unk164();
+    virtual void Unk165();
+    virtual void Unk166();
+    virtual void Unk167();
+    virtual void Unk168();
+    virtual void Unk169();
+    virtual void Unk170();
+    virtual void Unk171();
+    virtual void Unk172();
+    virtual void Unk173();
+    virtual void Unk174();
+    virtual void Unk175();
+    virtual void Unk176();
+    virtual void Unk177();
+    virtual void Unk178();
+    virtual void Unk179();
+    virtual void Unk180();
+    virtual void Unk181();
+    virtual void Unk182();
+    virtual void Unk183();
+    virtual void Unk184();
+    virtual void Unk185();
+    virtual void Unk186();
+    virtual void Unk187();
+    virtual void Unk188();
+    virtual void Unk189();
+    virtual void Unk190();
+    virtual void Unk191();
+    virtual void Unk192();
+    virtual void Unk193();
+    virtual void Unk194();
+    virtual void Unk195();
+    virtual void Unk196();
+    virtual void Unk197();
+    virtual void Unk198();
+    virtual void Unk199();
+    virtual void Unk200();
+    virtual void Unk201();
+    virtual void Unk202();
+    virtual void Unk203();
+    virtual void Unk204();
+    virtual void Unk205();
+    virtual void Unk206();
+    virtual void Unk207();
+    virtual void Unk208();
+    virtual void Unk209();
+    virtual void Unk210();
+    virtual void Unk211();
+    virtual void Unk212();
+    virtual void Unk213();
+    virtual void Unk214();
+    virtual void Unk215();
+    virtual void Unk216();
+    virtual void Unk217();
+    virtual void Unk218();
+    virtual void Unk219();
+    virtual void Unk220();
+    virtual void Unk221();
+    virtual void Unk222();
+    virtual void Unk223();
+    virtual void Unk224();
+    virtual void Unk225();
+    virtual void Unk226();
+    virtual void Unk227();
+    virtual void Unk228();
+    virtual void Unk229();
+    virtual void Unk230();
+    virtual void Unk231();
+    virtual void Unk232();
+    virtual void Unk233();
+    virtual void Unk234();
+    virtual void Unk235();
+    virtual void Unk236();
+    virtual void Unk237();
+    virtual void Unk238();
+    virtual void Unk239();
+    virtual void Unk240();
+    virtual void Unk241();
+    virtual void Unk242();
+    virtual void Unk243();
+    virtual void Unk244();
+    virtual void Unk245();
+    virtual void Unk246();
+    virtual void Unk247();
+    virtual void Unk248();
+    virtual void Unk249();
+    virtual void Unk250();
+    virtual void Unk251();
+    virtual void Unk252();
+    virtual void Unk253();
+    virtual void Unk254();
+    virtual void Unk255();
+    virtual void Unk256();
+    virtual void Unk257();
+    virtual void Unk258();
+    virtual void Unk259();
+    virtual void Unk260();
+    virtual void Unk261();
+    virtual void Unk262();
+    virtual void Unk263();
+    virtual void Unk264();
+    virtual void Unk265();
+    virtual void Unk266();
+    virtual void Unk267();
+    virtual void Unk268();
+    virtual void Unk269();
+    virtual void Unk270();
+    virtual void Unk271();
+    virtual void Unk272();
+    virtual void Unk273();
+    virtual void Unk274();
+    virtual void Unk275();
+    virtual void Unk276();
+    virtual bool IsInScene277() const;
+    virtual void Unk278();
+    virtual void Unk279();
+    virtual void Unk280();
+    virtual void Unk281();
+    virtual void Unk282();
+    virtual void Unk283();
+    virtual void Unk284();
+    virtual void Unk285();
+    virtual void Unk286();
+    virtual void Unk287();
+    virtual void Unk288();
+    virtual void Unk289();
+    virtual void Unk290();
+    virtual bool IsInFurniture291() const;
+
+    char pad08[0x38 - 8];
+};
+
+class TESObjectREFR : public TESForm, public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BSActiveGraphIfInactiveEvent>, public IAnimationGraphManagerHolder {
+public:
+    char pad50[0x300 - 0x50];
+};
+
+class Actor : public TESObjectREFR {
+public:
+    virtual void UpdateMotionDrivenState();
+    bool IsGraphSetGraphDriven() const;
+    void ForceUpdateCachedMovementType();
+
+protected:
+    virtual BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent& aEvent, BSTEventSource<BSAnimationGraphEvent>* apSource);
+
+public:
+    AIProcess* pCurrentProcess;                                     // 300
+    void* pActorMover;                                              // 308
+    void* pSpeakingAnimArchType;                                    // 310
+    BSTSmartPointer<MovementControllerNPC> spMovementController;    // 318
+};
+
+// src: PC_PDB_2019 0x140d7cc70
+void Actor::UpdateMotionDrivenState()
+{
+    if (!spMovementController)
+        return;
+    IMovementInterface* pmovement = spMovementController->QueryInterface(IMovementMotionDrivenControl_TypeString);
+    if (!pmovement)
+        return;
+
+    bool bwantMotionDriven = true;
+    bool bisMotionDriven = pmovement->IsMotionDriven();
+    bool blastAnimationDriven = false;
+    bool blastGraphDriven = false;
+    pCurrentProcess->GetLastGraphMotionVariables(blastAnimationDriven, blastGraphDriven);
+    bool bwantAnimationSynced = false;
+    bool bisGraphDriven = IsGraphSetGraphDriven() && !IsInScene277() && !IsInFurniture291() && bAllowGraphDrivenS_uValue_str;
+    if (blastGraphDriven != bisGraphDriven)
+        ForceUpdateCachedMovementType();
+
+    BSTSmartPointer<BSAnimationGraphManager> spanimGraph;
+    if (GetAnimationGraphManagerImpl(spanimGraph)) {
+        bool bvar1 = false;
+        bool bvar7 = false;
+        if (GetGraphVariableCacheBool(1, bvar1)) {
+            GetGraphVariableCacheBool(7, bvar7);
+            bwantMotionDriven = !bvar1 && !bvar7;
+        }
+        if (GetGraphVariableCacheBool(0, bwantAnimationSynced))
+            bwantMotionDriven = !bvar1 && !bvar7 && !bwantAnimationSynced;
+    }
+    bool bisAllowingRotation = false;
+    GetGraphVariableCacheBool(8, bisAllowingRotation);
+    bool bwantAllowRotation = spMovementController && spMovementController->QueryInterface(IMovementQueryTweenerState_TypeString) && bwantMotionDriven;
+
+    if (blastGraphDriven != bisGraphDriven || bisMotionDriven != bwantMotionDriven || blastAnimationDriven != bwantAnimationSynced || bisAllowingRotation != bwantAllowRotation) {
+        const BSAnimationGraphEvent& event = bwantMotionDriven ? AnimationSystemUtils::QMotionDrivenEvent()
+            : bwantAnimationSynced ? AnimationSystemUtils::QAllowRotationEvent() : AnimationSystemUtils::QAnimationDrivenEvent();
+        Actor::ProcessEvent(event, 0);
+        pCurrentProcess->SetLastGraphMotionVariables(bwantAnimationSynced, bisGraphDriven);
+    }
+}
+}   // namespace ns_Actor_UpdateMotionDrivenState
+
+// @f4 0x140d7ceb0
+namespace ns_Actor_UpdateMovement_Primary {
+class NiPoint3 {
+public:
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+
+    bool IsOk() const;
+    NiPoint3& operator=(const NiPoint3& other)
+    {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
+    NiPoint3& operator*=(float scale)
+    {
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        return *this;
+    }
+    NiPoint3 operator*(float scale) const { return NiPoint3(x * scale, y * scale, z * scale); }
+    NiPoint3& operator+=(const NiPoint3& other)
+    {
+        x += other.x;
+        y += other.y;
+        z += other.z;
+        return *this;
+    }
+
+    float x, y, z;
+};
+
+extern const NiPoint3 NiPoint3_ZERO_2; // NiPoint3::ZERO.
+
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+public:
+    NiPoint3A() {}
+    explicit NiPoint3A(const NiPoint3& other) : NiPoint3(other) {}
+    NiPoint3A& operator=(const NiPoint3& other)
+    {
+        NiPoint3::operator=(other);
+        return *this;
+    }
+    NiPoint3A& operator=(const NiPoint3A& other)
+    {
+        _mm_store_ps(&x, _mm_load_ps(&other.x));
+        return *this;
+    }
+
+    NiPoint3A operator*(float scale) const
+    {
+        NiPoint3A result;
+        _mm_store_ps(&result.x, _mm_mul_ps(_mm_set1_ps(scale), _mm_load_ps(&x)));
+        return result;
+    }
+};
+
+struct MovementHandlerOutputDataSmallDelta {
+    MovementHandlerOutputDataSmallDelta()
+        : movementAngles(NiPoint3_ZERO_2), rotationSpeed(NiPoint3_ZERO_2), speed(0.0f), acceleration(0.0f)
+    {}
+
+    NiPoint3A movementAngles;
+    NiPoint3A rotationSpeed;
+    float speed;
+    __declspec(align(16)) float acceleration;
+};
+
+struct MovementTweenerOutputData {
+    MovementTweenerOutputData() : additiveVelocity(NiPoint3_ZERO_2), additiveRotation(NiPoint3_ZERO_2) {}
+
+    NiPoint3 additiveVelocity;
+    NiPoint3 additiveRotation;
+};
+
+struct ActorMovementData {
+    ActorMovementData()
+        : movementAngles(NiPoint3_ZERO_2), rotationSpeed(NiPoint3_ZERO_2), speed(0.0f), additiveVelocity(NiPoint3_ZERO_2),
+          additiveRotation(NiPoint3_ZERO_2)
+    {}
+
+    NiPoint3A movementAngles;
+    NiPoint3A rotationSpeed;
+    float speed;
+    __declspec(align(16)) NiPoint3 additiveVelocity;
+    NiPoint3 additiveRotation;
+};
+
+class BSFixedString;
+extern const BSFixedString FixedStrings_strSpeed;
+
+class BSAnimationGraphManager {
+public:
+    virtual ~BSAnimationGraphManager();
+    static void operator delete(void*);
+    long DecRef() { return _InterlockedDecrement(&refCount); }
+
+private:
+    volatile long refCount;
+};
+
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T> static void Release(T* value)
+    {
+        if (value && value->DecRef() == 0)
+            delete value;
+    }
+};
+
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+public:
+    BSTSmartPointer() : ptr(nullptr) {}
+    ~BSTSmartPointer() { RefCount::Release(ptr); }
+    T* operator->() const { return ptr; }
+
+private:
+    T* ptr;
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    enum GraphVariable { kUseGraphSpeed = 9 };
+
+    virtual ~IAnimationGraphManagerHolder();
+    virtual bool NotifyAnimationGraphImpl(const BSFixedString&);
+    virtual void UpdateAnimationGraphManager();
+    virtual void ModifyInitialAnimationStateImpl(bool);
+    virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>&) const;
+    virtual bool SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphManager>&);
+    virtual void PopulateGraphNodesToTarget();
+    virtual void ConstructAnimationGraph();
+    virtual void InitializeAnimationGraphVariables();
+    virtual void SetupAnimEventSinks();
+    virtual void BuildAnimationGraph();
+    virtual void CreateAnimationChannels();
+    virtual void PostCreateAnimationGraphManager();
+    virtual void PostChangeAnimationManager();
+    virtual void ResetAnimationGraph();
+    virtual void SetGraphVariable();
+    virtual void GetGraphVariableFloat();
+    virtual bool GetGraphVariableBool(GraphVariable, bool&) const;
+    virtual bool GetGraphVariableBoolByName(const BSFixedString&, bool&) const;
+    virtual bool GetGraphVariableImpl(const BSFixedString&, float&) const;
+};
+
+struct IMovementInterface;
+class MovementControllerAI {
+public:
+    virtual ~MovementControllerAI();
+    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface*);
+    virtual const IMovementInterface* GetInterface(const BSFixedString&) const;
+    virtual IMovementInterface* GetInterface(const BSFixedString&);
+    virtual void UnregisterInterface(const BSFixedString&);
+    virtual void Update();
+    virtual void UpdateController();
+    virtual void UpdateSmallDelta(float, MovementHandlerOutputDataSmallDelta&, MovementTweenerOutputData&);
+};
+
+class MovementControllerNPC : public MovementControllerAI {};
+
+class AIProcess {
+public:
+    void SetDesiredSpeed(float);
+    void SetDirection(float);
+    void SetPitch(float);
+    void SetPitchRotationSpeed(float);
+    void SetRoll(float);
+    void SetRollRotationSpeed(float);
+    void SetHeadingRotationSpeed(float);
+    void SetAnimationSpeed(float);
+    void SetMovementOutputData(const ActorMovementData&);
+};
+
+enum SIT_SLEEP_STATE { kSitting = 3 };
+enum FLY_STATE : unsigned { kNotFlying = 0, kPerched = 5 };
+
+class ActorState {
+public:
+    SIT_SLEEP_STATE GetSitSleepState() const { return methods->DoGetSitSleepState(this); }
+    bool IsFlying() const { return flyState != kNotFlying && flyState != kPerched; }
+
+private:
+    struct VTable {
+        void (*otherMethods[0x120 / sizeof(void*)])();
+        SIT_SLEEP_STATE (*DoGetSitSleepState)(const ActorState*);
+    };
+
+    const VTable* methods;
+    unsigned : 14;
+    FLY_STATE flyState : 3;
+    unsigned : 15;
+    uint32_t actionState;
+};
+
+class TESObjectREFR {
+public:
+    float GetScale() const;
+
+protected:
+    unsigned char beforeGraphHolder[0x48];
+    IAnimationGraphManagerHolder graphHolder;
+    unsigned char referenceData[0x110 - 0x50];
+};
+
+class Actor : public TESObjectREFR {
+public:
+    void UpdateMovement_Primary(float deltaTime);
+    bool GetTransformFromGraph() const;
+    bool GetKnockedDownMovementDelta(NiPoint3&);
+    bool IsOnMount() const;
+    bool IsBeingRidden() const;
+
+protected:
+    void AdjustSpeedToSyncToFurnitureEntry(float&);
+
+private:
+    struct VTable {
+        void (*beforeApply[0x568 / sizeof(void*)])();
+        void (*ApplyMovementData)(Actor*, float, const NiPoint3A&, const NiPoint3&);
+        void (*beforeModify[(0x928 - 0x570) / sizeof(void*)])();
+        void (*ModifyMovementData)(Actor*, float, NiPoint3&, NiPoint3&);
+    };
+
+    const VTable& GetMovementVirtuals() const { return **reinterpret_cast<const VTable* const*>(this); }
+
+    unsigned char magicTarget[0x18];
+    ActorState actorState;
+    unsigned char beforeProcess[0x300 - 0x138];
+    AIProcess* pCurrentProcess;
+    unsigned char beforeMovementController[0x318 - 0x308];
+    BSTSmartPointer<MovementControllerNPC> spMovementController;
+};
+
+namespace MovementUtils {
+void ComputeDirectionFromEulerAngles(const NiPoint3&, NiPoint3&);
+}
+
+extern "C" void StoreMovementDeltaDerivedInfoOnProcess_Actor_float_NiPoint3_NiPoint3(Actor*, float, const NiPoint3&, const NiPoint3&);
+extern __declspec(thread) unsigned int etMemContextS_2;
+
+enum MemoryContext { kMovementMemory = 0x4c };
+
+class AutoMemContext {
+public:
+    explicit AutoMemContext(MemoryContext context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
+    ~AutoMemContext() { etMemContextS_2 = previous; }
+
+private:
+    unsigned int previous;
+};
+
+// src: PC_PDB_2019 0x140d7ceb0
+void Actor::UpdateMovement_Primary(float deltaTime)
+{
+    NiPoint3 translation(NiPoint3_ZERO_2);
+    NiPoint3 rotation(NiPoint3_ZERO_2);
+    const bool transformFromGraph = GetTransformFromGraph();
+    MovementHandlerOutputDataSmallDelta movement;
+    MovementTweenerOutputData tweener;
+    const bool isKnockedDown = GetKnockedDownMovementDelta(translation);
+
+    if (!isKnockedDown && (!IsOnMount() || actorState.GetSitSleepState() != kSitting)) {
+        BSTSmartPointer<BSAnimationGraphManager> graphManager;
+        if (graphHolder.GetAnimationGraphManagerImpl(graphManager)) {
+            bool useGraphSpeed = false;
+            graphHolder.GetGraphVariableBool(IAnimationGraphManagerHolder::kUseGraphSpeed, useGraphSpeed);
+            if (useGraphSpeed) {
+                float speed = 0.0f;
+                graphHolder.GetGraphVariableImpl(FixedStrings_strSpeed, speed);
+                speed *= GetScale();
+                pCurrentProcess->SetDesiredSpeed(speed);
+            }
+
+            {
+                AutoMemContext memoryContext(kMovementMemory);
+                spMovementController->UpdateSmallDelta(deltaTime, movement, tweener);
+                if (!movement.movementAngles.IsOk())
+                    movement.movementAngles = NiPoint3_ZERO_2;
+                if (!movement.rotationSpeed.IsOk())
+                    movement.rotationSpeed = NiPoint3_ZERO_2;
+            }
+
+            pCurrentProcess->SetDesiredSpeed(movement.speed);
+            pCurrentProcess->SetDirection(movement.movementAngles.z);
+            if (IsBeingRidden() || actorState.IsFlying()) {
+                pCurrentProcess->SetPitch(movement.movementAngles.x);
+                pCurrentProcess->SetPitchRotationSpeed(movement.rotationSpeed.x);
+                if (actorState.IsFlying()) {
+                    pCurrentProcess->SetRoll(movement.movementAngles.y);
+                    pCurrentProcess->SetRollRotationSpeed(movement.rotationSpeed.y);
+                }
+            }
+            pCurrentProcess->SetRoll(movement.movementAngles.y);
+            pCurrentProcess->SetHeadingRotationSpeed(movement.rotationSpeed.z);
+        }
+
+        MovementUtils::ComputeDirectionFromEulerAngles(movement.movementAngles, translation);
+        if (!transformFromGraph)
+            AdjustSpeedToSyncToFurnitureEntry(movement.speed);
+
+        const float distance = movement.speed >= 5.0f ? movement.speed * deltaTime : 0.0f;
+        translation *= distance;
+        rotation = movement.rotationSpeed * deltaTime;
+
+        if (!transformFromGraph) {
+            if (pCurrentProcess)
+                pCurrentProcess->SetAnimationSpeed(movement.speed);
+            GetMovementVirtuals().ModifyMovementData(this, deltaTime, translation, rotation);
+            translation += tweener.additiveVelocity * deltaTime;
+            rotation += tweener.additiveRotation * deltaTime;
+        } else {
+            ActorMovementData output;
+            output.movementAngles = movement.movementAngles;
+            output.rotationSpeed = movement.rotationSpeed;
+            output.speed = movement.speed;
+            output.additiveVelocity = tweener.additiveVelocity;
+            output.additiveRotation = tweener.additiveRotation;
+            pCurrentProcess->SetMovementOutputData(output);
+        }
+    } else if (isKnockedDown) {
+        pCurrentProcess->SetMovementOutputData(ActorMovementData());
+    }
+
+    if (!transformFromGraph)
+        GetMovementVirtuals().ApplyMovementData(this, deltaTime, NiPoint3A(translation), rotation);
+    else if (isKnockedDown)
+        StoreMovementDeltaDerivedInfoOnProcess_Actor_float_NiPoint3_NiPoint3(this, deltaTime, translation, rotation);
+}
+}   // namespace ns_Actor_UpdateMovement_Primary
+
+// @f4 0x140d7d580
+namespace ns_Actor_PotentiallyFixRagdollState {
+class NiAVObject;
+class bhkWorld;
+
+class NiPoint4 {
+public:
+    struct NiPoint4Struct {
+        float x, y, z, w;
+    };
+    union {
+        NiPoint4Struct v;
+        float pt[4];
+    };
+};
+class __declspec(align(16)) NiMatrix3 {
+public:
+    NiPoint4 entry[3];
+};
+
+extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value) throw();
+extern const __m128 DirectX_g_XMNegateX;
+extern const __m128 DirectX_g_XMIdentityR2;
+struct XMMATRIX {
+    __m128 r[4];
+};
+static inline void XMStoreFloat3x4A(NiMatrix3 *pDestination, const XMMATRIX &M) {
+    _mm_store_ps(&pDestination->entry[0].v.x, M.r[0]);
+    _mm_store_ps(&pDestination->entry[1].v.x, M.r[1]);
+    _mm_store_ps(&pDestination->entry[2].v.x, M.r[2]);
+}
+static inline XMMATRIX XMMatrixRotationZ(float Angle) {
+    float fSinAngle, fCosAngle;
+    DirectX_XMScalarSinCos(&fSinAngle, &fCosAngle, Angle);
+    __m128 vSin = _mm_set_ss(fSinAngle);
+    __m128 vCos = _mm_set_ss(fCosAngle);
+    XMMATRIX M;
+    __m128 vTemp = _mm_unpacklo_ps(vCos, vSin);
+    M.r[0] = vTemp;
+    vTemp = _mm_shuffle_ps(vTemp, vTemp, _MM_SHUFFLE(3, 2, 0, 1));
+    M.r[1] = _mm_mul_ps(vTemp, DirectX_g_XMNegateX);
+    M.r[2] = DirectX_g_XMIdentityR2;
+    M.r[3] = DirectX_g_XMIdentityR2;
+    return M;
+}
+
+class CFilter {
+public:
+    CFilter() : uiFilter(0) {}
+    unsigned short GetSystemGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
+    unsigned uiFilter;
+};
+
+class bhkNPCollisionObject {
+public:
+    CFilter GetCollisionFilterInfo() const throw();
+};
+
+class bhkRagdollPenetrationUtil {
+public:
+    virtual ~bhkRagdollPenetrationUtil() throw();
+    long uiRefCount;
+};
+
+template <class T> struct BSTSmartPointer {
+    T *pObject;
+    BSTSmartPointer() : pObject(0) {}
+    ~BSTSmartPointer() {
+        T *p = pObject;
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
+            delete p;
+    }
+    T *operator->() const { return pObject; }
+};
+
+class AIProcess;
+class Actor;
+class TESObjectREFR;
+
+extern NiAVObject *TESObjectREFR_Get3D_void(TESObjectREFR const *self) throw();
+extern bool AIProcess_GetRagdollPenetrationUtil(AIProcess const *self, BSTSmartPointer<bhkRagdollPenetrationUtil> &arRagdollPen) throw();
+extern bhkNPCollisionObject *AIProcess_GetCharController(AIProcess *self) throw();
+extern bool bhkRagdollPenetrationUtil_Initialize(bhkRagdollPenetrationUtil *self, NiAVObject *apRoot, int aiGroup) throw();
+extern void bhkCharacterController_SetWorld(bhkNPCollisionObject *self, bhkWorld *apWorld) throw();
+extern void AIProcess_ComputeLastTimeProcessed(AIProcess *self) throw();
+extern void AIProcess_SetDyingTimer(AIProcess *self, float afTimer) throw();
+extern float fDyingTimer_uValue_str;
+
+struct RagdollInstantData {
+    Actor *pActor;
+    bool b0;
+    bool b1;
+    bool b2;
+};
+extern void Actor_RagdollInstant(Actor *self, const RagdollInstantData &arData) throw();
+
+struct ActorVTable {
+    void *pad0[0x68 / 8];
+    bool (*AddChange)(Actor *, unsigned int);
+    void *pad1[(0x638 - 0x70) / 8];
+    float (*GetHeading)(const Actor *);
+    void *pad2[(0x828 - 0x640) / 8];
+    void (*SetLifeState)(Actor *, int);
+};
+
+class TESObjectREFR {
+public:
+    ActorVTable *vtable;
+};
+
+class Actor : public TESObjectREFR {
+public:
+    char pad[0x2d0 - 8];
+    unsigned int m_uFlags;
+    char pad2[0x300 - 0x2d4];
+    AIProcess *pCurrentProcess;
+
+    bool GetFlag(unsigned int bit) const { return ((m_uFlags >> bit) & 1) != 0; }
+    __forceinline unsigned int GetCollisionGroup() {
+        bhkNPCollisionObject *controller = pCurrentProcess ? AIProcess_GetCharController(pCurrentProcess) : 0;
+        return (controller ? controller->GetCollisionFilterInfo() : CFilter()).GetSystemGroup();
+    }
+    void PotentiallyFixRagdollState();
+};
+
+// src: PC_PDB_2019 0x140d7d580
+void Actor::PotentiallyFixRagdollState() {
+    if (GetFlag(11) && pCurrentProcess) {
+        NiAVObject *p3D = TESObjectREFR_Get3D_void(this);
+        if (p3D) {
+            BSTSmartPointer<bhkRagdollPenetrationUtil> spragdollPenUtil;
+            if (pCurrentProcess && AIProcess_GetRagdollPenetrationUtil(pCurrentProcess, spragdollPenUtil))
+                bhkRagdollPenetrationUtil_Initialize(spragdollPenUtil.pObject, p3D, GetCollisionGroup());
+            vtable->SetLifeState(this, 1);
+            bhkNPCollisionObject *controller = pCurrentProcess ? AIProcess_GetCharController(pCurrentProcess) : 0;
+            if (controller)
+                bhkCharacterController_SetWorld(controller, 0);
+            NiMatrix3 rot;
+            XMStoreFloat3x4A(&rot, XMMatrixRotationZ(-vtable->GetHeading(this)));
+            vtable->AddChange(this, 4);
+            AIProcess_ComputeLastTimeProcessed(pCurrentProcess);
+            RagdollInstantData data;
+            data.b0 = false;
+            data.b1 = false;
+            data.b2 = true;
+            data.pActor = this;
+            Actor_RagdollInstant(this, data);
+            AIProcess_SetDyingTimer(pCurrentProcess, fDyingTimer_uValue_str);
+            m_uFlags &= ~0x800u;
+        }
+    }
+}
+}   // namespace ns_Actor_PotentiallyFixRagdollState
+
+// @f4 0x140d7ddf0
+namespace ns_Actor_UpdateAnimationMovement {
+// Actor::UpdateAnimationMovement (0x140d7ddf0): moves a living, standing actor by its animation (scaled for
+// VATS), and updates its 3D and muzzle flashes when the game updates 3D.
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // the thread's memory context
+
+// Sets the thread's memory context while it lives.
+struct MemoryContextScope
+{
+    MemoryContextScope(unsigned int auiContext) : uiSaved(etMemContextS_2) { etMemContextS_2 = auiContext; }
+    ~MemoryContextScope() { etMemContextS_2 = uiSaved; }
+    unsigned int uiSaved;
+};
+
+class NiCamera;
+class Actor;
+class TESObjectREFR;
+
+class NiAVObject
+{
+public:
+    struct NiUpdateData
+    {
+        NiUpdateData(float afTime, unsigned int auiFlags) : fTime(afTime), pCamera(0), uiFlags(auiFlags), uiUpdateFlags(0), uiRenderObjects(0) {}
+        float fTime;                    // 00
+        NiCamera* pCamera;              // 08
+        unsigned int uiFlags;           // 10
+        unsigned int uiUpdateFlags;     // 14
+        unsigned int uiRenderObjects;   // 18
+    };
+    void Update(NiUpdateData& arData);   // Update
+};
+
+namespace Main
+{
+    NiCamera* WorldRootCamera();   // MenuRootCamera
+}
+
+class VATS
+{
+public:
+    float GetUpdateMult(const TESObjectREFR* apRef) const;   // GetUpdateMult
+
+    char cPad00[0x40];
+    unsigned int eMode;         // 40
+    char cPad44[0x90 - 0x44];
+    Actor* pTarget;             // 90
+};
+extern VATS* BSTSingletonSDMBase_pinstanceS_57;     // VATS::pinstanceS
+
+class bhkCharacterController
+{
+public:
+    char cPad000[0x37c];
+    float fFallDistance;        // 37c
+};
+
+struct UpdateMuzzleFlashLambda
+{
+    Actor* pActor;
+};
+
+class AIProcess
+{
+public:
+    bhkCharacterController* AIProcess_GetCharController();        // GetCharController
+    bool GetLookAt() const;
+    void DisableLookAt(Actor* apActor);             // DisableLookAt
+    int ForEachMuzzleFlash(UpdateMuzzleFlashLambda& arFunctor);   // ForEachMuzzleFlash<lambda>
+
+    char cPad00[0xdf];
+    unsigned char cProcessLevel;    // df
+};
+
+class ActorState
+{
+public:
+    virtual ~ActorState();
+    virtual void AS001();
+    virtual void AS002();
+    virtual void AS003();
+    virtual void AS004();
+    virtual void AS005();
+    virtual void AS006();
+    virtual void AS007();
+    virtual void AS008();
+    virtual void AS009();
+    virtual void AS010();
+    virtual void AS011();
+    virtual void AS012();
+    virtual void AS013();
+    virtual void AS014();
+    virtual void AS015();
+    virtual void AS016();
+    virtual void AS017();
+    virtual void AS018();
+    virtual void AS019();
+    virtual void AS020();
+    virtual void AS021();
+    virtual void AS022();
+    virtual void AS023();
+    virtual void AS024();
+    virtual void AS025();
+    virtual void AS026();
+    virtual void AS027();
+    virtual void AS028();
+    virtual void AS029();
+    virtual void AS030();
+    virtual void AS031();
+    virtual void AS032();
+    virtual void AS033();
+    virtual void AS034();
+    virtual void AS035();
+    virtual int GetFlyState() const;   // 120
+
+    unsigned int GetSitSleepState() const { return (uiFlags01 >> 17) & 0xf; }
+    unsigned int GetKnockState() const { return (uiFlags01 >> 21) & 0xf; }
+
+    unsigned int uiFlags01;     // 08
+};
+
+class TESRace
+{
+public:
+    char cPad000[0x1ac];
+    unsigned int eSize;         // 1ac
+};
+
+class GameFlags
+{
+public:
+    bool QFlag1() const { return ((uiFlags >> 1) & 1) != 0; }
+
+    char cPad000[0x360];
+    unsigned int uiFlags;       // 360
+};
+extern GameFlags* pSaveLoadGame_2;
+
+extern float appTimer_fDelta;         // the frame time
+extern float fAIMaxLargeCreatureHeadTrackDistance_uValue_str;         // the fall distance limit for large races
+extern float fAIMaxHeadTrackDistanceFromPC_uValue_str;         // the fall distance limit
+extern float fCellAppTime_2;         // the 3D update time
+
+class TESObjectREFR
+{
+public:
+    virtual ~TESObjectREFR();
+    virtual void VA001();
+    virtual void VA002();
+    virtual void VA003();
+    virtual void VA004();
+    virtual void VA005();
+    virtual void VA006();
+    virtual void VA007();
+    virtual void VA008();
+    virtual void VA009();
+    virtual void VA010();
+    virtual void VA011();
+    virtual void VA012();
+    virtual void VA013();
+    virtual void VA014();
+    virtual void VA015();
+    virtual void VA016();
+    virtual void VA017();
+    virtual void VA018();
+    virtual void VA019();
+    virtual void VA020();
+    virtual void VA021();
+    virtual void VA022();
+    virtual void VA023();
+    virtual void VA024();
+    virtual void VA025();
+    virtual void VA026();
+    virtual void VA027();
+    virtual void VA028();
+    virtual void VA029();
+    virtual void VA030();
+    virtual void VA031();
+    virtual void VA032();
+    virtual void VA033();
+    virtual void VA034();
+    virtual void VA035();
+    virtual void VA036();
+    virtual void VA037();
+    virtual void VA038();
+    virtual void VA039();
+    virtual void VA040();
+    virtual void VA041();
+    virtual void VA042();
+    virtual void VA043();
+    virtual void VA044();
+    virtual void VA045();
+    virtual void VA046();
+    virtual void VA047();
+    virtual void VA048();
+    virtual void VA049();
+    virtual void VA050();
+    virtual void VA051();
+    virtual void VA052();
+    virtual void VA053();
+    virtual void VA054();
+    virtual void VA055();
+    virtual void VA056();
+    virtual void VA057();
+    virtual void VA058();
+    virtual void VA059();
+    virtual void VA060();
+    virtual void VA061();
+    virtual void VA062();
+    virtual void VA063();
+    virtual void VA064();
+    virtual void VA065();
+    virtual void VA066();
+    virtual void VA067();
+    virtual void VA068();
+    virtual void VA069();
+    virtual void VA070();
+    virtual void VA071();
+    virtual void VA072();
+    virtual void VA073();
+    virtual void VA074();
+    virtual void VA075();
+    virtual void VA076();
+    virtual void VA077();
+    virtual void VA078();
+    virtual void VA079();
+    virtual void VA080();
+    virtual void VA081();
+    virtual void VA082();
+    virtual void VA083();
+    virtual void VA084();
+    virtual void VA085();
+    virtual void VA086();
+    virtual void VA087();
+    virtual void VA088();
+    virtual void VA089();
+    virtual void VA090();
+    virtual void VA091();
+    virtual void VA092();
+    virtual void VA093();
+    virtual void VA094();
+    virtual void VA095();
+    virtual void VA096();
+    virtual void VA097();
+    virtual void VA098();
+    virtual void VA099();
+    virtual void VA100();
+    virtual void VA101();
+    virtual void VA102();
+    virtual void VA103();
+    virtual void VA104();
+    virtual void VA105();
+    virtual void VA106();
+    virtual void VA107();
+    virtual void VA108();
+    virtual void VA109();
+    virtual void VA110();
+    virtual void VA111();
+    virtual void VA112();
+    virtual void VA113();
+    virtual void VA114();
+    virtual void VA115();
+    virtual void VA116();
+    virtual void VA117();
+    virtual void VA118();
+    virtual void VA119();
+    virtual void VA120();
+    virtual void VA121();
+    virtual void VA122();
+    virtual void VA123();
+    virtual void VA124();
+    virtual void VA125();
+    virtual void VA126();
+    virtual void VA127();
+    virtual void VA128();
+    virtual void VA129();
+    virtual void VA130();
+    virtual void VA131();
+    virtual void VA132();
+    virtual void VA133();
+    virtual void VA134();
+    virtual void VA135();
+    virtual void VA136();
+    virtual void VA137();
+    virtual void VA138();
+    virtual void VA139();
+    virtual NiAVObject* Get3D() const;          // 460
+    virtual void VB141();
+    virtual void VB142();
+    virtual void VB143();
+    virtual void VB144();
+    virtual void VB145();
+    virtual void VB146();
+    virtual void VB147();
+    virtual void VB148();
+    virtual void VB149();
+    virtual void VB150();
+    virtual void VB151();
+    virtual void VB152();
+    virtual void VB153();
+    virtual void VB154();
+    virtual void VB155();
+    virtual void VB156();
+    virtual void VB157();
+    virtual void VB158();
+    virtual void VB159();
+    virtual void VB160();
+    virtual void VB161();
+    virtual void VB162();
+    virtual void VB163();
+    virtual void VB164();
+    virtual void VB165();
+    virtual void VB166();
+    virtual void VB167();
+    virtual void VB168();
+    virtual void VB169();
+    virtual void VB170();
+    virtual void VB171();
+    virtual void VB172();
+    virtual void VB173();
+    virtual void VB174();
+    virtual void VB175();
+    virtual void VB176();
+    virtual void VB177();
+    virtual void VB178();
+    virtual void VB179();
+    virtual void VB180();
+    virtual void VB181();
+    virtual void VB182();
+    virtual void VB183();
+    virtual void VB184();
+    virtual void VB185();
+    virtual void VB186();
+    virtual void VB187();
+    virtual void VB188();
+    virtual void VB189();
+    virtual void VB190();
+    virtual void VB191();
+    virtual bool IsDead(bool abNotEssential) const;    // 600
+    virtual void VC193();
+    virtual void VC194();
+    virtual void VC195();
+    virtual void VC196();
+    virtual void VC197();
+    virtual void VC198();
+    virtual void VC199();
+    virtual void VC200();
+    virtual void VC201();
+    virtual void VC202();
+    virtual void VC203();
+    virtual void VC204();
+    virtual void VC205();
+    virtual void VC206();
+    virtual void VC207();
+    virtual void VC208();
+    virtual void VC209();
+    virtual void VC210();
+    virtual void VC211();
+    virtual void VC212();
+    virtual void VC213();
+    virtual void VC214();
+    virtual void VC215();
+    virtual void VC216();
+    virtual void VC217();
+    virtual void VC218();
+    virtual void VC219();
+    virtual void VC220();
+    virtual void VC221();
+    virtual void VC222();
+    virtual void VC223();
+    virtual void VC224();
+    virtual void VC225();
+    virtual void VC226();
+    virtual void VC227();
+    virtual void VC228();
+    virtual void VC229();
+    virtual void VC230();
+    virtual void VC231();
+    virtual void VC232();
+    virtual void VC233();
+    virtual void VC234();
+    virtual void VC235();
+    virtual void VC236();
+    virtual void VC237();
+    virtual void VC238();
+    virtual void VC239();
+    virtual void VC240();
+    virtual void VC241();
+    virtual void VC242();
+    virtual void VC243();
+    virtual void VC244();
+    virtual void VC245();
+    virtual void VC246();
+    virtual void VC247();
+    virtual void VC248();
+    virtual void VC249();
+    virtual void VC250();
+    virtual void VC251();
+    virtual void VC252();
+    virtual void VC253();
+    virtual void VC254();
+    virtual void VC255();
+    virtual void VC256();
+    virtual void VC257();
+    virtual void VC258();
+    virtual void VC259();
+    virtual void VC260();
+    virtual void VC261();
+    virtual void VC262();
+    virtual void VC263();
+    virtual void VC264();
+    virtual void VC265();
+    virtual void VC266();
+    virtual void VC267();
+    virtual void VC268();
+    virtual void VC269();
+    virtual void VC270();
+    virtual void VC271();
+    virtual void VC272();
+    virtual void VC273();
+    virtual void VC274();
+    virtual void VC275();
+    virtual void VC276();
+    virtual void VC277();
+    virtual void VC278();
+    virtual void VC279();
+    virtual void VC280();
+    virtual void VC281();
+    virtual void VC282();
+    virtual void VC283();
+    virtual void VC284();
+    virtual void VC285();
+    virtual void VC286();
+    virtual void VC287();
+    virtual void VC288();
+    virtual void VC289();
+    virtual void VC290();
+    virtual void VC291();
+    virtual void VC292();
+    virtual void VC293();
+    virtual void VC294();
+    virtual void VC295();
+    virtual void VC296();
+    virtual void VC297();
+    virtual void VC298();
+    virtual void VC299();
+    virtual void VC300();
+    virtual void UpdateMovement(float afDelta, bool abForce);   // 968
+
+    char cPad008[0x128 - 0x08];
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    void UpdateAnimationMovement(float afDelta);
+    int GetProcessLevel() const { return currentProcess ? currentProcess->cProcessLevel : -1; }
+
+    ActorState kActorState;         // 128
+    char cPad138[0x2d0 - 0x138];
+    unsigned int uiActorFlags;      // 2d0
+    char cPad2d4[0x300 - 0x2d4];
+    AIProcess* currentProcess;      // 300
+    char cPad308[0x418 - 0x308];
+    TESRace* pRace;                 // 418
+};
+
+// src: PC_PDB_2019 0x140d7ddf0
+void Actor::UpdateAnimationMovement(float afDelta)
+{
+    const bool bCanMove = !IsDead(true) && kActorState.GetSitSleepState() != 1 &&
+                          (kActorState.GetKnockState() == 0 || kActorState.GetKnockState() == 7) && kActorState.GetFlyState() != 7;
+    float fDelta = appTimer_fDelta;
+    VATS* pVATS = BSTSingletonSDMBase_pinstanceS_57;
+    if (pVATS->eMode == 1 && this == pVATS->pTarget)
+        fDelta *= pVATS->GetUpdateMult(this);
+    if (bCanMove && GetProcessLevel() == 0)
+    {
+        bhkCharacterController* pController = currentProcess->AIProcess_GetCharController();
+        if (pController && pController->fFallDistance >= 0.0f &&
+            !(pController->fFallDistance > (pRace->eSize == 3 ? fAIMaxLargeCreatureHeadTrackDistance_uValue_str : fAIMaxHeadTrackDistanceFromPC_uValue_str)))
+            UpdateMovement(fDelta, false);
+        else if (currentProcess->GetLookAt())
+            currentProcess->DisableLookAt(this);
+    }
+
+    MemoryContextScope kScope(0x65);
+    if (!pSaveLoadGame_2->QFlag1())
+    {
+        uiActorFlags |= 1;
+    }
+    else
+    {
+        NiAVObject* p3D = Get3D();
+        if (p3D)
+        {
+            NiAVObject::NiUpdateData kData(fCellAppTime_2, 0x301);
+            kData.pCamera = Main::WorldRootCamera();
+            p3D->Update(kData);
+            UpdateMuzzleFlashLambda kLambda = { this };
+            currentProcess->ForEachMuzzleFlash(kLambda);
+        }
+    }
+}
+}   // namespace ns_Actor_UpdateAnimationMovement
+
+// @f4 0x140db80d0
+namespace ns_Actor_SetSwimming {
+class BGSAction;
+class TESIdleForm;
+class PlayerCharacter;
+namespace BSStringPool { struct Entry; }
+
+class TESObjectREFR {
+public:
+    virtual ~TESObjectREFR();
+
+private:
+    char referenceData[0x108];
+};
+
+class MagicTarget {
+public:
+    virtual ~MagicTarget();
+
+private:
+    char magicTargetData[0x10];
+};
+
+class ActorState {
+public:
+    virtual ~ActorState();
+
+protected:
+    enum { kSwimming = 0x400 };
+    bool DoGetMoveModeBits(unsigned short mode) const;
+    bool DoSetMoveModeBits(unsigned short mode);
+    bool DoClearMoveModeBits(unsigned short mode);
+
+private:
+    unsigned int stateFlags[2];
+};
+
+class BSFixedString {
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+private:
+    BSStringPool::Entry* entry;
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class RefCount>
+class BSTSmartPointer {
+    T* object;
+};
+
+class ActionInput {
+public:
+    enum ACTIONPRIORITY { kTry = 2 };
+
+    struct Data {
+        Data() : weight(0.0f) {}
+        float weight;
+    };
+
+    virtual ~ActionInput();
+
+protected:
+    ActionInput(ACTIONPRIORITY priority, TESObjectREFR* subject, BGSAction* action, TESObjectREFR* target, Data data);
+
+private:
+    BSTSmartPointer<TESObjectREFR, BSTSmartPointerIntrusiveRefCount> ref;
+    BSTSmartPointer<TESObjectREFR, BSTSmartPointerIntrusiveRefCount> targetRef;
+    BGSAction* action;
+    ACTIONPRIORITY priority;
+    Data data;
+};
+
+class ActionOutput {
+public:
+    ActionOutput()
+        : sequenceType(kNoSequence), idleSequence(nullptr), selectedIdle(nullptr), sequenceIndex(0)
+    {}
+
+private:
+    enum SequenceType { kNoSequence };
+    BSFixedString animEvent;
+    BSFixedString targetAnimEvent;
+    SequenceType sequenceType;
+    TESIdleForm* idleSequence;
+    TESIdleForm* selectedIdle;
+    unsigned int sequenceIndex;
+};
+
+class BGSActionData : public ActionInput, public ActionOutput {
+public:
+    BGSActionData(ACTIONPRIORITY priority, TESObjectREFR* subject, BGSAction* action, TESObjectREFR* target, Data data)
+        : ActionInput(priority, subject, action, target, data), flags(0)
+    {}
+
+    virtual ~BGSActionData() {}
+
+private:
+    unsigned int flags;
+};
+
+class TESActionData : public BGSActionData {
+public:
+    TESActionData(ACTIONPRIORITY priority, TESObjectREFR* subject, BGSAction* action, TESObjectREFR* target, Data data)
+        : BGSActionData(priority, subject, action, target, data)
+    {}
+
+    virtual ~TESActionData() {}
+    virtual bool DoIt();
+};
+
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
+public:
+    bool SetSwimming(bool swimming);
+    bool UseScreenSpaceMovement() const;
+    void ForceUpdateCachedMovementType();
+};
+
+extern Actor* TESObjectREFR_pPlayerRefr;
+extern PlayerCharacter* pPlayer_2;
+extern BGSAction* ActionSwimStart_pForm;
+extern BGSAction* ActionSwimStop_pForm;
+void SetDwordAtBA4To3F000000(unsigned int* player);
+
+// src: PC_PDB_2019 0x140db80d0
+bool Actor::SetSwimming(bool swimming)
+{
+    const bool wasSwimming = DoGetMoveModeBits(kSwimming);
+    if (swimming)
+        DoSetMoveModeBits(kSwimming);
+    else
+        DoClearMoveModeBits(kSwimming);
+
+    if (wasSwimming != swimming) {
+        BGSAction* action;
+        if (swimming) {
+            action = ActionSwimStart_pForm;
+        } else {
+            action = ActionSwimStop_pForm;
+            if (this == TESObjectREFR_pPlayerRefr && !UseScreenSpaceMovement())
+                SetDwordAtBA4To3F000000(reinterpret_cast<unsigned int*>(pPlayer_2));
+        }
+
+        TESActionData actionData(ActionInput::kTry, this, action, nullptr, ActionInput::Data());
+        const bool completed = actionData.DoIt();
+        ForceUpdateCachedMovementType();
+        return completed;
+    }
+    return true;
+}
+}   // namespace ns_Actor_SetSwimming
+
+// @f4 0x140db85b0
+namespace ns_Actor_SetSneaking {
+class Actor;
+class SpellItem;
+class TESBoundObject;
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long m_refCount;
+};
+
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount()
+    {
+        _InterlockedIncrement(&m_refCount);
+    }
+
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_refCount) & 0x3FF) == 0)
+        {
+            DeleteThis();
+        }
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* object) : m_pObject(object)
+    {
+        if (m_pObject)
+        {
+            m_pObject->IncRefCount();
+        }
+    }
+
+    ~NiPointer()
+    {
+        if (m_pObject)
+        {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    T* m_pObject;
+};
+
+// Opaque sub-object at offset 0x48 of a reference.
+struct UnkRefSubObject48
+{
+    uint64_t unk00;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    UnkRefSubObject48 unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0A0;
+    uint64_t unk0A8;
+    uint64_t unk0B0;
+    uint64_t unk0B8;
+    uint64_t unk0C0;
+    uint64_t unk0C8;
+    uint64_t unk0D0;
+    uint64_t unk0D8;
+    uint64_t unk0E0;
+    uint64_t unk0E8;
+    uint64_t unk0F0;
+    uint64_t unk0F8;
+    uint64_t unk100;
+    uint64_t unk108;
+};
+
+class BGSEntryPoint
+{
+public:
+    enum ENTRY_POINT
+    {
+    };
+
+    // src: PC_PDB_2019 0x140560d00
+    static bool HandleEntryPoint(ENTRY_POINT entryPoint, Actor* perkOwner, ...);
+};
+
+namespace TESObjectREFR_Events
+{
+    // src: PC_PDB_2019 0x140435a70
+    void SendEnterSneaking(const NiPointer<TESObjectREFR>& ref);
+}
+
+extern uint64_t FixedStrings_strIsInSneak;
+
+void IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_bool(UnkRefSubObject48* owner, uint64_t* value, bool set);
+
+class Actor : public TESObjectREFR
+{
+public:
+    virtual bool SetSneaking(bool sneaking);
+
+    // src: PC_PDB_2019 0x1400243e0
+    bool IsSneaking() const
+    {
+        return moveState == 1;
+    }
+
+    // src: PC_PDB_2019 0x140e13ba0
+    void ApplySpell(SpellItem* spell, Actor* target, TESBoundObject* source);
+
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint32_t unk130;
+    uint32_t unk134Low : 11;
+    uint32_t moveState : 3;
+};
+
+// src: PC_PDB_2019 0x140db85b0
+bool Actor::SetSneaking(bool sneaking)
+{
+    if (sneaking != IsSneaking())
+    {
+        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_bool(&unk048, &FixedStrings_strIsInSneak, sneaking);
+        if (sneaking)
+        {
+            SpellItem* spell = 0;
+            BGSEntryPoint::HandleEntryPoint(static_cast<BGSEntryPoint::ENTRY_POINT>(0x45), this, &spell);
+            if (spell)
+            {
+                ApplySpell(spell, this, 0);
+            }
+            NiPointer<TESObjectREFR> ref(this);
+            TESObjectREFR_Events::SendEnterSneaking(ref);
+        }
+        moveState = sneaking ? 1 : 0;
+    }
+    return true;
+}
+}   // namespace ns_Actor_SetSneaking
+
+// @f4 0x140db8940
+namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm_SubgraphIdentifier_NiPoint3_NiPoint3 {
+class NiPoint3;
+struct SubgraphIdentifier;
+class ScrapHeap;
+
+class BSFixedString
+{
+public:
+    BSFixedString();
+    ~BSFixedString();
+
+private:
+    const char* data;
+};
+
+class BSScrapArrayAllocator
+{
+public:
+    void Deallocate();
+
+protected:
+    BSScrapArrayAllocator() : heap(nullptr), data(nullptr), capacity(0) {}
+
+    ScrapHeap* heap;
+    void* data;
+    unsigned int capacity;
+};
+
+// The shared array-base header does not declare these lifetime operations.
+extern "C" void BSTArrayBase_ctor(BSTArrayBase* array);
+extern "C" void BSTArrayBase_dtor(BSTArrayBase* array);
+
+template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    BSTArray() { BSTArrayBase_ctor(this); }
+    ~BSTArray()
+    {
+        if (this->data) {
+            const unsigned int count = size;
+            if (count) {
+                T* item = static_cast<T*>(this->data);
+                size_t remaining = count;
+                do {
+                    item->~T();
+                    ++item;
+                } while (--remaining);
+            }
+            this->Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {};
+
+namespace AnimationSystemUtils {
+struct UtilsClipData {
+    ~UtilsClipData();
+    unsigned char clipFields[0x20];
+};
+
+bool GetStoredClipInfoFromEvent(const SubgraphIdentifier& subgraph, const BSFixedString& graphName,
+                                const BSFixedString& eventName, BSScrapArray<UtilsClipData>& clips);
+}
+
+struct __declspec(align(16)) IdleMovementData
+{
+    IdleMovementData();
+    unsigned char movementFields[0xd0];
+};
+
+struct IdleResultMovementData : IdleMovementData
+{
+    IdleResultMovementData() : idleFormID(0) {}
+
+    BSFixedString idleName;
+    unsigned int idleFormID;
+};
+
+class TESForm
+{
+public:
+    unsigned int GetFormID() const { return formID; }
+
+private:
+    unsigned char baseFormFields[0x14];
+    unsigned int formID;
+    unsigned char formMetadata[0x8];
+};
+
+class TESIdleForm : public TESForm
+{
+public:
+    unsigned char conditionsAndIdleLinks[0x28];
+    BSFixedString animEvent;
+    BSFixedString animGraphName;
+    BSFixedString formEditorID;
+};
+
+
+namespace MovementTweenerAnimationUtils {
+bool GetAnimationMovementData(const TESObjectREFR& actor, unsigned int idleFormID, const BSFixedString& idleName,
+                              const BSScrapArray<AnimationSystemUtils::UtilsClipData>& clips,
+                              IdleResultMovementData& movement, bool includeMotion);
+}
+
+class Actor : public TESObjectREFR
+{
+public:
+    bool SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* movement, const NiPoint3& location,
+                                                 const NiPoint3& orientation);
+    bool SetupTweenerForNextIdleTargetLocAndOrient(const TESIdleForm& idle, const SubgraphIdentifier& subgraph,
+                                                 const NiPoint3& location, const NiPoint3& orientation);
+};
+
+// src: PC_PDB_2019 0x140db8940
+bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(const TESIdleForm& idle, const SubgraphIdentifier& subgraph,
+                                                    const NiPoint3& location, const NiPoint3& orientation)
+{
+    BSScrapArray<AnimationSystemUtils::UtilsClipData> clips;
+    IdleResultMovementData movement;
+    return AnimationSystemUtils::GetStoredClipInfoFromEvent(subgraph, idle.animGraphName, idle.animEvent, clips) &&
+           MovementTweenerAnimationUtils::GetAnimationMovementData(*this, idle.GetFormID(), idle.formEditorID, clips,
+                                                                  movement, true) &&
+           SetupTweenerForNextIdleTargetLocAndOrient(&movement, location, orientation);
+}
+}   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_TESIdleForm_SubgraphIdentifier_NiPoint3_NiPoint3
+
+// @f4 0x140db8c40
+namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_IdleResultMovementData_NiPoint3_NiPoint3 {
+class NiPoint3 {
+public:
+    float x, y, z;
+
+    explicit NiPoint3(const __m128& vector) : x(vector.m128_f32[0]), y(vector.m128_f32[1]), z(vector.m128_f32[2]) {}
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+};
+
+class NiMatrix3 {
+public:
+    NiPoint3 Rotate(const __m128& vector) const
+    {
+        const __m128 x = _mm_shuffle_ps(vector, vector, _MM_SHUFFLE(0, 0, 0, 0));
+        const __m128 y = _mm_shuffle_ps(vector, vector, _MM_SHUFFLE(1, 1, 1, 1));
+        const __m128 z = _mm_shuffle_ps(vector, vector, _MM_SHUFFLE(2, 2, 2, 2));
+        const __m128 xTerm = _mm_mul_ps(x, columns[0]);
+        const __m128 yTerm = _mm_mul_ps(y, columns[1]);
+        const __m128 zTerm = _mm_mul_ps(z, columns[2]);
+        const __m128 transformed = _mm_add_ps(_mm_add_ps(yTerm, xTerm), zTerm);
+        return NiPoint3(transformed);
+    }
+
+private:
+    __m128 columns[3];
+};
+
+struct IdleResultMovementData {
+    char beforeTranslation[0x30];
+    __m128 translation;
+    char beforeRotation[0x10];
+    NiPoint3 rotation;
+};
+
+class MovementCorrection {
+public:
+    MovementCorrection();
+    ~MovementCorrection();
+    void SetupCorrectionTargetPosVelAndIdle(const IdleResultMovementData&, const NiPoint3&, const NiPoint3&,
+                                           const NiPoint3&, const NiPoint3&);
+
+private:
+    __declspec(align(16)) char correctionData[0x90];
+};
+
+class BSFixedString;
+struct IMovementInterface {
+    virtual ~IMovementInterface();
+};
+
+class IMovementSetTweener : public IMovementInterface {
+public:
+    virtual bool SetTweenerData(const MovementCorrection&) = 0;
+};
+
+class IMovementControllerRegisterInterface {
+public:
+    virtual ~IMovementControllerRegisterInterface();
+    virtual bool RegisterInterface(const BSFixedString&, IMovementInterface*) = 0;
+    virtual const IMovementInterface* GetInterfaceConst(const BSFixedString&) const = 0;
+    virtual IMovementInterface* GetInterface(const BSFixedString&) = 0;
+};
+
+class MovementControllerNPC : public IMovementControllerRegisterInterface {};
+
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount> class BSTSmartPointer {
+public:
+    bool HasValue() const { return pointer != nullptr; }
+    T* operator->() const { return pointer; }
+
+private:
+    T* pointer;
+};
+
+class IMovementState {
+public:
+    void GetCCRotation(NiMatrix3&) const;
+
+protected:
+    virtual ~IMovementState();
+};
+
+class ActorState : public IMovementState {};
+
+// Interface key initialized from "IMovementSetTweener".
+extern "C" BSFixedString IMovementSetTweener_TypeString;
+
+class Actor {
+public:
+    bool SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData*, const NiPoint3&, const NiPoint3&);
+
+private:
+    char beforeActorState[0x128];
+    ActorState actorState;
+    char beforeMovementController[0x318 - 0x130];
+    BSTSmartPointer<MovementControllerNPC> movementController;
+};
+
+// src: PC_PDB_2019 0x140db8c40
+bool Actor::SetupTweenerForNextIdleTargetLocAndOrient(IdleResultMovementData* idle, const NiPoint3& targetPosition,
+                                                    const NiPoint3& targetRotation)
+{
+    bool success = false;
+    if (movementController.HasValue() && idle) {
+        IMovementInterface* movementInterface = movementController->GetInterface(IMovementSetTweener_TypeString);
+        if (IMovementSetTweener* tweener = static_cast<IMovementSetTweener*>(movementInterface)) {
+            NiMatrix3 rotation;
+            actorState.GetCCRotation(rotation);
+            const NiPoint3 idleTranslation = rotation.Rotate(idle->translation);
+            const NiPoint3 idleRotation = idle->rotation;
+            MovementCorrection correction;
+            correction.SetupCorrectionTargetPosVelAndIdle(*idle, targetPosition, targetRotation, idleTranslation,
+                                                         idleRotation);
+            success = tweener->SetTweenerData(correction);
+        }
+    }
+    return success;
+}
+}   // namespace ns_Actor_SetupTweenerForNextIdleTargetLocAndOrient_IdleResultMovementData_NiPoint3_NiPoint3
+
+// @f4 0x140db8ed0
+namespace ns_Actor_UnequipArmorFromSlot {
+enum BIPED_OBJECT : int32_t {};
+
+class TESBoundObject {
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
+    virtual void V0A(); virtual void V0B(); virtual void V0C(); virtual void V0D(); virtual void V0E();
+    virtual void V0F(); virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
+    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18();
+    virtual void V19(); virtual void V1A(); virtual void V1B(); virtual void V1C(); virtual void V1D();
+    virtual void V1E(); virtual void V1F(); virtual void V20(); virtual void V21(); virtual void V22();
+    virtual void V23(); virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
+    virtual void V28(); virtual void V29(); virtual void V2A(); virtual void V2B(); virtual void V2C();
+    virtual void V2D();
+    virtual bool V2E();  // 0x170
+};
+
+class BGSObjectInstance {
+public:
+    TESBoundObject* pObject;  // 00
+    void* pInstanceData;      // 08
+};
+
+struct BIPOBJECT {
+    BGSObjectInstance item;   // 00
+    uint8_t pad10[0x48];      // 10..58
+};
+
+class BipedAnim {
+public:
+    ~BipedAnim();
+
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    void DecRef()
+    {
+        if (_InterlockedDecrement(&uiRefCount) == 0) {
+            this->~BipedAnim();
+            MemoryManager::Instance().Deallocate(this, false);
+        }
+    }
+
+    long uiRefCount;          // 00
+    uint8_t pad04[0x0c];      // 04..10
+    BIPOBJECT object[44];     // 10 (stride 0x58)
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer(const BSTSmartPointer& arOther) : pObject(nullptr)
+    {
+        if (arOther.pObject) {
+            pObject = arOther.pObject;
+            pObject->IncRef();
+        }
+    }
+
+    ~BSTSmartPointer()
+    {
+        if (pObject) {
+            pObject->DecRef();
+        }
+    }
+
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
+
+    T* pObject;
+};
+
+class BGSInventoryItem {
+public:
+    class StackDataCompareFunctor {
+    public:
+        virtual bool Compare() = 0;
+    };
+
+    class FindEquippedStackFunctor : public StackDataCompareFunctor {
+    public:
+        FindEquippedStackFunctor() {}
+        virtual bool Compare();
+    };
+
+    class StackDataWriteFunctor {
+    public:
+        StackDataWriteFunctor() : bWriteOccurred(true), bUnk09(false) {}
+        virtual void Write() = 0;
+
+        bool bWriteOccurred;  // 08
+        bool bUnk09;          // 09
+    };
+
+    class SetFlagFunctor : public StackDataWriteFunctor {
+    public:
+        SetFlagFunctor(uint32_t auiFlag, bool abSet) : uiFlag(auiFlag), bSet(abSet) {}
+        virtual void Write();
+
+        uint32_t uiFlag;      // 10
+        bool bSet;            // 14
+    };
+};
+
+class BGSInventoryList {
+public:
+    static bool StandardObjectCompareCallbackFn(TESBoundObject*, TESBoundObject*);
+};
+
+class BGSEquipSlot;
+class Actor;
+
+class ActorEquipManager {
+public:
+    bool UnequipObject(
+        Actor* apActor,
+        const BGSObjectInstance& arObject,
+        unsigned int auiCount,
+        const BGSEquipSlot* apSlot,
+        unsigned int auiQueueEquip,
+        bool abForceEquip,
+        bool abPlaySounds,
+        bool abApplyNow,
+        bool abLocked,
+        const BGSEquipSlot* apSlotToReplace);
+};
+
+extern ActorEquipManager* BSTSingletonSDMBase_pinstanceS_71;
+
+class TESObjectREFR {
+public:
+    virtual void V00();
+    void FindAndWriteStackDataForInventoryItem(
+        TESBoundObject* apObject,
+        BGSInventoryItem::StackDataCompareFunctor& arCompare,
+        BGSInventoryItem::StackDataWriteFunctor& arWrite,
+        bool (*apCallback)(TESBoundObject*, TESBoundObject*),
+        bool abUnk);
+};
+
+class Actor : public TESObjectREFR {
+public:
+    virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
+    virtual void V0A(); virtual void V0B(); virtual void V0C(); virtual void V0D(); virtual void V0E();
+    virtual void V0F(); virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
+    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18();
+    virtual void V19(); virtual void V1A(); virtual void V1B(); virtual void V1C(); virtual void V1D();
+    virtual void V1E(); virtual void V1F(); virtual void V20(); virtual void V21(); virtual void V22();
+    virtual void V23(); virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
+    virtual void V28(); virtual void V29(); virtual void V2A(); virtual void V2B(); virtual void V2C();
+    virtual void V2D(); virtual void V2E(); virtual void V2F(); virtual void V30(); virtual void V31();
+    virtual void V32(); virtual void V33(); virtual void V34(); virtual void V35(); virtual void V36();
+    virtual void V37(); virtual void V38(); virtual void V39(); virtual void V3A(); virtual void V3B();
+    virtual void V3C(); virtual void V3D(); virtual void V3E(); virtual void V3F(); virtual void V40();
+    virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44(); virtual void V45();
+    virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49(); virtual void V4A();
+    virtual void V4B(); virtual void V4C(); virtual void V4D(); virtual void V4E(); virtual void V4F();
+    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
+    virtual void V55(); virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59();
+    virtual void V5A(); virtual void V5B(); virtual void V5C(); virtual void V5D(); virtual void V5E();
+    virtual void V5F(); virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63();
+    virtual void V64(); virtual void V65(); virtual void V66(); virtual void V67(); virtual void V68();
+    virtual void V69(); virtual void V6A(); virtual void V6B(); virtual void V6C(); virtual void V6D();
+    virtual void V6E(); virtual void V6F(); virtual void V70(); virtual void V71(); virtual void V72();
+    virtual void V73(); virtual void V74(); virtual void V75(); virtual void V76(); virtual void V77();
+    virtual void V78(); virtual void V79(); virtual void V7A(); virtual void V7B(); virtual void V7C();
+    virtual void V7D(); virtual void V7E(); virtual void V7F(); virtual void V80(); virtual void V81();
+    virtual void V82(); virtual void V83(); virtual void V84(); virtual void V85(); virtual void V86();
+    virtual void V87(); virtual void V88(); virtual void V89(); virtual void V8A(); virtual void V8B();
+    virtual void V8C(); virtual void V8D(); virtual void V8E(); virtual void V8F(); virtual void V90();
+    virtual void V91(); virtual void V92(); virtual void V93(); virtual void V94(); virtual void V95();
+    virtual void V96(); virtual void V97(); virtual void V98(); virtual void V99(); virtual void V9A();
+    virtual void V9B(); virtual void V9C(); virtual void V9D(); virtual void V9E(); virtual void V9F();
+    virtual void VA0(); virtual void VA1();
+    virtual const BSTSmartPointer<BipedAnim>& GetBiped();  // A2 (0x510)
+    virtual void UnequipArmorFromSlot(BIPED_OBJECT aeSlot, bool abUnk);
+};
+
+void Actor::UnequipArmorFromSlot(BIPED_OBJECT aeSlot, bool abUnk)
+{
+    BSTSmartPointer<BipedAnim> spBiped = GetBiped();
+    if (spBiped) {
+        BIPOBJECT* pBipObj = &spBiped->object[aeSlot];
+        if (pBipObj) {
+            TESBoundObject* pObj = pBipObj->item.pObject;
+            if (pObj) {
+                if (abUnk) {
+                    BGSInventoryItem::FindEquippedStackFunctor findFunctor;
+                    BGSInventoryItem::SetFlagFunctor setFunctor(4, true);
+                    if (pBipObj->item.pObject->V2E()) {
+                        FindAndWriteStackDataForInventoryItem(
+                            pObj,
+                            findFunctor,
+                            setFunctor,
+                            BGSInventoryList::StandardObjectCompareCallbackFn,
+                            false);
+                    }
+                }
+                BSTSingletonSDMBase_pinstanceS_71->UnequipObject(
+                    this,
+                    pBipObj->item,
+                    0,
+                    nullptr,
+                    0xFFFFFFFFu,
+                    false,
+                    false,
+                    true,
+                    false,
+                    nullptr);
+            }
+        }
+    }
+}
+}   // namespace ns_Actor_UnequipArmorFromSlot
+
+// @f4 0x140dca5c0
+namespace ns_lambda_b643950f_operator_call {
+// Per-object visitor used when a limb is dismembered: for each piece of geometry skinned to the limb,
+// either hides it in place or clones it onto the dismembered skeleton.
+
+// src: RTTI
+class NiObject;
+// src: RTTI
+class NiObjectNET;
+// src: RTTI
+class NiAVObject;
+// src: RTTI
+class NiNode;
+class NiCloningProcess;
+// src: RTTI
+class bhkWorld;
+
+// Virtual function table of the scene-graph objects, as far as this visitor uses it.
+struct SceneVtbl {
+    void* slots00[2];
+    // src: PC_PDB_2019 0x140398650
+    const void* (*GetRTTI)(const NiObject* self);                        // slot 2
+    void* slots03[42];
+    // src: PC_PDB_2019 0x141ba3d30
+    void (*SetAppCulled)(NiAVObject* self, bool culled);                 // slot 45
+    void* slots2E[12];
+    // src: PC_PDB_2019 0x141b98a10
+    void (*AttachChild)(NiNode* self, NiAVObject* child, bool firstFree) throw(); // slot 58
+};
+
+// src: PC_PDB_2019 0x141b94be0
+class NiObject {
+public:
+    SceneVtbl* vtbl;
+
+    NiObject* Clone(NiCloningProcess& process) throw();  // src: PC_PDB_2019 0x141b94be0
+};
+
+class NiObjectNET : public NiObject {
+};
+
+// src: RTTI
+class NiAVObject : public NiObjectNET {
+};
+
+// src: RTTI
+class NiNode : public NiAVObject {
+};
+
+// src: PC_PDB_2019 0x141c0f840
+class NiControllerManager {
+public:
+    static NiControllerManager* GetNiControllerManager(const NiObjectNET* object);  // src: PC_PDB_2019 0x141c0f840
+};
+
+// src: RTTI
+class TESObjectCELL {
+public:
+    // src: symbol map 0x1403b49a0
+    bhkWorld* GetHavokWorld() throw();
+};
+
+// src: PC_PDB_2019 0x140d9cc00
+class Actor {
+public:
+    char pad00[0xb8];
+    TESObjectCELL* parentCell;  // 0xb8
+
+    bool IsSkinnedToLimb(NiAVObject* object, unsigned char partType);  // src: PC_PDB_2019 0x140d9cc00
+};
+
+// src: PC_PDB_2019 BGSBodyPart
+class BGSBodyPart {
+public:
+    static void HideShowMeatcap(NiAVObject* object, unsigned int partType, unsigned int meatcapType, bool show, bool force) throw();  // src: PC_PDB_2019 0x14055d120
+    static void ShowLimb(unsigned char partType, NiAVObject* object) throw();  // src: PC_PDB_2019 0x14055d0e0
+};
+
+// src: PC_PDB_2019 BipedAnim
+class BipedAnim {
+public:
+    static void AddMissingBones(NiNode* skeleton, NiAVObject* object, NiNode* source) throw();  // src: PC_PDB_2019 0x1401c1d50
+    static void AttachToSkeleton(NiNode* skeleton, NiAVObject* object, NiNode* root, bool flag) throw();  // src: PC_PDB_2019 0x1401c19e0
+};
+
+namespace BSClothUtils {
+    // src: PC_PDB_2019 0x141daaf90
+    bool RemoveClothFromWorld(NiAVObject& object) throw();
+}
+
+// src: symbol map
+struct BSTScatterTableDefaultKVStorage;
+// src: symbol map
+template <class K> struct BSTScatterTableDefaultHashPolicy;
+// src: symbol map
+template <class K, class V, class S> struct BSTScatterTableEntry;
+// src: symbol map
+template <class E> struct BSTScatterTableHeapAllocator;
+// src: symbol map
+template <class K, class V, class S, class H, class A, unsigned int N> struct BSTScatterTableTraits;
+
+// src: symbol map
+template <class Traits>
+class BSTScatterTableBase {
+public:
+    explicit BSTScatterTableBase(void* eol) : capacity(0), free(0), good(0), sentinel(eol), entries(0) {}
+
+protected:
+    // src: PC_PDB_2019 0x140195230
+    ~BSTScatterTableBase() throw();
+
+public:
+    uint32_t pad00;
+    uint32_t capacity;  // 0x04
+    uint32_t free;      // 0x08
+    uint32_t good;      // 0x0c
+    void* sentinel;     // 0x10
+    uint64_t pad18;
+    void* entries;      // 0x20
+};
+
+struct HashMapHead {
+    uint64_t pad00;
+};
+
+template <class K, class V>
+class HashMap
+    : public HashMapHead,
+      public BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage,
+          BSTScatterTableDefaultHashPolicy<K>,
+          BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 256> > {
+public:
+    explicit HashMap(void* eol)
+        : BSTScatterTableBase<BSTScatterTableTraits<K, V, BSTScatterTableDefaultKVStorage,
+              BSTScatterTableDefaultHashPolicy<K>,
+              BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, V, BSTScatterTableDefaultKVStorage> >, 256> >(eol) {}
+};
+
+extern uint32_t BSTScatterTableKernel_deadbeef_38;   // end-of-list sentinel of the object map
+extern uint32_t BSTScatterTableKernel_deadbeef_39;   // end-of-list sentinel of the processed set
+extern uint32_t NiObjectNET_ms_eCopyType;   // default copy type
+extern char NiObjectNET_ms_cAppendCharacter;       // default append character
+extern char BSFlattenedBoneTree_ms_RTTI;       // RTTI of the objects this visitor skips
+
+// The state of one clone operation.
+// src: PC_PDB_2019 NiCloningProcess
+class NiCloningProcess {
+public:
+    NiCloningProcess()
+        : cloneMap(&BSTScatterTableKernel_deadbeef_38), processMap(&BSTScatterTableKernel_deadbeef_39), copyType(NiObjectNET_ms_eCopyType), appendChar(NiObjectNET_ms_cAppendCharacter)
+    {
+        scaleZ = 1.0f;
+        scaleY = 1.0f;
+        scaleX = 1.0f;
+    }
+
+    HashMap<NiObject*, NiObject*> cloneMap;  // 0x00
+    HashMap<NiObject*, bool> processMap;     // 0x30
+    uint32_t copyType;                                 // 0x60
+    char appendChar;                                   // 0x64
+    float scaleX;                                      // 0x68
+    float scaleY;                                      // 0x6c
+    float scaleZ;                                      // 0x70
+};
+
+// Captures of the visitor that moves each cloned piece into the havok world of the new skeleton.
+struct GeometryVisitor {
+    bhkWorld* world;
+    NiNode* sourceRoot;
+    NiNode* skeleton;
+    NiCloningProcess* cloneProcess;
+    void* extra;
+};
+
+void BSVisit_TraverseScenegraphGeometries_lambda_dd887424(NiAVObject* root, GeometryVisitor& visitor) throw();
+void BGSBodyPart_HideLimb(unsigned char partType, NiAVObject* object) throw();
+
+struct BodyPart {
+    char pad00[0x120];
+    unsigned char partType;  // 0x120
+};
+
+enum VisitControl {
+    kVisitStop = 0,
+    kVisitContinue = 1
+};
+
+// Captures of the dismemberment visitor.
+struct Closure {
+    NiAVObject** skipObject;      // 0x00
+    Actor* actor;                 // 0x08
+    BodyPart** part;    // 0x10
+    bool* hideOnly;               // 0x18
+    bool* cripple;                // 0x20
+    int* meatcap;                 // 0x28
+    NiNode** sourceRoot;          // 0x30
+    NiNode** skeleton;            // 0x38
+    void* extra;                  // 0x40
+};
+
+// src: PC_PDB_2019 0x140dca5c0
+VisitControl lambda_b643950f_operator_call(Closure* self, NiAVObject* pobj)
+{
+    if (pobj == *self->skipObject) {
+        return kVisitContinue;
+    }
+    if (pobj && pobj->vtbl->GetRTTI(pobj) == &BSFlattenedBoneTree_ms_RTTI) {
+        return kVisitContinue;
+    }
+    if (!self->actor->IsSkinnedToLimb(pobj, (*self->part)->partType)) {
+        return kVisitContinue;
+    }
+
+    NiControllerManager* manager = NiControllerManager::GetNiControllerManager(pobj);
+    if (*self->hideOnly) {
+        if (*self->cripple) {
+            BGSBodyPart_HideLimb((*self->part)->partType, pobj);
+            if (*self->meatcap != 0) {
+                BGSBodyPart::HideShowMeatcap(pobj, (*self->part)->partType, 0x65, false, false);
+            }
+        }
+        if (*self->meatcap == 0) {
+            pobj->vtbl->SetAppCulled(pobj, true);
+        }
+    } else if (*self->cripple && !manager) {
+        NiCloningProcess cloneProcess;
+        NiAVObject* clone = (NiAVObject*)pobj->Clone(cloneProcess);
+        BSClothUtils::RemoveClothFromWorld(*pobj);
+
+        bhkWorld* world = 0;
+        TESObjectCELL* cell = self->actor->parentCell;
+        if (cell) {
+            world = cell->GetHavokWorld();
+        }
+        GeometryVisitor visitor;
+        visitor.world = world;
+        visitor.sourceRoot = *self->sourceRoot;
+        visitor.skeleton = *self->skeleton;
+        visitor.cloneProcess = &cloneProcess;
+        visitor.extra = self->extra;
+        BSVisit_TraverseScenegraphGeometries_lambda_dd887424(clone, visitor);
+
+        BGSBodyPart_HideLimb((*self->part)->partType, pobj);
+        BGSBodyPart::ShowLimb((*self->part)->partType, clone);
+        BipedAnim::AddMissingBones(*self->skeleton, clone, *self->sourceRoot);
+        (*self->skeleton)->vtbl->AttachChild(*self->skeleton, clone, true);
+        BipedAnim::AttachToSkeleton(*self->skeleton, clone, *self->skeleton, false);
+        BGSBodyPart::HideShowMeatcap(clone, (*self->part)->partType, 0x64, false, false);
+        BGSBodyPart::HideShowMeatcap(pobj, (*self->part)->partType, 0x65, false, false);
+    }
+    return kVisitContinue;
+}
+}   // namespace ns_lambda_b643950f_operator_call
+
+// @f4 0x140dca9d0
+namespace ns_CalcCameraShotDirection {
+extern const NiPoint3 NiPoint3_ZERO_2;
+extern const __m128 DirectX_g_XMIdentityR2, DirectX_g_XMNegateX;
+extern void DirectX_XMScalarSinCos(float *, float *, float);
+struct NiPoint3A {
+  __m128 point;
+  float NiPoint3_GetZAngleFromVector() const;
+  void set(const NiPoint3 &p) {
+    point.m128_f32[0] = p.x;
+    point.m128_f32[1] = p.y;
+    point.m128_f32[2] = p.z;
+  }
+  NiPoint3A operator-(const NiPoint3A &p) const {
+    NiPoint3A v = {_mm_sub_ps(point, p.point)};
+    return v;
+  }
+};
+struct RotationMatrix {
+  __m128 r[4];
+  static RotationMatrix aroundZ(float angle) {
+    RotationMatrix matrix;
+    float sine, cosine;
+    DirectX_XMScalarSinCos(&sine, &cosine, angle);
+    __m128 vSin = _mm_set_ss(sine), vCos = _mm_set_ss(cosine);
+    vCos = _mm_unpacklo_ps(vCos, vSin);
+    matrix.r[0] = vCos;
+    vCos = _mm_shuffle_ps(vCos, vCos, 0xe1);
+    matrix.r[1] = _mm_mul_ps(vCos, DirectX_g_XMNegateX);
+    matrix.r[2] = DirectX_g_XMIdentityR2;
+    matrix.r[3] = _mm_set_ps(1, 0, 0, 0);
+    return matrix;
+  }
+};
+struct NiMatrix3 {
+  __declspec(align(16)) float rows[3][4];
+  void makeZRotation(float angle) {
+    RotationMatrix m = RotationMatrix::aroundZ(angle);
+    _mm_store_ps(rows[0], m.r[0]);
+    _mm_store_ps(rows[1], m.r[1]);
+    _mm_store_ps(rows[2], m.r[2]);
+  }
+};
+struct BSHandleRefObject {
+  virtual void destroy();
+  virtual void deleteThis();
+  volatile long count;
+  void release() {
+    long refs = _InterlockedDecrement(&count);
+    if (!(refs & 0x3ff))
+      deleteThis();
+  }
+};
+struct Actor;
+struct RefMethods {
+  void *beforeHeading[199];
+  float (*heading)(Actor *);
+};
+struct TESObjectREFR {
+  RefMethods *methods;
+  char formState[0x18];
+  BSHandleRefObject ref;
+  char objectState[0xa0];
+  NiPoint3A position;
+};
+struct Actor : TESObjectREFR {};
+struct RefPointer {
+  TESObjectREFR *ptr;
+  RefPointer() : ptr(0) {}
+  ~RefPointer() {
+    if (ptr)
+      ptr->ref.release();
+  }
+  void set(TESObjectREFR *other) {
+    if (ptr == other)
+      return;
+    TESObjectREFR *old = ptr;
+    if (other)
+      _InterlockedIncrement(&other->ref.count);
+    ptr = other;
+    if (old)
+      old->ref.release();
+  }
+};
+struct PlayerCamera {
+  bool QCameraEquals(unsigned);
+  void GetDialogueCameraPrimary(RefPointer &);
+};
+struct PlayerSingleton {
+  char state[0x38];
+  TESObjectREFR *player;
+};
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern PlayerSingleton *pCameraPathManager;
+
+// src: PC_PDB_2019 0x140dca9d0
+void CalcCameraShotDirection(NiPoint3A &arDirection, Actor *apFrom,
+                             TESObjectREFR *apTarget, float afModAngleRad) {
+  if (apFrom) {
+    NiMatrix3 rot;
+    RefPointer spprimaryCameraRef;
+    if (BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(12))
+      BSTSingletonSDMBase_pinstanceS_6->GetDialogueCameraPrimary(spprimaryCameraRef);
+    else
+      spprimaryCameraRef.set(pCameraPathManager->player);
+    if (spprimaryCameraRef.ptr == apFrom && apTarget && apFrom != apTarget) {
+      NiPoint3A vecFromPrimary = apTarget->position - apFrom->position;
+      rot.makeZRotation(-(vecFromPrimary.NiPoint3_GetZAngleFromVector() + afModAngleRad));
+    } else if (apTarget && spprimaryCameraRef.ptr == apTarget &&
+               apFrom != apTarget) {
+      NiPoint3A vecToPrimary = apTarget->position - apFrom->position;
+      rot.makeZRotation(-(vecToPrimary.NiPoint3_GetZAngleFromVector() - afModAngleRad));
+    } else {
+      rot.makeZRotation(-(apFrom->methods->heading(apFrom) + afModAngleRad));
+    }
+    arDirection.point = _mm_load_ps(rot.rows[1]);
+  } else
+    arDirection.set(NiPoint3_ZERO_2);
+}
+}   // namespace ns_CalcCameraShotDirection
+
+// @f4 0x140de65a0
+namespace ns_ProcessDamageImpactsVisitor_operator_call {
+class Actor;
+class HitData;
+class TESObjectREFR;
+class GrenadeProjectile;
+class bhkNPCollisionObject;
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    NiPointer(T* apObject) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+            if (m_pObject)
+                m_pObject->DecRefCount();
+            m_pObject = apObject;
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject; // 00
+};
+
+extern __m128 DirectX_g_XMInfinity;
+
+class NiPoint3A
+{
+public:
+    // Length of the vector, masked to zero where it compares equal to the
+    // reference constant.
+    float Length() const
+    {
+        __m128 v = _mm_load_ps(&x);
+        __m128 sq = _mm_mul_ps(v, v);
+        __m128 t = _mm_shuffle_ps(sq, sq, 0x66);
+        sq = _mm_add_ss(sq, t);
+        t = _mm_shuffle_ps(t, t, 0x55);
+        sq = _mm_add_ss(sq, t);
+        sq = _mm_shuffle_ps(sq, sq, 0);
+        __m128 len = _mm_sqrt_ps(sq);
+        return _mm_cvtss_f32(_mm_and_ps(_mm_cmpneq_ps(DirectX_g_XMInfinity, len), len));
+    }
+
+    float x;   // 00
+    float y;   // 04
+    float z;   // 08
+    float pad; // 0C
+};
+
+class NiAVObject;
+
+class NiCollisionObject
+{
+public:
+    virtual ~NiCollisionObject();
+
+    uint32_t m_uiRefCount;    // 08
+    NiAVObject* pSceneObject; // 10
+};
+
+class bhkNPCollisionObject : public NiCollisionObject
+{
+public:
+    float GetMass() const;
+
+    uint64_t unk18;               // 18 not identified yet
+    void* spSystem;               // 20
+    unsigned int uiSystemBodyIdx; // 28
+};
+
+struct DamageImpactData
+{
+    NiPoint3A kLocation;            // 00
+    NiPoint3A kNormal;              // 10
+    NiPoint3A kVelocity;            // 20
+    bhkNPCollisionObject* spColObj; // 30
+};
+
+class TESForm
+{
+public:
+    virtual void FormV00(); virtual void FormV01(); virtual void FormV02(); virtual void FormV03();
+    virtual void FormV04(); virtual void FormV05(); virtual void FormV06(); virtual void FormV07();
+    virtual void FormV08(); virtual void FormV09(); virtual void FormV0A(); virtual void FormV0B();
+    virtual void FormV0C(); virtual void FormV0D(); virtual void FormV0E(); virtual void FormV0F();
+    virtual void FormV10(); virtual void FormV11(); virtual void FormV12(); virtual void FormV13();
+    virtual void FormV14(); virtual void FormV15(); virtual void FormV16(); virtual void FormV17();
+    virtual void FormV18(); virtual void FormV19(); virtual void FormV1A(); virtual void FormV1B();
+    virtual void FormV1C(); virtual void FormV1D(); virtual void FormV1E(); virtual void FormV1F();
+    virtual void FormV20(); virtual void FormV21(); virtual void FormV22(); virtual void FormV23();
+    virtual void FormV24(); virtual void FormV25(); virtual void FormV26(); virtual void FormV27();
+    virtual void FormV28(); virtual void FormV29(); virtual void FormV2A(); virtual void FormV2B();
+    virtual void FormV2C(); virtual void FormV2D(); virtual void FormV2E(); virtual void FormV2F();
+    virtual void FormV30(); virtual void FormV31(); virtual void FormV32(); virtual void FormV33();
+    virtual void FormV34(); virtual void FormV35(); virtual void FormV36(); virtual void FormV37();
+    virtual void FormV38(); virtual void FormV39(); virtual void FormV3A(); virtual void FormV3B();
+    virtual void FormV3C(); virtual void FormV3D(); virtual void FormV3E(); virtual void FormV3F();
+    virtual void FormV40(); virtual void FormV41(); virtual void FormV42(); virtual void FormV43();
+    virtual void FormV44(); virtual void FormV45(); virtual void FormV46(); virtual void FormV47();
+    virtual void FormV48(); virtual void FormV49(); virtual void FormV4A(); virtual void FormV4B();
+    virtual void FormV4C(); virtual void FormV4D(); virtual void FormV4E(); virtual void FormV4F();
+    virtual void FormV50(); virtual void FormV51(); virtual void FormV52(); virtual void FormV53();
+    virtual void FormV54(); virtual void FormV55(); virtual void FormV56(); virtual void FormV57();
+    virtual void FormV58(); virtual void FormV59(); virtual void FormV5A(); virtual void FormV5B();
+    virtual void FormV5C(); virtual void FormV5D(); virtual void FormV5E(); virtual void FormV5F();
+    virtual void FormV60(); virtual void FormV61(); virtual void FormV62(); virtual void FormV63();
+    virtual void FormV64(); virtual void FormV65(); virtual void FormV66(); virtual void FormV67();
+    virtual void FormV68(); virtual void FormV69(); virtual void FormV6A(); virtual void FormV6B();
+    virtual void FormV6C(); virtual void FormV6D(); virtual void FormV6E(); virtual void FormV6F();
+    virtual void FormV70(); virtual void FormV71(); virtual void FormV72(); virtual void FormV73();
+    virtual void FormV74(); virtual void FormV75(); virtual void FormV76(); virtual void FormV77();
+    virtual void FormV78(); virtual void FormV79(); virtual void FormV7A(); virtual void FormV7B();
+    virtual void FormV7C(); virtual void FormV7D(); virtual void FormV7E(); virtual void FormV7F();
+    virtual void FormV80(); virtual void FormV81(); virtual void FormV82(); virtual void FormV83();
+    virtual void FormV84(); virtual void FormV85(); virtual void FormV86(); virtual void FormV87();
+    virtual void FormV88(); virtual void FormV89(); virtual void FormV8A(); virtual void FormV8B();
+    virtual void FormV8C(); virtual void FormV8D(); virtual void FormV8E(); virtual void FormV8F();
+    virtual void FormV90(); virtual void FormV91(); virtual void FormV92(); virtual void FormV93();
+    virtual void FormV94(); virtual void FormV95(); virtual void FormV96(); virtual void FormV97();
+    virtual void FormV98(); virtual void FormV99(); virtual void FormV9A(); virtual void FormV9B();
+    virtual void FormV9C(); virtual void FormV9D(); virtual void FormV9E(); virtual void FormV9F();
+    virtual void FormVA0(); virtual void FormVA1(); virtual void FormVA2(); virtual void FormVA3();
+    virtual void FormVA4(); virtual void FormVA5(); virtual void FormVA6(); virtual void FormVA7();
+    virtual void FormVA8(); virtual void FormVA9(); virtual void FormVAA(); virtual void FormVAB();
+    virtual void FormVAC(); virtual void FormVAD(); virtual void FormVAE(); virtual void FormVAF();
+    virtual void FormVB0(); virtual void FormVB1(); virtual void FormVB2(); virtual void FormVB3();
+    virtual void FormVB4(); virtual void FormVB5();
+
+    uint64_t unk08[3]; // 08 not identified yet
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3FF) == 0)
+            DeleteThis();
+    }
+
+    uint32_t m_uiRefCount; // 08
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual GrenadeProjectile* AsGrenadeProjectile(); // B6
+
+    static TESObjectREFR* FindReferenceFor3D(NiAVObject* apObject);
+};
+
+class GrenadeProjectile : public TESObjectREFR
+{
+public:
+    virtual void RefrVB7(); virtual void RefrVB8(); virtual void RefrVB9(); virtual void RefrVBA();
+    virtual void RefrVBB(); virtual void RefrVBC(); virtual void RefrVBD(); virtual void RefrVBE();
+    virtual void RefrVBF(); virtual void RefrVC0(); virtual void RefrVC1(); virtual void RefrVC2();
+    virtual void RefrVC3(); virtual void RefrVC4(); virtual void RefrVC5(); virtual void RefrVC6();
+    virtual bool CanReportCollision(); // C7
+
+    void ReportCollision(Actor* apActor, const NiPoint3A& arLocation, const NiPoint3A& arNormal);
+};
+
+template <unsigned int A, unsigned int B>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t uiHandle; // 00
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle
+{
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Fills the smart pointer from the handle and does not keep its address;
+    // the game's code relies on that (callers keep the result in a register).
+    static __declspec(noalias) bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle,
+                                NiPointer<T>& arSmartPointerOut);
+};
+
+class HitData
+{
+public:
+    HitData();
+    ~HitData();
+
+    void InitializeImpactData(TESObjectREFR* apSource, Actor* apTarget, float afDamage,
+                              DamageImpactData* apData);
+
+    uint64_t unk00[18]; // 00 not identified yet
+    float fTotalDamage; // 90
+    uint32_t unk94[19]; // 94 not identified yet
+};
+
+class Actor
+{
+public:
+    void HitMe(const HitData& arHitData);
+};
+
+class PlayerCharacter
+{
+public:
+    ObjectRefHandle QGrabbedRef() const { return hGrabbedRef; }
+
+    uint8_t unk000[0xB5C];       // 000 not identified yet
+    ObjectRefHandle hGrabbedRef; // B5C
+};
+
+namespace TESHavokUtilities
+{
+float GetDamageForImpact(float afMass, float afSpeed);
+const bool IsTelekinesisObject(bhkNPCollisionObject* apColObj);
+bool IsPlayerGrabThrownObject(bhkNPCollisionObject* apColObj);
+}
+
+namespace BSContainer
+{
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+extern PlayerCharacter* pPlayer_2;
+extern Actor* TESObjectREFR_pPlayerRefr;
+
+namespace
+{
+class ProcessDamageImpactsVisitor
+{
+public:
+    BSContainer::ForEachResult operator()(bhkNPCollisionObject*, DamageImpactData* apData);
+
+    Actor* pActor; // 00
+};
+
+// Handles one queued physics impact against the visitor's actor: a grenade
+// that hit the actor is told about the collision, and any other object that
+// is not held or thrown by the player deals impact damage based on its mass
+// and speed.
+// src: PC_PDB_2019 0x140de65a0
+BSContainer::ForEachResult ProcessDamageImpactsVisitor::operator()(bhkNPCollisionObject*,
+                                                                   DamageImpactData* apData)
+{
+    if (apData)
+    {
+        NiAVObject* pObject = apData->spColObj ? apData->spColObj->pSceneObject : 0;
+        NiPointer<TESObjectREFR> spRef;
+        NiPointer<TESObjectREFR> spgrab;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
+            pPlayer_2->QGrabbedRef(), spgrab);
+        if (pObject)
+        {
+            spRef = TESObjectREFR::FindReferenceFor3D(pObject);
+            if (spRef && spRef != spgrab)
+            {
+                GrenadeProjectile* pGrenade = spRef->AsGrenadeProjectile();
+                if (pGrenade)
+                {
+                    if (pGrenade->CanReportCollision())
+                        pGrenade->ReportCollision(pActor, apData->kLocation, apData->kNormal);
+                }
+                else if (!TESHavokUtilities::IsPlayerGrabThrownObject(apData->spColObj) &&
+                         (pActor != TESObjectREFR_pPlayerRefr ||
+                          !TESHavokUtilities::IsTelekinesisObject(apData->spColObj)))
+                {
+                    float fDamage = TESHavokUtilities::GetDamageForImpact(
+                        apData->spColObj->GetMass(), apData->kVelocity.Length());
+                    HitData hitData;
+                    hitData.InitializeImpactData(spRef, pActor, fDamage, apData);
+                    if (hitData.fTotalDamage > 0.0f)
+                        pActor->HitMe(hitData);
+                }
+            }
+        }
+    }
+    return BSContainer::kContinue;
+}
+}
+}   // namespace ns_ProcessDamageImpactsVisitor_operator_call

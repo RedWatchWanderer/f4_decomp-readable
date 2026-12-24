@@ -1,0 +1,519 @@
+// Functions of game/magic/StaggerEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include <new>
+#include <intrin.h>
+#include "Setting.h"
+#include <atomic>
+#include "BSTArray.h"
+
+// @f4 0x140c840e0
+namespace ns_lambda_3917b636_operator_call_StaggerEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_StaggerEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_StaggerEffect
+
+// @f4 0x140c84130
+namespace ns_lambda_4b841932_operator_call_StaggerEffect {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_StaggerEffect(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_StaggerEffect
+
+// @f4 0x140c84180
+namespace ns_StaggerEffect_ctor {
+struct DispatchObject { const void* dispatch; };
+extern const char StaggerEffect_vftable[];
+void ActiveEffect_ctor(DispatchObject* self);
+
+DispatchObject* StaggerEffect_ctor(DispatchObject* self)
+{
+    ActiveEffect_ctor(self);
+    self->dispatch = StaggerEffect_vftable;
+    return self;
+}
+}   // namespace ns_StaggerEffect_ctor
+
+// @f4 0x140c841b0
+namespace ns_StaggerEffect_Instantiate {
+extern "C" {
+    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+    extern uint8_t MemoryManager_Instance_cbuffer[];
+    extern void* StaggerEffect_vftable[];
+    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
+    void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
+    void* ActiveEffect_ctor(void* mem, void* a, void* b, void* c);
+}
+
+struct _140c841b0_Tls {
+    uint32_t prev;
+    _140c841b0_Tls(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
+    ~_140c841b0_Tls() { etMemContextS_2 = prev; }
+};
+
+struct _140c841b0_Obj {
+    void* vtbl;
+};
+
+// Allocates and constructs an active effect instance under guarded TLS state.
+// src: reasoned name
+void* CreateEffect(void* a, void* b, void* c) {
+    _140c841b0_Tls guard(0x5c);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    _140c841b0_Obj* obj = (_140c841b0_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
+    if (obj) {
+        ActiveEffect_ctor(obj, a, b, c);
+        obj->vtbl = StaggerEffect_vftable;
+    } else {
+        obj = 0;
+    }
+    return obj;
+}
+}   // namespace ns_StaggerEffect_Instantiate
+
+// @f4 0x140c84270
+namespace ns_StaggerEffect_CheckTarget {
+// StaggerEffect_CheckTarget: tests a holder's object for a blocking state.
+
+struct Vtbl
+{
+    uint8_t pad[0x600];
+    bool (__fastcall *fn)(void *self, int arg);
+};
+
+struct Inner
+{
+    Vtbl *table;
+    uint8_t pad[0x130 - 8];
+    uint32_t flags;
+};
+
+struct Holder
+{
+    Inner *first;
+};
+
+extern Inner *MagicTarget_GetTargetAsActor(Inner *a);
+
+bool StaggerEffect_CheckTarget(Holder *h)
+{
+    Inner *a = h->first;
+    Inner *b = a ? MagicTarget_GetTargetAsActor(a) : nullptr;
+    return b && !b->table->fn(b, 0) && (b->flags & 0x1e0000) != 0x20000;
+}
+}   // namespace ns_StaggerEffect_CheckTarget
+
+// @f4 0x140c843c0
+namespace ns_lambda_600bb910_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_600bb910_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_600bb910_operator_call
+
+// @f4 0x140c84440
+namespace ns_lambda_44c8e0a3_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_44c8e0a3_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_44c8e0a3_operator_call
+
+// @f4 0x140c844d0
+namespace ns_lambda_29587043_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_29587043_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_29587043_operator_call
+
+// @f4 0x140c84520
+namespace ns_lambda_29587043_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_29587043_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_29587043_helper_func_cdecl
+
+// @f4 0x140c845a0
+namespace ns_lambda_07621fd4_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_07621fd4_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_07621fd4_operator_call
+
+// @f4 0x140c845c0
+namespace ns_lambda_07621fd4_helper_func_cdecl {
+struct EventSource;
+struct EventSink;
+
+extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
+
+// Hands the sink to the global source; always succeeds.
+bool lambda_07621fd4_helper_func_cdecl(EventSink* sink)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    return true;
+}
+}   // namespace ns_lambda_07621fd4_helper_func_cdecl
+
+// @f4 0x140c845f0
+namespace ns_StaggerEffect_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class StaggerEffect;
+
+void ActiveEffect_dtor(StaggerEffect* object);  // StaggerEffect's destructor
+
+// src: RTTI (slot 0 of StaggerEffect's vtable, .?AVStaggerEffect@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(StaggerEffect* object, unsigned int flags)
+{
+    ActiveEffect_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_StaggerEffect_scalar_deleting_dtor
+
+// @f4 0x142a988d0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect
+
+// @f4 0x142a98900
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StaggerEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StaggerEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_StaggerEffect
+
+// @f4 0x142a98910
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect
+
+// @f4 0x142a98920
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2
+
+// @f4 0x142a98930
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3
+
+// @f4 0x142a98940
+namespace ns_init_DEG_15_StaggerEffect {
+extern float DEG_1_StaggerEffect;
+extern float real_41700000;
+extern float DEG_15_StaggerEffect;
+
+void init_DEG_15_StaggerEffect()
+{
+	DEG_15_StaggerEffect = real_41700000 * DEG_1_StaggerEffect;
+}
+}   // namespace ns_init_DEG_15_StaggerEffect
+
+// @f4 0x142a98960
+namespace ns_init_DEG_1_StaggerEffect {
+extern float DEG_TO_RAD_StaggerEffect;
+extern float DEG_1_StaggerEffect;
+
+void init_DEG_1_StaggerEffect()
+{
+    DEG_1_StaggerEffect = DEG_TO_RAD_StaggerEffect;
+}
+}   // namespace ns_init_DEG_1_StaggerEffect
+
+// @f4 0x142a98980
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StaggerEffect {
+extern unsigned char EmptyIdentifierSC_StaggerEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_StaggerEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_StaggerEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_StaggerEffect
+
+// @f4 0x142a98990
+namespace ns_init_bhkConvert_fBS2HkScaleSC_StaggerEffect {
+extern float fHk2BSScaleSC_StaggerEffect;
+extern float fBS2HkScaleSC_StaggerEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_StaggerEffect()
+{
+    fBS2HkScaleSC_StaggerEffect = 1.0f / fHk2BSScaleSC_StaggerEffect;
+    return 1.0f / fHk2BSScaleSC_StaggerEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_StaggerEffect
+
+// @f4 0x142a989b0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StaggerEffect {
+extern float DEG_15_StaggerEffect;
+extern float fMaxAngleToConsiderForwardC_StaggerEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_StaggerEffect()
+{
+    fMaxAngleToConsiderForwardC_StaggerEffect = DEG_15_StaggerEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_StaggerEffect
+
+// @f4 0x142a989d0
+namespace ns_init_Movement_Constants_fSmallAngleS_StaggerEffect {
+extern float DEG_1_StaggerEffect;
+extern float fSmallAngleS_StaggerEffect;
+
+void init_Movement_Constants_fSmallAngleS_StaggerEffect()
+{
+    fSmallAngleS_StaggerEffect = DEG_1_StaggerEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_StaggerEffect
+
+// @f4 0x142a989f0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StaggerEffect {
+extern float DEG_1_StaggerEffect;
+extern float fSmallAngleSpeedS_StaggerEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_StaggerEffect()
+{
+    fSmallAngleSpeedS_StaggerEffect = DEG_1_StaggerEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_StaggerEffect
+
+// @f4 0x142a98a10
+namespace ns_init_staggerRegistrar {
+extern unsigned char staggerRegistrar[];
+
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
+void StaggerEffect_Instantiate();
+void StaggerEffect_CheckTarget();
+
+void init_staggerRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(staggerRegistrar, 33, StaggerEffect_Instantiate, 0, StaggerEffect_CheckTarget);
+}
+}   // namespace ns_init_staggerRegistrar
+
+// @f4 0x142a98a40
+namespace ns_init_bhkConvert_vBS2HkScaleSC_StaggerEffect {
+extern float fBS2HkScaleSC_StaggerEffect;
+extern float vBS2HkScaleSC_StaggerEffect;
+extern float vBS2HkScaleSC_m128_f32_1_StaggerEffect;
+extern float vBS2HkScaleSC_m128_f32_2_StaggerEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_StaggerEffect()
+{
+	vBS2HkScaleSC_StaggerEffect = fBS2HkScaleSC_StaggerEffect;
+	vBS2HkScaleSC_m128_f32_1_StaggerEffect = fBS2HkScaleSC_StaggerEffect;
+	vBS2HkScaleSC_m128_f32_2_StaggerEffect = fBS2HkScaleSC_StaggerEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_StaggerEffect
+
+// @f4 0x142a98a70
+namespace ns_init_bhkConvert_vHk2BSScaleSC_StaggerEffect {
+extern float fHk2BSScaleSC_StaggerEffect;
+extern float vHk2BSScaleSC_StaggerEffect;
+extern float vHk2BSScaleSC_m128_f32_1_StaggerEffect;
+extern float vHk2BSScaleSC_m128_f32_2_StaggerEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_StaggerEffect()
+{
+	vHk2BSScaleSC_StaggerEffect = fHk2BSScaleSC_StaggerEffect;
+	vHk2BSScaleSC_m128_f32_1_StaggerEffect = fHk2BSScaleSC_StaggerEffect;
+	vHk2BSScaleSC_m128_f32_2_StaggerEffect = fHk2BSScaleSC_StaggerEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_StaggerEffect
+
+// @f4 0x142bd6110
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_StaggerEffect
+
+// @f4 0x142bd6170
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect
+
+// @f4 0x142bd6180
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_2
+
+// @f4 0x142bd6190
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_StaggerEffect_3

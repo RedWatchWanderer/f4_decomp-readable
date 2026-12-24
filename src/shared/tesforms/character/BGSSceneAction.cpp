@@ -1,0 +1,1426 @@
+// Functions of shared/tesforms/character/BGSSceneAction in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include "BSTArray.h"
+#include "TESForm.h"
+#include "BSSpinLock.h"
+#include <new>
+#include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "NiPointer.h"
+
+// @f4 0x140597410
+namespace ns_BGSSceneAction_CreateAction {
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+struct ScopedMemoryContext {
+  explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) {
+    etMemContextS_2 = context;
+  }
+  ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+  uint32_t saved;
+};
+
+void *AllocateDefaultAlignedBytes(unsigned __int64 aSize) throw();
+
+class TESTopic;
+class BGSSoundDescriptorForm;
+class BGSSoundOutput;
+class BGSKeyword;
+
+enum SCENE_ACTION_TYPE {
+  SCENE_ACTION_DIALOGUE,
+  SCENE_ACTION_PACKAGE,
+  SCENE_ACTION_TIMER,
+  SCENE_ACTION_PLAYER_DIALOGUE,
+  SCENE_ACTION_START_SCENE,
+  SCENE_ACTION_NPC_RESPONSE_DIALOGUE,
+  SCENE_ACTION_RADIO
+};
+
+class BGSSceneAction {
+public:
+  static void *operator new(size_t size) throw() {
+    return AllocateDefaultAlignedBytes(size);
+  }
+  BGSSceneAction() throw()
+      : iActorID(0xffffffff), iStartPhase(0), iEndPhase(0), iFlags(0),
+        bActive(false), bActionComplete(false), iUniqueID(0) {}
+  virtual ~BGSSceneAction() throw();
+  static BGSSceneAction *CreateAction(SCENE_ACTION_TYPE aeType);
+
+  unsigned int iActorID;
+  unsigned short iStartPhase;
+  unsigned short iEndPhase;
+  unsigned int iFlags;
+  bool bActive : 1;
+  bool bActionComplete : 1;
+  unsigned int iUniqueID : 30;
+};
+
+class BGSSceneActionDialogue : public BGSSceneAction {
+public:
+  BGSSceneActionDialogue() throw();
+  char data[0x78 - 0x20];
+};
+
+class BGSSceneActionPackage : public BGSSceneAction {
+public:
+  BGSSceneActionPackage() throw();
+  char data[0x40 - 0x20];
+};
+
+class BGSSceneActionTimer : public BGSSceneAction {
+public:
+  BGSSceneActionTimer() throw();
+  char data[0x38 - 0x20];
+};
+
+class BGSSceneActionPlayerDialogue : public BGSSceneAction {
+public:
+  BGSSceneActionPlayerDialogue() throw();
+  char data[0xe8 - 0x20];
+};
+
+class BGSSceneActionStartScene : public BGSSceneAction {
+public:
+  BGSSceneActionStartScene() throw();
+  char data[0x48 - 0x20];
+};
+
+class BGSSceneActionConversationBase : public BGSSceneAction {
+public:
+  BGSSceneActionConversationBase() throw();
+  char data[0x90 - 0x20];
+};
+
+class BGSSceneActionNPCResponseDialogue : public BGSSceneActionConversationBase {
+public:
+  virtual ~BGSSceneActionNPCResponseDialogue() throw();
+};
+
+class BGSSceneActionRadio : public BGSSceneAction {
+public:
+  BGSSceneActionRadio() throw()
+      : pTopic(0), pSound(0), pOutputModel(0), pSubtypeKeyword(0),
+        pTopicSound(0), fSoundDuration(-1.0f), uiSoundID(0xffffffff),
+        bSoundDone(false), pCurrentTopic(0), fFailTimer(0.0f) {}
+  virtual ~BGSSceneActionRadio() throw();
+  TESTopic *pTopic;
+  BGSSoundDescriptorForm *pSound;
+  BGSSoundOutput *pOutputModel;
+  BGSKeyword *pSubtypeKeyword;
+  BGSSoundDescriptorForm *pTopicSound;
+  float fSoundDuration;
+  unsigned int uiSoundID;
+  bool bSoundDone;
+  TESTopic *pCurrentTopic;
+  float fFailTimer;
+};
+
+// src: PC_PDB_2019 0x140597410
+BGSSceneAction *BGSSceneAction::CreateAction(SCENE_ACTION_TYPE aeType) {
+  ScopedMemoryContext context(107);
+  BGSSceneAction *paction = 0;
+  switch (aeType) {
+  case SCENE_ACTION_DIALOGUE:
+    paction = new BGSSceneActionDialogue;
+    break;
+  case SCENE_ACTION_PACKAGE:
+    paction = new BGSSceneActionPackage;
+    break;
+  case SCENE_ACTION_TIMER:
+    paction = new BGSSceneActionTimer;
+    break;
+  case SCENE_ACTION_PLAYER_DIALOGUE:
+    paction = new BGSSceneActionPlayerDialogue;
+    break;
+  case SCENE_ACTION_START_SCENE:
+    paction = new BGSSceneActionStartScene;
+    break;
+  case SCENE_ACTION_NPC_RESPONSE_DIALOGUE:
+    paction = new BGSSceneActionNPCResponseDialogue;
+    break;
+  case SCENE_ACTION_RADIO:
+    paction = new BGSSceneActionRadio;
+    break;
+  }
+  return paction;
+}
+}   // namespace ns_BGSSceneAction_CreateAction
+
+// @f4 0x1405975e0
+namespace ns_BGSSceneAction_Load {
+enum ChunkID
+{
+    CHUNK_ENAM = 0x4D414E45,
+    CHUNK_ALID = 0x44494C41,
+    CHUNK_FNAM = 0x4D414E46,
+    CHUNK_NAM0 = 0x304D414E,
+    CHUNK_INAM = 0x4D414E49,
+    CHUNK_SNAM = 0x4D414E53,
+};
+
+class TESFile
+{
+public:
+    bool NextChunk();
+    ChunkID GetTESChunk();                                      // type of the current chunk
+    bool GetChunkData(void* buffer, uint32_t size);              // reads the current chunk
+};
+
+// src: RTTI (BGSSceneAction); field names reasoned from the chunks
+class BGSSceneAction
+{
+public:
+    virtual ~BGSSceneAction();
+    virtual bool Load(TESFile* file);                             // slot 1
+
+    uint32_t m_actorID;         // 08 ALID
+    uint16_t m_startPhase;      // 0c SNAM
+    uint16_t m_endPhase;        // 0e ENAM
+    uint32_t m_flags;           // 10 FNAM
+    uint32_t pad14;             // 14
+    uint32_t m_index : 30;      // 18 INAM
+    uint32_t m_status : 2;      // 18
+};
+
+// src: RTTI (vtable slot 1 of BGSSceneAction)
+bool BGSSceneAction::Load(TESFile* file)
+{
+    bool result = true;
+    bool done = false;
+    while (!done && result) {
+        file->NextChunk();
+        switch (file->GetTESChunk()) {
+        case CHUNK_ENAM: {
+            uint32_t phase;
+            result = file->GetChunkData(&phase, 4);
+            m_endPhase = (uint16_t)phase;
+            done = true;
+            break;
+        }
+        case CHUNK_NAM0:
+            break;
+        case CHUNK_ALID: {
+            uint32_t actorID;
+            result = file->GetChunkData(&actorID, 4);
+            m_actorID = actorID;
+            break;
+        }
+        case CHUNK_FNAM:
+            file->GetChunkData(&m_flags, 4);
+            break;
+        case CHUNK_INAM: {
+            uint32_t index;
+            result = file->GetChunkData(&index, 4);
+            m_index = index;
+            break;
+        }
+        case CHUNK_SNAM: {
+            uint32_t phase;
+            result = file->GetChunkData(&phase, 4);
+            m_startPhase = (uint16_t)phase;
+            break;
+        }
+        default:
+            result = false;
+            break;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BGSSceneAction_Load
+
+// @f4 0x140597710
+namespace ns_BGSSceneAction_InitItem {
+struct IndexedHandle
+{
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t index;
+};
+
+struct OwnerWithTable
+{
+    uint8_t unk00[0xa8];
+    void* table;
+};
+
+void* TESQuest_GetAlias_u_int(void* table, uint32_t index);
+
+void BGSSceneAction_InitItem(IndexedHandle* handle, OwnerWithTable* owner)
+{
+    uint32_t index = handle->index;
+    void* entry = TESQuest_GetAlias_u_int(owner->table, index);
+    uint32_t result = (entry != 0) ? index : 0xffffffff;
+    handle->index = result;
+}
+}   // namespace ns_BGSSceneAction_InitItem
+
+// @f4 0x140597750
+namespace ns_BGSSceneAction_ClearData {
+// BGSSceneAction virtual function slot 4.  src: RTTI (class key and vtable).
+// Sets the action state word to zero.
+class BGSSceneAction {
+public:
+    void ClearData();
+
+    uintptr_t unk00;
+    uintptr_t unk08;
+    uint32_t  state;   // offset 0x10
+};
+
+void BGSSceneAction::ClearData() {
+    state = 0;
+}
+}   // namespace ns_BGSSceneAction_ClearData
+
+// @f4 0x140597760
+namespace ns_BGSSceneAction_Copy {
+struct Arg1;
+struct Object;
+
+struct Arg1
+{
+	char pad00[0x8];
+	unsigned int u8;
+	unsigned short uc;
+	unsigned short ue;
+	unsigned int u10;
+};
+
+struct Object
+{
+	char pad00[0x8];
+	unsigned int u8;
+	unsigned short uc;
+	unsigned short ue;
+	unsigned int u10;
+};
+
+void BGSSceneAction_Copy(Object* apThis, Arg1* apArg1)
+{
+	apThis->u8 = apArg1->u8;
+	apThis->uc = (unsigned short)apArg1->uc;
+	apThis->ue = (unsigned short)apArg1->ue;
+	unsigned int v0 = apArg1->u10;
+	apThis->u10 = v0;
+}
+}   // namespace ns_BGSSceneAction_Copy
+
+// @f4 0x140597790
+namespace ns_BGSSceneAction_QIsLooping {
+class BGSSceneAction;
+
+bool BGSSceneAction_QIsLooping(const BGSSceneAction*)
+{
+    return false;
+}
+}   // namespace ns_BGSSceneAction_QIsLooping
+
+// @f4 0x1405977a0
+namespace ns_BGSSceneAction_QFaceHeadTrackTarget {
+class BGSSceneAction;
+
+bool BGSSceneAction_QFaceHeadTrackTarget(const BGSSceneAction*)
+{
+    return true;
+}
+}   // namespace ns_BGSSceneAction_QFaceHeadTrackTarget
+
+// @f4 0x1405977b0
+namespace ns_BGSSceneAction_IsPackageActive {
+class BGSSceneAction;
+
+bool BGSSceneAction_IsPackageActive(const BGSSceneAction*)
+{
+    return false;
+}
+}   // namespace ns_BGSSceneAction_IsPackageActive
+
+// @f4 0x1405977c0
+namespace ns_BGSSceneAction_LoadGame {
+struct Obj {
+    uint8_t unk00[0x14];
+    uint8_t bit0 : 1;
+    uint8_t bit1 : 1;
+};
+
+extern void BGSLoadGameBuffer_LoadDataEndian(void* a3, uint8_t* out, uint32_t a, uint32_t b);
+
+// src: reasoned from disassembly
+void BGSSceneAction_LoadGame(Obj* obj, int unused, void* a3) {
+    uint8_t v;
+    BGSLoadGameBuffer_LoadDataEndian(a3, &v, 1, 1);
+    obj->bit0 = v;
+    BGSLoadGameBuffer_LoadDataEndian(a3, &v, 1, 1);
+    obj->bit1 = v;
+}
+}   // namespace ns_BGSSceneAction_LoadGame
+
+// @f4 0x140597830
+namespace ns_BGSSceneAction_SaveGame {
+// src: PC_PDB_2019 0x140597830 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, member, method and parameter names, bases, slots, layouts, the save helpers' layering)
+
+class BGSLoadFormBuffer;
+
+// src: PDB 1.10.155 (member)
+class BGSSaveLoadBuffer
+{
+public:
+    char* pBuffer;
+};
+
+// src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, the SaveData overload used here
+// and SaveSimpleData, with their parameters); SaveData writes a value of its own size directly and hands any other
+// size to SaveDataEndian, and SaveSimpleData grows the buffer when needed, as the game's own copies of them do
+// (SaveData for bool 0x140006c00, SaveSimpleData<bool> 0x140002410)
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveDataEndian(const void* apData, unsigned int auiSize, unsigned int auiElementSize,
+                        unsigned int aiUnusuedMetaDataArg);
+
+    void SaveData(const bool* apData, unsigned int auiSize, unsigned int aiUnusuedMetaDataArg)
+    {
+        if (auiSize == sizeof(bool))
+            SaveSimpleData(*apData);
+        else
+            SaveDataEndian(apData, auiSize, sizeof(bool), aiUnusuedMetaDataArg);
+    }
+
+    template <class T>
+    void SaveSimpleData(T aData)
+    {
+        unsigned int newPosition = iBufferPosition + sizeof(T);
+        if (newPosition > iBufferSize)
+            ExpandBuffer(newPosition);
+        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        iBufferPosition = newPosition;
+    }
+
+protected:
+    void ExpandBuffer(unsigned int);
+
+    BGSSaveLoadBuffer Buffer;
+    unsigned int iBufferSize;
+    unsigned int iBufferPosition;
+};
+
+// src: PDB 1.10.155 (base)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+};
+
+class BGSScene;
+
+// src: PDB 1.10.155 (the virtual destructor, slots 1 to 11, SaveGame in slot 12, members and bit fields; the size,
+// 0x20)
+class BGSSceneAction
+{
+public:
+    virtual ~BGSSceneAction();
+    virtual void unknownVirtual008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void LoadGame(BGSScene* apScene, BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+private:
+    uint8_t unknown008[0xC];
+    bool bActive : 1;
+    bool bActionComplete : 1;
+    uint8_t unknown015[0xB];
+};
+
+// Saves whether the action is active, then whether it is complete. The metadata argument is unused by these writes and
+// the game's code shows no value for it: written 0.
+void BGSSceneAction::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    bool btemp = bActive;
+    apSaveGameBuffer->SaveData(&btemp, sizeof(btemp), 0);
+    btemp = bActionComplete;
+    apSaveGameBuffer->SaveData(&btemp, sizeof(btemp), 0);
+}
+}   // namespace ns_BGSSceneAction_SaveGame
+
+// @f4 0x1405978d0
+namespace ns_BGSSceneAction_Revert {
+// BGSSceneAction virtual slot 13: clears two flag bits. // src: RTTI (owner in pack.json)
+
+void BGSSceneAction_Revert(void* self)
+{
+    *(unsigned char*)((char*)self + 0x14) &= 0xfc;
+}
+}   // namespace ns_BGSSceneAction_Revert
+
+// @f4 0x1405978e0
+namespace ns_BGSSceneAction_InitLoadGame {
+// src: RTTI .?AVBGSSceneAction@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
+// are not known yet, and parameters the bodies do not use are left out.
+class BGSSceneAction {
+public:
+    virtual bool BGSSceneAction_QIsLooping();  // vtable slot 6
+    virtual bool BGSSceneAction_QFaceHeadTrackTarget();  // vtable slot 7
+    virtual bool BGSSceneAction_IsPackageActive();  // vtable slot 10
+    virtual void InitLoadGame();  // vtable slot 14
+    virtual void CleanUpActionActor();  // vtable slot 20
+    virtual void UpdateAction();  // vtable slot 21
+};
+
+// Does nothing in this class.
+void BGSSceneAction::InitLoadGame()
+{
+}
+}   // namespace ns_BGSSceneAction_InitLoadGame
+
+// @f4 0x1405978f0
+namespace ns_BGSSceneAction_ResetActionData {
+class Object;
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14();
+	virtual void V15();
+	virtual void V16();
+	virtual void V17();
+	virtual void V18();
+	virtual void V19();
+	virtual void V20();
+	char pad08[0xc];
+	unsigned char u14;
+};
+
+void BGSSceneAction_ResetActionData(Object* apThis)
+{
+	apThis->u14 = apThis->u14 & 0xfc;
+	apThis->V20();
+}
+}   // namespace ns_BGSSceneAction_ResetActionData
+
+// @f4 0x140597910
+namespace ns_BGSSceneAction_GetInPhaseRange {
+// Two sixteen-bit bounds held inside a larger block; the fields ahead of them are not read here.
+struct Bounds
+{
+    uint8_t earlier[0x0c];
+    uint16_t lowest;
+    uint16_t highest;
+};
+
+// BGSSceneAction_GetInPhaseRange  // src: unknown
+//
+// Whether a value lies between the two bounds, counting both ends. A value below the lower bound
+// answers no without looking at the upper one.
+bool BGSSceneAction_GetInPhaseRange(const Bounds* bounds, unsigned int value)
+{
+    bool inside = false;
+
+    if (value >= bounds->lowest && value <= bounds->highest)
+        inside = true;
+    return inside;
+}
+}   // namespace ns_BGSSceneAction_GetInPhaseRange
+
+// @f4 0x140597940
+namespace ns_BGSSceneAction_StartAction {
+// BGSSceneAction virtual slot 18: sets a flag bit. // src: RTTI (owner in pack.json)
+
+void BGSSceneAction_StartAction(void* self)
+{
+    *(unsigned char*)((char*)self + 0x14) |= 1;
+}
+}   // namespace ns_BGSSceneAction_StartAction
+
+// @f4 0x140597950
+namespace ns_BGSSceneAction_EndAction {
+// Updates the action's flags: clears bit 0, and sets bit 1 unless the virtual at +0x30 says otherwise.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+// src: RTTI (BGSSceneAction); virtual slots and the flags field are named by their offset
+class BGSSceneAction
+{
+public:
+    virtual ~BGSSceneAction();
+    virtual void unknownVirtual008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual bool unknown030();
+
+    void EndAction();
+
+    unsigned char unknown008[0xC];
+    uint8_t unknown014;   // 014
+};
+
+void BGSSceneAction::EndAction()
+{
+    unknown014 &= ~1;
+    if (!unknown030())
+        unknown014 |= 2;
+}
+}   // namespace ns_BGSSceneAction_EndAction
+
+// @f4 0x140597980
+namespace ns_BGSSceneAction_CleanUpActionActor {
+// src: RTTI .?AVBGSSceneAction@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
+// are not known yet, and parameters the bodies do not use are left out.
+class BGSSceneAction {
+public:
+    virtual bool BGSSceneAction_QIsLooping();  // vtable slot 6
+    virtual bool BGSSceneAction_QFaceHeadTrackTarget();  // vtable slot 7
+    virtual bool BGSSceneAction_IsPackageActive();  // vtable slot 10
+    virtual void InitLoadGame();  // vtable slot 14
+    virtual void CleanUpActionActor();  // vtable slot 20
+    virtual void UpdateAction();  // vtable slot 21
+};
+
+// Does nothing in this class.
+void BGSSceneAction::CleanUpActionActor()
+{
+}
+}   // namespace ns_BGSSceneAction_CleanUpActionActor
+
+// @f4 0x140597990
+namespace ns_BGSSceneAction_UpdateAction {
+// src: RTTI .?AVBGSSceneAction@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
+// are not known yet, and parameters the bodies do not use are left out.
+class BGSSceneAction {
+public:
+    virtual bool BGSSceneAction_QIsLooping();  // vtable slot 6
+    virtual bool BGSSceneAction_QFaceHeadTrackTarget();  // vtable slot 7
+    virtual bool BGSSceneAction_IsPackageActive();  // vtable slot 10
+    virtual void InitLoadGame();  // vtable slot 14
+    virtual void CleanUpActionActor();  // vtable slot 20
+    virtual void UpdateAction();  // vtable slot 21
+};
+
+// Does nothing in this class.
+void BGSSceneAction::UpdateAction()
+{
+}
+}   // namespace ns_BGSSceneAction_UpdateAction
+
+// @f4 0x1405979a0
+namespace ns_lambda_38999ae0_operator_call {
+// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
+struct Closable21e {
+    virtual void open();
+    virtual void close0();
+    virtual void sync0();
+    virtual void query0();
+    virtual void scan0();
+    virtual void mark0();
+    virtual void close();          // 0x30
+};
+
+// Closes the given object when present; the owning cell is untouched.
+int lambda_38999ae0_operator_call(void* self, Closable21e* target)
+{
+    if (target != NULL) {
+        target->close();
+    }
+    return 1;
+}
+}   // namespace ns_lambda_38999ae0_operator_call
+
+// @f4 0x1405979d0
+namespace ns_lambda_38999ae0_helper_func_cdecl {
+// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
+struct Closable221 {
+    virtual void open();
+    virtual void close0();
+    virtual void sync0();
+    virtual void query0();
+    virtual void scan0();
+    virtual void mark0();
+    virtual void close();          // 0x30
+};
+
+// Closes the object when it exists; always reports success.
+int lambda_38999ae0_helper_func_cdecl(Closable221* self)
+{
+    if (self != NULL) {
+        self->close();
+    }
+    return 1;
+}
+}   // namespace ns_lambda_38999ae0_helper_func_cdecl
+
+// @f4 0x140597a10
+namespace ns_lambda_8aa6c39b_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_8aa6c39b_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_8aa6c39b_operator_call
+
+// @f4 0x140597a90
+namespace ns_lambda_c1d7e9cd_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_c1d7e9cd_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_c1d7e9cd_operator_call
+
+// @f4 0x140597b20
+namespace ns_lambda_45f1d5bf_operator_call {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+
+bool lambda_45f1d5bf_operator_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_45f1d5bf_operator_call
+
+// @f4 0x140597b70
+namespace ns_lambda_45f1d5bf_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_45f1d5bf_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_45f1d5bf_helper_func_cdecl
+
+// @f4 0x140597bf0
+namespace ns_lambda_933c79b9_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_933c79b9_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_933c79b9_operator_call
+
+// @f4 0x140597c10
+namespace ns_lambda_933c79b9_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_933c79b9_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_933c79b9_helper_func_cdecl
+
+// @f4 0x140597c40
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction {
+// Bucket of a scatter table keyed by an 8-byte value.
+struct ScatterTableEntry64 {
+    uint64_t key;
+    uint64_t value;
+    ScatterTableEntry64* next;
+};
+
+// Scatter table header; the entry storage is passed separately.
+struct ScatterTable64 {
+    uint32_t pad00;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t pad0C;
+    ScatterTableEntry64* sentinel;
+};
+
+// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+{
+    bool removed = false;
+    if (entries) {
+        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
+        if (entry->next) {
+            ScatterTableEntry64* prev = 0;
+            do {
+                if (entry->key == *key) {
+                    ScatterTableEntry64* next = entry->next;
+                    removed = true;
+                    if (next == table->sentinel) {
+                        if (prev) {
+                            prev->next = table->sentinel;
+                        }
+                        entry->next = 0;
+                    } else {
+                        entry->next = 0;
+                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
+                        next->next = 0;
+                    }
+                    ++table->freeCount;
+                } else {
+                    prev = entry;
+                    entry = entry->next;
+                }
+            } while (!removed && entry != table->sentinel);
+        }
+    }
+    return removed;
+}
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction
+
+// @f4 0x140597d10
+namespace ns_BGSSceneActionDialogue_ctor {
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// Array of pointers built from its two out-of-line base constructors.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    PointerArray() {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+    }
+};
+
+// Base of every scene action.  src: RTTI
+class BGSSceneAction {
+public:
+    virtual void* DeleteThis(uint32_t flags);
+
+    BGSSceneAction() : unk08(0xFFFFFFFF), unk0C(0), unk10(0) {
+        unk14a = 0;
+        unk14b = 0;
+        unk18a = 0;
+    }
+
+    uint32_t unk08;     // +0x08
+    uint32_t unk0C;  // +0x0C
+    uint32_t unk10;    // +0x10
+    uint8_t unk14a : 1;  // +0x14
+    uint8_t unk14b : 1;
+    uint8_t unk14c : 6;
+    uint32_t unk18a : 30;  // +0x18
+    uint32_t unk18b : 2;
+};
+
+// Dialogue scene action.  src: RTTI
+class BGSSceneActionDialogue : public BGSSceneAction {
+public:
+    BGSSceneActionDialogue();
+
+    void* unk20;               // +0x20
+    float unk28;          // +0x28
+    float unk2C;          // +0x2C
+    PointerArray unk30;   // +0x30
+    uint32_t unk48;     // +0x48
+    void* unk50;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+};
+
+BGSSceneActionDialogue::BGSSceneActionDialogue()
+    : unk20(0), unk28(10.0f), unk2C(1.0f), unk48(0), unk50(0), unk58(0), unk60(0), unk68(0), unk70(0) {
+}
+}   // namespace ns_BGSSceneActionDialogue_ctor
+
+// @f4 0x140597da0
+namespace ns_BGSSceneActionNPCResponseDialogue_ctor {
+extern char BGSSceneActionNPCResponseDialogue_vftable;
+
+struct VtableObject {
+    void* vtable;
+};
+
+void BGSSceneActionConversationBase_ctor(VtableObject* object);
+
+// Initializes the base part, then stores this type's vtable.
+VtableObject* BGSSceneActionNPCResponseDialogue_ctor(VtableObject* object)
+{
+    BGSSceneActionConversationBase_ctor(object);
+    object->vtable = &BGSSceneActionNPCResponseDialogue_vftable;
+    return object;
+}
+}   // namespace ns_BGSSceneActionNPCResponseDialogue_ctor
+
+// @f4 0x140597e90
+namespace ns_BGSSceneActionDialogue_dtor {
+// src: PC_PDB_2019 0x140597e90 (declaration types; members are read and written at byte offsets)
+
+extern uint32_t BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
+extern uint32_t BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree;
+extern uint64_t BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTerminator;
+extern uint64_t BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
+extern uint8_t BGSSceneAction_vftable[];
+extern uint8_t BGSSceneActionDialogue_vftable[];
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint8_t MemoryManager_Instance_uiinitFence[];
+extern uint8_t* imp_memcpy_s;
+uint32_t BSInputEnableLayer_DecRef(uint8_t*);
+void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
+void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint8_t*, uint64_t, uint32_t);
+void BSTArrayBase_dtor(uint8_t*);
+void BSTArrayHeapAllocator_Deallocate(uint8_t*);
+void BSTArrayHeapAllocator_dtor(uint8_t*);
+
+void BGSSceneActionDialogue_dtor(uint8_t* a0)
+{
+    uint32_t h8;
+    uint64_t v0;
+    uint64_t v1;
+    uint64_t v2;
+    uint64_t v3;
+    uint64_t v4;
+    uint64_t v5;
+    uint64_t v6;
+    uint64_t v7;
+    uint64_t t0;
+    uint32_t t1;
+    uint32_t t2;
+    uint64_t t3;
+    uint64_t t4;
+    uint64_t t5;
+    uint64_t t6;
+    uint32_t r7;
+    uint64_t t8;
+    uint32_t r9;
+    *(uint64_t*)(a0) = (uint64_t)BGSSceneActionDialogue_vftable;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int((uint8_t*)&h8, (uint64_t)a0, 0);
+    t0 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
+    if ((t0 != (uint64_t)0)) {
+        t1 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
+        t2 = h8;
+        if ((*(uint64_t*)(((uint8_t*)(uint8_t*)t0 + (((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0)) {
+            v0 = 0;
+            v1 = (t0 + ((((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * (uint64_t)8));
+            t3 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTerminator;
+            do {
+                t4 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
+                if ((*(uint64_t*)((uint8_t*)(uint8_t*)v1) == (uint64_t)a0)) {
+                    t5 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
+                    if ((t5 == t3)) {
+                        if ((v0 != (uint64_t)0)) {
+                            *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = t3;
+                            v2 = v0;
+                        } else {
+                            v2 = (uint64_t)0;
+                        }
+                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                    } else {
+                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        ((void (*)(uint64_t, uint32_t, uint64_t, uint32_t))imp_memcpy_s)(v1, 0x18, t5, 0x18);
+                        *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x10) = (uint64_t)0;
+                    }
+                    BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree = (BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree + 1);
+                    t6 = *(uint64_t*)(a0 + 0x68);
+                    if ((t6 != (uint64_t)0)) {
+                        r7 = BSInputEnableLayer_DecRef((uint8_t*)t6);
+                        if ((r7 == 0)) {
+                            if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+                                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
+                            }
+                            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t6, false);
+                        }
+                        v3 = t6;
+                    } else {
+                        v3 = (uint64_t)0;
+                    }
+                    if ((*(uint64_t*)(a0 + 0x30) != (uint64_t)0)) {
+                        BSTArrayHeapAllocator_Deallocate((a0 + 0x30));
+                        *(uint32_t*)(a0 + 0x40) = 0;
+                    }
+                    BSTArrayBase_dtor((a0 + 0x40));
+                    BSTArrayHeapAllocator_dtor((a0 + 0x30));
+                    *(uint64_t*)(a0) = (uint64_t)BGSSceneAction_vftable;
+                    return;
+                }
+                v0 = v1;
+                v1 = t4;
+            } while ((v1 != t3));
+            v4 = v0;
+            v5 = t3;
+        } else {
+            v4 = (((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2));
+            v5 = t0;
+        }
+        v6 = v5;
+    } else {
+        v6 = (uint64_t)0;
+    }
+    t8 = *(uint64_t*)(a0 + 0x68);
+    if ((t8 != (uint64_t)0)) {
+        r9 = BSInputEnableLayer_DecRef((uint8_t*)t8);
+        if ((r9 == 0)) {
+            if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t8, false);
+        }
+        v7 = t8;
+    } else {
+        v7 = (uint64_t)0;
+    }
+    if ((*(uint64_t*)(a0 + 0x30) != (uint64_t)0)) {
+        BSTArrayHeapAllocator_Deallocate((a0 + 0x30));
+        *(uint32_t*)(a0 + 0x40) = 0;
+    }
+    BSTArrayBase_dtor((a0 + 0x40));
+    BSTArrayHeapAllocator_dtor((a0 + 0x30));
+    *(uint64_t*)(a0) = (uint64_t)BGSSceneAction_vftable;
+}
+}   // namespace ns_BGSSceneActionDialogue_dtor
+
+// @f4 0x140597fc0
+namespace ns_BGSSceneActionNPCResponseDialogue_dtor {
+extern "C" void* BGSSceneAction_vftable[];
+extern "C" void BSTArrayBase_dtor(void* p);
+extern "C" void BSTArrayHeapAllocator_dtor(void* p);
+
+struct _140597fc0_Arr {
+    BSTArrayHeapAllocator alloc;
+    BSTArrayBase base;
+    uint32_t pad14;
+
+    void Clear() {
+        if (alloc.data) {
+            alloc.Deallocate();
+            base.size = 0;
+        }
+    }
+};
+
+struct _140597fc0_ExtraObj {
+    void* vtbl;
+    uint64_t pad08[12];
+    _140597fc0_Arr arr;
+
+    // Releases array storage and restores the base vtable.
+    // src: reasoned name
+    ~_140597fc0_ExtraObj();
+};
+
+_140597fc0_ExtraObj::~_140597fc0_ExtraObj() {
+    arr.Clear();
+    BSTArrayBase_dtor(&arr.base);
+    BSTArrayHeapAllocator_dtor(&arr.alloc);
+    vtbl = BGSSceneAction_vftable;
+}
+}   // namespace ns_BGSSceneActionNPCResponseDialogue_dtor
+
+// @f4 0x140598010
+namespace ns_BGSSceneActionPackage_dtor {
+extern "C" void* BGSSceneAction_vftable[];
+extern "C" void BSTArrayBase_dtor(void* p);
+extern "C" void BSTArrayHeapAllocator_dtor(void* p);
+
+struct _140598010_Arr {
+    BSTArrayHeapAllocator alloc;
+    BSTArrayBase base;
+    uint32_t pad14;
+
+    void Clear() {
+        if (alloc.data) {
+            alloc.Deallocate();
+            base.size = 0;
+        }
+    }
+};
+
+struct _140598010_ExtraObj {
+    void* vtbl;
+    uint64_t pad08[4];
+    _140598010_Arr arr;
+
+    // Releases array storage and restores the base vtable.
+    // src: reasoned name
+    ~_140598010_ExtraObj();
+};
+
+_140598010_ExtraObj::~_140598010_ExtraObj() {
+    arr.Clear();
+    BSTArrayBase_dtor(&arr.base);
+    BSTArrayHeapAllocator_dtor(&arr.alloc);
+    vtbl = BGSSceneAction_vftable;
+}
+}   // namespace ns_BGSSceneActionPackage_dtor
+
+// @f4 0x140598080
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction {
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+struct LinkedObject
+{
+    void* dispatchTable;
+    void* owner;
+    void* link;
+
+    LinkedObject* BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction(uint32_t deleteFlags);
+};
+
+LinkedObject* LinkedObject::BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction(uint32_t deleteFlags)
+{
+    link = 0;
+    if (deleteFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSceneAction
+
+// @f4 0x1405980d0
+namespace ns_BGSSceneActionDialogue_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void BGSSceneActionDialogue_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* BGSSceneActionDialogue_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    BGSSceneActionDialogue_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BGSSceneActionDialogue_scalar_deleting_dtor
+
+// @f4 0x140598130
+namespace ns_BGSSceneActionNPCResponseDialogue_scalar_deleting_dtor {
+// Unnamed engine helpers called by this routine.
+extern "C" void BSTArrayBase_dtor(void*);
+extern "C" void BSTArrayHeapAllocator_dtor(void*);
+extern "C" void MemoryManager_UpdateInitState(void*, void*);
+extern "C" void MemoryManager_Deallocate(void*, void*, int);
+
+// Engine globals: the base-class vtable and the scene-action registration lists.
+extern "C" {
+extern void* BGSSceneAction_vftable;   // src: RTTI, BGSSceneAction vtable
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+}
+
+struct BGSSceneActionNPCResponseDialogue {
+    void* vtable;                       // +0x00
+    uint8_t reserved[0x60];             // +0x08
+    BSTArrayHeapAllocator items;        // +0x68
+    uint32_t count;                     // +0x78
+};
+
+void* BGSSceneActionNPCResponseDialogue_scalar_deleting_dtor(BGSSceneActionNPCResponseDialogue* self, uint32_t flags) {
+    if (self->items.data) {
+        self->items.Deallocate();
+        self->count = 0;
+    }
+    BSTArrayBase_dtor(&self->count);
+    BSTArrayHeapAllocator_dtor(&self->items);
+    self->vtable = &BGSSceneAction_vftable;
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+    }
+    return self;
+}
+}   // namespace ns_BGSSceneActionNPCResponseDialogue_scalar_deleting_dtor
+
+// @f4 0x1405981c0
+namespace ns_BGSSceneActionPackage_scalar_deleting_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x20];
+    void* m28; // +0x28
+    uint8_t pad30[0x8];
+    int m38; // +0x38
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char BGSSceneAction_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* BSTArrayBase_dtor(void*);
+void* BSTArrayHeapAllocator_Deallocate(void*, int);
+void* BSTArrayHeapAllocator_dtor(void*);
+
+Object* BGSSceneActionPackage_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    if (apArg1->m28 != 0)
+    {
+        BSTArrayHeapAllocator_Deallocate(&apArg1->m28, apArg2);
+        apArg1->m38 = 0;
+    }
+    BSTArrayBase_dtor(&apArg1->m38);
+    BSTArrayHeapAllocator_dtor(&apArg1->m28);
+    apArg1->m0 = BGSSceneAction_vftable;
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BGSSceneActionPackage_scalar_deleting_dtor
+
+// @f4 0x140598250
+namespace ns_BGSSceneActionRadio_scalar_deleting_dtor {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char BGSSceneAction_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* BGSSceneActionRadio_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &BGSSceneAction_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_BGSSceneActionRadio_scalar_deleting_dtor
+
+// @f4 0x1405982d0
+namespace ns_BSTHashMapBase_Remove_BGSSceneActionDialogue {
+struct UnkTable_1405982d0
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* unk20;
+};
+
+struct UnkOwner_1405982d0
+{
+    uint64_t unk00;
+    UnkTable_1405982d0 table;
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(UnkTable_1405982d0* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+
+void BSTHashMapBase_Remove_BGSSceneActionDialogue(UnkOwner_1405982d0* owner, uint64_t* key)
+{
+    UnkTable_1405982d0* table = &owner->table;
+    uint32_t hash;
+    bool result;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(table, table->unk20, hash, key, &result);
+}
+}   // namespace ns_BSTHashMapBase_Remove_BGSSceneActionDialogue
+
+// @f4 0x140598320
+namespace ns_BSTScatterTableKernel_Remove_BGSSceneAction {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(void* self, void* a, void* b, void* c, void* scratch);
+
+uintptr_t BSTScatterTableKernel_Remove_BGSSceneAction(void* self, void* a, void* b, void* c)
+{
+    uintptr_t scratch[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(self, a, b, c, scratch);
+}
+}   // namespace ns_BSTScatterTableKernel_Remove_BGSSceneAction
+
+// @f4 0x140598340
+namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue {
+struct HashMap_140598340
+{
+	uint64_t unk00;  // 00
+	uint64_t unk08;  // 08
+	uint64_t unk10;  // 10
+	uint64_t unk18;  // 18
+	void* entries;   // 20
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(HashMap_140598340* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+
+bool BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue(HashMap_140598340* a_map, void** a_key)
+{
+	uint32_t hash;
+	bool result;
+	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BGSSceneAction(a_map, a_map->entries, hash, a_key, &result);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue
+
+// @f4 0x1429d4eb0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction
+
+// @f4 0x1429d4ec0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2
+
+// @f4 0x1429d4ed0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction {
+extern unsigned char EmptyIdentifierSC_BGSSceneAction[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSSceneAction, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction
+
+// @f4 0x142b6de40
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction
+
+// @f4 0x142b6de50
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneAction_2

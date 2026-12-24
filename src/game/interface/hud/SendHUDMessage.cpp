@@ -1,0 +1,3036 @@
+// Functions of game/interface/hud/SendHUDMessage in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include <string.h>
+#include "NiPoint3.h"
+
+// @f4 0x140ae1ff0
+namespace ns_SendHUDMessage_PushHudMode {
+// src: reasoned name. The global the request goes to.
+struct HandleQueueGlobal;
+extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
+
+// src: reasoned name. A 64-bit handle.
+struct QueuedHandle {
+    uint64_t value;  // 00
+};
+
+const QueuedHandle* HUDMode_QInvalid();  // the empty handle
+void GenerateHUDMessage_BSFixedString_bool_BSFixedString(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
+
+// src: reasoned name (one instance of a template). Queues an add request for the handle unless it is empty.
+void SendHUDMessage_PushHudMode(QueuedHandle* handle)
+{
+    if (handle->value != HUDMode_QInvalid()->value) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, true, handle);
+    }
+}
+}   // namespace ns_SendHUDMessage_PushHudMode
+
+// @f4 0x140ae2030
+namespace ns_SendHUDMessage_PopHudMode {
+// src: reasoned name. The global the request goes to.
+struct HandleQueueGlobal;
+extern HandleQueueGlobal HUDCRC32_HDT_SET_MODE;  // the queue
+
+// src: reasoned name. A 64-bit handle.
+struct QueuedHandle {
+    uint64_t value;  // 00
+};
+
+const QueuedHandle* HUDMode_QInvalid();  // the empty handle
+void GenerateHUDMessage_BSFixedString_bool_BSFixedString(HandleQueueGlobal* queue, bool add, QueuedHandle* handle);  // queues the request
+
+// src: reasoned name (one instance of a template). Queues a remove request for the handle unless it is empty.
+void SendHUDMessage_PopHudMode(QueuedHandle* handle)
+{
+    if (handle->value != HUDMode_QInvalid()->value) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, false, handle);
+    }
+}
+}   // namespace ns_SendHUDMessage_PopHudMode
+
+// @f4 0x140ae2070
+namespace ns_SendHUDMessage_SetHUDMode {
+extern "C" void* HUDMode_QInvalid();
+extern "C" void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* a, uint8_t b, void* c);
+extern "C" char HUDCRC32_HDT_SET_MODE;
+
+extern "C" void SendHUDMessage_SetHUDMode(void* self, uint8_t flag)
+{
+    void* p = HUDMode_QInvalid();
+    void* v = *reinterpret_cast<void**>(p);
+    if (*reinterpret_cast<void**>(self) != v) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, flag, self);
+    }
+}
+}   // namespace ns_SendHUDMessage_SetHUDMode
+
+// @f4 0x140ae20c0
+namespace ns_SendHUDMessage_OnPlayerReloaded {
+class PlayerWeaponReloadEvent
+{
+public:
+    PlayerWeaponReloadEvent(bool abStarted, bool abSuccess) throw() : bStarted(abStarted), bSuccess(abSuccess) {}
+
+    bool bStarted;
+    bool bSuccess;
+};
+
+template <class Event>
+class BSTEventSource
+{
+public:
+    void Notify(const Event& arEvent);
+};
+
+class BSTGlobalEvent
+{
+public:
+    template <class Event>
+    class EventSource
+    {
+    public:
+        EventSource(void* owner) throw();
+        static void* operator new(size_t, void* p) throw() { return p; }
+
+        char pad[0x10];
+        BSTEventSource<Event> source;       // 0x10
+    };
+};
+
+typedef BSTGlobalEvent::EventSource<PlayerWeaponReloadEvent> ReloadSource;
+
+extern ReloadSource* BSTSingletonSDMBase_pinstanceS_137;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_38[];
+extern char* BSTSingletonSDMBase_pinstanceS_8;
+
+namespace SendHUDMessage
+{
+    void OnPlayerReloaded();
+}
+
+// src: PC_PDB_2019 0x140ae20c0
+void SendHUDMessage::OnPlayerReloaded()
+{
+    PlayerWeaponReloadEvent kEvent(true, true);
+    ReloadSource* reg = BSTSingletonSDMBase_pinstanceS_137;
+    if (!reg)
+    {
+        reg = new (BSTSingletonSDMOpStaticBuffer_cBuffer_38) ReloadSource(BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+        BSTSingletonSDMBase_pinstanceS_137 = reg;
+    }
+    reg->source.Notify(kEvent);
+}
+}   // namespace ns_SendHUDMessage_OnPlayerReloaded
+
+// @f4 0x140ae2110
+namespace ns_SendHUDMessage_OnPlayerSetWeaponState {
+extern "C" void* pPlayer_2;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_141;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_42;
+extern "C" void* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(void* a, void* b);
+extern "C" void BSTEventSource_PlayerSetWeaponStateEvent_Notify(void* a, void* b);
+
+struct Cls {
+    uint8_t unk00[0x134];
+    uint32_t f134;
+};
+
+extern "C" void SendHUDMessage_OnPlayerSetWeaponState()
+{
+    Cls* p = static_cast<Cls*>(pPlayer_2);
+    uint32_t v = (p->f134 >> 1) & 7;
+    void* q = BSTSingletonSDMBase_pinstanceS_141;
+    struct {
+        uint32_t value;
+        uint8_t flag;
+    } local;
+    local.flag = 1;
+    local.value = v;
+    if (q == nullptr) {
+        q = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_42, (uint8_t*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+        BSTSingletonSDMBase_pinstanceS_141 = q;
+    }
+    BSTEventSource_PlayerSetWeaponStateEvent_Notify((uint8_t*)q + 0x10, &local);
+}
+}   // namespace ns_SendHUDMessage_OnPlayerSetWeaponState
+
+// @f4 0x140ae2180
+namespace ns_SendHUDMessage_AutoVanityMode {
+extern uint8_t HUDCRC32_HDT_SET_MODE[];
+
+void** HUDMode_QAutoVanity(); // current
+void** HUDMode_QInvalid(); // previous
+void   GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* manager, bool flag, void** current);
+
+// Notifies the manager when the current value changed.
+void SendHUDMessage_AutoVanityMode(bool flag)
+{
+    void** current = HUDMode_QAutoVanity();
+    if (*current != *HUDMode_QInvalid())
+    {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(HUDCRC32_HDT_SET_MODE, flag, current);
+    }
+}
+}   // namespace ns_SendHUDMessage_AutoVanityMode
+
+// @f4 0x140ae21d0
+namespace ns_SendHUDMessage_SendFlashMeterMessage {
+// src: reasoned name. The global the request goes to.
+struct RequestQueueGlobal;
+extern RequestQueueGlobal HUDCRC32_HDT_FLASH_METER;  // the queue
+
+// src: reasoned name. An object with a 32-bit id at +0x14.
+struct IdHolder14 {
+    char unk00[0x14];
+    uint32_t id;  // 14
+};
+
+void GenerateHUDMessage_BSFixedString_bool_char_u_int(RequestQueueGlobal* queue, bool add, void* extra, uint32_t id);  // queues the request
+
+// src: reasoned name (a forwarder). Queues an add request for the holder's id.
+void SendHUDMessage_SendFlashMeterMessage(IdHolder14* holder)
+{
+    GenerateHUDMessage_BSFixedString_bool_char_u_int(&HUDCRC32_HDT_FLASH_METER, true, 0, holder->id);
+}
+}   // namespace ns_SendHUDMessage_SendFlashMeterMessage
+
+// @f4 0x140ae21f0
+namespace ns_SendHUDMessage_DisplayQuestStarted {
+class BSFixedStringCS
+{
+public:
+    void* data;
+};
+
+class TESQuest;
+class HUDNotificationEvent;
+class BSTGlobalEventEventSourceHUDNotificationEvent;
+class BSTEventSourceHUDNotificationEvent;
+
+extern "C" HUDNotificationEvent* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* event, const BSFixedString& name, TESQuest& quest);
+extern "C" BSTGlobalEventEventSourceHUDNotificationEvent* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTGlobalEventEventSourceHUDNotificationEvent* source, void* owner);
+extern "C" void BSTEventSource_HUDNotificationEvent_Notify(BSTEventSourceHUDNotificationEvent* source, const HUDNotificationEvent* event);
+extern "C" void BSFixedString_dtor(BSFixedString* str);
+extern "C" void BSFixedStringCS_dtor(BSFixedStringCS* str);
+
+extern BSFixedString HUDCRC32_HDT_QUEST_ADDED;
+extern BSTGlobalEventEventSourceHUDNotificationEvent BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+extern void* BSTSingletonSDMBase_pinstanceS_8;
+extern BSTGlobalEventEventSourceHUDNotificationEvent* BSTSingletonSDMBase_pinstanceS_193;
+
+class HUDNotificationEvent
+{
+public:
+    BSFixedString name;
+    BSFixedStringCS text;
+    uint8_t pad18[0x2C];
+    bool valid;
+};
+
+class SendHUDMessage
+{
+public:
+    static void DisplayQuestStarted(TESQuest& arQuest);
+};
+
+// src: PC_PDB_2019 0x140ae21f0
+void SendHUDMessage::DisplayQuestStarted(TESQuest& arQuest)
+{
+    HUDNotificationEvent event;
+    HUDNotificationEvent* result = HUDNotificationEvent_ctor_BSFixedString_TESQuest(&event, HUDCRC32_HDT_QUEST_ADDED, arQuest);
+    if (!result->valid) {
+        BSTGlobalEventEventSourceHUDNotificationEvent* source = BSTSingletonSDMBase_pinstanceS_193;
+        if (!source) {
+            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_193 = source;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<BSTEventSourceHUDNotificationEvent*>(reinterpret_cast<uint8_t*>(source) + 0x10), result);
+    }
+    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&event) + 0x38) = 0;
+    BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(reinterpret_cast<uint8_t*>(&event) + 8));
+    BSFixedString_dtor(&event.name);
+}
+}   // namespace ns_SendHUDMessage_DisplayQuestStarted
+
+// @f4 0x140ae2270
+namespace ns_SendHUDMessage_DisplayQuestFailed {
+extern "C" void* HUDCRC32_HDT_QUEST_FAILED;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+extern "C" void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(void* self, void* a, void* b);
+extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
+extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
+extern "C" void BSFixedStringCS_dtor(void* self);
+extern "C" void BSFixedString_dtor(void* self);
+
+extern "C" void SendHUDMessage_DisplayQuestFailed(void* a)
+{
+    uint8_t buf[0x38];
+    void* r = HUDNotificationEvent_ctor_BSFixedString_TESQuest(buf, &HUDCRC32_HDT_QUEST_FAILED, a);
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+        void* p = BSTSingletonSDMBase_pinstanceS_193;
+        if (p == nullptr) {
+            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_193 = p;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(p) + 0x10, r);
+    }
+    buf[0x38] = 0;
+    BSFixedStringCS_dtor(buf + 8);
+    BSFixedString_dtor(buf);
+}
+}   // namespace ns_SendHUDMessage_DisplayQuestFailed
+
+// @f4 0x140ae22f0
+namespace ns_SendHUDMessage_DisplayQuestComplete {
+// The event record built on the stack by the constructor below (0x40 bytes).
+// src: reasoned name
+struct TempEvent {
+    void* m_name;       // +0x00  interned string
+    void* m_owner;      // +0x08  reference-counted string
+    void* m_arg;        // +0x10
+    void* m_field18;    // +0x18
+    void* m_field20;    // +0x20
+    uint32_t m_data[4]; // +0x28
+    uint8_t m_enabled;  // +0x38
+    uint8_t m_pad39[3];
+    uint8_t m_ready;    // +0x3c
+};
+
+// Builds the event record at `self` and returns it.  src: reasoned name
+extern "C" void* HUDNotificationEvent_ctor_TESQuest_XPChangeData(void* self, void* a, const void* b);
+
+// Lazily builds the global event source.  src: reasoned name
+extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* storage, void* manager);
+
+// Adds the event to the source's pending list.  src: reasoned name
+extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* list, void* event);
+
+// Destroys a reference-counted string.  src: reasoned name
+extern "C" void BSFixedStringCS_dtor(void* string);
+
+// Destroys an interned string.  src: reasoned name
+extern "C" void BSFixedString_dtor(void* string);
+
+// Cached global event source.  src: reasoned name
+extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
+// Static storage of the global event source.  src: reasoned name
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92[];
+// The engine's event manager.  src: reasoned name
+extern "C" char* BSTSingletonSDMBase_pinstanceS_8;
+
+// Builds the event record and queues it on the global source unless the record
+// says it is not ready.  src: reasoned name
+void QueueEvent(void* a, const void* b)
+{
+    TempEvent event;
+    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_TESQuest_XPChangeData(&event, a, b);
+
+    if (!ev->m_ready) {
+        void* source = BSTSingletonSDMBase_pinstanceS_193;
+        if (source == NULL) {
+            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_92, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+            BSTSingletonSDMBase_pinstanceS_193 = source;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify((char*)source + 0x10, ev);
+    }
+
+    event.m_enabled = 0;
+    BSFixedStringCS_dtor(&event.m_owner);
+    BSFixedString_dtor(&event);
+}
+}   // namespace ns_SendHUDMessage_DisplayQuestComplete
+
+// @f4 0x140ae2370
+namespace ns_SendHUDMessage_DisplayObjectiveStarted {
+extern "C" void* HUDCRC32_HDT_OBJECTIVE_ADDED;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+extern "C" void* HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(void* self, void* a, void* b);
+extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
+extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
+extern "C" void BSFixedStringCS_dtor(void* self);
+extern "C" void BSFixedString_dtor(void* self);
+
+extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
+{
+    uint8_t buf[0x38];
+    void* r = HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, a);
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+        void* p = BSTSingletonSDMBase_pinstanceS_193;
+        if (p == nullptr) {
+            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_193 = p;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(p) + 0x10, r);
+    }
+    buf[0x38] = 0;
+    BSFixedStringCS_dtor(buf + 8);
+    BSFixedString_dtor(buf);
+}
+}   // namespace ns_SendHUDMessage_DisplayObjectiveStarted
+
+// @f4 0x140ae23f0
+namespace ns_SendHUDMessage_DisplayObjectiveFailed {
+extern "C" void* HUDCRC32_HDT_OBJECTIVE_FAILED;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+extern "C" void* HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(void* self, void* a, void* b);
+extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a);
+extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a);
+extern "C" void BSFixedStringCS_dtor(void* self);
+extern "C" void BSFixedString_dtor(void* self);
+
+extern "C" void SendHUDMessage_DisplayObjectiveFailed(void* a)
+{
+    uint8_t buf[0x38];
+    void* r = HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, a);
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+        void* p = BSTSingletonSDMBase_pinstanceS_193;
+        if (p == nullptr) {
+            p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_193 = p;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(p) + 0x10, r);
+    }
+    buf[0x38] = 0;
+    BSFixedStringCS_dtor(buf + 8);
+    BSFixedString_dtor(buf);
+}
+}   // namespace ns_SendHUDMessage_DisplayObjectiveFailed
+
+// @f4 0x140ae2470
+namespace ns_SendHUDMessage_DisplayObjectiveComplete {
+// The event record built on the stack by the constructor below (0x40 bytes).
+// src: reasoned name
+struct TempEvent {
+    void* m_name;       // +0x00  interned string
+    void* m_owner;      // +0x08  reference-counted string
+    void* m_arg;        // +0x10
+    void* m_field18;    // +0x18
+    void* m_field20;    // +0x20
+    uint32_t m_data[4]; // +0x28
+    uint8_t m_enabled;  // +0x38
+    uint8_t m_pad39[3];
+    uint8_t m_ready;    // +0x3c
+};
+
+// The global event source that receives built events.  src: reasoned name
+struct EventSource {
+    uint8_t m_pad00[0x10];      // +0x00
+    void* m_pPendingList;       // +0x10
+};
+
+// Builds the event record at `self` and returns it.  src: reasoned name
+extern "C" void* HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(void* self, const void* a, void* b);
+
+// Lazily builds the global event source.  src: reasoned name
+extern "C" EventSource* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* storage, void* manager);
+
+// Adds the event to the source's pending list.  src: reasoned name
+extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* list, void* event);
+
+// Destroys a reference-counted string.  src: reasoned name
+extern "C" void BSFixedStringCS_dtor(void* string);
+
+// Destroys an interned string.  src: reasoned name
+extern "C" void BSFixedString_dtor(void* string);
+
+// Cached global event source.  src: reasoned name
+extern "C" EventSource* BSTSingletonSDMBase_pinstanceS_193;
+// Static storage of the global event source.  src: reasoned name
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_92[];
+// The engine's event manager.  src: reasoned name
+extern "C" char* BSTSingletonSDMBase_pinstanceS_8;
+// Name of the event this helper queues.  src: reasoned name
+extern "C" char HUDCRC32_HDT_OBJECTIVE_COMPLETED[];
+
+// Builds the event record and queues it on the global source unless the record
+// says it is not ready.  src: reasoned name
+void SendHUDMessage_DisplayObjectiveComplete(void* self)
+{
+    TempEvent event;
+    TempEvent* ev = (TempEvent*)HUDNotificationEvent_ctor_BSFixedString_BGSQuestObjective(&event, HUDCRC32_HDT_OBJECTIVE_COMPLETED, self);
+
+    if (!ev->m_ready) {
+        EventSource* source = BSTSingletonSDMBase_pinstanceS_193;
+        if (source == NULL) {
+            source = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_92, BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+            BSTSingletonSDMBase_pinstanceS_193 = source;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify(&source->m_pPendingList, ev);
+    }
+
+    event.m_enabled = 0;
+    BSFixedStringCS_dtor(&event.m_owner);
+    BSFixedString_dtor(&event);
+}
+}   // namespace ns_SendHUDMessage_DisplayObjectiveComplete
+
+// @f4 0x140ae24f0
+namespace ns_SendHUDMessage_ShowDiscoveryNotification {
+extern "C" void* HUDNotificationEvent_ctor_MapMarkerData_XPChangeData(void* out, void* a2, void* a3);
+extern "C" void* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* self, void* a2);
+extern "C" void BSTEventSource_HUDNotificationEvent_Notify(void* self, void* a2);
+extern "C" void BSFixedStringCS_dtor(void* self);
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_193;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+
+extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* a1, void* a2)
+{
+    uint8_t buf[0x40];
+    void* result = HUDNotificationEvent_ctor_MapMarkerData_XPChangeData(buf, a1, a2);
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x3C) == 0) {
+        void* global = BSTSingletonSDMBase_pinstanceS_193;
+        if (global == nullptr) {
+            global = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
+            BSTSingletonSDMBase_pinstanceS_193 = global;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(global) + 0x10, result);
+    }
+    reinterpret_cast<uint8_t*>(buf)[0x38] = 0;
+    BSFixedStringCS_dtor(buf + 8);
+    BSFixedString_dtor(buf);
+}
+}   // namespace ns_SendHUDMessage_ShowDiscoveryNotification
+
+// @f4 0x140ae2570
+namespace ns_SendHUDMessage_SetInsideMemoryHUDMode {
+struct HUDMode;
+HUDMode* HUDMode_QInsideMemory();
+HUDMode* HUDMode_QInvalid();
+void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* aGlobal, bool aInsideMemory, HUDMode* aMode);
+
+extern unsigned char HUDCRC32_HDT_SET_MODE;
+
+struct HUDFlags {
+    bool insideMemory : 1;
+};
+struct HUDState {
+    char unk000[0xdfc];
+    HUDFlags flags;
+    void SetInsideMemory(bool a) { flags.insideMemory = a; }
+};
+extern HUDState* pPlayer_2;
+
+namespace SendHUDMessage {
+// src: PC_PDB_2019 0x140ae2570
+void SetInsideMemoryHUDMode(bool aInsideMemory)
+{
+    pPlayer_2->SetInsideMemory(aInsideMemory);
+    HUDMode* mode = HUDMode_QInsideMemory();
+    HUDMode* invalid = HUDMode_QInvalid();
+    if (*reinterpret_cast<void* const*>(mode) != *reinterpret_cast<void* const*>(invalid)) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, aInsideMemory, mode);
+    }
+}
+}
+}   // namespace ns_SendHUDMessage_SetInsideMemoryHUDMode
+
+// @f4 0x140ae25d0
+namespace ns_SendHUDMessage_SetCharGenHUDMode {
+extern "C" void* nsHUDModes_GetCharGenHUDMode(int index);
+extern "C" void* HUDMode_QInvalid();
+extern "C" void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* a, bool b, void* c);
+extern "C" void* pPlayer_2;
+extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
+
+extern "C" void SendHUDMessage_SetCharGenHUDMode(int index)
+{
+    uint8_t* base = static_cast<uint8_t*>(pPlayer_2);
+    *reinterpret_cast<int*>(base + 0xdf8) = index;
+
+    void* p1 = nsHUDModes_GetCharGenHUDMode(1);
+    void* q1 = HUDMode_QInvalid();
+    if (*reinterpret_cast<void**>(p1) != *reinterpret_cast<void**>(q1)) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, index == 1, p1);
+    }
+
+    void* p2 = nsHUDModes_GetCharGenHUDMode(2);
+    void* q2 = HUDMode_QInvalid();
+    if (*reinterpret_cast<void**>(p2) != *reinterpret_cast<void**>(q2)) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, index == 2, p2);
+    }
+
+    void* p3 = nsHUDModes_GetCharGenHUDMode(3);
+    void* q3 = HUDMode_QInvalid();
+    if (*reinterpret_cast<void**>(p3) != *reinterpret_cast<void**>(q3)) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, index == 3, p3);
+    }
+}
+}   // namespace ns_SendHUDMessage_SetCharGenHUDMode
+
+// @f4 0x140ae2690
+namespace ns_SendHUDMessage_SetPowerArmorMode {
+extern "C" void* HUDMode_QPowerArmor();
+extern "C" void* HUDMode_QInvalid();
+extern "C" void GenerateHUDMessage_BSFixedString_bool_BSFixedString(void* a, uint8_t b, void* c);
+extern "C" void* HUDCRC32_HDT_SET_MODE;
+
+extern "C" void SendHUDMessage_SetPowerArmorMode(uint8_t flag)
+{
+    void* rbx = HUDMode_QPowerArmor();
+    void* rax = HUDMode_QInvalid();
+    void* rdx = *reinterpret_cast<void**>(rax);
+    if (*reinterpret_cast<void**>(rbx) != rdx) {
+        GenerateHUDMessage_BSFixedString_bool_BSFixedString(&HUDCRC32_HDT_SET_MODE, flag, rbx);
+    }
+}
+}   // namespace ns_SendHUDMessage_SetPowerArmorMode
+
+// @f4 0x140ae26e0
+namespace ns_SendHUDMessage_ClearMessages {
+struct OwnerData {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+struct ManagedObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+struct FlagState {
+    bool flag;
+};
+
+extern ManagedObject* BSTSingletonSDMBase_pinstanceS_159;
+extern OwnerData* BSTSingletonSDMBase_pinstanceS_8;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_59;
+
+ManagedObject* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(const void* context, const void* data);
+void BSTEventSource_ClearHUDMessagesEvent_Notify(const void* object, bool* flag);
+
+void SendHUDMessage_ClearMessages()
+{
+    FlagState state = {};
+
+    ManagedObject* object = BSTSingletonSDMBase_pinstanceS_159;
+    if (!object)
+    {
+        object = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_59, &BSTSingletonSDMBase_pinstanceS_8->unk10);
+        BSTSingletonSDMBase_pinstanceS_159 = object;
+    }
+
+    BSTEventSource_ClearHUDMessagesEvent_Notify(&object->unk10, &state.flag);
+}
+}   // namespace ns_SendHUDMessage_ClearMessages
+
+// @f4 0x140ae2730
+namespace ns_SendHUDMessage_UpdateHUDOpacity {
+extern unsigned char HUDCRC32_HDT_UPDATE_HUD_OPACITY[];
+void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+
+void SendHUDMessage_UpdateHUDOpacity()
+{
+    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_UPDATE_HUD_OPACITY, 0, 0, 0);
+}
+}   // namespace ns_SendHUDMessage_UpdateHUDOpacity
+
+// @f4 0x140ae2750
+namespace ns_HUDMenuUtils_InitializeMarkerDistances {
+extern int iMapMarkerFadeStartDistance_uValue_str;
+extern int iMapMarkerFullAlphaDistance_uValue_str;
+extern float HUDMarkerData_fMarkerRevealDistSqr;
+extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
+
+void HUDMenuUtils_InitializeMarkerDistances()
+{
+    int a = iMapMarkerFadeStartDistance_uValue_str;
+    a = a * a;
+    HUDMarkerData_fMarkerRevealDistSqr = (float)a;
+    int b = iMapMarkerFullAlphaDistance_uValue_str;
+    b = b * b;
+    HUDMarkerData_fMarkerFullAlphaDistanceSqr = (float)b;
+}
+}   // namespace ns_HUDMenuUtils_InitializeMarkerDistances
+
+// @f4 0x140ae2790
+namespace ns_HUDMenuUtils_CacheWorldToScreenMatrix {
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
+
+extern BSSpinLock HUDMenuUtils_slHUDCameraLock;
+extern char HUDMenuUtils_CameraWorldToCam[0x40];
+extern uint8_t HUDMenuUtils_bHaveCameraData;
+extern uint32_t HUDMenuUtils_CameraPort;
+extern uint32_t HUDMenuUtils_CameraPort_m_right;
+extern uint32_t HUDMenuUtils_CameraPort_m_top;
+extern uint32_t HUDMenuUtils_CameraPort_m_bottom;
+
+struct S_140ae2790 {
+    uint64_t m_o00, m_o08, m_o10, m_o18, m_o20, m_o28, m_o30, m_o38;
+    uint64_t m_o40, m_o48, m_o50, m_o58, m_o60, m_o68, m_o70, m_o78;
+    uint64_t m_o80, m_o88, m_o90, m_o98, m_oa0, m_oa8, m_ob0, m_ob8;
+    uint64_t m_oc0, m_oc8, m_od0, m_od8, m_oe0, m_oe8, m_of0, m_of8;
+    uint64_t m_o100, m_o108, m_o110, m_o118;
+    char m_o120[0x40];
+    uint64_t m_o160, m_o168, m_o170, m_o178;
+    uint32_t m_o180;
+    uint32_t m_o184;
+    uint32_t m_o188;
+    uint32_t m_o18c;
+    uint32_t m_o190;
+};
+
+void HUDMenuUtils_CacheWorldToScreenMatrix(S_140ae2790* a1) {
+    if (!a1) {
+        return;
+    }
+    HUDMenuUtils_slHUDCameraLock.Lock(0);
+    memcpy_s(HUDMenuUtils_CameraWorldToCam, 0x40, a1->m_o120, 0x40);
+    HUDMenuUtils_CameraPort = a1->m_o184;
+    HUDMenuUtils_CameraPort_m_right = a1->m_o188;
+    HUDMenuUtils_CameraPort_m_top = a1->m_o18c;
+    HUDMenuUtils_CameraPort_m_bottom = a1->m_o190;
+    HUDMenuUtils_bHaveCameraData = 1;
+    HUDMenuUtils_slHUDCameraLock.Unlock();
+}
+}   // namespace ns_HUDMenuUtils_CacheWorldToScreenMatrix
+
+// @f4 0x140ae2840
+namespace ns_HUDMenuUtils_WorldPtToScreenPt3 {
+extern uint8_t HUDMenuUtils_bHaveCameraData;
+extern BSSpinLock HUDMenuUtils_slHUDCameraLock;
+extern uint8_t HUDMenuUtils_CameraWorldToCam;
+extern uint8_t HUDMenuUtils_CameraPort;
+extern float real_3727c5ac;
+
+void NiCamera_WorldPtToScreenPt3_float_4_NiRect_float_NiPoint3_float_float_float_float(void* arg1, void* arg2, void* arg3, float* arg4, float* arg5, float* arg6, float arg7);
+
+void HUDMenuUtils_WorldPtToScreenPt3(void* arg1, float* arg2)
+{
+    if (HUDMenuUtils_bHaveCameraData)
+    {
+        HUDMenuUtils_slHUDCameraLock.Lock(nullptr);
+        NiCamera_WorldPtToScreenPt3_float_4_NiRect_float_NiPoint3_float_float_float_float(&HUDMenuUtils_CameraWorldToCam, &HUDMenuUtils_CameraPort, arg1, arg2, arg2 + 1, arg2 + 2, real_3727c5ac);
+        HUDMenuUtils_slHUDCameraLock.Unlock();
+    }
+}
+}   // namespace ns_HUDMenuUtils_WorldPtToScreenPt3
+
+// @f4 0x140ae2900
+namespace ns_lambda_3917b636_operator_call_SendHUDMessage {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_3917b636_operator_call_SendHUDMessage(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_SendHUDMessage
+
+// @f4 0x140ae2950
+namespace ns_lambda_4b841932_operator_call_SendHUDMessage {
+// Control word of a model database entry. // src: PDB 1.10.155
+struct ModelDBEntry
+{
+    char Reserved[0xC];
+    volatile uint32_t Ctrl;
+};
+
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_4;
+
+extern "C" void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* aDatabase, ModelDBEntry* aEntry);
+
+// Force-loads the model entry when its control word is in the pending state.
+// src: PDB 1.10.155 (<lambda_4b8419320259b2f2cc53891aa22d910e>::operator())
+char lambda_4b841932_operator_call_SendHUDMessage(void* aHandle, ModelDBEntry** aEntryPtr)
+{
+    (void)aHandle;
+    ModelDBEntry* entry = *aEntryPtr;
+    unsigned __int64 databasePtr = BSTSingletonSDMBase_pinstanceS_4;
+    uint32_t state = entry->Ctrl & 0x70000000u;
+    state += 0xF0000000u;
+    if ((state & 0xEFFFFFFFu) == 0)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper((void*)(databasePtr + 0x100), entry);
+        (void)entry->Ctrl;
+    }
+    return 1;
+}
+}   // namespace ns_lambda_4b841932_operator_call_SendHUDMessage
+
+// @f4 0x140ae29a0
+namespace ns_nsHUDNotifications_IsQuestNotification {
+struct FixedString {
+    const char* text;
+};
+
+extern FixedString HUDCRC32_HDT_QUEST_ADDED;
+extern FixedString HUDCRC32_HDT_QUEST_COMPLETED;
+extern FixedString HUDCRC32_HDT_QUEST_FAILED;
+
+bool nsHUDNotifications_IsQuestNotification(const FixedString& name)
+{
+    const char* text = name.text;
+    return text == HUDCRC32_HDT_QUEST_ADDED.text ||
+           text == HUDCRC32_HDT_QUEST_COMPLETED.text ||
+           text == HUDCRC32_HDT_QUEST_FAILED.text;
+}
+}   // namespace ns_nsHUDNotifications_IsQuestNotification
+
+// @f4 0x140ae29d0
+namespace ns_nsHUDNotifications_IsObjectiveNotification {
+extern void* HUDCRC32_HDT_OBJECTIVE_ADDED;  // a wanted kind
+extern void* HUDCRC32_HDT_OBJECTIVE_COMPLETED;  // a wanted kind
+extern void* HUDCRC32_HDT_OBJECTIVE_FAILED;  // a wanted kind
+
+// src: reasoned name. Whether the held kind is one of the three wanted kinds.
+bool nsHUDNotifications_IsObjectiveNotification(void* const* kind)
+{
+    void* value = *kind;
+    if (value == HUDCRC32_HDT_OBJECTIVE_ADDED || value == HUDCRC32_HDT_OBJECTIVE_COMPLETED || value == HUDCRC32_HDT_OBJECTIVE_FAILED) {
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_nsHUDNotifications_IsObjectiveNotification
+
+// @f4 0x140ae2a00
+namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification {
+extern void *HUDCRC32_HDT_LOCATION_DISCOVERED;
+
+bool nsHUDNotifications_IsLocationDiscoveredNotification(const void *object) {
+  return *reinterpret_cast<void *const *>(object) == HUDCRC32_HDT_LOCATION_DISCOVERED;
+}
+}   // namespace ns_nsHUDNotifications_IsLocationDiscoveredNotification
+
+// @f4 0x140ae2a20
+namespace ns_SendHUDMessage_RefreshMeters {
+extern unsigned char HUDCRC32_HDT_REFRESH_METERS[];
+void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+
+void SendHUDMessage_RefreshMeters()
+{
+    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_REFRESH_METERS, 0, 0, 0);
+}
+}   // namespace ns_SendHUDMessage_RefreshMeters
+
+// @f4 0x140ae2a40
+namespace ns_SendHUDMessage_ShowHitIndicator {
+extern unsigned char HUDCRC32_HDT_SHOW_HIT_MARKER[];
+void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+
+void SendHUDMessage_ShowHitIndicator()
+{
+    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_SHOW_HIT_MARKER, 0, 0, 0);
+}
+}   // namespace ns_SendHUDMessage_ShowHitIndicator
+
+// @f4 0x140ae2a60
+namespace ns_SendHUDMessage_SetForceShowMeter {
+extern unsigned char HUDCRC32_HDT_SET_FORCE_SHOW_METER[];
+void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, void*, int, int);
+
+void SendHUDMessage_SetForceShowMeter(int apArg1, void* apArg2)
+{
+    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_SET_FORCE_SHOW_METER, apArg2, 0, apArg1);
+}
+}   // namespace ns_SendHUDMessage_SetForceShowMeter
+
+// @f4 0x140ae2a80
+namespace ns_SendHUDMessage_ShowStealthMeter {
+extern char HUDCRC32_HDT_SHOW_STEALTH_METER[];
+void GenerateHUDMessage_BSFixedString_bool_char_float(void*, unsigned int, unsigned __int64, float);
+
+void SendHUDMessage_ShowStealthMeter(unsigned __int64 auiArg0, float afArg1, unsigned char auiArg2)
+{
+	GenerateHUDMessage_BSFixedString_bool_char_float(HUDCRC32_HDT_SHOW_STEALTH_METER, (unsigned char)auiArg2, auiArg0, afArg1);
+}
+}   // namespace ns_SendHUDMessage_ShowStealthMeter
+
+// @f4 0x140ae2aa0
+namespace ns_SendHUDMessage_HideStealthMeter {
+extern unsigned char HUDCRC32_HDT_HIDE_STEALTH_METER[];
+void GenerateHUDMessage_BSFixedString_bool_char_u_int(void*, int, int, int);
+
+void SendHUDMessage_HideStealthMeter()
+{
+    GenerateHUDMessage_BSFixedString_bool_char_u_int(HUDCRC32_HDT_HIDE_STEALTH_METER, 0, 0, 0);
+}
+}   // namespace ns_SendHUDMessage_HideStealthMeter
+
+// @f4 0x140ae2ac0
+namespace ns_SendHUDMessage_ShowLocationName {
+class MessageQueue;
+
+extern MessageQueue HUDCRC32_HDT_SHOW_LOCATION;  // the queue
+
+void GenerateHUDMessage_BSFixedString_bool_char_u_int(MessageQueue* queue, bool flag, const char* text, void* extra);  // posts one message
+
+// src: reasoned name. Posts a non-empty text to the queue.
+void SendHUDMessage_ShowLocationName(const char* text)
+{
+    if (text && *text) {
+        GenerateHUDMessage_BSFixedString_bool_char_u_int(&HUDCRC32_HDT_SHOW_LOCATION, true, text, 0);
+    }
+}
+}   // namespace ns_SendHUDMessage_ShowLocationName
+
+// @f4 0x140ae2af0
+namespace ns_SendHUDMessage_ShowRadioMessage {
+extern "C" void* ShowHUDMessageEvent_ctor_char_char_bool_bool_bool(void* self, void* a, uint32_t b, uint8_t c, uint8_t d, uint8_t e);
+extern "C" void* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(void* self, void* a);
+extern "C" void BSTEventSource_ShowHUDMessageEvent_Notify(void* self, void* a);
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_171;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+extern "C" uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_71;
+
+extern "C" void SendHUDMessage_ShowRadioMessage(void* self)
+{
+    uint8_t buf[0x20];
+    void* rbx = ShowHUDMessageEvent_ctor_char_char_bool_bool_bool(buf, self, 0, 1, 0, 1);
+    void* rax = BSTSingletonSDMBase_pinstanceS_171;
+    if (rax == nullptr) {
+        rax = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_71, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_8) + 0x10);
+        BSTSingletonSDMBase_pinstanceS_171 = rax;
+    }
+    BSTEventSource_ShowHUDMessageEvent_Notify(reinterpret_cast<uint8_t*>(rax) + 0x10, rbx);
+    BSFixedString_dtor(buf + 8);
+    BSFixedString_dtor(buf);
+}
+}   // namespace ns_SendHUDMessage_ShowRadioMessage
+
+// @f4 0x140ae2b70
+namespace ns_SendHUDMessage_ShowPerkVaultBoyOnHUD {
+struct BSFixedStringRep {
+    void* pData;
+};
+
+struct HUDPerkVaultBoyData {
+    BSFixedStringRep swfName;
+    void* soundForm;
+    uint8_t pad28;
+    uint8_t pad28_hi;
+    uint8_t pad2A;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_208;
+extern void* BSTSingletonSDMBase_pinstanceS_8;
+extern uint8_t BSTSingletonSDMOpStaticBuffer_cBuffer_107[];
+
+extern "C" void BSFixedString_ctor_void(void* str);
+extern "C" void BSFixedString_dtor(void* str);
+extern "C" void* BSFixedString_operator_assign_BSFixedString(void* str, const void* other);
+extern "C" void* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(void* owner, void* arg);
+extern "C" void BSTEventSource_HUDPerkVaultBoyData_Notify(void* source, const void* data);
+
+struct SendHUDMessage {
+    // src: PC_PDB_2019 0x140ae2b70
+    static void ShowPerkVaultBoyOnHUD(const BSFixedStringRep& arPerkVaultBoySwfName, const void* apSoundForm);
+};
+
+void SendHUDMessage::ShowPerkVaultBoyOnHUD(const BSFixedStringRep& arPerkVaultBoySwfName, const void* apSoundForm)
+{
+    HUDPerkVaultBoyData perkVBData;
+    BSFixedString_ctor_void(&perkVBData.swfName);
+    perkVBData.soundForm = nullptr;
+    perkVBData.pad28 = 0x0; perkVBData.pad28_hi = 0x0;
+    perkVBData.pad2A = 0;
+    BSFixedString_operator_assign_BSFixedString(&perkVBData.swfName, &arPerkVaultBoySwfName);
+    void* source = BSTSingletonSDMBase_pinstanceS_208;
+    perkVBData.soundForm = (void*)apSoundForm;
+    if (source == nullptr) {
+        source = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_107, (uint8_t*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+        BSTSingletonSDMBase_pinstanceS_208 = source;
+    }
+    BSTEventSource_HUDPerkVaultBoyData_Notify((uint8_t*)source + 0x10, &perkVBData);
+    BSFixedString_dtor(&perkVBData.swfName);
+}
+}   // namespace ns_SendHUDMessage_ShowPerkVaultBoyOnHUD
+
+// @f4 0x140ae2cf0
+namespace ns_SendHUDMessage_ShowFatigueWarningOnHUD {
+// The lazily created singleton.  src: reasoned name
+extern "C" void* BSTSingletonSDMBase_pinstanceS_157;
+
+// The creation context.  src: reasoned name
+extern "C" void* BSTSingletonSDMBase_pinstanceS_8;
+
+// The creation lock.  src: reasoned name
+extern "C" char BSTSingletonSDMOpStaticBuffer_cBuffer_57;
+
+// Creates the singleton.  src: reasoned name
+extern "C" void* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(void* a1, void* a2);
+
+// Applies the value.  src: reasoned name
+extern "C" void BSTEventSource_DisplayFatigueWarningEvent_Notify(void* a1, void* a2);
+
+// Applies the value to the singleton.
+// src: reasoned name
+struct Flags
+{
+    unsigned char a;
+    unsigned char b;
+};
+
+void SendHUDMessage_ShowFatigueWarningOnHUD()
+{
+    void* p = BSTSingletonSDMBase_pinstanceS_157;
+    Flags f;
+    f.a = 1;
+    f.b = 1;
+    if (p == NULL)
+    {
+        p = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_57, (char*)BSTSingletonSDMBase_pinstanceS_8 + 0x10);
+        BSTSingletonSDMBase_pinstanceS_157 = p;
+    }
+    BSTEventSource_DisplayFatigueWarningEvent_Notify((char*)p + 0x10, &f);
+}
+}   // namespace ns_SendHUDMessage_ShowFatigueWarningOnHUD
+
+// @f4 0x140ae2d40
+namespace ns_lambda_1ebe2d6e_operator_call {
+// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
+class SlotSixObject {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Slot06();  // slot 6
+};
+
+// src: reasoned name (one instance of a visitor functor template). Calls the object's slot 6 virtual when there
+// is an object, and asks for the next one; the functor itself is unused.
+struct SlotSixVisitor {
+    uint32_t lambda_1ebe2d6e_operator_call(SlotSixObject* object) const;
+};
+
+uint32_t SlotSixVisitor::lambda_1ebe2d6e_operator_call(SlotSixObject* object) const
+{
+    if (object) {
+        object->Slot06();
+    }
+    return 1;
+}
+}   // namespace ns_lambda_1ebe2d6e_operator_call
+
+// @f4 0x140ae2d70
+namespace ns_lambda_1ebe2d6e_helper_func_cdecl {
+// src: reasoned name. An object whose virtual function at slot 6 is the one the walk calls.
+class SlotSixObject {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Slot06();  // slot 6
+};
+
+// src: reasoned name (one instance of a visitor template). Calls the object's slot 6 virtual when there is an
+// object, and asks for the next one.
+uint32_t lambda_1ebe2d6e_helper_func_cdecl(SlotSixObject* object)
+{
+    if (object) {
+        object->Slot06();
+    }
+    return 1;
+}
+}   // namespace ns_lambda_1ebe2d6e_helper_func_cdecl
+
+// @f4 0x140ae3240
+namespace ns_SendNotificationEvent {
+struct Request {
+    char prefix[0x3c];
+    bool disabled;
+};
+
+struct Context {
+    char prefix[0x10];
+    char data;
+};
+
+extern Context* BSTSingletonSDMBase_pinstanceS_8;
+extern Context* BSTSingletonSDMBase_pinstanceS_193;
+extern Context BSTSingletonSDMOpStaticBuffer_cBuffer_92;
+
+Context* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(Context* object, void* context);
+void BSTEventSource_HUDNotificationEvent_Notify(void* state, Request* request);
+
+void SendNotificationEvent(Request* request)
+{
+    if (!request->disabled) {
+        Context* context = BSTSingletonSDMBase_pinstanceS_193;
+        if (!context) {
+            context = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_92, &BSTSingletonSDMBase_pinstanceS_8->data);
+            BSTSingletonSDMBase_pinstanceS_193 = context;
+        }
+        BSTEventSource_HUDNotificationEvent_Notify(&context->data, request);
+    }
+}
+}   // namespace ns_SendNotificationEvent
+
+// @f4 0x140ae32b0
+namespace ns_lambda_33594da9_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_33594da9_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_33594da9_operator_call
+
+// @f4 0x140ae3330
+namespace ns_lambda_7b1e95c9_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_7b1e95c9_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_7b1e95c9_operator_call
+
+// @f4 0x140ae33c0
+namespace ns_lambda_960bdbf7_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_960bdbf7_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_960bdbf7_operator_call
+
+// @f4 0x140ae3410
+namespace ns_lambda_960bdbf7_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_960bdbf7_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_960bdbf7_helper_func_cdecl
+
+// @f4 0x140ae3490
+namespace ns_lambda_ce000c75_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_ce000c75_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_ce000c75_operator_call
+
+// @f4 0x140ae34b0
+namespace ns_lambda_ce000c75_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_ce000c75_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+    return true;
+}
+}   // namespace ns_lambda_ce000c75_helper_func_cdecl
+
+// @f4 0x140ae3610
+namespace ns_UIMessageDataFactory_CreateT_HUDData {
+struct Object;
+
+struct Object
+{
+	unsigned __int64 u0;
+};
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
+unsigned __int64 HUDData_ctor(unsigned __int64);
+
+Object* UIMessageDataFactory_CreateT_HUDData(Object* apThis)
+{
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	if (r1)
+	{
+	unsigned __int64 r2 = HUDData_ctor(r1);
+	apThis->u0 = r2;
+	return apThis;
+	}
+	apThis->u0 = 0;
+	return apThis;
+}
+}   // namespace ns_UIMessageDataFactory_CreateT_HUDData
+
+// @f4 0x140ae3680
+namespace ns_BSTGlobalEvent_Notify_ClearHUDMessagesEvent {
+struct Pool;
+struct Item;
+
+struct Part {
+    char unknown000[1];
+};
+
+// An object whose working part sits at +0x10.  src: reasoned name
+struct Owner {
+    char unknown000[0x10];
+    Part part;
+};
+
+extern Owner* BSTSingletonSDMBase_pinstanceS_159;
+extern Owner* BSTSingletonSDMBase_pinstanceS_8;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_59;
+Owner* BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(Pool* pool, Part* part);
+void BSTEventSource_ClearHUDMessagesEvent_Notify(Part* part, Item* item);
+
+// Creates the global on first use, then hands it the item.
+void BSTGlobalEvent_Notify_ClearHUDMessagesEvent(Item* item)
+{
+    if (!BSTSingletonSDMBase_pinstanceS_159)
+        BSTSingletonSDMBase_pinstanceS_159 = BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_59, &BSTSingletonSDMBase_pinstanceS_8->part);
+    BSTEventSource_ClearHUDMessagesEvent_Notify(&BSTSingletonSDMBase_pinstanceS_159->part, item);
+}
+}   // namespace ns_BSTGlobalEvent_Notify_ClearHUDMessagesEvent
+
+// @f4 0x140ae36d0
+namespace ns_BSTGlobalEvent_Notify_HUDNotificationEvent {
+struct Manager {
+    char pad00[0x10];
+    char items[1];  // 10
+};
+
+struct Source {
+    char pad00[0x10];
+    char data[1];   // 10
+};
+
+// The lazily created manager, the source it is built from, and the creator.
+extern Manager* BSTSingletonSDMBase_pinstanceS_193;
+extern Source* BSTSingletonSDMBase_pinstanceS_8;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_92[];
+Manager* BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(void* storage, void* source);
+void BSTEventSource_HUDNotificationEvent_Notify(void* items, void* item);
+
+// Add `item` to the manager, creating the manager on first use.
+void BSTGlobalEvent_Notify_HUDNotificationEvent(void* item)
+{
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_193;
+    if (manager == NULL)
+    {
+        manager = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_92, BSTSingletonSDMBase_pinstanceS_8->data);
+        BSTSingletonSDMBase_pinstanceS_193 = manager;
+    }
+    BSTEventSource_HUDNotificationEvent_Notify(manager->items, item);
+}
+}   // namespace ns_BSTGlobalEvent_Notify_HUDNotificationEvent
+
+// @f4 0x140ae3720
+namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyData {
+struct Pool;
+struct Item;
+
+struct Part {
+    char unknown000[1];
+};
+
+// An object whose working part sits at +0x10.  src: reasoned name
+struct Owner {
+    char unknown000[0x10];
+    Part part;
+};
+
+extern Owner* BSTSingletonSDMBase_pinstanceS_208;
+extern Owner* BSTSingletonSDMBase_pinstanceS_8;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_107;
+Owner* BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(Pool* pool, Part* part);
+void BSTEventSource_HUDPerkVaultBoyData_Notify(Part* part, Item* item);
+
+// Creates the global on first use, then hands it the item.
+void BSTGlobalEvent_Notify_HUDPerkVaultBoyData(Item* item)
+{
+    if (!BSTSingletonSDMBase_pinstanceS_208)
+        BSTSingletonSDMBase_pinstanceS_208 = BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_107, &BSTSingletonSDMBase_pinstanceS_8->part);
+    BSTEventSource_HUDPerkVaultBoyData_Notify(&BSTSingletonSDMBase_pinstanceS_208->part, item);
+}
+}   // namespace ns_BSTGlobalEvent_Notify_HUDPerkVaultBoyData
+
+// @f4 0x140ae3770
+namespace ns_BSTGlobalEvent_Notify_ShowHUDMessageEvent {
+struct Pool;
+struct Item;
+
+struct Part {
+    char unknown000[1];
+};
+
+// An object whose working part sits at +0x10.  src: reasoned name
+struct Owner {
+    char unknown000[0x10];
+    Part part;
+};
+
+extern Owner* BSTSingletonSDMBase_pinstanceS_171;
+extern Owner* BSTSingletonSDMBase_pinstanceS_8;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_71;
+Owner* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(Pool* pool, Part* part);
+void BSTEventSource_ShowHUDMessageEvent_Notify(Part* part, Item* item);
+
+// Creates the global on first use, then hands it the item.
+void BSTGlobalEvent_Notify_ShowHUDMessageEvent(Item* item)
+{
+    if (!BSTSingletonSDMBase_pinstanceS_171)
+        BSTSingletonSDMBase_pinstanceS_171 = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_71, &BSTSingletonSDMBase_pinstanceS_8->part);
+    BSTEventSource_ShowHUDMessageEvent_Notify(&BSTSingletonSDMBase_pinstanceS_171->part, item);
+}
+}   // namespace ns_BSTGlobalEvent_Notify_ShowHUDMessageEvent
+
+// @f4 0x140ae37c0
+namespace ns_BSTGlobalEvent_Notify_DisplayFatigueWarningEvent {
+struct Manager {
+    char pad00[0x10];
+    char items[1];  // 10
+};
+
+struct Source {
+    char pad00[0x10];
+    char data[1];   // 10
+};
+
+// The lazily created manager, the source it is built from, and the creator.
+extern Manager* BSTSingletonSDMBase_pinstanceS_157;
+extern Source* BSTSingletonSDMBase_pinstanceS_8;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_57[];
+Manager* BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(void* storage, void* source);
+void BSTEventSource_DisplayFatigueWarningEvent_Notify(void* items, void* item);
+
+// Add `item` to the manager, creating the manager on first use.
+void BSTGlobalEvent_Notify_DisplayFatigueWarningEvent(void* item)
+{
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_157;
+    if (manager == NULL)
+    {
+        manager = BSTGlobalEvent_EventSource_DisplayFatigueWarningEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_57, BSTSingletonSDMBase_pinstanceS_8->data);
+        BSTSingletonSDMBase_pinstanceS_157 = manager;
+    }
+    BSTEventSource_DisplayFatigueWarningEvent_Notify(manager->items, item);
+}
+}   // namespace ns_BSTGlobalEvent_Notify_DisplayFatigueWarningEvent
+
+// @f4 0x140ae3810
+namespace ns_BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent {
+struct Pool;
+struct Item;
+
+struct Part {
+    char unknown000[1];
+};
+
+// An object whose working part sits at +0x10.  src: reasoned name
+struct Owner {
+    char unknown000[0x10];
+    Part part;
+};
+
+extern Owner* BSTSingletonSDMBase_pinstanceS_141;
+extern Owner* BSTSingletonSDMBase_pinstanceS_8;
+extern Pool BSTSingletonSDMOpStaticBuffer_cBuffer_42;
+Owner* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(Pool* pool, Part* part);
+void BSTEventSource_PlayerSetWeaponStateEvent_Notify(Part* part, Item* item);
+
+// Creates the global on first use, then hands it the item.
+void BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent(Item* item)
+{
+    if (!BSTSingletonSDMBase_pinstanceS_141)
+        BSTSingletonSDMBase_pinstanceS_141 = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_42, &BSTSingletonSDMBase_pinstanceS_8->part);
+    BSTEventSource_PlayerSetWeaponStateEvent_Notify(&BSTSingletonSDMBase_pinstanceS_141->part, item);
+}
+}   // namespace ns_BSTGlobalEvent_Notify_PlayerSetWeaponStateEvent
+
+// @f4 0x140ae3860
+namespace ns_BSTGlobalEvent_Notify_PlayerWeaponReloadEvent {
+struct Manager {
+    char pad00[0x10];
+    char items[1];  // 10
+};
+
+struct Source {
+    char pad00[0x10];
+    char data[1];   // 10
+};
+
+// The lazily created manager, the source it is built from, and the creator.
+extern Manager* BSTSingletonSDMBase_pinstanceS_137;
+extern Source* BSTSingletonSDMBase_pinstanceS_8;
+extern char BSTSingletonSDMOpStaticBuffer_cBuffer_38[];
+Manager* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(void* storage, void* source);
+void BSTEventSource_PlayerWeaponReloadEvent_Notify(void* items, void* item);
+
+// Add `item` to the manager, creating the manager on first use.
+void BSTGlobalEvent_Notify_PlayerWeaponReloadEvent(void* item)
+{
+    Manager* manager = BSTSingletonSDMBase_pinstanceS_137;
+    if (manager == NULL)
+    {
+        manager = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_38, BSTSingletonSDMBase_pinstanceS_8->data);
+        BSTSingletonSDMBase_pinstanceS_137 = manager;
+    }
+    BSTEventSource_PlayerWeaponReloadEvent_Notify(manager->items, item);
+}
+}   // namespace ns_BSTGlobalEvent_Notify_PlayerWeaponReloadEvent
+
+// @f4 0x140ae3a40
+namespace ns_HUDData_ctor {
+extern "C" void UIMessage_ctor_void(void* self);
+extern "C" void BSFixedString_ctor_char(void* self, int value);
+extern "C" void BSFixedStringCS_ctor_void(void* self);
+extern "C" void BSFixedString_ctor_void(void* self);
+extern "C" void* HUDDataBase_vftable;
+extern "C" void* HUDData_vftable;
+
+struct HUDData {
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint32_t unk18;
+    uint32_t unk1c;
+    uint32_t unk20;
+    uint8_t unk24[0x4];
+    uint64_t unk28;
+    uint64_t unk30;
+    uint32_t unk38;
+    uint8_t unk3c;
+    uint8_t unk3d[0x3];
+    uint64_t unk40;
+    uint32_t unk48;
+};
+
+extern "C" HUDData* HUDData_ctor(HUDData* self)
+{
+    UIMessage_ctor_void(self);
+    self->vtable = &HUDDataBase_vftable;
+    BSFixedString_ctor_char(&self->unk18, 0);
+    self->vtable = &HUDData_vftable;
+    self->unk20 = 1;
+    BSFixedStringCS_ctor_void(&self->unk28);
+    BSFixedString_ctor_void(&self->unk30);
+    self->unk38 = 0;
+    self->unk40 = 0;
+    self->unk3c = 0;
+    self->unk48 = 0;
+    return self;
+}
+}   // namespace ns_HUDData_ctor
+
+// @f4 0x140ae3aa0
+namespace ns_HUDDataBase_ctor {
+// The base of every HUD data object.  src: RTTI (UIMessage)
+class UIMessage {
+public:
+    void* m_vtable;   // +0x00
+    char m_data[0x10];  // +0x08
+};
+
+// HUDDataBase vtable.  src: RTTI
+extern "C" void* HUDDataBase_vftable[];
+
+void UIMessage_ctor_void(void* self) throw();
+void BSFixedString_ctor_char(void* self, const char* text) throw();
+
+// A message that carries a HUD data base.  src: RTTI (HUDDataBase)
+class HUDDataBase : public UIMessage {
+public:
+    HUDDataBase(int32_t type);
+private:
+    char m_name[0x08];  // +0x18  BSFixedString
+    int32_t m_type;     // +0x20
+};
+
+HUDDataBase::HUDDataBase(int32_t type)
+{
+    UIMessage_ctor_void(this);
+    *(void**)this = HUDDataBase_vftable;
+    BSFixedString_ctor_char(m_name, 0);
+    m_type = type;
+}
+}   // namespace ns_HUDDataBase_ctor
+
+// @f4 0x140ae3ae0
+namespace ns_HUDPerkVaultBoyData_ctor_void {
+// HUDPerkVaultBoyData::HUDPerkVaultBoyData — src: PC_PDB_2019 0x140ae3ae0
+struct S24 {
+    void* SwfName;
+    void* pSoundForm;
+    bool VATSCritAppliedAnim;
+    bool VATSCritFilledAnim;
+    bool DialogueSpeechChallengeAnim;
+};
+void BSFixedString_ctor_void(S24* object);
+S24* HUDPerkVaultBoyData_ctor_void(S24* object) {
+    BSFixedString_ctor_void(object);
+    object->pSoundForm = 0;
+    object->VATSCritAppliedAnim = false;
+    object->VATSCritFilledAnim = false;
+    S24* result = object;
+    result->DialogueSpeechChallengeAnim = false;
+    return result;
+}
+}   // namespace ns_HUDPerkVaultBoyData_ctor_void
+
+// @f4 0x140ae3c50
+namespace ns_HUDData_dtor {
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void BSFixedStringCS_dtor(void* self);
+extern "C" void UIMessage_dtor(void* self);
+extern "C" void* HUDData_vftable;
+extern "C" void* IUIMessageData_vftable;
+
+extern "C" void HUDData_dtor(void* self)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    *reinterpret_cast<void**>(p) = &HUDData_vftable;
+    BSFixedString_dtor(p + 0x30);
+    BSFixedStringCS_dtor(p + 0x28);
+    BSFixedString_dtor(p + 0x18);
+    *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
+    UIMessage_dtor(p);
+}
+}   // namespace ns_HUDData_dtor
+
+// @f4 0x140ae3ca0
+namespace ns_HUDDataBase_dtor {
+extern "C" {
+    void BSFixedString_dtor(void* param);
+    void UIMessage_dtor(void* param);
+}
+
+extern "C" {
+    const void* IUIMessageData_vftable[];
+}
+
+void HUDDataBase_dtor(void* param) {
+    BSFixedString_dtor((uint8_t*)param + 0x18);
+    *(const void**)param = IUIMessageData_vftable;
+    UIMessage_dtor(param);
+}
+}   // namespace ns_HUDDataBase_dtor
+
+// @f4 0x140ae3e90
+namespace ns_HUDData_scalar_deleting_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x10];
+    unsigned char m18; // +0x18
+    uint8_t pad19[0xf];
+    unsigned char m28; // +0x28
+    uint8_t pad29[0x7];
+    unsigned char m30; // +0x30
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char IUIMessageData_vftable[];
+extern unsigned char HUDData_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* BSFixedString_dtor(void*);
+void* BSFixedStringCS_dtor(void*);
+void* UIMessage_dtor(void*);
+
+void* HUDData_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    apArg1->m0 = HUDData_vftable;
+    BSFixedString_dtor(&apArg1->m30);
+    BSFixedStringCS_dtor(&apArg1->m28);
+    BSFixedString_dtor(&apArg1->m18);
+    apArg1->m0 = IUIMessageData_vftable;
+    UIMessage_dtor(apArg1);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_HUDData_scalar_deleting_dtor
+
+// @f4 0x140ae3f20
+namespace ns_HUDDataBase_scalar_deleting_dtor {
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void UIMessage_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" void* IUIMessageData_vftable;
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer;
+
+extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    BSFixedString_dtor(p + 0x18);
+    *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
+    UIMessage_dtor(p);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    }
+    return p;
+}
+}   // namespace ns_HUDDataBase_scalar_deleting_dtor
+
+// @f4 0x140ae3fb0
+namespace ns_BSTEventSource_ClearHUDMessagesEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_ClearHUDMessagesEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_ClearHUDMessagesEvent_Notify
+
+// @f4 0x140ae42b0
+namespace ns_BSTEventSource_HUDNotificationEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_HUDNotificationEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_HUDNotificationEvent_Notify
+
+// @f4 0x140ae45b0
+namespace ns_BSTEventSource_HUDPerkVaultBoyData_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_HUDPerkVaultBoyData_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_HUDPerkVaultBoyData_Notify
+
+// @f4 0x140ae48b0
+namespace ns_BSTEventSource_ShowHUDMessageEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_ShowHUDMessageEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_ShowHUDMessageEvent_Notify
+
+// @f4 0x140ae4bb0
+namespace ns_BSTEventSource_DisplayFatigueWarningEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_DisplayFatigueWarningEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_DisplayFatigueWarningEvent_Notify
+
+// @f4 0x140ae4eb0
+namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_PlayerSetWeaponStateEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_PlayerSetWeaponStateEvent_Notify
+
+// @f4 0x140ae51b0
+namespace ns_BSTEventSource_PlayerWeaponReloadEvent_Notify {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
+
+// BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTArrayHeapAllocator* allocator;
+};
+
+template <class T>
+inline T Min(T a, T b) { return a < b ? a : b; }
+
+// A position in a BSTArray.
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T*& Get() { return item; }
+    T& operator*() const { return *item; }
+    BSTArrayIterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+
+    T* item;
+};
+
+// A BSTArray of pointers on the heap allocator.  src: RTTI (BSTArray layout)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    BSTArrayIterator<T> begin()
+    {
+        T* first = nullptr;
+        if (size) {
+            first = static_cast<T*>(data);
+        }
+        return BSTArrayIterator<T>(first);
+    }
+    BSTArrayIterator<T> end()
+    {
+        T* last;
+        if (size == 0) {
+            last = nullptr;
+        } else {
+            last = static_cast<T*>(data) + size;
+        }
+        return BSTArrayIterator<T>(last);
+    }
+
+    uint32_t GetItemIndex(const T& item) const
+    {
+        uint32_t index = (uint32_t)-1;
+        for (uint32_t i = 0; i < size && index == (uint32_t)-1; ++i) {
+            if (static_cast<T*>(data)[i] == item) {
+                index = i;
+            }
+        }
+        return index;
+    }
+
+    void Add(const T& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        functor.allocator = this;
+        uint32_t index = AddUninitialized(reinterpret_cast<IAllocatorFunctor&>(functor), capacity, sizeof(T));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != (uint32_t)-1) {
+            T* slot = static_cast<T*>(data) + index;
+            if (slot) {
+                *slot = item;
+            }
+        }
+    }
+
+    void Clear()
+    {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    void RemoveFast(uint32_t index)
+    {
+        uint32_t moved = 1;
+        uint32_t count = size - index - 1;
+        if (count < moved) {
+            moved = count;
+        }
+        MoveItems(data, index, size - moved, moved, sizeof(T));
+        --size;
+    }
+};
+
+class UnknownEvent;
+class Unknown;
+
+// A receiver of events.  src: RTTI (BSTEventSink)
+class UnknownSink {
+public:
+    virtual ~UnknownSink();
+    virtual int ProcessEvent(const UnknownEvent* event, Unknown* source) = 0;
+};
+
+// An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
+// src: RTTI (BSTEventSource)
+class Unknown {
+public:
+    BSSpinLock lock;
+    BSTArray<UnknownSink*> sinks;
+    BSTArray<UnknownSink*> pendingRegisters;
+    BSTArray<UnknownSink*> pendingUnregisters;
+    int8_t notifying;
+
+    void BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* event);
+};
+
+// Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
+// unregistered meanwhile; a sink that returns non-zero stops the notification.
+void Unknown::BSTEventSource_PlayerWeaponReloadEvent_Notify(const UnknownEvent* event)
+{
+    BSSpinLock_Lock(&lock, nullptr);
+    if (!notifying && pendingRegisters.size) {
+        for (auto& sink : pendingRegisters) {
+            if (sinks.GetItemIndex(sink) == (uint32_t)-1) {
+                sinks.Add(sink);
+            }
+        }
+        pendingRegisters.Clear();
+    }
+    ++notifying;
+    for (auto& sink : sinks) {
+        if (!pendingUnregisters.size || pendingUnregisters.GetItemIndex(sink) == (uint32_t)-1) {
+            if (sink->ProcessEvent(event, this)) {
+                break;
+            }
+        }
+    }
+    if (!--notifying && pendingUnregisters.size) {
+        for (auto& sink : pendingUnregisters) {
+            uint32_t index = sinks.GetItemIndex(sink);
+            if (index != (uint32_t)-1) {
+                sinks.RemoveFast(index);
+            }
+        }
+        pendingUnregisters.Clear();
+    }
+    lock.Unlock();
+}
+}   // namespace ns_BSTEventSource_PlayerWeaponReloadEvent_Notify
+
+// @f4 0x142a81e00
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage
+
+// @f4 0x142a81e30
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SendHUDMessage {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SendHUDMessage()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_SendHUDMessage
+
+// @f4 0x142a81e40
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SendHUDMessage {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_SendHUDMessage
+
+// @f4 0x142a81e90
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage
+
+// @f4 0x142a81ea0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2
+
+// @f4 0x142a81eb0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3
+
+// @f4 0x142a81ec0
+namespace ns_init_DEG_15_SendHUDMessage {
+extern float DEG_1_SendHUDMessage;
+extern float DEG_15_SendHUDMessage;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_SendHUDMessage()
+{
+    DEG_15_SendHUDMessage = DEG_1_SendHUDMessage * 15.0f;
+}
+}   // namespace ns_init_DEG_15_SendHUDMessage
+
+// @f4 0x142a81ee0
+namespace ns_init_DEG_1_SendHUDMessage {
+extern float DEG_TO_RAD_SendHUDMessage;
+extern float DEG_1_SendHUDMessage;
+
+void init_DEG_1_SendHUDMessage()
+{
+    DEG_1_SendHUDMessage = DEG_TO_RAD_SendHUDMessage;
+}
+}   // namespace ns_init_DEG_1_SendHUDMessage
+
+// @f4 0x142a81f00
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage {
+extern unsigned char EmptyIdentifierSC_SendHUDMessage[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_SendHUDMessage, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_SendHUDMessage
+
+// @f4 0x142a81f10
+namespace ns_init_bhkConvert_fBS2HkScaleSC_SendHUDMessage {
+extern float fHk2BSScaleSC_SendHUDMessage;
+extern float fBS2HkScaleSC_SendHUDMessage;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_SendHUDMessage()
+{
+    fBS2HkScaleSC_SendHUDMessage = 1.0f / fHk2BSScaleSC_SendHUDMessage;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SendHUDMessage
+
+// @f4 0x142a81f30
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage {
+extern float DEG_15_SendHUDMessage;
+extern float fMaxAngleToConsiderForwardC_SendHUDMessage;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage()
+{
+    fMaxAngleToConsiderForwardC_SendHUDMessage = DEG_15_SendHUDMessage;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_SendHUDMessage
+
+// @f4 0x142a81f50
+namespace ns_init_Movement_Constants_fSmallAngleS_SendHUDMessage {
+extern float DEG_1_SendHUDMessage;
+extern float fSmallAngleS_SendHUDMessage;
+
+void init_Movement_Constants_fSmallAngleS_SendHUDMessage()
+{
+    fSmallAngleS_SendHUDMessage = DEG_1_SendHUDMessage;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_SendHUDMessage
+
+// @f4 0x142a81f70
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage {
+extern float DEG_1_SendHUDMessage;
+extern float fSmallAngleSpeedS_SendHUDMessage;
+
+void init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage()
+{
+    fSmallAngleSpeedS_SendHUDMessage = DEG_1_SendHUDMessage;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_SendHUDMessage
+
+// @f4 0x142a81f90
+namespace ns_init_HUDMenuUtils_slHUDCameraLock {
+extern uint32_t HUDMenuUtils_slHUDCameraLock_uiLockCount;
+
+void init_HUDMenuUtils_slHUDCameraLock()
+{
+    HUDMenuUtils_slHUDCameraLock_uiLockCount = 0;
+}
+}   // namespace ns_init_HUDMenuUtils_slHUDCameraLock
+
+// @f4 0x142a81fa0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_SendHUDMessage {
+extern float fBS2HkScaleSC_SendHUDMessage;
+extern float vBS2HkScaleSC_SendHUDMessage;
+extern float vBS2HkScaleSC_m128_f32_1_SendHUDMessage;
+extern float vBS2HkScaleSC_m128_f32_2_SendHUDMessage;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_SendHUDMessage()
+{
+    vBS2HkScaleSC_SendHUDMessage = fBS2HkScaleSC_SendHUDMessage;
+    vBS2HkScaleSC_m128_f32_1_SendHUDMessage = fBS2HkScaleSC_SendHUDMessage;
+    vBS2HkScaleSC_m128_f32_2_SendHUDMessage = fBS2HkScaleSC_SendHUDMessage;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_SendHUDMessage
+
+// @f4 0x142a81fd0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_SendHUDMessage {
+extern float fHk2BSScaleSC_SendHUDMessage;
+extern float vHk2BSScaleSC_SendHUDMessage;
+extern float vHk2BSScaleSC_m128_f32_1_SendHUDMessage;
+extern float vHk2BSScaleSC_m128_f32_2_SendHUDMessage;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vHk2BSScaleSC_SendHUDMessage()
+{
+    vHk2BSScaleSC_SendHUDMessage = fHk2BSScaleSC_SendHUDMessage;
+    vHk2BSScaleSC_m128_f32_1_SendHUDMessage = fHk2BSScaleSC_SendHUDMessage;
+    vHk2BSScaleSC_m128_f32_2_SendHUDMessage = fHk2BSScaleSC_SendHUDMessage;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_SendHUDMessage
+
+// @f4 0x142bcb4c0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage
+
+// @f4 0x142bcb520
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage
+
+// @f4 0x142bcb530
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_2
+
+// @f4 0x142bcb540
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_SendHUDMessage_3

@@ -1,0 +1,508 @@
+// Functions of gamebryo/corelibs/nisystem/NiSmallObjectAllocator in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <stdint.h>
+
+// @f4 0x141b41200
+namespace ns_NiFixedAllocator_Chunk_Init {
+extern void* NiExternalAlignedMalloc(size_t size, uint32_t alignment);
+
+struct IndexedBuffer {
+    uint8_t* data;
+    uint8_t unk08;
+    uint8_t count;
+};
+
+void NiFixedAllocator_Chunk_Init(IndexedBuffer* self, size_t stride, uint8_t count)
+{
+    uint8_t* data = (uint8_t*)NiExternalAlignedMalloc((size_t)count * stride, 8);
+    self->unk08 = 0;
+    self->count = count;
+    self->data = data;
+
+    uint8_t index = 0;
+    uint8_t* slot = data;
+    while (index != count)
+    {
+        ++index;
+        *slot = index;
+        slot += stride;
+    }
+}
+}   // namespace ns_NiFixedAllocator_Chunk_Init
+
+// @f4 0x141b41360
+namespace ns_NiFixedAllocator_Push_Back {
+extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
+
+struct Cls {
+    uint8_t unk00[0x10];
+    void* data;
+    uint64_t size;
+    uint64_t capacity;
+};
+
+extern "C" void NiFixedAllocator_Push_Back(Cls* self, const uint64_t* item)
+{
+    uint64_t idx = self->size;
+    uint64_t next = idx + 1;
+    if (next > self->capacity) {
+        void* p = NiExternalRealloc(self->data, next << 4);
+        self->capacity = next;
+        self->data = p;
+    }
+    uint64_t* dst = static_cast<uint64_t*>(self->data);
+    dst[idx * 2] = item[0];
+    dst[idx * 2 + 1] = item[1];
+    ++self->size;
+}
+}   // namespace ns_NiFixedAllocator_Push_Back
+
+// @f4 0x141b413f0
+namespace ns_NiFixedAllocator_Reserve {
+extern "C" void* NiExternalRealloc(void* ptr, uint64_t size);
+
+struct NiFixedAllocator_Reserve_Struct {
+    uint64_t unk00;
+    uint64_t unk08;
+    void* unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+};
+
+extern "C" void NiFixedAllocator_Reserve(NiFixedAllocator_Reserve_Struct* self, uint64_t count)
+{
+    if (count > self->unk20) {
+        void* result = NiExternalRealloc(self->unk10, count << 4);
+        self->unk20 = count;
+        self->unk10 = result;
+    }
+}
+}   // namespace ns_NiFixedAllocator_Reserve
+
+// @f4 0x141b41430
+namespace ns_NiFixedAllocator_DoDeallocate {
+void NiExternalAlignedFree(void* memory) throw();
+
+struct Page
+{
+    char* memory;                      // 0x00
+    uint8_t freeHead;                  // 0x08
+    uint8_t freeCount;                 // 0x09
+
+    void Release(char* block, uint64_t blockSize)
+    {
+        *block = freeHead;
+        freeHead = (uint8_t)((uint64_t)(block - memory) / blockSize);
+        ++freeCount;
+    }
+};
+
+class Pool
+{
+public:
+    void NiFixedAllocator_DoDeallocate(char* block);
+
+    uint64_t blockSize;                // 0x00
+    uint8_t blocksPerPage;             // 0x08
+    char pad09[7];
+    Page* pages;             // 0x10
+    uint64_t pageCount;                // 0x18
+    char pad20[8];
+    Page* last;              // 0x28
+    Page* current;           // 0x30
+    Page* emptyPage;         // 0x38
+};
+
+void Pool::NiFixedAllocator_DoDeallocate(char* block)
+{
+    current->Release(block, blockSize);
+    if (current->freeCount == blocksPerPage)
+    {
+        Page* empty = emptyPage;
+        if (empty)
+        {
+            Page* back = &pages[pageCount - 1];
+            if (back == current)
+            {
+                current = empty;
+            }
+            else if (back != empty)
+            {
+                Page tmp = *empty;
+                *empty = *back;
+                *back = tmp;
+            }
+            NiExternalAlignedFree(back->memory);
+            --pageCount;
+            last = current;
+        }
+        emptyPage = current;
+    }
+}
+}   // namespace ns_NiFixedAllocator_DoDeallocate
+
+// @f4 0x141b414e0
+namespace ns_NiFixedAllocator_VicinityFind {
+class NiFixedAllocator
+{
+public:
+    struct Chunk
+    {
+        unsigned char* m_pucData;                   // 0x00
+        unsigned char m_ucFirstAvailableBlock;      // 0x08
+        unsigned char m_ucBlocksAvailable;          // 0x09
+
+        bool HasBlock(void* p, size_t stChunkLength) const
+        {
+            unsigned char* pc = static_cast<unsigned char*>(p);
+            return (m_pucData <= pc) && (pc < m_pucData + stChunkLength);
+        }
+    };
+
+    Chunk* VicinityFind(void* p);
+
+    size_t m_stBlockSize;                           // 0x00
+    unsigned char m_ucNumBlocks;                    // 0x08
+    Chunk* m_pkChunks;                              // 0x10
+    size_t m_stNumChunks;                           // 0x18
+    size_t m_stMaxNumChunks;                        // 0x20
+    Chunk* m_pkAllocChunk;                          // 0x28
+    Chunk* m_pkDeallocChunk;                        // 0x30
+};
+
+// src: PC_PDB_2019 0x141b414e0
+NiFixedAllocator::Chunk* NiFixedAllocator::VicinityFind(void* p)
+{
+    Chunk* pkLower = m_pkDeallocChunk;
+    Chunk* pkUpper = m_pkDeallocChunk + 1;
+    Chunk* pkLowerBound = m_pkChunks;
+    Chunk* pkUpperBound = m_pkChunks + m_stNumChunks;
+    size_t stLength = m_ucNumBlocks * m_stBlockSize;
+
+    if (pkUpper == pkUpperBound)
+        pkUpper = 0;
+
+    for (;;)
+    {
+        if (pkLower)
+        {
+            if (pkLower->HasBlock(p, stLength))
+                return pkLower;
+            if (pkLower == pkLowerBound)
+            {
+                pkLower = 0;
+                if (0 == pkUpper)
+                    break;
+            }
+            else
+            {
+                --pkLower;
+            }
+        }
+
+        if (pkUpper)
+        {
+            if (pkUpper->HasBlock(p, stLength))
+                return pkUpper;
+            if (++pkUpper == pkUpperBound)
+            {
+                pkUpper = 0;
+                if (0 == pkLower)
+                    break;
+            }
+        }
+    }
+
+    return 0;
+}
+}   // namespace ns_NiFixedAllocator_VicinityFind
+
+// @f4 0x141b41580
+namespace ns_NiFixedAllocator_ctor {
+extern "C" void* imp_InitializeCriticalSection;
+
+struct Cls {
+    void* unk00;
+    uint8_t unk08;
+    uint8_t unk09[7];
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+};
+
+extern "C" Cls* NiFixedAllocator_ctor(Cls* self)
+{
+    self->unk00 = nullptr;
+    self->unk08 = 0;
+    self->unk10 = nullptr;
+    self->unk18 = nullptr;
+    self->unk20 = nullptr;
+    self->unk28 = nullptr;
+    self->unk30 = nullptr;
+    self->unk38 = nullptr;
+    reinterpret_cast<void(__stdcall*)(void*)>(imp_InitializeCriticalSection)(&self->unk38 + 1);
+    return self;
+}
+}   // namespace ns_NiFixedAllocator_ctor
+
+// @f4 0x141b415d0
+namespace ns_NiFixedAllocator_dtor {
+extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* apCriticalSection);
+void NiExternalAlignedFree(void* apMemory);
+void NiExternalFree(void* apMemory);
+
+struct NiFixedChunk
+{
+    void* pData;
+    uint64_t uiSize;
+};
+
+class NiFixedAllocator
+{
+public:
+    ~NiFixedAllocator();
+
+    char pad0[0x10];
+    NiFixedChunk* m_pChunks;
+    size_t m_uiNumChunks;
+    char pad20[0x20];
+    char m_kCriticalSection[0x28];
+};
+
+// src: PC_PDB_2019 0x141b415d0
+NiFixedAllocator::~NiFixedAllocator()
+{
+    for (size_t i = 0; i < m_uiNumChunks; ++i)
+        NiExternalAlignedFree(m_pChunks[i].pData);
+    NiExternalFree(m_pChunks);
+    DeleteCriticalSection(m_kCriticalSection);
+}
+}   // namespace ns_NiFixedAllocator_dtor
+
+// @f4 0x141b41690
+namespace ns_NiFixedAllocator_Allocate {
+struct CRITICAL_SECTION {
+    void* DebugInfo;
+    long LockCount, RecursionCount;
+    void *OwningThread, *LockSemaphore;
+    size_t SpinCount;
+};
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION*);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
+
+extern void* NiExternalRealloc(void* pvMem, size_t stSizeInBytes);
+extern void* NiExternalAlignedMalloc(size_t stSizeInBytes, size_t stAlignment);
+
+class NiFixedAllocator {
+    struct Chunk {
+        unsigned char* data;
+        unsigned char firstAvailable, blocksAvailable;
+        void Init(size_t blockSize, unsigned char blocks) {
+            data = static_cast<unsigned char*>(NiExternalAlignedMalloc(blockSize * blocks, 8));
+            firstAvailable = 0;
+            blocksAvailable = blocks;
+            unsigned char i = 0;
+            for (unsigned char* p = data; i != blocks; p += blockSize)
+                *p = ++i;
+        }
+        void* Allocate(size_t blockSize) {
+            if (!blocksAvailable)
+                return 0;
+            unsigned char* result = data + firstAvailable * blockSize;
+            firstAvailable = *result;
+            --blocksAvailable;
+            return result;
+        }
+    };
+    size_t m_stBlockSize;
+    unsigned char m_ucNumBlocks;
+    Chunk* m_pkChunks;
+    size_t m_stNumChunks, m_stMaxNumChunks;
+    Chunk *m_pkAllocChunk, *m_pkDeallocChunk, *m_pkEmptyChunk;
+    CRITICAL_SECTION m_kCriticalSection;
+    void Reserve(size_t count) {
+        if (count > m_stMaxNumChunks) {
+            m_pkChunks = static_cast<Chunk*>(NiExternalRealloc(m_pkChunks, count * sizeof(Chunk)));
+            m_stMaxNumChunks = count;
+        }
+    }
+public:
+    void* Allocate();
+};
+
+// src: PC_PDB_2019 0x141b41690
+void* NiFixedAllocator::Allocate() {
+    EnterCriticalSection(&m_kCriticalSection);
+    if (m_pkAllocChunk && !m_pkAllocChunk->blocksAvailable)
+        m_pkAllocChunk = 0;
+    if (m_pkEmptyChunk) {
+        m_pkAllocChunk = m_pkEmptyChunk;
+        m_pkEmptyChunk = 0;
+    }
+    if (!m_pkAllocChunk) {
+        for (size_t i = 0; i < m_stNumChunks; ++i) {
+            if (m_pkChunks[i].blocksAvailable) {
+                m_pkAllocChunk = &m_pkChunks[i];
+                break;
+            }
+        }
+        if (!m_pkAllocChunk) {
+            Reserve(m_stNumChunks + 1);
+            Chunk newChunk;
+            newChunk.Init(m_stBlockSize, m_ucNumBlocks);
+            size_t index = m_stNumChunks;
+            Reserve(index + 1);
+            m_pkChunks[index] = newChunk;
+            ++m_stNumChunks;
+            m_pkAllocChunk = &m_pkChunks[m_stNumChunks - 1];
+            m_pkDeallocChunk = m_pkChunks;
+        }
+    }
+    void* result = m_pkAllocChunk->Allocate(m_stBlockSize);
+    LeaveCriticalSection(&m_kCriticalSection);
+    return result;
+}
+}   // namespace ns_NiFixedAllocator_Allocate
+
+// @f4 0x141b41840
+namespace ns_NiFixedAllocator_Deallocate {
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+extern "C" void* NiFixedAllocator_VicinityFind(void* self, void* arg);
+extern "C" void NiFixedAllocator_DoDeallocate(void* self, void* arg);
+
+struct Cls {
+    uint8_t unk00[0x30];
+    void* field30;
+    uint8_t unk38[0x8];
+    uint8_t cs40[0x28];
+};
+
+extern "C" void NiFixedAllocator_Deallocate(Cls* self, void* arg)
+{
+    EnterCriticalSection(self->cs40);
+    self->field30 = NiFixedAllocator_VicinityFind(self, arg);
+    NiFixedAllocator_DoDeallocate(self, arg);
+    LeaveCriticalSection(self->cs40);
+}
+}   // namespace ns_NiFixedAllocator_Deallocate
+
+// @f4 0x141b418a0
+namespace ns_NiSmallObjectAllocator_ctor {
+extern "C" void* imp_InitializeCriticalSection;
+
+struct Cls {
+    uint8_t unk00[0x10];
+    uint8_t unk10[0x68 * 0x100];
+};
+
+extern "C" Cls* NiSmallObjectAllocator_ctor(Cls* self)
+{
+    uint8_t* rbx;
+    int edi = 0xff;
+    rbx = reinterpret_cast<uint8_t*>(self) + 0x10;
+    do {
+        *reinterpret_cast<void**>(rbx - 0x10) = nullptr;
+        *(rbx - 8) = 0;
+        *reinterpret_cast<void**>(rbx) = nullptr;
+        *reinterpret_cast<void**>(rbx + 8) = nullptr;
+        *reinterpret_cast<void**>(rbx + 0x10) = nullptr;
+        *reinterpret_cast<void**>(rbx + 0x18) = nullptr;
+        *reinterpret_cast<void**>(rbx + 0x20) = nullptr;
+        *reinterpret_cast<void**>(rbx + 0x28) = nullptr;
+        reinterpret_cast<void(__stdcall*)(void*)>(imp_InitializeCriticalSection)(rbx + 0x30);
+        --edi;
+        rbx += 0x68;
+    } while (edi >= 0);
+
+    uint64_t r8 = 1;
+    uint8_t* rcx = reinterpret_cast<uint8_t*>(self) + 0x20;
+    do {
+        *reinterpret_cast<void**>(rcx - 8) = nullptr;
+        uint64_t rax = 0x6400ULL / r8;
+        *reinterpret_cast<void**>(rcx) = nullptr;
+        *reinterpret_cast<void**>(rcx - 0x10) = nullptr;
+        *reinterpret_cast<void**>(rcx + 8) = nullptr;
+        *reinterpret_cast<uint64_t*>(rcx - 0x20) = r8;
+        if (rax > 0xff) {
+            rax = 0xff;
+        } else if (rax == 0) {
+            rax = r8 * 8;
+        }
+        ++r8;
+        *(rcx - 0x18) = static_cast<uint8_t>(rax);
+        rcx += 0x68;
+    } while (r8 <= 0x100);
+
+    return self;
+}
+}   // namespace ns_NiSmallObjectAllocator_ctor
+
+// @f4 0x141b41980
+namespace ns_NiSmallObjectAllocator_Allocate {
+void NiFixedAllocator_Allocate(unsigned __int64, unsigned __int64);
+
+void NiSmallObjectAllocator_Allocate(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+{
+	NiFixedAllocator_Allocate((auiArg0 + 0xffffffffffffff98) + (auiArg1 * 0x68), auiArg1 * 0x68);
+}
+}   // namespace ns_NiSmallObjectAllocator_Allocate
+
+// @f4 0x141b419a0
+namespace ns_NiSmallObjectAllocator_Deallocate {
+// NiSmallObjectAllocator_Deallocate: 90 bytes.
+// Real name (PC_PDB_2019): NiSmallObjectAllocator::Deallocate
+// Declaration: void NiSmallObjectAllocator::Deallocate(void* p, unsigned __int64 stNumBytes)
+// Decorated: ?Deallocate@NiSmallObjectAllocator@@QEAAXPEAX_K@Z
+// Original source file: Gamebryo/CoreLibs/NiSystem/NiSmallObjectAllocator.cpp
+// Tag it: // src: PC_PDB_2019 0x141b419a0   (pack.json "pdb" has the layouts of the classes involved)
+// Read it with `python3 f4check.py --disasm 0x141b419a0` (from your own executable),
+// write it below, then check with `python3 f4check.py starter.cpp --pack .`
+
+// src: PC_PDB_2019 0x141b419a0
+
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCriticalSection);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* lpCriticalSection);
+
+class NiFixedAllocator
+{
+public:
+    struct Chunk;
+
+    void Deallocate(void* p)
+    {
+        m_pkDeallocChunk = VicinityFind(p);
+        DoDeallocate(p);
+    }
+
+private:
+    Chunk* VicinityFind(void* p);
+    void DoDeallocate(void* p);
+
+public:
+    char m_kChunks[0x30];
+    Chunk* m_pkDeallocChunk;      // 0x30
+    char m_pad38[0x8];
+    char m_kCriticalSection[0x28]; // 0x40
+};
+
+class NiSmallObjectAllocator
+{
+public:
+    void Deallocate(void* p, unsigned __int64 stNumBytes);
+
+    NiFixedAllocator m_kPool[256];
+};
+
+void NiSmallObjectAllocator::Deallocate(void* p, unsigned __int64 stNumBytes)
+{
+    NiFixedAllocator& kAlloc = m_kPool[stNumBytes - 1];
+    EnterCriticalSection(&kAlloc.m_kCriticalSection);
+    kAlloc.Deallocate(p);
+    LeaveCriticalSection(&kAlloc.m_kCriticalSection);
+}
+}   // namespace ns_NiSmallObjectAllocator_Deallocate

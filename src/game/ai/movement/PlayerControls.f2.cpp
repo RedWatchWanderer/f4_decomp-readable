@@ -1,0 +1,3020 @@
+// Functions of game/ai/movement/PlayerControls in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <math.h>
+#include "NiPoint3.h"
+#include "NiPoint2.h"
+#include <intrin.h>
+#include <float.h>
+#include <new>
+#include <stdlib.h>
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include <cstdint>
+#include <emmintrin.h>
+#include <stdint.h>
+#include "Setting.h"
+#include <type_traits>
+#include "BSFixedString.h"
+#include "Actor.h"
+
+// @f4 0x140f42340
+namespace ns_HeldStateHandler_UpdateHeldStateActive {
+// Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
+// src: reasoned (field offsets from the function's loads)
+struct Record {
+    uint8_t unk00[0x38]; // +0x00
+    float   value38;     // +0x38, compared against zero
+    float   value3c;     // +0x3c, compared against zero
+};
+
+// Destination object: a single boolean result byte at +0x20.
+// src: reasoned (field offset from the function's store)
+struct Result {
+    uint8_t unk00[0x20]; // +0x00
+    bool    flag;        // +0x20
+};
+
+void HeldStateHandler_UpdateHeldStateActive(Result* out, Record* record)
+{
+    int valid = (record->value38 == 0.0f) && (record->value3c >= 0.0f);
+    out->flag = static_cast<char>(valid) == 0;
+}
+}   // namespace ns_HeldStateHandler_UpdateHeldStateActive
+
+// @f4 0x140f437f0
+namespace ns_PlayerControls_ProcessLookInput {
+struct NiPoint2 {
+  float x, y;
+  void scale(float f) {
+    x *= f;
+    y *= f;
+  }
+};
+struct LookHandler {
+  char handlerState[0x20];
+  float thumbstickMaxedSec;
+};
+struct PlayerControls {
+  char controlState[0x5c];
+  NiPoint2 previousMotion;
+  char handlers[0x184];
+  LookHandler *lookHandler;
+};
+struct InputDeviceManager;
+struct CameraState;
+extern InputDeviceManager *BSTSingletonSDMBase_pinstanceS_116;
+extern CameraState *pPlayer_2;
+extern bool BSInputDeviceManager_QUsingGamepad(InputDeviceManager *);
+extern bool Actor_IsOnMount(CameraState *);
+extern void PlayerControlsUtils_SnapToAxis(NiPoint2 *, float);
+extern bool bInvertYValues_G_uValue_str;
+extern float fGamepadHeadingSensitivityDefault_uValue_str, fGamepadHeadingSensitivity_G_uValue_str, fMouseHeadingSensitivity_G_uValue_str, fMouseHeadingXScale_uValue_str,
+    fMouseHeadingYScale_uValue_str;
+extern float fLookGraphCoefficient1_uValue_str, fLookGraphCoefficient2_uValue_str, fLookGraphCoefficient3_uValue_str, fLookGraphCoefficient4_uValue_str,
+    fGamepadLookAccelSec_uValue_str;
+extern float fGamepadLookAccelYawMult_uValue_str, fGamepadLookAccelPitchMult_uValue_str, fGamepadLookMultExponent_uValue_str, fMouseHeadingNormalizeMax_uValue_str,
+    fHorseHeadingMovementMult_G_uValue_str;
+extern float fLookCurveSensitivityThreshold_G_uValue_str, fLookSnapToAxisStrength_G_uValue_str, appTimer_fRealTimeDelta;
+extern NiPoint2 NiPoint2_ZERO;
+static inline float clamp(float v, float low, float high) {
+  return v > high ? high : v < low ? low : v;
+}
+void PlayerControls_ProcessLookInput(PlayerControls *controls, NiPoint2 &look, NiPoint2 *raw) {
+  if (bInvertYValues_G_uValue_str)
+    look.y *= -1.0f;
+  if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116)) {
+    PlayerControlsUtils_SnapToAxis(&look, fLookSnapToAxisStrength_G_uValue_str);
+    if (raw) {
+      raw->x = clamp(look.x, -1, 1);
+      raw->y = clamp(look.y, -1, 1);
+    }
+    float length = sqrtf(look.x * look.x + look.y * look.y);
+    if (length > 1.e-6f) {
+      float inv = 1.f / length;
+      look.x *= inv;
+      look.y *= inv;
+    } else {
+      look.x = look.y = 0.0f;
+      length = 0.0f;
+    }
+    float square = length * length;
+    float response = fLookGraphCoefficient1_uValue_str * length;
+    response += fLookGraphCoefficient2_uValue_str * square;
+    response += fLookGraphCoefficient3_uValue_str * length * square;
+    response += fLookGraphCoefficient4_uValue_str * square * square;
+    look.scale(response);
+    if (length > 0)
+      look.scale(powf(length, fGamepadLookMultExponent_uValue_str));
+    if (controls->lookHandler &&
+        controls->lookHandler->thumbstickMaxedSec > 0.0f) {
+      float ratio = fGamepadHeadingSensitivityDefault_uValue_str / fGamepadHeadingSensitivity_G_uValue_str;
+      float duration = fGamepadLookAccelSec_uValue_str * ratio;
+
+      {
+        float held = controls->lookHandler->thumbstickMaxedSec;
+        float elapsed = duration < held ? duration : held;
+        float maximum = fGamepadLookAccelYawMult_uValue_str * ratio;
+        float factor = maximum >= 1.0f ? maximum : 1.0f;
+        look.x *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
+      }
+      {
+        float held = controls->lookHandler->thumbstickMaxedSec;
+        float elapsed = duration < held ? duration : held;
+        float maximum = fGamepadLookAccelPitchMult_uValue_str * ratio;
+        float factor = maximum >= 1.0f ? maximum : 1.0f;
+        look.y *= 1.0f + ((1.0f / duration) * elapsed) * (factor - 1.0f);
+      }
+    }
+    if (fLookCurveSensitivityThreshold_G_uValue_str > 0.0f) {
+      float t = clamp(
+          (1.0f / (1.0f - fLookCurveSensitivityThreshold_G_uValue_str)) * (length - fLookCurveSensitivityThreshold_G_uValue_str), 0, 1);
+      look.scale(1.0f + (fGamepadHeadingSensitivity_G_uValue_str - 1.0f) * t);
+    }
+  } else {
+    if (raw) {
+      float inverse = 1.0f / (fMouseHeadingNormalizeMax_uValue_str > 0.0f ? fMouseHeadingNormalizeMax_uValue_str : 1.0f);
+      raw->x = clamp(inverse * look.x, -1, 1);
+      raw->y = clamp(inverse * look.y, -1, 1);
+    }
+    if (appTimer_fRealTimeDelta == 0.0f)
+      look = NiPoint2_ZERO;
+    else {
+      look.x *= fMouseHeadingSensitivity_G_uValue_str * fMouseHeadingXScale_uValue_str / appTimer_fRealTimeDelta;
+      look.y *= fMouseHeadingYScale_uValue_str * fMouseHeadingSensitivity_G_uValue_str / appTimer_fRealTimeDelta;
+    }
+    if (Actor_IsOnMount(pPlayer_2) &&
+        (controls->previousMotion.x != NiPoint2_ZERO.x ||
+         controls->previousMotion.y != NiPoint2_ZERO.y))
+      look.scale(fHorseHeadingMovementMult_G_uValue_str);
+  }
+}
+}   // namespace ns_PlayerControls_ProcessLookInput
+
+// @f4 0x140f44870
+namespace ns_PlayerControls_HandleMovementInput {
+extern const float real_40490fdb;          //  3.1415927f
+extern const float real_c0490fdb;          // -3.1415927f
+extern const float real_40c90fdb;          //  6.2831855f
+extern const float real_43340000;          // 180.0f
+extern const float real_3fc90fdb;          //  1.5707964f
+extern const float real_bfc90fdb;          // -1.5707964f
+extern const char string_856[];         // "reverseDirection"
+extern float DEG_TO_RAD_PlayerControls;                // DEG_TO_RAD
+extern float fReverseDirThreshold_G_uValue_str;                // fReverseDirThreshold_G.uValue.f
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_116;     // BSInputDeviceManager instance
+extern unsigned __int64 pPlayer_2;     // pPlayer
+extern unsigned char strReverseDirAnim_PlayerControls[];      // strReverseDirAnim
+extern unsigned S13_PlayerControls;             // one-time init guard
+extern void atexit_PlayerControls_HandleMovementInput_strReverseDirAnim();               // atexit destructor for strReverseDirAnim
+
+bool Actor_CanRun(void* actor);                       // Actor::CanRun
+bool Actor_GetMoving(void* actor);                       // Actor::GetMoving
+float Actor_GetDesiredSpeed(void* actor);                      // Actor::GetDesiredSpeed
+float Actor_GetDirection(void* actor);                      // Actor::GetDirection
+bool ActorState_DoSetMoveMode(void* state, unsigned short mode);  // ActorState::DoSetMoveMode
+unsigned short ActorState_DoGetMoveMode_void(void* state);             // ActorState::DoGetMoveMode
+bool ActorState_DoGetMoveModeBits(void* state, unsigned short bits);  // ActorState::DoGetMoveModeBits
+bool BSInputDeviceManager_IsGamepadConnected(void* mgr);                         // BSInputDeviceManager::IsGamepadConnected
+void BSFixedString_ctor_char(void* self, const char* text);      // BSFixedString::BSFixedString
+
+struct ActorStateVtable
+{
+    char pad0[0x40];
+    void (*GetRotationSpeed)(void* self, NiPoint3* out);
+    char pad1[0xb0];
+    bool (*IsSprinting)(void* self);
+};
+
+struct ActorState
+{
+    ActorStateVtable* vtable;
+};
+
+struct AnimationHolderVtable
+{
+    void* pad0;
+    void (*NotifyAnimationGraphImpl)(void* self, void* animation);
+};
+
+struct AnimationHolder
+{
+    AnimationHolderVtable* vtable;
+};
+
+struct PlayerControls
+{
+    char pad0[0x44];
+    struct
+    {
+        NiPoint3 MoveInputVec;
+        char pad1[0x38];
+        bool bAutoMove;
+    } Data;
+
+protected:
+    void HandleMovementInput();
+};
+
+// src: PC_PDB_2019 0x140f44870
+void PlayerControls::HandleMovementInput()
+{
+    int moveMode = 0;
+    if (Data.bAutoMove)
+        Data.MoveInputVec.y = 1.0f;
+
+    if (((ActorState*)((char*)(void*)pPlayer_2 + 0x128))->vtable->IsSprinting(
+            (ActorState*)((char*)(void*)pPlayer_2 + 0x128))
+        && Actor_CanRun((void*)pPlayer_2))
+        moveMode = 0x100;
+    if (ActorState_DoGetMoveModeBits((ActorState*)((char*)(void*)pPlayer_2 + 0x128), 0x400))
+        moveMode |= 0x400;
+
+    float negPi = -3.1415927f;
+    float direction = Actor_GetDirection((void*)pPlayer_2);
+    float facing = direction;
+    if (direction > real_40490fdb)
+        facing = fmodf(direction - negPi, 6.2831855f) - real_40490fdb;
+    else if (direction >= negPi)
+        facing = direction;
+    else
+        facing = fmodf(direction - negPi, 6.2831855f) + real_40490fdb;
+
+    if (Actor_GetDesiredSpeed((void*)pPlayer_2) > 0.0f)
+    {
+        float heading = Actor_GetDirection((void*)pPlayer_2);
+        float facing2 = heading;
+        if (heading > real_40490fdb)
+            facing2 = fmodf(heading - negPi, 6.2831855f) - real_40490fdb;
+        else if (heading >= negPi)
+            facing2 = heading;
+        else
+            facing2 = fmodf(heading - negPi, 6.2831855f) + real_40490fdb;
+
+        if (facing2 >= 0)
+            moveMode |= 4;
+        else
+            moveMode |= 8;
+        if (facing2 <= real_bfc90fdb || facing2 >= real_3fc90fdb)
+            moveMode |= 1;
+        else
+            moveMode |= 2;
+
+        NiPoint3 rotationSpeed;
+        ((ActorState*)((char*)(void*)pPlayer_2 + 0x128))->vtable->GetRotationSpeed(
+            (ActorState*)((char*)(void*)pPlayer_2 + 0x128), &rotationSpeed);
+        float speedZ = rotationSpeed.z;
+        if (speedZ < 0)
+            moveMode |= 0x10;
+        else
+            moveMode |= 0x20;
+
+        if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_116) || *(bool*)((char*)this + 0x89))
+            moveMode |= 0x80;
+        else
+            moveMode |= 0x40;
+
+        if (Actor_GetMoving((void*)pPlayer_2)
+            && ((ActorState_DoGetMoveMode_void((ActorState*)((char*)(void*)pPlayer_2 + 0x128)) | moveMode) & 0xC) == 0xC
+            && fabsf(facing2 - facing) > fReverseDirThreshold_G_uValue_str * 180.0f * DEG_TO_RAD_PlayerControls)
+        {
+            if ((S13_PlayerControls & 1) == 0)
+            {
+                S13_PlayerControls |= 1;
+                BSFixedString_ctor_char(&strReverseDirAnim_PlayerControls, string_856);
+                atexit(atexit_PlayerControls_HandleMovementInput_strReverseDirAnim);
+            }
+            ((AnimationHolder*)((char*)(void*)pPlayer_2 + 0x48))->vtable->NotifyAnimationGraphImpl(
+                (AnimationHolder*)((char*)(void*)pPlayer_2 + 0x48), &strReverseDirAnim_PlayerControls);
+        }
+    }
+    else
+    {
+        Actor_GetMoving((void*)pPlayer_2);
+    }
+    ActorState_DoSetMoveMode((ActorState*)((char*)(void*)pPlayer_2 + 0x128), (unsigned short)moveMode);
+}
+}   // namespace ns_PlayerControls_HandleMovementInput
+
+// @f4 0x140f458c0
+namespace ns_PlayerControls_CalculateCameraLockedMovement {
+struct NiPoint2 {
+    float x;
+    float y;
+};
+
+struct NiPoint3A : public NiPoint3 {
+    float w;
+};
+
+class IMovementState {
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual void GetTargetAngle(NiPoint3A& aOut) const;
+
+    bool CanStrafe() const;
+};
+
+struct ActorPadding {
+    uint64_t q00; uint64_t q08; uint64_t q10; uint64_t q18;
+    uint64_t q20; uint64_t q28; uint64_t q30; uint64_t q38;
+    uint64_t q40; uint64_t q48; uint64_t q50; uint64_t q58;
+    uint64_t q60; uint64_t q68; uint64_t q70; uint64_t q78;
+    uint64_t q80; uint64_t q88; uint64_t q90; uint64_t q98;
+    uint64_t qa0; uint64_t qa8; uint64_t qb0; uint64_t qb8;
+    uint64_t qc0; uint64_t qc8; uint64_t qd0; uint64_t qd8;
+    uint64_t qe0; uint64_t qe8; uint64_t qf0; uint64_t qf8;
+    uint64_t q100; uint64_t q108; uint64_t q110; uint64_t q118;
+    uint64_t q120;
+};
+
+class Actor {
+public:
+    ActorPadding baseData;
+    IMovementState movementState;
+};
+
+class PlayerCamera {
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03();
+    virtual void V04(); virtual void V05(); virtual void V06(); virtual void V07();
+    virtual void V08(); virtual void V09(); virtual void V0a(); virtual void V0b();
+    virtual void V0c(); virtual void V0d(); virtual void V0e(); virtual void V0f();
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13();
+    virtual void V14(); virtual void V15(); virtual void V16(); virtual void V17();
+    virtual void V18(); virtual void V19(); virtual void V1a(); virtual void V1b();
+    virtual void V1c(); virtual void V1d(); virtual void V1e(); virtual void V1f();
+    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23();
+    virtual void V24(); virtual void V25(); virtual void V26(); virtual void V27();
+    virtual void V28(); virtual void V29(); virtual void V2a(); virtual void V2b();
+    virtual void V2c(); virtual void V2d(); virtual void V2e(); virtual void V2f();
+    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33();
+    virtual void V34(); virtual void V35(); virtual void V36(); virtual void V37();
+    virtual void V38(); virtual void V39(); virtual void V3a(); virtual void V3b();
+    virtual void V3c(); virtual void V3d(); virtual void V3e(); virtual void V3f();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43();
+    virtual void V44(); virtual void V45(); virtual void V46(); virtual void V47();
+    virtual void V48(); virtual void V49(); virtual void V4a(); virtual void V4b();
+    virtual void V4c(); virtual void V4d(); virtual void V4e(); virtual void V4f();
+    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53();
+    virtual void V54(); virtual void V55(); virtual void V56(); virtual void V57();
+    virtual void V58(); virtual void V59(); virtual void V5a(); virtual void V5b();
+    virtual void V5c(); virtual void V5d(); virtual void V5e(); virtual void V5f();
+    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63();
+    virtual void V64(); virtual void V65(); virtual void V66(); virtual void V67();
+    virtual void V68(); virtual void V69(); virtual void V6a(); virtual void V6b();
+    virtual void V6c(); virtual void V6d(); virtual void V6e(); virtual void V6f();
+    virtual void V70(); virtual void V71(); virtual void V72(); virtual void V73();
+    virtual void V74(); virtual void V75(); virtual void V76(); virtual void V77();
+    virtual void V78(); virtual void V79(); virtual void V7a(); virtual void V7b();
+    virtual void V7c(); virtual void V7d(); virtual void V7e(); virtual void V7f();
+    virtual void V80(); virtual void V81(); virtual void V82(); virtual void V83();
+    virtual void V84(); virtual void V85(); virtual void V86(); virtual void V87();
+    virtual void V88(); virtual void V89(); virtual void V8a(); virtual void V8b();
+    virtual void V8c(); virtual void V8d();
+    virtual bool IsMovementBlocked();
+};
+
+struct MovementData {
+    uint64_t header;
+    float heading;
+    float unk0c;
+    float speed;
+    float strafe;
+    float rotationSpeed;
+    float unk1c;
+    float scale;
+    float unk24;
+    uint64_t unk28;
+};
+
+struct PlayerControlsMovementData : public MovementData {
+    NiPoint3A TargetAngle_WS;
+};
+
+struct PlayerControlsData {
+    NiPoint2 moveInputVec;
+    float lookInputX;
+    float lookInputY;
+    uint32_t d10; uint32_t d14; uint32_t d18; uint32_t d1c;
+    uint32_t d20; uint32_t d24; uint32_t d28; uint32_t d2c;
+    uint32_t d30; uint32_t d34; uint32_t d38; uint32_t d3c;
+    uint32_t d40;
+    uint8_t b44;
+    bool bAutoMove;
+    bool bForceWalk;
+};
+
+struct PlayerControlsBases {
+    uint64_t q00; uint64_t q08; uint64_t q10; uint64_t q18;
+    uint64_t q20; uint64_t q28; uint64_t q30; uint64_t q38;
+};
+
+class PlayerControls {
+public:
+    enum LERP_GRAPH {
+        LERP_GRAPH_0 = 0,
+        LERP_GRAPH_1 = 1
+    };
+
+    PlayerControlsBases bases;
+    uint32_t singletonPad;
+    PlayerControlsData Data;
+
+    float GetLerpGraphValue(LERP_GRAPH aeGraph, float afValue) const;
+
+private:
+    void CalculateCameraLockedMovement(const Actor& arActor, PlayerControlsMovementData& arNormalizedOutputData);
+};
+
+extern const float DEG_180_PlayerControls;
+extern const float DEG_90_PlayerControls;
+extern const NiPoint2 NiPoint2_ZERO;
+extern const float real_358637bd;
+extern const float real_3f800000;
+extern const float real_40000000;
+extern bool bForceFirstPersonLerpGraph_G_uValue_str;
+extern const Actor* TESObjectREFR_pPlayerRefr;
+extern PlayerCamera* pPlayer_2;
+extern void* BSTSingletonSDMBase_pinstanceS_116;
+
+extern bool BSInputDeviceManager_IsGamepadConnected(void* pDeviceManager);
+
+// src: PC_PDB_2019 0x140f458c0
+void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerControlsMovementData& arNormalizedOutputData) {
+    arNormalizedOutputData.rotationSpeed = Data.lookInputX;
+    arNormalizedOutputData.speed = !Data.bForceWalk ? Data.lookInputY : 0.0f;
+    arNormalizedOutputData.strafe = 0.0f;
+
+    arActor.movementState.GetTargetAngle(arNormalizedOutputData.TargetAngle_WS);
+    const float yawScale = DEG_180_PlayerControls;
+    const float pitchScale = DEG_90_PlayerControls;
+    arNormalizedOutputData.TargetAngle_WS.z += yawScale * Data.lookInputX;
+    arNormalizedOutputData.TargetAngle_WS.x += pitchScale * Data.lookInputY;
+
+    NiPoint2 moveInputVec = Data.moveInputVec;
+    if (!arActor.movementState.CanStrafe()) {
+        moveInputVec.x = 0.0f;
+    }
+
+    if (moveInputVec.x != NiPoint2_ZERO.x || moveInputVec.y != NiPoint2_ZERO.y) {
+        arNormalizedOutputData.heading = atan2f(moveInputVec.x, moveInputVec.y);
+        float len = sqrtf(moveInputVec.y * moveInputVec.y + moveInputVec.x * moveInputVec.x);
+        if (!(len > real_358637bd)) {
+            len = 0.0f;
+        }
+        if (len > real_3f800000) {
+            len = real_3f800000;
+        } else if (len < 0.0f) {
+            len = 0.0f;
+        }
+
+        bool useGraph = bForceFirstPersonLerpGraph_G_uValue_str || (&arActor == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsMovementBlocked());
+        LERP_GRAPH eGraph = useGraph ? LERP_GRAPH_1 : LERP_GRAPH_0;
+        float v = GetLerpGraphValue(eGraph, len);
+        float scale = (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_116) || Data.bAutoMove) ? real_40000000 : real_3f800000;
+        arNormalizedOutputData.scale = scale * v;
+    }
+}
+}   // namespace ns_PlayerControls_CalculateCameraLockedMovement
+
+// @f4 0x140f45de0
+namespace ns_PlayerControlsUtils_RemoveDeadzone {
+// A 2D float vector used by the renderer and the input system. // src: PDB 1.10.155
+struct NiPoint2
+{
+    float x;
+    float y;
+};
+
+namespace PlayerControlsUtils // src: PDB 1.10.155
+{
+
+// Squashes a look or move input vector into the deadzone-free range: axis values inside the deadzone snap to
+// zero and the rest are rescaled so the full stick range maps to 0..1 per axis.
+void RemoveDeadzone(NiPoint2* arInput, float afDeadzone) // src: PDB 1.10.155
+{
+    float absX = fabsf(arInput->x);
+    float signX = arInput->x < 0.0f ? -1.0f : 1.0f;
+    if (absX < afDeadzone)
+        arInput->x = 0.0f;
+    else
+        arInput->x = (absX - afDeadzone) * signX / (1.0f - afDeadzone);
+
+    float absY = fabsf(arInput->y);
+    float signY = arInput->y < 0.0f ? -1.0f : 1.0f;
+    if (absY < afDeadzone)
+        arInput->y = 0.0f;
+    else
+        arInput->y = (absY - afDeadzone) * signY / (1.0f - afDeadzone);
+}
+
+} // namespace PlayerControlsUtils
+}   // namespace ns_PlayerControlsUtils_RemoveDeadzone
+
+// @f4 0x140f45e90
+namespace ns_PlayerControlsUtils_SnapToAxis {
+extern const NiPoint2 NiPoint2_ZERO;
+
+static inline float SnapAxisSign(float value)
+{
+    return value < 0.0f ? -1.0f : 1.0f;
+}
+
+static inline float SnapAxisPositive(float value)
+{
+    return value > 0.0f ? value : 0.0f;
+}
+
+static inline float SnapAxisCut(float other, float threshold)
+{
+    // Q14: Keep the positive branch explicit when scaling the other axis.
+    const float scale = ((threshold - fabsf(other)) * (1.0f / threshold)) > 0.0f
+        ? ((threshold - fabsf(other)) * (1.0f / threshold)) : 0.0f;
+    float cut = (1.0f - scale) * threshold;
+    return cut;
+}
+
+namespace PlayerControlsUtils
+{
+// src: PC_PDB_2019 0x140f45e90
+void SnapToAxis(NiPoint2& arInput, float afThreshold)
+{
+    if (afThreshold > 0.0f)
+    {
+        if (afThreshold >= 1.0f)
+            return;
+
+        NiPoint2 newInput(NiPoint2_ZERO);
+        {
+            const float sign = SnapAxisSign(arInput.x);
+            float cut = SnapAxisCut(arInput.y, afThreshold);
+            const float amount = SnapAxisPositive(fabsf(arInput.x) - cut);
+            newInput.x = fabsf(amount) * sign / (1.0f - cut);
+        }
+        {
+            const float sign = SnapAxisSign(arInput.y);
+            float cut = SnapAxisCut(arInput.x, afThreshold);
+            const float amount = SnapAxisPositive(fabsf(arInput.y) - cut);
+            newInput.y = fabsf(amount) * sign / (1.0f - cut);
+        }
+        arInput = newInput;
+    }
+}
+}
+}   // namespace ns_PlayerControlsUtils_SnapToAxis
+
+// @f4 0x140f49510
+namespace ns_AutoMoveHandler_HandleEvent {
+// AutoMoveHandler::HandleEvent(const ButtonEvent*): when the auto-move button is let go (value 0, held time not
+// negative), auto-move is switched on or off; the event is marked as fully used (2).
+// src: modding community (CommonLibF4: BSInputEventUser's button HandleEvent is vtable slot 8; ButtonEvent's value
+// and held-down time)
+
+// A button was pressed, held or let go.  src: modding community (InputEvent / ButtonEvent layout)
+struct ButtonEvent_140f49510 {
+    uint64_t unk00;         // 00
+    uint64_t unk08;         // 08
+    uint64_t unk10;         // 10
+    uint64_t unk18;         // 18
+    uint32_t unk20;         // 20
+    uint32_t handled;       // 24
+    uint64_t unk28;         // 28
+    uint32_t idCode;        // 30
+    uint32_t unk34;         // 34
+    float    value;         // 38: 0 when let go
+    float    heldDownSecs;  // 3C
+};
+
+// The player controls' shared input state.  src: modding community (PlayerControlsData)
+struct PlayerControlsData_140f49510 {
+    uint64_t unk00;     // 00
+    uint64_t unk08;     // 08
+    uint64_t unk10;     // 10
+    uint64_t unk18;     // 18
+    uint64_t unk20;     // 20
+    uint64_t unk28;     // 28
+    uint64_t unk30;     // 30
+    uint64_t unk38;     // 38
+    uint32_t unk40;     // 40
+    bool     autoMove;  // 44
+};
+
+// Handles the auto-move control.  src: RTTI
+class AutoMoveHandler {
+public:
+    virtual void HandleEvent(ButtonEvent_140f49510* a_event);
+
+    uint64_t                      unk08;  // 08
+    PlayerControlsData_140f49510* data;   // 10
+};
+
+void AutoMoveHandler::HandleEvent(ButtonEvent_140f49510* a_event)
+{
+    if (a_event->value == 0.0f && a_event->heldDownSecs >= 0.0f) {
+        data->autoMove = !data->autoMove;
+    }
+    a_event->handled = 2;
+}
+}   // namespace ns_AutoMoveHandler_HandleEvent
+
+// @f4 0x140f49540
+namespace ns_GrabRotationHandler_HandleEvent {
+struct StringRef
+{
+    void* value;
+};
+
+struct Action
+{
+    virtual void unk00() = 0;
+    virtual void unk08() = 0;
+    virtual StringRef* unk10() = 0;
+    uint64_t unk08Data;
+    uint64_t unk10Data;
+    uint64_t unk18Data;
+    uint32_t unk20Data;
+    uint32_t phase;
+    uint64_t unk28Data;
+    uint64_t unk30Data;
+    float magnitude;
+    float threshold;
+};
+
+struct State
+{
+    uint64_t unk00Data;
+    uint64_t unk08Data;
+    uint64_t unk10Data;
+    uint64_t unk18Data;
+    uint64_t unk20Data;
+    uint8_t mode;
+};
+
+extern "C" {
+extern uint32_t UserEvents_QSprint_local_static_guard;
+extern void* UserEvents_QSprint_SprintStr;
+extern uint32_t UserEvents_QPrimaryAttack_local_static_guard;
+extern void* UserEvents_QPrimaryAttack_PrimaryAttackStr;
+extern uint8_t atexit_UserEvents_QSprint_SprintStr;
+extern uint8_t atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr;
+extern void* pPlayer_2;
+extern float real_3f800000;
+extern float real_bf800000;
+extern float real_3d4ccccd;
+extern char string_855[];
+extern char string_853[];
+void BSFixedString_ctor_char(void* str, const char* value);
+void atexit_atonexit(void* registry);
+void PlayerCharacter_ModGrabUserRotation(void* target, uint8_t index, float value);
+}
+
+void GrabRotationHandler_HandleEvent(State* source, Action* action)
+{
+    if ((UserEvents_QSprint_local_static_guard & 1) == 0)
+    {
+        UserEvents_QSprint_local_static_guard |= 1;
+        BSFixedString_ctor_char(&UserEvents_QSprint_SprintStr, string_855);
+        atexit_atonexit(&atexit_UserEvents_QSprint_SprintStr);
+    }
+
+    StringRef* ref = action->unk10();
+    if (ref->value == UserEvents_QSprint_SprintStr)
+    {
+        if (action->magnitude == 0.0f && action->threshold >= 0.0f)
+            source->mode = (source->mode + 1) % 3;
+    }
+    else
+    {
+        if ((UserEvents_QPrimaryAttack_local_static_guard & 1) == 0)
+        {
+            UserEvents_QPrimaryAttack_local_static_guard |= 1;
+            BSFixedString_ctor_char(&UserEvents_QPrimaryAttack_PrimaryAttackStr, string_853);
+            atexit_atonexit(&atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
+        }
+
+        StringRef* other = action->unk10();
+        float scale = (other->value == UserEvents_QPrimaryAttack_PrimaryAttackStr) ? real_3f800000 : real_bf800000;
+        PlayerCharacter_ModGrabUserRotation(pPlayer_2, source->mode, scale * action->magnitude * real_3d4ccccd);
+    }
+
+    action->phase = 2;
+}
+}   // namespace ns_GrabRotationHandler_HandleEvent
+
+// @f4 0x140f49670
+namespace ns_JumpHandler_HandleEvent {
+// The player singleton and the sound/notification owner.  src: reasoned name
+extern "C" void* pPlayer_2;
+extern "C" void* BSTSingletonSDMBase_pinstanceS_85;
+
+// Actor and weapon-state probes used to decide whether the jump is instant.
+// src: reasoned name
+extern "C" void* Actor_GetCharController(void* player);
+extern "C" bool Actor_IsOnMount(void* player);
+extern "C" bool ActorState_DoGetMoveModeBits(void* subobject, uint32_t mask);
+extern "C" void Actor_Jump(void* player, float value);
+extern "C" void PlayerControls_DoAction(void* owner, uint32_t id, uint32_t mode);
+
+// The jump parameters handed to the handler: the height, the offset from the
+// ground and the result word the handler always arms.  src: reasoned name
+struct JumpParams {
+    uint8_t pad024[0x24];
+    int32_t m_iJumpState;     // 0x24
+    uint8_t pad028[0x10];
+    float m_fHeight;          // 0x38
+    float m_fGroundOffset;    // 0x3c
+};
+
+// JumpHandler state: whether the airborne transition was already reported.
+// src: reasoned name
+struct JumpHandler {
+    uint8_t pad020[0x20];
+    uint8_t m_bAirborneReported;    // 0x20
+};
+
+// Handles the jump transition for this frame: an instant jump when the actor
+// leaves the ground without an offset, otherwise tracks the airborne report.
+// src: JumpHandler, virtual function slot 8 (RTTI)
+void JumpHandler_HandleEvent(JumpHandler* self, JumpParams* params)
+{
+    float height = params->m_fHeight;
+
+    if (height != 0.0f && params->m_fGroundOffset == 0.0f) {
+        void* actor = Actor_GetCharController(pPlayer_2);
+        bool skipAnimation = ((*(uint32_t*)((char*)actor + 0x300) >> 10) & 1) ? true : false;
+        if ((actor != 0 && skipAnimation)
+            || Actor_IsOnMount(pPlayer_2)
+            || ActorState_DoGetMoveModeBits((char*)pPlayer_2 + 0x128, 0x400))
+            Actor_Jump(pPlayer_2, -FLT_MAX);
+    } else if (!self->m_bAirborneReported && height != 0.0f && params->m_fGroundOffset >= 0.4f) {
+        PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x8c, 2);
+        self->m_bAirborneReported = 1;
+    } else if (height == 0.0f && params->m_fGroundOffset >= 0.0f) {
+        self->m_bAirborneReported = 0;
+    }
+
+    params->m_iJumpState = 1;
+}
+}   // namespace ns_JumpHandler_HandleEvent
+
+// @f4 0x140f49830
+namespace ns_LookHandler_HandleEvent_ThumbstickEvent {
+// LookHandler::HandleEvent(const ThumbstickEvent*): the look stick. When the stick is pushed past 0.05 on either axis
+// while the camera-side check allows it (BSTSingletonSDMBase_pinstanceS_7, MenuTopicManager_StopRotation) and the player is in the state PlayerCharacter_QUpdatingDialogueRotation
+// tests, PlayerCharacter_StopRotation runs on the player. Unless the player is in that state, the stick's x and y become the look
+// input in the player controls' data. The event is marked handled.
+// src: modding community (CommonLibF4: BSInputEventUser's thumbstick HandleEvent is vtable slot 4; the event's
+// handled field)
+
+// A thumbstick moved.  src: modding community (InputEvent / ThumbstickEvent layout)
+struct ThumbstickEvent_140f49830 {
+    uint64_t unk00;    // 00
+    uint64_t unk08;    // 08
+    uint64_t unk10;    // 10
+    uint64_t unk18;    // 18
+    uint32_t unk20;    // 20
+    uint32_t handled;  // 24: 1 = handled
+    uint64_t unk28;    // 28
+    uint32_t idCode;   // 30
+    uint32_t unk34;    // 34
+    float    x;        // 38
+    float    y;        // 3C
+};
+
+// The player controls' shared input state.  src: modding community (PlayerControlsData)
+struct PlayerControlsData_140f49830 {
+    uint64_t unk00;  // 00
+    float    lookX;  // 08
+    float    lookY;  // 0C
+};
+
+struct Player {
+    bool PlayerCharacter_QUpdatingDialogueRotation();  // (reasoned) a state in which the stick does not look around
+    void PlayerCharacter_StopRotation();
+};
+
+struct CameraSide {
+    bool MenuTopicManager_StopRotation();
+
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint32_t unk48;  // 48
+    bool     active; // 4C
+};
+
+extern Player*     pPlayer_2;  // the player
+extern CameraSide* BSTSingletonSDMBase_pinstanceS_7;
+
+// Handles the look controls.  src: RTTI
+class LookHandler {
+public:
+    virtual void HandleEvent(ThumbstickEvent_140f49830* a_event);
+
+    uint64_t                     unk08;  // 08
+    PlayerControlsData_140f49830* data;   // 10
+};
+
+void LookHandler::HandleEvent(ThumbstickEvent_140f49830* a_event)
+{
+    if (BSTSingletonSDMBase_pinstanceS_7->active && (a_event->x > 0.05f || a_event->y > 0.05f) && pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation() &&
+        BSTSingletonSDMBase_pinstanceS_7->MenuTopicManager_StopRotation()) {
+        pPlayer_2->PlayerCharacter_StopRotation();
+    }
+    if (!pPlayer_2->PlayerCharacter_QUpdatingDialogueRotation()) {
+        data->lookX = a_event->x;
+        data->lookY = a_event->y;
+    }
+    a_event->handled = 1;
+}
+}   // namespace ns_LookHandler_HandleEvent_ThumbstickEvent
+
+// @f4 0x140f498d0
+namespace ns_MeleeThrowHandler_HandleEvent {
+// src: PC_PDB_2019 0x140f498d0
+struct ButtonEvent {
+    virtual void Unk00() = 0;
+    virtual void Unk08() = 0;
+    virtual const void* GetName() const = 0;
+    uint8_t unk08[0x1c];
+    mutable uint32_t id;
+    uint8_t unk28[0x10];
+    float fValue;
+    float fHeldDownSecs;
+};
+
+class HeldStateHandler {
+public:
+    virtual ~HeldStateHandler() {}
+    virtual void HandleEvent(const ButtonEvent* apEvent) = 0;
+    uint8_t unk10[0x20];
+};
+
+class MeleeThrowHandler : public HeldStateHandler {
+public:
+    bool bButtonHoldDebounce;
+    bool bPressRegistered;
+    bool bQueueThrow;
+    virtual void HandleEvent(const ButtonEvent* apEvent);
+};
+
+struct WeaponObject {
+    uint8_t unk00[0x2cf];
+    uint8_t unk2cf;
+};
+
+struct RefCounted {
+    virtual void Release(uint32_t flags) = 0;
+    long refCount;
+};
+
+struct ObjectInstance {
+    WeaponObject* object;
+    RefCounted* refCounted;
+};
+
+struct ActorValue {
+    uint8_t unk00[0x190];
+    void* unk190;
+};
+
+struct PowerArmorComponent {
+    virtual void Unk00();
+    virtual float SetValue(void* value);
+};
+
+struct Actor {
+    virtual void Unk000() = 0; virtual void Unk008() = 0; virtual void Unk010() = 0; virtual void Unk018() = 0;
+    virtual void Unk020() = 0; virtual void Unk028() = 0; virtual void Unk030() = 0; virtual void Unk038() = 0;
+    virtual void Unk040() = 0; virtual void Unk048() = 0; virtual void Unk050() = 0; virtual void Unk058() = 0;
+    virtual void Unk060() = 0; virtual void Unk068() = 0; virtual void Unk070() = 0; virtual void Unk078() = 0;
+    virtual void Unk080() = 0; virtual void Unk088() = 0; virtual void Unk090() = 0; virtual void Unk098() = 0;
+    virtual void Unk0a0() = 0; virtual void Unk0a8() = 0; virtual void Unk0b0() = 0; virtual void Unk0b8() = 0;
+    virtual void Unk0c0() = 0; virtual void Unk0c8() = 0; virtual void Unk0d0() = 0; virtual void Unk0d8() = 0;
+    virtual void Unk0e0() = 0; virtual void Unk0e8() = 0; virtual void Unk0f0() = 0; virtual void Unk0f8() = 0;
+    virtual void Unk100() = 0; virtual void Unk108() = 0; virtual void Unk110() = 0; virtual void Unk118() = 0;
+    virtual void Unk120() = 0; virtual void Unk128() = 0; virtual void Unk130() = 0; virtual void Unk138() = 0;
+    virtual void Unk140() = 0; virtual void Unk148() = 0; virtual void Unk150() = 0; virtual void Unk158() = 0;
+    virtual void Unk160() = 0; virtual void Unk168() = 0; virtual void Unk170() = 0; virtual void Unk178() = 0;
+    virtual void Unk180() = 0; virtual void Unk188() = 0; virtual void Unk190() = 0; virtual void Unk198() = 0;
+    virtual void Unk1a0() = 0; virtual void Unk1a8() = 0; virtual void Unk1b0() = 0; virtual void Unk1b8() = 0;
+    virtual void Unk1c0() = 0; virtual void Unk1c8() = 0; virtual void Unk1d0() = 0; virtual void Unk1d8() = 0;
+    virtual void Unk1e0() = 0; virtual void Unk1e8() = 0; virtual void Unk1f0() = 0; virtual void Unk1f8() = 0;
+    virtual void Unk200() = 0; virtual void Unk208() = 0; virtual void Unk210() = 0; virtual void Unk218() = 0;
+    virtual void Unk220() = 0; virtual void Unk228() = 0; virtual void Unk230() = 0; virtual void Unk238() = 0;
+    virtual void Unk240() = 0; virtual void Unk248() = 0; virtual void Unk250() = 0; virtual void Unk258() = 0;
+    virtual void Unk260() = 0; virtual void Unk268() = 0; virtual void Unk270() = 0; virtual void Unk278() = 0;
+    virtual void Unk280() = 0; virtual void Unk288() = 0; virtual void Unk290() = 0; virtual void Unk298() = 0;
+    virtual void Unk2a0() = 0; virtual void Unk2a8() = 0; virtual void Unk2b0() = 0; virtual void Unk2b8() = 0;
+    virtual void Unk2c0() = 0; virtual void Unk2c8() = 0; virtual void Unk2d0() = 0; virtual void Unk2d8() = 0;
+    virtual void Unk2e0() = 0; virtual void Unk2e8() = 0; virtual void Unk2f0() = 0; virtual void Unk2f8() = 0;
+    virtual void Unk300() = 0; virtual void Unk308() = 0; virtual void Unk310() = 0; virtual void Unk318() = 0;
+    virtual void Unk320() = 0; virtual void Unk328() = 0; virtual void Unk330() = 0; virtual void Unk338() = 0;
+    virtual void Unk340() = 0; virtual void Unk348() = 0; virtual void Unk350() = 0; virtual void Unk358() = 0;
+    virtual void Unk360() = 0; virtual void Unk368() = 0; virtual void Unk370() = 0; virtual void Unk378() = 0;
+    virtual void Unk380() = 0; virtual void Unk388() = 0; virtual void Unk390() = 0; virtual void Unk398() = 0;
+    virtual void Unk3a0() = 0; virtual void Unk3a8() = 0; virtual void Unk3b0() = 0; virtual void Unk3b8() = 0;
+    virtual void Unk3c0() = 0; virtual void Unk3c8() = 0; virtual void Unk3d0() = 0; virtual void Unk3d8() = 0;
+    virtual void Unk3e0() = 0; virtual void Unk3e8() = 0; virtual void Unk3f0() = 0; virtual void Unk3f8() = 0;
+    virtual void Unk400() = 0; virtual void Unk408() = 0; virtual void Unk410() = 0; virtual void Unk418() = 0;
+    virtual void Unk420() = 0; virtual void Unk428() = 0; virtual void Unk430() = 0; virtual void Unk438() = 0;
+    virtual void Unk440() = 0; virtual void Unk448() = 0; virtual void Unk450() = 0; virtual void Unk458() = 0;
+    virtual void Unk460() = 0; virtual void Unk468() = 0; virtual void Unk470() = 0; virtual void Unk478() = 0;
+    virtual void Unk480() = 0; virtual void Unk488() = 0; virtual void Unk490() = 0; virtual void Unk498() = 0;
+    virtual void Unk4a0() = 0; virtual void Unk4a8() = 0; virtual void Unk4b0() = 0; virtual void Unk4b8() = 0;
+    virtual void Unk4c0() = 0; virtual void Unk4c8() = 0; virtual void Unk4d0() = 0; virtual void Unk4d8() = 0;
+    virtual void Unk4e0() = 0; virtual void Unk4e8() = 0; virtual void Unk4f0() = 0; virtual void Unk4f8() = 0;
+    virtual void Unk500() = 0; virtual void Unk508() = 0; virtual void Unk510() = 0; virtual void Unk518() = 0;
+    virtual void Unk520() = 0; virtual void Unk528() = 0; virtual void Unk530() = 0; virtual void Unk538() = 0;
+    virtual void Unk540() = 0; virtual void Unk548() = 0; virtual void Unk550() = 0; virtual void Unk558() = 0;
+    virtual void Unk560() = 0; virtual void Unk568() = 0; virtual void Unk570() = 0; virtual void Unk578() = 0;
+    virtual void Unk580() = 0; virtual void Unk588() = 0; virtual void Unk590() = 0; virtual void Unk598() = 0;
+    virtual void Unk5a0() = 0; virtual void Unk5a8() = 0; virtual void Unk5b0() = 0; virtual void Unk5b8() = 0;
+    virtual void Unk5c0() = 0; virtual void Unk5c8() = 0; virtual void Unk5d0() = 0; virtual void Unk5d8() = 0;
+    virtual void Unk5e0() = 0; virtual void Unk5e8() = 0; virtual void Unk5f0() = 0; virtual void Unk5f8() = 0;
+    virtual void Unk600() = 0; virtual void Unk608() = 0; virtual void Unk610() = 0; virtual void Unk618() = 0;
+    virtual void Unk620() = 0; virtual void Unk628() = 0; virtual void Unk630() = 0; virtual void Unk638() = 0;
+    virtual void Unk640() = 0;
+    virtual void HandleAction(uint8_t enabled) = 0;
+    uint8_t unk08[0x50];
+    PowerArmorComponent powerArmor;
+    uint8_t unk60[0xd4];
+    uint32_t flags134;
+    uint8_t pad138[0x1c8];
+    void* field300;
+};
+
+extern Actor* pPlayer_2;
+ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
+bool PowerArmor_QActorInPowerArmor(Actor* actor);
+void PowerArmor_FireFusionCore(Actor* actor);
+void* PowerArmor_GetFusionCoreLaunchPerk();
+uint8_t Actor_GetPerkRank(Actor* actor, void* perk);
+
+struct Controls { uint8_t unk00; };
+extern Controls* BSTSingletonSDMBase_pinstanceS_85;
+bool PlayerControls_CanPerformAction(Controls* controls, uint32_t action);
+bool PlayerControls_DoAction(Controls* controls, uint32_t action, uint32_t count);
+
+void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(ObjectInstance* instance, void* form, void* data);
+void AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* manager, uint8_t action, ObjectInstance** out);
+void PerkUtilities_CreateGrenadeTrajectory(ObjectInstance* instance);
+void PerkUtilities_RemoveGrenadeTrajectory();
+bool BGSEntryPoint_HandleEntryPoint(uint32_t entryPoint, Actor* actor, float* value);
+
+class BSFixedString {
+public:
+    BSFixedString(const char* text) throw();
+    void* data;
+};
+extern BSFixedString UserEvents_QForceRelease_ForceReleaseStr;
+extern uint32_t UserEvents_QForceRelease_local_static_guard;
+extern uint8_t atexit_UserEvents_QForceRelease_ForceReleaseStr;
+extern float fThrowDelay_G_uValue_str;
+
+struct Sound { uint8_t data; };
+extern Sound* PlayerGrenadeMineArmedSound_DO_pForm;
+void UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool(Sound* sound, bool play);
+
+struct Factory { uint8_t unk00[0x10]; };
+struct EventSource { uint8_t unk00[0x10]; };
+extern Factory BSTSingletonSDMOpStaticBuffer_cBuffer_29;
+extern EventSource* BSTSingletonSDMBase_pinstanceS_8;
+struct Helper { uint8_t unk00[0x10]; uint8_t target; };
+extern Helper* BSTSingletonSDMBase_pinstanceS_128;
+Helper* BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(void* factory, uint8_t* source);
+void BSTEventSource_MeleeAttackJustReleasedEvent_Notify(uint8_t* target, bool* flag);
+
+
+struct BoolEvt_ { bool v; };
+struct ThrowLambda { ObjectInstance** out; };
+void AIProcess_ForEachEquippedItem_lambda_d7ee3447(void* manager, uint8_t action, ThrowLambda* lambda);
+inline void ForEachEquipped_(void* m, uint8_t a, ObjectInstance** o) { ThrowLambda f; f.out = o; AIProcess_ForEachEquippedItem_lambda_d7ee3447(m, a, &f); }
+void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent);
+void HandleEvent(MeleeThrowHandler* self, const ButtonEvent* apEvent)
+{
+    if (0.0f != apEvent->fValue && 0.0f == apEvent->fHeldDownSecs)
+    {
+        self->bButtonHoldDebounce = 0;
+        self->bPressRegistered = 1;
+    }
+
+    if (self->bPressRegistered && !self->bButtonHoldDebounce &&
+        0.0f != apEvent->fValue && apEvent->fHeldDownSecs >= fThrowDelay_G_uValue_str)
+    {
+        ObjectInstance thrownWeapon;
+        BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&thrownWeapon, 0, 0);
+        ObjectInstance* candidate = &thrownWeapon;
+        ForEachEquipped_(pPlayer_2->field300, 0x2b, &candidate);
+
+        if (thrownWeapon.object)
+        {
+            if (PlayerControls_CanPerformAction(BSTSingletonSDMBase_pinstanceS_85, 0x76))
+            {
+                float fshowGrenadeTrajectory = 0.0f;
+                if (thrownWeapon.object->unk2cf == 0xa &&
+                    BGSEntryPoint_HandleEntryPoint(0x85, pPlayer_2, &fshowGrenadeTrajectory) &&
+                    fshowGrenadeTrajectory > 0.0f)
+                    PerkUtilities_CreateGrenadeTrajectory(&thrownWeapon);
+
+                UIUtils_PlayMenuSound_BGSSoundDescriptorForm_bool(PlayerGrenadeMineArmedSound_DO_pForm, true);
+                self->bButtonHoldDebounce = true;
+                self->bQueueThrow = true;
+            }
+        }
+        else
+        {
+            bool entered = false;
+            if (PowerArmor_QActorInPowerArmor(pPlayer_2))
+            {
+                Actor* p1 = pPlayer_2;
+                ActorValue* av = BSTSingletonImplicit_ActorValue_QInstance();
+                if (p1->powerArmor.SetValue(av->unk190) > 0.0f && PowerArmor_GetFusionCoreLaunchPerk())
+                {
+                    Actor* p2 = pPlayer_2;
+                    if (Actor_GetPerkRank(p2, PowerArmor_GetFusionCoreLaunchPerk()))
+                    {
+                        PowerArmor_FireFusionCore(pPlayer_2);
+                        self->bButtonHoldDebounce = true;
+                        entered = true;
+                    }
+                }
+            }
+            if (entered) {}
+            else if (((int)(pPlayer_2->flags134 >> 1) & 7) < 3)
+                pPlayer_2->HandleAction(1);
+            else if (!PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x3e, 2))
+                self->bButtonHoldDebounce = PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x70, 2);
+        }
+
+        RefCounted* ref = thrownWeapon.refCounted;
+        if (ref && _InterlockedDecrement(&ref->refCount) == 0)
+            ref->Release(1);
+    }
+
+    if (0.0f == apEvent->fValue && 0.0f <= apEvent->fHeldDownSecs)
+    {
+        if (!(UserEvents_QForceRelease_local_static_guard & 1))
+        {
+            UserEvents_QForceRelease_local_static_guard |= 1;
+            new (&UserEvents_QForceRelease_ForceReleaseStr) BSFixedString("ForceRelease");
+            atexit((void (*)())&atexit_UserEvents_QForceRelease_ForceReleaseStr);
+        }
+
+        const void* name = apEvent->GetName();
+        if (*(void* const*)name != UserEvents_QForceRelease_ForceReleaseStr.data)
+        {
+            if (!self->bButtonHoldDebounce && self->bPressRegistered &&
+                !PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x3e, 2))
+            {
+                if (((int)(pPlayer_2->flags134 >> 1) & 7) < 3)
+                    pPlayer_2->HandleAction(1);
+                else
+                    PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x70, 2);
+            }
+            else if (self->bQueueThrow)
+            {
+                if (!PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x76, 2))
+                    PerkUtilities_RemoveGrenadeTrajectory();
+            }
+
+            if (self->bPressRegistered)
+            {
+                BoolEvt_ evt = BoolEvt_();
+                Helper* helper = BSTSingletonSDMBase_pinstanceS_128;
+                if (!helper)
+                {
+                    helper = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_29, BSTSingletonSDMBase_pinstanceS_8->unk00 + 0x10);
+                    BSTSingletonSDMBase_pinstanceS_128 = helper;
+                }
+                BSTEventSource_MeleeAttackJustReleasedEvent_Notify(&helper->target, &evt.v);
+            }
+        }
+        else if (self->bQueueThrow)
+            PerkUtilities_RemoveGrenadeTrajectory();
+
+        self->bButtonHoldDebounce = false;
+        self->bPressRegistered = false;
+        self->bQueueThrow = false;
+    }
+
+    apEvent->id = 2;
+}
+}   // namespace ns_MeleeThrowHandler_HandleEvent
+
+// @f4 0x140f49c20
+namespace ns_MovementHandler_HandleEvent_ButtonEvent {
+extern "C" unsigned int UserEvents_QForward_local_static_guard;
+extern "C" char UserEvents_QForward_ForwardStr;
+extern "C" const char string_510[];
+extern "C" void BSFixedString_ctor_char(void* str, const char* text);
+extern "C" void atexit_atonexit(void (*fn)());
+extern "C" void atexit_UserEvents_QForward_ForwardStr();
+extern "C" void* UserEvents_QBack();
+extern "C" void* UserEvents_QStrafeLeft();
+extern "C" void* UserEvents_QStrafeRight();
+
+struct BSFixedString
+{
+	const char* p;
+	bool operator==(const BSFixedString& other) const { return p == other.p; }
+};
+
+struct ButtonEvent
+{
+	void** vptr;
+	char pad1[0x24 - 8];
+	mutable int handled;
+	char pad2[0x38 - 0x28];
+	float value38;
+	float value3c;
+};
+
+struct HandlerData
+{
+	char pad0[4];
+	float x;
+	char pad1[0x44 - 8];
+	char flag44;
+};
+
+struct MovementHandler
+{
+	char pad0[0x10];
+	HandlerData* data;
+};
+
+// src: PC_PDB_2019 0x140f49c20
+void MovementHandler_HandleEvent_ButtonEvent(MovementHandler* self, const ButtonEvent* event)
+{
+	if (event->value38 == 0.0f || 0.0f > event->value3c)
+	{
+		event->handled = 1;
+		return;
+	}
+
+	unsigned int guard = UserEvents_QForward_local_static_guard;
+	if ((guard & 1) == 0)
+	{
+		UserEvents_QForward_local_static_guard = guard | 1;
+		BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, string_510);
+		atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
+	}
+
+	typedef BSFixedString* (__fastcall *PFN)(const ButtonEvent*);
+	BSFixedString* evt = ((PFN*)*(void***)event)[2](event);
+	BSFixedString* forward = (BSFixedString*)&UserEvents_QForward_ForwardStr;
+	if (*evt == *forward)
+	{
+		self->data->x = 1.0f;
+		self->data->flag44 = 0;
+		event->handled = 1;
+		return;
+	}
+
+	{
+		BSFixedString* back = (BSFixedString*)UserEvents_QBack();
+		evt = ((PFN*)*(void***)event)[2](event);
+		if (*evt == *back)
+		{
+			self->data->x = -1.0f;
+			self->data->flag44 = 0;
+			event->handled = 1;
+			return;
+		}
+	}
+
+	BSFixedString* left = (BSFixedString*)UserEvents_QStrafeLeft();
+	evt = ((PFN*)*(void***)event)[2](event);
+	if (*evt == *left)
+	{
+		*(float*)self->data = -1.0f;
+		event->handled = 1;
+		return;
+	}
+
+	BSFixedString* right = (BSFixedString*)UserEvents_QStrafeRight();
+	evt = ((PFN*)*(void***)event)[2](event);
+	if (*evt == *right)
+		*(float*)self->data = 1.0f;
+	event->handled = 1;
+}
+}   // namespace ns_MovementHandler_HandleEvent_ButtonEvent
+
+// @f4 0x140f49d80
+namespace ns_ReadyWeaponHandler_HandleEvent {
+class BSHandleRefObject : public NiRefObject {
+public:
+    void Release() {
+        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
+            DeleteThis();
+    }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    char referenceState[0xe0-0x30];
+    TESForm* pObjectReference;
+};
+template<class T> class NiPointer {
+public:
+    T* ptr;
+    NiPointer() : ptr(0) {}
+    ~NiPointer() { if (ptr) ptr->Release(); }
+    operator T*() const { return ptr; }
+    T* operator->() const { return ptr; }
+    void reset() {
+        if (ptr) {
+            NiPointer previous;
+            previous.ptr = ptr;
+            ptr = 0;
+        }
+    }
+    void Set(T* value) {
+        T* old = ptr;
+        if (old != value) {
+            if (value) value->IncRefCount();
+            ptr = value;
+            if (old) old->Release();
+        }
+    }
+};
+template<unsigned I, unsigned A> class BSUntypedPointerHandle {
+public:
+    unsigned value;
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : value(other.value) {}
+};
+template<class T, class H> class BSPointerHandle : public H {};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
+class HandleManager;
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(
+      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+      NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->m_uiRefCount) >> 11) != index) {
+        out.Set(0);
+      }
+    } else
+      out.reset();
+    return out.ptr != 0;
+  }
+};
+
+template<class T> class BSPointerHandleSmartPointer : public NiPointer<T> {
+public:
+    explicit BSPointerHandleSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& handle) throw() {
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle, *this);
+    }
+};
+class TBO_InstanceData {
+public:
+  virtual ~TBO_InstanceData();
+  long refCount;
+};
+class BGSObjectInstance {
+public:
+  TESForm *pObject;
+  TBO_InstanceData *spInstanceData;
+  ~BGSObjectInstance() throw() {
+    TBO_InstanceData *data = spInstanceData;
+    if (data && !_InterlockedDecrement(&data->refCount))
+      delete data;
+  }
+};
+template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
+class BGSEquipIndex {
+public:
+  unsigned index;
+};
+
+class TESAmmo { public: static bool GetReloadsWithAmmoRef(const TESAmmo*) throw(); };
+class TESObjectWEAP : public TESForm {
+public:
+    class InstanceData : public TBO_InstanceData {
+    public:
+        char weaponProperties[0x68-sizeof(TBO_InstanceData)];
+        TESAmmo* pAmmo;
+    };
+    char components[0x198-sizeof(TESForm)];
+    InstanceData weaponData;
+};
+class BGSNote : public TESForm {
+public:
+    char noteData[0x100-sizeof(TESForm)];
+    char cType;
+    enum NoteType { Program = 2, Terminal = 3 };
+    NoteType GetType() const { return static_cast<NoteType>(cType); }
+};
+class Actor;
+struct ActorVTable {
+    void* preceding[201];
+    void (*DrawWeaponMagicHands)(Actor*, bool);
+};
+enum ATTACK_STATE_ENUM {};
+class Actor {
+public:
+    ActorVTable* methods;
+    char stateData[0x134-8];
+    unsigned bReanimating : 1;
+    unsigned nWeaponState : 3;
+    void DrawWeaponMagicHands(bool draw) throw() { methods->DrawWeaponMagicHands(this, draw); }
+    bool IsSheathed() const { return static_cast<int>(nWeaponState) < 3; }
+    ATTACK_STATE_ENUM GetAttackState(BGSEquipIndex) const;
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const throw();
+};
+extern TESAmmo* Actor_GetCurrentAmmo(const Actor*, BGSEquipIndex) throw();
+class PlayerCharacter : public Actor {
+public:
+    char playerData[0xa40-sizeof(Actor)];
+    BGSNote* pCurrHolotape;
+    char grabState[0xce8-0xa48];
+    unsigned eGrabType;
+    void StopHolotape(BGSNote*) throw();
+    void PlayHolotape(BGSNote*) throw();
+    bool ActivatePickRef() throw();
+    void ThrowGrabObject(float) throw();
+};
+class ViewCasterBase {
+public:
+    RefHandle QActivatePickRef() const;
+};
+class PipboyManager { public: void PlayPipboyLoadHolotapeAnim(BGSNote*, bool) throw(); };
+namespace PowerArmor { bool QActorInPowerArmor(const Actor&) throw(); }
+enum DEFAULT_OBJECT { InterruptRight = 40, ReloadAction = 108 };
+class ActionInput { public: enum ACTIONPRIORITY { Normal = 2 }; };
+class PlayerControls { public: bool DoAction(DEFAULT_OBJECT, ActionInput::ACTIONPRIORITY) throw(); };
+extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_58;
+extern PlayerCharacter* pPlayer_2;
+extern PipboyManager* BSTSingletonSDMBase_pinstanceS_76;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+extern float fReloadReadyDelay_uValue_str;
+struct PickRefStateChangedEvent {
+  bool changed, success;
+  PickRefStateChangedEvent(bool value) : changed(value), success(true) {}
+};
+struct EventSource {
+  char globalState[16];
+  char listeners;
+};
+struct GlobalEvents {
+  char eventState[16];
+  char shutdown;
+};
+extern GlobalEvents *BSTSingletonSDMBase_pinstanceS_8;
+extern EventSource *BSTSingletonSDMBase_pinstanceS_47;
+extern EventSource BSTSingletonSDMOpStaticBuffer_cBuffer_5;
+extern EventSource *BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(EventSource *, void *) throw();
+extern void BSTEventSource_PickRefStateChangedEvent_Notify(void *, const PickRefStateChangedEvent &) throw();
+inline void NotifyPickChanged(const PickRefStateChangedEvent &event) {
+  if (!BSTSingletonSDMBase_pinstanceS_47)
+    BSTSingletonSDMBase_pinstanceS_47 = BSTGlobalEvent_EventSource_PickRefStateChangedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_5, &BSTSingletonSDMBase_pinstanceS_8->shutdown);
+  BSTEventSource_PickRefStateChangedEvent_Notify(&BSTSingletonSDMBase_pinstanceS_47->listeners, event);
+}
+
+class ButtonEvent {
+public:
+    char inputData[0x24];
+    mutable unsigned eHandled;
+    char idData[0x38-0x28];
+    float fValue, fHeldDownSecs;
+    bool QReleased() const { return fValue == 0 && fHeldDownSecs >= 0; }
+};
+class PlayerInputHandler {
+public:
+    virtual ~PlayerInputHandler();
+    char handlerState[0x18-8];
+    bool bInQuickContainer;
+    char inputState[7];
+};
+class ReadyWeaponHandler : public PlayerInputHandler {
+public:
+    virtual void HandleEvent(const ButtonEvent*);
+    bool bActionTaken;
+};
+// src: PC_PDB_2019 0x140f49d80
+void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
+    if (!bActionTaken && apEvent->fValue != 0 && apEvent->fHeldDownSecs >= fReloadReadyDelay_uValue_str &&
+        !pPlayer_2->eGrabType) {
+        const ATTACK_STATE_ENUM state = pPlayer_2->GetAttackState(BGSEquipIndex_DEFAULT);
+        if (state >= 8 && state <= 10)
+            BSTSingletonSDMBase_pinstanceS_85->DoAction(InterruptRight, ActionInput::Normal);
+        else
+            pPlayer_2->DrawWeaponMagicHands( pPlayer_2->IsSheathed());
+        bActionTaken = true;
+        apEvent->eHandled = 2;
+    } else if (apEvent->QReleased()) {
+        BSPointerHandleSmartPointer<TESObjectREFR> sppickRef(BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef());
+        bool holotape = sppickRef && sppickRef->pObjectReference->cFormType == 0x32;
+        if (!bActionTaken && !bInQuickContainer) {
+            if (holotape) {
+                BGSNote* note = static_cast<BGSNote*>(sppickRef->pObjectReference);
+                bool playImmediately = PowerArmor::QActorInPowerArmor(*pPlayer_2);
+                switch (note->GetType()) {
+                case BGSNote::Program:
+                case BGSNote::Terminal:
+                    playImmediately = false;
+                    break;
+                }
+                pPlayer_2->StopHolotape(0);
+                pPlayer_2->pCurrHolotape = note;
+                if (playImmediately)
+                    pPlayer_2->PlayHolotape(0);
+                else
+                    BSTSingletonSDMBase_pinstanceS_76->PlayPipboyLoadHolotapeAnim(static_cast<BGSNote*>(sppickRef->pObjectReference),false);
+                pPlayer_2->ActivatePickRef();
+                NotifyPickChanged(PickRefStateChangedEvent(true));
+            } else if (pPlayer_2->eGrabType == 1)
+                pPlayer_2->ThrowGrabObject(apEvent->fHeldDownSecs);
+            else if (!pPlayer_2->IsSheathed()) {
+                bool reload = Actor_GetCurrentAmmo(pPlayer_2,BGSEquipIndex_DEFAULT) != 0;
+                if (!reload) {
+                    BGSObjectInstanceT<TESObjectWEAP> pweapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+                    TESObjectWEAP* weapon = static_cast<TESObjectWEAP*>(pweapon.pObject);
+                    if (weapon) {
+                        TESObjectWEAP::InstanceData* data = static_cast<TESObjectWEAP::InstanceData*>(pweapon.spInstanceData);
+                        if (TESAmmo::GetReloadsWithAmmoRef(data ? data->pAmmo : weapon->weaponData.pAmmo))
+                            reload = true;
+                    }
+                }
+                if (reload)
+                    BSTSingletonSDMBase_pinstanceS_85->DoAction(ReloadAction,ActionInput::Normal);
+            } else
+                pPlayer_2->DrawWeaponMagicHands(true);
+            apEvent->eHandled = 2;
+        }
+        bActionTaken = false;
+    }
+}
+}   // namespace ns_ReadyWeaponHandler_HandleEvent
+
+// @f4 0x140f4a0c0
+namespace ns_RunHandler_HandleEvent {
+struct Sub {
+    uint8_t pad00[0x45];
+    bool flag45;
+};
+
+struct Self {
+    uint8_t pad00[0x10];
+    Sub* sub;    // +0x10
+    uint8_t pad18[0x10];
+    bool flag28; // +0x28
+};
+
+struct Arg {
+    uint8_t pad00[0x24];
+    uint32_t state24; // +0x24
+    uint8_t pad28[0x10];
+    float f38;        // +0x38
+    float f3C;        // +0x3C
+};
+
+void RunHandler_HandleEvent(Self* self, Arg* arg) {
+    bool flag = self->flag28;
+    bool enter = (!flag && arg->f38 != 0.0f && arg->f3C == 0.0f);
+    bool exit = (flag && arg->f38 == 0.0f && arg->f3C >= 0.0f);
+    if (enter || exit) {
+        self->flag28 = (arg->f38 != 0.0f && arg->f3C == 0.0f);
+        self->sub->flag45 = !self->sub->flag45;
+    }
+    arg->state24 = 2;
+}
+}   // namespace ns_RunHandler_HandleEvent
+
+// @f4 0x140f4a200
+namespace ns_SprintHandler_HandleEvent {
+extern uint64_t pPlayer_2;
+extern void Actor_StopSneaking(uint64_t);
+extern uint32_t Actor_GetWantSprinting(uint64_t);
+extern uint32_t Actor_GetMobilityCrippled(uint64_t);
+extern void PlayerCharacter_ToggleControllerSprint(uint64_t);
+
+void SprintHandler_HandleEvent(uint64_t argument1,int64_t argument2)
+{
+  char value1;
+
+  if ((*(float *)(argument2 + 0x38) == 0.0) || (*(float *)(argument2 + 0x3c) != 0.0)) {
+    *(uint32_t *)(argument2 + 0x24) = 2;
+    return;
+  }
+  Actor_StopSneaking((uint64_t)(pPlayer_2));
+  value1 = Actor_GetWantSprinting((uint64_t)(pPlayer_2));
+  if (value1 == '\0') {
+    value1 = Actor_GetMobilityCrippled((uint64_t)(pPlayer_2));
+    if (value1 != '\0') goto finish;
+  }
+  PlayerCharacter_ToggleControllerSprint((uint64_t)(pPlayer_2));
+finish:
+  *(uint32_t *)(argument2 + 0x24) = 2;
+  return;
+}
+}   // namespace ns_SprintHandler_HandleEvent
+
+// @f4 0x140f4a270
+namespace ns_TogglePOVHandler_HandleEvent {
+extern float fTogglePOVDelay_uValue_str;
+extern float fEnterWorkshopDelay_uValue_str;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void* BSTSingletonSDMBase_pinstanceS_20;
+extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern void* pPlayer_2;
+
+struct BSFixedString;
+
+struct ButtonEvent
+{
+    unsigned char pad00[0x24];
+    unsigned int eHandled;
+    unsigned char pad28[0x10];
+    float fValue;
+    float fHeldDownSecs;
+};
+
+struct InputLayer
+{
+    unsigned int layerId;
+};
+
+struct PlayerData
+{
+    unsigned char pad00[0x46];
+    bool bTogglePOV;
+    bool bVanityModeEnabled;
+};
+
+// Embedded state object whose virtual table is consulted for the sit/sleep state.
+struct ActorState
+{
+    virtual void unknown00();
+    virtual void unknown01();
+    virtual void unknown02();
+    virtual void unknown03();
+    virtual void unknown04();
+    virtual void unknown05();
+    virtual void unknown06();
+    virtual void unknown07();
+    virtual void unknown08();
+    virtual void unknown09();
+    virtual void unknown0a();
+    virtual void unknown0b();
+    virtual void unknown0c();
+    virtual void unknown0d();
+    virtual void unknown0e();
+    virtual void unknown0f();
+    virtual void unknown10();
+    virtual void unknown11();
+    virtual void unknown12();
+    virtual void unknown13();
+    virtual void unknown14();
+    virtual void unknown15();
+    virtual void unknown16();
+    virtual void unknown17();
+    virtual void unknown18();
+    virtual void unknown19();
+    virtual void unknown1a();
+    virtual void unknown1b();
+    virtual void unknown1c();
+    virtual void unknown1d();
+    virtual void unknown1e();
+    virtual void unknown1f();
+    virtual void unknown20();
+    virtual void unknown21();
+    virtual void unknown22();
+    virtual void unknown23();
+    virtual int GetSitSleepState();
+};
+
+struct PlayerCharacter
+{
+    unsigned char pad00[0x128];
+    ActorState actorState;
+    unsigned char pad34[4];
+    unsigned int gunState;
+};
+
+struct TogglePOVHandler
+{
+    unsigned char pad00[0x10];
+    PlayerData* rData;
+    unsigned char pad18[0x10];
+    InputLayer* spInputLayer;
+    bool bPressRegistered;
+    bool NearbyWorkshop;
+};
+
+extern void* Workshop_FindNearbyWorkshop(unsigned char* status);
+extern void* Workshop_StartNearbyWorkshop(unsigned char* status);
+extern float Actor_GetDesiredSpeed(void* actor);
+extern bool Actor_ChangeGunState(void* actor, int state);
+extern void PlayerCharacter_StopDialogueCamera(void* player, bool first, bool second);
+extern void DialogueMenuUtils_CloseMenu();
+extern void MemoryManager_Deallocate(void* manager, void* block, bool immediate);
+extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
+extern void BSInputEnableManager_AllocateNewLayer(void* manager, InputLayer** layer, const char* name);
+extern bool BSInputEnableManager_UserEventEnabled_u_int(void* manager, unsigned event);
+extern void BSInputEnableManager_EnableUserEvent(void* manager, unsigned layer, unsigned event, bool enable, int sender);
+extern int BSInputEnableLayer_DecRef(InputLayer* layer);
+extern bool UI_GetMenuOpen_BSFixedString(void* ui, const BSFixedString* name);
+extern BSFixedString* InterfaceStrings_QScopeMenu();
+extern BSFixedString* InterfaceStrings_QWorkshopMenu();
+
+void TogglePOVHandler_HandleEvent(TogglePOVHandler* self, ButtonEvent* apEvent)
+{
+    if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs == 0.0f)
+    {
+        self->bPressRegistered = true;
+        if (BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 0x100u))
+        {
+            unsigned char status;
+            void* nearby = Workshop_FindNearbyWorkshop(&status);
+            self->NearbyWorkshop = nearby != nullptr && status == 0;
+        }
+        unsigned int gunState = (((PlayerCharacter*)pPlayer_2)->gunState >> 14) & 0xF;
+        if (((gunState - 6) & ~2u) == 0)
+        {
+            void* ui = BSTSingletonSDMBase_pinstanceS_26;
+            if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QScopeMenu()))
+                Actor_ChangeGunState(pPlayer_2, 0);
+        }
+    }
+
+    self->rData->bTogglePOV =
+        self->bPressRegistered
+        && apEvent->fValue != 0.0f
+        && fTogglePOVDelay_uValue_str <= apEvent->fHeldDownSecs
+        && Actor_GetDesiredSpeed(pPlayer_2) == 0.0f;
+
+    void* workshopUi = BSTSingletonSDMBase_pinstanceS_26;
+    self->rData->bVanityModeEnabled =
+        !UI_GetMenuOpen_BSFixedString(workshopUi, InterfaceStrings_QWorkshopMenu())
+        && (!self->NearbyWorkshop
+            || ((apEvent->fValue == 0.0f || fEnterWorkshopDelay_uValue_str > apEvent->fHeldDownSecs)
+                && apEvent->fValue == 0.0f
+                && fTogglePOVDelay_uValue_str <= apEvent->fHeldDownSecs));
+
+    bool userEventEnabled = BSInputEnableManager_UserEventEnabled_u_int(BSTSingletonSDMBase_pinstanceS_20, 1u);
+    if (self->bPressRegistered && userEventEnabled && self->NearbyWorkshop
+        && apEvent->fValue != 0.0f && fEnterWorkshopDelay_uValue_str <= apEvent->fHeldDownSecs)
+    {
+        if (((PlayerCharacter*)pPlayer_2)->actorState.GetSitSleepState() == 0)
+        {
+            DialogueMenuUtils_CloseMenu();
+            PlayerCharacter_StopDialogueCamera(pPlayer_2, false, false);
+            unsigned char status;
+            if (Workshop_StartNearbyWorkshop(&status) != nullptr && status == 0)
+                self->rData->bTogglePOV = false;
+            self->NearbyWorkshop = false;
+        }
+    }
+
+    bool wantLayer = self->rData->bTogglePOV;
+    if (wantLayer && self->spInputLayer == nullptr)
+    {
+        BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_20, &self->spInputLayer, "Toggle POV Input Layer");
+        BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, self->spInputLayer->layerId, 0x100u, false, 2);
+    }
+    else if (!self->rData->bTogglePOV && self->spInputLayer != nullptr)
+    {
+        InputLayer* layer = self->spInputLayer;
+        self->spInputLayer = nullptr;
+        if (BSInputEnableLayer_DecRef(layer) == 0)
+        {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, layer, false);
+        }
+    }
+
+    if (apEvent->fValue == 0.0f && apEvent->fHeldDownSecs >= 0.0f)
+        self->bPressRegistered = false;
+    apEvent->eHandled = 1;
+}
+}   // namespace ns_TogglePOVHandler_HandleEvent
+
+// @f4 0x140f4a510
+namespace ns_ToggleRunHandler_HandleEvent {
+__m128 ToggleRunHandler_HandleEvent(uint64_t arg1, uint64_t arg2)
+{
+    const float value31 = *reinterpret_cast<const float*>(arg2 + 0x38);
+    if (!(_mm_cvtss_f32(_mm_setzero_ps()) != value31)) {
+        const float value91 = *reinterpret_cast<const float*>(arg2 + 0x3c);
+        if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
+            const uint64_t value151 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+            const uint8_t value191 = *reinterpret_cast<const uint8_t*>(value151 + 0x45);
+            *reinterpret_cast<uint8_t*>(value151 + 0x45) = static_cast<uint8_t>(value191 == 0);
+        }
+    }
+    *reinterpret_cast<uint32_t*>(arg2 + 0x24) = 2;
+    return _mm_setzero_ps();
+}
+}   // namespace ns_ToggleRunHandler_HandleEvent
+
+// @f4 0x140f4a540
+namespace ns_AttackBlockHandler_HandleLeftAttackEvent {
+class TESObjectWEAP;
+struct AttackBlockHandler;
+
+// src: PC_PDB_2019
+class BSFixedString {
+public:
+    __declspec(nothrow) BSFixedString(const char* text);
+    __declspec(nothrow) BSFixedString(const BSFixedString& other);
+    __declspec(nothrow) ~BSFixedString();
+
+private:
+    const char* data;
+};
+
+// src: PC_PDB_2019 for the event types and button fields; reasoned names for the predicates.
+class IDEvent {
+    std::aligned_storage<56, 8>::type eventData;
+};
+
+class ButtonEvent : public IDEvent {
+public:
+    bool IsDown() const { return IsPressed() && 0.0f == fHeldDownSecs; }
+    bool IsUp() const { return 0.0f == fValue && !(fHeldDownSecs < 0.0f); }
+    bool IsPressed() const { return 0.0f != fValue; }
+
+    float fValue;
+    float fHeldDownSecs;
+};
+
+// src: RTTI for TBO_InstanceData; reasoned intrusive reference layout.
+class TBO_InstanceData {
+public:
+    struct VirtualFunctions {
+        void* (*Delete)(TBO_InstanceData* instance, unsigned int flags);
+    };
+
+    void Release()
+    {
+        if (_InterlockedExchangeAdd(&refCount, -1) - 1 == 0) {
+            virtualFunctions->Delete(this, 1);
+        }
+    }
+
+private:
+    const VirtualFunctions* virtualFunctions;
+    long refCount;
+};
+
+// src: PC_PDB_2019 for the type names; reasoned names for the object instance fields.
+template <class T>
+class BGSObjectInstanceT {
+public:
+    ~BGSObjectInstanceT()
+    {
+        if (instanceData) {
+            instanceData->Release();
+        }
+    }
+
+    T* object;
+    TBO_InstanceData* instanceData;
+};
+
+class BGSEquipIndex {
+public:
+    unsigned int index;
+};
+
+class TESObjectWEAP {
+public:
+    enum WEAPON_TYPE : unsigned char { kGun = 9 };
+
+    std::aligned_storage<0x2cf, 1>::type weaponData;
+    WEAPON_TYPE weaponType;
+};
+
+// src: PC_PDB_2019 for the type and function names; reasoned names for the state flags.
+enum GUN_STATE {
+    kGunReady = 0,
+    kIronSights = 6,
+    kIronSightsTransition = 8
+};
+
+namespace MagicSystem {
+enum CastingSource { kLeftHand };
+}
+
+class IAnimationGraphManagerHolder {
+    void* vtable;
+};
+
+bool IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(IAnimationGraphManagerHolder* holder, const BSFixedString& variable, int value);
+extern BSFixedString FixedStrings_strSyncSightedState;
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+
+enum WEAPON_STATE { kWeaponDrawn = 3 };
+
+class Actor;
+
+struct ActorVirtualFunctions {
+    std::aligned_storage<0x648, 8>::type inheritedFunctions;
+    bool (*SetWeaponMagicDrawn)(Actor* actor, bool drawn);
+};
+
+class Actor {
+public:
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex index) const;
+    bool HasCastableSpell(MagicSystem::CastingSource source) const;
+    bool ChangeGunState(GUN_STATE state);
+    bool IsMeleeAttacking() const;
+
+    const ActorVirtualFunctions* virtualFunctions;
+    std::aligned_storage<0x40, 8>::type referenceData;
+    IAnimationGraphManagerHolder animationGraph;
+    std::aligned_storage<0xe4, 4>::type actorData;
+    unsigned int actorStateFlags;
+
+    WEAPON_STATE GetWeaponState() const { return static_cast<WEAPON_STATE>((actorStateFlags >> 1) & 7); }
+    bool IsBlocking() const { return ((actorStateFlags >> 4) & 1) != 0; }
+    GUN_STATE GetGunState() const { return static_cast<GUN_STATE>((actorStateFlags >> 14) & 15); }
+};
+
+class PlayerCharacter : public Actor {
+public:
+    bool CanEnterIronSights();
+};
+
+extern PlayerCharacter* pPlayer_2;
+
+// src: PC_PDB_2019 for the types and methods; reasoned names for the event payload and action values.
+class TutorialEvent {
+public:
+    TutorialEvent(const BSFixedString& eventName, void* argument) : name(eventName), context(argument) {}
+
+    BSFixedString name;
+    void* context;
+};
+
+template <class Event>
+class BSTEventSource {
+public:
+    __declspec(nothrow) void Notify(const Event& event);
+};
+
+class UI {
+public:
+    std::aligned_storage<0x120, 8>::type uiData;
+    BSTEventSource<TutorialEvent> tutorialEvents;
+};
+
+enum DEFAULT_OBJECT { kLeftReleaseAction = 0x23 };
+
+namespace ActionInput {
+enum ACTIONPRIORITY { kReleasePriority = 2 };
+}
+
+class PlayerControls {
+public:
+    bool DoAction(DEFAULT_OBJECT action, ActionInput::ACTIONPRIORITY priority);
+};
+
+extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+
+// src: Reasoned capture types and order for the pressed-input handler.
+class PlayerControlsActionHandler {
+public:
+    bool& gunWeapon;
+    AttackBlockHandler* handler;
+
+    void operator()();
+};
+
+// src: PC_PDB_2019 for the attack handler, state fields and original local names.
+class HeldStateHandler {
+    std::aligned_storage<0x28, 8>::type handlerData;
+};
+
+struct AttackBlockHandler : HeldStateHandler {
+protected:
+    enum POWER_ATTACK_STATE { kPowerAttackInactive, kPowerAttackPending };
+
+    uint64_t uiDualAttackStartTime;
+    BSFixedString strDebounceEvent;
+    POWER_ATTACK_STATE eCheckForPowerAttack;
+    unsigned int uiNumPowerAttacks;
+    SettingT<INISettingCollection>* pInitialDelay;
+    SettingT<INISettingCollection>* pSubsequentDelay;
+    float fAttackTimer;
+    uint64_t uiRightAttackTimestamp;
+    float fRightAttackHeldSeconds;
+    float fRightAttackLastHeldSeconds;
+    float fRightAttackLatchEngage;
+    float fRightAttackLatchRelease;
+    bool bDebounce;
+    bool bCastAttemptMade;
+    bool bLeftAttackButtonHeld;
+    bool bRightAttackButtonHeld;
+    bool bRightAttackQueued;
+    bool bRightAttackPrevFrame;
+    bool bSetAttackTimer;
+    bool bCheckPostMeleeActions;
+    bool bCheckPostThrowActions;
+
+    void HandleLeftAttackEvent(const ButtonEvent& arEvent);
+    void HandleMagicEvent(const ButtonEvent& arEvent, MagicSystem::CastingSource source);
+    void HandlePowerAttacks(float heldSeconds);
+
+public:
+    bool IsPlayerThrowingWeapon();
+};
+
+// src: PC_PDB_2019 0x140f4a540
+void AttackBlockHandler::HandleLeftAttackEvent(const ButtonEvent& arEvent)
+{
+    TESObjectWEAP* weapon;
+    {
+        BGSObjectInstanceT<TESObjectWEAP> currentWeapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+        weapon = currentWeapon.object;
+    }
+    bool bgunWeapon = weapon && weapon->weaponType == TESObjectWEAP::kGun;
+    PlayerControlsActionHandler handlePressedInput = {bgunWeapon, this};
+
+    if (bgunWeapon && arEvent.IsDown() && pPlayer_2->CanEnterIronSights()) {
+        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&pPlayer_2->animationGraph, FixedStrings_strSyncSightedState, 1);
+    } else if (arEvent.IsUp()) {
+        IAnimationGraphManagerHolder_SetGraphVariable_BSFixedString_int(&pPlayer_2->animationGraph, FixedStrings_strSyncSightedState, 0);
+    }
+
+    if (pPlayer_2->GetWeaponState() < kWeaponDrawn && arEvent.IsDown()) {
+        pPlayer_2->virtualFunctions->SetWeaponMagicDrawn(pPlayer_2, true);
+        return;
+    }
+
+    if (pPlayer_2->HasCastableSpell(MagicSystem::kLeftHand) && !pPlayer_2->IsBlocking()) {
+        HandleMagicEvent(arEvent, MagicSystem::kLeftHand);
+        return;
+    }
+
+    if (arEvent.fValue != 0.0f && 0.0f == arEvent.fHeldDownSecs) {
+        handlePressedInput();
+        return;
+    }
+
+    if (eCheckForPowerAttack == kPowerAttackPending && (arEvent.fValue != 0.0f)) {
+        const float heldSeconds = arEvent.fHeldDownSecs;
+        if (heldSeconds >= 0.0f) {
+            HandlePowerAttacks(heldSeconds);
+            return;
+        }
+    }
+
+    if (arEvent.fValue == 0.0f && !(arEvent.fHeldDownSecs < 0.0f)) {
+        const GUN_STATE gunState = pPlayer_2->GetGunState();
+        // The transition differs from the aiming state by one bit after normalization.
+        const int sightState = gunState - kIronSights;
+        const int transitionBit = kIronSightsTransition - kIronSights;
+        if ((sightState & ~transitionBit) == 0) {
+            if (pPlayer_2->ChangeGunState(kGunReady)) {
+                BSTSingletonSDMBase_pinstanceS_26->tutorialEvents.Notify(TutorialEvent(BSFixedString("IronSightsExited"), nullptr));
+            }
+        } else {
+            BSTSingletonSDMBase_pinstanceS_85->DoAction(kLeftReleaseAction, ActionInput::kReleasePriority);
+        }
+        if (eCheckForPowerAttack == kPowerAttackPending) {
+            eCheckForPowerAttack = kPowerAttackInactive;
+            uiNumPowerAttacks = 0;
+        }
+    } else if ((arEvent.fValue != 0.0f) && !(arEvent.fHeldDownSecs < 0.0f) &&
+               ((bCheckPostMeleeActions && !pPlayer_2->IsMeleeAttacking()) ||
+                (bCheckPostThrowActions && !IsPlayerThrowingWeapon()))) {
+        handlePressedInput();
+    }
+}
+}   // namespace ns_AttackBlockHandler_HandleLeftAttackEvent
+
+// @f4 0x140f4a7b0
+namespace ns_ActivateHandler_HandleLoopingActivate {
+struct Arg1;
+struct Object;
+struct Type;
+struct Local10;
+struct Result1;
+struct Type5_28;
+
+struct Arg1
+{
+	char pad00[0x24];
+	unsigned int u24;
+	char pad28[0x10];
+	float f38;
+	float f3c;
+};
+
+struct Object
+{
+	char pad00[0x28];
+	Type5_28* p28;
+	char pad30[0x4];
+	unsigned char u34;
+};
+
+struct Type
+{
+	char pad00[0xa5c];
+	unsigned int ua5c;
+};
+
+struct Local10
+{
+	char pad00[0x8];
+};
+
+struct Result1
+{
+	unsigned int u0;
+};
+
+struct Type5_28
+{
+	unsigned int u0;
+};
+
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_85;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_58;
+extern Type* pPlayer_2;
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_20;
+extern unsigned int BSUntypedPointerHandle_21_5_hNull;
+extern char string_857[];
+void PlayerControls_DoAction(unsigned __int64, unsigned int, unsigned int);
+Result1* ViewCasterBase_QActivatePickRef(unsigned __int64, void*);
+void BSInputEnableManager_AllocateNewLayer(unsigned __int64, void*, void*);
+void BSInputEnableManager_EnableUserEvent(unsigned __int64, unsigned int, unsigned int, unsigned int, unsigned int);
+void ActivateHandler_ReenableInput(Object*);
+
+void ActivateHandler_HandleLoopingActivate(Object* apThis, Arg1* apArg1)
+{
+	Local10 kLocal10;
+	if (0.0f != apArg1->f38)
+	{
+	if (0.0f == apArg1->f3c)
+	{
+	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x176, 2);
+	apThis->u34 = 1;
+	Type* v0 = (Type*)pPlayer_2;
+	Result1* r1 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_58, &kLocal10);
+	v0->ua5c = r1->u0;
+	apArg1->u24 = 2;
+	if (!apThis->p28)
+	{
+	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_20, &apThis->p28, string_857);
+	Type5_28* v1 = (Type5_28*)apThis->p28;
+	if (v1)
+	{
+	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_20, v1->u0, 0x100, 0, 2);
+	}
+	}
+	}
+	}
+	if (0.0f == apArg1->f38)
+	{
+	if (0.0f <= apArg1->f3c)
+	{
+	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_85, 0x177, 2);
+	apThis->u34 = 0;
+	pPlayer_2->ua5c = BSUntypedPointerHandle_21_5_hNull;
+	apArg1->u24 = 2;
+	ActivateHandler_ReenableInput(apThis);
+	}
+	}
+}
+}   // namespace ns_ActivateHandler_HandleLoopingActivate
+
+// @f4 0x140f4a8d0
+namespace ns_AttackBlockHandler_HandleMagicEvent {
+namespace MagicSystem {
+enum CastingSource { LEFT_HAND, RIGHT_HAND, OTHER, INSTANT };
+}
+
+class MagicItem {
+public:
+  virtual void MagicItemVirtual0();
+  virtual void MagicItemVirtual1();
+  virtual void MagicItemVirtual2();
+  virtual void MagicItemVirtual3();
+  virtual void MagicItemVirtual4();
+  virtual void MagicItemVirtual5();
+  virtual void MagicItemVirtual6();
+  virtual void MagicItemVirtual7();
+  virtual void MagicItemVirtual8();
+  virtual void MagicItemVirtual9();
+  virtual void MagicItemVirtual10();
+  virtual void MagicItemVirtual11();
+  virtual void MagicItemVirtual12();
+  virtual void MagicItemVirtual13();
+  virtual void MagicItemVirtual14();
+  virtual void MagicItemVirtual15();
+  virtual void MagicItemVirtual16();
+  virtual void MagicItemVirtual17();
+  virtual void MagicItemVirtual18();
+  virtual void MagicItemVirtual19();
+  virtual void MagicItemVirtual20();
+  virtual void MagicItemVirtual21();
+  virtual void MagicItemVirtual22();
+  virtual void MagicItemVirtual23();
+  virtual void MagicItemVirtual24();
+  virtual void MagicItemVirtual25();
+  virtual void MagicItemVirtual26();
+  virtual void MagicItemVirtual27();
+  virtual void MagicItemVirtual28();
+  virtual void MagicItemVirtual29();
+  virtual void MagicItemVirtual30();
+  virtual void MagicItemVirtual31();
+  virtual void MagicItemVirtual32();
+  virtual void MagicItemVirtual33();
+  virtual void MagicItemVirtual34();
+  virtual void MagicItemVirtual35();
+  virtual void MagicItemVirtual36();
+  virtual void MagicItemVirtual37();
+  virtual void MagicItemVirtual38();
+  virtual void MagicItemVirtual39();
+  virtual void MagicItemVirtual40();
+  virtual void MagicItemVirtual41();
+  virtual void MagicItemVirtual42();
+  virtual void MagicItemVirtual43();
+  virtual void MagicItemVirtual44();
+  virtual void MagicItemVirtual45();
+  virtual void MagicItemVirtual46();
+  virtual void MagicItemVirtual47();
+  virtual void MagicItemVirtual48();
+  virtual void MagicItemVirtual49();
+  virtual void MagicItemVirtual50();
+  virtual void MagicItemVirtual51();
+  virtual void MagicItemVirtual52();
+  virtual void MagicItemVirtual53();
+  virtual void MagicItemVirtual54();
+  virtual void MagicItemVirtual55();
+  virtual void MagicItemVirtual56();
+  virtual void MagicItemVirtual57();
+  virtual void MagicItemVirtual58();
+  virtual void MagicItemVirtual59();
+  virtual void MagicItemVirtual60();
+  virtual void MagicItemVirtual61();
+  virtual void MagicItemVirtual62();
+  virtual void MagicItemVirtual63();
+  virtual void MagicItemVirtual64();
+  virtual void MagicItemVirtual65();
+  virtual void MagicItemVirtual66();
+  virtual void MagicItemVirtual67();
+  virtual void MagicItemVirtual68();
+  virtual void MagicItemVirtual69();
+  virtual void MagicItemVirtual70();
+  virtual void MagicItemVirtual71();
+  virtual void MagicItemVirtual72();
+  virtual void MagicItemVirtual73();
+  virtual void MagicItemVirtual74();
+  virtual void MagicItemVirtual75();
+  virtual void MagicItemVirtual76();
+  virtual void MagicItemVirtual77();
+  virtual void MagicItemVirtual78();
+  virtual void MagicItemVirtual79();
+  virtual void MagicItemVirtual80();
+  virtual void MagicItemVirtual81();
+  virtual void MagicItemVirtual82();
+  virtual void MagicItemVirtual83();
+  virtual void MagicItemVirtual84();
+  virtual void MagicItemVirtual85();
+  virtual void MagicItemVirtual86();
+  virtual void MagicItemVirtual87();
+  virtual void MagicItemVirtual88();
+  virtual void MagicItemVirtual89();
+  virtual void MagicItemVirtual90();
+  virtual void MagicItemVirtual91();
+  virtual void MagicItemVirtual92();
+  virtual void MagicItemVirtual93();
+  virtual void MagicItemVirtual94();
+  virtual void MagicItemVirtual95();
+  virtual void MagicItemVirtual96();
+  virtual void MagicItemVirtual97();
+  virtual void MagicItemVirtual98();
+  virtual void MagicItemVirtual99();
+  virtual void MagicItemVirtual100();
+  virtual void MagicItemVirtual101();
+  virtual void MagicItemVirtual102();
+  virtual void MagicItemVirtual103();
+  virtual void MagicItemVirtual104();
+  virtual int GetCastingType() const;
+  virtual void MagicItemVirtual106();
+  virtual void MagicItemVirtual107();
+  virtual void MagicItemVirtual108();
+  virtual float GetChargeTime() const;
+  virtual void MagicItemVirtual110();
+  virtual void MagicItemVirtual111();
+  virtual void MagicItemVirtual112();
+  virtual void MagicItemVirtual113();
+  virtual void MagicItemVirtual114();
+  virtual void MagicItemVirtual115();
+  virtual void MagicItemVirtual116();
+  virtual void MagicItemVirtual117();
+  virtual void MagicItemVirtual118();
+  virtual void MagicItemVirtual119();
+  virtual void MagicItemVirtual120();
+  virtual void MagicItemVirtual121();
+  virtual void MagicItemVirtual122();
+  virtual bool IsTwoHanded() const;
+};
+
+class MagicCaster {
+public:
+  enum State {
+    kNone,
+    kUnk1,
+    kUnk2,
+    kUnk3,
+    kUnk4,
+    kUnk5,
+    kUnk6
+  };
+  virtual ~MagicCaster();
+  char pad08[0x20];
+  MagicItem *currentSpell;
+  State state;
+};
+class ActorMagicCaster : public MagicCaster {};
+class TESObjectREFR;
+
+class Actor {
+public:
+  virtual void ActorVirtual0();
+  virtual void ActorVirtual1();
+  virtual void ActorVirtual2();
+  virtual void ActorVirtual3();
+  virtual void ActorVirtual4();
+  virtual void ActorVirtual5();
+  virtual void ActorVirtual6();
+  virtual void ActorVirtual7();
+  virtual void ActorVirtual8();
+  virtual void ActorVirtual9();
+  virtual void ActorVirtual10();
+  virtual void ActorVirtual11();
+  virtual void ActorVirtual12();
+  virtual void ActorVirtual13();
+  virtual void ActorVirtual14();
+  virtual void ActorVirtual15();
+  virtual void ActorVirtual16();
+  virtual void ActorVirtual17();
+  virtual void ActorVirtual18();
+  virtual void ActorVirtual19();
+  virtual void ActorVirtual20();
+  virtual void ActorVirtual21();
+  virtual void ActorVirtual22();
+  virtual void ActorVirtual23();
+  virtual void ActorVirtual24();
+  virtual void ActorVirtual25();
+  virtual void ActorVirtual26();
+  virtual void ActorVirtual27();
+  virtual void ActorVirtual28();
+  virtual void ActorVirtual29();
+  virtual void ActorVirtual30();
+  virtual void ActorVirtual31();
+  virtual void ActorVirtual32();
+  virtual void ActorVirtual33();
+  virtual void ActorVirtual34();
+  virtual void ActorVirtual35();
+  virtual void ActorVirtual36();
+  virtual void ActorVirtual37();
+  virtual void ActorVirtual38();
+  virtual void ActorVirtual39();
+  virtual void ActorVirtual40();
+  virtual void ActorVirtual41();
+  virtual void ActorVirtual42();
+  virtual void ActorVirtual43();
+  virtual void ActorVirtual44();
+  virtual void ActorVirtual45();
+  virtual void ActorVirtual46();
+  virtual void ActorVirtual47();
+  virtual void ActorVirtual48();
+  virtual void ActorVirtual49();
+  virtual void ActorVirtual50();
+  virtual void ActorVirtual51();
+  virtual void ActorVirtual52();
+  virtual void ActorVirtual53();
+  virtual void ActorVirtual54();
+  virtual void ActorVirtual55();
+  virtual void ActorVirtual56();
+  virtual void ActorVirtual57();
+  virtual void ActorVirtual58();
+  virtual void ActorVirtual59();
+  virtual void ActorVirtual60();
+  virtual void ActorVirtual61();
+  virtual void ActorVirtual62();
+  virtual void ActorVirtual63();
+  virtual void ActorVirtual64();
+  virtual void ActorVirtual65();
+  virtual void ActorVirtual66();
+  virtual void ActorVirtual67();
+  virtual void ActorVirtual68();
+  virtual void ActorVirtual69();
+  virtual void ActorVirtual70();
+  virtual void ActorVirtual71();
+  virtual void ActorVirtual72();
+  virtual void ActorVirtual73();
+  virtual void ActorVirtual74();
+  virtual void ActorVirtual75();
+  virtual void ActorVirtual76();
+  virtual void ActorVirtual77();
+  virtual void ActorVirtual78();
+  virtual void ActorVirtual79();
+  virtual void ActorVirtual80();
+  virtual void ActorVirtual81();
+  virtual void ActorVirtual82();
+  virtual void ActorVirtual83();
+  virtual void ActorVirtual84();
+  virtual void ActorVirtual85();
+  virtual void ActorVirtual86();
+  virtual void ActorVirtual87();
+  virtual void ActorVirtual88();
+  virtual void ActorVirtual89();
+  virtual void ActorVirtual90();
+  virtual void ActorVirtual91();
+  virtual void ActorVirtual92();
+  virtual void ActorVirtual93();
+  virtual void ActorVirtual94();
+  virtual void ActorVirtual95();
+  virtual void ActorVirtual96();
+  virtual void ActorVirtual97();
+  virtual void ActorVirtual98();
+  virtual void ActorVirtual99();
+  virtual void ActorVirtual100();
+  virtual void ActorVirtual101();
+  virtual void ActorVirtual102();
+  virtual void ActorVirtual103();
+  virtual void ActorVirtual104();
+  virtual void ActorVirtual105();
+  virtual void ActorVirtual106();
+  virtual void ActorVirtual107();
+  virtual void ActorVirtual108();
+  virtual void ActorVirtual109();
+  virtual void ActorVirtual110();
+  virtual void ActorVirtual111();
+  virtual void ActorVirtual112();
+  virtual void ActorVirtual113();
+  virtual void ActorVirtual114();
+  virtual void ActorVirtual115();
+  virtual void ActorVirtual116();
+  virtual void ActorVirtual117();
+  virtual void ActorVirtual118();
+  virtual void ActorVirtual119();
+  virtual void ActorVirtual120();
+  virtual void ActorVirtual121();
+  virtual void ActorVirtual122();
+  virtual void ActorVirtual123();
+  virtual ActorMagicCaster *GetMagicCaster(MagicSystem::CastingSource aeSource);
+  char pad08[0x3e0];
+  MagicItem *selectedSpell[4];
+};
+class PlayerCharacter : public Actor {};
+class VATS;
+
+class ButtonEvent {
+public:
+  virtual ~ButtonEvent();
+  char pad08[0x30];
+  float value;
+  float heldDownSecs;
+  bool QJustPressed() const { return value != 0.0f && heldDownSecs == 0.0f; }
+  bool QReleased() const { return value == 0.0f && heldDownSecs >= 0.0f; }
+  bool QHeldDown(float afSeconds) const {
+    return value != 0.0f && heldDownSecs >= afSeconds;
+  }
+};
+
+namespace SpellAttack {
+struct Event {
+  MagicItem *spell;
+};
+}
+template <class T> class BSTEventSource;
+
+extern bool Actor_GetIsDualCasting(Actor const *self) throw();
+extern void MagicCaster_InterruptCast(MagicCaster *self, bool abRefund) throw();
+extern void MagicCaster_StartCast(MagicCaster *self) throw();
+extern void VATS_ProcessSpell(VATS *self, ActorMagicCaster &arCaster) throw();
+extern void PlayerCharacter_AddPlayerAction(PlayerCharacter *self, int aeAction,
+                          TESObjectREFR *apActObject) throw();
+extern BSTEventSource<SpellAttack::Event> &SpellAttack_QEventSource() throw();
+extern void BSTEventSource_SpellAttack_Event_Notify(BSTEventSource<SpellAttack::Event> *self,
+                          SpellAttack::Event const &arEvent) throw();
+
+extern PlayerCharacter *pPlayer_2;
+extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+
+class HeldStateHandler {
+public:
+  virtual ~HeldStateHandler();
+  char pad08[0x20];
+};
+
+class AttackBlockHandler : public HeldStateHandler {
+public:
+  unsigned __int64 uiDualAttackStartTime;
+  const char *strDebounceEvent;
+  int eCheckForPowerAttack;
+  unsigned uiNumPowerAttacks;
+  void *pInitialDelay;
+  void *pSubsequentDelay;
+  float fAttackTimer;
+  unsigned __int64 uiRightAttackTimestamp;
+  float fRightAttackHeldSeconds;
+  float fRightAttackLastHeldSeconds;
+  float fRightAttackLatchEngage;
+  float fRightAttackLatchRelease;
+  bool bDebounce;
+  bool bCastAttemptMade;
+  bool bLeftAttackButtonHeld;
+  bool bRightAttackButtonHeld;
+  bool bRightAttackQueued;
+  bool bRightAttackPrevFrame;
+  bool bSetAttackTimer;
+  bool bCheckPostMeleeActions;
+  bool bCheckPostThrowActions;
+
+protected:
+  void CastSpell(ActorMagicCaster *apCaster, bool abDual) throw();
+  void HandleMagicEvent(const ButtonEvent &arEvent,
+                        MagicSystem::CastingSource aeHand);
+};
+
+// src: PC_PDB_2019 0x140f4a8d0
+void AttackBlockHandler::HandleMagicEvent(const ButtonEvent &arEvent,
+                                          MagicSystem::CastingSource aeHand) {
+  if (Actor_GetIsDualCasting(pPlayer_2) ||
+      pPlayer_2->selectedSpell[aeHand]->IsTwoHanded())
+    aeHand = MagicSystem::LEFT_HAND;
+  ActorMagicCaster *caster = pPlayer_2->GetMagicCaster(aeHand);
+  if (arEvent.QReleased())
+    bCastAttemptMade = false;
+  if (caster) {
+    if (caster->currentSpell) {
+      switch (caster->state) {
+      case MagicCaster::kUnk1:
+      case MagicCaster::kUnk2:
+        if (arEvent.QReleased())
+          MagicCaster_InterruptCast(caster, true);
+        break;
+      case MagicCaster::kUnk3:
+        if (arEvent.QReleased()) {
+          MagicCaster_StartCast(caster);
+          VATS_ProcessSpell(BSTSingletonSDMBase_pinstanceS_57, *caster);
+        }
+        break;
+      case MagicCaster::kUnk4:
+        if (arEvent.QJustPressed()) {
+          MagicCaster_InterruptCast(caster, true);
+          break;
+        }
+      case MagicCaster::kUnk5: {
+        PlayerCharacter_AddPlayerAction(pPlayer_2, 2, 0);
+        SpellAttack::Event event = {caster->currentSpell};
+        BSTEventSource_SpellAttack_Event_Notify(&SpellAttack_QEventSource(), event);
+      }
+      case MagicCaster::kUnk6:
+        if (arEvent.QReleased() && caster->currentSpell->GetCastingType() == 2 &&
+            caster->currentSpell->GetChargeTime() <= 0.0f)
+          MagicCaster_InterruptCast(caster, false);
+        break;
+      }
+    } else if (!Actor_GetIsDualCasting(pPlayer_2)) {
+      if (arEvent.QJustPressed() ||
+          (!bCastAttemptMade && arEvent.QHeldDown(1.5f)))
+        CastSpell(caster, false);
+    }
+  }
+}
+}   // namespace ns_AttackBlockHandler_HandleMagicEvent
+
+// @f4 0x140f4b080
+namespace ns_AttackBlockHandler_HandleRightAttackEvent {
+class TBO_InstanceData {
+public:
+  virtual ~TBO_InstanceData();
+  long refCount;
+};
+class BGSObjectInstance {
+public:
+  TESForm *pObject;
+  TBO_InstanceData *spInstanceData;
+  ~BGSObjectInstance() {
+    TBO_InstanceData *data = spInstanceData;
+    if (data && !_InterlockedDecrement(&data->refCount))
+      delete data;
+  }
+};
+template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
+class BGSEquipIndex {
+public:
+  unsigned index;
+};
+class TESObjectWEAP : public TESForm {
+public:
+  class InstanceData : public TBO_InstanceData {
+  public:
+    char properties[0x110 - sizeof(TBO_InstanceData)];
+    unsigned flags;
+  };
+  char components[0x198 - sizeof(TESForm)];
+  InstanceData weaponData;
+};
+inline bool IsAutomatic(const TESObjectWEAP::InstanceData &data) {
+  return ((data.flags >> 15) & 1) != 0;
+}
+namespace MagicSystem {
+enum CastingSource { Left, Right };
+}
+class Actor;
+struct ActorVTable {
+  void *priorMethods[201];
+  void (*DrawWeaponMagicHands)(Actor *, bool);
+};
+class Actor {
+public:
+  ActorVTable *methods;
+  char actorStateData[0x134 - 8];
+  union {
+    unsigned actorStateFlags;
+    struct {
+      unsigned bReanimating : 1;
+      unsigned nWeaponState : 3;
+    };
+  };
+  bool IsSheathed() const { return static_cast<int>(nWeaponState) < 3; }
+  bool WantsBlocking() const { return ((actorStateFlags >> 4) & 1) != 0; }
+  BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const;
+  BGSObjectInstance GetEquippedItem(BGSEquipIndex) const;
+  bool GetGraphSprinting() const;
+  bool GetWantSprinting() const;
+  bool HasCastableSpell(MagicSystem::CastingSource) const;
+  bool IsMeleeAttacking() const;
+};
+class PlayerCharacter : public Actor {
+public:
+  void ToggleControllerSprint();
+};
+enum DEFAULT_OBJECT { ReleaseRight = 39, StopSprint = 55 };
+class ActionInput {
+public:
+  enum ACTIONPRIORITY { Normal = 2 };
+};
+class PlayerControls {
+public:
+  bool DoAction(DEFAULT_OBJECT, ActionInput::ACTIONPRIORITY);
+};
+class BGSEquipType {
+public:
+  static short GetEquipTypeID(TESForm *);
+};
+class BSInputDeviceManager;
+extern bool BSInputDeviceManager_IsGamepadConnected(BSInputDeviceManager const *);
+extern BSInputDeviceManager *BSTSingletonSDMBase_pinstanceS_116;
+extern PlayerCharacter *pPlayer_2;
+extern PlayerControls *BSTSingletonSDMBase_pinstanceS_85;
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+extern float fTriggerLatchEngagePercent_uValue_str, fTriggerLatchReleasePercent_uValue_str, fAttackQueueThresholdSec_uValue_str;
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
+namespace UserEvents {
+const BSFixedString &QForceRelease();
+}
+inline bool operator==(const BSFixedString &lhs, const BSFixedString &rhs) {
+  return lhs.pData == rhs.pData;
+}
+class ButtonEvent {
+public:
+  virtual ~ButtonEvent();
+  virtual bool HasIDCode() const;
+  virtual const BSFixedString &QUserEvent() const;
+  char eventData[0x38 - 8];
+  float fValue, fHeldDownSecs;
+  bool QJustPressed() const { return fValue != 0 && fHeldDownSecs == 0; }
+  bool QHeldDown() const { return fValue != 0 && fHeldDownSecs >= 0; }
+  bool QReleased() const { return fValue == 0 && fHeldDownSecs >= 0; }
+};
+class HeldStateHandler {
+public:
+  virtual ~HeldStateHandler();
+  char pad08[0x20];
+};
+
+class AttackBlockHandler : public HeldStateHandler {
+public:
+  enum POWER_ATTACK_STATE { kNone, kState1, kState2, kCheck };
+  unsigned __int64 uiDualAttackStartTime;
+  BSFixedString strDebounceEvent;
+  POWER_ATTACK_STATE eCheckForPowerAttack;
+  unsigned uiNumPowerAttacks;
+  SettingT<INISettingCollection> *pInitialDelay;
+  SettingT<INISettingCollection> *pSubsequentDelay;
+  float fAttackTimer;
+  unsigned __int64 uiRightAttackTimestamp;
+  float fRightAttackHeldSeconds;
+  float fRightAttackLastHeldSeconds;
+  float fRightAttackLatchEngage;
+  float fRightAttackLatchRelease;
+  bool bDebounce;
+  bool bCastAttemptMade;
+  bool bLeftAttackButtonHeld;
+  bool bRightAttackButtonHeld;
+  bool bRightAttackQueued;
+  bool bRightAttackPrevFrame;
+  bool bSetAttackTimer;
+  bool bCheckPostMeleeActions;
+  bool bCheckPostThrowActions;
+  bool IsPlayerThrowingWeapon();
+
+protected:
+  void DoRightAttack();
+  void HandleMagicEvent(const ButtonEvent &, MagicSystem::CastingSource);
+  void HandlePowerAttacks(float);
+  void HandleRightAttackEvent(const ButtonEvent &arEvent) throw();
+};
+// src: PC_PDB_2019 0x140f4b080
+void AttackBlockHandler::HandleRightAttackEvent(
+    const ButtonEvent &arEvent) throw() {
+  if (BSInputDeviceManager_IsGamepadConnected(BSTSingletonSDMBase_pinstanceS_116)) {
+    float pressure = arEvent.fValue;
+    fRightAttackLatchRelease = fRightAttackLatchRelease < pressure
+                                   ? fRightAttackLatchRelease
+                                   : pressure;
+    if (arEvent.fValue - fRightAttackLatchRelease > fTriggerLatchEngagePercent_uValue_str &&
+        (fRightAttackLatchRelease == 0 ||
+         fRightAttackLatchEngage - fRightAttackLatchRelease >= fTriggerLatchReleasePercent_uValue_str)) {
+      bRightAttackQueued = true;
+      fRightAttackLatchEngage = arEvent.fValue;
+      fRightAttackLatchRelease = arEvent.fValue;
+    }
+  } else if (arEvent.QJustPressed())
+    bRightAttackQueued = true;
+  BGSObjectInstanceT<TESObjectWEAP> playerWeapon =
+      pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+  TESObjectWEAP *weapon = static_cast<TESObjectWEAP *>(playerWeapon.pObject);
+  TESObjectWEAP::InstanceData *instance =
+      static_cast<TESObjectWEAP::InstanceData *>(playerWeapon.spInstanceData);
+  bool automatic = weapon && (instance ? IsAutomatic(*instance)
+                                       : IsAutomatic(weapon->weaponData));
+  BGSObjectInstance rightHandObject =
+      pPlayer_2->GetEquippedItem(BGSEquipIndex_DEFAULT);
+  if (pPlayer_2->GetGraphSprinting() &&
+      BGSEquipType::GetEquipTypeID(rightHandObject.pObject) == 9) {
+    if (pPlayer_2->GetWantSprinting()) {
+      BSTSingletonSDMBase_pinstanceS_85->DoAction(StopSprint, ActionInput::Normal);
+      pPlayer_2->ToggleControllerSprint();
+    }
+  } else {
+    if (fAttackTimer > fAttackQueueThresholdSec_uValue_str)
+      bRightAttackQueued = false;
+    if (pPlayer_2->IsSheathed() && bRightAttackQueued)
+      pPlayer_2->methods->DrawWeaponMagicHands(pPlayer_2, true);
+    else if (pPlayer_2->HasCastableSpell(MagicSystem::Right) &&
+             !pPlayer_2->WantsBlocking())
+      HandleMagicEvent(arEvent, MagicSystem::Right);
+    else if (bRightAttackQueued) {
+      DoRightAttack();
+      fRightAttackHeldSeconds = 0;
+    } else if (arEvent.QHeldDown()) {
+      if (eCheckForPowerAttack == kState2)
+        HandlePowerAttacks(arEvent.fHeldDownSecs);
+      fRightAttackHeldSeconds = arEvent.fHeldDownSecs;
+      if (automatic &&
+          ((bCheckPostMeleeActions && !pPlayer_2->IsMeleeAttacking()) ||
+           (bCheckPostThrowActions && !IsPlayerThrowingWeapon())))
+        bRightAttackQueued = true;
+    }
+  }
+  if (arEvent.QReleased()) {
+    BSTSingletonSDMBase_pinstanceS_85->DoAction(ReleaseRight, ActionInput::Normal);
+    if (eCheckForPowerAttack == kState2) {
+      eCheckForPowerAttack = kNone;
+      uiNumPowerAttacks = 0;
+    }
+    if (fRightAttackLastHeldSeconds < 0)
+      fRightAttackLastHeldSeconds =
+          static_cast<float>(GetTickCount64() - uiRightAttackTimestamp) *
+          0.001f;
+    fRightAttackHeldSeconds = 0;
+    if (fAttackTimer >= fAttackQueueThresholdSec_uValue_str || automatic ||
+        arEvent.QUserEvent() == UserEvents::QForceRelease())
+      bRightAttackQueued = false;
+  }
+}
+}   // namespace ns_AttackBlockHandler_HandleRightAttackEvent
+
+// @f4 0x140f4bc80
+namespace ns_LookHandler_PerFrameUpdate {
+// LookHandler::PerFrameUpdate: while a gamepad is the input device (BSInputDeviceManager_IsGamepadConnected on BSTSingletonSDMBase_pinstanceS_116), counts how long
+// the look stick has been held all the way over (its length within 0.0001 of 1), adding this frame's time
+// (appTimer_fRealTimeDelta); otherwise the count starts again from zero.
+// src: modding community (CommonLibF4: PlayerInputHandler::PerFrameUpdate is vtable slot 9)
+
+// The player controls' shared input state.  src: modding community (PlayerControlsData)
+struct PlayerControlsData_140f4bc80 {
+    uint64_t unk00;  // 00
+    float    lookX;  // 08
+    float    lookY;  // 0C
+};
+
+struct InputDeviceManager {
+    bool BSInputDeviceManager_IsGamepadConnected();  // (reasoned) whether the gamepad is the active device
+};
+
+extern InputDeviceManager* BSTSingletonSDMBase_pinstanceS_116;
+extern float                         appTimer_fRealTimeDelta;  // this frame's time in seconds (reasoned)
+
+// Handles the look controls.  src: RTTI
+class LookHandler {
+public:
+    virtual void PerFrameUpdate();
+
+    uint64_t                      unk08;          // 08
+    PlayerControlsData_140f4bc80* data;           // 10
+    uint64_t                      unk18;          // 18
+    float                         fullTiltTime;   // 20 (reasoned)
+};
+
+void LookHandler::PerFrameUpdate()
+{
+    if (BSTSingletonSDMBase_pinstanceS_116->BSInputDeviceManager_IsGamepadConnected()) {
+        PlayerControlsData_140f4bc80* d = data;
+        if (fabsf(d->lookX * d->lookX + d->lookY * d->lookY - 1.0f) <= 0.0001f) {
+            fullTiltTime += appTimer_fRealTimeDelta;
+            return;
+        }
+    }
+    fullTiltTime = 0.0f;
+}
+}   // namespace ns_LookHandler_PerFrameUpdate
+
+// @f4 0x140f4cbb0
+namespace ns_SprintHandler_ShouldHandleEvent {
+// SprintHandler::ShouldHandleEvent: whether an input event is the "Sprint" user event, sprinting is allowed now
+// (Actor_CanRun on the manager pPlayer_2) and the movement stick is pushed further than fSprintStopSpeedPercentageThreshold_G_uValue_str.
+// src: modding community (CommonLibF4: BSInputEventUser::ShouldHandleEvent is vtable slot 1; InputEvent::QUserEvent is
+// slot 2); the string in the executable
+//
+// The game keeps the event name in a function-local static (`static const BSFixedString name("Sprint");`). It is written
+// out here as the compiler builds it (a guard bit, the constructor, its release queued with atexit), because the
+// checker can only bind the release routine by its address.
+
+// A pooled, reference-counted string; equal strings share one pointer.  src: modding community
+class BSFixedString {
+public:
+    BSFixedString(const char* a_string);
+
+    bool operator==(const BSFixedString& a_other) const { return data == a_other.data; }
+
+    const char* data;  // 00
+};
+
+// An input event: a button, a stick, a mouse move.  src: RTTI; slot order from CommonLibF4
+class InputEvent {
+public:
+    virtual ~InputEvent();
+    virtual bool                 HasIDCode() const;
+    virtual const BSFixedString& QUserEvent() const;  // 10: the user event name ("Sprint", "Jump", ...)
+};
+
+extern uint32_t      UserEvents_QSprint_local_static_guard;  // guard bits of the static below
+extern BSFixedString UserEvents_QSprint_SprintStr;  // the static "Sprint"
+int  atexit_atonexit(void (*a_func)());  // atexit
+void atexit_UserEvents_QSprint_SprintStr();                  // releases the static at exit
+
+// A 2D value (a stick position).  src: modding community
+struct NiPoint2 {
+    float Length() const { return sqrtf(x * x + y * y); }
+
+    float x;  // 0
+    float y;  // 4
+};
+
+// The player controls' shared input state.  src: modding community (PlayerControlsData)
+struct PlayerControlsData_140f4cbb0 {
+    uint64_t unk00;      // 00
+    uint64_t unk08;      // 08
+    uint64_t unk10;      // 10
+    NiPoint2 moveInput;  // 18
+};
+
+struct Manager {
+    bool Actor_CanRun();  // whether the player may sprint now (reasoned)
+};
+
+extern Manager* pPlayer_2;
+extern float              fSprintStopSpeedPercentageThreshold_G_uValue_str;  // the stick deflection needed to sprint
+
+// Handles the sprint control.  src: RTTI
+class SprintHandler {
+public:
+    virtual bool ShouldHandleEvent(const InputEvent* a_event);
+
+    uint64_t                     unk08;  // 08
+    PlayerControlsData_140f4cbb0* data;   // 10
+};
+
+bool SprintHandler::ShouldHandleEvent(const InputEvent* a_event)
+{
+    if (!(UserEvents_QSprint_local_static_guard & 1)) {
+        UserEvents_QSprint_local_static_guard |= 1;
+        UserEvents_QSprint_SprintStr.BSFixedString::BSFixedString("Sprint");
+        atexit_atonexit(atexit_UserEvents_QSprint_SprintStr);
+    }
+    return a_event->QUserEvent() == UserEvents_QSprint_SprintStr && pPlayer_2->Actor_CanRun() &&
+           data->moveInput.Length() > fSprintStopSpeedPercentageThreshold_G_uValue_str;
+}
+}   // namespace ns_SprintHandler_ShouldHandleEvent
+
+// @f4 0x140f4cec0
+namespace ns_AttackBlockHandler_UpdateAttackTimer {
+namespace {
+
+struct EquipIndex
+{
+    unsigned int index;
+};
+
+struct WeaponInstance
+{
+    virtual void Destroy(unsigned int flags) = 0;
+    volatile long refCount;              // 0x08
+    unsigned int pad0c;
+    unsigned long long unk10[25];        // 0x10 .. 0xd7
+    float attackDelaySec;                // 0xd8
+    unsigned int unkdc;
+    unsigned long long unke0[6];         // 0xe0 .. 0x10f
+    union
+    {
+        unsigned int flags;              // 0x110
+        struct
+        {
+            unsigned char flagsByte0;
+            unsigned char flagsByte1;
+            unsigned char flagsByte2;    // 0x112
+            unsigned char flagsByte3;
+        };
+    };
+};
+
+struct Weapon
+{
+    unsigned long long unk00[78];        // 0x00 .. 0x26f
+    float attackDelaySec;                // 0x270
+    unsigned int unk274;
+    unsigned long long unk278[6];        // 0x278 .. 0x2a7
+    union
+    {
+        unsigned int flags;              // 0x2a8
+        struct
+        {
+            unsigned char flagsByte0;
+            unsigned char flagsByte1;
+            unsigned char flagsByte2;    // 0x2aa
+            unsigned char flagsByte3;
+        };
+    };
+
+    bool IsCharging(const WeaponInstance* instance) const
+    {
+        return instance ? ((instance->flags & 0x400000) ? true : false) : ((flags & 0x400000) ? true : false);
+    }
+
+    bool IsAutomatic(const WeaponInstance* instance) const
+    {
+        return instance ? ((instance->flagsByte2 & 1) ? true : false) : ((flagsByte2 & 1) ? true : false);
+    }
+};
+
+struct CurrentWeapon
+{
+    Weapon* object;
+    WeaponInstance* instance;
+};
+
+struct AttackHandler
+{
+    unsigned long long held00;
+    unsigned long long held08;
+    unsigned long long held10;
+    unsigned long long held18;
+    unsigned long long held20;
+    unsigned long long dualAttackStart;  // 0x28
+    const char* debounceEvent;           // 0x30
+    unsigned int powerAttackState;       // 0x38
+    unsigned int numPowerAttacks;        // 0x3c
+    void* initialDelay;                  // 0x40
+    void* subsequentDelay;               // 0x48
+    float attackTimer;                   // 0x50
+    unsigned int pad54;
+    unsigned long long rightTimestamp;   // 0x58
+    float rightHeldSeconds;              // 0x60
+    float rightLastHeldSeconds;          // 0x64
+    float latchEngage;                   // 0x68
+    float latchRelease;                  // 0x6c
+    bool debounce;                       // 0x70
+    bool castAttemptMade;                // 0x71
+    bool leftButtonHeld;                 // 0x72
+    bool rightButtonHeld;                // 0x73
+    bool rightQueued;                    // 0x74
+    bool rightPrevFrame;                 // 0x75
+    bool setAttackTimer;                 // 0x76
+    bool checkPostMelee;                 // 0x77
+    bool checkPostThrow;                 // 0x78
+};
+
+inline void ReleaseInstance(WeaponInstance* instance)
+{
+    if (instance && _InterlockedDecrement(&instance->refCount) == 0)
+        instance->Destroy(1);
+}
+
+} // namespace
+
+extern "C" bool Actor_IsRangedAttacking(Actor* actor, EquipIndex equipIndex);
+extern "C" void Actor_GetCurrentWeapon(Actor* actor, CurrentWeapon* result, EquipIndex equipIndex);
+extern "C" unsigned int Actor_GetCurrentAmmoCount(Actor* actor, EquipIndex equipIndex);
+extern "C" float TESObjectWEAP_GetBoltChargeTime(const Weapon* weapon, const WeaponInstance* instance);
+extern "C" float TESObjectWEAP_GetShotsPerSecond(const Weapon* weapon, const WeaponInstance* instance);
+
+extern Actor* pPlayer_2;
+extern float appTimer_fRealTimeDelta;
+extern EquipIndex BGSEquipIndex_DEFAULT;
+extern float real_3f800000;
+
+// src: PC_PDB_2019 0x140f4cec0
+void AttackBlockHandler_UpdateAttackTimer(AttackHandler* h)
+{
+    if (!pPlayer_2)
+        return;
+
+    const float prev = h->attackTimer;
+    float t = prev - appTimer_fRealTimeDelta;
+    if (t < 0.0f)
+        t = 0.0f;
+    h->attackTimer = t;
+
+    if (h->setAttackTimer && t <= 0.0f && Actor_IsRangedAttacking(pPlayer_2, BGSEquipIndex_DEFAULT))
+    {
+        h->setAttackTimer = false;
+        CurrentWeapon weapon;
+        Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
+        WeaponInstance* inst = weapon.instance;
+        if (weapon.object)
+        {
+            if (weapon.object->IsCharging(inst))
+            {
+                h->attackTimer = TESObjectWEAP_GetBoltChargeTime(weapon.object, inst);
+            }
+            else
+            {
+                const float delay = inst ? inst->attackDelaySec : weapon.object->attackDelaySec;
+                if (delay > 0.0f)
+                {
+                    const float rate = TESObjectWEAP_GetShotsPerSecond(weapon.object, inst);
+                    t = (rate > 0.0f) ? (real_3f800000 / rate) : 0.0f;
+                    inst = weapon.instance;
+                    h->attackTimer = t;
+                }
+            }
+        }
+        if (inst && _InterlockedDecrement(&inst->refCount) == 0)
+            inst->Destroy(1);
+    }
+
+    if (h->attackTimer <= 0.0f && prev > 0.0f && h->rightButtonHeld &&
+        Actor_GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT) != 0)
+    {
+        CurrentWeapon weapon;
+        Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
+        if (weapon.object)
+        {
+            if (weapon.object->IsAutomatic(weapon.instance))
+                h->rightQueued = true;
+        }
+        ReleaseInstance(weapon.instance);
+    }
+}
+}   // namespace ns_AttackBlockHandler_UpdateAttackTimer

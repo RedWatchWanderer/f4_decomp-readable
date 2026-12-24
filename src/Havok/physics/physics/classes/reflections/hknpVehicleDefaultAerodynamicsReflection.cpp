@@ -1,0 +1,278 @@
+// Functions of Havok/physics/physics/classes/reflections/hknpVehicleDefaultAerodynamicsReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <windows.h>
+#include <cstdint>
+
+// @f4 0x141e07ce0
+namespace ns_finishLoadedObjecthknpVehicleDefaultAerodynamics {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hknpVehicleDefaultAerodynamics_vftable;
+
+void finishLoadedObjecthknpVehicleDefaultAerodynamics(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hknpVehicleDefaultAerodynamics_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthknpVehicleDefaultAerodynamics
+
+// @f4 0x141e07d00
+namespace ns_cleanupLoadedObjecthknpVehicleDefaultAerodynamics {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthknpVehicleDefaultAerodynamics(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthknpVehicleDefaultAerodynamics
+
+// @f4 0x141e07d10
+namespace ns_getVtablehknpVehicleDefaultAerodynamics {
+extern unsigned char hknpVehicleDefaultAerodynamics_vftable[];
+
+void* getVtablehknpVehicleDefaultAerodynamics()
+{
+    return hknpVehicleDefaultAerodynamics_vftable;
+}
+}   // namespace ns_getVtablehknpVehicleDefaultAerodynamics
+
+// @f4 0x141e07d20
+namespace ns_hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char hknpVehicleAerodynamics_vftable[];
+
+Object* hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+{
+    apArg1->m0 = hknpVehicleAerodynamics_vftable;
+    return apArg1;
+}
+}   // namespace ns_hknpVehicleAerodynamics_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141e07d30
+namespace ns_hknpVehicleDefaultAerodynamics_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char hknpVehicleDefaultAerodynamics_vftable[];
+
+Object* hknpVehicleDefaultAerodynamics_ctor(Object* apArg1)
+{
+    apArg1->m0 = hknpVehicleDefaultAerodynamics_vftable;
+    return apArg1;
+}
+}   // namespace ns_hknpVehicleDefaultAerodynamics_ctor
+
+// @f4 0x141e07d40
+namespace ns_hknpVehicleAerodynamics_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char hkBaseObject_vftable[];
+
+void* hknpVehicleAerodynamics_dtor(Object* apArg1)
+{
+    apArg1->m0 = hkBaseObject_vftable;
+    return hkBaseObject_vftable;
+}
+}   // namespace ns_hknpVehicleAerodynamics_dtor
+
+// @f4 0x141e07d50
+namespace ns_hknpVehicleDefaultAerodynamics_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char hkBaseObject_vftable[];
+
+void* hknpVehicleDefaultAerodynamics_dtor(Object* apArg1)
+{
+    apArg1->m0 = hkBaseObject_vftable;
+    return hkBaseObject_vftable;
+}
+}   // namespace ns_hknpVehicleDefaultAerodynamics_dtor
+
+// @f4 0x141e07d60
+namespace ns_hknpVehicleDefaultAerodynamics_operator_new {
+// src: PC_PDB_2019 0x141e07d60
+class hknpVehicleDefaultAerodynamics {
+public:
+    static void * operator new(unsigned __int64, void *);
+};
+
+void * hknpVehicleDefaultAerodynamics::operator new(unsigned __int64, void * arg1)
+{
+    return arg1;
+}
+}   // namespace ns_hknpVehicleDefaultAerodynamics_operator_new
+
+// @f4 0x141e07d70
+namespace ns_hknpVehicleAerodynamics_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hknpVehicleAerodynamics_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hknpVehicleAerodynamics_operator_delete
+
+// @f4 0x141e07dc0
+namespace ns_hknpVehicleDefaultAerodynamics_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hknpVehicleDefaultAerodynamics_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hknpVehicleDefaultAerodynamics_operator_delete
+
+// @f4 0x141e07e10
+namespace ns_hknpVehicleAerodynamics_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkBaseObject_vftable;
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    self->vtbl = &hkBaseObject_vftable;
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hknpVehicleAerodynamics_scalar_deleting_dtor
+
+// @f4 0x141e07e70
+namespace ns_hknpVehicleDefaultAerodynamics_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkBaseObject_vftable;
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    self->vtbl = &hkBaseObject_vftable;
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x30 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hknpVehicleDefaultAerodynamics_scalar_deleting_dtor

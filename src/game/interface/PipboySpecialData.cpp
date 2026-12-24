@@ -1,0 +1,877 @@
+// Functions of game/interface/PipboySpecialData in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <new>
+#include <stddef.h>
+
+// @f4 0x140c3f7f0
+namespace ns_lambda_3917b636_operator_call_PipboySpecialData {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_PipboySpecialData(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_PipboySpecialData
+
+// @f4 0x140c3f840
+namespace ns_lambda_4b841932_operator_call_PipboySpecialData {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_PipboySpecialData(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_PipboySpecialData
+
+// @f4 0x140c3f890
+namespace ns_PipboySpecialData_ctor {
+struct PipboyObject;
+struct PipboyDataGroupArg_PipboyDataGroup_ctor;
+
+class PipboyDataGroup {
+public:
+    PipboyDataGroup(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
+    virtual ~PipboyDataGroup();
+    char groupData[0x90];
+};
+
+template <class Event> struct BSTEventSource;
+template <class Event> class BSTEventSink {
+public:
+    virtual ~BSTEventSink() {}
+    virtual int ProcessEvent(const Event& event, BSTEventSource<Event>* source);
+};
+
+struct ActorValueEvents { struct ActorValueChangedEvent; };
+
+// src: RTTI (PipboySpecialData and its event sink vtable)
+class PipboySpecialData : public PipboyDataGroup,
+                          public BSTEventSink<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    PipboySpecialData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent);
+    virtual ~PipboySpecialData();
+    PipboyObject* specialObject;
+};
+
+PipboySpecialData::PipboySpecialData(PipboyDataGroupArg_PipboyDataGroup_ctor* manager, PipboyObject* parent)
+    : PipboyDataGroup(manager, parent), specialObject(parent)
+{
+}
+}   // namespace ns_PipboySpecialData_ctor
+
+// @f4 0x140c3fc20
+namespace ns_PipboySpecialData_DoClearData {
+// PipboySpecialData_DoClearData: passes the call on to the object held at +0xA0.
+// src: reasoned (name unknown)
+struct Inner {
+    uint64_t unk00;  // 00
+
+    void PipboyArray_Clear();
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    uint64_t unk50;  // 50
+    uint64_t unk58;  // 58
+    uint64_t unk60;  // 60
+    uint64_t unk68;  // 68
+    uint64_t unk70;  // 70
+    uint64_t unk78;  // 78
+    uint64_t unk80;  // 80
+    uint64_t unk88;  // 88
+    uint64_t unk90;  // 90
+    uint64_t unk98;  // 98
+    Inner* inner;  // A0
+
+    void PipboySpecialData_DoClearData();
+};
+
+void Object::PipboySpecialData_DoClearData()
+{
+    inner->PipboyArray_Clear();
+}
+}   // namespace ns_PipboySpecialData_DoClearData
+
+// @f4 0x140c3fc40
+namespace ns_PipboySpecialData_DoClearSink {
+// src: PC_PDB_2019 0x140c3fc40 (declaration types; members are read and written at byte offsets)
+
+namespace ActorValueEvents {
+    struct ActorValueChangedEvent;
+}
+
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class Event>
+class BSTEventSource {
+public:
+    void UnregisterSink(BSTEventSink<Event>* sink);
+
+    uint8_t unk00[0x58];
+};
+
+class PlayerCharacter {
+public:
+    uint8_t unk000[0x60];
+    BSTEventSource<ActorValueEvents::ActorValueChangedEvent> actorValueChangedSource;  // 60
+};
+
+template <class T>
+class NiPointer {
+public:
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+extern NiPointer<PlayerCharacter> pPlayer_2;  // the player
+
+class PipboyDataGroup {
+public:
+    virtual ~PipboyDataGroup();
+    uint8_t unk008[0x98 - 0x8];
+};
+
+// src: RTTI
+class PipboySpecialData : public PipboyDataGroup, public BSTEventSink<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    virtual void DoClearSink();
+};
+
+void PipboySpecialData::DoClearSink()
+{
+    if (pPlayer_2) {
+        pPlayer_2->actorValueChangedSource.UnregisterSink(this);
+    }
+}
+}   // namespace ns_PipboySpecialData_DoClearSink
+
+// @f4 0x140c3fc80
+namespace ns_PipboySpecialData_ProcessEvent {
+struct BSFixedString {
+  const char *text;
+};
+
+extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned *result, const char *key, unsigned seed);
+
+template <class Value> struct PropertyIndex {
+  struct Entry {
+    BSFixedString key;
+    Value value;
+    Entry *next;
+  };
+  unsigned long long tableStorage;
+  unsigned allocation;
+  unsigned capacity;
+  unsigned freeCount;
+  unsigned freePosition;
+  Entry *sentinel;
+  void *allocator;
+  Entry *entries;
+
+  Entry *locate(const BSFixedString &key) const {
+    unsigned hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key.text, 0);
+    Entry *found = 0;
+    if (entries) {
+      Entry *entry = entries + (hash & (capacity - 1));
+      if (entry && entry->next) {
+        do {
+          if (entry->key.text == key.text) {
+            found = entry;
+            break;
+          }
+          entry = entry->next;
+        } while (entry && entry != sentinel);
+      }
+    }
+    return found;
+  }
+  bool find(const BSFixedString &key, Value &result) const {
+    Entry *found = locate(key);
+    bool present = found != 0;
+    if (present)
+      result = found->value;
+    return present;
+  }
+};
+
+struct JsonValue;
+struct BinarySerializer;
+struct PipboyValue {
+  virtual ~PipboyValue();
+  virtual void CleanDirtyToGame() = 0;
+  virtual void Serialize(JsonValue *) = 0;
+  virtual void SerializeChanges(BinarySerializer *, bool) = 0;
+  virtual unsigned char GetType() = 0;
+  virtual void changed() = 0;
+  unsigned id;
+  bool dirtyGame, dirtyCompanion;
+  PipboyValue *parent;
+};
+
+template <class T> struct PipboyScalar : PipboyValue {
+  T value;
+  void set(T replacement) {
+    if (value != replacement) {
+      value = replacement;
+      changed();
+    }
+  }
+};
+
+struct PipboyObject : PipboyValue {
+  PropertyIndex<PipboyValue *> fields;
+  template <class T> T *get(const BSFixedString &name) const {
+    PipboyValue *property = 0;
+    fields.find(name, property);
+    return static_cast<T *>(property);
+  }
+};
+struct PipboyArray : PipboyValue {
+  PipboyObject **items;
+};
+
+struct ActorValue;
+struct ValueOwner {
+  virtual ~ValueOwner();
+  virtual float current(const ActorValue *);
+  virtual float permanent(const ActorValue *);
+  virtual float base(const ActorValue *);
+  virtual void setBase(const ActorValue *, float);
+  virtual void modify(const ActorValue *, float);
+  virtual void restore(const ActorValue *, float);
+  virtual float modifier(unsigned, const ActorValue *);
+  float totalModifier(const ActorValue *attribute) {
+    float total = modifier(1, attribute);
+    total += modifier(0, attribute);
+    total = modifier(2, attribute) + total;
+    return total;
+  }
+};
+struct PlayerValues {
+  char actorState[0x58];
+  ValueOwner values;
+};
+struct StatsEventSink {
+  void *vtable;
+  PipboyArray *special;
+};
+struct StatsGroup {
+  char dataGroup[0x98];
+  StatsEventSink sink;
+};
+extern PlayerValues *pPlayer_2;
+extern ActorValue *PipboySpecialData_SpecialStatTypesSC[7];
+extern BSFixedString PipboySpecialData_SpecialValueKeySC, PipboySpecialData_SpecialModifierKeySC;
+extern void PipboyDataGroup_LockDataGroup(StatsGroup *);
+extern void PipboyDataGroup_UnlockDataGroup(StatsGroup *);
+
+unsigned PipboySpecialData_ProcessEvent(StatsEventSink *sink, ActorValue *const *event,
+                       void *source) {
+  for (unsigned i = 0; i < 7; ++i) {
+    if (*event == PipboySpecialData_SpecialStatTypesSC[i]) {
+      StatsGroup *group = reinterpret_cast<StatsGroup *>(
+          reinterpret_cast<char *>(sink) - offsetof(StatsGroup, sink));
+      PipboyDataGroup_LockDataGroup(group);
+      PipboyObject *item = sink->special->items[i];
+      ActorValue *attribute = *event;
+      float current = pPlayer_2->values.current(attribute);
+      item->get<PipboyScalar<int>>(PipboySpecialData_SpecialValueKeySC)
+          ->set(static_cast<int>(current));
+      ValueOwner &owner = pPlayer_2->values;
+      float total = owner.totalModifier(attribute);
+      item->get<PipboyScalar<int>>(PipboySpecialData_SpecialModifierKeySC)->set(static_cast<int>(total));
+      PipboyDataGroup_UnlockDataGroup(group);
+    }
+  }
+  return 0;
+}
+}   // namespace ns_PipboySpecialData_ProcessEvent
+
+// @f4 0x140c3fea0
+namespace ns_PipboySpecialData_UpdateSpecial {
+class ActorValueInfo;
+enum ACTOR_VALUE_MODIFIER { kPermanent, kTemporary, kDamage };
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo&) const;
+    virtual float GetPermanentActorValue(const ActorValueInfo&) const;
+    virtual float GetBaseActorValue(const ActorValueInfo&) const;
+    virtual void SetBaseActorValue(const ActorValueInfo&, float);
+    virtual void ModBaseActorValue(const ActorValueInfo&, float);
+    virtual void ModActorValue(ACTOR_VALUE_MODIFIER, const ActorValueInfo&, float);
+    virtual float GetActorValueModifier(ACTOR_VALUE_MODIFIER, const ActorValueInfo&) const;
+};
+
+class TESObjectREFRPrimary {
+protected:
+    virtual ~TESObjectREFRPrimary();
+    unsigned char referenceState[0x50];
+};
+class TESObjectREFR : public TESObjectREFRPrimary, public ActorValueOwner {};
+class Actor : public TESObjectREFR {};
+class PlayerCharacter : public Actor {};
+extern "C" PlayerCharacter* pPlayer_2;
+
+class BSFixedString {
+public:
+    const char* data() const { return pData; }
+    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
+
+private:
+    const char* pData;
+};
+extern "C" const BSFixedString PipboySpecialData_SpecialValueKeySC;
+extern "C" const BSFixedString PipboySpecialData_SpecialModifierKeySC;
+namespace BSCRC32 { void GenerateCRC(unsigned int& crc, uint64_t key, unsigned int seed); }
+
+namespace Json { class Value; }
+class BSBinarySerializer;
+class PipboyValue {
+public:
+    virtual ~PipboyValue();
+    virtual void ClearDirtyToGame();
+    virtual void Serialize(Json::Value&) const;
+    virtual void SerializeChanges(BSBinarySerializer&, bool);
+    virtual bool IsContainer() const;
+    virtual void MarkDirty();
+
+private:
+    unsigned int id;
+    bool dirtyToGame;
+    bool dirtyToCompanion;
+    PipboyValue* parent;
+};
+
+template <class T> class PipboyPrimitiveValue : public PipboyValue {
+public:
+    void SetValue(const T& newValue)
+    {
+        if (value != newValue) {
+            value = newValue;
+            MarkDirty();
+        }
+    }
+
+private:
+    T value;
+};
+
+class PipboyMemberTable {
+    struct Entry {
+        BSFixedString key;
+        PipboyValue* value;
+        Entry* next;
+    };
+
+    const Entry* Find(const BSFixedString& key) const
+    {
+        unsigned int crc;
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key.data()), 0);
+        const Entry* result = nullptr;
+        if (entries) {
+            const Entry* entry = entries + (crc & (capacity - 1));
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) {
+                        result = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return result;
+    }
+
+    unsigned char tableState[0xc];
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    const Entry* sentinel;
+    unsigned char allocatorState[8];
+    Entry* entries;
+
+public:
+    template <class T> bool GetAt(const BSFixedString& key, T*& value) const
+    {
+        if (const Entry* entry = Find(key)) {
+            value = static_cast<T*>(entry->value);
+            return true;
+        }
+        return false;
+    }
+};
+
+class PipboyObject : public PipboyValue {
+public:
+    template <class T> PipboyPrimitiveValue<T>* GetPrimitiveMember(const BSFixedString& key)
+    {
+        PipboyPrimitiveValue<T>* value = nullptr;
+        members.GetAt(key, value);
+        return value;
+    }
+
+private:
+    PipboyMemberTable members;
+};
+
+class PipboySpecialData {
+    void UpdateSpecial(PipboyObject& entry, const ActorValueInfo& actorValue);
+};
+
+// src: PC_PDB_2019 0x140c3fea0
+void PipboySpecialData::UpdateSpecial(PipboyObject& entry, const ActorValueInfo& actorValue)
+{
+    const float current = pPlayer_2->GetActorValue(actorValue);
+    PipboyPrimitiveValue<int>* currentEntry = entry.GetPrimitiveMember<int>(PipboySpecialData_SpecialValueKeySC);
+    currentEntry->SetValue(static_cast<int>(current));
+
+    const PlayerCharacter* player = pPlayer_2;
+    float modifier = player->GetActorValueModifier(kTemporary, actorValue);
+    modifier += player->GetActorValueModifier(kPermanent, actorValue);
+    float damage = player->GetActorValueModifier(kDamage, actorValue);
+    damage += modifier;
+    PipboyPrimitiveValue<int>* modifierEntry = entry.GetPrimitiveMember<int>(PipboySpecialData_SpecialModifierKeySC);
+    modifierEntry->SetValue(static_cast<int>(damage));
+}
+}   // namespace ns_PipboySpecialData_UpdateSpecial
+
+// @f4 0x142a92da0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData
+
+// @f4 0x142a92dd0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboySpecialData {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboySpecialData()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboySpecialData
+
+// @f4 0x142a92de0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData
+
+// @f4 0x142a92df0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2
+
+// @f4 0x142a92e00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3 {
+// Registers the static singleton at atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3 with its constructor routine.
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3
+
+// @f4 0x142a92e10
+namespace ns_init_PipboySpecialData_SpecialDescriptionKeySC {
+class BSFixedString;
+
+extern BSFixedString PipboySpecialData_SpecialDescriptionKeySC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_PipboySpecialData_SpecialDescriptionKeySC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_PipboySpecialData_SpecialDescriptionKeySC()
+{
+    BSFixedString_ctor_char(&PipboySpecialData_SpecialDescriptionKeySC, "Description");
+    atexit_atonexit(atexit_PipboySpecialData_SpecialDescriptionKeySC);
+}
+}   // namespace ns_init_PipboySpecialData_SpecialDescriptionKeySC
+
+// @f4 0x142a92e40
+namespace ns_init_PipboySpecialData_SpecialModifierKeySC {
+class BSFixedString;
+
+extern BSFixedString PipboySpecialData_SpecialModifierKeySC;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_PipboySpecialData_SpecialModifierKeySC();
+
+// src: The initializer's string literal supplies the name.
+void InitializeModifierFixedString()
+{
+    BSFixedString_ctor_char(&PipboySpecialData_SpecialModifierKeySC, "Modifier");
+    atexit_atonexit(atexit_PipboySpecialData_SpecialModifierKeySC);
+}
+}   // namespace ns_init_PipboySpecialData_SpecialModifierKeySC
+
+// @f4 0x142a92e70
+namespace ns_init_PipboySpecialData_SpecialNameKeySC {
+class BSFixedString;
+
+extern BSFixedString PipboySpecialData_SpecialNameKeySC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_PipboySpecialData_SpecialNameKeySC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_PipboySpecialData_SpecialNameKeySC()
+{
+    BSFixedString_ctor_char(&PipboySpecialData_SpecialNameKeySC, "Name");
+    atexit_atonexit(atexit_PipboySpecialData_SpecialNameKeySC);
+}
+}   // namespace ns_init_PipboySpecialData_SpecialNameKeySC
+
+// @f4 0x142a92ea0
+namespace ns_init_PipboySpecialData_SpecialStatTypesSC {
+extern void* PipboySpecialData_SpecialStatTypesSC;
+extern void* PipboySpecialData_SpecialStatTypesSC_1;
+extern void* PipboySpecialData_SpecialStatTypesSC_2;
+extern void* PipboySpecialData_SpecialStatTypesSC_3;
+extern void* PipboySpecialData_SpecialStatTypesSC_4;
+extern void* PipboySpecialData_SpecialStatTypesSC_5;
+extern void* PipboySpecialData_SpecialStatTypesSC_6;
+void* BSTSingletonImplicit_ActorValue_QInstance();
+
+void init_PipboySpecialData_SpecialStatTypesSC()
+{
+    void* ptr1 = BSTSingletonImplicit_ActorValue_QInstance();
+    PipboySpecialData_SpecialStatTypesSC = *(void**)((uint8_t*)ptr1 + 0x248);
+    void* ptr2 = BSTSingletonImplicit_ActorValue_QInstance();
+    PipboySpecialData_SpecialStatTypesSC_1 = *(void**)((uint8_t*)ptr2 + 0x170);
+    void* ptr3 = BSTSingletonImplicit_ActorValue_QInstance();
+    PipboySpecialData_SpecialStatTypesSC_2 = *(void**)((uint8_t*)ptr3 + 0xc0);
+    void* ptr4 = BSTSingletonImplicit_ActorValue_QInstance();
+    PipboySpecialData_SpecialStatTypesSC_3 = *(void**)((uint8_t*)ptr4 + 0x88);
+    void* ptr5 = BSTSingletonImplicit_ActorValue_QInstance();
+    PipboySpecialData_SpecialStatTypesSC_4 = *(void**)((uint8_t*)ptr5 + 0x100);
+    void* ptr6 = BSTSingletonImplicit_ActorValue_QInstance();
+    PipboySpecialData_SpecialStatTypesSC_5 = *(void**)((uint8_t*)ptr6 + 0x18);
+    void* ptr7 = BSTSingletonImplicit_ActorValue_QInstance();
+    PipboySpecialData_SpecialStatTypesSC_6 = *(void**)((uint8_t*)ptr7 + 0x140);
+}
+}   // namespace ns_init_PipboySpecialData_SpecialStatTypesSC
+
+// @f4 0x142a92f30
+namespace ns_init_PipboySpecialData_SpecialValueKeySC {
+class BSFixedString;
+
+extern BSFixedString PipboySpecialData_SpecialValueKeySC;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_PipboySpecialData_SpecialValueKeySC();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_PipboySpecialData_SpecialValueKeySC()
+{
+    BSFixedString_ctor_char(&PipboySpecialData_SpecialValueKeySC, "Value");
+    atexit_atonexit(atexit_PipboySpecialData_SpecialValueKeySC);
+}
+}   // namespace ns_init_PipboySpecialData_SpecialValueKeySC
+
+// @f4 0x142a92f60
+namespace ns_init_DEG_15_PipboySpecialData {
+extern float DEG_1_PipboySpecialData;
+extern float real_41700000;
+extern float DEG_15_PipboySpecialData;
+
+void init_DEG_15_PipboySpecialData()
+{
+	DEG_15_PipboySpecialData = real_41700000 * DEG_1_PipboySpecialData;
+}
+}   // namespace ns_init_DEG_15_PipboySpecialData
+
+// @f4 0x142a92f80
+namespace ns_init_DEG_1_PipboySpecialData {
+extern float DEG_TO_RAD_PipboySpecialData;
+extern float DEG_1_PipboySpecialData;
+
+void init_DEG_1_PipboySpecialData()
+{
+    DEG_1_PipboySpecialData = DEG_TO_RAD_PipboySpecialData;
+}
+}   // namespace ns_init_DEG_1_PipboySpecialData
+
+// @f4 0x142a92fa0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialData {
+extern unsigned char EmptyIdentifierSC_PipboySpecialData[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialData()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboySpecialData, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboySpecialData
+
+// @f4 0x142a92fb0
+namespace ns_init_StatusHandler_PipboySpecialData {
+extern unsigned char StatusHandler_2[];
+void MainStatus_RegisterForStageEvents(void*);
+void atexit_atonexit(void (*)());
+void atexit_StatusHandler_PipboySpecialData();
+
+void init_StatusHandler_PipboySpecialData()
+{
+    MainStatus_RegisterForStageEvents(StatusHandler_2);
+    atexit_atonexit(atexit_StatusHandler_PipboySpecialData);
+}
+}   // namespace ns_init_StatusHandler_PipboySpecialData
+
+// @f4 0x142a92fd0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboySpecialData {
+extern float fHk2BSScaleSC_PipboySpecialData;
+extern float fBS2HkScaleSC_PipboySpecialData;
+
+float init_bhkConvert_fBS2HkScaleSC_PipboySpecialData()
+{
+    fBS2HkScaleSC_PipboySpecialData = 1.0f / fHk2BSScaleSC_PipboySpecialData;
+    return 1.0f / fHk2BSScaleSC_PipboySpecialData;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboySpecialData
+
+// @f4 0x142a92ff0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboySpecialData {
+extern float DEG_15_PipboySpecialData;
+extern float fMaxAngleToConsiderForwardC_PipboySpecialData;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboySpecialData()
+{
+    fMaxAngleToConsiderForwardC_PipboySpecialData = DEG_15_PipboySpecialData;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboySpecialData
+
+// @f4 0x142a93010
+namespace ns_init_Movement_Constants_fSmallAngleS_PipboySpecialData {
+extern float DEG_1_PipboySpecialData;
+extern float fSmallAngleS_PipboySpecialData;
+
+void init_Movement_Constants_fSmallAngleS_PipboySpecialData()
+{
+    fSmallAngleS_PipboySpecialData = DEG_1_PipboySpecialData;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboySpecialData
+
+// @f4 0x142a93030
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboySpecialData {
+extern float DEG_1_PipboySpecialData;
+extern float fSmallAngleSpeedS_PipboySpecialData;
+
+void init_Movement_Constants_fSmallAngleSpeedS_PipboySpecialData()
+{
+    fSmallAngleSpeedS_PipboySpecialData = DEG_1_PipboySpecialData;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboySpecialData
+
+// @f4 0x142a93050
+namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboySpecialData {
+extern float fBS2HkScaleSC_PipboySpecialData;
+extern float vBS2HkScaleSC_PipboySpecialData;
+extern float vBS2HkScaleSC_m128_f32_1_PipboySpecialData;
+extern float vBS2HkScaleSC_m128_f32_2_PipboySpecialData;
+
+void init_bhkConvert_vBS2HkScaleSC_PipboySpecialData()
+{
+	vBS2HkScaleSC_PipboySpecialData = fBS2HkScaleSC_PipboySpecialData;
+	vBS2HkScaleSC_m128_f32_1_PipboySpecialData = fBS2HkScaleSC_PipboySpecialData;
+	vBS2HkScaleSC_m128_f32_2_PipboySpecialData = fBS2HkScaleSC_PipboySpecialData;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboySpecialData
+
+// @f4 0x142a93080
+namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboySpecialData {
+extern float fHk2BSScaleSC_PipboySpecialData;
+extern float vHk2BSScaleSC_PipboySpecialData;
+extern float vHk2BSScaleSC_m128_f32_1_PipboySpecialData;
+extern float vHk2BSScaleSC_m128_f32_2_PipboySpecialData;
+
+void init_bhkConvert_vHk2BSScaleSC_PipboySpecialData()
+{
+	vHk2BSScaleSC_PipboySpecialData = fHk2BSScaleSC_PipboySpecialData;
+	vHk2BSScaleSC_m128_f32_1_PipboySpecialData = fHk2BSScaleSC_PipboySpecialData;
+	vHk2BSScaleSC_m128_f32_2_PipboySpecialData = fHk2BSScaleSC_PipboySpecialData;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboySpecialData
+
+// @f4 0x142bd40a0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboySpecialData
+
+// @f4 0x142bd4100
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData
+
+// @f4 0x142bd4110
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_2
+
+// @f4 0x142bd4120
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboySpecialData_3
+
+// @f4 0x142bd4130
+namespace ns_atexit_PipboySpecialData_SpecialDescriptionKeySC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char PipboySpecialData_SpecialDescriptionKeySC;
+void BSFixedString_dtor(void *object);
+
+void atexit_PipboySpecialData_SpecialDescriptionKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialDescriptionKeySC); }
+}   // namespace ns_atexit_PipboySpecialData_SpecialDescriptionKeySC
+
+// @f4 0x142bd4140
+namespace ns_atexit_PipboySpecialData_SpecialModifierKeySC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char PipboySpecialData_SpecialModifierKeySC;
+void BSFixedString_dtor(void *object);
+
+void atexit_PipboySpecialData_SpecialModifierKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialModifierKeySC); }
+}   // namespace ns_atexit_PipboySpecialData_SpecialModifierKeySC
+
+// @f4 0x142bd4150
+namespace ns_atexit_PipboySpecialData_SpecialNameKeySC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char PipboySpecialData_SpecialNameKeySC;
+void BSFixedString_dtor(void *object);
+
+void atexit_PipboySpecialData_SpecialNameKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialNameKeySC); }
+}   // namespace ns_atexit_PipboySpecialData_SpecialNameKeySC
+
+// @f4 0x142bd4160
+namespace ns_atexit_PipboySpecialData_SpecialValueKeySC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char PipboySpecialData_SpecialValueKeySC;
+void BSFixedString_dtor(void *object);
+
+void atexit_PipboySpecialData_SpecialValueKeySC() { BSFixedString_dtor(&PipboySpecialData_SpecialValueKeySC); }
+}   // namespace ns_atexit_PipboySpecialData_SpecialValueKeySC
+
+// @f4 0x142bd4170
+namespace ns_atexit_StatusHandler_PipboySpecialData {
+extern void* StatusHandler_2;
+extern void* MainStatusHandler_vftable_2[];
+extern void* BSTEventSink_MainStatus_StageEvent_vftable[];
+void MainStatus_UnregisterForStageEvents(void* apThis);
+
+void atexit_StatusHandler_PipboySpecialData()
+{
+	StatusHandler_2 = MainStatusHandler_vftable_2;
+	MainStatus_UnregisterForStageEvents(&StatusHandler_2);
+	StatusHandler_2 = BSTEventSink_MainStatus_StageEvent_vftable;
+}
+}   // namespace ns_atexit_StatusHandler_PipboySpecialData

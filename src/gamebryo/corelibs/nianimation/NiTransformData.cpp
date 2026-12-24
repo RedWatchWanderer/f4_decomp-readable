@@ -1,0 +1,899 @@
+// Functions of gamebryo/corelibs/nianimation/NiTransformData in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "NiRefObject.h"
+#include <intrin.h>
+#include <type_traits>
+#include <stdint.h>
+
+// @f4 0x141c2ee00
+namespace ns_NiTransformData_LoadBinary {
+// src: PC_PDB_2019 0x141c2ee00
+
+class NiBinaryStream
+{
+public:
+    struct BufferInfo;
+    virtual ~NiBinaryStream();
+    virtual operator bool() const;
+    virtual void Seek(ptrdiff_t offset);
+    virtual size_t GetPosition() const;
+    virtual void GetBufferInfo(BufferInfo& info);
+    virtual size_t DoRead(void* buffer, size_t bytes);
+
+    virtual size_t DoWrite(const void* buffer, size_t bytes);
+    template<class T> void Read(T& value) { absoluteCurrentPos += DoRead(&value, sizeof(T)); }
+    size_t absoluteCurrentPos;
+};
+
+class NiStream
+{
+public:
+    unsigned char prefix[8];
+    struct { unsigned int version; } m_BSStreamHeader;
+    unsigned char state[0x38c];
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
+    unsigned char remaining[0x350];
+};
+
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void LoadBinary(NiStream& stream);
+    void NiObject_LoadBinary(NiStream&);
+    unsigned int refCount;
+};
+class NiAnimationKey
+{
+public:
+    enum KeyType : int { NoKey };
+    enum KeyContent { FloatKey, PosKey, RotKey };
+    typedef NiAnimationKey* (*LoadFunction)(NiStream&, unsigned int);
+    typedef void (*FillFunction)(NiAnimationKey*, unsigned int, unsigned char);
+};
+extern "C" NiAnimationKey::LoadFunction NiAnimationKey_ms_loaders[][6];
+extern "C" NiAnimationKey::FillFunction NiAnimationKey_ms_fillderived[][6];
+extern "C" unsigned char NiAnimationKey_ms_keysizes[][6];
+class NiRotKey : public NiAnimationKey {};
+class NiPosKey : public NiAnimationKey {};
+class NiFloatKey : public NiAnimationKey {};
+class NiTransformData : public NiObject
+{
+public:
+    virtual void LoadBinary(NiStream& stream);
+    void ReplaceRotAnim(NiRotKey*, unsigned int, NiAnimationKey::KeyType);
+    void ReplacePosAnim(NiPosKey*, unsigned int, NiAnimationKey::KeyType);
+    void ReplaceScaleAnim(NiFloatKey*, unsigned int, NiAnimationKey::KeyType);
+    unsigned short m_usNumRotKeys, m_usNumPosKeys, m_usNumScaleKeys;
+    NiAnimationKey::KeyType m_eRotType, m_ePosType, m_eScaleType;
+    unsigned char m_ucRotSize, m_ucPosSize, m_ucScaleSize;
+    NiRotKey* m_pkRotKeys;
+    NiPosKey* m_pkPosKeys;
+    NiFloatKey* m_pkScaleKeys;
+};
+static_assert(sizeof(NiTransformData) == 64, "packet layout");
+
+void NiTransformData::LoadBinary(NiStream& stream)
+{
+    NiObject::NiObject_LoadBinary(stream);
+    unsigned int uiNumKeys;
+    stream.m_pkIstr->Read(uiNumKeys);
+    if (uiNumKeys > 0)
+    {
+        NiAnimationKey::KeyType eRotType;
+        stream.m_pkIstr->Read(eRotType);
+        const unsigned char keySize = NiAnimationKey_ms_keysizes[NiAnimationKey::RotKey][eRotType];
+        NiAnimationKey::LoadFunction loadKeys = NiAnimationKey_ms_loaders[NiAnimationKey::RotKey][eRotType];
+        NiRotKey* keys = static_cast<NiRotKey*>(loadKeys(stream, uiNumKeys));
+        NiAnimationKey_ms_fillderived[NiAnimationKey::RotKey][eRotType](keys, uiNumKeys, keySize);
+        ReplaceRotAnim(keys, uiNumKeys, eRotType);
+    }
+
+    stream.m_pkIstr->Read(uiNumKeys);
+    if (uiNumKeys > 0)
+    {
+        NiAnimationKey::KeyType ePosType;
+        stream.m_pkIstr->Read(ePosType);
+        const unsigned char keySize = NiAnimationKey_ms_keysizes[NiAnimationKey::PosKey][ePosType];
+        NiAnimationKey::LoadFunction loadKeys = NiAnimationKey_ms_loaders[NiAnimationKey::PosKey][ePosType];
+        NiPosKey* keys = static_cast<NiPosKey*>(loadKeys(stream, uiNumKeys));
+        NiAnimationKey_ms_fillderived[NiAnimationKey::PosKey][ePosType](keys, uiNumKeys, keySize);
+        ReplacePosAnim(keys, uiNumKeys, ePosType);
+    }
+
+    stream.m_pkIstr->Read(uiNumKeys);
+    if (uiNumKeys > 0)
+    {
+        NiAnimationKey::KeyType eScaleType;
+        stream.m_pkIstr->Read(eScaleType);
+        const unsigned char keySize = NiAnimationKey_ms_keysizes[NiAnimationKey::FloatKey][eScaleType];
+        NiAnimationKey::LoadFunction loadKeys = NiAnimationKey_ms_loaders[NiAnimationKey::FloatKey][eScaleType];
+        NiFloatKey* keys = static_cast<NiFloatKey*>(loadKeys(stream, uiNumKeys));
+        NiAnimationKey_ms_fillderived[NiAnimationKey::FloatKey][eScaleType](keys, uiNumKeys, keySize);
+        ReplaceScaleAnim(keys, uiNumKeys, eScaleType);
+    }
+}
+}   // namespace ns_NiTransformData_LoadBinary
+
+// @f4 0x141c2efe0
+namespace ns_NiTransformData_LinkObject {
+void NiObject_LinkObject();
+
+void NiTransformData_LinkObject(void)
+{
+    NiObject_LinkObject();
+    return;
+}
+}   // namespace ns_NiTransformData_LinkObject
+
+// @f4 0x141c2eff0
+namespace ns_NiTransformData_RegisterStreamables {
+void NiObject_RegisterStreamables();
+
+void NiTransformData_RegisterStreamables(void)
+{
+    NiObject_RegisterStreamables();
+    return;
+}
+}   // namespace ns_NiTransformData_RegisterStreamables
+
+// @f4 0x141c2f000
+namespace ns_NiTransformData_SaveBinary {
+// src: PC_PDB_2019 0x141c2f000
+
+class NiBinaryStream
+{
+public:
+    struct BufferInfo;
+    virtual ~NiBinaryStream();
+    virtual operator bool() const;
+    virtual void Seek(ptrdiff_t offset);
+    virtual size_t GetPosition() const;
+    virtual void GetBufferInfo(BufferInfo& info);
+    virtual size_t DoRead(void* buffer, size_t bytes);
+
+    virtual size_t DoWrite(const void* buffer, size_t bytes);
+    template<class T> void Write(const T& value) { absoluteCurrentPos += DoWrite(&value, sizeof(T)); }
+    size_t absoluteCurrentPos;
+};
+
+class NiStream
+{
+public:
+    unsigned char prefix[8];
+    struct { unsigned int version; } m_BSStreamHeader;
+    unsigned char state[0x38c];
+    NiBinaryStream* m_pkIstr;
+    NiBinaryStream* m_pkOstr;
+    unsigned char remaining[0x350];
+};
+
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void SaveBinary(NiStream& stream);
+    unsigned int refCount;
+};
+class NiAnimationKey
+{
+public:
+    enum KeyType : int { NoKey };
+    enum KeyContent { FloatKey, PosKey, RotKey };
+    typedef void (*SaveFunction)(NiStream&, NiAnimationKey*, unsigned int);
+};
+extern "C" NiAnimationKey::SaveFunction NiAnimationKey_ms_saves[][6];
+class NiRotKey : public NiAnimationKey {};
+class NiPosKey : public NiAnimationKey {};
+class NiFloatKey : public NiAnimationKey {};
+class NiTransformData : public NiObject
+{
+public:
+    virtual void SaveBinary(NiStream& stream);
+    unsigned short m_usNumRotKeys, m_usNumPosKeys, m_usNumScaleKeys;
+    NiAnimationKey::KeyType m_eRotType, m_ePosType, m_eScaleType;
+    unsigned char m_ucRotSize, m_ucPosSize, m_ucScaleSize;
+    NiRotKey* m_pkRotKeys;
+    NiPosKey* m_pkPosKeys;
+    NiFloatKey* m_pkScaleKeys;
+};
+static_assert(sizeof(NiTransformData) == 64, "packet layout");
+
+void NiTransformData::SaveBinary(NiStream& stream)
+{
+    NiObject::SaveBinary(stream);
+    unsigned int uiNumKeys;
+    uiNumKeys = m_usNumRotKeys;
+    stream.m_pkOstr->Write(uiNumKeys);
+    if (m_usNumRotKeys > 0)
+    {
+        stream.m_pkOstr->Write(m_eRotType);
+        uiNumKeys = m_usNumRotKeys;
+        NiAnimationKey_ms_saves[NiAnimationKey::RotKey][m_eRotType](stream, m_pkRotKeys, uiNumKeys);
+    }
+
+    uiNumKeys = m_usNumPosKeys;
+    stream.m_pkOstr->Write(uiNumKeys);
+    if (m_usNumPosKeys > 0)
+    {
+        stream.m_pkOstr->Write(m_ePosType);
+        uiNumKeys = m_usNumPosKeys;
+        NiAnimationKey_ms_saves[NiAnimationKey::PosKey][m_ePosType](stream, m_pkPosKeys, uiNumKeys);
+    }
+
+    uiNumKeys = m_usNumScaleKeys;
+    stream.m_pkOstr->Write(uiNumKeys);
+    if (m_usNumScaleKeys > 0)
+    {
+        stream.m_pkOstr->Write(m_eScaleType);
+        uiNumKeys = m_usNumScaleKeys;
+        NiAnimationKey_ms_saves[NiAnimationKey::FloatKey][m_eScaleType](stream, m_pkScaleKeys, uiNumKeys);
+    }
+}
+}   // namespace ns_NiTransformData_SaveBinary
+
+// @f4 0x141c2f170
+namespace ns_NiTransformData_IsEqual {
+// src: PC_PDB_2019 0x141c2f170
+
+// Base of the scene-graph objects; no data of its own.
+class NiObject : public NiRefObject
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);
+};
+
+class NiAnimationKey
+{
+public:
+    enum KeyType
+    {
+        LINEARKEY = 0,
+        QUADRATICKEY,
+        TCBKEY,
+        EULERKEY,
+        STEPKEY,
+        CONSTKEY,
+        NUMKEYTYPES
+    };
+};
+
+class NiRotKey;
+class NiPosKey;
+class NiFloatKey;
+
+// Comparison routine for one key type; the table holds one row of them per key array kind
+// (float/scalar keys, position keys, rotation keys).
+typedef bool (*NiKeyEqualFunc)(const void* pkKey0, const void* pkKey1);
+extern NiKeyEqualFunc NiAnimationKey_ms_equals[3][6];
+
+class NiTransformData : public NiObject
+{
+public:
+    virtual bool IsEqual(NiObject* pkObject);
+
+    unsigned short m_usNumRotKeys;              // 0x10
+    unsigned short m_usNumPosKeys;              // 0x12
+    unsigned short m_usNumScaleKeys;            // 0x14
+    NiAnimationKey::KeyType m_eRotType;         // 0x18
+    NiAnimationKey::KeyType m_ePosType;         // 0x1c
+    NiAnimationKey::KeyType m_eScaleType;       // 0x20
+    unsigned char m_ucRotSize;                  // 0x24
+    unsigned char m_ucPosSize;                  // 0x25
+    unsigned char m_ucScaleSize;                // 0x26
+    NiRotKey* m_pkRotKeys;                      // 0x28
+    NiPosKey* m_pkPosKeys;                      // 0x30
+    NiFloatKey* m_pkScaleKeys;                  // 0x38
+};
+
+// Two transform data blocks are equal when the animation description and every key match.
+bool NiTransformData::IsEqual(NiObject* pkObject)
+{
+    if (!NiObject::IsEqual(pkObject))
+        return false;
+
+    NiTransformData* pkOther = (NiTransformData*) pkObject;
+
+    if (m_usNumRotKeys != pkOther->m_usNumRotKeys ||
+        m_eRotType != pkOther->m_eRotType ||
+        m_usNumPosKeys != pkOther->m_usNumPosKeys ||
+        m_ePosType != pkOther->m_ePosType ||
+        m_usNumScaleKeys != pkOther->m_usNumScaleKeys ||
+        m_eScaleType != pkOther->m_eScaleType ||
+        m_ucRotSize != pkOther->m_ucRotSize ||
+        m_ucPosSize != pkOther->m_ucPosSize ||
+        m_ucScaleSize != pkOther->m_ucScaleSize)
+    {
+        return false;
+    }
+
+    // The keys are packed arrays whose element size is only known at run time.
+    NiKeyEqualFunc pfnRotEqual = NiAnimationKey_ms_equals[2][m_eRotType];
+    for (unsigned int uiIndex = 0; uiIndex < m_usNumRotKeys; uiIndex++)
+    {
+        if (!pfnRotEqual((const char*) m_pkRotKeys + uiIndex * m_ucRotSize,
+                         (const char*) pkOther->m_pkRotKeys + uiIndex * m_ucRotSize))
+            return false;
+    }
+
+    NiKeyEqualFunc pfnPosEqual = NiAnimationKey_ms_equals[1][m_ePosType];
+    for (unsigned int uiIndex = 0; uiIndex < m_usNumPosKeys; uiIndex++)
+    {
+        if (!pfnPosEqual((const char*) m_pkPosKeys + uiIndex * m_ucPosSize,
+                         (const char*) pkOther->m_pkPosKeys + uiIndex * m_ucPosSize))
+            return false;
+    }
+
+    NiKeyEqualFunc pfnScaleEqual = NiAnimationKey_ms_equals[0][m_eScaleType];
+    for (unsigned int uiIndex = 0; uiIndex < m_usNumScaleKeys; uiIndex++)
+    {
+        if (!pfnScaleEqual((const char*) m_pkScaleKeys + uiIndex * m_ucScaleSize,
+                         (const char*) pkOther->m_pkScaleKeys + uiIndex * m_ucScaleSize))
+            return false;
+    }
+
+    return true;
+}
+}   // namespace ns_NiTransformData_IsEqual
+
+// @f4 0x141c2f3a0
+namespace ns_NiTransformData_ctor {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x8];
+	unsigned int u10;
+	unsigned short u14;
+	char pad16[0x2];
+	unsigned __int64 u18;
+	unsigned int u20;
+	unsigned short u24;
+	unsigned char u26;
+	char pad27[0x1];
+	unsigned __int64 u28;
+	unsigned __int64 u30;
+	unsigned __int64 u38;
+};
+extern void* NiTransformData_vftable[];
+void NiObject_ctor(Object* apThis);
+
+Object* NiTransformData_ctor(Object* apThis)
+{
+	NiObject_ctor(apThis);
+	apThis->pVtable = NiTransformData_vftable;
+	apThis->u10 = 0;
+	apThis->u28 = 0;
+	apThis->u18 = 0;
+	apThis->u24 = 0;
+	apThis->u30 = 0;
+	apThis->u14 = 0;
+	apThis->u38 = 0;
+	apThis->u20 = 0;
+	apThis->u26 = 0;
+	return apThis;
+}
+}   // namespace ns_NiTransformData_ctor
+
+// @f4 0x141c2f3f0
+namespace ns_NiTransformData_dtor {
+extern "C" {
+extern void* NiTransformData_vftable[];           // vtable of the transform data class
+extern void* NiRefObject_vftable[];           // vtable of the reference-counted base
+extern long NiRefObject_ms_uiObjects;              // live object counter
+extern void (*NiAnimationKey_ms_deletes[])(void*);  // per-key-type dispatch table
+void NiEulerRotKey_CleanUp(void* keys);
+}
+
+struct NiTransformData {
+    void* vtable;                // 0x00
+    uint8_t unk08[0x10];         // 0x08
+    int rotationType;            // 0x18
+    int translationType;         // 0x1c
+    int scaleType;               // 0x20
+    uint8_t unk24[0x04];         // 0x24
+    void* rotationKeys;          // 0x28
+    void* translationKeys;       // 0x30
+    void* scaleKeys;             // 0x38
+};
+
+extern "C" void NiTransformData_dtor(NiTransformData* self)
+{
+    void* rotationKeys = self->rotationKeys;
+    self->vtable = NiTransformData_vftable;
+    if (rotationKeys) {
+        if (self->rotationType == 4) {
+            NiEulerRotKey_CleanUp(rotationKeys);
+        }
+        NiAnimationKey_ms_deletes[self->rotationType + 12](rotationKeys);
+    }
+    if (self->translationKeys) {
+        NiAnimationKey_ms_deletes[self->translationType + 6](self->translationKeys);
+    }
+    if (self->scaleKeys) {
+        NiAnimationKey_ms_deletes[self->scaleType](self->scaleKeys);
+    }
+    self->vtable = NiRefObject_vftable;
+    _InterlockedDecrement(&NiRefObject_ms_uiObjects);
+}
+}   // namespace ns_NiTransformData_dtor
+
+// @f4 0x141c2f480
+namespace ns_NiTransformData_ReplaceRotAnim {
+struct Obj {
+    uint8_t unk00[0x10];
+    uint16_t unk10;
+    uint8_t unk12[0x6];
+    int32_t unk18;
+    uint8_t unk1c[0x8];
+    uint8_t unk24;
+    uint8_t unk25[0x3];
+    void* unk28;
+};
+
+typedef void (*FreeFn)(void*);
+extern FreeFn NiAnimationKey_ms_deletes_12[];
+extern uint8_t NiAnimationKey_ms_keysizes_12[];
+
+void NiEulerRotKey_CleanUp(void* p);
+
+void NiTransformData_ReplaceRotAnim(Obj* obj, void* data, uint32_t size, int32_t type)
+{
+    void* old = obj->unk28;
+    if (old)
+    {
+        if (obj->unk18 == 4)
+            NiEulerRotKey_CleanUp(old);
+        NiAnimationKey_ms_deletes_12[obj->unk18](old);
+    }
+
+    uint8_t result;
+    if (data && size)
+    {
+        obj->unk10 = (uint16_t)size;
+        obj->unk28 = data;
+        obj->unk18 = type;
+        result = NiAnimationKey_ms_keysizes_12[type];
+    }
+    else
+    {
+        result = 0;
+        obj->unk10 = 0;
+        obj->unk28 = 0;
+        obj->unk18 = 0;
+    }
+    obj->unk24 = result;
+}
+}   // namespace ns_NiTransformData_ReplaceRotAnim
+
+// @f4 0x141c2f560
+namespace ns_NiTransformData_ReplacePosAnim {
+typedef void (*ReleaseStorage)(void* storage);
+extern ReleaseStorage const NiAnimationKey_ms_deletes_6[];
+extern uint8_t const NiAnimationKey_ms_keysizes_6[];
+
+struct TypedStorage
+{
+    std::aligned_storage<0x10, 8>::type header;
+    uint16_t storageFlags;
+    uint16_t count;
+    uint32_t capacity;
+    uint32_t stride;
+    int32_t format;
+    uint32_t storageOffset;
+    uint8_t storageKind;
+    uint8_t elementSize;
+    void* allocator;
+    void* data;
+
+    void NiTransformData_ReplacePosAnim(void* replacement, uint32_t size, int32_t replacementFormat);
+};
+
+void TypedStorage::NiTransformData_ReplacePosAnim(void* replacement, uint32_t size, int32_t replacementFormat)
+{
+    if (data)
+    {
+        NiAnimationKey_ms_deletes_6[format](data);
+    }
+    uint8_t newElementSize;
+    if (replacement && size != 0)
+    {
+        count = static_cast<uint16_t>(size);
+        data = replacement;
+        format = replacementFormat;
+        newElementSize = NiAnimationKey_ms_keysizes_6[replacementFormat];
+    }
+    else
+    {
+        count = 0;
+        data = 0;
+        format = 0;
+        newElementSize = 0;
+    }
+    elementSize = newElementSize;
+}
+}   // namespace ns_NiTransformData_ReplacePosAnim
+
+// @f4 0x141c2f600
+namespace ns_NiTransformData_SetPosAnim {
+// Position-key row of NiAnimationKey::ms_keysizes: bytes per key for each key type.
+extern unsigned char NiAnimationKey_ms_keysizes_6[];
+
+struct NiPosKey;
+
+// src: PDB 1.10.155
+struct NiTransformData
+{
+	unsigned char pad00[0x12];
+	unsigned __int16 m_usNumPosKeys;   // 0x12
+	unsigned char pad14[0x08];
+	int m_ePosType;                    // 0x1c
+	unsigned char pad20[0x05];
+	unsigned __int8 m_ucPosSize;       // 0x25
+	unsigned char pad26[0x0a];
+	NiPosKey *m_pkPosKeys;             // 0x30
+
+	void SetPosAnim(NiPosKey *pkKeys, unsigned int uiNumKeys, int eType);
+};
+
+void NiTransformData::SetPosAnim(NiPosKey *pkKeys, unsigned int uiNumKeys, int eType)
+{
+	if (pkKeys != nullptr && uiNumKeys != 0)
+	{
+		m_pkPosKeys = pkKeys;
+		m_usNumPosKeys = static_cast<unsigned __int16>(uiNumKeys);
+		m_ePosType = eType;
+		m_ucPosSize = NiAnimationKey_ms_keysizes_6[eType];
+	}
+	else
+	{
+		m_usNumPosKeys = 0;
+		m_pkPosKeys = nullptr;
+		m_ePosType = 0;
+		m_ucPosSize = 0;
+	}
+}
+}   // namespace ns_NiTransformData_SetPosAnim
+
+// @f4 0x141c2f640
+namespace ns_NiTransformData_ReplaceScaleAnim {
+extern void (*NiAnimationKey_ms_deletes[])(void*);
+extern uint8_t NiAnimationKey_ms_keysizes[];
+
+struct Block
+{
+    char pad00[0x14];
+    uint16_t count;         // 0x14
+    char pad16[0xa];
+    int type;               // 0x20
+    char pad24[2];
+    uint8_t flag;           // 0x26
+    char pad27[0x11];
+    void* data;             // 0x38
+
+    void NiTransformData_ReplaceScaleAnim(void* newData, int newCount, int newType);
+};
+
+void Block::NiTransformData_ReplaceScaleAnim(void* newData, int newCount, int newType)
+{
+    if (data)
+        NiAnimationKey_ms_deletes[type](data);
+    uint8_t f;
+    if (newData && newCount)
+    {
+        count = newCount;
+        data = newData;
+        type = newType;
+        f = NiAnimationKey_ms_keysizes[newType];
+    }
+    else
+    {
+        f = 0;
+        count = 0;
+        data = 0;
+        type = 0;
+    }
+    flag = f;
+}
+}   // namespace ns_NiTransformData_ReplaceScaleAnim
+
+// @f4 0x141c2f6e0
+namespace ns_NiTransformData_SetScaleAnim {
+extern unsigned char NiAnimationKey_ms_keysizes[];
+
+struct Object
+{
+    uint8_t unknown000[0x14];
+    uint16_t value;
+    uint8_t unknown016[0xa];
+    uint32_t index;
+    uint8_t unknown024[0x2];
+    uint8_t selection;
+    uint8_t unknown027[0x11];
+    void* pointer;
+};
+
+void NiTransformData_SetScaleAnim(Object* object, void* pointer, uint32_t value, int32_t index)
+{
+    if (pointer != nullptr && value != 0)
+    {
+        object->pointer = pointer;
+        object->value = value;
+        object->index = index;
+        object->selection = NiAnimationKey_ms_keysizes[index];
+        return;
+    }
+    object->value = 0;
+    object->pointer = nullptr;
+    object->index = 0;
+    object->selection = 0;
+}
+}   // namespace ns_NiTransformData_SetScaleAnim
+
+// @f4 0x141c2f720
+namespace ns_NiTransformData_GuaranteeKeysAtStartAndEnd {
+// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+
+struct NiTransformData;
+
+struct NiTransformData
+{
+    void GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime);
+    uint8_t pad0[0x10];
+    unsigned short m10; // +0x10
+    unsigned short m12; // +0x12
+    unsigned short m14; // +0x14
+    uint8_t pad16[0x2];
+    int m18; // +0x18
+    int m1c; // +0x1c
+    int m20; // +0x20
+    uint8_t pad24[0x4];
+    void* m28; // +0x28
+    void* m30; // +0x30
+    void* m38; // +0x38
+};
+
+void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, float);
+
+// src: PC_PDB_2019 0x141c2f720
+void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime)
+{
+    int tmp;
+    void* tmp2;
+    if (this->m10 != 0)
+    {
+        int value = this->m18;
+        tmp = this->m10;
+        tmp2 = this->m28;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(2, value, &tmp2, &tmp, fStartTime, fEndTime);
+        this->m10 = (*(unsigned short*)&tmp);
+        this->m28 = tmp2;
+    }
+    if (this->m12 != 0)
+    {
+        int value2 = this->m1c;
+        tmp = this->m12;
+        tmp2 = this->m30;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, value2, &tmp2, &tmp, fStartTime, fEndTime);
+        this->m12 = (*(unsigned short*)&tmp);
+        this->m30 = tmp2;
+    }
+    if (this->m14 != 0)
+    {
+        int value3 = this->m20;
+        tmp = this->m14;
+        tmp2 = this->m38;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(0, value3, &tmp2, &tmp, fStartTime, fEndTime);
+        this->m14 = (*(unsigned short*)&tmp);
+        this->m38 = tmp2;
+    }
+}
+}   // namespace ns_NiTransformData_GuaranteeKeysAtStartAndEnd
+
+// @f4 0x141c2f840
+namespace ns_NiTransformData_GetSequenceData {
+// rewrite: frame (insights hand-0x142105bb0)
+
+// src: PC_PDB_2019 0x141c2f840 (declaration types; members are read and written at byte offsets)
+
+void NiObject_CreateDeepCopy(uint8_t*, uint8_t*);
+void NiAnimationKey_CopySequence(int32_t, int32_t, uint8_t*, uint32_t, float, float, uint8_t*, uint8_t*);
+void NiTransformData_ReplaceRotAnim(uint8_t*, uint8_t*, uint32_t, int32_t);
+void NiTransformData_ReplacePosAnim(uint8_t*, uint8_t*, uint32_t, int32_t);
+void NiTransformData_ReplaceScaleAnim(uint8_t*, uint8_t*, uint32_t, int32_t);
+
+void NiTransformData_GetSequenceData(uint8_t* self, float a1, float a2, uint8_t* a3)
+{
+    uint64_t l38;
+    uint64_t l30[1];
+    uint32_t h8;
+    uint64_t v0;
+    uint64_t v1;
+    uint64_t v2;
+    uint64_t v3;
+    uint64_t v4;
+    uint64_t t0;
+    uint16_t t1;
+    uint64_t t2;
+    int32_t r3;
+    int32_t r4;
+    uint64_t t5;
+    int32_t r6;
+    *(uint64_t*)((uint8_t*)l30) = (uint64_t)0;
+    NiObject_CreateDeepCopy(self, ((uint8_t*)l30));
+    t0 = *(uint64_t*)((uint8_t*)l30);
+    if ((t0 != (uint64_t)0)) {
+        _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        v0 = t0;
+    } else {
+        v0 = (uint64_t)0;
+    }
+    t1 = *(uint16_t*)(self + 0x10);
+    l38 = (uint64_t)0;
+    h8 = 0;
+    if (((uint16_t)t1 != (uint16_t)0x0)) {
+        NiAnimationKey_CopySequence(2, (int32_t)*(uint32_t*)(self + 0x18), (uint8_t*)*(uint64_t*)(self + 0x28), (uint32_t)(uint16_t)t1, a1, a2, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+        NiTransformData_ReplaceRotAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t*)(self + 0x18));
+    }
+    if (((uint16_t)*(uint16_t*)(self + 0x12) != (uint16_t)0x0)) {
+        NiAnimationKey_CopySequence(1, (int32_t)*(uint32_t*)(self + 0x1c), (uint8_t*)*(uint64_t*)(self + 0x30), (uint32_t)(uint16_t)*(uint16_t*)(self + 0x12), a1, a2, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+        NiTransformData_ReplacePosAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t*)(self + 0x1c));
+    }
+    if (((uint16_t)*(uint16_t*)(self + 0x14) != (uint16_t)0x0)) {
+        NiAnimationKey_CopySequence(0, (int32_t)*(uint32_t*)(self + 0x20), (uint8_t*)*(uint64_t*)(self + 0x38), (uint32_t)(uint16_t)*(uint16_t*)(self + 0x14), a1, a2, (uint8_t*)(uint8_t*)&l38, (uint8_t*)(uint8_t*)&h8);
+        NiTransformData_ReplaceScaleAnim((uint8_t*)v0, (uint8_t*)l38, h8, (int32_t)*(uint32_t*)(self + 0x20));
+    }
+    t2 = *(uint64_t*)(a3);
+    if ((t2 != v0)) {
+        if ((v0 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)v0 + 0x8));
+            v1 = v0;
+        } else {
+            v1 = (uint64_t)0;
+        }
+        *(uint64_t*)(a3) = v1;
+        if ((t2 != (uint64_t)0)) {
+            r3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
+            if ((r3 == 0)) {
+                ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))(t2);
+            }
+        }
+        v2 = v1;
+    } else {
+        v2 = v0;
+    }
+    if ((v2 != (uint64_t)0)) {
+        r4 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)v2 + 0x8));
+        if ((r4 == 0)) {
+            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v2) + 0x8))(v2);
+        }
+        v3 = v2;
+    } else {
+        v3 = (uint64_t)0;
+    }
+    t5 = *(uint64_t*)((uint8_t*)l30);
+    if ((t5 != (uint64_t)0)) {
+        r6 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
+        if ((r6 == 0)) {
+            ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5) + 0x8))(t5);
+        }
+        v4 = t5;
+    } else {
+        v4 = (uint64_t)0;
+    }
+}
+}   // namespace ns_NiTransformData_GetSequenceData
+
+// @f4 0x141c2fa20
+namespace ns_NiTransformData_CleanRotAnim {
+typedef void (*StoredCallback1)(uint64_t);
+extern uint8_t NiAnimationKey_ms_deletes_12[];
+void NiEulerRotKey_CleanUp(uint64_t);
+
+void NiTransformData_CleanRotAnim(int64_t argument1,int64_t argument2,uint64_t argument3,int argument4)
+
+{
+
+  if (argument2 != 0) {
+
+    if (argument4 == 4) {
+
+      NiEulerRotKey_CleanUp((uint64_t)(argument2));
+
+    }
+
+    (*reinterpret_cast<const StoredCallback1*>(((int64_t)*(int *)(argument1 + 0x18) * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_deletes_12))))((uint64_t)(argument2));
+
+  }
+
+  return;
+
+}
+}   // namespace ns_NiTransformData_CleanRotAnim
+
+// @f4 0x141c2fa70
+namespace ns_CreateNS_NiTransformData_Create {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void NiTransformData_CreateObject();
+
+void CreateNS_NiTransformData_Create(void)
+{
+    NiTransformData_CreateObject();
+    return;
+}
+}   // namespace ns_CreateNS_NiTransformData_Create
+
+// @f4 0x141c2fa80
+namespace ns_NiTransformData_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void NiTransformData_dtor(void*, int);
+
+void* NiTransformData_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    NiTransformData_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_NiTransformData_scalar_deleting_dtor
+
+// @f4 0x141c2fb70
+namespace ns_NiTransformData_GetRTTI {
+struct NiRTTI;
+extern const NiRTTI NiTransformData_ms_RTTI;
+
+class NiTransformData {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* NiTransformData::GetRTTI() const
+{
+    return &NiTransformData_ms_RTTI;
+}
+}   // namespace ns_NiTransformData_GetRTTI
+
+// @f4 0x141c2fb80
+namespace ns_NiPosKey_GetSaveFunction {
+extern void* NiAnimationKey_ms_saves_6[];
+
+void* NiPosKey_GetSaveFunction(int32_t index)
+{
+    return NiAnimationKey_ms_saves_6[index];
+}
+}   // namespace ns_NiPosKey_GetSaveFunction
+
+// @f4 0x141c2fb90
+namespace ns_NiRotKey_GetSaveFunction {
+extern void* NiAnimationKey_ms_saves_12[];
+
+void* NiRotKey_GetSaveFunction(int32_t index)
+{
+    return NiAnimationKey_ms_saves_12[index];
+}
+}   // namespace ns_NiRotKey_GetSaveFunction
+
+// @f4 0x142af13c0
+namespace ns_init_NiTransformData_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiTransformData_ms_RTTI;
+extern TypeInfo NiObject_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiTransformData type by name.  src: STRING "NiTransformData"
+void init_NiTransformData_ms_RTTI()
+{
+    NiRTTI_ctor(&NiTransformData_ms_RTTI, "NiTransformData", &NiObject_ms_RTTI);
+}
+}   // namespace ns_init_NiTransformData_ms_RTTI

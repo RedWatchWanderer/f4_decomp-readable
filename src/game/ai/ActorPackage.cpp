@@ -1,0 +1,1124 @@
+// Functions of game/ai/ActorPackage in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <string.h>
+#include <emmintrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include "NiPoint3.h"
+
+// @f4 0x140e21680
+namespace ns_lambda_3917b636_operator_call_ActorPackage {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_ActorPackage(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_ActorPackage
+
+// @f4 0x140e216d0
+namespace ns_lambda_4b841932_operator_call_ActorPackage {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_ActorPackage(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_ActorPackage
+
+// @f4 0x140e21720
+namespace ns_ActorPackage_ctor {
+// A lock that many readers or one writer can hold.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+struct BSReadWriteLock {
+    BSReadWriteLock() : writerThread(0), lockCount(0) {}
+
+    volatile uint32_t writerThread;
+    volatile uint32_t lockCount;
+};
+
+class TESPackage;
+
+// The package an actor runs, and its state.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
+class ActorPackage {
+public:
+    ActorPackage();
+
+    BSReadWriteLock lock;
+    TESPackage* package;
+    void* target;
+    uint32_t state;
+    int32_t index;
+    float startTime;
+    uint32_t flags;
+    uint32_t unknown28;
+};
+
+// src: modding community (Buffout 4 PDB)
+ActorPackage::ActorPackage() : package(0), target(0), state(0), index(-1), startTime(-1.0f), flags(0), unknown28(0)
+{
+}
+}   // namespace ns_ActorPackage_ctor
+
+// @f4 0x140e217d0
+namespace ns_ActorPackage_Clear {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+
+struct Worker {
+    virtual ~Worker();
+    virtual void Slot1();
+    virtual void* Acquire();
+    virtual void Slot3();
+    virtual void Finish();
+};
+
+struct Pair {
+    uint32_t a;
+    uint32_t b;
+    Pair() : a(0), b(0) {}
+};
+
+struct Holder {
+    BSSpinLock lock;
+    uint64_t reserved08;
+    Worker* worker;
+    uint32_t state;
+    int32_t index;
+    float weight;
+    Pair extra;
+
+    void ActorPackage_Clear(void* arg);
+};
+
+struct Context {
+    void* arg;
+    Holder* holder;
+};
+
+void ActorPackage_ClearPackage(Holder* holder, void* item, Context* ctx);
+
+static void Unlock(BSSpinLock* lock)
+{
+    lock->Unlock();
+}
+
+void Holder::ActorPackage_Clear(void* arg)
+{
+    BSSpinLock_Lock(&lock, 0);
+    Context ctx;
+    ctx.arg = arg;
+    ctx.holder = this;
+    void* item = worker ? worker->Acquire() : 0;
+    ActorPackage_ClearPackage(this, item, &ctx);
+    if (worker)
+        worker->Finish();
+    BSSpinLock_Lock(&lock, 0);
+    Worker* w = worker;
+    if (w) {
+        worker = 0;
+        delete w;
+    }
+    Unlock(&lock);
+    weight = -1.0f;
+    index = -1;
+    extra.a = 0;
+    extra.b = 0;
+    state = 0;
+    Unlock(&lock);
+}
+}   // namespace ns_ActorPackage_Clear
+
+// @f4 0x140e218b0
+namespace ns_ActorPackage_NullOut {
+// src: PC_PDB_2019 0x140e218b0 (declaration types; members are read and written at byte offsets)
+
+extern uint64_t pPlayer_2;
+bool TESPackage_GetIsCreated(uint8_t*);
+void BSSpinLock_Lock(uint8_t*, uint8_t*);
+
+void ActorPackage_NullOut(uint8_t* self)
+{
+    uint64_t v0;
+    uint64_t t0;
+    uint64_t t1;
+    int32_t r2;
+    uint64_t t3;
+    bool r4;
+    uint64_t t5;
+    uint32_t t6;
+    BSSpinLock_Lock(self, 0);
+    if ((*(uint64_t*)(self + 0x8) != (uint64_t)0)) {
+        t0 = pPlayer_2;
+        if ((t0 != (uint64_t)0)) {
+            if ((*(uint64_t*)(self + 0x8) == *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8))) {
+                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x9f8) = (uint64_t)0;
+            }
+            v0 = t0;
+        } else {
+            v0 = (uint64_t)0;
+        }
+        t1 = *(uint64_t*)(self + 0x8);
+        r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0xc4));
+        if ((r2 == 0)) {
+            t3 = *(uint64_t*)(self + 0x8);
+            r4 = TESPackage_GetIsCreated((uint8_t*)t3);
+            if (((uint8_t)r4 != (uint8_t)0x0)) {
+                t5 = *(uint64_t*)(self + 0x8);
+                *(uint64_t*)(self + 0x8) = (uint64_t)0;
+                if ((t5 != (uint64_t)0)) {
+                    ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+                }
+            } else {
+                *(uint64_t*)(self + 0x8) = (uint64_t)0;
+            }
+        } else {
+            *(uint64_t*)(self + 0x8) = (uint64_t)0;
+        }
+    }
+    if ((*(uint64_t*)(self + 0x10) != (uint64_t)0)) {
+        ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10))))(*(uint64_t*)(self + 0x10), 1);
+    }
+    ((uint64_t*)(self + 0x10))[0] = (uint64_t)0;
+    *(uint32_t*)(self + 0x20) = 0xbf800000u;
+    *(uint32_t*)(self + 0x1c) = 0xffffffffu;
+    *(uint64_t*)(self + 0x24) = (uint64_t)0;
+    *(uint32_t*)(self + 0x18) = 0;
+    if ((((uint64_t*)(self + 0x10))[0] != (uint64_t)0)) {
+        ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) + 0x20))(*(uint64_t*)(self + 0x10));
+    }
+    t6 = *(uint32_t*)(self + 0x4);
+    if (((t6 + 0xffffffffu) == 0)) {
+        *(uint32_t*)(self) = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)(self + 0x4), 0, (int32_t)t6);
+        return;
+    } else {
+        _InterlockedDecrement((long*)(self + 0x4));
+        return;
+    }
+}
+}   // namespace ns_ActorPackage_NullOut
+
+// @f4 0x140e21b40
+namespace ns_ActorPackage_ReplaceInstanceData {
+struct VirtObj {
+    virtual ~VirtObj();
+};
+
+struct Obj {
+    BSSpinLock lock;
+    uint8_t unk08[0x8];
+    VirtObj* ptr10;
+};
+
+void ActorPackage_ReplaceInstanceData(Obj* self, VirtObj* next) {
+    self->lock.Lock();
+    VirtObj* prev = self->ptr10;
+    if (next != prev) {
+        self->ptr10 = next;
+        delete prev;
+    }
+    self->lock.Unlock();
+}
+}   // namespace ns_ActorPackage_ReplaceInstanceData
+
+// @f4 0x140e21bb0
+namespace ns_ActorPackage_StealInstanceData {
+struct Self {
+    void* f000; void* f008;
+    void* value;
+};
+
+// src: reasoned - field accessor at offset 0x10
+void ActorPackage_StealInstanceData(Self* self)
+{
+    self->value = nullptr;
+}
+}   // namespace ns_ActorPackage_StealInstanceData
+
+// @f4 0x140e21bc0
+namespace ns_ActorPackage_GetProcedureExecState {
+// Hands out a value.  src: reasoned name
+struct Part {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void* Get() = 0;  // vtable +0x10
+};
+
+// An object with an optional part at +0x10.  src: reasoned name
+struct Owner {
+    char unknown000[0x10];
+    Part* part;
+
+    void* ActorPackage_GetProcedureExecState();
+};
+
+// The part's value, or null when there is no part.
+void* Owner::ActorPackage_GetProcedureExecState()
+{
+    return part ? part->Get() : 0;
+}
+}   // namespace ns_ActorPackage_GetProcedureExecState
+
+// @f4 0x140e21be0
+namespace ns_ActorPackage_SetProcedureExecState {
+struct Arg;
+// Takes the forwarded argument.  src: reasoned name
+struct Part {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Handle(Arg* arg) = 0;  // vtable +0x18
+};
+
+// An object with an optional part at +0x10.  src: reasoned name
+struct Owner {
+    char unknown000[0x10];
+    Part* part;
+
+    void ActorPackage_SetProcedureExecState(Arg* arg);
+};
+
+// Forwards the argument to the part, if there is one.
+void Owner::ActorPackage_SetProcedureExecState(Arg* arg)
+{
+    if (part)
+        part->Handle(arg);
+}
+}   // namespace ns_ActorPackage_SetProcedureExecState
+
+// @f4 0x140e21c00
+namespace ns_ActorPackage_ClearProcedureExecState {
+struct Arg;
+// Takes the forwarded argument.  src: reasoned name
+struct Part {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Handle(Arg* arg) = 0;  // vtable +0x20
+};
+
+// An object with an optional part at +0x10.  src: reasoned name
+struct Owner {
+    char unknown000[0x10];
+    Part* part;
+
+    void ActorPackage_ClearProcedureExecState(Arg* arg);
+};
+
+// Forwards the argument to the part, if there is one.
+void Owner::ActorPackage_ClearProcedureExecState(Arg* arg)
+{
+    if (part)
+        part->Handle(arg);
+}
+}   // namespace ns_ActorPackage_ClearProcedureExecState
+
+// @f4 0x140e21e90
+namespace ns_ActorPackage_LoadGame {
+struct Buffer {bool BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void*);};
+struct Form;struct LoadContext{void* a;void* b;};
+void ActorPackageLoadFormBuffer_ctor_BGSLoadFormBuffer_TESPackage(LoadContext*,Buffer*,Form*);
+struct Payload{virtual void Delete(unsigned);virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void Load(LoadContext*);};
+struct Form{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void Load(Buffer*);unsigned p8,pc,flags,id;unsigned short s18;unsigned char type;char fields1b[0xa9];long refs;void TESPackage_SetPackType(int);Payload* ActorPackageData_CreateActorPackageData();};
+struct Manager{bool TESDataHandler_IsFormIDCreated(unsigned);};extern Manager* BSTSingletonSDMBase_pinstanceS_17;
+struct Registry{void BGSSaveLoadGame_AddChangedFormID(unsigned,unsigned);};extern Registry* pSaveLoadGame_2;
+Form* TESPackage_CreatePackage(int);Form* TESForm_GetFormByNumericID(unsigned);Payload* ActorPackageData_CreateActorPackageDataFromType(int);
+void BSSpinLock_Lock(BSSpinLock*,unsigned);
+struct Object{BSSpinLock lock;Form* form;Payload* payload;unsigned f18,f1c,f20,f24;unsigned short f28;unsigned char f2a,f2b;
+void ActorPackage_NullOut();void ActorPackage_SetPackageData(Payload*);void ActorPackage_LoadGame(Buffer*);
+void ClearPayload(){BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}
+};
+inline bool HasId(unsigned id){return id!=0;}
+void Object::ActorPackage_LoadGame(Buffer* buffer){
+ ActorPackage_NullOut();unsigned id=0;bool error=buffer->BGSLoadGameBuffer_LoadFormID(&id);
+ if(HasId(id)||error){bool unresolved=false;
+ if(BSTSingletonSDMBase_pinstanceS_17->TESDataHandler_IsFormIDCreated(id)){
+ signed char kind=0;buffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
+ if(kind!=-1){form=TESPackage_CreatePackage(kind);pSaveLoadGame_2->BGSSaveLoadGame_AddChangedFormID(id,form->id);form->Load(buffer);_InterlockedIncrement(&form->refs);}
+ else{unresolved=true;form=(Form*)(size_t)id;}
+ }else{Form* p=TESForm_GetFormByNumericID(id);if(!p||p->type!=0x52)p=0;form=p;if(p)_InterlockedIncrement(&p->refs);}
+ signed char kind=-1;buffer->BGSLoadGameBuffer_LoadDataEndian(&kind,1,1);
+ if(kind!=-1){{BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}if(form){form->TESPackage_SetPackType(kind);Payload* p=form->ActorPackageData_CreateActorPackageData();ActorPackage_SetPackageData(p);if(p){LoadContext context;ActorPackageLoadFormBuffer_ctor_BGSLoadFormBuffer_TESPackage(&context,buffer,form);p->Load(&context);}}
+ else{Payload* p=ActorPackageData_CreateActorPackageDataFromType(kind);ActorPackage_SetPackageData(p);if(p){LoadContext context;ActorPackageLoadFormBuffer_ctor_BGSLoadFormBuffer_TESPackage(&context,buffer,form);p->Load(&context);}ActorPackage_SetPackageData(0);}}
+ else {BSSpinLock_Lock(&lock,0);Payload* p=payload;if(p){payload=0;p->Delete(1);}lock.Unlock();}
+ buffer->BGSLoadGameBuffer_LoadDataEndian(&f1c,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&f20,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&f24,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&f28,2,2);buffer->BGSLoadGameBuffer_LoadDataEndian(&f2a,1,1);buffer->BGSLoadGameBuffer_LoadDataEndian(&f2b,1,1);buffer->BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(&f18);
+ if(unresolved)f2a|=1;if(error)ActorPackage_NullOut();
+ }
+}
+}   // namespace ns_ActorPackage_LoadGame
+
+// @f4 0x140e22180
+namespace ns_ActorPackage_InitLoadGame {
+extern "C" {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_17;
+extern unsigned __int64 pSaveLoadGame_2;
+}
+
+struct BGSLoadFormBuffer;
+struct TESPackage;
+struct ActorPackageData;
+
+extern "C" {
+uint32_t BGSSaveLoadGame_GetChangedFormID(unsigned __int64 saveLoadGame, uint32_t formId);
+void* TESForm_GetFormByNumericID(uint32_t formId);
+bool TESDataHandler_IsFormIDCreated(unsigned __int64 dataHandler, uint32_t formId);
+void TESPackage_CalculateProcedureType(TESPackage* package, void* context);
+int Procedure_GetProcedureCount(int procedureType);
+void ActorPackageLoadFormBuffer_ctor_BGSLoadFormBuffer_TESPackage(void* buffer, BGSLoadFormBuffer* loadBuffer, TESPackage* package);
+}
+
+struct TESForm {
+    char pad0[0x1a];
+    uint8_t cFormType;                // 0x1a
+    char pad1[0xc4 - 0x1b];
+    volatile long uiRefCount;         // 0xc4
+};
+
+struct TESPackage {
+    void** vtable;                    // 0x00
+    char pad0[0x14 - 0x08];
+    uint32_t iFormID;                 // 0x14
+    char pad1[0xc0 - 0x18];
+    int32_t ePROCEDURE_TYPE;          // 0xc0
+};
+
+struct ActorPackageData {
+    void** vtable;
+};
+
+struct ActorPackageLoadFormBuffer {
+    char storage[0x10];
+};
+
+struct ActorPackage {
+    BSSpinLock PackageLock;           // 0x00
+    TESPackage* pPackage;             // 0x08
+    ActorPackageData* pData;          // 0x10
+    uint32_t hTarget;                 // 0x18
+    int32_t iCurrentProcedureIndex;   // 0x1c
+    float fPackageStartTime;          // 0x20
+    uint32_t iModifiedPackageFlag;    // 0x24
+    uint16_t iModifiedInterruptFlag;  // 0x28
+    uint8_t ucActorPackageFlags;      // 0x2a
+    uint8_t ucPreferredSpeed;         // 0x2b
+};
+
+// ActorPackage::InitLoadGame  // src: PDB 1.10.155
+void ActorPackage_InitLoadGame(ActorPackage* thisPtr, BGSLoadFormBuffer* loadBuffer)
+{
+    thisPtr->PackageLock.Lock();
+
+    if ((thisPtr->ucActorPackageFlags & 1) != 0) {
+        uint32_t changedId = BGSSaveLoadGame_GetChangedFormID(pSaveLoadGame_2, (uint32_t)thisPtr->pPackage);
+        TESForm* form = (TESForm*)TESForm_GetFormByNumericID(changedId);
+        if (form != nullptr && form->cFormType == 0x52) {
+            thisPtr->pPackage = (TESPackage*)form;
+            _InterlockedIncrement(&form->uiRefCount);
+        } else {
+            thisPtr->pPackage = nullptr;
+        }
+    } else {
+        TESPackage* package = thisPtr->pPackage;
+        if (package != nullptr && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, package->iFormID)) {
+            ((void (**)(TESPackage*, BGSLoadFormBuffer*))thisPtr->pPackage->vtable)[0x13](thisPtr->pPackage, loadBuffer);
+        }
+    }
+
+    TESPackage* package = thisPtr->pPackage;
+    if (package != nullptr) {
+        if (package->ePROCEDURE_TYPE == -1)
+            TESPackage_CalculateProcedureType(package, nullptr);
+        int procedureCount = Procedure_GetProcedureCount(thisPtr->pPackage->ePROCEDURE_TYPE);
+        if (thisPtr->iCurrentProcedureIndex >= procedureCount)
+            thisPtr->iCurrentProcedureIndex = procedureCount - 1;
+    }
+
+    if (thisPtr->pData != nullptr) {
+        ActorPackageLoadFormBuffer loadGameBuffer;
+        ActorPackageLoadFormBuffer_ctor_BGSLoadFormBuffer_TESPackage(&loadGameBuffer, loadBuffer, thisPtr->pPackage);
+        ((void (**)(ActorPackageData*, ActorPackageLoadFormBuffer*))thisPtr->pData->vtable)[7](thisPtr->pData, &loadGameBuffer);
+    }
+
+    thisPtr->PackageLock.Unlock();
+}
+}   // namespace ns_ActorPackage_InitLoadGame
+
+// @f4 0x140e222a0
+namespace ns_ActorPackage_FinishLoadGame {
+// addr: 0x140e222a0
+// src: public PDB 2019 name ActorPackage::FinishLoadGame at 0x140e222a0
+class TESDataHandler;
+extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_17;
+bool TESDataHandler_IsFormIDCreated(TESDataHandler* h, uint32_t id);
+class BGSLoadFormBuffer;
+class ActorPackageData { public: virtual void v0(); virtual int GetType(); };
+class TESPackage {
+public:
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18();
+  virtual void v19();
+  virtual void LoadGame(BGSLoadFormBuffer* buf);
+  virtual void v21();
+  virtual void v22();
+  virtual void v23();
+  virtual void v24();
+  virtual void v25();
+  virtual void v26();
+  virtual void v27();
+  virtual void v28();
+  virtual void v29();
+  virtual void v30();
+  virtual void v31();
+  virtual void v32();
+  virtual void v33();
+  virtual void v34();
+  virtual void v35();
+  virtual void v36();
+  virtual void v37();
+  virtual void v38();
+  virtual void v39();
+  virtual void v40();
+  virtual void v41();
+  virtual void v42();
+  virtual void v43();
+  virtual void v44();
+  virtual void v45();
+  virtual void v46();
+  virtual void v47();
+  virtual void v48();
+  virtual void v49();
+  virtual void v50();
+  virtual void v51();
+  virtual void v52();
+  virtual void v53();
+  virtual void v54();
+  virtual void v55();
+  virtual void v56();
+  virtual void v57();
+  virtual const char* GetEditorID();
+  char pad0[0x14 - 8]; uint32_t formID; char pad1[0x24 - 0x18]; char type;
+  uint32_t GetFormID() const { return formID; }
+  char GetPackType() const { return type; }
+};
+extern const char* PackageTypeNames[];
+extern char string_841[];
+void SaveGameWarning_char(const char* fmt, ...);
+class ActorPackage_140e222a0;
+ActorPackageData* ActorPackageData_CreateActorPackageData(TESPackage* p);
+void ActorPackage_SetPackageData(ActorPackage_140e222a0* self, ActorPackageData* d);
+class ActorPackage_140e222a0 {
+public:
+  char PackageLock[8]; TESPackage* pPackage; ActorPackageData* pData; char pad[0x2a - 0x18]; unsigned char ucActorPackageFlags;
+  void ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+void ActorPackage_140e222a0::ActorPackage_FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+  if (ucActorPackageFlags & 1) {
+    ucActorPackageFlags &= 0xfe;
+  } else if (pPackage && TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_17, pPackage->formID)) {
+    pPackage->LoadGame(apLoadGameBuffer);
+  }
+  if (pData && pPackage && pPackage->GetPackType() != pData->GetType()) {
+    SaveGameWarning_char(string_841, pPackage->GetEditorID(), pPackage->GetFormID(), PackageTypeNames[pData->GetType()], PackageTypeNames[pPackage->GetPackType()]);
+    ActorPackage_SetPackageData(this, ActorPackageData_CreateActorPackageData(pPackage));
+  }
+}
+}   // namespace ns_ActorPackage_FinishLoadGame
+
+// @f4 0x140e223b0
+namespace ns_ActorPackage_Revert {
+void ActorPackage_NullOut();
+
+void ActorPackage_Revert(void)
+{
+    ActorPackage_NullOut();
+    return;
+}
+}   // namespace ns_ActorPackage_Revert
+
+// @f4 0x140e223c0
+namespace ns_ActorPackage_ResetFlagsFromBasePackage {
+uint64_t TESPackage_QMaxSpeed(uint64_t);
+
+uint64_t ActorPackage_ResetFlagsFromBasePackage(uint64_t arg1)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value2;
+    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(value1 + 0x28);
+    *reinterpret_cast<uint16_t*>(arg1 + 0x28) = static_cast<uint16_t>(static_cast<uint32_t>(value4));
+    const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
+    *reinterpret_cast<uint8_t*>(arg1 + 0x2b) = static_cast<uint8_t>(callResult1);
+    return callResult1;
+}
+}   // namespace ns_ActorPackage_ResetFlagsFromBasePackage
+
+// @f4 0x140e223f0
+namespace ns_ActorPackage_ApplyFlagOverrides {
+struct FlagSource
+{
+    uint32_t flags;
+    uint32_t mask;
+    uint16_t flags16;
+    uint16_t unk0a;
+    uint8_t value;
+};
+
+struct FlagTarget
+{
+    uint8_t unk00[0x24];
+    uint32_t flags;
+    uint16_t flags16;
+    uint8_t unk2a;
+    uint8_t value;
+};
+
+void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
+{
+    if (source == 0)
+        return;
+
+    target->flags &= ~source->mask;
+    target->flags16 &= (uint16_t)~source->unk0a;
+    target->flags |= source->flags;
+    target->flags16 |= source->flags16;
+
+    if (source->flags & 0x2000)
+        target->value = source->value;
+}
+}   // namespace ns_ActorPackage_ApplyFlagOverrides
+
+// @f4 0x140e22430
+namespace ns_ActorPackage_SetPackage {
+extern "C" void ActorPackage_ClearPackage(void* self);
+
+struct ActorPackage_SetPackage_Struct {
+    uint64_t unk00;
+    void* unk08;
+};
+
+struct ActorPackage_SetPackage_Ref {
+    uint8_t unk00[0xC4];
+    volatile long refCount;
+};
+
+extern "C" void ActorPackage_SetPackage(ActorPackage_SetPackage_Struct* self, void* rdx, void* r8, void* r9)
+{
+    ActorPackage_SetPackage_Ref* obj = static_cast<ActorPackage_SetPackage_Ref*>(r9);
+    if (obj != self->unk08) {
+        ActorPackage_ClearPackage(self);
+        _InterlockedIncrement(&obj->refCount);
+        self->unk08 = obj;
+    }
+}
+}   // namespace ns_ActorPackage_SetPackage
+
+// @f4 0x140e22470
+namespace ns_ActorPackage_ClearPackage {
+inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
+
+struct Process {
+    char pad[0x9f8];
+    void* pCurrentPackage;
+};
+extern Process* pPlayer_2;
+
+struct PackageOwner {
+    virtual void dummy0();
+    virtual void Notify(void* arg);
+};
+
+struct TESPackage {
+    virtual ~TESPackage();
+    char pad[0xbc];
+    volatile long refCount;
+    bool GetIsCreated();
+    long DecRefCount() { long count = AtomicDecrement(&refCount); return count; }
+};
+
+struct ActorPackage {
+    BSSpinLock lock;
+    TESPackage* pPackage;
+
+    void ActorPackage_ClearPackage(PackageOwner* owner, void* arg);
+};
+
+void ActorPackage::ActorPackage_ClearPackage(PackageOwner* owner, void* arg)
+{
+    if (owner)
+        owner->Notify(arg);
+    lock.Lock();
+    if (pPackage) {
+        if (pPlayer_2 && pPackage == pPlayer_2->pCurrentPackage)
+            pPlayer_2->pCurrentPackage = 0;
+        if (pPackage->DecRefCount() == 0 && pPackage->GetIsCreated()) {
+            TESPackage* p = pPackage;
+            pPackage = 0;
+            if (p)
+                delete p;
+        }
+    }
+    pPackage = 0;
+    lock.Unlock();
+}
+}   // namespace ns_ActorPackage_ClearPackage
+
+// @f4 0x140e22530
+namespace ns_ActorPackage_SetPackageData {
+extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
+
+struct Cls {
+    uint32_t unk00;
+    volatile long refCount;
+    uint8_t unk08[8];
+    void* unk10;
+};
+
+extern "C" void ActorPackage_SetPackageData(Cls* self, void* ptr)
+{
+    BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(self);
+    BSSpinLock_Lock(lock, 0);
+    void* old = self->unk10;
+    if (ptr != old) {
+        self->unk10 = ptr;
+        if (old != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(old);
+            reinterpret_cast<void(*)(void*, int)>(vtbl[0])(old, 1);
+        }
+    }
+    long count = self->refCount;
+    long next = count - 1;
+    if (next == 0) {
+        self->unk00 = static_cast<uint32_t>(next);
+        _mm_mfence();
+        _InterlockedCompareExchange(&self->refCount, next, count);
+    } else {
+        _InterlockedDecrement(&self->refCount);
+    }
+}
+}   // namespace ns_ActorPackage_SetPackageData
+
+// @f4 0x140e225b0
+namespace ns_lambda_9bfaca6e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_9bfaca6e_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_9bfaca6e_operator_call
+
+// @f4 0x140e22630
+namespace ns_lambda_e07cc133_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_e07cc133_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_e07cc133_operator_call
+
+// @f4 0x140e226c0
+namespace ns_lambda_97dfe37c_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_97dfe37c_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_97dfe37c_operator_call
+
+// @f4 0x140e226e0
+namespace ns_lambda_97dfe37c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_97dfe37c_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_97dfe37c_helper_func_cdecl
+
+// @f4 0x140e22730
+namespace ns_lambda_78c3d3c0_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_78c3d3c0_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_78c3d3c0_operator_call
+
+// @f4 0x140e22780
+namespace ns_lambda_78c3d3c0_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_78c3d3c0_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_78c3d3c0_helper_func_cdecl
+
+// @f4 0x142aa76b0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage
+
+// @f4 0x142aa76e0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackage {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackage()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ActorPackage
+
+// @f4 0x142aa76f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage
+
+// @f4 0x142aa7700
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2
+
+// @f4 0x142aa7710
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3
+
+// @f4 0x142aa7720
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_ActorPackage {
+extern unsigned char BGSProcedureTyped_ProcedureTypeName[];
+void BSFixedString_ctor_void(void*);
+void atexit_atonexit(void (*)());
+void atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage();
+
+void init_BGSProcedureTyped_ProcedureTypeName_ActorPackage()
+{
+    BSFixedString_ctor_void(BGSProcedureTyped_ProcedureTypeName);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage);
+}
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_ActorPackage
+
+// @f4 0x142aa7740
+namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage {
+extern unsigned char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName[];
+void BSFixedString_ctor_void(void*);
+void atexit_atonexit(void (*)());
+void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage();
+
+void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage()
+{
+    BSFixedString_ctor_void(BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage
+
+// @f4 0x142aa7760
+namespace ns_init_DEG_15_ActorPackage {
+extern float DEG_1_ActorPackage;
+extern float real_41700000;
+extern float DEG_15_ActorPackage;
+
+void init_DEG_15_ActorPackage()
+{
+	DEG_15_ActorPackage = real_41700000 * DEG_1_ActorPackage;
+}
+}   // namespace ns_init_DEG_15_ActorPackage
+
+// @f4 0x142aa7780
+namespace ns_init_DEG_1_ActorPackage {
+extern float DEG_TO_RAD_ActorPackage;
+extern float DEG_1_ActorPackage;
+
+void init_DEG_1_ActorPackage()
+{
+    DEG_1_ActorPackage = DEG_TO_RAD_ActorPackage;
+}
+}   // namespace ns_init_DEG_1_ActorPackage
+
+// @f4 0x142aa77a0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackage {
+extern unsigned char EmptyIdentifierSC_ActorPackage[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackage()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ActorPackage, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ActorPackage
+
+// @f4 0x142aa77b0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage {
+extern float fHk2BSScaleSC_ActorPackage;
+extern float fBS2HkScaleSC_ActorPackage;
+
+float init_bhkConvert_fBS2HkScaleSC_ActorPackage()
+{
+    fBS2HkScaleSC_ActorPackage = 1.0f / fHk2BSScaleSC_ActorPackage;
+    return 1.0f / fHk2BSScaleSC_ActorPackage;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorPackage
+
+// @f4 0x142aa77d0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorPackage {
+extern float DEG_15_ActorPackage;
+extern float fMaxAngleToConsiderForwardC_ActorPackage;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorPackage()
+{
+    fMaxAngleToConsiderForwardC_ActorPackage = DEG_15_ActorPackage;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ActorPackage
+
+// @f4 0x142aa77f0
+namespace ns_init_Movement_Constants_fSmallAngleS_ActorPackage {
+extern float DEG_1_ActorPackage;
+extern float fSmallAngleS_ActorPackage;
+
+void init_Movement_Constants_fSmallAngleS_ActorPackage()
+{
+    fSmallAngleS_ActorPackage = DEG_1_ActorPackage;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_ActorPackage
+
+// @f4 0x142aa7810
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorPackage {
+extern float DEG_1_ActorPackage;
+extern float fSmallAngleSpeedS_ActorPackage;
+
+void init_Movement_Constants_fSmallAngleSpeedS_ActorPackage()
+{
+    fSmallAngleSpeedS_ActorPackage = DEG_1_ActorPackage;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ActorPackage
+
+// @f4 0x142aa7830
+namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorPackage {
+extern float fBS2HkScaleSC_ActorPackage;
+extern float vBS2HkScaleSC_ActorPackage;
+extern float vBS2HkScaleSC_m128_f32_1_ActorPackage;
+extern float vBS2HkScaleSC_m128_f32_2_ActorPackage;
+
+void init_bhkConvert_vBS2HkScaleSC_ActorPackage()
+{
+	vBS2HkScaleSC_ActorPackage = fBS2HkScaleSC_ActorPackage;
+	vBS2HkScaleSC_m128_f32_1_ActorPackage = fBS2HkScaleSC_ActorPackage;
+	vBS2HkScaleSC_m128_f32_2_ActorPackage = fBS2HkScaleSC_ActorPackage;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ActorPackage
+
+// @f4 0x142aa7860
+namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorPackage {
+extern float fHk2BSScaleSC_ActorPackage;
+extern float vHk2BSScaleSC_ActorPackage;
+extern float vHk2BSScaleSC_m128_f32_1_ActorPackage;
+extern float vHk2BSScaleSC_m128_f32_2_ActorPackage;
+
+void init_bhkConvert_vHk2BSScaleSC_ActorPackage()
+{
+	vHk2BSScaleSC_ActorPackage = fHk2BSScaleSC_ActorPackage;
+	vHk2BSScaleSC_m128_f32_1_ActorPackage = fHk2BSScaleSC_ActorPackage;
+	vHk2BSScaleSC_m128_f32_2_ActorPackage = fHk2BSScaleSC_ActorPackage;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ActorPackage
+
+// @f4 0x142bdf130
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorPackage
+
+// @f4 0x142bdf190
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage
+
+// @f4 0x142bdf1a0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_2
+
+// @f4 0x142bdf1b0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ActorPackage_3
+
+// @f4 0x142bdf1c0
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSProcedureTyped_ProcedureTypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_ActorPackage
+
+// @f4 0x142bdf1d0
+namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_ActorPackage

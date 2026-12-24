@@ -1,0 +1,948 @@
+// Functions of game/interface/menus/LockpickingMenu in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <math.h>
+#include "NiPoint3.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include "Setting.h"
+
+// @f4 0x14129c770
+namespace ns_LockpickingMenu_AdvanceMovie {
+// LockpickingMenu::AdvanceMovie  // src: PDB 1.10.155
+
+extern const float real_447a0000;
+extern const float real_c0000000;
+extern unsigned LockpickingMenu_uiRotateLockRumbleID_S;
+extern unsigned LockpickingMenu_uiPickDamageRumbleID_S;
+extern float fLockRotationSpeed_uValue_str;
+extern float fUnlockDoorDelay_uValue_str;
+extern unsigned __int64 appMain_2;
+extern unsigned __int64 uiUnlockDoorDelayTimer;
+extern float appTimer_fRealTimeDelta;
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
+
+extern "C" void IMenu_AdvanceMovie(void* self, float afTimeDelta, unsigned __int64 auiTime);
+extern "C" bool IMenu_IsMenuDisplayEnabled(void* self);
+extern "C" void LockpickingMenu_Init3DElements(void* self);
+extern "C" void LockpickingMenu_SendLockInfoToMenu(void* self);
+extern "C" void LockpickingMenu_PlayAnimation(void* self, void* manager, void* sequence);
+extern "C" void LockpickingMenu_PlayPickIntroAnimation(void* self);
+extern "C" void LockpickingMenu_RotateLockpickModel(void* self, float angle);
+extern "C" void LockpickingMenu_UpdateAnimations(void* self);
+extern "C" void LockpickingMenu_RotateLock(void* self, float radians);
+extern "C" void BSSoundHandle_Stop(void* sound);
+extern "C" void Rumble_ModifyContinuous(unsigned rumbleId, float amount);
+extern "C" void LockpickingMenu_OnLockOpen(void* self);
+
+// src: PDB 1.10.155
+struct LockpickingMenu
+{
+    char pad0[0x58];
+    unsigned int uiMenuFlags;
+    char pad1[0xC4];
+    void* pLockAnimManager;
+    void* pLockIntroAnim;
+    char pad2[0x58];
+    float fPickAngle;
+    float fLockAngle;
+    char pad3[8];
+    unsigned __int64 hPickTensionSound;
+    char pad4[0x10];
+    bool bModelsInit;
+    bool bAnimating;
+    bool bTurningLock;
+    bool bMenuCleanedUp;
+    bool bTutorialMenuOpening;
+};
+
+void LockpickingMenu_AdvanceMovie(LockpickingMenu* self, float afTimeDelta, unsigned __int64 auiTime)
+{
+    IMenu_AdvanceMovie(self, afTimeDelta, auiTime);
+
+    if (!self->bModelsInit)
+    {
+        unsigned int threadId = GetCurrentThreadId();
+        unsigned int mainThreadId = *(unsigned int*)(appMain_2 + 0x40);
+        if (threadId == mainThreadId)
+        {
+            LockpickingMenu_Init3DElements(self);
+            LockpickingMenu_SendLockInfoToMenu(self);
+            LockpickingMenu_PlayAnimation(self, self->pLockAnimManager, self->pLockIntroAnim);
+            LockpickingMenu_PlayPickIntroAnimation(self);
+            LockpickingMenu_RotateLockpickModel(self, self->fPickAngle);
+        }
+    }
+
+    if (self->bTutorialMenuOpening)
+        self->bTutorialMenuOpening = false;
+
+    LockpickingMenu_UpdateAnimations(self);
+
+    if (!self->bTurningLock && self->fLockAngle != 0.0f && uiUnlockDoorDelayTimer == 0)
+    {
+        float radians = real_c0000000 * fLockRotationSpeed_uValue_str * appTimer_fRealTimeDelta;
+        LockpickingMenu_RotateLock(self, radians);
+    }
+
+    if ((self->uiMenuFlags & 0x80000u) > 0 && IMenu_IsMenuDisplayEnabled(self))
+    {
+        if (uiUnlockDoorDelayTimer != 0)
+        {
+            float elapsed = (float)(GetTickCount64() - uiUnlockDoorDelayTimer);
+            float delay = real_447a0000 * fUnlockDoorDelay_uValue_str;
+            if (elapsed > delay)
+            {
+                LockpickingMenu_OnLockOpen(self);
+                return;
+            }
+        }
+    }
+    else if (self->bTurningLock)
+    {
+        BSSoundHandle_Stop(&self->hPickTensionSound);
+        self->bTurningLock = false;
+        Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
+        Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
+    }
+}
+}   // namespace ns_LockpickingMenu_AdvanceMovie
+
+// @f4 0x14129dc00
+namespace ns_LockpickingMenu_UpdateAnimations {
+class NiNode;
+
+class NiControllerSequence {
+public:
+    virtual ~NiControllerSequence();
+    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10();
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20();
+    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25();
+    virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30();
+    virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
+    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual bool Deactivate(float afEaseOutTime, bool abTransition);  // +0x140
+    uint64_t unk8;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    float fBeginKeyTime;  // +0x48
+    float fEndKeyTime;    // +0x4c
+};
+
+class NiControllerManager;
+
+struct NiUpdateData {
+    float fTime;
+    void* pCamera;
+    uint32_t uiFlags;
+    uint32_t uiFlags2;
+    uint32_t uiCount;
+
+    NiUpdateData(float afTime) : fTime(afTime), pCamera(0), uiFlags(1), uiFlags2(0), uiCount(0) {}
+};
+
+void ProcessForwardableRequest(void* apObject, void* apData);
+
+template <class T> class NiPointer {
+public:
+    T* pObject;
+    operator T*() const { return pObject; }
+};
+
+namespace BSResource {
+    template <class T, class A> class Entry {
+    public:
+        uint64_t unk0;
+        uint64_t unk8;
+        uint64_t unk10;
+        uint64_t unk18;
+        T data;  // +0x20
+    };
+    template <class T, class DB> class RHandleType {
+    public:
+        T* pEntry;
+    };
+}
+
+typedef BSResource::Entry<NiPointer<NiNode>, int> ModelEntry;
+
+extern float appTimer_fRealTimeDelta;
+
+class GameMenuBase {
+public:
+    uint64_t unk0;
+    uint64_t unk8;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    uint64_t unkb0;
+    uint64_t unkb8;
+    uint64_t unkc0;
+    uint64_t unkc8;
+    uint64_t unkd0;
+    uint64_t unkd8;
+};
+
+class LockpickingMenu : public GameMenuBase {
+public:
+    uint64_t unke0;
+    uint64_t unke8;
+    uint64_t unkf0;
+    uint64_t unkf8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    NiControllerManager* pLockAnimManager;  // +0x120
+    NiControllerSequence* pLockIntroAnim;   // +0x128
+    NiControllerSequence* pLockRotateAnim;  // +0x130
+    NiControllerManager* pPickAnimManager;  // +0x138
+    NiControllerSequence* pPickIntroAnim;   // +0x140
+    NiControllerSequence* pPickBendAnim;    // +0x148
+    NiControllerSequence* pPickBreakAnim;   // +0x150
+    NiControllerSequence* pCurrPickAnim;    // +0x158
+    NiControllerSequence* pCurrLockAnim;    // +0x160
+    BSResource::RHandleType<ModelEntry, int> hLockModel;  // +0x168
+    BSResource::RHandleType<ModelEntry, int> hPickModel;  // +0x170
+    NiPointer<NiNode> spLockRoot;           // +0x178
+    float fCurrPickAnimElapsedSecs;  // +0x180
+    float fCurrLockAnimElapsedSecs;  // +0x184
+    float fPickAngle;  // +0x188
+    float fLockAngle;  // +0x18c
+    float fLockDamagePickAngle;  // +0x190
+    float fPickBreakSecs;  // +0x194
+    uint64_t hPickTensionSound;  // +0x198
+    float fSweetSpotCenter;  // +0x1a0
+    float fSweetSpotLength;  // +0x1a4
+    float fPartialPickLength;  // +0x1a8
+    uint32_t uiPicksBroken;  // +0x1ac
+    bool bModelsInit;  // +0x1b0
+    bool bAnimating;  // +0x1b1
+    bool bTurningLock;  // +0x1b2
+    bool bMenuCleanedUp;  // +0x1b3
+
+protected:
+    void UpdateAnimations();
+    void OnAnimationFinished(NiControllerSequence* apSequence);
+};
+
+// src: PC_PDB_2019 0x14129dc00
+void LockpickingMenu::UpdateAnimations() {
+    if (pCurrPickAnim) {
+        NiUpdateData PickUpdateData(fCurrPickAnimElapsedSecs);
+        NiControllerSequence* pSeq = pCurrPickAnim;
+        if (fCurrPickAnimElapsedSecs >= pSeq->fEndKeyTime) {
+            pCurrPickAnim = 0;
+            pSeq->Deactivate(0.0f, false);
+            OnAnimationFinished(pSeq);
+        } else {
+            ProcessForwardableRequest(hPickModel.pEntry->data, &PickUpdateData);
+            fCurrPickAnimElapsedSecs += appTimer_fRealTimeDelta;
+            float fEnd = pCurrPickAnim->fEndKeyTime;
+            float fBegin = pCurrPickAnim->fBeginKeyTime;
+            if (fCurrPickAnimElapsedSecs > fEnd) {
+                fCurrPickAnimElapsedSecs = fEnd;
+            } else if (fCurrPickAnimElapsedSecs < fBegin) {
+                fCurrPickAnimElapsedSecs = fBegin;
+            }
+        }
+    }
+    if (pCurrLockAnim) {
+        NiUpdateData LockUpdateData(fCurrLockAnimElapsedSecs);
+        ProcessForwardableRequest(hLockModel.pEntry->data, &LockUpdateData);
+        NiControllerSequence* pSeq = pCurrLockAnim;
+        if (fCurrLockAnimElapsedSecs >= pSeq->fEndKeyTime) {
+            pCurrLockAnim = 0;
+            pSeq->Deactivate(0.0f, false);
+            OnAnimationFinished(pSeq);
+        } else {
+            fCurrLockAnimElapsedSecs += appTimer_fRealTimeDelta;
+            float fEnd = pSeq->fEndKeyTime;
+            float fBegin = pSeq->fBeginKeyTime;
+            if (fCurrLockAnimElapsedSecs > fEnd) {
+                fCurrLockAnimElapsedSecs = fEnd;
+            } else if (fCurrLockAnimElapsedSecs < fBegin) {
+                fCurrLockAnimElapsedSecs = fBegin;
+            }
+        }
+    }
+    bAnimating = pCurrPickAnim || pCurrLockAnim;
+}
+}   // namespace ns_LockpickingMenu_UpdateAnimations
+
+// @f4 0x14129dea0
+namespace ns_LockpickingMenu_CalculateDamagePickAngle {
+extern float fLockMaxAngle_uValue_str;     // 90.0f
+
+class LockpickingMenu
+{
+public:
+    void CalculateDamagePickAngle();
+
+    char pad00[0x188];
+    float fPickAngle;               // 0x188
+    float fLockAngle;               // 0x18c
+    float fLockDamagePickAngle;     // 0x190
+    char pad194[0x1a0 - 0x194];
+    float fSweetSpotCenter;         // 0x1a0
+    float fSweetSpotLength;         // 0x1a4
+    float fPartialPickLength;       // 0x1a8
+};
+
+// src: PC_PDB_2019 0x14129dea0
+void LockpickingMenu::CalculateDamagePickAngle()
+{
+    float diff = fPickAngle - fSweetSpotCenter;
+    diff = diff < 0.0f ? -diff : diff;
+    float halfSweet = fSweetSpotLength * 0.5f;
+    if (!(diff > halfSweet))
+        fLockDamagePickAngle = fLockMaxAngle_uValue_str;
+    else if (!(diff > halfSweet + fPartialPickLength))
+        fLockDamagePickAngle = fLockMaxAngle_uValue_str + (0.0f - fLockMaxAngle_uValue_str) * ((diff - halfSweet) / fPartialPickLength);
+    else
+        fLockDamagePickAngle = 0.0f;
+}
+}   // namespace ns_LockpickingMenu_CalculateDamagePickAngle
+
+// @f4 0x14129df30
+namespace ns_LockpickingMenu_DamageLockpick {
+class Actor;
+class ActorValueInfo;
+class BSGFxShaderFXTarget;
+class BSFixedString;
+class ExtraDataList;
+class NiControllerManager;
+class NiNode;
+class TESBoundObject;
+class TESObjectREFR;
+
+namespace Scaleform {
+namespace GFx {
+
+class Movie;
+
+// src: modding community
+class Value {
+public:
+    class ObjectInterface {
+    public:
+        bool Invoke(void*, Value*, const char*, const Value*, uint64_t, bool);
+        void ObjectRelease(Value*, void*);
+    };
+
+    explicit Value(double number) {
+        value.number = number;
+        objectInterface = 0;
+        type = kNumber;
+    }
+
+    void ReleaseManagedValue() {
+        if (static_cast<uint8_t>(type >> 6) & 1) {
+            objectInterface->ObjectRelease(this, value.object);
+        }
+    }
+
+    bool Invoke(const char* name, Value* result, const Value* args, uint64_t count) const {
+        return objectInterface->Invoke(value.object, result, name, args, count,
+            (type & kTypeMask) == kDisplayObject);
+    }
+
+private:
+    enum {
+        kNumber = 5,
+        kDisplayObject = 10,
+        kTypeMask = 0x8f
+    };
+
+    ObjectInterface* objectInterface;
+    uint32_t type;
+    union {
+        void* object;
+        double number;
+    } value;
+    size_t auxiliaryData;
+};
+
+}
+}
+
+// src: modding community
+class SWFToCodeFunctionHandler {
+protected:
+    virtual ~SWFToCodeFunctionHandler();
+    uint32_t refCount;
+};
+
+class BSInputEventUser {
+protected:
+    virtual ~BSInputEventUser();
+    bool inputEventHandlingEnabled;
+};
+
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
+protected:
+    Scaleform::GFx::Value menuObj;
+    Scaleform::GFx::Movie* uiMovie;
+    const char* customRendererName;
+    const char* menuName;
+    uint32_t menuFlags;
+    uint32_t advanceWithoutRenderCount;
+    uint32_t depthPriority;
+    uint32_t inputContext;
+    bool passesMenuRenderCondition;
+};
+
+class GameMenuBase : public IMenu {
+    struct ShaderFXArray : BSTArrayHeapAllocator, BSTArrayBase {};
+
+    BSGFxShaderFXTarget* menuDisplay;
+    ShaderFXArray shaderFXObjects;
+    ShaderFXArray shaderFXQuads;
+    ShaderFXArray cachedShaderFXQuads;
+    BSSpinLock shaderFXLock;
+    const char* menuHUDMode;
+    BSGFxShaderFXTarget* buttonBar;
+    uint32_t menuDisplayState;
+};
+
+static_assert(sizeof(GameMenuBase) == 0xe0, "Game menu layout");
+
+class NiMatrix3 {
+    float rows[3][4];
+};
+
+// src: reasoned name for the sequence update slot
+class NiControllerSequence {
+public:
+    void Update(float time, bool updateInterpolators) {
+        typedef void (*UpdateFunction)(NiControllerSequence*, float, bool);
+        reinterpret_cast<UpdateFunction>(virtualFunctions[kUpdate])(this, time, updateInterpolators);
+    }
+
+private:
+    enum { kUpdate = 40 };
+    const uintptr_t* virtualFunctions;
+};
+
+// src: modding community
+class BSSoundHandle {
+public:
+    uint32_t soundID;
+    bool assumeSuccess;
+};
+
+void BSSoundHandle_Stop(BSSoundHandle*);
+
+// src: PC_PDB_2019 0x14129df30
+class LockpickingMenu : public GameMenuBase {
+protected:
+    void DamageLockpick();
+    void PlayAnimation(NiControllerManager*, NiControllerSequence*);
+    void RotateLockpickModel(float);
+    void RotateLockModel(float);
+    bool CheckForLockpickingCrime();
+
+    NiMatrix3 OrigPickRotate;
+    NiPoint3 OrigPickTranslate;
+    NiControllerManager* pLockAnimManager;
+    NiControllerSequence* pLockIntroAnim;
+    NiControllerSequence* pLockRotateAnim;
+    NiControllerManager* pPickAnimManager;
+    NiControllerSequence* pPickIntroAnim;
+    NiControllerSequence* pPickBendAnim;
+    NiControllerSequence* pPickBreakAnim;
+    NiControllerSequence* pCurrPickAnim;
+    NiControllerSequence* pCurrLockAnim;
+    void* hLockModel;
+    void* hPickModel;
+    NiNode* spLockRoot;
+    float fCurrPickAnimElapsedSecs;
+    float fCurrLockAnimElapsedSecs;
+    float fPickAngle;
+    float fLockAngle;
+    float fLockDamagePickAngle;
+    float fPickBreakSecs;
+    BSSoundHandle hPickTensionSound;
+    float fSweetSpotCenter;
+    float fSweetSpotLength;
+    float fPartialPickLength;
+    uint32_t uiPicksBroken;
+};
+
+class BGSEntryPoint {
+public:
+    enum ENTRY_POINT {
+        kUnbreakableLockpicks = 0x41
+    };
+    static bool HandleEntryPoint(ENTRY_POINT, Actor*, ...);
+};
+
+// src: PC_PDB_2019 0x141b11be0
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    void Deallocate();
+
+protected:
+    uint32_t capacity : 31;
+    uint32_t local : 1;
+    union {
+        ExtraDataList** heapData;
+        ExtraDataList* inlineData[2];
+    };
+};
+
+void BSTArrayBase_ctor(BSTArrayBase*);
+void BSTArrayBase_dtor(BSTArrayBase*);
+
+// src: reasoned name for the inline storage used by the removed stacks
+class RemovedItemStacks : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase {
+public:
+    RemovedItemStacks() {
+        capacity = 0;
+        local = 1;
+        BSTArrayBase_ctor(this);
+    }
+
+    void Release() {
+        if (local || heapData) {
+            Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+
+};
+
+// src: PC_PDB_2019 0x140236510
+class TESObjectREFR {
+public:
+    enum ITEM_REMOVE_REASON {
+        kRemove
+    };
+
+    struct RemoveItemData {
+        RemoveItemData(TESBoundObject* item, int count)
+            : object(item), count(count), reason(kRemove), moveTo(0), dropLocation(0),
+              dropRotation(0) {}
+
+        RemovedItemStacks stacks;
+        TESBoundObject* object;
+        int count;
+        ITEM_REMOVE_REASON reason;
+        TESObjectREFR* moveTo;
+        const NiPoint3* dropLocation;
+        const NiPoint3* dropRotation;
+    };
+};
+
+// src: reasoned names for the actor-value lookup and player dispatch
+class ActorValue {
+public:
+    ActorValueInfo* Lockpicking() const {
+        return values[kLockpicking];
+    }
+
+private:
+    enum { kLockpicking = 39 };
+    ActorValueInfo* values[kLockpicking + 1];
+};
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class Actor : public TESObjectREFR {};
+class PlayerCharacter : public Actor {
+public:
+    class ScopedInventoryChangeMessageContext {
+    public:
+        void Begin(bool, bool);
+        void End();
+
+    private:
+        bool previousShowMessage;
+        bool previousShowTutorial;
+    };
+
+    const uintptr_t* virtualFunctions;
+    enum { kRemoveItem = 109, kUseSkill = 264 };
+
+    void RemoveItem(RemoveItemData& data) {
+        struct ObjectRefHandle {
+            uint32_t value;
+        } handle;
+
+        typedef void (*RemoveItemFunction)(PlayerCharacter*, ObjectRefHandle*, RemoveItemData*);
+        reinterpret_cast<RemoveItemFunction>(virtualFunctions[kRemoveItem])(this, &handle, &data);
+    }
+};
+
+void PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(PlayerCharacter::ScopedInventoryChangeMessageContext*, bool, bool);
+void PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(PlayerCharacter::ScopedInventoryChangeMessageContext*);
+
+namespace GamePlayFormulas {
+float GetLockPickBrokenSkillUsage();
+}
+
+namespace UIUtils {
+void PlayMenuSound(const char*);
+}
+
+namespace Rumble {
+void ModifyContinuous(uint32_t, float);
+}
+
+namespace BSRandom {
+float Float0To1();
+}
+
+namespace InterfaceStrings {
+const BSFixedString& QLockpickingMenu();
+}
+
+// src: PC_PDB_2019 0x14204cb90
+enum UI_MESSAGE_TYPE {
+    kHide = 3
+};
+
+class UIMessageQueue {
+public:
+    void AddMessage(const BSFixedString&, UI_MESSAGE_TYPE);
+};
+
+extern PlayerCharacter* pPlayer_2;
+extern TESObjectREFR* LockpickingMenu_pLockTarget_S;
+extern TESBoundObject* pLockpick;
+extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_35;
+extern float LockpickingMenu_fPickHealth_S;
+extern uint32_t LockpickingMenu_uiRotateLockRumbleID_S;
+extern uint32_t LockpickingMenu_uiPickDamageRumbleID_S;
+extern float appTimer_fRealTimeDelta;
+extern const float real_40800000;
+extern const float real_40000000;
+extern const float real_41000000;
+extern const float real_3f000000;
+extern const float real_3f4ccccd;
+extern const float real_3f333333;
+
+// src: PC_PDB_2019 0x14129df30
+void LockpickingMenu::DamageLockpick() {
+    float funbreakable = 0.0f;
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kUnbreakableLockpicks, pPlayer_2,
+        &funbreakable);
+
+    if (funbreakable == 0.0f && fPickBreakSecs == 0.0f) {
+        LockpickingMenu_fPickHealth_S = 0.0f;
+    } else {
+        if (funbreakable == 0.0f) {
+            LockpickingMenu_fPickHealth_S -= (100.0f / fPickBreakSecs) * appTimer_fRealTimeDelta;
+        }
+
+        if (LockpickingMenu_fPickHealth_S > 100.0f) {
+            LockpickingMenu_fPickHealth_S = 100.0f;
+        } else if (!(LockpickingMenu_fPickHealth_S >= 0.0f)) {
+            LockpickingMenu_fPickHealth_S = 0.0f;
+        }
+    }
+
+    Scaleform::GFx::Value param(LockpickingMenu_fPickHealth_S);
+    menuObj.Invoke("UpdatePickHealth", 0, &param, 1);
+
+    if (LockpickingMenu_fPickHealth_S == 0.0f) {
+        BSSoundHandle_Stop(&hPickTensionSound);
+        UIUtils::PlayMenuSound("UILockpickingPickBreak");
+        pPickBendAnim->Update(0.0f, false);
+        PlayAnimation(pPickAnimManager, pPickBreakAnim);
+        Rumble::ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
+        Rumble::ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
+        fPickAngle = 0.0f;
+
+        if (LockpickingMenu_pLockTarget_S) {
+            PlayerCharacter* player = pPlayer_2;
+            ActorValueInfo* skill = BSTSingletonImplicit<ActorValue>::QInstance().Lockpicking();
+            typedef void (*UseSkillFunction)(PlayerCharacter*, ActorValueInfo*, float, TESObjectREFR*);
+            const uintptr_t* virtualFunctions = player->virtualFunctions;
+            float usage = GamePlayFormulas::GetLockPickBrokenSkillUsage();
+            reinterpret_cast<UseSkillFunction>(virtualFunctions[PlayerCharacter::kUseSkill])(
+                player, skill, usage, LockpickingMenu_pLockTarget_S);
+
+            TESObjectREFR::RemoveItemData data(pLockpick, 1);
+            {
+                PlayerCharacter::ScopedInventoryChangeMessageContext scopedMessageContext;
+                PlayerCharacter_ScopedInventoryChangeMessageContext_ctor(&scopedMessageContext, true, false);
+                pPlayer_2->RemoveItem(data);
+                PlayerCharacter_ScopedInventoryChangeMessageContext_dtor(&scopedMessageContext);
+            }
+            ++uiPicksBroken;
+            LockpickingMenu_fPickHealth_S = 100.0f;
+            if (CheckForLockpickingCrime()) {
+                UIMessageQueue* queue = BSTSingletonSDMBase_pinstanceS_35;
+                const BSFixedString& menuName = InterfaceStrings::QLockpickingMenu();
+                queue->AddMessage(menuName, kHide);
+            }
+            data.stacks.Release();
+        }
+    } else {
+        RotateLockpickModel(BSRandom::Float0To1() * real_40800000 - real_40000000 + fPickAngle);
+        float lockAngle;
+        if (0.0f == fLockAngle) {
+            lockAngle = BSRandom::Float0To1() * real_41000000 + fLockAngle;
+        } else {
+            lockAngle = BSRandom::Float0To1() + (fLockAngle - real_3f000000);
+        }
+        RotateLockModel(lockAngle);
+        float pickHealthRumble = LockpickingMenu_fPickHealth_S;
+        pickHealthRumble *= 0.01f;
+        pickHealthRumble *= real_3f333333;
+        Rumble::ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, real_3f4ccccd - pickHealthRumble);
+    }
+    param.ReleaseManagedValue();
+}
+}   // namespace ns_LockpickingMenu_DamageLockpick
+
+// @f4 0x14129e2c0
+namespace ns_LockpickingMenu_RotateLockpick {
+class BSGFxShaderFXTarget;
+class NiControllerManager;
+
+extern bool Scaleform_GFx_Value_ObjectInterface_Invoke(void *self, void *pdata, void *presult,
+                          char const *name, void *pargs, unsigned __int64 nargs,
+                          bool isdobj) throw();
+extern void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void *self, void *val, void *pobj) throw();
+
+class NiControllerSequence {
+public:
+  void SetPhase(float afPhase, bool abUpdateControllers) throw();
+  char pad00[0x48];
+  float m_fEndKeyTime;
+  float m_fBeginKeyTime;
+};
+
+namespace BSRandom {
+unsigned int UnsignedInt(unsigned int aMax) throw();
+}
+namespace UIUtils {
+void PlayMenuSound(const char *apSoundNameA) throw();
+}
+
+class Value {
+public:
+  void *pObjectInterface;
+  unsigned Type;
+  union {
+    void *object;
+    double number;
+  };
+  unsigned __int64 dataAux;
+  Value(double v) : pObjectInterface(0), Type(5) { number = v; }
+  bool IsManagedValue() const { return ((Type >> 6) & 1) != 0; }
+  ~Value() {
+    if (IsManagedValue()) {
+      Scaleform_GFx_Value_ObjectInterface_ObjectRelease(pObjectInterface, this, object);
+      pObjectInterface = 0;
+    }
+    Type = 0;
+  }
+  bool Invoke(const char *name, const Value *args = 0, size_t n = 0) {
+    return Scaleform_GFx_Value_ObjectInterface_Invoke(pObjectInterface, object, 0, name,
+                         const_cast<Value *>(args), n, (Type & 0x8f) == 10);
+  }
+};
+class SWFToCodeFunctionHandler {
+  unsigned refCount;
+
+public:
+  virtual ~SWFToCodeFunctionHandler();
+};
+class BSInputEventUser {
+  bool enabled;
+
+public:
+  virtual ~BSInputEventUser();
+};
+class BSFixedString {
+  const char *value;
+};
+class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser {
+protected:
+  Value menuObj;
+  void *uiMovie;
+  BSFixedString menuName;
+  BSFixedString menuPath;
+  unsigned menuFlags;
+  unsigned inputState, platform;
+  unsigned char depthPriority;
+  int inputContext;
+};
+class ShaderTargets : public BSTArrayHeapAllocator, public BSTArrayBase {};
+class GameMenuBase : public IMenu {
+protected:
+  ShaderTargets shaderTargets;
+  BSGFxShaderFXTarget *shaderTarget;
+  char effects[80];
+};
+struct NiPoint4 {
+  __declspec(align(16)) float q[4];
+};
+struct NiMatrix3 {
+  NiPoint4 row[3];
+};
+class BSSoundHandle {
+public:
+  unsigned id, state;
+};
+
+extern float fPickMaxAngle_uValue_str, LockpickingMenu_fPickHealth_S;
+extern float fprevAngleDelta;
+
+class LockpickingMenu : public GameMenuBase {
+public:
+  NiMatrix3 OrigPickRotate;
+  NiPoint3 OrigPickTranslate;
+  NiControllerManager *pLockAnimManager;
+  NiControllerSequence *pLockIntroAnim, *pLockRotateAnim;
+  NiControllerManager *pPickAnimManager;
+  NiControllerSequence *pPickIntroAnim, *pPickBendAnim, *pPickBreakAnim,
+      *pCurrPickAnim, *pCurrLockAnim;
+  void *hLockModel, *hPickModel;
+  void *spLockRoot;
+  float fCurrPickAnimElapsedSecs, fCurrLockAnimElapsedSecs, fPickAngle,
+      fLockAngle, fLockDamagePickAngle, fPickBreakSecs;
+  BSSoundHandle hPickTensionSound;
+  float fSweetSpotCenter, fSweetSpotLength, fPartialPickLength;
+  unsigned uiPicksBroken;
+  bool bModelsInit, bAnimating, bTurningLock, bMenuCleanedUp,
+      bTutorialMenuOpening, bCrimeDetected, VATSWasEnabled, VATSDepthTestMask;
+
+protected:
+  void RotateLockpick(float afAngleDelta);
+  void RotateLockpickModel(float afAngle) throw();
+};
+
+// src: PC_PDB_2019 0x14129e2c0
+void LockpickingMenu::RotateLockpick(float afAngleDelta) {
+  float fStep = fPickMaxAngle_uValue_str * 0.2f;
+  float fOldStep = fmodf(fPickAngle, fStep);
+  fPickAngle -= afAngleDelta;
+  float fMax = fPickMaxAngle_uValue_str;
+  float fMin = -fMax;
+  if (fPickAngle > fMax)
+    fPickAngle = fMax;
+  else if (fPickAngle < fMin)
+    fPickAngle = fMin;
+  if (pPickBendAnim)
+    pPickBendAnim->SetPhase(
+        (pPickBendAnim->m_fEndKeyTime - pPickBendAnim->m_fBeginKeyTime) *
+                (LockpickingMenu_fPickHealth_S * 0.01f) +
+            pPickBendAnim->m_fBeginKeyTime,
+        false);
+  RotateLockpickModel(fPickAngle);
+  float fNewStep = fmodf(fPickAngle, fStep);
+  if ((((afAngleDelta > 0.0f && fOldStep > fNewStep) ||
+        (afAngleDelta < 0.0f && fNewStep > fOldStep)) &&
+       BSRandom::UnsignedInt(10) == 0) ||
+      (afAngleDelta != 0.0f && fprevAngleDelta == 0.0f))
+    UIUtils::PlayMenuSound("UILockpickingPickMovement");
+  Value param(fPickAngle);
+  menuObj.Invoke("UpdatePickAngle", &param, 1);
+  fprevAngleDelta = afAngleDelta;
+}
+}   // namespace ns_LockpickingMenu_RotateLockpick
+
+// @f4 0x14129eae0
+namespace ns_LockpickingMenu_RotateLockInputHelper {
+// src: PC_PDB_2019 0x14129eae0
+// LockpickingMenu::RotateLockInputHelper: while the turn input is held, turns the lock (playing the cylinder sound on
+// the first frame); on release, stops the pick tension sound and the rumble.
+
+extern SettingT<INISettingCollection> fLockRotationSpeed;   // "fLockRotationSpeed:Interface"
+extern float appTimer_fRealTimeDelta;          // frame time in seconds
+extern unsigned int LockpickingMenu_uiPickDamageRumbleID_S;   // the lockpicking rumble handle
+
+// src: PC_PDB_2019 (BSSoundHandle)
+class BSSoundHandle
+{
+public:
+    unsigned int uiID;          // 00
+    bool         bAssumeSuccess;  // 04
+};
+
+// BSSoundHandle::Stop
+bool BSSoundHandle_Stop(BSSoundHandle* apHandle);
+
+namespace UIUtils
+{
+    void PlayMenuSound(const char* apSoundName);
+}
+
+namespace Rumble
+{
+    void ModifyContinuous(unsigned int auiHandle, float afIntensity);
+}
+
+// src: PC_PDB_2019 (LockpickingMenu, reduced to the members this function uses)
+class LockpickingMenu
+{
+protected:
+    void CalculateDamagePickAngle();
+    void RotateLock(float afAngle);
+    void RotateLockInputHelper(float afInputVal);
+
+    char          unk000[0x198];
+    BSSoundHandle hPickTensionSound;   // 198
+    float         fSweetSpotCenter;    // 1A0
+    float         fSweetSpotLength;    // 1A4
+    float         fPartialPickLength;  // 1A8
+    unsigned int  uiPicksBroken;       // 1AC
+    bool          bModelsInit;         // 1B0
+    bool          bAnimating;          // 1B1
+    bool          bTurningLock;        // 1B2
+};
+
+void LockpickingMenu::RotateLockInputHelper(float afInputVal)
+{
+    if (afInputVal != 0.0f)
+    {
+        if (!bTurningLock)
+        {
+            CalculateDamagePickAngle();
+            UIUtils::PlayMenuSound("UILockpickingCylinderTurn");
+        }
+        RotateLock(fabsf(afInputVal) * fLockRotationSpeed.uValue.f * appTimer_fRealTimeDelta);
+        bTurningLock = true;
+    }
+    else
+    {
+        BSSoundHandle_Stop(&hPickTensionSound);
+        Rumble::ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
+        bTurningLock = false;
+    }
+}
+}   // namespace ns_LockpickingMenu_RotateLockInputHelper

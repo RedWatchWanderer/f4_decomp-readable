@@ -1,0 +1,370 @@
+// Functions of gamebryo/corelibs/nimain/NiString in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <string.h>
+#include <stdlib.h>
+#include "NiPoint3.h"
+#include <intrin.h>
+
+// @f4 0x142973890
+namespace ns_NiString_ToFloat {
+extern const char string_3636[];
+
+class NiString {
+public:
+    static const unsigned int INVALID_INDEX = (unsigned int)-1;
+
+    unsigned int FindOneOf(const char* pcSet, unsigned int uiStart = 0) const {
+        if (!m_kHandle)
+            return INVALID_INDEX;
+        const char* pcFound = strpbrk(m_kHandle + uiStart, pcSet);
+        if (!pcFound)
+            return INVALID_INDEX;
+        int iIndex = (int)(pcFound - m_kHandle);
+        if (iIndex < 0)
+            return INVALID_INDEX;
+        return (unsigned int)iIndex;
+    }
+
+    bool ToFloat(float& f);
+
+    char* m_kHandle;
+};
+
+// src: PC_PDB_2019 0x142973890
+bool NiString::ToFloat(float& f)
+{
+    const char* pcString = m_kHandle;
+    if (pcString == 0)
+        return false;
+
+    f = (float)atof(pcString);
+    if (f == 0.0f) {
+        if (FindOneOf(string_3636) == INVALID_INDEX)
+            return false;
+    }
+    return true;
+}
+}   // namespace ns_NiString_ToFloat
+
+// @f4 0x142973980
+namespace ns_NiString_ToPoint3 {
+struct StringHeader {
+  size_t capacity;
+  __int64 references;
+  size_t length;
+};
+
+extern char *NiString_AllocateAndCopy(const char *) throw();
+extern char *NiString_AllocateAndCopyHandle(const char *);
+extern void NiFree_void(void *) throw();
+
+extern const char string_3637[6]; // Space, tab, parentheses and comma.
+class NiString {
+  char *handle;
+  StringHeader *header() const {
+    return reinterpret_cast<StringHeader *>(handle) - 1;
+  }
+
+public:
+  NiString(const char *text) : handle(NiString_AllocateAndCopy(text)) {
+    if (handle)
+      header()->length = strlen(handle);
+  }
+  static void freeBuffer(char *&data) {
+    if (data) {
+      NiFree_void(reinterpret_cast<StringHeader *>(data) - 1);
+      data = 0;
+    }
+  }
+  static void release(char *&data) {
+    if (data) {
+      StringHeader *info = reinterpret_cast<StringHeader *>(data) - 1;
+      _InterlockedDecrement64(&info->references);
+      if (info->references == 0)
+        freeBuffer(data);
+      data = 0;
+    }
+  }
+  ~NiString() { release(handle); }
+  unsigned findOneOf(const char *chars) const {
+    if (!chars || !*chars || !handle)
+      return ~0u;
+    const char *found = strpbrk(handle, chars);
+    if (found) {
+      int index = static_cast<int>(found - handle);
+      if (index >= 0)
+        return index;
+    }
+    return ~0u;
+  }
+  bool ToFloat(float &result) const {
+    if (!handle)
+      return false;
+    result = static_cast<float>(atof(handle));
+    if (result == 0.0f && findOneOf("-0") == ~0u)
+      return false;
+    return true;
+  }
+  bool ToPoint3(NiPoint3 &color);
+};
+
+// src: NiString conversion family and three consecutive coordinate outputs
+bool NiString::ToPoint3(NiPoint3 &point) {
+  char separators[sizeof(string_3637)];
+  memcpy(separators, string_3637, sizeof(separators));
+  char *buffer = NiString_AllocateAndCopyHandle(handle);
+  char *context;
+  NiString x(strtok_s(buffer, separators, &context));
+  if (!x.ToFloat(point.x)) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString y(strtok_s(0, separators, &context));
+  if (!y.ToFloat(point.y)) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString z(strtok_s(0, separators, &context));
+  if (!z.ToFloat(point.z)) {
+    freeBuffer(buffer);
+    return false;
+  }
+  freeBuffer(buffer);
+  return true;
+}
+}   // namespace ns_NiString_ToPoint3
+
+// @f4 0x142973c40
+namespace ns_NiString_ToRGB {
+struct StringHeader {
+  size_t capacity;
+  __int64 references;
+  size_t length;
+};
+
+extern char *NiString_AllocateAndCopy(const char *) throw();
+extern char *NiString_AllocateAndCopyHandle(const char *);
+extern void NiFree_void(void *) throw();
+
+extern const char string_3637[6]; // Space, tab, parentheses and comma.
+struct NiColor {
+  float r, g, b;
+};
+
+class NiString {
+  char *handle;
+  StringHeader *header() const {
+    return reinterpret_cast<StringHeader *>(handle) - 1;
+  }
+
+public:
+  NiString(const char *text) : handle(NiString_AllocateAndCopy(text)) {
+    if (handle)
+      header()->length = strlen(handle);
+  }
+  static void freeBuffer(char *&data) {
+    if (data) {
+      NiFree_void(reinterpret_cast<StringHeader *>(data) - 1);
+      data = 0;
+    }
+  }
+  static void release(char *&data) {
+    if (data) {
+      StringHeader *info = reinterpret_cast<StringHeader *>(data) - 1;
+      _InterlockedDecrement64(&info->references);
+      if (info->references == 0)
+        freeBuffer(data);
+      data = 0;
+    }
+  }
+  ~NiString() { release(handle); }
+  size_t length() const { if (!handle) return 0; return header()->length;
+  }
+  int compare(const char *text) const {
+    if (!text)
+      return handle ? *handle : 0;
+    if (!handle)
+      return -(*text);
+    return strcmp(handle, text);
+  }
+  bool equals(const char *text) const {
+    if (!text)
+      return handle == 0;
+    if (static_cast<unsigned>(length()) != strlen(text))
+      return false;
+    return compare(text) == 0;
+  }
+  unsigned findOneOf(const char *chars) const {
+    if (!chars || !*chars || !handle)
+      return ~0u;
+    const char *found = strpbrk(handle, chars);
+    if (found) {
+      int index = static_cast<int>(found - handle);
+      if (index >= 0)
+        return index;
+    }
+    return ~0u;
+  }
+  bool ToFloat(float &result) const {
+    if (!handle)
+      return false;
+    result = static_cast<float>(atof(handle));
+    if (result == 0.0f && findOneOf("-0") == ~0u)
+      return false;
+    return true;
+  }
+  bool ToRGB(NiColor &color);
+};
+
+// src: NiString conversion family and the RGB token
+bool NiString::ToRGB(NiColor &color) {
+  char separators[sizeof(string_3637)];
+  memcpy(separators, string_3637, sizeof(separators));
+  char *buffer = NiString_AllocateAndCopyHandle(handle);
+  char *context;
+  NiString prefix(strtok_s(buffer, separators, &context));
+  if (!prefix.equals("#RGB")) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString red(strtok_s(0, separators, &context));
+  if (!red.ToFloat(color.r) || color.r < 0.0f || color.r > 1.0f) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString green(strtok_s(0, separators, &context));
+  if (!green.ToFloat(color.g) || color.g < 0.0f || color.g > 1.0f) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString blue(strtok_s(0, separators, &context));
+  if (!blue.ToFloat(color.b)) {
+    freeBuffer(buffer);
+    return false;
+  }
+  if (color.b < 0.0f || color.b > 1.0f) {
+    freeBuffer(buffer);
+    return false;
+  }
+  freeBuffer(buffer);
+  return true;
+}
+}   // namespace ns_NiString_ToRGB
+
+// @f4 0x142973fd0
+namespace ns_NiString_ToRGBA {
+struct StringHeader {
+  size_t capacity;
+  __int64 references;
+  size_t length;
+};
+
+extern char *NiString_AllocateAndCopy(const char *) throw();
+extern char *NiString_AllocateAndCopyHandle(const char *);
+extern void NiFree_void(void *) throw();
+
+extern const char string_3637[6]; // Space, tab, parentheses and comma.
+struct NiColorA {
+  float r, g, b, a;
+};
+
+class NiString {
+  char *handle;
+  StringHeader *header() const {
+    return reinterpret_cast<StringHeader *>(handle) - 1;
+  }
+
+public:
+  NiString(const char *text) : handle(NiString_AllocateAndCopy(text)) {
+    if (handle)
+      header()->length = strlen(handle);
+  }
+  static void freeBuffer(char *&data) {
+    if (data) {
+      NiFree_void(reinterpret_cast<StringHeader *>(data) - 1);
+      data = 0;
+    }
+  }
+  static void release(char *&data) {
+    if (data) {
+      StringHeader *info = reinterpret_cast<StringHeader *>(data) - 1;
+      _InterlockedDecrement64(&info->references);
+      if (info->references == 0)
+        freeBuffer(data);
+      data = 0;
+    }
+  }
+  ~NiString() { release(handle); }
+  size_t length() const { if (!handle) return 0; return header()->length;
+  }
+  int compare(const char *text) const {
+    if (!text)
+      return handle ? *handle : 0;
+    if (!handle)
+      return -(*text);
+    return strcmp(handle, text);
+  }
+  bool equals(const char *text) const {
+    if (!text)
+      return handle == 0;
+    if (static_cast<unsigned>(length()) != strlen(text))
+      return false;
+    return compare(text) == 0;
+  }
+  unsigned findOneOf(const char *chars) const {
+    if (!chars || !*chars || !handle)
+      return ~0u;
+    const char *found = strpbrk(handle, chars);
+    if (found) {
+      int index = static_cast<int>(found - handle);
+      if (index >= 0)
+        return index;
+    }
+    return ~0u;
+  }
+  bool ToFloat(float &result) const {
+    if (!handle)
+      return false;
+    result = static_cast<float>(atof(handle));
+    if (result == 0.0f && findOneOf("-0") == ~0u)
+      return false;
+    return true;
+  }
+  bool ToRGBA(NiColorA &color);
+};
+
+// src: twin of NiString::ToRGB (0x142973c40), "#RGBA" token
+bool NiString::ToRGBA(NiColorA &color) {
+  char separators[sizeof(string_3637)];
+  memcpy(separators, string_3637, sizeof(separators));
+  char *buffer = NiString_AllocateAndCopyHandle(handle);
+  char *context;
+  NiString prefix(strtok_s(buffer, separators, &context));
+  if (!prefix.equals("#RGBA")) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString red(strtok_s(0, separators, &context));
+  if (!red.ToFloat(color.r) || color.r < 0.0f || color.r > 1.0f) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString green(strtok_s(0, separators, &context));
+  if (!green.ToFloat(color.g) || color.g < 0.0f || color.g > 1.0f) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString blue(strtok_s(0, separators, &context));
+  if (!blue.ToFloat(color.b) || color.b < 0.0f || color.b > 1.0f) {
+    freeBuffer(buffer);
+    return false;
+  }
+  NiString alpha(strtok_s(0, separators, &context));
+  if (!alpha.ToFloat(color.a) || color.a < 0.0f || color.a > 1.0f) {
+    freeBuffer(buffer);
+    return false;
+  }
+  freeBuffer(buffer);
+  return true;
+}
+}   // namespace ns_NiString_ToRGBA

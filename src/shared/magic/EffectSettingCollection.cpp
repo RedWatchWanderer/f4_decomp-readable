@@ -1,0 +1,938 @@
+// Functions of shared/magic/EffectSettingCollection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stddef.h>
+#include <string.h>
+#include "BSSimpleList.h"
+#include "MemoryManager.h"
+#include "TESForm.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "BSTArray.h"
+#include "Setting.h"
+#include <new>
+
+// @f4 0x140072120
+namespace ns_EffectSettingCollection_GetEffectSettings_EffectSetting_bool_u_int_bool {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
+extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool) throw();
+
+struct FullNameComponent;
+struct FullNameMethods {
+  void (*componentMethods[8])();
+  const char *(*getName)(const FullNameComponent *);
+};
+struct FullNameComponent {
+  const FullNameMethods *methods;
+  const char *name() const { return methods->getName(this); }
+};
+struct EffectSetting {
+  char recordData[0x20];
+  FullNameComponent displayName;
+};
+template <class T> struct BSSimpleList {
+  T item;
+  BSSimpleList *next;
+  BSSimpleList(T entry = 0) : item(entry), next(0) {}
+  static void *operator new(size_t size) throw() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+  }
+  void addHead(const T &value) {
+    if (!value)
+      return;
+    if (item) {
+      BSSimpleList *node = new BSSimpleList(item);
+      node->next = next;
+      next = node;
+      item = value;
+    } else {
+      item = value;
+    }
+  }
+};
+typedef BSSimpleList<EffectSetting *> RecordList;
+extern RecordList EffectSettingCollection_Instance;
+struct EffectFilter;
+bool EffectSetting_FilterCompare(EffectSetting *, const EffectFilter *, bool, unsigned);
+
+RecordList *EffectSettingCollection_GetEffectSettings(const EffectFilter *filter, bool matchAny,
+                          unsigned requiredFlags, bool sortByName) {
+  RecordList *result = new RecordList;
+  for (RecordList *source = &EffectSettingCollection_Instance; source; source = source->next) {
+    EffectSetting *entry = source->item;
+    if (!entry)
+      break;
+    if (filter && !EffectSetting_FilterCompare(entry, filter, matchAny, requiredFlags))
+      continue;
+    if (sortByName) {
+      bool inserted = false;
+      RecordList *node = result;
+      RecordList *previous = 0;
+      while (node && !inserted) {
+        if (!node->item) {
+          node->item = entry;
+          inserted = true;
+        } else if (strcmp(entry->displayName.name(),
+                          node->item->displayName.name()) <= 0) {
+          if (!previous) {
+            result->addHead(entry);
+          } else {
+            RecordList *added = new RecordList(entry);
+            previous->next = added;
+            added->next = node;
+          }
+          inserted = true;
+        } else if (!node->next) {
+          node->next = new RecordList(entry);
+          inserted = true;
+        }
+        previous = node;
+        node = node->next;
+      }
+    } else {
+      result->addHead(entry);
+    }
+  }
+  return result;
+}
+}   // namespace ns_EffectSettingCollection_GetEffectSettings_EffectSetting_bool_u_int_bool
+
+// @f4 0x140072420
+namespace ns_EffectSettingCollection_GetEffectSettings_BSSimpleList_EffectSetting_bool {
+class TESFullName : public BaseFormComponent {
+public:
+    virtual unsigned int GetFullNameLength() const;
+    virtual const char* GetFullName() const;
+
+    void* unk08;
+};
+
+class EffectSetting : public TESForm, public TESFullName {
+};
+
+// The list's members; the shared BSSimpleList holds only its layout so far.
+class EffectSettingList : public BSSimpleList<EffectSetting*> {
+public:
+    EffectSettingList()
+    {
+        m_item = 0;
+        m_pkNext = 0;
+    }
+    explicit EffectSettingList(EffectSetting* const& item)
+    {
+        m_item = item;
+        m_pkNext = 0;
+    }
+
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
+
+    bool IsEmpty() const { return !m_item; }
+    EffectSettingList* GetNext() const { return static_cast<EffectSettingList*>(m_pkNext); }
+
+    bool IsInList(EffectSetting* item) const
+    {
+        const BSSimpleList<EffectSetting*>* node = this;
+        while (node) {
+            if (node->m_item == item)
+                return true;
+            node = node->m_pkNext;
+        }
+        return false;
+    }
+
+    __forceinline void AddHead(EffectSetting* item)
+    {
+        if (m_item) {
+            EffectSettingList* node = new EffectSettingList(m_item);
+            node->m_pkNext = m_pkNext;
+            m_pkNext = node;
+            m_item = item;
+        } else {
+            m_item = item;
+        }
+    }
+};
+
+class EffectSettingCollection : public EffectSettingList {
+public:
+    static BSSimpleList<EffectSetting*>* GetEffectSettings(BSSimpleList<EffectSetting*> const& aExclusionList, bool abSortByEffectName);
+};
+
+extern EffectSettingCollection EffectSettingCollection_Instance;
+
+static __forceinline int CompareNames(EffectSetting& left, EffectSetting& right)
+{
+    const char* r = right.GetFullName();
+    const char* l = left.GetFullName();
+    return strcmp(l, r);
+}
+
+// src: PC_PDB_2019 0x140072420
+BSSimpleList<EffectSetting*>* EffectSettingCollection::GetEffectSettings(BSSimpleList<EffectSetting*> const& aExclusionList, bool abSortByEffectName)
+{
+    EffectSettingList* result = new EffectSettingList;
+
+    for (EffectSettingList* node = &EffectSettingCollection_Instance; node; node = node->GetNext()) {
+        EffectSetting* setting = node->m_item;
+        if (!setting)
+            break;
+
+        if (static_cast<const EffectSettingList&>(aExclusionList).IsInList(setting))
+            continue;
+
+        if (abSortByEffectName) {
+            bool added = false;
+            EffectSettingList* current = result;
+            EffectSettingList* previous = 0;
+            for (; current && !added; current = current->GetNext()) {
+                if (!current->m_item) {
+                    current->m_item = setting;
+                    added = true;
+                } else if (CompareNames(*setting, *current->m_item) <= 0) {
+                    if (!previous) {
+                        result->AddHead(setting);
+                    } else {
+                        EffectSettingList* inserted = new EffectSettingList(setting);
+                        previous->m_pkNext = inserted;
+                        inserted->m_pkNext = current;
+                    }
+                    added = true;
+                } else if (!current->m_pkNext) {
+                    current->m_pkNext = new EffectSettingList(setting);
+                    added = true;
+                }
+                previous = current;
+            }
+        } else {
+            result->AddHead(setting);
+        }
+    }
+
+    return result;
+}
+}   // namespace ns_EffectSettingCollection_GetEffectSettings_BSSimpleList_EffectSetting_bool
+
+// @f4 0x140072710
+namespace ns_EffectSettingCollection_GetEffectSetting {
+struct EffectSetting {
+    virtual ~EffectSetting() {}
+    // vtable +0x1d0 = slot 58 (0x1d0 / 8 = 58)
+    virtual const char* v01(); virtual const char* v02(); virtual const char* v03(); virtual const char* v04();
+    virtual const char* v05(); virtual const char* v06(); virtual const char* v07(); virtual const char* v08();
+    virtual const char* v09(); virtual const char* v10(); virtual const char* v11(); virtual const char* v12();
+    virtual const char* v13(); virtual const char* v14(); virtual const char* v15(); virtual const char* v16();
+    virtual const char* v17(); virtual const char* v18(); virtual const char* v19(); virtual const char* v20();
+    virtual const char* v21(); virtual const char* v22(); virtual const char* v23(); virtual const char* v24();
+    virtual const char* v25(); virtual const char* v26(); virtual const char* v27(); virtual const char* v28();
+    virtual const char* v29(); virtual const char* v30(); virtual const char* v31(); virtual const char* v32();
+    virtual const char* v33(); virtual const char* v34(); virtual const char* v35(); virtual const char* v36();
+    virtual const char* v37(); virtual const char* v38(); virtual const char* v39(); virtual const char* v40();
+    virtual const char* v41(); virtual const char* v42(); virtual const char* v43(); virtual const char* v44();
+    virtual const char* v45(); virtual const char* v46(); virtual const char* v47(); virtual const char* v48();
+    virtual const char* v49(); virtual const char* v50(); virtual const char* v51(); virtual const char* v52();
+    virtual const char* v53(); virtual const char* v54(); virtual const char* v55(); virtual const char* v56();
+    virtual const char* v57();
+    virtual const char* GetFormEditorID();
+};
+
+extern "C" {
+extern BSSimpleList<EffectSetting*> EffectSettingCollection_Instance;
+}
+
+// src: PC_PDB_2019 0x140072710
+EffectSetting* fn_140072710(const char* name) {
+    BSSimpleList<EffectSetting*>* node = &EffectSettingCollection_Instance;
+    do {
+        EffectSetting* item = node->m_item;
+        if (!item) {
+            break;
+        }
+        if (strcmp(item->GetFormEditorID(), name) == 0) {
+            return item;
+        }
+        node = node->m_pkNext;
+    } while (node);
+    return 0;
+}
+}   // namespace ns_EffectSettingCollection_GetEffectSetting
+
+// @f4 0x1400727a0
+namespace ns_EffectSettingCollection_IsEffectDisabled {
+struct NamedStateFlags {
+    bool enabled : 1;
+};
+class EffectSetting {
+public:
+    bool IsNamedStateEnabled() const
+    {
+        return reinterpret_cast<const NamedStateFlags*>(reinterpret_cast<const uint8_t*>(this) + 0x73)->enabled;
+    }
+};
+extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
+
+bool EffectSettingCollection_IsEffectDisabled(const char* name)
+{
+    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
+    if (setting)
+        return setting->IsNamedStateEnabled();
+    return false;
+}
+}   // namespace ns_EffectSettingCollection_IsEffectDisabled
+
+// @f4 0x1400727d0
+namespace ns_EffectSettingCollection_DisableEffect {
+class EffectSetting;
+extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
+
+void EffectSettingCollection_DisableEffect(const char* name)
+{
+    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
+    if (setting)
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) |= 0x1000000;
+}
+}   // namespace ns_EffectSettingCollection_DisableEffect
+
+// @f4 0x1400727f0
+namespace ns_EffectSettingCollection_EnableEffect {
+class EffectSetting;
+extern EffectSetting* EffectSettingCollection_GetEffectSetting(const char* name);
+
+void EffectSettingCollection_EnableEffect(const char* name)
+{
+    EffectSetting* setting = EffectSettingCollection_GetEffectSetting(name);
+    if (setting)
+        *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(setting) + 0x70) &= ~0x1000000u;
+}
+}   // namespace ns_EffectSettingCollection_EnableEffect
+
+// @f4 0x140072810
+namespace ns_EffectSettingCollection_SortByName {
+inline const char *QueryComparableText(const void *owner) {
+  const void *component = static_cast<const uint8_t *>(owner) + 0x20;
+  typedef const char *(*Query)(const void *);
+  return reinterpret_cast<Query>(
+      (*static_cast<void *const *const *>(component))[8])(component);
+}
+
+// src: reasoned comparison of the text supplied by two embedded interfaces.
+int CompareEmbeddedInterfaceText(const void *first, const void *second) {
+  const char *right = QueryComparableText(second);
+  const char *left = QueryComparableText(first);
+  return strcmp(left, right);
+}
+}   // namespace ns_EffectSettingCollection_SortByName
+
+// @f4 0x140072880
+namespace ns_EffectSettingCollection_ClearData {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
+
+class EffectSetting
+{
+public:
+    virtual ~EffectSetting();
+};
+
+void BSSimpleList_EffectSetting_RemoveAll(BSSimpleList<EffectSetting*>* list, void (*fn)(EffectSetting*, void*), void* context);
+
+// src: PC_PDB_2019 0x140072880
+class EffectSettingCollection : public BSSimpleList<EffectSetting*>
+{
+public:
+    void ClearData();
+};
+
+void EffectSettingCollection::ClearData()
+{
+    BSSimpleList<EffectSetting*>* it = this;
+    while (it && it->m_item)
+    {
+        delete it->m_item;
+        it = it->m_pkNext;
+    }
+    while (m_pkNext)
+    {
+        BSSimpleList<EffectSetting*>* next = m_pkNext->m_pkNext;
+        m_pkNext->m_pkNext = 0;
+        BSSimpleList<EffectSetting*>* node = m_pkNext;
+        if (node)
+        {
+            BSSimpleList_EffectSetting_RemoveAll(node, 0, 0);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        }
+        m_pkNext = next;
+    }
+    m_item = 0;
+}
+}   // namespace ns_EffectSettingCollection_ClearData
+
+// @f4 0x140072950
+namespace ns_EffectSettingCollection_AddEffect {
+extern char MemoryManager_Instance_cbuffer[];         // MemoryManager singleton storage
+extern unsigned MemoryManager_Instance_uiinitFence;       // MemoryManager init state
+class MemoryManager {
+public:
+    static MemoryManager& GetSingleton() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
+    void Deallocate(void* apMemory, bool abAligned);
+protected:
+    static void UpdateInitState(char* apInstance, unsigned* apState);
+};
+
+class EffectSetting;
+class EffectSettingCollection : public BSSimpleList<EffectSetting*> {
+public:
+    static void AddEffect(EffectSetting* apSetting);
+};
+extern EffectSetting* EffectSettingCollection_Instance;                      // global effect list head item
+extern BSSimpleList<EffectSetting*>* EffectSettingCollection_Instance_m_pkNext;      // global effect list head next
+
+// src: PC_PDB_2019 0x140072950
+void EffectSettingCollection::AddEffect(EffectSetting* apSetting) {
+    if (!apSetting)
+        return;
+    if (EffectSettingCollection_Instance) {
+        BSSimpleList<EffectSetting*>* pNode = static_cast<BSSimpleList<EffectSetting*>*>(MemoryManager::GetSingleton().Allocate(sizeof(BSSimpleList<EffectSetting*>), 0, false));
+        if (pNode) {
+            pNode->m_item = EffectSettingCollection_Instance;
+            pNode->m_pkNext = 0;
+        } else {
+            pNode = 0;
+        }
+        pNode->m_pkNext = EffectSettingCollection_Instance_m_pkNext;
+        EffectSettingCollection_Instance_m_pkNext = pNode;
+        EffectSettingCollection_Instance = apSetting;
+    } else {
+        EffectSettingCollection_Instance = apSetting;
+    }
+}
+}   // namespace ns_EffectSettingCollection_AddEffect
+
+// @f4 0x1400729f0
+namespace ns_EffectSettingCollection_RemoveEffect {
+// src: PC_PDB_2019 0x1400729f0
+class EffectSetting;extern BSSimpleList<EffectSetting*>EffectSettingCollection_Instance;
+extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;void BSSimpleList_EffectSetting_RemoveAll(BSSimpleList<EffectSetting*>*,bool,bool);
+class EffectSettingCollection:public BSSimpleList<EffectSetting*>{public:static void RemoveEffect(EffectSetting*);};
+void EffectSettingCollection::RemoveEffect(EffectSetting*apSetting){if(apSetting){BSSimpleList<EffectSetting*>*next=EffectSettingCollection_Instance.m_pkNext;if(next||EffectSettingCollection_Instance.m_item){BSSimpleList<EffectSetting*>*current=&EffectSettingCollection_Instance;BSSimpleList<EffectSetting*>*previous=current;while(current){if(current->m_item==apSetting)break;previous=current;current=current->m_pkNext;}if(current){if(current==&EffectSettingCollection_Instance){if(next){EffectSettingCollection_Instance.m_pkNext=next->m_pkNext;EffectSettingCollection_Instance.m_item=next->m_item;next->m_pkNext=0;BSSimpleList_EffectSetting_RemoveAll(next,false,false);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(next,false);}else EffectSettingCollection_Instance.m_item=0;}else{previous->m_pkNext=current->m_pkNext;current->m_pkNext=0;BSSimpleList_EffectSetting_RemoveAll(current,false,false);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(current,false);}}}
+}}
+}   // namespace ns_EffectSettingCollection_RemoveEffect
+
+// @f4 0x140072b20
+namespace ns_EffectSettingCollection_ClearKnownEffects {
+// A node of a global singly linked list: the element pointer, then the next node.
+struct ListNode {
+    void* item;
+    ListNode* next;
+};
+
+extern ListNode EffectSettingCollection_Instance;
+
+void TESForm_SetKnownFlag(void* item, int32_t mode);
+
+void EffectSettingCollection_ClearKnownEffects(void)
+{
+    ListNode* node = &EffectSettingCollection_Instance;
+    do {
+        if (node->item == 0) {
+            break;
+        }
+        TESForm_SetKnownFlag(node->item, 0);
+        node = node->next;
+    } while (node != 0);
+}
+}   // namespace ns_EffectSettingCollection_ClearKnownEffects
+
+// @f4 0x140072b60
+namespace ns_EffectSettingCollection_Reset {
+extern uint8_t EffectSettingCollection_Instance;
+void* EffectSettingCollection_ClearData(void*);
+
+void* EffectSettingCollection_Reset(void) {
+    return EffectSettingCollection_ClearData(&EffectSettingCollection_Instance);
+}
+}   // namespace ns_EffectSettingCollection_Reset
+
+// @f4 0x140072b80
+namespace ns_EffectSettingCollection_InitItems {
+class RegisteredObject {
+public:
+    virtual ~RegisteredObject();
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual void ReservedSlot10() = 0;
+    virtual void ReservedSlot11() = 0;
+    virtual void ReservedSlot12() = 0;
+    virtual void ReservedSlot13() = 0;
+    virtual void ReservedSlot14() = 0;
+    virtual void ReservedSlot15() = 0;
+    virtual void ReservedSlot16() = 0;
+    virtual void ReservedSlot17() = 0;
+    virtual void ReservedSlot18() = 0;
+    virtual void ReservedSlot19() = 0;
+    virtual void ReservedSlot20() = 0;
+    virtual void ReservedSlot21() = 0;
+    virtual void Process() = 0;
+};
+struct RegisteredObjectNode {
+    RegisteredObject* object;
+    RegisteredObjectNode* next;
+};
+extern RegisteredObjectNode EffectSettingCollection_Instance;
+
+// src: reasoned name; visits the registered objects until the end of the list or an empty entry.
+void ProcessRegisteredObjects()
+{
+    RegisteredObjectNode* node = &EffectSettingCollection_Instance;
+    do {
+        if (!node->object)
+            break;
+        node->object->Process();
+        node = node->next;
+    } while (node);
+}
+}   // namespace ns_EffectSettingCollection_InitItems
+
+// @f4 0x140072bc0
+namespace ns_EffectSettingCollection_CreateDefaultEffects {
+// src: STRING (mangled symbol "?Allocate@MemoryManager@@QEAAPEAX_KI_N@Z")
+struct MemoryManager {
+    void *Allocate(uint64_t size, unsigned int alignment, bool inPlace);
+};
+
+// src: reasoned name (the form the effect strings describe)
+struct Effect;
+
+typedef void (*EffectInitFn)(Effect *self, uint32_t formId, bool flag);
+typedef void (*EffectSetEditorIdFn)(Effect *self, const char *editorId);
+
+struct Effect {
+    void **vtbl;               // 0x00
+    uint8_t unk08[0x68];
+    int32_t unk70;             // 0x70
+    int32_t unk74;             // 0x74
+    uint8_t unk78[0x8];
+    void *unk80;               // 0x80
+    void *unk88;               // 0x88
+    uint8_t unk90[0x3c];
+    int32_t unkCC;             // 0xcc
+    uint8_t unkD0[0x8];
+    void *unkD8;               // 0xd8
+    uint8_t unkE0[0x10];
+    int64_t unkF0;             // 0xf0
+    void *unkF8;               // 0xf8
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void *BSTSingletonSDMBase_pinstanceS_17;
+extern void *pUsageMonitorEffectSetting;
+extern const char string_23[];   // "UMON"
+extern const char string_22[];   // "Usage Monitor Effect"
+
+void *TESForm_GetFormByNumericID(uint32_t formId);
+void MemoryManager_UpdateInitState(void *lock, void *state);
+void *EffectSetting_ctor(void *object);
+void EffectSetting_SetEffectName(Effect *effect, const char *name);
+void EffectSetting_SetEffectArchetype(Effect *effect, int32_t value);
+void TESDataHandler_AddFormToDataHandler(void *manager, Effect *effect);
+
+// Builds the "Usage Monitor Effect" form (editor id "UMON", form id 0x14b)
+// and publishes it through the global effect pointer.
+void EffectSettingCollection_CreateDefaultEffects(void)
+{
+    if (TESForm_GetFormByNumericID(0x14b) != 0) {
+        pUsageMonitorEffectSetting = 0;
+        return;
+    }
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void *storage = MemoryManager_Instance_cbuffer.Allocate(0x1b0, 0, false);
+    Effect *effect;
+    if (storage != 0)
+        effect = (Effect *)EffectSetting_ctor(storage);
+    else
+        effect = 0;
+    ((EffectInitFn)effect->vtbl[0x41])(effect, 0x14b, true);
+    ((EffectSetEditorIdFn)effect->vtbl[0x3b])(effect, string_23);
+    effect->unk70 = 2;
+    EffectSetting_SetEffectName(effect, string_22);
+    effect->unk74 = 0;
+    effect->unkD8 = 0;
+    effect->unkF8 = 0;
+    effect->unkCC = 0;
+    effect->unk80 = 0;
+    effect->unk88 = 0;
+    EffectSetting_SetEffectArchetype(effect, 1);
+    effect->unkF0 = 1;
+    TESDataHandler_AddFormToDataHandler(BSTSingletonSDMBase_pinstanceS_17, effect);
+    pUsageMonitorEffectSetting = effect;
+}
+}   // namespace ns_EffectSettingCollection_CreateDefaultEffects
+
+// @f4 0x140072ce0
+namespace ns_EffectSettingCollection_GetUsageMonitorEffectSetting {
+class EffectSetting;
+extern EffectSetting* pUsageMonitorEffectSetting;
+
+// src: reasoned name; returns the shared effect-setting reference.
+EffectSetting* GetSharedEffectSetting()
+{
+    return pUsageMonitorEffectSetting;
+}
+}   // namespace ns_EffectSettingCollection_GetUsageMonitorEffectSetting
+
+// @f4 0x140072cf0
+namespace ns_EffectSettingCollection_ctor {
+// src: reasoned name; clears two adjacent eight-byte values.
+void* ClearValuePairStorage(void* storage)
+{
+    return memset(storage, 0, 2 * sizeof(uint64_t));
+}
+}   // namespace ns_EffectSettingCollection_ctor
+
+// @f4 0x140072d10
+namespace ns_EffectSettingCollection_dtor {
+struct EffectCollection;
+extern void EffectSettingCollection_ClearData(EffectCollection* collection);
+extern void BSSimpleList_EffectSetting_dtor(EffectCollection* collection);
+
+// src: reasoned name; performs both stages of collection cleanup.
+void CleanupEffectCollection(EffectCollection* collection)
+{
+    EffectSettingCollection_ClearData(collection);
+    BSSimpleList_EffectSetting_dtor(collection);
+}
+}   // namespace ns_EffectSettingCollection_dtor
+
+// @f4 0x140072eb0
+namespace ns_lambda_902cedc1_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_902cedc1_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_902cedc1_operator_call
+
+// @f4 0x140072f30
+namespace ns_lambda_9d2ea231_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_9d2ea231_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_9d2ea231_operator_call
+
+// @f4 0x140072fc0
+namespace ns_lambda_88dd039d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_88dd039d_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_88dd039d_operator_call
+
+// @f4 0x140072fe0
+namespace ns_lambda_88dd039d_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_88dd039d_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_88dd039d_helper_func_cdecl
+
+// @f4 0x140073010
+namespace ns_lambda_949e8da3_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_949e8da3_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_949e8da3_operator_call
+
+// @f4 0x140073060
+namespace ns_lambda_949e8da3_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_949e8da3_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_949e8da3_helper_func_cdecl
+
+// @f4 0x140073100
+namespace ns_BSSimpleList_EffectSetting_Insert {
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" uint8_t MemoryManager_Instance_cbuffer[];
+extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
+extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool alignAligned);
+
+typedef int32_t (*CmpFn)(void* a, void* b);
+typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
+
+extern "C" void BSSimpleList_EffectSetting_AddHead(BSSimpleList<void*>* self, void* const* item, AllocFn alloc, void* userData);
+
+namespace sl_140073100 {
+
+struct ListNode : BSSimpleList<void*> {
+    __forceinline ListNode(void* item) {
+        m_item = item;
+        m_pkNext = 0;
+    }
+    __forceinline static void* operator new(size_t sz) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+    }
+};
+
+} // namespace sl_140073100
+
+extern "C" void BSSimpleList_EffectSetting_Insert(BSSimpleList<void*>* self, void* const item, CmpFn cmp, AllocFn alloc, void* userData) {
+    if (!item) {
+        return;
+    }
+    void* val = item;
+    bool inserted = false;
+    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* cur = self;
+    while (cur && !inserted) {
+        if (!cur->m_item) {
+            cur->m_item = val;
+            inserted = true;
+        } else if (cmp(val, cur->m_item) <= 0) {
+            if (!prev) {
+                BSSimpleList_EffectSetting_AddHead(self, &item, alloc, userData);
+            } else {
+                BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140073100::ListNode(val));
+                prev->m_pkNext = n;
+                n->m_pkNext = cur;
+            }
+            inserted = true;
+        } else if (!cur->m_pkNext) {
+            BSSimpleList<void*>* n = alloc ? alloc(val, userData) : static_cast<BSSimpleList<void*>*>(new sl_140073100::ListNode(val));
+            cur->m_pkNext = n;
+            inserted = true;
+        }
+        prev = cur;
+        cur = cur->m_pkNext;
+    }
+}
+}   // namespace ns_BSSimpleList_EffectSetting_Insert
+
+// @f4 0x1400732f0
+namespace ns_BSSimpleList_EffectSetting_Remove {
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
+
+// Singly linked list whose first node is stored inline in the list.
+struct ListNode
+{
+    void* item;
+    ListNode* next;
+};
+
+typedef void (*NodeDeleter)(ListNode* node, void* context);
+
+void BSSimpleList_EffectSetting_RemoveAll(ListNode* node, int flags);
+
+// Removes the first node holding *item; the removed node goes to deleter, or is freed when there is none.
+void BSSimpleList_EffectSetting_Remove(ListNode* list, void* const* item, NodeDeleter deleter, void* context)
+{
+    void* value = *item;
+    if (!value)
+        return;
+    ListNode* second = list->next;
+    if (!second && !list->item)
+        return;
+    ListNode* prev = list;
+    ListNode* node = list;
+    do {
+        if (node->item == value)
+            break;
+        prev = node;
+        node = node->next;
+    } while (node);
+    if (!node)
+        return;
+    if (node == list) {
+        if (second) {
+            list->next = second->next;
+            list->item = second->item;
+            second->next = 0;
+            if (deleter)
+                deleter(second, context);
+            else
+            {
+                BSSimpleList_EffectSetting_RemoveAll(second, 0);
+                if (MemoryManager_Instance_uiinitFence != 2)
+                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, second, false);
+            }
+        } else {
+            list->item = 0;
+        }
+    } else {
+        prev->next = node->next;
+        node->next = 0;
+        if (deleter)
+            deleter(node, context);
+        else
+        {
+            BSSimpleList_EffectSetting_RemoveAll(node, 0);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        }
+    }
+}
+}   // namespace ns_BSSimpleList_EffectSetting_Remove
+
+// @f4 0x1429a4150
+namespace ns_init_EffectSettingCollection_Instance {
+void atexit_EffectSettingCollection_Instance();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_EffectSettingCollection_Instance()
+{
+    return atexit_atonexit(atexit_EffectSettingCollection_Instance);
+}
+}   // namespace ns_init_EffectSettingCollection_Instance
+
+// @f4 0x1429a4160
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection
+
+// @f4 0x1429a4170
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2
+
+// @f4 0x142b530d0
+namespace ns_atexit_EffectSettingCollection_Instance {
+struct GlobalObject;
+extern GlobalObject EffectSettingCollection_Instance_address;
+void EffectSettingCollection_ClearData(GlobalObject* object);
+void EffectSettingCollection_Instance();
+int BSSimpleList_EffectSetting_dtor(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int atexit_EffectSettingCollection_Instance()
+{
+    EffectSettingCollection_ClearData(&EffectSettingCollection_Instance_address);
+    return BSSimpleList_EffectSetting_dtor(EffectSettingCollection_Instance);
+}
+}   // namespace ns_atexit_EffectSettingCollection_Instance
+
+// @f4 0x142b530f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection
+
+// @f4 0x142b53100
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EffectSettingCollection_2

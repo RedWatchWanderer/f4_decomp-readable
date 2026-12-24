@@ -1,0 +1,992 @@
+// Functions of bsaudio/BSSoundHandle in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "NiPoint3.h"
+
+// @f4 0x141ac8040
+namespace ns_BSSoundHandle_Play {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_Play(void* manager, int id);
+
+// src: reasoned; marks the handle state 1 and tells the manager (BSAudioManager_Play); false for an empty handle. Name unknown.
+bool BSSoundHandle_Play(Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        handle->state = 1;
+        BSAudioManager_Play(BSAudioManager_QInstance(), id);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_Play
+
+// @f4 0x141ac8080
+namespace ns_BSSoundHandle_PlayAfter {
+extern "C" void* BSAudioManager_QInstance(void* self);
+extern "C" void BSAudioManager_PlayAfter(void* self, uint32_t id, void* ptr);
+
+struct BSSoundHandle_PlayAfter_Struct {
+    uint32_t unk00;
+    uint8_t unk04;
+    uint8_t unk05;
+};
+
+extern "C" bool BSSoundHandle_PlayAfter(BSSoundHandle_PlayAfter_Struct* self, void* ptr)
+{
+    uint32_t id = self->unk00;
+    if (id != 0xFFFFFFFF) {
+        self->unk05 = 1;
+        void* obj = BSAudioManager_QInstance(self);
+        BSAudioManager_PlayAfter(obj, id, ptr);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_PlayAfter
+
+// @f4 0x141ac80d0
+namespace ns_BSSoundHandle_Pause {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_Pause(void* manager, int id);
+
+// src: reasoned; marks the handle state 3 and tells the manager (BSAudioManager_Pause); false for an empty handle. Name unknown.
+bool BSSoundHandle_Pause(Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        handle->state = 3;
+        BSAudioManager_Pause(BSAudioManager_QInstance(), id);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_Pause
+
+// @f4 0x141ac8110
+namespace ns_BSSoundHandle_Stop {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_Stop(void* manager, int id);
+
+// src: reasoned; marks the handle state 2 and tells the manager (BSAudioManager_Stop); false for an empty handle. Name unknown.
+bool BSSoundHandle_Stop(Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        handle->state = 2;
+        BSAudioManager_Stop(BSAudioManager_QInstance(), id);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_Stop
+
+// @f4 0x141ac8150
+namespace ns_BSSoundHandle_IsPlaying {
+struct Object;
+
+struct Object
+{
+	unsigned int u0;
+	unsigned char u4;
+	unsigned char u5;
+};
+
+unsigned __int64 BSAudioManager_QInstance();
+unsigned char BSAudioManager_IsPlaying(unsigned __int64, unsigned int);
+
+unsigned char BSSoundHandle_IsPlaying(Object* apThis)
+{
+	if (apThis->u0 != 0xffffffff)
+	{
+	if (apThis->u4)
+	{
+	return apThis->u5 == 1;
+	}
+	unsigned int v0 = apThis->u0;
+	unsigned __int64 r0 = BSAudioManager_QInstance();
+	return BSAudioManager_IsPlaying(r0, v0);
+
+	}
+	return 0;
+}
+}   // namespace ns_BSSoundHandle_IsPlaying
+
+// @f4 0x141ac81a0
+namespace ns_BSSoundHandle_IsPaused {
+struct HandleManager
+{
+    bool BSAudioManager_IsPaused(uint32_t id);
+};
+
+HandleManager* BSAudioManager_QInstance();
+
+struct ManagedHandle
+{
+    uint32_t id;
+    bool cached;
+    uint8_t state;
+
+    bool BSSoundHandle_IsPaused() const;
+};
+
+// True when the handle is valid and its state is 3: read from the cached copy when present, otherwise asked
+// of the manager.
+bool ManagedHandle::BSSoundHandle_IsPaused() const
+{
+    uint32_t handle = id;
+    if (handle != 0xFFFFFFFF)
+    {
+        if (cached)
+            return state == 3 ? true : false;
+        return BSAudioManager_QInstance()->BSAudioManager_IsPaused(handle);
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_IsPaused
+
+// @f4 0x141ac81f0
+namespace ns_BSSoundHandle_IsValid {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+bool BSAudioManager_IsValid(void* manager, int id);
+
+// src: reasoned; the manager value for the handle (BSAudioManager_IsValid), or false for an empty handle. Name unknown.
+bool BSSoundHandle_IsValid(const Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        return BSAudioManager_IsValid(BSAudioManager_QInstance(), id);
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_IsValid
+
+// @f4 0x141ac8220
+namespace ns_BSSoundHandle_GetSoundType {
+struct Object;
+
+struct Object
+{
+	unsigned int u0;
+};
+
+unsigned __int64 BSAudioManager_QInstance();
+unsigned int BSAudioManager_GetSoundType(unsigned __int64, unsigned int);
+
+unsigned int BSSoundHandle_GetSoundType(Object* apThis)
+{
+	unsigned int v0 = apThis->u0;
+	if (v0 != 0xffffffff)
+	{
+	unsigned __int64 r0 = BSAudioManager_QInstance();
+	unsigned __int64 v1 = r0;
+	return BSAudioManager_GetSoundType(r0, v0);
+
+	}
+	return 0;
+}
+}   // namespace ns_BSSoundHandle_GetSoundType
+
+// @f4 0x141ac8250
+namespace ns_BSSoundHandle_GetLoopType {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+unsigned int BSAudioManager_GetSoundType(void* manager, int id);
+
+// src: reasoned; the handle kind from the manager flags (0x800: 1, 0x1000: 2, 0x2000: 3, otherwise 0). Name unknown.
+int BSSoundHandle_GetLoopType(const Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        switch (BSAudioManager_GetSoundType(BSAudioManager_QInstance(), id) & 0x3800) {
+        case 0x800:
+            return 1;
+        case 0x1000:
+            return 2;
+        case 0x2000:
+            return 3;
+        }
+    }
+    return 0;
+}
+}   // namespace ns_BSSoundHandle_GetLoopType
+
+// @f4 0x141ac82c0
+namespace ns_BSSoundHandle_IsEnvelopeLoop {
+struct Handle
+{
+    uint32_t id;
+};
+
+void* BSAudioManager_QInstance();
+uint32_t BSAudioManager_GetSoundType(void* mgr, uint32_t id);
+
+bool BSSoundHandle_IsEnvelopeLoop(Handle* handle)
+{
+    uint32_t id = handle->id;
+    if (id != 0xffffffff)
+    {
+        uint32_t kind = BSAudioManager_GetSoundType(BSAudioManager_QInstance(), id) & 0x3800;
+        if (kind == 0x1000 || kind == 0x2000)
+            return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_IsEnvelopeLoop
+
+// @f4 0x141ac8310
+namespace ns_BSSoundHandle_SetSoundCategory {
+extern "C" void* BSAudioManager_QInstance(void* self);
+extern "C" void BSAudioManager_SetSoundCategory(void* a, uint32_t b, void* c, uint16_t d);
+
+extern "C" void BSSoundHandle_SetSoundCategory(void* self, void* arg2, uint16_t arg3)
+{
+    uint32_t id = *reinterpret_cast<uint32_t*>(self);
+    if (id == 0xFFFFFFFFU || arg2 == nullptr) {
+        return;
+    }
+    void* p = BSAudioManager_QInstance(self);
+    BSAudioManager_SetSoundCategory(p, id, arg2, arg3);
+}
+}   // namespace ns_BSSoundHandle_SetSoundCategory
+
+// @f4 0x141ac8360
+namespace ns_BSSoundHandle_SetOutputModel {
+// src: PDB 1.10.155
+struct BSSoundHandle
+{
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned __int8 eState;
+};
+
+struct BSISoundOutputModel;
+struct BSAudioManager;
+
+// src: PDB 1.10.155  BSAudioManager::QInstance
+extern BSAudioManager* BSAudioManager_QInstance(void);
+// src: PDB 1.10.155  BSAudioManager::SetSoundOutputModel
+extern void BSAudioManager_SetSoundOutputModel(BSAudioManager* instance, unsigned int soundID, const BSISoundOutputModel* model);
+
+void BSSoundHandle_SetOutputModel(BSSoundHandle* handle, const BSISoundOutputModel* apOutputModel) // src: PDB 1.10.155 BSSoundHandle::SetOutputModel
+{
+    unsigned int iSoundID = handle->iSoundID;
+    if (iSoundID != -1 && apOutputModel != nullptr)
+    {
+        BSAudioManager* manager = BSAudioManager_QInstance();
+        BSAudioManager_SetSoundOutputModel(manager, iSoundID, apOutputModel);
+    }
+}
+}   // namespace ns_BSSoundHandle_SetOutputModel
+
+// @f4 0x141ac83a0
+namespace ns_BSSoundHandle_SetEffectChain {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_SetEffectChain(void* manager, int id, void* value);
+
+// src: reasoned; passes the value to the manager for the handle (BSAudioManager_SetEffectChain). Name unknown.
+void BSSoundHandle_SetEffectChain(const Handle* handle, void* value)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_SetEffectChain(BSAudioManager_QInstance(), id, value);
+    }
+}
+}   // namespace ns_BSSoundHandle_SetEffectChain
+
+// @f4 0x141ac83e0
+namespace ns_BSSoundHandle_SetReverbIndex {
+void* BSAudioManager_QInstance();
+void BSAudioManager_SetReverbIndex(void* manager, uint32_t id, bool enable);
+
+// Passes the handle's id and the flag to the manager from BSAudioManager_QInstance, unless the id is invalid (-1).
+void BSSoundHandle_SetReverbIndex(const uint32_t* handle, bool enable)
+{
+    uint32_t id = *handle;
+    if (id != 0xffffffff)
+        BSAudioManager_SetReverbIndex(BSAudioManager_QInstance(), id, enable);
+}
+}   // namespace ns_BSSoundHandle_SetReverbIndex
+
+// @f4 0x141ac8420
+namespace ns_BSSoundHandle_GetVolume {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+float BSAudioManager_GetVolume(void* manager, int id);
+
+// src: reasoned; the manager value for the handle (BSAudioManager_GetVolume), or 0.0f for an empty handle. Name unknown.
+float BSSoundHandle_GetVolume(const Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        return BSAudioManager_GetVolume(BSAudioManager_QInstance(), id);
+    }
+    return 0.0f;
+}
+}   // namespace ns_BSSoundHandle_GetVolume
+
+// @f4 0x141ac8450
+namespace ns_BSSoundHandle_SetVolume {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_SetVolume(void* manager, int id, float value);
+
+// src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetVolume); false for an empty handle. Name unknown.
+bool BSSoundHandle_SetVolume(const Handle* handle, float value)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_SetVolume(BSAudioManager_QInstance(), id, value);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_SetVolume
+
+// @f4 0x141ac84a0
+namespace ns_BSSoundHandle_FadeVolume {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_FadeVolume(void* manager, int id, float value, unsigned short a, unsigned short b, unsigned short c);
+
+// src: reasoned; passes the value and three 16-bit parameters to the manager for the handle (BSAudioManager_FadeVolume). Name unknown.
+bool BSSoundHandle_FadeVolume(const Handle* handle, float value, unsigned short a, unsigned short b, unsigned short c)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_FadeVolume(BSAudioManager_QInstance(), id, value, a, b, c);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_FadeVolume
+
+// @f4 0x141ac8510
+namespace ns_BSSoundHandle_SetFrequency {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_SetFrequency(void* manager, int id, float value);
+
+// src: reasoned; passes the float value to the manager for the handle (BSAudioManager_SetFrequency); false for an empty handle. Name unknown.
+bool BSSoundHandle_SetFrequency(const Handle* handle, float value)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_SetFrequency(BSAudioManager_QInstance(), id, value);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_SetFrequency
+
+// @f4 0x141ac8560
+namespace ns_BSSoundHandle_SetFrequencyVariance {
+void* BSAudioManager_QInstance();
+void BSAudioManager_SetFrequencyVariance(void* manager, uint32_t id, bool flag);
+
+bool BSSoundHandle_SetFrequencyVariance(const uint32_t* handle, bool flag)
+{
+    uint32_t id = *handle;
+    if (id != 0xffffffff)
+    {
+        BSAudioManager_SetFrequencyVariance(BSAudioManager_QInstance(), id, flag);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_SetFrequencyVariance
+
+// @f4 0x141ac85b0
+namespace ns_BSSoundHandle_SetStaticAttenuation {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_SetStaticAttenuation(void* manager, int id, unsigned short value);
+
+// src: reasoned; passes the 16-bit value to the manager for the handle (BSAudioManager_SetStaticAttenuation); false for an empty handle. Name unknown.
+bool BSSoundHandle_SetStaticAttenuation(const Handle* handle, unsigned short value)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_SetStaticAttenuation(BSAudioManager_QInstance(), id, value);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_SetStaticAttenuation
+
+// @f4 0x141ac8600
+namespace ns_BSSoundHandle_GetDuration {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+unsigned int BSAudioManager_GetDuration(void* manager, int id);
+
+// src: reasoned; the manager value for the handle (BSAudioManager_GetDuration), or 0 for an empty handle. Name unknown.
+unsigned int BSSoundHandle_GetDuration(const Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        return BSAudioManager_GetDuration(BSAudioManager_QInstance(), id);
+    }
+    return 0;
+}
+}   // namespace ns_BSSoundHandle_GetDuration
+
+// @f4 0x141ac8630
+namespace ns_BSSoundHandle_IsReady {
+struct BSSoundHandle  // src: PDB 1.10.155
+{
+    unsigned int iSoundID;      // 0x0
+    bool bAssumeSuccess;        // 0x4
+    unsigned char eState;       // 0x5
+
+    bool IsReady() const;       // src: PC_PDB_2019 0x141ac8630
+};
+
+struct BSAudioManager  // src: PDB 1.10.155
+{
+    char pad00[0x20c];
+    unsigned int uiStateFlags;  // 0x20c
+
+    bool IsGlobalSoundReady() const  // src: reasoned
+    {
+        return ((uiStateFlags >> 5) & 1) != 0;
+    }
+};
+
+extern "C" {
+BSAudioManager* BSAudioManager_QInstance();
+unsigned __int64 BSAudioManager_GetDuration(BSAudioManager* manager, unsigned int soundID);
+}
+
+bool BSSoundHandle::IsReady() const  // src: PC_PDB_2019 0x141ac8630
+{
+    unsigned int soundID = iSoundID;
+    return (soundID != 0xffffffff && BSAudioManager_GetDuration(BSAudioManager_QInstance(), soundID) != 0)
+        || BSAudioManager_QInstance()->IsGlobalSoundReady();
+}
+}   // namespace ns_BSSoundHandle_IsReady
+
+// @f4 0x141ac8680
+namespace ns_BSSoundHandle_SetPosition {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_SetPosition(void* manager, int id, void* value);
+
+// src: reasoned; passes the pointer value to the manager for the handle (BSAudioManager_SetPosition); false for an empty handle. Name unknown.
+bool BSSoundHandle_SetPosition(const Handle* handle, void* value)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_SetPosition(BSAudioManager_QInstance(), id, value);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_SetPosition
+
+// @f4 0x141ac86d0
+namespace ns_BSSoundHandle_SetBeamEnd {
+// HandleHolder::TryRegister: a handle holder registers a valid handle with the manager.
+// src: reasoned name (handle validity check followed by manager registration)
+extern "C" void* BSAudioManager_QInstance();
+extern "C" void BSAudioManager_SetBeamEnd(void* manager, int handle, void* data);
+
+struct HandleHolder {
+    int handle;
+
+    bool TryRegister(void* data);
+};
+
+bool HandleHolder::TryRegister(void* data)
+{
+    int handle = this->handle;
+    if (handle != -1) {
+        void* manager = BSAudioManager_QInstance();
+        BSAudioManager_SetBeamEnd(manager, handle, data);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_SetBeamEnd
+
+// @f4 0x141ac8720
+namespace ns_BSSoundHandle_SetObjectToFollow {
+struct Manager;
+
+typedef void (*PrepareCallback)(void* data);
+
+extern PrepareCallback BSSoundHandle_pfnAddMovingSoundCallback;
+
+Manager* BSAudioManager_QInstance();
+void BSAudioManager_SetObjectToFollow(Manager* manager, int32_t id, void* data);
+
+struct Handle
+{
+    int32_t id;
+
+    void BSSoundHandle_SetObjectToFollow(void* data);
+};
+
+// For a valid id and data: runs the optional prepare callback, then hands the data to the manager under this id.
+void Handle::BSSoundHandle_SetObjectToFollow(void* data)
+{
+    if (id != -1 && data) {
+        if (BSSoundHandle_pfnAddMovingSoundCallback)
+            BSSoundHandle_pfnAddMovingSoundCallback(data);
+        BSAudioManager_SetObjectToFollow(BSAudioManager_QInstance(), id, data);
+    }
+}
+}   // namespace ns_BSSoundHandle_SetObjectToFollow
+
+// @f4 0x141ac8770
+namespace ns_BSSoundHandle_ClearFollowedObject {
+struct Manager{void BSAudioManager_ClearFollowedObject(unsigned);};Manager* BSAudioManager_QInstance();struct Handle{unsigned id;void BSSoundHandle_ClearFollowedObject();};void Handle::BSSoundHandle_ClearFollowedObject(){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_ClearFollowedObject(id);}
+}   // namespace ns_BSSoundHandle_ClearFollowedObject
+
+// @f4 0x141ac87a0
+namespace ns_BSSoundHandle_Seek {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_Seek(void* manager, int id, void* value);
+
+// src: reasoned; passes the value to the manager for the handle (BSAudioManager_Seek). Name unknown.
+void BSSoundHandle_Seek(const Handle* handle, void* value)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_Seek(BSAudioManager_QInstance(), id, value);
+    }
+}
+}   // namespace ns_BSSoundHandle_Seek
+
+// @f4 0x141ac87e0
+namespace ns_BSSoundHandle_GetPlaybackPosition {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+unsigned int BSAudioManager_GetPlaybackPosition(void* manager, int id);
+
+// src: reasoned; the manager value for the handle (BSAudioManager_GetPlaybackPosition), or 0 for an empty handle. Name unknown.
+unsigned int BSSoundHandle_GetPlaybackPosition(const Handle* handle)
+{
+    int id = handle->id;
+    if (id != -1) {
+        return BSAudioManager_GetPlaybackPosition(BSAudioManager_QInstance(), id);
+    }
+    return 0;
+}
+}   // namespace ns_BSSoundHandle_GetPlaybackPosition
+
+// @f4 0x141ac8810
+namespace ns_BSSoundHandle_SetFollowsListener {
+struct Manager
+{
+    void BSAudioManager_SetAtListener(uint32_t id, bool flag);
+};
+
+Manager* BSAudioManager_QInstance();
+
+struct Handle
+{
+    uint32_t id;
+
+    void BSSoundHandle_SetFollowsListener(bool flag);
+};
+
+
+void Handle::BSSoundHandle_SetFollowsListener(bool flag)
+{
+    if (id != 0xffffffff)
+        BSAudioManager_QInstance()->BSAudioManager_SetAtListener(id, flag);
+}
+}   // namespace ns_BSSoundHandle_SetFollowsListener
+
+// @f4 0x141ac8850
+namespace ns_BSSoundHandle_SetCompletionCallback {
+typedef void (*NotifyFunction)(void* context, uint32_t state);
+
+// The manager that holds the registered callbacks.
+struct CallbackManager {
+    enum { Deferring = 1 };
+
+    void BSAudioManager_SetCompletionCallback(uint32_t id, NotifyFunction function, void* context);
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    uint64_t unkC0;
+    uint64_t unkC8;
+    uint64_t unkD0;
+    uint64_t unkD8;
+    uint64_t unkE0;
+    uint64_t unkE8;
+    uint64_t unkF0;
+    uint64_t unkF8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1A0;
+    uint64_t unk1A8;
+    uint64_t unk1B0;
+    uint64_t unk1B8;
+    uint64_t unk1C0;
+    uint64_t unk1C8;
+    uint64_t unk1D0;
+    uint64_t unk1D8;
+    uint64_t unk1E0;
+    uint64_t unk1E8;
+    uint64_t unk1F0;
+    uint64_t unk1F8;
+    uint64_t unk200;
+    uint32_t unk208;
+    uint8_t flags;
+};
+
+CallbackManager* BSAudioManager_QInstance();
+
+// The number of something that callbacks can be attached to; -1 means none.
+struct CallbackTarget {
+    void BSSoundHandle_SetCompletionCallback(NotifyFunction function, void* context) const;
+
+    uint32_t id;
+};
+
+// Calls the function at once unless the manager is deferring, then registers it for the target when there is one.
+void CallbackTarget::BSSoundHandle_SetCompletionCallback(NotifyFunction function, void* context) const
+{
+    if (!(BSAudioManager_QInstance()->flags & CallbackManager::Deferring) && function) {
+        function(context, 0);
+    }
+    uint32_t target = id;
+    if (target != 0xFFFFFFFF) {
+        BSAudioManager_QInstance()->BSAudioManager_SetCompletionCallback(target, function, context);
+    }
+}
+}   // namespace ns_BSSoundHandle_SetCompletionCallback
+
+// @f4 0x141ac88c0
+namespace ns_BSSoundHandle_Release {
+struct Object;
+
+struct Object
+{
+	unsigned int u0;
+};
+
+unsigned __int64 BSAudioManager_QInstance();
+unsigned __int64 BSAudioManager_Release(unsigned __int64, unsigned int, unsigned int);
+
+unsigned char BSSoundHandle_Release(Object* apThis, unsigned char auiArg1)
+{
+	unsigned int v0 = apThis->u0;
+	if (v0 != 0xffffffff)
+	{
+	unsigned __int64 r0 = BSAudioManager_QInstance();
+	unsigned __int64 r1 = BSAudioManager_Release(r0, v0, (unsigned char)((unsigned char)auiArg1));
+	unsigned __int64 v1 = r1;
+	apThis->u0 = 0xffffffff;
+	return 1;
+	}
+	return 0;
+}
+}   // namespace ns_BSSoundHandle_Release
+
+// @f4 0x141ac8920
+namespace ns_BSSoundHandle_NonForwardingRelease {
+struct Object;
+
+struct Object
+{
+	unsigned int u0;
+};
+
+unsigned __int64 BSAudioManager_QInstance();
+unsigned __int64 BSAudioManager_NonForwardingRelease(unsigned __int64, unsigned int, unsigned int);
+
+unsigned char BSSoundHandle_NonForwardingRelease(Object* apThis, unsigned char auiArg1)
+{
+	unsigned int v0 = apThis->u0;
+	if (v0 != 0xffffffff)
+	{
+	unsigned __int64 r0 = BSAudioManager_QInstance();
+	unsigned __int64 r1 = BSAudioManager_NonForwardingRelease(r0, v0, (unsigned char)((unsigned char)auiArg1));
+	unsigned __int64 v1 = r1;
+	apThis->u0 = 0xffffffff;
+	return 1;
+	}
+	return 0;
+}
+}   // namespace ns_BSSoundHandle_NonForwardingRelease
+
+// @f4 0x141ac8980
+namespace ns_BSSoundHandle_FadeTo {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_FadeTo(void* manager, int id, unsigned short a, unsigned short b, int extra);
+
+// src: reasoned; passes two 16-bit parameters (and 0) to the manager for the handle (BSAudioManager_FadeTo). Name unknown.
+bool BSSoundHandle_FadeTo(const Handle* handle, unsigned short a, unsigned short b)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_FadeTo(BSAudioManager_QInstance(), id, a, b, 0);
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSSoundHandle_FadeTo
+
+// @f4 0x141ac89f0
+namespace ns_BSSoundHandle_FadeInPlay {
+struct Object;
+
+struct Object
+{
+	unsigned int u0;
+	char pad04[0x1];
+	unsigned char u5;
+};
+
+unsigned __int64 BSAudioManager_QInstance();
+void BSAudioManager_Play(unsigned __int64, unsigned int);
+void BSAudioManager_FadeInPlay(unsigned __int64, unsigned int, unsigned int);
+
+unsigned char BSSoundHandle_FadeInPlay(Object* apThis, unsigned short auiArg1)
+{
+	unsigned int v0 = apThis->u0;
+	if (v0 != 0xffffffff)
+	{
+	apThis->u5 = 1;
+	unsigned __int64 r0 = BSAudioManager_QInstance();
+	unsigned __int64 v1 = r0;
+	if (!(unsigned short)((unsigned short)auiArg1))
+	{
+	BSAudioManager_Play(v1, v0);
+	return 1;
+	}
+	BSAudioManager_FadeInPlay(v1, v0, (unsigned short)((unsigned short)auiArg1));
+	return 1;
+	}
+	return 0;
+}
+}   // namespace ns_BSSoundHandle_FadeInPlay
+
+// @f4 0x141ac8a60
+namespace ns_BSSoundHandle_FadeOutAndRelease {
+// src: PC_PDB_2019 0x141ac8a60
+
+class BSAudioManager
+{
+public:
+	void FadeTo(
+		unsigned int auiID,
+		unsigned short ausTargetAttenuation,
+		unsigned short ausMilliseconds,
+		unsigned int auiFollowUpAction);
+};
+
+class BSSoundHandle
+{
+public:
+	bool FadeOutAndRelease(unsigned short ausMilliseconds);
+
+	unsigned int iSoundID;
+	bool bAssumeSuccess;
+	unsigned char eState;
+};
+
+BSAudioManager& BSAudioManager_QInstance();
+
+bool BSSoundHandle::FadeOutAndRelease(unsigned short ausMilliseconds)
+{
+	if (iSoundID != 0xffffffff)
+	{
+		BSAudioManager_QInstance().FadeTo(iSoundID, 0xfa0, ausMilliseconds, 0x18);
+		iSoundID = 0xffffffff;
+		return true;
+	}
+	return false;
+}
+}   // namespace ns_BSSoundHandle_FadeOutAndRelease
+
+// @f4 0x141ac8ae0
+namespace ns_BSSoundHandle_SetPriority {
+struct Manager{void BSAudioManager_SetPriority(unsigned,unsigned char);};Manager* BSAudioManager_QInstance();struct Handle{unsigned id;void BSSoundHandle_SetPriority(unsigned char);};void Handle::BSSoundHandle_SetPriority(unsigned char value){if(id!=0xffffffffu)BSAudioManager_QInstance()->BSAudioManager_SetPriority(id,value);}
+}   // namespace ns_BSSoundHandle_SetPriority
+
+// @f4 0x141ac8b20
+namespace ns_BSSoundHandle_CloneState {
+void* BSAudioManager_QInstance();  // the audio manager
+
+// src: reasoned; a sound handle (manager id, cached flag, state)
+struct Handle {
+    int id;              // 00
+    bool cached;         // 04
+    unsigned char state; // 05
+};
+
+void BSAudioManager_CloneSound(void* manager, unsigned int value, int id);
+
+// src: reasoned; passes the value to the manager for the handle (BSAudioManager_CloneSound, value first). Name unknown.
+void BSSoundHandle_CloneState(const Handle* handle, unsigned int value)
+{
+    int id = handle->id;
+    if (id != -1) {
+        BSAudioManager_CloneSound(BSAudioManager_QInstance(), value, id);
+    }
+}
+}   // namespace ns_BSSoundHandle_CloneState

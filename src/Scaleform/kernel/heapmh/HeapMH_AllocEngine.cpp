@@ -1,0 +1,696 @@
+// Functions of Scaleform/kernel/heapmh/HeapMH_AllocEngine in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+
+// @f4 0x14211f020
+namespace ns_Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_PageMH_void_bool {
+namespace Scaleform {
+namespace HeapMH {
+
+struct PageMH { char pad[0x20]; };
+
+struct MagicHeader
+{
+    uint16_t Magic;
+    uint16_t UseCount;
+};
+
+struct MagicHeadersInfo
+{
+    MagicHeader* pHeader1;
+    MagicHeader* pHeader2;
+    char pad[0x20];
+    PageMH* pPage;
+};
+
+class AllocBitSet2MH
+{
+public:
+    void Free(PageMH* page, void* ptr, MagicHeadersInfo* headers, uint64_t* oldSize);
+    char pad[0x208];
+};
+
+class AllocEngineMH
+{
+public:
+    void Free(PageMH* page, void* ptr, bool globalLocked);
+private:
+    void freePage(PageMH* page, bool globalLocked);
+
+    void* pSysAlloc;
+    void* pHeap;
+    uint64_t MinAlignSize;
+    AllocBitSet2MH Allocator;
+    char Pages[16];
+    uint64_t Footprint;
+    uint64_t UsedSpace;
+    uint64_t Limit;
+    void* pLimHandler;
+    uint64_t UseCount;
+};
+
+// src: PC_PDB_2019 0x14211f020
+void AllocEngineMH::Free(PageMH* page, void* ptr, bool globalLocked)
+{
+    MagicHeadersInfo headers;
+    uint64_t oldSize;
+    Allocator.Free(page, ptr, &headers, &oldSize);
+    UsedSpace -= oldSize;
+    unsigned int useCount = 0;
+    MagicHeader* h1 = headers.pHeader1;
+    if (h1)
+    {
+        h1->UseCount--;
+        useCount = h1->UseCount;
+    }
+    MagicHeader* h2 = headers.pHeader2;
+    if (h2)
+    {
+        h2->UseCount--;
+        useCount = h2->UseCount;
+    }
+    if (useCount == 0)
+        freePage(page, globalLocked);
+    UseCount--;
+}
+}
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_PageMH_void_bool
+
+// @f4 0x14211f0c0
+namespace ns_Scaleform_HeapMH_AllocEngineMH_Free_void_bool {
+extern "C" void* Scaleform_HeapMH_RootMH_ResolveAddress(void* self);
+extern "C" void Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_PageMH_void_bool(void* self, void* a, void* b, uint8_t c);
+extern "C" void Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_NodeMH_void_bool(void* self, void* a, void* b, uint8_t c);
+extern "C" void* Scaleform_RadixTree_FindGrEq_HeapMH_MemoryHeap(void* self, void* key);
+extern "C" void* Scaleform_HeapMH_GlobalRootMH;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
+
+extern "C" void Scaleform_HeapMH_AllocEngineMH_Free_void_bool(void* self, void* a, uint8_t b)
+{
+    void* found = Scaleform_HeapMH_RootMH_ResolveAddress(Scaleform_HeapMH_GlobalRootMH);
+    if (found != nullptr) {
+        Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_PageMH_void_bool(self, found, a, b);
+        return;
+    }
+    if (b != 0) {
+        void* global = Scaleform_HeapMH_GlobalRootMH;
+        EnterCriticalSection(reinterpret_cast<uint8_t*>(global) + 8);
+        void* v = Scaleform_RadixTree_FindGrEq_HeapMH_MemoryHeap(reinterpret_cast<uint8_t*>(Scaleform_HeapMH_GlobalRootMH) + 0x48, a);
+        Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_NodeMH_void_bool(self, v, a, 1);
+        LeaveCriticalSection(reinterpret_cast<uint8_t*>(global) + 8);
+        return;
+    }
+    void* v = Scaleform_RadixTree_FindGrEq_HeapMH_MemoryHeap(reinterpret_cast<uint8_t*>(Scaleform_HeapMH_GlobalRootMH) + 0x48, a);
+    Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_NodeMH_void_bool(self, v, a, 0);
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_Free_void_bool
+
+// @f4 0x14211f1a0
+namespace ns_Scaleform_HeapMH_AllocEngineMH_FreeAll {
+// Does nothing (an empty override or callback).
+void Scaleform_HeapMH_AllocEngineMH_FreeAll()
+{
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_FreeAll
+
+// @f4 0x14211f1b0
+namespace ns_Scaleform_HeapMH_NodeMH_GetAlign {
+struct Tagged {
+    uint64_t kind : 2;
+    uint64_t rest : 62;
+};
+
+struct Obj {
+    char pad[0x18];
+    Tagged tag;
+    uint64_t size;
+
+    uint64_t Scaleform_HeapMH_NodeMH_GetAlign();
+};
+
+uint64_t Obj::Scaleform_HeapMH_NodeMH_GetAlign()
+{
+    if (tag.kind < 3)
+        return 1ull << (tag.kind + 2);
+    return size;
+}
+}   // namespace ns_Scaleform_HeapMH_NodeMH_GetAlign
+
+// @f4 0x14211f1e0
+namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChild {
+unsigned __int64 Scaleform_HeapMH_TreeNodeAccessor_GetChild(const unsigned __int64* values, unsigned __int64 index)
+{
+    return values[index + 1];
+}
+}   // namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChild
+
+// @f4 0x14211f1f0
+namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr {
+struct Object
+{
+    uint64_t* Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index);
+
+    uint8_t unk00[0x8];
+    uint64_t items[1]; // 0x08
+};
+
+// The address of the item at the index.
+uint64_t* Object::Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr(uint64_t index)
+{
+    return &items[index];
+}
+}   // namespace ns_Scaleform_HeapMH_TreeNodeAccessor_GetChildPtr
+
+// @f4 0x14211f200
+namespace ns_Scaleform_HeapMH_NodeMH_GetNodeSize {
+extern "C" uint32_t Scaleform_HeapMH_NodeMH_GetNodeSize(uint64_t unk_rcx)
+{
+    uint32_t result = 0x28;
+    if (unk_rcx <= 0x10U)
+    {
+        result = 0x20;
+    }
+    return result;
+}
+}   // namespace ns_Scaleform_HeapMH_NodeMH_GetNodeSize
+
+// @f4 0x14211f220
+namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_NodeMH_Scaleform_HeapMH_PageInfoMH {
+// The cell this writes: three adjacent fields, each as wide as a pointer. Both ends are cleared and
+// the middle one takes the pointer that is handed in.
+struct Cell {
+    void* field_00;  // +0x00: cleared
+    void* field_08;  // +0x08: takes the pointer handed in
+    void* field_10;  // +0x10: cleared
+};
+
+// Clears both ends of the cell and puts the given pointer in its middle slot. The cell is the last
+// argument; the first argument is not looked at here.
+void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_NodeMH_Scaleform_HeapMH_PageInfoMH(void* context, void* value, Cell* cell)
+{
+    cell->field_00 = 0;
+    cell->field_10 = 0;
+
+    void*& slot = cell->field_08;
+    slot = value;
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_NodeMH_Scaleform_HeapMH_PageInfoMH
+
+// @f4 0x14211f230
+namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH {
+struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH_Record
+{
+    void* value;  // 0x00
+    void* second; // 0x08
+    void* third;  // 0x10
+};
+
+// Reasoned: fills a record with the value in its first slot (the owner is not used).
+struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH_Owner
+{
+    void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH(void* value, Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH_Record* record) const;
+};
+
+void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH_Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH(void* value, Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH_Record* record) const
+{
+    record->second = NULL;
+    record->third = NULL;
+    new (&record->value) void*(value);
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfo_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageInfoMH
+
+// @f4 0x14211f240
+namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_Scaleform_HeapMH_NodeMH_void_Scaleform_HeapMH_PageInfoMH {
+struct Range {
+    void*    unk00;
+    uint8_t* end;
+    uint64_t length;
+};
+
+struct Owner {
+    void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_Scaleform_HeapMH_NodeMH_void_Scaleform_HeapMH_PageInfoMH(uint8_t* end, uint8_t* begin, Range* range) const;
+};
+
+void Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_Scaleform_HeapMH_NodeMH_void_Scaleform_HeapMH_PageInfoMH(uint8_t* end, uint8_t* begin, Range* range) const
+{
+    memset(&range->unk00, 0, 8);
+    range->length = end - begin;
+    range->end = end;
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_Scaleform_HeapMH_NodeMH_void_Scaleform_HeapMH_PageInfoMH
+
+// @f4 0x14211f260
+namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_Scaleform_HeapMH_PageMH_void_Scaleform_HeapMH_PageInfoMH {
+struct Object;
+struct Arg3;
+
+struct Member18_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x18];
+	Member18_Object k18;
+};
+
+struct Arg3
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+	unsigned __int64 u10;
+};
+
+unsigned __int64 Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(void*);
+
+void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_Scaleform_HeapMH_PageMH_void_Scaleform_HeapMH_PageInfoMH(Object* apThis, unsigned __int64 auiArg1, void*, Arg3* apArg3)
+{
+	apArg3->u0 = 0;
+	apArg3->u8 = 0;
+	apArg3->u10 = 0;
+	unsigned __int64 r0 = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
+	unsigned __int64 v0 = r0;
+	apArg3->u0 = auiArg1;
+	apArg3->u10 = v0;
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_Scaleform_HeapMH_PageMH_void_Scaleform_HeapMH_PageInfoMH
+
+// @f4 0x14211f510
+namespace ns_Scaleform_HeapMH_AllocEngineMH_ReallocGeneral {
+struct Object;
+struct Entry;
+
+struct Object
+{
+    uint8_t unknown000[0x10];
+    uint64_t unknown010;
+};
+
+struct Entry
+{
+    uint8_t unknown000[0x18];
+    uint8_t unknown018[0x8];
+};
+
+void* Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_Scaleform_HeapMH_PageInfoMH_bool(Entry*, uint64_t, Object*, bool);  // Scaleform::HeapMH::AllocEngineMH::Alloc (src: PDB 1.10.155)
+void Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_PageMH_void_bool(Entry*, void*, void*, bool);  // Scaleform::HeapMH::AllocEngineMH::Free (src: PDB 1.10.155)
+uint64_t Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(uint8_t*, void*, void*);  // Scaleform::HeapMH::AllocBitSet2MH::GetUsableSize (src: PDB 1.10.155)
+void memcpy_2(void*, void*, uint64_t);
+
+void* Scaleform_HeapMH_AllocEngineMH_ReallocGeneral(Entry* entry, void* object, void* node, uint64_t value, Object* object2, bool flag)
+{
+    void* item;
+    uint64_t count;
+    uint64_t index;
+
+    item = Scaleform_HeapMH_AllocEngineMH_Alloc_u_int64_Scaleform_HeapMH_PageInfoMH_bool(entry, value, object2, flag);
+    if (item != NULL)
+    {
+        count = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(entry->unknown018, object, node);
+        index = object2->unknown010;
+        if (count < object2->unknown010)
+        {
+            index = count;
+        }
+        memcpy_2(item, node, index);
+        Scaleform_HeapMH_AllocEngineMH_Free_Scaleform_HeapMH_PageMH_void_bool(entry, object, node, flag);
+    }
+    return item;
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_ReallocGeneral
+
+// @f4 0x14211f650
+namespace ns_Scaleform_HeapMH_AllocEngineMH_ReallocInPage {
+namespace Scaleform {
+namespace HeapMH {
+
+struct NodeMH;
+
+struct PageMH
+{
+    void* pPrev;
+    void* pNext;
+    void* pHeap;
+    unsigned char* Start;
+};
+
+struct PageInfoMH_11f650
+{
+    PageMH* Page;
+    NodeMH* Node;
+    unsigned __int64 UsableSize;
+};
+
+struct MagicHeadersInfo_11f650
+{
+    unsigned __int64 field00;
+    unsigned __int64 field08;
+    unsigned __int64 field10;
+    unsigned __int64 field18;
+    unsigned __int64 field20;
+    unsigned __int64 field28;
+    PageMH* Page;
+};
+
+extern "C" void* Scaleform_HeapMH_AllocBitSet2MH_ReallocInPlace(void* allocator, PageMH* page, void* oldPtr, unsigned __int64 newSize, unsigned __int64* oldSize, MagicHeadersInfo_11f650* headers);
+
+class AllocEngineMH_11f650
+{
+public:
+    void* ReallocInPage(PageMH* page, void* oldPtr, unsigned __int64 newSize, PageInfoMH_11f650* newInfo, bool formal);
+
+    unsigned char pad00[0x18];
+    void* Allocator;
+    unsigned char pad220[0x218];
+    unsigned __int64 UsedSpace;
+};
+
+// src: PC_PDB_2019 0x14211f650
+void* AllocEngineMH_11f650::ReallocInPage(PageMH* page, void* oldPtr, unsigned __int64 newSize, PageInfoMH_11f650* newInfo, bool formal)
+{
+    void* result = 0;
+    if (newSize < 0x800)
+    {
+        MagicHeadersInfo_11f650 headers;
+        unsigned __int64 oldSize;
+        unsigned __int64 alignedSize = (newSize + 0xF) & ~0xFui64;
+        result = Scaleform_HeapMH_AllocBitSet2MH_ReallocInPlace(&Allocator, page, oldPtr, alignedSize, &oldSize, &headers);
+        void* savedResult = result;
+        if (result)
+        {
+            newInfo->UsableSize = alignedSize;
+            unsigned __int64 delta = alignedSize - oldSize;
+            newInfo->Page = headers.Page;
+            newInfo->Node = 0;
+            UsedSpace += delta;
+            result = savedResult;
+        }
+    }
+    return result;
+}
+
+}
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_ReallocInPage
+
+// @f4 0x14211f740
+namespace ns_Scaleform_RadixTree_Remove_Scaleform_HeapMH_NodeMH {
+struct Node {
+    Node* parent;
+    Node* left;
+    Node* right;
+};
+
+struct Tree {
+    Node* root;
+};
+
+extern "C" void Scaleform_RadixTree_Remove_Scaleform_HeapMH_NodeMH(Tree* self, Node* node)
+{
+    Node* r8 = node->right;
+    Node** r9 = &node->right;
+    if (r8 == nullptr) {
+        r8 = node->left;
+        r9 = &node->left;
+        if (r8 == nullptr) {
+            goto done;
+        }
+    }
+    for (;;) {
+        Node** rax = &r8->right;
+        Node* rcx = r8->right;
+        if (rcx == nullptr) {
+            rax = &r8->left;
+            rcx = r8->left;
+            if (rcx == nullptr) {
+                break;
+            }
+        }
+        r9 = rax;
+        r8 = rcx;
+    }
+    *r9 = nullptr;
+
+done:
+    Node* rcx = node->parent;
+    if (rcx != nullptr) {
+        if (node == self->root) {
+            self->root = r8;
+        } else {
+            uint64_t al = (rcx->left != node) ? 1 : 0;
+            *reinterpret_cast<Node**>(reinterpret_cast<uint8_t*>(rcx) + al * 8 + 8) = r8;
+        }
+        if (r8 != nullptr) {
+            r8->parent = rcx;
+            Node* rax = node->left;
+            if (rax != nullptr) {
+                r8->left = rax;
+                rax->parent = r8;
+            }
+            rax = node->right;
+            if (rax != nullptr) {
+                r8->right = rax;
+                rax->parent = r8;
+            }
+        }
+    }
+    node->right = nullptr;
+    node->left = nullptr;
+    node->parent = nullptr;
+}
+}   // namespace ns_Scaleform_RadixTree_Remove_Scaleform_HeapMH_NodeMH
+
+// @f4 0x14211f9a0
+namespace ns_Scaleform_HeapMH_AllocEngineMH_allocFromPage_u_int64_u_int64_Scaleform_HeapMH_PageInfoMH_bool {
+// The result of a table lookup: two counted handles and a payload.  src: reasoned name
+struct Lookup {
+    void* first;       // +0x00
+    void* second;      // +0x08
+    char pad10[0x20];  // +0x10
+    void* payload;     // +0x30
+};
+
+// The record handed back to the caller.  src: reasoned name
+struct Outcome {
+    void* value0;      // +0x00
+    void* value8;      // +0x08
+    uintptr_t size10;  // +0x10
+};
+
+struct Object;
+
+// Looks a size up in the object's table.  src: reasoned name
+extern "C" void* Scaleform_HeapMH_AllocBitSet2MH_Alloc(void* table, uintptr_t size, void* argument, Lookup* lookup);
+
+// Grows the object's table and reports whether to retry.  src: reasoned name
+extern "C" void Scaleform_HeapMH_AllocEngineMH_allocPageLocked(Object* self, bool* retry);
+extern "C" void Scaleform_HeapMH_AllocEngineMH_allocPageUnlocked(Object* self, bool* retry);
+
+// The allocator state that owns the block table.  src: reasoned name
+struct Object {
+    char pad00[0x18];     // +0x000
+    char table[1];        // +0x018
+    char pad19[0x21f];    // +0x019
+    uintptr_t total238;   // +0x238
+    char pad240[0x10];    // +0x240
+    uint64_t count250;    // +0x250
+};
+
+// Adds one to the 16-bit reference count at +2 of a handle.  src: reasoned name
+inline void AddHandleRef(void* handle)
+{
+    ++*(uint16_t*)((char*)handle + 2);
+}
+
+// Reserves a block of the given size, growing the table until it fits.
+// src: reasoned name
+void* ReserveBlock(Object* self, uintptr_t size, void* argument, Outcome* out, bool grow)
+{
+    Lookup lookup;
+    bool retry = false;
+    void* result;
+
+    do {
+        result = Scaleform_HeapMH_AllocBitSet2MH_Alloc(&self->table, size, argument, &lookup);
+        if (result != NULL)
+            break;
+
+        if (grow)
+            Scaleform_HeapMH_AllocEngineMH_allocPageLocked(self, &retry);
+        else
+            Scaleform_HeapMH_AllocEngineMH_allocPageUnlocked(self, &retry);
+    } while (retry);
+
+    if (result == NULL)
+        return NULL;
+
+    if (lookup.first != NULL)
+        AddHandleRef(lookup.first);
+    if (lookup.second != NULL)
+        AddHandleRef(lookup.second);
+
+    out->size10 = size;
+    out->value8 = NULL;
+    out->value0 = lookup.payload;
+
+    ++self->count250;
+    self->total238 += size;
+    return result;
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_allocFromPage_u_int64_u_int64_Scaleform_HeapMH_PageInfoMH_bool
+
+// @f4 0x14211fa80
+namespace ns_Scaleform_HeapMH_AllocEngineMH_allocFromPage_u_int64_Scaleform_HeapMH_PageInfoMH_bool {
+namespace Scaleform {
+namespace HeapMH {
+
+struct PageMH;
+struct NodeMH;
+
+struct PageInfoMH
+{
+    PageMH* Page;
+    NodeMH* Node;
+    uint64_t UsableSize;
+};
+
+struct MagicHeader
+{
+    uint16_t Magic;
+    uint16_t UseCount;
+};
+
+struct MagicHeadersInfo
+{
+    MagicHeader* pHeader1;
+    MagicHeader* pHeader2;
+    unsigned char pad10[0x20];
+    PageMH* pPage;
+};
+
+class AllocBitSet2MH
+{
+public:
+    void* Alloc(uint64_t size, MagicHeadersInfo* headers);
+};
+
+class AllocEngineMH
+{
+public:
+    void* allocFromPage(uint64_t size, PageInfoMH* info, bool globalLocked);
+
+private:
+    PageMH* allocPageLocked(bool* limHandlerOK);
+    PageMH* allocPageUnlocked(bool* limHandlerOK);
+
+    void* pSysAlloc;
+    void* pHeap;
+    uint64_t MinAlignSize;
+    AllocBitSet2MH Allocator;
+    unsigned char pad220[0x230];
+    uint64_t UseCount;
+    unsigned char pad258[0x348];
+};
+
+// src: PC_PDB_2019 0x14211fa80
+void* AllocEngineMH::allocFromPage(uint64_t size, PageInfoMH* info, bool globalLocked)
+{
+    bool limHandlerOK = false;
+    MagicHeadersInfo headers;
+    void* ptr;
+
+    while (true)
+    {
+        ptr = Allocator.Alloc(size, &headers);
+        if (ptr)
+            break;
+
+        if (globalLocked)
+            allocPageLocked(&limHandlerOK);
+        else
+            allocPageUnlocked(&limHandlerOK);
+
+        if (limHandlerOK)
+            continue;
+        return 0;
+    }
+
+    if (headers.pHeader1)
+        ++headers.pHeader1->UseCount;
+    if (headers.pHeader2)
+        ++headers.pHeader2->UseCount;
+
+    info->UsableSize = size;
+    info->Node = 0;
+    info->Page = headers.pPage;
+    ++UseCount;
+    *((uint64_t*)this + 0x47) += size;
+    return ptr;
+}
+
+}
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_allocFromPage_u_int64_Scaleform_HeapMH_PageInfoMH_bool
+
+// @f4 0x14211fd80
+namespace ns_Scaleform_HeapMH_AllocEngineMH_freePage {
+struct PageMH
+{
+    PageMH* pPrev;
+    PageMH* pNext;
+    uint8_t pad10[0x8];
+    unsigned char* m18;
+};
+
+struct RootMH
+{
+    uint8_t pad0[0x8];
+    unsigned char m8;
+};
+
+extern RootMH* Scaleform_HeapMH_GlobalRootMH;
+extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*) throw();
+extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*) throw();
+void Scaleform_HeapMH_RootMH_FreePage(void*, void*) throw();
+void Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(void*, void*) throw();
+
+struct AllocEngineMH
+{
+    uint8_t pad0[0x18];
+    unsigned char Allocator;
+    uint8_t pad19[0x217];
+    uint64_t Footprint;
+
+    void freePage(PageMH* page, bool globalLocked);
+};
+
+struct LockGuard
+{
+    void* lock;
+    LockGuard(void* l) throw() : lock(l) { EnterCriticalSection(lock); }
+    ~LockGuard() throw() { LeaveCriticalSection(lock); }
+};
+
+void AllocEngineMH::freePage(PageMH* page, bool globalLocked)
+{
+    if (globalLocked)
+    {
+        Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(&Allocator, page->m18);
+        page->pPrev->pNext = page->pNext;
+        page->pNext->pPrev = page->pPrev;
+        Scaleform_HeapMH_RootMH_FreePage(Scaleform_HeapMH_GlobalRootMH, page);
+    }
+    else
+    {
+        LockGuard guard(&Scaleform_HeapMH_GlobalRootMH->m8);
+        Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(&Allocator, page->m18);
+        page->pPrev->pNext = page->pNext;
+        page->pNext->pPrev = page->pPrev;
+        Scaleform_HeapMH_RootMH_FreePage(Scaleform_HeapMH_GlobalRootMH, page);
+    }
+    Footprint -= 0x1000;
+}
+}   // namespace ns_Scaleform_HeapMH_AllocEngineMH_freePage

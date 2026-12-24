@@ -1,0 +1,69 @@
+#include "f4_common.h"
+
+class AIProcess;
+class Actor;
+class ModelLoader;
+class TESObjectREFR;
+class TaskQueueInterface;
+class AIProcess {
+public:
+    bool QUpdateEditorDeadActorModel() const;
+    void Update3dModel(::Actor * apActor, bool abQueueUpdate);
+private:
+    void DoUpdate3dModel(::Actor *, unsigned short);
+public:
+    void ClearAll3DUpdateFlags();
+    unsigned short GetAll3DUpdateFlags() const;
+};
+class ModelLoader {
+public:
+    bool IsReferenceQueued(::TESObjectREFR const *) const;
+};
+class TaskQueueInterface {
+public:
+    void QueueActorUpdateModel(::Actor &, unsigned short);
+};
+
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_14;
+extern int64_t appMain_2;
+extern uint8_t * TaskQueueInterface_pInstance;
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+class MemoryContextScope {
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
+    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    uint32_t uiPrevious;
+};
+// src: PC_PDB_2019 0x140e3c9c0
+void AIProcess::Update3dModel(::Actor * apActor, bool abQueueUpdate)
+{
+    uint8_t *self = (uint8_t *)this;
+    uint8_t * a1 = (uint8_t *)apActor;
+    bool v2;
+    uint16_t v3;
+
+    v3 = ((::AIProcess *)(self))->GetAll3DUpdateFlags();
+    v2 = ((::AIProcess *)(self))->QUpdateEditorDeadActorModel();
+    if (!v2) {
+        if (*(int64_t *)(self + 0x10) == 0) {
+            return;
+        }
+        if (v3 == 0) {
+            return;
+        }
+    }
+    v2 = ((::ModelLoader *)(BSTSingletonSDMBase_pinstanceS_14))->IsReferenceQueued((::TESObjectREFR const *)((uint8_t *)a1));
+    if ((v2) && (*(char *)(appMain_2 + 0x1d0) == '\0')) {
+        return;
+    }
+    MemoryContextScope ctx0(0x65);
+    if (!(((!abQueueUpdate) || (v2 = ((::AIProcess *)(self))->QUpdateEditorDeadActorModel(), v2)) || ((v3 & 0xc) != 0))) {
+        ((::TaskQueueInterface *)(TaskQueueInterface_pInstance))->QueueActorUpdateModel(*(::Actor *)(a1), v3);
+        ((::AIProcess *)(self))->ClearAll3DUpdateFlags();
+    }
+    else {
+        ((::AIProcess *)(self))->DoUpdate3dModel((::Actor *)(a1), v3);
+    }
+    return;
+}

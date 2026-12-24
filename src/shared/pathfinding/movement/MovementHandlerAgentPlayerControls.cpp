@@ -1,0 +1,2028 @@
+// Functions of shared/pathfinding/movement/MovementHandlerAgentPlayerControls in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include "NiPoint3.h"
+#include <new>
+#include "BSTArray.h"
+#include <intrin.h>
+
+// @f4 0x1402845b0
+namespace ns_MovementHandlerAgentPlayerControls_UpdateLargeDelta {
+// Does nothing (an empty override or callback).
+void MovementHandlerAgentPlayerControls_UpdateLargeDelta()
+{
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_UpdateLargeDelta
+
+// @f4 0x1402845c0
+namespace ns_MovementHandlerAgentPlayerControls_SaveGame {
+struct VTable {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void (*unk20)(void*, uint32_t);
+};
+
+struct Obj {
+    uint8_t unk00[0x68];
+    uint32_t unk68;
+    uint8_t unk6c[0x8];
+    float unk74;
+};
+
+extern "C" void MovementHandlerAgentPlayerControls_SaveGame(Obj* self, VTable** obj)
+{
+    VTable* vtable = *obj;
+    vtable->unk20(obj, self->unk68);
+    VTable* vtable2 = *obj;
+    float value = self->unk74;
+    typedef void (*Func08)(void*, float);
+    Func08 func = reinterpret_cast<Func08>(vtable2->unk08);
+    func(obj, value);
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_SaveGame
+
+// @f4 0x140284600
+namespace ns_MovementHandlerAgentPlayerControls_LoadGame {
+class DispatchInterface_1b {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+class DispatchInterface_2f {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+class DispatchInterface_38 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual void ReservedSlot10() = 0;
+    virtual void ReservedSlot11() = 0;
+    virtual void ReservedSlot12() = 0;
+    virtual void ReservedSlot13() = 0;
+    virtual void ReservedSlot14() = 0;
+    virtual void ReservedSlot15() = 0;
+    virtual void ReservedSlot16() = 0;
+    virtual void ReservedSlot17() = 0;
+    virtual void ReservedSlot18() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+class DispatchInterface_55 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual void ReservedSlot10() = 0;
+    virtual void ReservedSlot11() = 0;
+    virtual void ReservedSlot12() = 0;
+    virtual void ReservedSlot13() = 0;
+    virtual void ReservedSlot14() = 0;
+    virtual void ReservedSlot15() = 0;
+    virtual void ReservedSlot16() = 0;
+    virtual void ReservedSlot17() = 0;
+    virtual void ReservedSlot18() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+class DispatchInterface_74 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual void ReservedSlot10() = 0;
+    virtual void ReservedSlot11() = 0;
+    virtual void ReservedSlot12() = 0;
+    virtual void ReservedSlot13() = 0;
+    virtual void ReservedSlot14() = 0;
+    virtual void ReservedSlot15() = 0;
+    virtual void ReservedSlot16() = 0;
+    virtual void ReservedSlot17() = 0;
+    virtual void ReservedSlot18() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+class DispatchInterface_8a {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+class DispatchInterface_6b {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual uint64_t Invoke(uint64_t) = 0;
+};
+
+uint64_t MovementHandlerAgentPlayerControls_LoadGame(uint64_t arg1, uint64_t arg2)
+{
+    uint8_t outputValue1;
+    uint32_t outputValue2;
+    reinterpret_cast<DispatchInterface_1b*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue2));
+    const uint32_t value301 = outputValue2;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x68) = value301;
+    reinterpret_cast<DispatchInterface_2f*>(arg2)->Invoke(arg1 + 0x74);
+    const uint64_t callResult561 = reinterpret_cast<DispatchInterface_38*>(arg2)->Invoke();
+    if (!(static_cast<uint32_t>(callResult561) >= 9)) {
+        *reinterpret_cast<uint32_t*>(arg1 + 0x74) = 0x3f800000;
+    }
+    outputValue1 = 0;
+    const uint64_t callResult851 = reinterpret_cast<DispatchInterface_55*>(arg2)->Invoke();
+    if (!(static_cast<uint32_t>(callResult851) >= 0x21)) {
+        const uint64_t value961 = *reinterpret_cast<const uint64_t*>(arg2);
+        reinterpret_cast<DispatchInterface_6b*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+    }
+    const uint64_t callResult1161 = reinterpret_cast<DispatchInterface_74*>(arg2)->Invoke();
+    if (static_cast<uint32_t>(callResult1161) >= 2) {
+        return callResult1161;
+    } else {
+        const uint64_t value1271 = *reinterpret_cast<const uint64_t*>(arg2);
+        const uint64_t callResult1381 = reinterpret_cast<DispatchInterface_8a*>(arg2)->Invoke(reinterpret_cast<uintptr_t>(&outputValue1));
+        return callResult1381;
+    }
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_LoadGame
+
+// @f4 0x1402846a0
+namespace ns_MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier {
+// Stores a float in the object's field at offset 0x54.
+void MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier(void* self, float value)
+{
+    *(float*)((uint8_t*)self + 0x54) = value;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_SetDampenAccelerationMultiplier
+
+// @f4 0x1402846b0
+namespace ns_MovementHandlerAgentPlayerControls_SetInputType {
+void BSReadWriteLock_LockForWrite(void* object);
+void BSReadWriteLock_UnlockWrite(void* object);
+
+// Takes the lock on construction and releases it on destruction.
+struct ScopedLock
+{
+    ScopedLock(void* lock) : held(lock)
+    {
+        BSReadWriteLock_LockForWrite(lock);
+    }
+
+    ~ScopedLock()
+    {
+        if (held != 0)
+            BSReadWriteLock_UnlockWrite(held);
+    }
+
+    void* held;
+};
+
+struct Owner
+{
+    char pad00[0x60];
+    void* unk60;        // 0x60 lock taken around the write
+    int unk68;          // 0x68 value written under the lock
+};
+
+// Stores a value under the object's lock.
+void MovementHandlerAgentPlayerControls_SetInputType(Owner* self, int value)
+{
+    ScopedLock lock((void*)&self->unk60);
+
+    self->unk68 = value;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_SetInputType
+
+// @f4 0x140284700
+namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed {
+// The object the outer record points to (virtual 0x28).
+class MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Target
+{
+public:
+    virtual void  Unk00();
+    virtual void  Unk01();
+    virtual void  Unk02();
+    virtual void  Unk03();
+    virtual void  Unk04();
+    virtual void* Get(); // 0x28
+};
+
+struct MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner;
+
+// Reasoned: a record whose part at 0x18 forwards to the target the record holds.
+struct MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Outer
+{
+    MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Target* target; // 0x00
+    uint8_t               unk08[0x10];
+};
+
+struct MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner
+{
+    void* MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed();
+};
+
+void* MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Inner::MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed()
+{
+    MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Outer* outer = reinterpret_cast<MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed_Outer*>(reinterpret_cast<char*>(this) - 0x18);
+    return outer->target->Get();
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementSpeed
+
+// @f4 0x140284720
+namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle {
+extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+// src: RTTI MovementHandlerAgentPlayerControls; reasoned movement-vector query.
+void QueryDefaultPlayerMovementVector(const void *component, NiPoint3 *result) {
+  void *controller = *reinterpret_cast<void *const *>(
+      static_cast<const uint8_t *>(component) - 0x18);
+  result->x = NiPoint3_ZERO_2;
+  result->y = NiPoint3_ZERO_y;
+  result->z = NiPoint3_ZERO_z;
+  typedef void (*Query)(void *, NiPoint3 *);
+  reinterpret_cast<Query>((*static_cast<void ***>(controller))[9])(controller,
+                                                                  result);
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredMovementAngle
+
+// @f4 0x140284760
+namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle {
+struct Arg1;
+
+struct Arg1
+{
+	float f0;
+	float f4;
+	float f8;
+};
+
+extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+
+void MovementHandlerAgentPlayerControls_GetDesiredAngle(void*, Arg1* apArg1)
+{
+	apArg1->f0 = NiPoint3_ZERO_2;
+	apArg1->f4 = NiPoint3_ZERO_y;
+	float v0 = NiPoint3_ZERO_z;
+	apArg1->f8 = v0;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_GetDesiredAngle
+
+// @f4 0x140284cb0
+namespace ns_MovementHandlerAgentPlayerControls_CheckIdleState {
+class IMovementIdleAnimation
+{
+public:
+    virtual ~IMovementIdleAnimation();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void ResetIdleState();      // 0x28
+    virtual bool IsIdlePlaying();       // 0x30
+    virtual bool TrySelectIdle();       // 0x38
+};
+
+class IMovementControllerRegisterInterface
+{
+public:
+    virtual ~IMovementControllerRegisterInterface();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual IMovementIdleAnimation* QueryInterface(const void* id);   // 0x18
+};
+
+extern const char IMovementSelectIdle_TypeString[];
+
+class MovementHandlerAgentPlayerControls
+{
+public:
+    bool CheckIdleState();
+
+    char pad00[0x50];
+    float NewIdleSelectionDelay;                                   // 0x50
+    float DisableLargeDeltaTimer;                                  // 0x54
+    IMovementControllerRegisterInterface* pRegisterInterface;      // 0x58
+    char pad60[0x8c - 0x60];
+    bool WaitingForAnimation;                                      // 0x8c
+    bool LargeDeltaAnimFailed;                                     // 0x8d
+};
+
+template <class T> inline T* QueryMovementInterface(IMovementControllerRegisterInterface* reg)
+{
+    return static_cast<T*>(reg->QueryInterface(IMovementSelectIdle_TypeString));
+}
+// src: PC_PDB_2019 0x140284cb0
+bool MovementHandlerAgentPlayerControls::CheckIdleState()
+{
+    bool result = false;
+    if (pRegisterInterface)
+    {
+        IMovementIdleAnimation* idle = QueryMovementInterface<IMovementIdleAnimation>(pRegisterInterface);
+        if (idle)
+        {
+            if (WaitingForAnimation && !idle->IsIdlePlaying())
+            {
+                WaitingForAnimation = false;
+                idle->ResetIdleState();
+                result = idle->TrySelectIdle();
+                if (!result)
+                {
+                    NewIdleSelectionDelay = 0.01f;
+                    LargeDeltaAnimFailed = true;
+                }
+            }
+            else
+            {
+                result = idle->TrySelectIdle();
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_CheckIdleState
+
+// @f4 0x140284d60
+namespace ns_MovementHandlerAgentPlayerControls_GetPipelineStageInterface {
+// Type tags for the two control schemes this handler recognises.
+extern uint64_t IMovementHandlerAgent_StageString;
+extern uint64_t IMovementTweenerAgent_StageString;
+
+struct ControlDescriptor {
+    uint64_t type;
+};
+
+struct MovementHandlerAgentPlayerControls {
+    uint8_t pad00[0x18];
+    uint8_t field18[0x18];
+    uint8_t field30[1];
+};
+
+// Returns the sub-controller matching the descriptor's type tag, or null.
+void* MovementHandlerAgentPlayerControls_GetPipelineStageInterface(MovementHandlerAgentPlayerControls* self, const ControlDescriptor* desc)
+{
+    uint64_t type = desc->type;
+    if (type == IMovementHandlerAgent_StageString) {
+        if (!self) return nullptr;
+        return &self->field18;
+    }
+    if (type == IMovementTweenerAgent_StageString) {
+        if (!self) return nullptr;
+        return &self->field30;
+    }
+    return nullptr;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_GetPipelineStageInterface
+
+// @f4 0x140284da0
+namespace ns_MovementHandlerAgentPlayerControls_GetTweenerAgentType {
+// An object with at least two virtual functions.
+struct VirtualOwner {
+    virtual void unk00();
+    virtual void unk08();
+};
+
+// MovementHandlerAgentPlayerControls_GetTweenerAgentType: forwards to the object that contains this sub-object, 0x30 bytes before it.  src: reasoned name (placeholder kept)
+void MovementHandlerAgentPlayerControls_GetTweenerAgentType(char* self)
+{
+    VirtualOwner* owner = (VirtualOwner*)(self - 0x30);
+    owner->unk08();
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_GetTweenerAgentType
+
+// @f4 0x140284f80
+namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls_PLAYER_CONTROLLED_INPUT {
+// An object; slot 4 writes a 32-bit value and returns a status.
+struct Source {
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void* GetValue(uint32_t* value);
+};
+
+// Read the source's value into `*value` (through a local) and pass its status back.
+void* BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls_PLAYER_CONTROLLED_INPUT(Source* source, uint32_t* value)
+{
+    uint32_t result;
+    void* status = source->GetValue(&result);
+    *value = result;
+    return status;
+}
+}   // namespace ns_BSPathingStreamRead_ReadEnum_IMovementSetPlayerControls_PLAYER_CONTROLLED_INPUT
+
+// @f4 0x140284fb0
+namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls {
+// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
+extern const void* const AutoRegisterFactory_vftable_9;
+// vtable of AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
+extern const void* const AutoRegisterCreator_vftable_8;
+
+class BSFixedString;
+
+void* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
+
+// src: RTTI AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
+// (constructor): the AutoRegisterFactory base registers the creator under its key with the MovementAgent
+// factory manager, then the derived vtable is installed.
+const void** AutoRegisterCreator_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& key)
+{
+    *creator = &AutoRegisterFactory_vftable_9;
+    const void* self = creator;
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_8;
+    return creator;
+}
+}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentPlayerControls
+
+// @f4 0x140285000
+namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentPlayerControls {
+// vtable of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
+extern const void* const AutoRegisterFactory_vftable_9;
+
+class BSFixedString;
+
+void* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* creators, const BSFixedString& key, const void* const* creator);
+
+// src: RTTI AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
+// (constructor): registers the creator under its key with the MovementAgent factory manager.
+const void** AutoRegisterFactory_MovementHandlerAgentPlayerControls(const void** creator, const BSFixedString& key)
+{
+    *creator = &AutoRegisterFactory_vftable_9;
+    const void* self = creator;
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(static_cast<char*>(BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()) + 8, key, &self);
+    return creator;
+}
+}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentPlayerControls
+
+// @f4 0x140285050
+namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor {
+// Vtables stored into the object during construction.
+extern void* AutoRegisterFactory_vftable_9;
+extern void* AutoRegisterMovementAgentCreator_vftable_3;
+
+struct FactoryBase {
+    void* field_00;
+    void* field_08;
+};
+
+// Auto-registering creator: only the vtable pointer is touched here.
+struct CreatorObject {
+    void* vtable;
+};
+
+FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+void MovementAgent_RegisterSaveType(bool flag, void* manager);
+
+// Constructs the creator: registers it with the factory manager
+// under the factory vtable, then switches to the creator's own vtable and finishes the registration.
+CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor(CreatorObject* object, void* manager, bool flag)
+{
+    object->vtable = &AutoRegisterFactory_vftable_9;
+    CreatorObject* self = object;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_3;
+    MovementAgent_RegisterSaveType(flag, manager);
+    return object;
+}
+}   // namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentPlayerControls_ctor
+
+// @f4 0x140285250
+namespace ns_IdleSelectionMovementData_ctor {
+extern "C" {
+extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+}
+
+enum MOVEMENT_IDLE_TYPE : int32_t {
+    MOVEMENT_IDLE_INVALID = -1
+};
+
+struct __declspec(align(16)) NiPoint3A : NiPoint3 {
+};
+
+struct CurrentMovementData {
+    NiPoint3A MovementSpeed;
+    NiPoint3A RotationSpeed;
+};
+
+struct DesiredMovementData {
+    NiPoint3A Position;
+    NiPoint3A Orientation;
+    NiPoint3A MovementSpeed;
+    NiPoint3A RotationSpeed;
+};
+
+namespace Movement {
+struct MaxSpeeds {
+    float Speeds[7][4];
+};
+}
+
+struct IdleSelectionMovementData {
+    MOVEMENT_IDLE_TYPE eType;
+    CurrentMovementData CurrentMovement;
+    DesiredMovementData DesiredMovement;
+    Movement::MaxSpeeds Speeds;
+    bool bRequestQuickTurn;
+};
+
+// IdleSelectionMovementData::IdleSelectionMovementData  // src: PDB 1.10.155
+IdleSelectionMovementData* __fastcall IdleSelectionMovementData_ctor(IdleSelectionMovementData* thisPtr) {
+    thisPtr->eType = MOVEMENT_IDLE_INVALID;
+    thisPtr->CurrentMovement.MovementSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->CurrentMovement.MovementSpeed.y = NiPoint3_ZERO_y;
+    thisPtr->CurrentMovement.MovementSpeed.z = NiPoint3_ZERO_z;
+    thisPtr->CurrentMovement.RotationSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->CurrentMovement.RotationSpeed.y = NiPoint3_ZERO_y;
+    thisPtr->CurrentMovement.RotationSpeed.z = NiPoint3_ZERO_z;
+    thisPtr->DesiredMovement.Position.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.Position.y = NiPoint3_ZERO_y;
+    thisPtr->DesiredMovement.Position.z = NiPoint3_ZERO_z;
+    thisPtr->DesiredMovement.Orientation.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.Orientation.y = NiPoint3_ZERO_y;
+    thisPtr->DesiredMovement.Orientation.z = NiPoint3_ZERO_z;
+    thisPtr->DesiredMovement.MovementSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.MovementSpeed.y = NiPoint3_ZERO_y;
+    thisPtr->DesiredMovement.MovementSpeed.z = NiPoint3_ZERO_z;
+    thisPtr->DesiredMovement.RotationSpeed.x = NiPoint3_ZERO_2;
+    thisPtr->DesiredMovement.RotationSpeed.y = NiPoint3_ZERO_y;
+    thisPtr->DesiredMovement.RotationSpeed.z = NiPoint3_ZERO_z;
+    float* p_Speeds = &thisPtr->Speeds.Speeds[0][0];
+    for (int i = 28; i != 0; --i) {
+        *p_Speeds++ = 0.0f;
+    }
+    thisPtr->bRequestQuickTurn = false;
+    return thisPtr;
+}
+}   // namespace ns_IdleSelectionMovementData_ctor
+
+// @f4 0x140285370
+namespace ns_Movement_MaxSpeeds_ctor {
+struct Block
+{
+    uint32_t words[28];
+};
+
+Block* Movement_MaxSpeeds_ctor(Block* self)
+{
+    for (int i = 0; i < 28; ++i) self->words[i] = 0;
+    return self;
+}
+}   // namespace ns_Movement_MaxSpeeds_ctor
+
+// @f4 0x140285560
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
+class MovementAgent;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<MovementHandlerAgentPlayerControls, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentPlayerControls_ScalarDeletingDestructor(IBSTCreator<MovementAgent>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<MovementAgent>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls
+
+// @f4 0x1402855b0
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
+class MovementAgent;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<MovementAgent>* AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentPlayerControls_MovementAgent_ScalarDeletingDestructor(IBSTCreator<MovementAgent>* object, uint32_t flags)
+{
+    object->IBSTCreator<MovementAgent>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentPlayerControls
+
+// @f4 0x140285600
+namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char IBSTCreator_MovementAgent_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &IBSTCreator_MovementAgent_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls
+
+// @f4 0x140285650
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls {
+class MovementAgent;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI (BSTDerivedCreator<MovementHandlerAgentPlayerControls, MovementAgent> vtable slot 0,
+// the scalar deleting destructor; the derived destructor is empty, so only the IBSTCreator vtable store remains)
+IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentPlayerControls_ScalarDeletingDestructor(IBSTCreator<MovementAgent>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<MovementAgent>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentPlayerControls
+
+// @f4 0x1402856a0
+namespace ns_IMovementInterface_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void IMovementInterface_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* IMovementInterface_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    IMovementInterface_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_IMovementInterface_scalar_deleting_dtor
+
+// @f4 0x140285700
+namespace ns_IMovementQueryDesiredDeltas_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void IMovementQueryDesiredDeltas_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* IMovementQueryDesiredDeltas_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    IMovementQueryDesiredDeltas_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_IMovementQueryDesiredDeltas_scalar_deleting_dtor
+
+// @f4 0x140285760
+namespace ns_IMovementSetPlayerControls_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void IMovementInterface_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* IMovementSetPlayerControls_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    IMovementInterface_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_IMovementSetPlayerControls_scalar_deleting_dtor
+
+// @f4 0x1402857c0
+namespace ns_IMovementTweenerAgent_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void IPipelineStageInterface_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* IMovementTweenerAgent_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    IPipelineStageInterface_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_IMovementTweenerAgent_scalar_deleting_dtor
+
+// @f4 0x140285820
+namespace ns_IPipelineStageInterface_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void IPipelineStageInterface_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* IPipelineStageInterface_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    IPipelineStageInterface_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_IPipelineStageInterface_scalar_deleting_dtor
+
+// @f4 0x140285880
+namespace ns_MovementHandlerAgentPlayerControls_scalar_deleting_dtor {
+// src: RTTI (??_7MovementHandlerAgentPlayerControls@@6B@), virtual function slot 0:
+// the deleting destructor of MovementHandlerAgentPlayerControls. It releases the
+// controller's engine side through the agent base, then, when asked to, detaches
+// the object from the manager that owns it before reporting it as freed.
+class MovementHandlerAgentPlayerControls {
+public:
+    MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls_scalar_deleting_dtor(int flags);
+};
+
+// The manager that owns the controller, and the state word of its one-time setup.
+extern char MemoryManager_Instance_cbuffer[];
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+// Tears down the agent half of the controller (vtable and owned members).
+void MovementHandlerAgentPlayerControls_dtor(void* self);
+// Takes the manager's setup guard once before it is used.
+void MemoryManager_UpdateInitState(void* manager, int32_t* guardState);
+// Detaches an object from the manager.
+void MemoryManager_Deallocate(void* manager, void* object, bool remove);
+
+MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::MovementHandlerAgentPlayerControls_scalar_deleting_dtor(int flags)
+{
+    MovementHandlerAgentPlayerControls_dtor(this);
+    if ((flags & 1) != 0) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_MovementHandlerAgentPlayerControls_scalar_deleting_dtor
+
+// @f4 0x140285940
+namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls {
+class MovementAgent;
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+MovementAgent* MovementHandlerAgentPlayerControls_ctor(void* memory);
+
+class PlayerControlsAgentCreator
+{
+public:
+    MovementAgent* BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls() const;
+};
+
+MovementAgent* PlayerControlsAgentCreator::BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls() const
+{
+    const size_t playerControlsAgentSize = 0x90;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, playerControlsAgentSize, 0, false);
+    return memory ? MovementHandlerAgentPlayerControls_ctor(memory) : 0;
+}
+}   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls
+
+// @f4 0x140285990
+namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls {
+class MovementHandlerAgentPlayerControls
+{
+public:
+    virtual ~MovementHandlerAgentPlayerControls();
+};
+
+class MovementHandlerAgentPlayerControlsCreator
+{
+public:
+    void BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls(MovementHandlerAgentPlayerControls* agent);
+};
+
+void MovementHandlerAgentPlayerControlsCreator::BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls(MovementHandlerAgentPlayerControls* agent)
+{
+    delete agent;
+}
+}   // namespace ns_BSTDerivedCreator_Destroy_MovementHandlerAgentPlayerControls
+
+// @f4 0x1402859b0
+namespace ns_IMovementState_GetCurrentMaxSpeeds {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+};
+
+
+void IMovementState_GetCurrentMaxSpeeds(__int64 a0)
+{
+    (*(__int64*)((char*)((__int64)(a0))));
+    ((vc0*)((__int64)(a0)))->s10();
+    return;
+}
+}   // namespace ns_IMovementState_GetCurrentMaxSpeeds
+
+// @f4 0x1402859c0
+namespace ns_IMovementState_GetEulerAngles {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+};
+
+
+void IMovementState_GetEulerAngles(__int64 a0)
+{
+    (*(__int64*)((char*)((__int64)(a0))));
+    ((vc0*)((__int64)(a0)))->s4();
+    return;
+}
+}   // namespace ns_IMovementState_GetEulerAngles
+
+// @f4 0x1402859d0
+namespace ns_IMovementState_GetSprinting {
+struct Object;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+};
+
+
+void IMovementState_GetSprinting(Object* apArg1)
+{
+    apArg1->vf31();
+}
+}   // namespace ns_IMovementState_GetSprinting
+
+// @f4 0x1402859e0
+namespace ns_IMovementMessageInterface_QClassType {
+// src: reasoned name
+
+extern unsigned char IMovementMessageInterface_TypeString[];
+
+void* IMovementMessageInterface_QClassType()
+{
+    return IMovementMessageInterface_TypeString;
+}
+}   // namespace ns_IMovementMessageInterface_QClassType
+
+// @f4 0x1402859f0
+namespace ns_IMovementPlayerControls_QClassType {
+// src: reasoned name
+
+extern unsigned char IMovementPlayerControls_TypeString[];
+
+void* IMovementPlayerControls_QClassType()
+{
+    return IMovementPlayerControls_TypeString;
+}
+}   // namespace ns_IMovementPlayerControls_QClassType
+
+// @f4 0x140285a00
+namespace ns_IMovementPlayerControlsFilter_QClassType {
+// src: reasoned name
+
+extern unsigned char IMovementPlayerControlsFilter_TypeString[];
+
+void* IMovementPlayerControlsFilter_QClassType()
+{
+    return IMovementPlayerControlsFilter_TypeString;
+}
+}   // namespace ns_IMovementPlayerControlsFilter_QClassType
+
+// @f4 0x140285a10
+namespace ns_IMovementQueryDesiredDeltas_QClassType {
+// src: reasoned name
+
+extern unsigned char IMovementQueryDesiredDeltas_TypeString[];
+
+void* IMovementQueryDesiredDeltas_QClassType()
+{
+    return IMovementQueryDesiredDeltas_TypeString;
+}
+}   // namespace ns_IMovementQueryDesiredDeltas_QClassType
+
+// @f4 0x140285a20
+namespace ns_IMovementSelectIdle_QClassType {
+// src: reasoned name
+
+extern unsigned char IMovementSelectIdle_TypeString[];
+
+void* IMovementSelectIdle_QClassType()
+{
+    return IMovementSelectIdle_TypeString;
+}
+}   // namespace ns_IMovementSelectIdle_QClassType
+
+// @f4 0x140285a30
+namespace ns_IMovementSetPlayerControls_QClassType {
+// src: reasoned name
+
+extern unsigned char IMovementSetPlayerControls_TypeString[];
+
+void* IMovementSetPlayerControls_QClassType()
+{
+    return IMovementSetPlayerControls_TypeString;
+}
+}   // namespace ns_IMovementSetPlayerControls_QClassType
+
+// @f4 0x140285a40
+namespace ns_MovementLargeDelta_IdleSelectionData_QHasChange {
+struct TargetStruct
+{
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0c;
+};
+
+extern "C" bool MovementLargeDelta_IdleSelectionData_QHasChange(TargetStruct* self)
+{
+    if (self->unk00 == self->unk08)
+    {
+        if (self->unk04 == self->unk0c)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+}   // namespace ns_MovementLargeDelta_IdleSelectionData_QHasChange
+
+// @f4 0x140285a60
+namespace ns_IMovementHandlerAgent_QPipelineStage {
+extern char IMovementHandlerAgent_StageString;
+
+void *IMovementHandlerAgent_QPipelineStage()
+{
+    return &IMovementHandlerAgent_StageString;
+}
+}   // namespace ns_IMovementHandlerAgent_QPipelineStage
+
+// @f4 0x140285a70
+namespace ns_IMovementTweenerAgent_QPipelineStage {
+// src: reasoned name
+
+extern unsigned char IMovementTweenerAgent_StageString[];
+
+void* IMovementTweenerAgent_QPipelineStage()
+{
+    return IMovementTweenerAgent_StageString;
+}
+}   // namespace ns_IMovementTweenerAgent_QPipelineStage
+
+// @f4 0x140285a80
+namespace ns_BSPathingStream_Trait_bool_Read {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+};
+
+
+void BSPathingStream_Trait_bool_Read(__int64 a0)
+{
+    (*(__int64*)((char*)((__int64)(a0))));
+    ((vc0*)((__int64)(a0)))->s10();
+    return;
+}
+}   // namespace ns_BSPathingStream_Trait_bool_Read
+
+// @f4 0x1429beba0
+namespace ns_init_IMovementPlayerControls_TypeString {
+class BSFixedString;
+
+extern BSFixedString IMovementPlayerControls_TypeString;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_IMovementPlayerControls_TypeString();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_IMovementPlayerControls_TypeString()
+{
+    BSFixedString_ctor_char(&IMovementPlayerControls_TypeString, "IMovementPlayerControls");
+    atexit_atonexit(atexit_IMovementPlayerControls_TypeString);
+}
+}   // namespace ns_init_IMovementPlayerControls_TypeString
+
+// @f4 0x1429bebd0
+namespace ns_init_IMovementPlayerControlsFilter_TypeString {
+class BSFixedString;
+
+extern BSFixedString IMovementPlayerControlsFilter_TypeString;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_IMovementPlayerControlsFilter_TypeString();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_IMovementPlayerControlsFilter_TypeString()
+{
+    BSFixedString_ctor_char(&IMovementPlayerControlsFilter_TypeString, "IMovementPlayerControlsFilter");
+    atexit_atonexit(atexit_IMovementPlayerControlsFilter_TypeString);
+}
+}   // namespace ns_init_IMovementPlayerControlsFilter_TypeString
+
+// @f4 0x1429bec00
+namespace ns_init_IMovementSetPlayerControls_TypeString {
+class BSFixedString;
+
+extern BSFixedString IMovementSetPlayerControls_TypeString;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_IMovementSetPlayerControls_TypeString();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_IMovementSetPlayerControls_TypeString()
+{
+    BSFixedString_ctor_char(&IMovementSetPlayerControls_TypeString, "Set Player Controls");
+    atexit_atonexit(atexit_IMovementSetPlayerControls_TypeString);
+}
+}   // namespace ns_init_IMovementSetPlayerControls_TypeString
+
+// @f4 0x1429bec30
+namespace ns_init_DEG_15_MovementHandlerAgentPlayerControls {
+extern float DEG_1_MovementHandlerAgentPlayerControls;
+extern float DEG_15_MovementHandlerAgentPlayerControls;
+
+void init_DEG_15_MovementHandlerAgentPlayerControls()
+{
+    DEG_15_MovementHandlerAgentPlayerControls = DEG_1_MovementHandlerAgentPlayerControls * 15.0f;
+}
+}   // namespace ns_init_DEG_15_MovementHandlerAgentPlayerControls
+
+// @f4 0x1429bec50
+namespace ns_init_DEG_1_MovementHandlerAgentPlayerControls {
+extern float DEG_TO_RAD_MovementHandlerAgentPlayerControls;
+extern float DEG_1_MovementHandlerAgentPlayerControls;
+
+void init_DEG_1_MovementHandlerAgentPlayerControls()
+{
+    DEG_1_MovementHandlerAgentPlayerControls = DEG_TO_RAD_MovementHandlerAgentPlayerControls;
+}
+}   // namespace ns_init_DEG_1_MovementHandlerAgentPlayerControls
+
+// @f4 0x1429bec70
+namespace ns_init_ThirdPersonAngularAccelerationMultSC {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting ThirdPersonAngularAccelerationMultSC;
+void DestroyINISetting_fThirdPersonAngularAccelerationMult_Controls();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fThirdPersonAngularAccelerationMult:Controls"
+void InitINISetting_fThirdPersonAngularAccelerationMult_Controls()
+{
+    INISettingCollection::Register(&ThirdPersonAngularAccelerationMultSC, 1.5f);
+    atexit_atonexit(DestroyINISetting_fThirdPersonAngularAccelerationMult_Controls);
+}
+}   // namespace ns_init_ThirdPersonAngularAccelerationMultSC
+
+// @f4 0x1429bece0
+namespace ns_init_ThirdPersonTransitionExtraAngularSpeed {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting ThirdPersonTransitionExtraAngularSpeed;
+void DestroyINISetting_fThirdPersonTransitionExtraAngularSpeed();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fThirdPersonTransitionExtraAngularSpeed"
+void InitINISetting_fThirdPersonTransitionExtraAngularSpeed()
+{
+    INISettingCollection::Register(&ThirdPersonTransitionExtraAngularSpeed, 90.0f);
+    atexit_atonexit(DestroyINISetting_fThirdPersonTransitionExtraAngularSpeed);
+}
+}   // namespace ns_init_ThirdPersonTransitionExtraAngularSpeed
+
+// @f4 0x1429bee70
+namespace ns_init_bDoPlayerControlsPickIdleSC {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting bDoPlayerControlsPickIdleSC;   // INISetting "bDoPlayerControlsPickIdle:Controls"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_bDoPlayerControlsPickIdleSC();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bDoPlayerControlsPickIdle:Controls": registers it with the INISettingCollection.
+// src: STRING "bDoPlayerControlsPickIdle:Controls" (the key of the setting at bDoPlayerControlsPickIdleSC)
+void InitINISetting_bDoPlayerControlsPickIdle_Controls()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&bDoPlayerControlsPickIdleSC);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_bDoPlayerControlsPickIdleSC);
+}
+}   // namespace ns_init_bDoPlayerControlsPickIdleSC
+
+// @f4 0x1429beed0
+namespace ns_init_fDefaultAngleThresholdSC {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fDefaultAngleThresholdSC;
+void DestroyINISetting_fDefaultAngleThreshold_Controls();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fDefaultAngleThreshold:Controls"
+void InitINISetting_fDefaultAngleThreshold_Controls()
+{
+    INISettingCollection::Register(&fDefaultAngleThresholdSC, 60.0f);
+    atexit_atonexit(DestroyINISetting_fDefaultAngleThreshold_Controls);
+}
+}   // namespace ns_init_fDefaultAngleThresholdSC
+
+// @f4 0x1429bef40
+namespace ns_init_fDefaultWalkSpeedPercentageThresholdSC {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fDefaultWalkSpeedPercentageThresholdSC;
+void DestroyINISetting_fDefaultWalkSpeedPercentageThreshold_Controls();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fDefaultWalkSpeedPercentageThreshold:Controls"
+void InitINISetting_fDefaultWalkSpeedPercentageThreshold_Controls()
+{
+    INISettingCollection::Register(&fDefaultWalkSpeedPercentageThresholdSC, 0.4f);
+    atexit_atonexit(DestroyINISetting_fDefaultWalkSpeedPercentageThreshold_Controls);
+}
+}   // namespace ns_init_fDefaultWalkSpeedPercentageThresholdSC
+
+// @f4 0x1429befb0
+namespace ns_init_fLockCooldownFromRunTimeSC {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fLockCooldownFromRunTimeSC;
+void DestroyINISetting_fLockCooldownFromRunTime_Controls();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fLockCooldownFromRunTime:Controls"
+void InitINISetting_fLockCooldownFromRunTime_Controls()
+{
+    INISettingCollection::Register(&fLockCooldownFromRunTimeSC, 0.1f);
+    atexit_atonexit(DestroyINISetting_fLockCooldownFromRunTime_Controls);
+}
+}   // namespace ns_init_fLockCooldownFromRunTimeSC
+
+// @f4 0x1429bf020
+namespace ns_init_fLockToWalkTimeSC {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fLockToWalkTimeSC;
+void DestroyINISetting_fLockToWalkTime_Controls();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fLockToWalkTime:Controls"
+void InitINISetting_fLockToWalkTime_Controls()
+{
+    INISettingCollection::Register(&fLockToWalkTimeSC, 0.5f);
+    atexit_atonexit(DestroyINISetting_fLockToWalkTime_Controls);
+}
+}   // namespace ns_init_fLockToWalkTimeSC
+
+// @f4 0x1429bf090
+namespace ns_init_fLockedWalkAccelerationMultSC {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fLockedWalkAccelerationMultSC;
+void DestroyINISetting_fAccelerationDampeningMult_Controls();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fAccelerationDampeningMult:Controls"
+void InitINISetting_fAccelerationDampeningMult_Controls()
+{
+    INISettingCollection::Register(&fLockedWalkAccelerationMultSC, 1.0f);
+    atexit_atonexit(DestroyINISetting_fAccelerationDampeningMult_Controls);
+}
+}   // namespace ns_init_fLockedWalkAccelerationMultSC
+
+// @f4 0x1429bf100
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls {
+extern float DEG_15_MovementHandlerAgentPlayerControls;
+extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls()
+{
+    fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls = DEG_15_MovementHandlerAgentPlayerControls;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentPlayerControls
+
+// @f4 0x1429bf120
+namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls {
+extern float DEG_1_MovementHandlerAgentPlayerControls;
+extern float fSmallAngleS_MovementHandlerAgentPlayerControls;
+
+void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls()
+{
+    fSmallAngleS_MovementHandlerAgentPlayerControls = DEG_1_MovementHandlerAgentPlayerControls;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentPlayerControls
+
+// @f4 0x1429bf140
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControls {
+extern float DEG_1_MovementHandlerAgentPlayerControls;
+extern float fSmallAngleSpeedS_MovementHandlerAgentPlayerControls;
+
+void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControls()
+{
+    fSmallAngleSpeedS_MovementHandlerAgentPlayerControls = DEG_1_MovementHandlerAgentPlayerControls;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentPlayerControls
+
+// @f4 0x142b618b0
+namespace ns_atexit_IMovementPlayerControls_TypeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char IMovementPlayerControls_TypeString;
+void BSFixedString_dtor(void *object);
+
+void atexit_IMovementPlayerControls_TypeString() { BSFixedString_dtor(&IMovementPlayerControls_TypeString); }
+}   // namespace ns_atexit_IMovementPlayerControls_TypeString
+
+// @f4 0x142b618c0
+namespace ns_atexit_IMovementPlayerControlsFilter_TypeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char IMovementPlayerControlsFilter_TypeString;
+void BSFixedString_dtor(void *object);
+
+void atexit_IMovementPlayerControlsFilter_TypeString() { BSFixedString_dtor(&IMovementPlayerControlsFilter_TypeString); }
+}   // namespace ns_atexit_IMovementPlayerControlsFilter_TypeString
+
+// @f4 0x142b618d0
+namespace ns_atexit_IMovementSetPlayerControls_TypeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char IMovementSetPlayerControls_TypeString;
+void BSFixedString_dtor(void *object);
+
+void atexit_IMovementSetPlayerControls_TypeString() { BSFixedString_dtor(&IMovementSetPlayerControls_TypeString); }
+}   // namespace ns_atexit_IMovementSetPlayerControls_TypeString
+
+// @f4 0x142b618e0
+namespace ns_atexit_ThirdPersonAngularAccelerationMultSC {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fThirdPersonAngularAccelerationMult:Controls".
+extern SettingT<INISettingCollection> ThirdPersonAngularAccelerationMultSC;
+
+// Exit-time destructor of the INI setting "fThirdPersonAngularAccelerationMult:Controls".  src: STRING "fThirdPersonAngularAccelerationMult:Controls" (the setting's key)
+void DestroyINISetting_fThirdPersonAngularAccelerationMult_Controls()
+{
+    ThirdPersonAngularAccelerationMultSC.~SettingT();
+}
+}   // namespace ns_atexit_ThirdPersonAngularAccelerationMultSC
+
+// @f4 0x142b61920
+namespace ns_atexit_ThirdPersonTransitionExtraAngularSpeed {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fThirdPersonTransitionExtraAngularSpeed".
+extern SettingT<INISettingCollection> ThirdPersonTransitionExtraAngularSpeed;
+
+// Exit-time destructor of the INI setting "fThirdPersonTransitionExtraAngularSpeed".  src: STRING "fThirdPersonTransitionExtraAngularSpeed" (the setting's key)
+void DestroyINISetting_fThirdPersonTransitionExtraAngularSpeed()
+{
+    ThirdPersonTransitionExtraAngularSpeed.~SettingT();
+}
+}   // namespace ns_atexit_ThirdPersonTransitionExtraAngularSpeed
+
+// @f4 0x142b61960
+namespace ns_atexit_autoRegisterMovementHandlerAgentPlayerControls {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_MovementAgent_vftable;
+extern void* autoRegisterMovementHandlerAgentPlayerControls;
+
+void atexit_autoRegisterMovementHandlerAgentPlayerControls()
+{
+    autoRegisterMovementHandlerAgentPlayerControls = &IBSTCreator_MovementAgent_vftable;
+}
+}   // namespace ns_atexit_autoRegisterMovementHandlerAgentPlayerControls
+
+// @f4 0x142b61970
+namespace ns_atexit_bDoPlayerControlsPickIdleSC {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "bDoPlayerControlsPickIdle:Controls".
+extern SettingT<INISettingCollection> bDoPlayerControlsPickIdleSC;
+
+// Exit-time destructor of the INI setting "bDoPlayerControlsPickIdle:Controls".  src: STRING "bDoPlayerControlsPickIdle:Controls" (the setting's key)
+void DestroyINISetting_bDoPlayerControlsPickIdle_Controls()
+{
+    bDoPlayerControlsPickIdleSC.~SettingT();
+}
+}   // namespace ns_atexit_bDoPlayerControlsPickIdleSC
+
+// @f4 0x142b619b0
+namespace ns_atexit_fDefaultAngleThresholdSC {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fDefaultAngleThreshold:Controls".
+extern SettingT<INISettingCollection> fDefaultAngleThresholdSC;
+
+// Exit-time destructor of the INI setting "fDefaultAngleThreshold:Controls".  src: STRING "fDefaultAngleThreshold:Controls" (the setting's key)
+void DestroyINISetting_fDefaultAngleThreshold_Controls()
+{
+    fDefaultAngleThresholdSC.~SettingT();
+}
+}   // namespace ns_atexit_fDefaultAngleThresholdSC
+
+// @f4 0x142b619f0
+namespace ns_atexit_fDefaultWalkSpeedPercentageThresholdSC {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fDefaultWalkSpeedPercentageThreshold:Controls".
+extern SettingT<INISettingCollection> fDefaultWalkSpeedPercentageThresholdSC;
+
+// Exit-time destructor of the INI setting "fDefaultWalkSpeedPercentageThreshold:Controls".  src: STRING "fDefaultWalkSpeedPercentageThreshold:Controls" (the setting's key)
+void DestroyINISetting_fDefaultWalkSpeedPercentageThreshold_Controls()
+{
+    fDefaultWalkSpeedPercentageThresholdSC.~SettingT();
+}
+}   // namespace ns_atexit_fDefaultWalkSpeedPercentageThresholdSC
+
+// @f4 0x142b61a30
+namespace ns_atexit_fLockCooldownFromRunTimeSC {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fLockCooldownFromRunTime:Controls".
+extern SettingT<INISettingCollection> fLockCooldownFromRunTimeSC;
+
+// Exit-time destructor of the INI setting "fLockCooldownFromRunTime:Controls".  src: STRING "fLockCooldownFromRunTime:Controls" (the setting's key)
+void DestroyINISetting_fLockCooldownFromRunTime_Controls()
+{
+    fLockCooldownFromRunTimeSC.~SettingT();
+}
+}   // namespace ns_atexit_fLockCooldownFromRunTimeSC
+
+// @f4 0x142b61a70
+namespace ns_atexit_fLockToWalkTimeSC {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fLockToWalkTime:Controls".
+extern SettingT<INISettingCollection> fLockToWalkTimeSC;
+
+// Exit-time destructor of the INI setting "fLockToWalkTime:Controls".  src: STRING "fLockToWalkTime:Controls" (the setting's key)
+void DestroyINISetting_fLockToWalkTime_Controls()
+{
+    fLockToWalkTimeSC.~SettingT();
+}
+}   // namespace ns_atexit_fLockToWalkTimeSC
+
+// @f4 0x142b61ab0
+namespace ns_atexit_fLockedWalkAccelerationMultSC {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fAccelerationDampeningMult:Controls".
+extern SettingT<INISettingCollection> fLockedWalkAccelerationMultSC;
+
+// Exit-time destructor of the INI setting "fAccelerationDampeningMult:Controls".  src: STRING "fAccelerationDampeningMult:Controls" (the setting's key)
+void DestroyINISetting_fAccelerationDampeningMult_Controls()
+{
+    fLockedWalkAccelerationMultSC.~SettingT();
+}
+}   // namespace ns_atexit_fLockedWalkAccelerationMultSC
+
+// @f4 0x142b61af0
+namespace ns_atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char typeString_MovementHandlerAgentPlayerControls;
+void BSFixedString_dtor(void *object);
+
+void atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementHandlerAgentPlayerControls); }
+}   // namespace ns_atexit_MovementHandlerAgentPlayerControls_QClassAgentType_typeString

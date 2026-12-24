@@ -1,0 +1,1511 @@
+// Functions of game/ai/combat/ConeProjectile in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <new>
+#include <cstdint>
+#include "NiPoint3.h"
+#include <BSTArray.h>
+#include <stdint.h>
+#include "TESObjectREFR.h"
+#include "MemoryManager.h"
+#include <string.h>
+#include <cstdlib>
+#include <cstring>
+
+// @f4 0x140fa7660
+namespace ns_lambda_3917b636_operator_call_ConeProjectile {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_ConeProjectile(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_ConeProjectile
+
+// @f4 0x140fa76b0
+namespace ns_lambda_4b841932_operator_call_ConeProjectile {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_ConeProjectile(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_ConeProjectile
+
+// @f4 0x140fa7700
+namespace ns_ConeProjectile_ctor_void {
+extern "C" void BSTArrayHeapAllocator_ctor(void*);
+extern "C" void BSTArrayBase_ctor(void*);
+
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+namespace BGSInventoryListEvent {
+    struct Event;
+}
+
+template <class T>
+class BSTEventSink {
+public:
+    virtual void DummySink();
+};
+
+class TESForm {
+public:
+    virtual void DummyForm();
+    uint8_t pad08[0x12];
+    uint8_t formType;
+    uint8_t pad1B[5];
+};
+
+class BSHandleRefObject {
+public:
+    virtual void DummyHandleRef();
+    uint64_t pad08;
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual void DummyAnimGraph();
+};
+
+class IKeywordFormBase {
+public:
+    virtual void DummyKeyword();
+};
+
+class ActorValueOwner {
+public:
+    virtual void DummyAVO();
+};
+
+class Projectile
+    : public TESForm
+    , public BSHandleRefObject
+    , public BSTEventSink<BSActiveGraphIfInactiveEvent>
+    , public BSTEventSink<BSAnimationGraphEvent>
+    , public BSTEventSink<BGSInventoryListEvent::Event>
+    , public IAnimationGraphManagerHolder
+    , public IKeywordFormBase
+    , public ActorValueOwner
+{
+public:
+    Projectile();
+    uint8_t pad60[0x270 - 0x60];
+};
+
+struct ArrWrap {
+    BSTArrayHeapAllocator alloc;
+    BSTArrayBase base;
+    ArrWrap() {
+        BSTArrayHeapAllocator_ctor(&alloc);
+        BSTArrayBase_ctor(&base);
+    }
+};
+
+class ConeProjectile : public Projectile {
+public:
+    ConeProjectile();
+    uint64_t unk270;
+    uint64_t unk278;
+    uint8_t pad280[0x10];
+    uint64_t unk290;
+    ArrWrap arr298;
+};
+
+ConeProjectile::ConeProjectile()
+    : Projectile()
+    , unk270(0)
+    , unk278(0)
+    , unk290(0)
+    , arr298()
+{
+    formType = 0x47;
+}
+}   // namespace ns_ConeProjectile_ctor_void
+
+// @f4 0x140fa77b0
+namespace ns_ConeProjectile_ctor_ProjectileLaunchData {
+// src: PC_PDB_2019 0x140fa77b0
+
+struct BSActiveGraphIfInactiveEvent {};
+struct BSAnimationGraphEvent {};
+namespace BGSInventoryListEvent { struct Event {}; }
+
+class ProjectileLaunchData
+{
+public:
+    NiPoint3 Origin;            // +0x00
+    char     m_pad0[160 - 12];
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+private:
+    char          m_pad0[0x12];
+
+public:
+    unsigned char m_formType;   // +0x1a
+
+private:
+    char          m_pad1[5];
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+
+private:
+    char m_pad0[8];
+};
+
+template <class T>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+};
+
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+};
+
+class Projectile : public TESForm,
+                   public BSHandleRefObject,
+                   public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                   public BSTEventSink<BSAnimationGraphEvent>,
+                   public BSTEventSink<BGSInventoryListEvent::Event>,
+                   public IAnimationGraphManagerHolder,
+                   public IKeywordFormBase,
+                   public ActorValueOwner
+{
+public:
+    Projectile(const ProjectileLaunchData& arLaunchData);
+
+private:
+    char m_pad0[624 - 0x60];
+};
+
+// The shared header does not declare these two constructors yet; call them by placeholder.
+extern "C" void BSTArrayHeapAllocator_ctor(void* pAllocator);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator
+extern "C" void BSTArrayBase_ctor(void* pBase);        // BSTArrayBase::BSTArrayBase
+
+struct BSTArrayOfBodyId
+{
+    BSTArrayOfBodyId()
+    {
+        BSTArrayHeapAllocator_ctor(&m_allocator);
+        BSTArrayBase_ctor(&m_base);
+    }
+
+    BSTArrayHeapAllocator m_allocator;   // +0x00
+    BSTArrayBase          m_base;        // +0x10
+    char                  m_pad0[4];
+};
+
+class ConeProjectile : public Projectile
+{
+public:
+    ConeProjectile(const ProjectileLaunchData& arLaunchData);
+
+private:
+    int       eImpactResult;                  // +624
+    float     fEnvironmentTimer;              // +628
+    float     fConeAngleTangent;              // +632
+    float     fInitialCollisionSphereRadius;  // +636
+    NiPoint3  Origin;                         // +640
+    void*     spCollisionShape;               // +656
+    BSTArrayOfBodyId Collisions;              // +664
+};
+
+ConeProjectile::ConeProjectile(const ProjectileLaunchData& arLaunchData)
+    : Projectile(arLaunchData)
+    , eImpactResult(0)
+    , fEnvironmentTimer(0.0f)
+    , fConeAngleTangent(0.0f)
+    , fInitialCollisionSphereRadius(0.0f)
+    , spCollisionShape(0)
+{
+    m_formType = 0x47;
+
+    Origin = arLaunchData.Origin;
+}
+}   // namespace ns_ConeProjectile_ctor_ProjectileLaunchData
+
+// @f4 0x140fa7890
+namespace ns_ConeProjectile_dtor {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    void* m0;
+    uint8_t pad8[0x18];
+    void* m20;
+    uint8_t pad28[0x8];
+    void* m30;
+    void* m38;
+    void* m40;
+    void* m48;
+    void* m50;
+    void* m58;
+    uint8_t pad60[0x230];
+    void* m290;
+    unsigned char m298;
+};
+
+struct Object2
+{
+    void* m0;
+    uint8_t pad8[0x8];
+    int m10;
+};
+
+extern unsigned char ConeProjectile_vftable[];
+extern unsigned char ConeProjectile_vftable_2[];
+extern unsigned char ConeProjectile_vftable_3[];
+extern unsigned char ConeProjectile_vftable_4[];
+extern unsigned char ConeProjectile_vftable_5[];
+extern unsigned char ConeProjectile_vftable_6[];
+extern unsigned char ConeProjectile_vftable_7[];
+extern unsigned char ConeProjectile_vftable_8[];
+extern "C" void TESObjectREFR_Predestroy(Object*);
+extern "C" void Projectile_dtor(void*);
+extern "C" void BSTArrayBase_dtor(void*);
+extern "C" void BSTArrayHeapAllocator_Deallocate(Object2*);
+extern "C" void BSTArrayHeapAllocator_dtor(Object2*);
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8;
+};
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+void ConeProjectile_dtor(Object* apArg1)
+{
+    (&apArg1->m0)[0] = ConeProjectile_vftable;
+    (&apArg1->m20)[0] = ConeProjectile_vftable_2;
+    (&apArg1->m30)[0] = ConeProjectile_vftable_3;
+    (&apArg1->m38)[0] = ConeProjectile_vftable_4;
+    (&apArg1->m40)[0] = ConeProjectile_vftable_5;
+    (&apArg1->m48)[0] = ConeProjectile_vftable_6;
+    (&apArg1->m50)[0] = ConeProjectile_vftable_7;
+    (&apArg1->m58)[0] = ConeProjectile_vftable_8;
+    TESObjectREFR_Predestroy(apArg1);
+    Object2* sub = (Object2*)&apArg1->m298;
+    if (sub->m0 != 0)
+    {
+        BSTArrayHeapAllocator_Deallocate(sub);
+        (&sub->m10)[0] = 0;
+        if (sub->m0 != 0)
+        {
+            BSTArrayHeapAllocator_Deallocate(sub);
+            (&sub->m10)[0] = 0;
+        }
+    }
+    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayHeapAllocator_dtor(sub);
+    if (apArg1->m290 != 0)
+    {
+        HkRemoveReference(apArg1->m290);
+    }
+    (&apArg1->m290)[0] = 0;
+    Projectile_dtor(apArg1);
+}
+}   // namespace ns_ConeProjectile_dtor
+
+// @f4 0x140fa79b0
+namespace ns_ConeProjectile_Process3D {
+typedef uint64_t (*StoredCallback1)();
+typedef uint64_t (*StoredCallback2)(uint64_t);
+typedef void (*StoredCallback3)(uint64_t, uint64_t);
+extern uint8_t NiNode_ms_RTTI[];
+
+void ConeProjectile_Process3D(int64_t *argument1)
+
+{
+
+  int64_t *value1;
+
+  int64_t value2;
+
+  value1 = (int64_t *)(*reinterpret_cast<const StoredCallback1*>((*argument1 + 0x460)))();
+
+  if ((value1 != (int64_t *)0x0) && (value2 = (*reinterpret_cast<const StoredCallback2*>((*value1 + 0x10)))((uint64_t)(value1)), value2 != 0)) {
+
+    do {
+
+      if (value2 == reinterpret_cast<uintptr_t>(NiNode_ms_RTTI)) {
+
+        (*reinterpret_cast<const StoredCallback3*>((*value1 + 0x168)))((uint64_t)(value1), (uint64_t)(0));
+
+        return;
+
+      }
+
+      value2 = *(int64_t *)(value2 + 8);
+
+    } while (value2 != 0);
+
+    return;
+
+  }
+
+  return;
+
+}
+}   // namespace ns_ConeProjectile_Process3D
+
+// @f4 0x140fa7cd0
+namespace ns_ConeProjectile_SaveGame {
+class BGSSaveFormBuffer;
+class TESForm;
+
+struct NiPoint3
+{
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
+
+    float x, y, z;
+};
+
+// src: PC_PDB_2019 (BGSSaveGameBuffer)
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(const TESForm* form, uint32_t flags);
+    void SaveVariableSizedValue(uint32_t value);
+    void SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
+
+    // writes count copies of value; values wider than 16 bytes go through SaveDataEndian
+    template <class T>
+    __forceinline void Write(const T& value, uint32_t count = 1)
+    {
+        for (uint32_t i = 0; i < count; ++i) {
+            if (sizeof(T) > 16) {
+                SaveDataEndian(&value, sizeof(T), sizeof(T), 0);
+            } else {
+                WriteValue(value);
+            }
+        }
+    }
+
+    // copies one value into the buffer
+    template <class T>
+    void WriteValue(T value)
+    {
+        const uint32_t size = m_size + sizeof(T);
+        if (size > m_capacity)
+            ExpandBuffer(size);
+        *(T*)(m_buffer + m_size) = value;
+        m_size = size;
+    }
+
+protected:
+    void ExpandBuffer(uint32_t size);
+
+public:
+    char* m_buffer;         // 08
+    uint32_t m_capacity;    // 10
+    uint32_t m_size;        // 14
+};
+
+
+// src: PC_PDB_2019 (BGSSaveFormBuffer)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+public:
+    uint8_t Header[0x10];   // 18
+    void* pForm;            // 28
+};
+
+// src: RTTI (Projectile)
+class Projectile
+{
+public:
+    virtual ~Projectile();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);    // slot 17
+
+    uint8_t pad08[0x270 - 0x08];
+};
+
+// src: PC_PDB_2019 (ConeProjectile)
+class ConeProjectile : public Projectile
+{
+public:
+    // src: PC_PDB_2019 (ConeProjectile::ImpactResult)
+    enum ImpactResult
+    {
+    };
+
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+
+    ImpactResult eImpactResult;             // 270
+    float fEnvironmentTimer;                // 274
+    float fConeAngleTangent;                // 278
+    float fInitialCollisionSphereRadius;    // 27c
+    NiPoint3 Origin;                        // 280
+    uint8_t pad28c[0x2b0 - 0x28c];
+};
+
+// src: PC_PDB_2019 0x140fa7cd0
+void ConeProjectile::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    Projectile::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->SaveDataEndian(&eImpactResult, 4, 4, 0);
+    apSaveGameBuffer->Write(fConeAngleTangent);
+    apSaveGameBuffer->Write(fInitialCollisionSphereRadius);
+    apSaveGameBuffer->Write(fEnvironmentTimer);
+    apSaveGameBuffer->Write(Origin);
+}
+}   // namespace ns_ConeProjectile_SaveGame
+
+// @f4 0x140fa7e10
+namespace ns_ConeProjectile_LoadGame {
+class ConeProjectileLoadBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(ConeProjectileLoadBuffer* buffer, void* data, uint32_t size, uint32_t elementSize);  // reads raw bytes
+
+// src: RTTI (.?AVConeProjectile@@, a Projectile); fields from this function
+struct ConeProjectileLoadView {
+    uint8_t unk000[0x270];
+    uint32_t unk270;      // 270
+    uint32_t unk274;      // 274
+    uint32_t unk278;      // 278
+    uint32_t unk27C;      // 27C
+    float unk280[3];      // 280 (three floats read as one 12-byte block of 4-byte elements)
+};
+
+void Projectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer);  // the base projectile's load
+
+// src: RTTI (slot 18 of ConeProjectile's vtable); the function's name is not known. Loads the base projectile, then
+// four 4-byte fields (+0x270, +0x278, +0x27C, +0x274) and the 12-byte block at +0x280.
+void ConeProjectile_LoadGame(ConeProjectileLoadView* projectile, ConeProjectileLoadBuffer* buffer)
+{
+    Projectile_LoadGame(projectile, buffer);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk270, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk278, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk27C, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, &projectile->unk274, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, projectile->unk280, sizeof(projectile->unk280), 4);
+}
+}   // namespace ns_ConeProjectile_LoadGame
+
+// @f4 0x140fa7eb0
+namespace ns_ConeProjectile_InitLoadGame {
+void Projectile_InitLoadGame();
+
+void ConeProjectile_InitLoadGame(void)
+{
+    Projectile_InitLoadGame();
+    return;
+}
+}   // namespace ns_ConeProjectile_InitLoadGame
+
+// @f4 0x140fa7ec0
+namespace ns_ConeProjectile_FinishLoadGame {
+void Projectile_FinishLoadGame();
+
+void ConeProjectile_FinishLoadGame(void)
+{
+    Projectile_FinishLoadGame();
+    return;
+}
+}   // namespace ns_ConeProjectile_FinishLoadGame
+
+// @f4 0x140fa7ed0
+namespace ns_ConeProjectile_Revert {
+struct BGSLoadFormBuffer;
+
+// Persisted projectile state that a load game restores.  src: PDB 1.10.155
+struct Projectile {
+    unsigned char m_base[0x270];
+};
+
+// The projectile-form data a cone projectile re-reads on revert.  src: PDB 1.10.155
+struct BGSProjectileData {
+    uint32_t iFlags;                // 0x00
+    float fGravity;                 // 0x04
+    float fSpeed;                   // 0x08
+    float fRange;                   // 0x0C
+    void* pLight;                   // 0x10
+    void* pMuzzleFlashLight;        // 0x18
+    float fExplosionProximity;      // 0x20
+    float fExplosionTimer;          // 0x24
+    void* pExplosionType;           // 0x28
+    void* pActiveSoundLoop;         // 0x30
+    float fMuzzleFlashDuration;     // 0x38
+    float fFadeOutTime;             // 0x3C
+    float fForce;                   // 0x40
+    void* pCountdownSound;          // 0x48
+    void* pDeactivateSound;         // 0x50
+    void* pDefaultWeaponSource;     // 0x58
+    float fConeSpread;              // 0x60
+    float fCollisionRadius;         // 0x64
+};
+
+struct BGSProjectile {
+    unsigned char m_base[0xC0];
+    BGSProjectileData Data;         // 0xC0
+};
+
+// hknpBodyId list of the bodies the cone already touched.
+struct CollisionArray : BSTArrayHeapAllocator, BSTArrayBase {
+    // Frees the heap block and drops the element count.
+    void Release()
+    {
+        if (data != nullptr) {
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+
+// A live cone projectile.  src: PDB 1.10.155
+struct ConeProjectile : Projectile {
+    int32_t eImpactResult;                  // 0x270
+    float fEnvironmentTimer;                // 0x274
+    float fConeAngleTangent;                // 0x278
+    float fInitialCollisionSphereRadius;    // 0x27C
+    NiPoint3 Origin;                        // 0x280
+    void* spCollisionShape;                 // 0x290
+    CollisionArray Collisions;              // 0x298
+};
+
+extern float DEG_TO_RAD_ConeProjectile;
+
+void Projectile_Revert(Projectile* projectile, BGSLoadFormBuffer* apLoadGameBuffer);
+BGSProjectile* Projectile_GetProjectileBase(Projectile* projectile);
+float tanf_2(float angleInDegrees);
+
+// ConeProjectile::Revert  // src: PDB 1.10.155
+void ConeProjectile_Revert(ConeProjectile* this_, BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Projectile_Revert(this_, apLoadGameBuffer);
+
+    this_->eImpactResult = 0;
+    this_->fEnvironmentTimer = 0.0f;
+    this_->fConeAngleTangent = 0.0f;
+    this_->fInitialCollisionSphereRadius = 0.0f;
+
+    this_->Collisions.Release();
+
+    BGSProjectile* projectileBase = Projectile_GetProjectileBase(this_);
+    float coneAngleTangent = 0.0f;
+
+    if (projectileBase->Data.fConeSpread > 0.0f)
+        coneAngleTangent = tanf_2(projectileBase->Data.fConeSpread * DEG_TO_RAD_ConeProjectile);
+
+    this_->fConeAngleTangent = coneAngleTangent;
+    this_->fInitialCollisionSphereRadius = projectileBase->Data.fCollisionRadius;
+}
+}   // namespace ns_ConeProjectile_Revert
+
+// @f4 0x140fa7f70
+namespace ns_ConeProjectile_GetKillOnCollision {
+class ConeProjectile;
+
+bool ConeProjectile_GetKillOnCollision(const ConeProjectile*)
+{
+    return false;
+}
+}   // namespace ns_ConeProjectile_GetKillOnCollision
+
+// @f4 0x140fa7f80
+namespace ns_ConeProjectile_GetCollisionShape {
+// src: PC_PDB_2019 0x140fa7f80 (Game/AI/Combat/ConeProjectile.cpp)
+
+// The thread's current memory context id.
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+// Sets the thread's memory context for a scope.
+struct MemoryContextScope
+{
+    MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    uint32_t saved;
+};
+
+extern const float fBS2HkScaleSC_ConeProjectile;   // fBS2HkScale
+
+// src: Havok (hkVector4f)
+class hkVector4f
+{
+public:
+    float m_quad[4];
+};
+
+extern const hkVector4f g_vectorfConstants_2_m128_f32_0;   // the zero vector (sphere centre)
+
+// src: Havok (hkReferencedObject: 16-bit reference count in the low half of the word at +8, memory size
+// and flags in the high half; a size of 0 marks an object that is never freed)
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void deleteThisReferencedObject() const throw();   // slot 3
+
+    __forceinline void removeReference() const
+    {
+        if (m_memSizeAndFlags != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_countAndSize;
+                newValue = ((oldValue - 1) ^ oldValue) & 0xffff ^ oldValue;
+            } while (_InterlockedCompareExchange(&m_countAndSize, newValue, oldValue) != oldValue);
+            if ((short)newValue == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    union
+    {
+        mutable volatile long m_countAndSize;   // 08
+        struct
+        {
+            short m_referenceCount;             // 08
+            unsigned short m_memSizeAndFlags;   // 0a
+        };
+    };
+};
+
+// src: Havok (hknpShape / hknpSphereShape)
+class hknpShape : public hkReferencedObject
+{
+};
+
+class hknpSphereShape : public hknpShape
+{
+public:
+    static hknpSphereShape* createSphereShape(const hkVector4f& center, float radius) throw();
+};
+
+// src: Havok (hkRefPtr<T>)
+template <class T>
+class hkRefPtr
+{
+public:
+    __forceinline void setAndDontIncrementRefCount(T* e)
+    {
+        if (m_pntr && m_pntr != e)
+            m_pntr->removeReference();
+        m_pntr = e;
+    }
+
+    T* val() const { return m_pntr; }
+
+    T* m_pntr;
+};
+
+// src: PC_PDB_2019 (ConeProjectile, reduced to the fields used here)
+class ConeProjectile
+{
+public:
+    virtual hknpShape* GetCollisionShape() throw();
+
+    float GetInitialCollisionSphereRadius() const
+    {
+        return *reinterpret_cast<const float*>(reinterpret_cast<const char*>(this) + 0x27c);
+    }
+
+    hkRefPtr<hknpSphereShape>& CollisionShape()
+    {
+        return *reinterpret_cast<hkRefPtr<hknpSphereShape>*>(reinterpret_cast<char*>(this) + 0x290);
+    }
+};
+
+hknpShape* ConeProjectile::GetCollisionShape() throw()
+{
+    MemoryContextScope memoryContext(0x37);
+    if (!CollisionShape().val())
+    {
+        CollisionShape().setAndDontIncrementRefCount(
+            hknpSphereShape::createSphereShape(g_vectorfConstants_2_m128_f32_0, fBS2HkScaleSC_ConeProjectile * GetInitialCollisionSphereRadius()));
+    }
+    return CollisionShape().val();
+}
+}   // namespace ns_ConeProjectile_GetCollisionShape
+
+// @f4 0x140fa9590
+namespace ns_ConeProjectile_InitializeCollisionRadiusData {
+extern "C" void* Projectile_GetProjectileBase(void* self);
+extern "C" float tanf_2(float x);
+extern "C" float DEG_TO_RAD_ConeProjectile;
+
+struct Cls_140fa9590 {
+    uint8_t unk00[0x278];
+    float f278;
+    uint32_t u27c;
+};
+
+struct Cls_140fce280 {
+    uint8_t unk00[0x120];
+    float f120;
+    uint32_t u124;
+};
+
+extern "C" void ConeProjectile_InitializeCollisionRadiusData(Cls_140fa9590* self)
+{
+    Cls_140fce280* p = static_cast<Cls_140fce280*>(Projectile_GetProjectileBase(self));
+    float v = 0.0f;
+    if (p->f120 > 0.0f) {
+        v = tanf_2(p->f120 * DEG_TO_RAD_ConeProjectile);
+    }
+    self->f278 = v;
+    self->u27c = p->u124;
+}
+}   // namespace ns_ConeProjectile_InitializeCollisionRadiusData
+
+// @f4 0x140fa9600
+namespace ns_lambda_9669accf_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_9669accf_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_9669accf_operator_call
+
+// @f4 0x140fa9680
+namespace ns_lambda_bb934852_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_bb934852_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_bb934852_operator_call
+
+// @f4 0x140fa9710
+namespace ns_lambda_188b4273_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_188b4273_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_188b4273_operator_call
+
+// @f4 0x140fa9760
+namespace ns_lambda_188b4273_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_188b4273_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_188b4273_helper_func_cdecl
+
+// @f4 0x140fa97e0
+namespace ns_lambda_5f30a274_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_5f30a274_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_5f30a274_operator_call
+
+// @f4 0x140fa9800
+namespace ns_lambda_5f30a274_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
+
+bool lambda_5f30a274_helper_func_cdecl(void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_5f30a274_helper_func_cdecl
+
+// @f4 0x140fa9870
+namespace ns_Find_ConeProjectile {
+// Array of 32-bit values: heap block followed by the element count.
+struct UInt32Array : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// src: reasoned name (BSTArray<uint32_t>::Find: index of the first matching item at or after startIndex, or -1)
+int UInt32Array_Find(UInt32Array* array, const uint32_t& item, uint32_t startIndex)
+{
+    int index = -1;
+    for (uint32_t i = startIndex; i < array->size && index == -1; ++i) {
+        if (static_cast<uint32_t*>(array->data)[i] == item)
+            index = i;
+    }
+    return index;
+}
+}   // namespace ns_Find_ConeProjectile
+
+// @f4 0x140fa98c0
+namespace ns_Find_hknpBodyId_BSTArrayHeapAllocator_hknpBodyId {
+// src: REASONED returns the first index with a matching key, or UINT32_MAX when absent.
+uint32_t FindDwordKeyAt0Stride4FromIndex(const BSTArrayHeapAllocator* entries, const uint32_t* key, uint32_t start) {
+    const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
+    uint32_t result = UINT32_MAX;
+    for (uint32_t i = start; i < base->size && result == UINT32_MAX; ++i) {
+        const uint32_t* data = static_cast<const uint32_t*>(entries->data);
+        if (data[static_cast<size_t>(i) * 1 + 0] == *key) {
+            result = i;
+        }
+    }
+    return result;
+}
+}   // namespace ns_Find_hknpBodyId_BSTArrayHeapAllocator_hknpBodyId
+
+// @f4 0x140fa9914
+namespace ns_ConeProjectile_vector_deleting_dtor {
+struct ConeProjectilePrimaryBase {
+    virtual ~ConeProjectilePrimaryBase();
+    char pad[0x18];
+};
+
+struct ConeProjectileSecondaryBase {
+    virtual ~ConeProjectileSecondaryBase();
+};
+
+class ConeProjectile : public ConeProjectilePrimaryBase, public ConeProjectileSecondaryBase {
+public:
+    // src: RTTI 0x140fa9914
+    virtual ~ConeProjectile();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<ConeProjectile>();
+}   // namespace ns_ConeProjectile_vector_deleting_dtor
+
+// @f4 0x140fa9920
+namespace ns_ConeProjectile_vector_deleting_dtor_2 {
+struct ConeProjectilePrimaryBase {
+    virtual ~ConeProjectilePrimaryBase();
+    char pad[0x28];
+};
+
+struct ConeProjectileSecondaryBase {
+    virtual ~ConeProjectileSecondaryBase();
+};
+
+class ConeProjectile : public ConeProjectilePrimaryBase, public ConeProjectileSecondaryBase {
+public:
+    // src: RTTI 0x140fa9920
+    virtual ~ConeProjectile();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<ConeProjectile>();
+}   // namespace ns_ConeProjectile_vector_deleting_dtor_2
+
+// @f4 0x140fa992c
+namespace ns_ConeProjectile_vector_deleting_dtor_3 {
+// src: reasoned from the TESObjectREFR subobjects preceding the animation sink.
+// Only the animation sink needs a separate virtual base interface here.
+class ProjectilePrefix : public TESForm
+{
+    BSHandleRefObject handle;
+    BSTEventSink<BSActiveGraphIfInactiveEvent> activeGraphSink;
+};
+
+// src: PC_PDB_2019 0x140fa992c
+class Projectile : public ProjectilePrefix, public BSTEventSink<BSAnimationGraphEvent>
+{
+public:
+    Projectile();
+    virtual ~Projectile();
+};
+
+// src: RTTI ConeProjectile, animation event sink destructor
+class ConeProjectile : public Projectile
+{
+public:
+    ConeProjectile();
+    virtual ~ConeProjectile();
+};
+
+// The animation event sink dispatches destruction through an adjusting thunk.
+ConeProjectile::ConeProjectile()
+{
+}
+}   // namespace ns_ConeProjectile_vector_deleting_dtor_3
+
+// @f4 0x140fa9938
+namespace ns_ConeProjectile_vector_deleting_dtor_4 {
+struct ConeProjectilePrimaryBase {
+    virtual ~ConeProjectilePrimaryBase();
+    char pad[0x38];
+};
+
+struct ConeProjectileSecondaryBase {
+    virtual ~ConeProjectileSecondaryBase();
+};
+
+class ConeProjectile : public ConeProjectilePrimaryBase, public ConeProjectileSecondaryBase {
+public:
+    // src: RTTI 0x140fa9938
+    virtual ~ConeProjectile();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<ConeProjectile>();
+}   // namespace ns_ConeProjectile_vector_deleting_dtor_4
+
+// @f4 0x140fa9944
+namespace ns_ConeProjectile_vector_deleting_dtor_5 {
+// src: Reasoned from the TESObjectREFR base order.
+// Only the animation graph interface needs independent virtual dispatch here.
+// The preceding handle and event sinks occupy their usual positions.
+class ProjectileFormPrefix : public TESForm
+{
+public:
+    virtual ~ProjectileFormPrefix();
+
+    BSHandleRefObject handle;
+    BSTEventSink<BSActiveGraphIfInactiveEvent> activeGraphSink;
+    BSTEventSink<BSAnimationGraphEvent> animationSink;
+    BSTEventSink<BGSInventoryListEvent::Event> inventorySink;
+};
+
+// src: PC_PDB_2019 0x140fa9944
+// Partial Projectile layout through the animation graph interface.
+class Projectile : public ProjectileFormPrefix, public IAnimationGraphManagerHolder
+{
+public:
+    virtual ~Projectile();
+};
+
+// src: RTTI ConeProjectile
+class ConeProjectile : public Projectile
+{
+public:
+    virtual ~ConeProjectile();
+};
+
+// src: RTTI ConeProjectile, animation graph destructor override
+ConeProjectile::~ConeProjectile()
+{
+}
+}   // namespace ns_ConeProjectile_vector_deleting_dtor_5
+
+// @f4 0x140fa9950
+namespace ns_ConeProjectile_vector_deleting_dtor_6 {
+struct ConeProjectilePrimaryBase {
+    virtual ~ConeProjectilePrimaryBase();
+    char pad[0x48];
+};
+
+struct ConeProjectileSecondaryBase {
+    virtual ~ConeProjectileSecondaryBase();
+};
+
+class ConeProjectile : public ConeProjectilePrimaryBase, public ConeProjectileSecondaryBase {
+public:
+    // src: RTTI 0x140fa9950
+    virtual ~ConeProjectile();
+};
+
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<ConeProjectile>();
+}   // namespace ns_ConeProjectile_vector_deleting_dtor_6
+
+// @f4 0x140fa995c
+namespace ns_ConeProjectile_vector_deleting_dtor_7 {
+// src: PC_PDB_2019 0x140fa995c (Projectile layout)
+// Model the interfaces preceding ActorValueOwner as embedded subobjects.
+// Only the primary and ActorValueOwner destructor entries are needed here.
+class Projectile : public TESForm
+{
+public:
+    virtual ~Projectile();
+
+    BSHandleRefObject handle;
+    BSTEventSink<BSActiveGraphIfInactiveEvent> activeGraphSink;
+    BSTEventSink<BSAnimationGraphEvent> animationGraphSink;
+    BSTEventSink<BGSInventoryListEvent::Event> inventoryListSink;
+    IAnimationGraphManagerHolder graphManagerHolder;
+    IKeywordFormBase keywordForm;
+};
+
+// src: RTTI ConeProjectile, ActorValueOwner destructor thunk
+class ConeProjectile : public Projectile, public ActorValueOwner
+{
+public:
+    virtual ~ConeProjectile();
+};
+
+ConeProjectile::~ConeProjectile()
+{
+}
+}   // namespace ns_ConeProjectile_vector_deleting_dtor_7
+
+// @f4 0x140fa9970
+namespace ns_ConeProjectile_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class ConeProjectile;
+
+void ConeProjectile_dtor(ConeProjectile* object);  // ConeProjectile's destructor
+
+// src: RTTI (slot 0 of ConeProjectile's vtable, .?AVConeProjectile@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its (aligned) memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(ConeProjectile* object, unsigned int flags)
+{
+    ConeProjectile_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+    }
+    return object;
+}
+}   // namespace ns_ConeProjectile_scalar_deleting_dtor
+
+// @f4 0x140fa99d0
+namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile {
+// hknpBodyId
+struct HknpBodyId {
+    HknpBodyId(const HknpBodyId& other)
+    {
+        value0 = other.value0;
+    }
+
+    uint32_t value0;
+};
+
+// BSTArray<hknpBodyId, BSTArrayHeapAllocator>
+struct HknpBodyIdArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t Add(HknpBodyId&& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves item to the end of the array (growing the block when needed); returns its index.
+uint32_t HknpBodyIdArray::Add(HknpBodyId&& item)
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(HknpBodyId));
+    new (&static_cast<HknpBodyId*>(data)[index]) HknpBodyId(static_cast<HknpBodyId&&>(item));
+    return index;
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTArrayHeapAllocator_Add_ConeProjectile
+
+// @f4 0x142ab4a90
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile
+
+// @f4 0x142ab4ac0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConeProjectile {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConeProjectile()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ConeProjectile
+
+// @f4 0x142ab4ad0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile
+
+// @f4 0x142ab4ae0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2
+
+// @f4 0x142ab4af0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3
+
+// @f4 0x142ab4b00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4
+
+// @f4 0x142ab4b10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5
+
+// @f4 0x142ab4b20
+namespace ns_init_DEG_15_ConeProjectile {
+extern float DEG_1_ConeProjectile;
+extern float DEG_15_ConeProjectile;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_ConeProjectile()
+{
+    DEG_15_ConeProjectile = DEG_1_ConeProjectile * 15.0f;
+}
+}   // namespace ns_init_DEG_15_ConeProjectile
+
+// @f4 0x142ab4b40
+namespace ns_init_DEG_1_ConeProjectile {
+extern float DEG_TO_RAD_ConeProjectile;
+extern float DEG_1_ConeProjectile;
+
+void init_DEG_1_ConeProjectile()
+{
+    DEG_1_ConeProjectile = DEG_TO_RAD_ConeProjectile;
+}
+}   // namespace ns_init_DEG_1_ConeProjectile
+
+// @f4 0x142ab4b60
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile {
+extern unsigned char EmptyIdentifierSC_ConeProjectile[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ConeProjectile, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ConeProjectile
+
+// @f4 0x142ab4b70
+namespace ns_init_bhkConvert_fBS2HkScaleSC_ConeProjectile {
+extern float fHk2BSScaleSC_ConeProjectile;
+extern float fBS2HkScaleSC_ConeProjectile;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_ConeProjectile()
+{
+    fBS2HkScaleSC_ConeProjectile = 1.0f / fHk2BSScaleSC_ConeProjectile;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ConeProjectile
+
+// @f4 0x142ab4b90
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ConeProjectile {
+extern float DEG_15_ConeProjectile;
+extern float fMaxAngleToConsiderForwardC_ConeProjectile;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_ConeProjectile()
+{
+    fMaxAngleToConsiderForwardC_ConeProjectile = DEG_15_ConeProjectile;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ConeProjectile
+
+// @f4 0x142ab4bb0
+namespace ns_init_Movement_Constants_fSmallAngleS_ConeProjectile {
+extern float DEG_1_ConeProjectile;
+extern float fSmallAngleS_ConeProjectile;
+
+void init_Movement_Constants_fSmallAngleS_ConeProjectile()
+{
+    fSmallAngleS_ConeProjectile = DEG_1_ConeProjectile;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_ConeProjectile
+
+// @f4 0x142ab4bd0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ConeProjectile {
+extern float DEG_1_ConeProjectile;
+extern float fSmallAngleSpeedS_ConeProjectile;
+
+void init_Movement_Constants_fSmallAngleSpeedS_ConeProjectile()
+{
+    fSmallAngleSpeedS_ConeProjectile = DEG_1_ConeProjectile;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ConeProjectile
+
+// @f4 0x142ab4bf0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_ConeProjectile {
+extern float fBS2HkScaleSC_ConeProjectile;
+extern float vBS2HkScaleSC_ConeProjectile;
+extern float vBS2HkScaleSC_m128_f32_1_ConeProjectile;
+extern float vBS2HkScaleSC_m128_f32_2_ConeProjectile;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_ConeProjectile()
+{
+    vBS2HkScaleSC_ConeProjectile = fBS2HkScaleSC_ConeProjectile;
+    vBS2HkScaleSC_m128_f32_1_ConeProjectile = fBS2HkScaleSC_ConeProjectile;
+    vBS2HkScaleSC_m128_f32_2_ConeProjectile = fBS2HkScaleSC_ConeProjectile;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ConeProjectile
+
+// @f4 0x142ab4c20
+namespace ns_init_bhkConvert_vHk2BSScaleSC_ConeProjectile {
+extern float fHk2BSScaleSC_ConeProjectile;
+extern float vHk2BSScaleSC_ConeProjectile;
+extern float vHk2BSScaleSC_m128_f32_1_ConeProjectile;
+extern float vHk2BSScaleSC_m128_f32_2_ConeProjectile;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vHk2BSScaleSC_ConeProjectile()
+{
+    vHk2BSScaleSC_ConeProjectile = fHk2BSScaleSC_ConeProjectile;
+    vHk2BSScaleSC_m128_f32_1_ConeProjectile = fHk2BSScaleSC_ConeProjectile;
+    vHk2BSScaleSC_m128_f32_2_ConeProjectile = fHk2BSScaleSC_ConeProjectile;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ConeProjectile
+
+// @f4 0x142be84b0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile {
+struct Resource
+{
+    virtual void Detach() = 0;
+    virtual void DeleteThis() = 0;
+
+    long referenceFlags;
+};
+
+struct ResourceSlot
+{
+    Resource* resource;
+    uint64_t key;
+};
+
+extern ResourceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile()
+{
+    int32_t remaining = 0x1fffff;
+    ResourceSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    do
+    {
+        Resource* resource = (--slot)->resource;
+        if (resource && ((_InterlockedExchangeAdd(&resource->referenceFlags, -1) - 1) & 0x3ff) == 0)
+            resource->DeleteThis();
+    } while (--remaining >= 0);
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ConeProjectile
+
+// @f4 0x142be8510
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile
+
+// @f4 0x142be8520
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_2
+
+// @f4 0x142be8530
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_3
+
+// @f4 0x142be8540
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_4
+
+// @f4 0x142be8550
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ConeProjectile_5

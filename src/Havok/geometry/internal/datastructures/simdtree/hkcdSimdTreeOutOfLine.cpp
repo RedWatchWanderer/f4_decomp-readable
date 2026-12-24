@@ -1,0 +1,2998 @@
+// Functions of Havok/geometry/internal/datastructures/simdtree/hkcdSimdTreeOutOfLine in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include <nmmintrin.h>
+#include <cstdint>
+
+// @f4 0x14184f240
+namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_5 {
+struct hkcdFourAabb
+
+{
+
+	hkVector4 m_lx;
+
+	hkVector4 m_hx;
+
+	hkVector4 m_ly;
+
+	hkVector4 m_hy;
+
+	hkVector4 m_lz;
+
+	hkVector4 m_hz;
+
+};
+
+namespace hkcdSimdTree
+
+{
+
+	struct TransposedAabb : public hkcdFourAabb
+
+	{
+
+	};
+
+	struct Node : public hkcdFourAabb
+
+	{
+
+		unsigned int m_data[4];
+
+	};
+
+}
+
+extern "C" const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+
+namespace hkcdSimdTreeUtils
+
+{
+
+	struct CompactAndCount_SSE42
+
+	{
+
+		static __forceinline int compact(hkVector4ComparisonParameter mask, hkIntVector& v)
+
+		{
+
+			const int m = mask.getMask();
+
+			v.m_quad = _mm_shuffle_epi8(v.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
+
+			return _mm_popcnt_u32(m);
+
+		}
+
+	};
+
+	struct BufferedQueryCallback
+
+	{
+
+		virtual ~BufferedQueryCallback();
+
+		virtual void processPairs(const unsigned int* a, const unsigned int* b, int count) = 0;
+
+	};
+
+	struct BufferedQuery
+
+	{
+
+		unsigned int m_bufferA[256];
+
+		unsigned int m_bufferB[256];
+
+		BufferedQueryCallback* m_callback;
+
+		int m_count;
+
+		__forceinline void process(const hkIntVector& a, const hkIntVector& b, int n)
+
+		{
+
+			a.storeNotAligned<4>(m_bufferA + m_count);
+
+			b.storeNotAligned<4>(m_bufferB + m_count);
+
+			m_count += n;
+
+		}
+
+		__forceinline void flushIfNeeded()
+
+		{
+
+			if (m_count >= 192)
+
+			{
+
+				m_callback->processPairs(m_bufferA, m_bufferB, m_count);
+
+				m_count = 0;
+
+			}
+
+		}
+
+	};
+
+	template <int N, typename QUERY>
+
+	struct PairwiseQueryWrapper
+
+	{
+
+		hkIntVector m_operand;
+
+		QUERY& m_query;
+
+		__forceinline void process(const hkIntVector& leaves, int n)
+
+		{
+
+			m_query.process(m_operand, leaves, n);
+
+		}
+
+		__forceinline void flushIfNeeded()
+
+		{
+
+			m_query.flushIfNeeded();
+
+		}
+
+	};
+
+	template <typename COMPACT, int A, int B, int C, typename QUERY>
+
+	void aabbOverlaps_Internal(const hkcdSimdTree::TransposedAabb& aabbT, const hkcdSimdTree::Node* nodes, QUERY& query, const unsigned int* stackBase, unsigned int* __restrict stack)
+
+	{
+
+		hk_size_t stackSize = stack - stackBase;
+
+		while (stackSize)
+
+		{
+
+			const hkcdSimdTree::Node& node = nodes[*--stack];
+
+			hkIntVector data; data.load<4>(node.m_data);
+			hkIntVector children; children.setShiftRight32<1>(data);
+
+			hkVector4Comparison y; y.setAnd(aabbT.m_ly.lessEqual(node.m_hy), node.m_ly.lessEqual(aabbT.m_hy));
+
+			hkVector4Comparison x; x.setAnd(aabbT.m_lx.lessEqual(node.m_hx), node.m_lx.lessEqual(aabbT.m_hx));
+
+			hkVector4Comparison z; z.setAnd(aabbT.m_lz.lessEqual(node.m_hz), node.m_lz.lessEqual(aabbT.m_hz));
+
+			hkVector4Comparison mask; mask.setAnd(y, x); mask.setAnd(mask, z);
+
+			hkIntVector lowBit; lowBit.setShiftLeft32<31>(data);
+
+			const hkVector4Comparison isInternal = lowBit.equalZeroS32();
+
+			hkVector4Comparison leafMask; leafMask.setAndNot(mask, isInternal);
+
+			mask.m_mask = _mm_and_ps(mask.m_mask, isInternal.m_mask);
+
+			hkIntVector internals = children;
+
+			const int numInternals = COMPACT::compact(mask, internals);
+
+			internals.storeNotAligned<4>(stack);
+
+			stack += numInternals;
+
+			hkIntVector leaves = children;
+
+			const int numLeaves = COMPACT::compact(leafMask, leaves);
+
+			stackSize = stack - stackBase;
+
+			query.process(leaves, numLeaves);
+
+			query.flushIfNeeded();
+
+		}
+
+	}
+
+	// src: PC_PDB_2019 0x14184f240
+
+	template void aabbOverlaps_Internal<CompactAndCount_SSE42, 0, 0, 1, PairwiseQueryWrapper<1, BufferedQuery> >(const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, PairwiseQueryWrapper<1, BufferedQuery>&, const unsigned int*, unsigned int* __restrict);
+
+}
+}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_5
+
+// @f4 0x14184f3f0
+namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_6 {
+struct hkcdFourAabb
+
+{
+
+	hkVector4 m_lx;
+
+	hkVector4 m_hx;
+
+	hkVector4 m_ly;
+
+	hkVector4 m_hy;
+
+	hkVector4 m_lz;
+
+	hkVector4 m_hz;
+
+};
+
+namespace hkcdSimdTree
+
+{
+
+	struct TransposedAabb : public hkcdFourAabb
+
+	{
+
+	};
+
+	struct Node : public hkcdFourAabb
+
+	{
+
+		unsigned int m_data[4];
+
+	};
+
+}
+
+extern "C" const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+
+namespace hkcdSimdTreeUtils
+
+{
+
+	struct CompactAndCount_SSE42
+
+	{
+
+		static __forceinline int compact(hkVector4ComparisonParameter mask, hkIntVector& v)
+
+		{
+
+			const int m = mask.getMask();
+
+			v.m_quad = _mm_shuffle_epi8(v.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
+
+			return _mm_popcnt_u32(m);
+
+		}
+
+	};
+
+	struct BufferedQueryCallback
+
+	{
+
+		virtual ~BufferedQueryCallback();
+
+		virtual void processPairs(const unsigned int* a, const unsigned int* b, int count) = 0;
+
+	};
+
+	struct BufferedQuery
+
+	{
+
+		unsigned int m_bufferA[256];
+
+		unsigned int m_bufferB[256];
+
+		BufferedQueryCallback* m_callback;
+
+		int m_count;
+
+		__forceinline void process(const hkIntVector& a, const hkIntVector& b, int n)
+
+		{
+
+			a.storeNotAligned<4>(m_bufferA + m_count);
+
+			b.storeNotAligned<4>(m_bufferB + m_count);
+
+			m_count += n;
+
+		}
+
+		__forceinline void flushIfNeeded()
+
+		{
+
+			if (m_count >= 192)
+
+			{
+
+				m_callback->processPairs(m_bufferA, m_bufferB, m_count);
+
+				m_count = 0;
+
+			}
+
+		}
+
+	};
+
+	template <int N, typename QUERY>
+
+	struct PairwiseQueryWrapper
+
+	{
+
+		hkIntVector m_operand;
+
+		QUERY& m_query;
+
+		__forceinline void process(const hkIntVector& leaves, int n)
+
+		{
+
+			m_query.process(leaves, m_operand, n);
+
+		}
+
+		__forceinline void flushIfNeeded()
+
+		{
+
+			m_query.flushIfNeeded();
+
+		}
+
+	};
+
+	template <typename COMPACT, int A, int B, int C, typename QUERY>
+
+	void aabbOverlaps_Internal(const hkcdSimdTree::TransposedAabb& aabbT, const hkcdSimdTree::Node* nodes, QUERY& query, const unsigned int* stackBase, unsigned int* __restrict stack)
+
+	{
+
+		hk_size_t stackSize = stack - stackBase;
+
+		while (stackSize)
+
+		{
+
+			const hkcdSimdTree::Node& node = nodes[*--stack];
+
+			hkIntVector data; data.load<4>(node.m_data);
+			hkIntVector children; children.setShiftRight32<1>(data);
+
+			hkVector4Comparison y; y.setAnd(aabbT.m_ly.lessEqual(node.m_hy), node.m_ly.lessEqual(aabbT.m_hy));
+
+			hkVector4Comparison x; x.setAnd(aabbT.m_lx.lessEqual(node.m_hx), node.m_lx.lessEqual(aabbT.m_hx));
+
+			hkVector4Comparison z; z.setAnd(aabbT.m_lz.lessEqual(node.m_hz), node.m_lz.lessEqual(aabbT.m_hz));
+
+			hkVector4Comparison mask; mask.setAnd(y, x); mask.setAnd(mask, z);
+
+			hkIntVector lowBit; lowBit.setShiftLeft32<31>(data);
+
+			const hkVector4Comparison isInternal = lowBit.equalZeroS32();
+
+			hkVector4Comparison leafMask; leafMask.setAndNot(mask, isInternal);
+
+			mask.m_mask = _mm_and_ps(mask.m_mask, isInternal.m_mask);
+
+			hkIntVector internals = children;
+
+			const int numInternals = COMPACT::compact(mask, internals);
+
+			internals.storeNotAligned<4>(stack);
+
+			stack += numInternals;
+
+			hkIntVector leaves = children;
+
+			const int numLeaves = COMPACT::compact(leafMask, leaves);
+
+			stackSize = stack - stackBase;
+
+			query.process(leaves, numLeaves);
+
+			query.flushIfNeeded();
+
+		}
+
+	}
+
+	// src: PC_PDB_2019 0x14184f3f0
+
+	template void aabbOverlaps_Internal<CompactAndCount_SSE42, 0, 0, 1, PairwiseQueryWrapper<0, BufferedQuery> >(const hkcdSimdTree::TransposedAabb&, const hkcdSimdTree::Node*, PairwiseQueryWrapper<0, BufferedQuery>&, const unsigned int*, unsigned int* __restrict);
+
+}
+}   // namespace ns_hkcdSimdTreeUtils_aabbOverlaps_Internal_hkcdSimdTreeOutOfLine_6
+
+// @f4 0x14184fef0
+namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x400];
+    unsigned char m400; // +0x400
+    uint8_t pad401[0x3ff];
+    Object3* m800; // +0x800
+    int m808; // +0x808
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1(void*, void*, int);
+};
+
+
+void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine(Object* apArg1)
+{
+    void* value2 = apArg1->m10;
+    if (apArg1->m10->m808 >= 0xc0)
+    {
+        Object2* value = apArg1->m10;
+        apArg1->m10->m800->vf1(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m808);
+        value->m808 = 0;
+        value2 = value;
+    }
+}
+}   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine
+
+// @f4 0x14184ff40
+namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine_2 {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x400];
+    unsigned char m400; // +0x400
+    uint8_t pad401[0x3ff];
+    Object3* m800; // +0x800
+    int m808; // +0x808
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1(void*, void*, int);
+};
+
+
+void hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine_2(Object* apArg1)
+{
+    void* value2 = apArg1->m10;
+    if (apArg1->m10->m808 >= 0xc0)
+    {
+        Object2* value = apArg1->m10;
+        apArg1->m10->m800->vf1(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m808);
+        value->m808 = 0;
+        value2 = value;
+    }
+}
+}   // namespace ns_hkcdSimdTreeUtils_queryHasFlush_flushIfNeeded_hkcdSimdTreeOutOfLine_2
+
+// @f4 0x14185d5a0
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine {
+// src: PC_PDB_2019 0x14185d5a0
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const hkQuadFloat32 g_vectorfConstants_46_m128_f32_0;
+    extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits_1_0[16];
+}
+
+// src: PC_PDB_2019 0x14185d5a0
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185d5a0
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_GenericSimd
+    {
+        static __forceinline void sortByMask(hkIntVectorParameter in, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4f keys;
+            keys.m_quad = _mm_and_ps(_mm_load_ps((const float*)&g_vectorfConstants_46_m128_f32_0), cmp.m_mask);
+            hkIntVector vals;
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 2, 0, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 3, 1, 1));
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(in.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, in);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_movelh_ps(keys.m_quad, keys.m_quad);
+                hkVector4f k1; k1.m_quad = _mm_movehl_ps(keys.m_quad, keys.m_quad);
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, vals);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 2, 2, 0));
+                hkVector4fComparison swap = k0.less(k1);
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(3, 1, 2, 0));
+                out.setSelect(swap, vSwapped, vals);
+            }
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            sortByMask(data, cmp, out);
+            return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
+        }
+    };
+
+    static __forceinline hkVector4fComparison testAabb(
+        hkVector4fParameter minX, hkVector4fParameter maxX,
+        hkVector4fParameter minY, hkVector4fParameter maxY,
+        hkVector4fParameter minZ, hkVector4fParameter maxZ,
+        const hkcdSimdTree::Node& node)
+    {
+        hkVector4fComparison cx0 = minX.lessEqual(node.m_hx);
+        hkVector4fComparison cx1 = node.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(node.m_hy);
+        hkVector4fComparison cy1 = node.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(node.m_hz);
+        hkVector4fComparison cz1 = node.m_lz.lessEqual(maxZ);
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison ov; ov.setAnd(cxy, cz);
+        return ov;
+    }
+    // src: PC_PDB_2019 0x14185d5a0
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison overlap = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(overlap, isB);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits_1_0[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                remaining = stackPtr - stackBase;
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_GenericSimd, 1, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14185dbe0
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_2 {
+// src: PC_PDB_2019 0x14185dbe0
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const hkQuadFloat32 g_vectorfConstants_46_m128_f32_0;
+    extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits_2_0[16];
+}
+
+// src: PC_PDB_2019 0x14185dbe0
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185dbe0
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_GenericSimd
+    {
+        static __forceinline void sortByMask(hkIntVectorParameter in, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4f keys;
+            keys.m_quad = _mm_and_ps(_mm_load_ps((const float*)&g_vectorfConstants_46_m128_f32_0), cmp.m_mask);
+            hkIntVector vals;
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 2, 0, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 3, 1, 1));
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(in.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, in);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_movelh_ps(keys.m_quad, keys.m_quad);
+                hkVector4f k1; k1.m_quad = _mm_movehl_ps(keys.m_quad, keys.m_quad);
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, vals);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 2, 2, 0));
+                hkVector4fComparison swap = k0.less(k1);
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(3, 1, 2, 0));
+                out.setSelect(swap, vSwapped, vals);
+            }
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            sortByMask(data, cmp, out);
+            return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
+        }
+    };
+
+    static __forceinline hkVector4fComparison testAabb(
+        hkVector4fParameter minX, hkVector4fParameter maxX,
+        hkVector4fParameter minY, hkVector4fParameter maxY,
+        hkVector4fParameter minZ, hkVector4fParameter maxZ,
+        const hkcdSimdTree::Node& node)
+    {
+        hkVector4fComparison cx0 = minX.lessEqual(node.m_hx);
+        hkVector4fComparison cx1 = node.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(node.m_hy);
+        hkVector4fComparison cy1 = node.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(node.m_hz);
+        hkVector4fComparison cz1 = node.m_lz.lessEqual(maxZ);
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison ov; ov.setAnd(cxy, cz);
+        return ov;
+    }
+    // src: PC_PDB_2019 0x14185dbe0
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison overlap = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(overlap, isB);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits_2_0[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                remaining = stackPtr - stackBase;
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_GenericSimd, 2, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_2
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14185e220
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_3 {
+// src: PC_PDB_2019 0x14185e220
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const hkQuadFloat32 g_vectorfConstants_46_m128_f32_0;
+    extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits_3_0[16];
+}
+
+// src: PC_PDB_2019 0x14185e220
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185e220
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_GenericSimd
+    {
+        static __forceinline void sortByMask(hkIntVectorParameter in, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4f keys;
+            keys.m_quad = _mm_and_ps(_mm_load_ps((const float*)&g_vectorfConstants_46_m128_f32_0), cmp.m_mask);
+            hkIntVector vals;
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 2, 0, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 3, 1, 1));
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(in.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, in);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_movelh_ps(keys.m_quad, keys.m_quad);
+                hkVector4f k1; k1.m_quad = _mm_movehl_ps(keys.m_quad, keys.m_quad);
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, vals);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 2, 2, 0));
+                hkVector4fComparison swap = k0.less(k1);
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(3, 1, 2, 0));
+                out.setSelect(swap, vSwapped, vals);
+            }
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            sortByMask(data, cmp, out);
+            return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
+        }
+    };
+
+    static __forceinline hkVector4fComparison testAabb(
+        hkVector4fParameter minX, hkVector4fParameter maxX,
+        hkVector4fParameter minY, hkVector4fParameter maxY,
+        hkVector4fParameter minZ, hkVector4fParameter maxZ,
+        const hkcdSimdTree::Node& node)
+    {
+        hkVector4fComparison cx0 = minX.lessEqual(node.m_hx);
+        hkVector4fComparison cx1 = node.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(node.m_hy);
+        hkVector4fComparison cy1 = node.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(node.m_hz);
+        hkVector4fComparison cz1 = node.m_lz.lessEqual(maxZ);
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison ov; ov.setAnd(cxy, cz);
+        return ov;
+    }
+    // src: PC_PDB_2019 0x14185e220
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison overlap = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(overlap, isB);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits_3_0[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                remaining = stackPtr - stackBase;
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_GenericSimd, 3, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_3
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14185e860
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_4 {
+// src: PC_PDB_2019 0x14185e860
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const hkQuadFloat32 g_vectorfConstants_46_m128_f32_0;
+    extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits[16];
+}
+
+// src: PC_PDB_2019 0x14185e860
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185e860
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_GenericSimd
+    {
+        static __forceinline void sortByMask(hkIntVectorParameter in, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4f keys;
+            keys.m_quad = _mm_and_ps(_mm_load_ps((const float*)&g_vectorfConstants_46_m128_f32_0), cmp.m_mask);
+            hkIntVector vals;
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 2, 0, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 3, 1, 1));
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(in.m_quad, _MM_SHUFFLE(2, 3, 0, 1));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, in);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_movelh_ps(keys.m_quad, keys.m_quad);
+                hkVector4f k1; k1.m_quad = _mm_movehl_ps(keys.m_quad, keys.m_quad);
+                hkVector4fComparison swap = k0.less(k1);
+                hkVector4f kSwapped; kSwapped.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(1, 0, 3, 2));
+                keys.setSelect(swap, kSwapped, keys);
+                vals.setSelect(swap, vSwapped, vals);
+            }
+
+            {
+                hkVector4f k0; k0.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 1, 1, 0));
+                hkVector4f k1; k1.m_quad = _mm_shuffle_ps(keys.m_quad, keys.m_quad, _MM_SHUFFLE(3, 2, 2, 0));
+                hkVector4fComparison swap = k0.less(k1);
+                hkIntVector vSwapped; vSwapped.m_quad = _mm_shuffle_epi32(vals.m_quad, _MM_SHUFFLE(3, 1, 2, 0));
+                out.setSelect(swap, vSwapped, vals);
+            }
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            sortByMask(data, cmp, out);
+            return hkcdSimdTreeUtils_Tables_g_maskToBitCount[cmp.getMask()];
+        }
+    };
+
+    static __forceinline hkVector4fComparison testAabb(
+        hkVector4fParameter minX, hkVector4fParameter maxX,
+        hkVector4fParameter minY, hkVector4fParameter maxY,
+        hkVector4fParameter minZ, hkVector4fParameter maxZ,
+        const hkcdSimdTree::Node& node)
+    {
+        hkVector4fComparison cx0 = minX.lessEqual(node.m_hx);
+        hkVector4fComparison cx1 = node.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(node.m_hy);
+        hkVector4fComparison cy1 = node.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(node.m_hz);
+        hkVector4fComparison cz1 = node.m_lz.lessEqual(maxZ);
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison ov; ov.setAnd(cxy, cz);
+        return ov;
+    }
+    // src: PC_PDB_2019 0x14185e860
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison overlap = testAabb(minX, maxX, minY, maxY, minZ, maxZ, nodeB);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(overlap, isB);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                remaining = stackPtr - stackBase;
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_GenericSimd, 0, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_4
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14185eea0
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_5 {
+// src: PC_PDB_2019 0x14185eea0
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits_1_0[16];
+}
+
+// src: PC_PDB_2019 0x14185eea0
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185eea0
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x14185eea0
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison cx0 = minX.lessEqual(nodeB.m_hx);
+        hkVector4fComparison cx1 = nodeB.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(nodeB.m_hy);
+        hkVector4fComparison cy1 = nodeB.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(nodeB.m_hz);
+        hkVector4fComparison cz1 = nodeB.m_lz.lessEqual(maxZ);
+
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(isB, overlap);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits_1_0[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+                remaining = stackPtr - stackBase;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_SSE42, 1, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_5
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14185f280
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_6 {
+// src: PC_PDB_2019 0x14185f280
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits_2_0[16];
+}
+
+// src: PC_PDB_2019 0x14185f280
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185f280
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x14185f280
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison cx0 = minX.lessEqual(nodeB.m_hx);
+        hkVector4fComparison cx1 = nodeB.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(nodeB.m_hy);
+        hkVector4fComparison cy1 = nodeB.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(nodeB.m_hz);
+        hkVector4fComparison cz1 = nodeB.m_lz.lessEqual(maxZ);
+
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(isB, overlap);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits_2_0[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+                remaining = stackPtr - stackBase;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_SSE42, 2, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_6
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14185f660
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_7 {
+// src: PC_PDB_2019 0x14185f660
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits_3_0[16];
+}
+
+// src: PC_PDB_2019 0x14185f660
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185f660
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x14185f660
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison cx0 = minX.lessEqual(nodeB.m_hx);
+        hkVector4fComparison cx1 = nodeB.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(nodeB.m_hy);
+        hkVector4fComparison cy1 = nodeB.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(nodeB.m_hz);
+        hkVector4fComparison cz1 = nodeB.m_lz.lessEqual(maxZ);
+
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(isB, overlap);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits_3_0[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+                remaining = stackPtr - stackBase;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_SSE42, 3, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_7
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14185fa40
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_8 {
+// src: PC_PDB_2019 0x14185fa40
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+    extern const uint16_t hkcdSimdTreeUtils_Tables_g_spreadMaskBits[16];
+}
+
+// src: PC_PDB_2019 0x14185fa40
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x14185fa40
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+
+        __forceinline void addLeavesNoFlush(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x14185fa40
+    template <typename CompactAndCount, int I, typename Query>
+    void processAxBs(
+        const hkcdSimdTree::Node*& nodesB,
+        Query& query,
+        hkUint32* __restrict& stackA,
+        const hkcdSimdTree::Node& nodeA,
+        const hkIntVector& childrenA,
+        hkVector4ComparisonMask::Mask isNodeMaskA,
+        hkUint32* __restrict& stackB,
+        const hkcdSimdTree::Node& nodeB,
+        const hkIntVector& childrenB,
+        const hkVector4fComparison& isNodeB,
+        int& leafOverlapMask)
+    {
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeA.m_lx);
+        maxX.setBroadcast<I>(nodeA.m_hx);
+        minY.setBroadcast<I>(nodeA.m_ly);
+        maxY.setBroadcast<I>(nodeA.m_hy);
+        minZ.setBroadcast<I>(nodeA.m_lz);
+        maxZ.setBroadcast<I>(nodeA.m_hz);
+
+        hkVector4fComparison cx0 = minX.lessEqual(nodeB.m_hx);
+        hkVector4fComparison cx1 = nodeB.m_lx.lessEqual(maxX);
+        hkVector4fComparison cy0 = minY.lessEqual(nodeB.m_hy);
+        hkVector4fComparison cy1 = nodeB.m_ly.lessEqual(maxY);
+        hkVector4fComparison cz0 = minZ.lessEqual(nodeB.m_hz);
+        hkVector4fComparison cz1 = nodeB.m_lz.lessEqual(maxZ);
+
+        hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+        hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+        hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+        hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+        hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+        hkVector4fComparison isB = isNodeB;
+        hkVector4fComparison nodeOverlapB; nodeOverlapB.setAnd(isB, overlap);
+        hkVector4fComparison leafOverlapB; leafOverlapB.setAndNot(overlap, isB);
+
+        hkIntVector compactedB;
+        int numNodesB = CompactAndCount::compact(childrenB, nodeOverlapB, compactedB);
+
+        if (isNodeMaskA & (1 << I))
+        {
+            hkIntVector childA4;
+            childA4.setBroadcast<I>(childrenA);
+            childA4.storeNotAligned<4>(stackA);
+            compactedB.storeNotAligned<4>(stackB);
+            stackA += numNodesB;
+            stackB += numNodesB;
+            leafOverlapMask |= hkcdSimdTreeUtils_Tables_g_spreadMaskBits[leafOverlapB.getMask()];
+        }
+        else
+        {
+            hkUint32 leafIdA = childrenA.getU32<I>();
+            hkIntVector leafIdA4;
+            leafIdA4.setAll(static_cast<int>(leafIdA));
+
+            compactedB.storeNotAligned<4>(stackB);
+            hkUint32* stackBase = stackB;
+            const hkcdSimdTree::Node* pNodesB = nodesB;
+            hkUint32* stackPtr = stackBase + numNodesB;
+
+            for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+            {
+                const hkcdSimdTree::Node& curB = pNodesB[*(--stackPtr)];
+
+                hkIntVector children; children.setShiftRight32<1>(curB.m_data);
+                hkIntVector shifted; shifted.setShiftLeft32<31>(curB.m_data);
+                hkVector4fComparison isNode;
+                isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+                hkVector4fComparison bx0 = minX.lessEqual(curB.m_hx);
+                hkVector4fComparison bx1 = curB.m_lx.lessEqual(maxX);
+                hkVector4fComparison by0 = minY.lessEqual(curB.m_hy);
+                hkVector4fComparison by1 = curB.m_ly.lessEqual(maxY);
+                hkVector4fComparison bz0 = minZ.lessEqual(curB.m_hz);
+                hkVector4fComparison bz1 = curB.m_lz.lessEqual(maxZ);
+
+                hkVector4fComparison bx; bx.setAnd(bx0, bx1);
+                hkVector4fComparison by; by.setAnd(by0, by1);
+                hkVector4fComparison bz; bz.setAnd(bz0, bz1);
+                hkVector4fComparison bxy; bxy.setAnd(by, bx);
+                hkVector4fComparison bov; bov.setAnd(bxy, bz);
+
+                hkVector4fComparison leafOv; leafOv.setAndNot(bov, isNode);
+                hkVector4fComparison nodeOv; nodeOv.setAnd(bov, isNode);
+
+                hkIntVector nodeChildren;
+                int nNodes = CompactAndCount::compact(children, nodeOv, nodeChildren);
+                nodeChildren.storeNotAligned<4>(stackPtr);
+                stackPtr += nNodes;
+                remaining = stackPtr - stackBase;
+
+                hkIntVector leafChildren;
+                int nLeaves = CompactAndCount::compact(children, leafOv, leafChildren);
+                query.addLeaves(leafIdA4, leafChildren, nLeaves);
+            }
+
+            hkIntVector leafChildrenB;
+            int numLeavesB = CompactAndCount::compact(childrenB, leafOverlapB, leafChildrenB);
+            hkUint32 leafIdA2 = childrenA.getU32<I>();
+            hkIntVector leafIdA4_2;
+            leafIdA4_2.setAll(static_cast<int>(leafIdA2));
+            query.addLeavesNoFlush(leafIdA4_2, leafChildrenB, numLeavesB);
+        }
+    }
+
+    template void processAxBs<CompactAndCount_SSE42, 0, BufferedQuery>(
+        const hkcdSimdTree::Node*&, BufferedQuery&, hkUint32* __restrict&,
+        const hkcdSimdTree::Node&, const hkIntVector&, hkVector4ComparisonMask::Mask,
+        hkUint32* __restrict&, const hkcdSimdTree::Node&, const hkIntVector&,
+        const hkVector4fComparison&, int&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processAxBs_hkcdSimdTreeOutOfLine_8
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141861010
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_5 {
+// src: PC_PDB_2019 0x141861010
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+}
+
+// src: PC_PDB_2019 0x141861010
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x141861010
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x141861010
+    template <typename CompactAndCount, int I, typename Query>
+    void processBxAs(hkUint32* __restrict stackBase, Query& query, int overlapMask, const hkcdSimdTree::Node* nodesA, const hkIntVector& childrenA, const hkcdSimdTree::Node& nodeB, const hkIntVector& leafIdsB)
+    {
+        hkVector4ComparisonMask::Mask mask = static_cast<hkVector4ComparisonMask::Mask>((overlapMask >> (I * 4)) & 0xf);
+        if (!mask)
+        {
+            return;
+        }
+
+        hkUint32 leafIdB = leafIdsB.getU32<I>();
+        hkIntVector leafIdB4;
+        leafIdB4.setAll(static_cast<int>(leafIdB));
+
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeB.m_lx);
+        maxX.setBroadcast<I>(nodeB.m_hx);
+        minY.setBroadcast<I>(nodeB.m_ly);
+        maxY.setBroadcast<I>(nodeB.m_hy);
+        minZ.setBroadcast<I>(nodeB.m_lz);
+        maxZ.setBroadcast<I>(nodeB.m_hz);
+
+        hkUint32* stackPtr = stackBase;
+        {
+            hkIntVector initChildren;
+            int count = CompactAndCount::compact(childrenA, mask, initChildren);
+            initChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += count;
+        }
+
+        for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+        {
+            const hkcdSimdTree::Node& nodeA = nodesA[*(--stackPtr)];
+
+            hkIntVector children; children.setShiftRight32<1>(nodeA.m_data);
+            hkIntVector shifted; shifted.setShiftLeft32<31>(nodeA.m_data);
+            hkVector4fComparison isNode;
+            isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+            hkVector4fComparison cx0 = minX.lessEqual(nodeA.m_hx);
+            hkVector4fComparison cx1 = nodeA.m_lx.lessEqual(maxX);
+            hkVector4fComparison cy0 = minY.lessEqual(nodeA.m_hy);
+            hkVector4fComparison cy1 = nodeA.m_ly.lessEqual(maxY);
+            hkVector4fComparison cz0 = minZ.lessEqual(nodeA.m_hz);
+            hkVector4fComparison cz1 = nodeA.m_lz.lessEqual(maxZ);
+
+            hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+            hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+            hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+            hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+            hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+            hkVector4fComparison leafOverlap; leafOverlap.setAndNot(overlap, isNode);
+            hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
+
+            hkIntVector nodeChildren;
+            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            nodeChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += numNodes;
+            remaining = stackPtr - stackBase;
+
+            hkIntVector leafChildren;
+            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            query.addLeaves(leafChildren, leafIdB4, numLeaves);
+        }
+    }
+
+    template void processBxAs<CompactAndCount_SSE42, 1, BufferedQuery>(
+        hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
+        const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_5
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141861280
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_6 {
+// src: PC_PDB_2019 0x141861280
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+}
+
+// src: PC_PDB_2019 0x141861280
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x141861280
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x141861280
+    template <typename CompactAndCount, int I, typename Query>
+    void processBxAs(hkUint32* __restrict stackBase, Query& query, int overlapMask, const hkcdSimdTree::Node* nodesA, const hkIntVector& childrenA, const hkcdSimdTree::Node& nodeB, const hkIntVector& leafIdsB)
+    {
+        hkVector4ComparisonMask::Mask mask = static_cast<hkVector4ComparisonMask::Mask>((overlapMask >> (I * 4)) & 0xf);
+        if (!mask)
+        {
+            return;
+        }
+
+        hkUint32 leafIdB = leafIdsB.getU32<I>();
+        hkIntVector leafIdB4;
+        leafIdB4.setAll(static_cast<int>(leafIdB));
+
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeB.m_lx);
+        maxX.setBroadcast<I>(nodeB.m_hx);
+        minY.setBroadcast<I>(nodeB.m_ly);
+        maxY.setBroadcast<I>(nodeB.m_hy);
+        minZ.setBroadcast<I>(nodeB.m_lz);
+        maxZ.setBroadcast<I>(nodeB.m_hz);
+
+        hkUint32* stackPtr = stackBase;
+        {
+            hkIntVector initChildren;
+            int count = CompactAndCount::compact(childrenA, mask, initChildren);
+            initChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += count;
+        }
+
+        for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+        {
+            const hkcdSimdTree::Node& nodeA = nodesA[*(--stackPtr)];
+
+            hkIntVector children; children.setShiftRight32<1>(nodeA.m_data);
+            hkIntVector shifted; shifted.setShiftLeft32<31>(nodeA.m_data);
+            hkVector4fComparison isNode;
+            isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+            hkVector4fComparison cx0 = minX.lessEqual(nodeA.m_hx);
+            hkVector4fComparison cx1 = nodeA.m_lx.lessEqual(maxX);
+            hkVector4fComparison cy0 = minY.lessEqual(nodeA.m_hy);
+            hkVector4fComparison cy1 = nodeA.m_ly.lessEqual(maxY);
+            hkVector4fComparison cz0 = minZ.lessEqual(nodeA.m_hz);
+            hkVector4fComparison cz1 = nodeA.m_lz.lessEqual(maxZ);
+
+            hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+            hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+            hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+            hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+            hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+            hkVector4fComparison leafOverlap; leafOverlap.setAndNot(overlap, isNode);
+            hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
+
+            hkIntVector nodeChildren;
+            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            nodeChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += numNodes;
+            remaining = stackPtr - stackBase;
+
+            hkIntVector leafChildren;
+            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            query.addLeaves(leafChildren, leafIdB4, numLeaves);
+        }
+    }
+
+    template void processBxAs<CompactAndCount_SSE42, 2, BufferedQuery>(
+        hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
+        const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_6
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x1418614f0
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_7 {
+// src: PC_PDB_2019 0x1418614f0
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+}
+
+// src: PC_PDB_2019 0x1418614f0
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x1418614f0
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x1418614f0
+    template <typename CompactAndCount, int I, typename Query>
+    void processBxAs(hkUint32* __restrict stackBase, Query& query, int overlapMask, const hkcdSimdTree::Node* nodesA, const hkIntVector& childrenA, const hkcdSimdTree::Node& nodeB, const hkIntVector& leafIdsB)
+    {
+        hkVector4ComparisonMask::Mask mask = static_cast<hkVector4ComparisonMask::Mask>((overlapMask >> (I * 4)) & 0xf);
+        if (!mask)
+        {
+            return;
+        }
+
+        hkUint32 leafIdB = leafIdsB.getU32<I>();
+        hkIntVector leafIdB4;
+        leafIdB4.setAll(static_cast<int>(leafIdB));
+
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeB.m_lx);
+        maxX.setBroadcast<I>(nodeB.m_hx);
+        minY.setBroadcast<I>(nodeB.m_ly);
+        maxY.setBroadcast<I>(nodeB.m_hy);
+        minZ.setBroadcast<I>(nodeB.m_lz);
+        maxZ.setBroadcast<I>(nodeB.m_hz);
+
+        hkUint32* stackPtr = stackBase;
+        {
+            hkIntVector initChildren;
+            int count = CompactAndCount::compact(childrenA, mask, initChildren);
+            initChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += count;
+        }
+
+        for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+        {
+            const hkcdSimdTree::Node& nodeA = nodesA[*(--stackPtr)];
+
+            hkIntVector children; children.setShiftRight32<1>(nodeA.m_data);
+            hkIntVector shifted; shifted.setShiftLeft32<31>(nodeA.m_data);
+            hkVector4fComparison isNode;
+            isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+            hkVector4fComparison cx0 = minX.lessEqual(nodeA.m_hx);
+            hkVector4fComparison cx1 = nodeA.m_lx.lessEqual(maxX);
+            hkVector4fComparison cy0 = minY.lessEqual(nodeA.m_hy);
+            hkVector4fComparison cy1 = nodeA.m_ly.lessEqual(maxY);
+            hkVector4fComparison cz0 = minZ.lessEqual(nodeA.m_hz);
+            hkVector4fComparison cz1 = nodeA.m_lz.lessEqual(maxZ);
+
+            hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+            hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+            hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+            hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+            hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+            hkVector4fComparison leafOverlap; leafOverlap.setAndNot(overlap, isNode);
+            hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
+
+            hkIntVector nodeChildren;
+            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            nodeChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += numNodes;
+            remaining = stackPtr - stackBase;
+
+            hkIntVector leafChildren;
+            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            query.addLeaves(leafChildren, leafIdB4, numLeaves);
+        }
+    }
+
+    template void processBxAs<CompactAndCount_SSE42, 3, BufferedQuery>(
+        hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
+        const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_7
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x141861760
+#pragma push_macro("HK_MASKTOCMP_F")
+namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_8 {
+// src: PC_PDB_2019 0x141861760
+#define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hkcdSimdTreeOutOfLine
+
+extern "C" {
+    extern const __m128i hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[16];
+}
+
+// src: PC_PDB_2019 0x141861760
+struct hkcdSimdTree
+{
+    struct Node
+    {
+        hkVector4f m_lx;
+        hkVector4f m_hx;
+        hkVector4f m_ly;
+        hkVector4f m_hy;
+        hkVector4f m_lz;
+        hkVector4f m_hz;
+        hkIntVector m_data;
+    };
+};
+
+// src: PC_PDB_2019 0x141861760
+namespace hkcdSimdTreeUtils
+{
+    struct Collector
+    {
+        virtual ~Collector();
+        virtual void process(const hkUint32* a, const hkUint32* b, int count) = 0;
+    };
+
+    struct BufferedQuery
+    {
+        hkUint32 m_a[256];
+        hkUint32 m_b[256];
+        Collector* m_collector;
+        int m_count;
+
+        __forceinline void addLeaves(hkIntVectorParameter leavesA, hkIntVectorParameter leavesB, int count)
+        {
+            leavesA.storeNotAligned<4>(m_a + m_count);
+            leavesB.storeNotAligned<4>(m_b + m_count);
+            m_count += count;
+            if (m_count >= 192)
+            {
+                m_collector->process(m_a, m_b, m_count);
+                m_count = 0;
+            }
+        }
+    };
+
+    struct CompactAndCount_SSE42
+    {
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4ComparisonMask::Mask mask, hkIntVector& out)
+        {
+            out.m_quad = _mm_shuffle_epi8(data.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[mask]);
+            return static_cast<int>(_mm_popcnt_u32(mask));
+        }
+
+        static __forceinline int compact(hkIntVectorParameter data, hkVector4fComparisonParameter cmp, hkIntVector& out)
+        {
+            hkVector4ComparisonMask::Mask mask = cmp.getMask();
+            return compact(data, mask, out);
+        }
+    };
+
+    // src: PC_PDB_2019 0x141861760
+    template <typename CompactAndCount, int I, typename Query>
+    void processBxAs(hkUint32* __restrict stackBase, Query& query, int overlapMask, const hkcdSimdTree::Node* nodesA, const hkIntVector& childrenA, const hkcdSimdTree::Node& nodeB, const hkIntVector& leafIdsB)
+    {
+        hkVector4ComparisonMask::Mask mask = static_cast<hkVector4ComparisonMask::Mask>((overlapMask >> (I * 4)) & 0xf);
+        if (!mask)
+        {
+            return;
+        }
+
+        hkUint32 leafIdB = leafIdsB.getU32<I>();
+        hkIntVector leafIdB4;
+        leafIdB4.setAll(static_cast<int>(leafIdB));
+
+        hkVector4f minX, maxX, minY, maxY, minZ, maxZ;
+        minX.setBroadcast<I>(nodeB.m_lx);
+        maxX.setBroadcast<I>(nodeB.m_hx);
+        minY.setBroadcast<I>(nodeB.m_ly);
+        maxY.setBroadcast<I>(nodeB.m_hy);
+        minZ.setBroadcast<I>(nodeB.m_lz);
+        maxZ.setBroadcast<I>(nodeB.m_hz);
+
+        hkUint32* stackPtr = stackBase;
+        {
+            hkIntVector initChildren;
+            int count = CompactAndCount::compact(childrenA, mask, initChildren);
+            initChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += count;
+        }
+
+        for (ptrdiff_t remaining = stackPtr - stackBase; remaining != 0; )
+        {
+            const hkcdSimdTree::Node& nodeA = nodesA[*(--stackPtr)];
+
+            hkIntVector children; children.setShiftRight32<1>(nodeA.m_data);
+            hkIntVector shifted; shifted.setShiftLeft32<31>(nodeA.m_data);
+            hkVector4fComparison isNode;
+            isNode.m_mask = _mm_castsi128_ps(_mm_cmpeq_epi32(shifted.m_quad, _mm_setzero_si128()));
+
+            hkVector4fComparison cx0 = minX.lessEqual(nodeA.m_hx);
+            hkVector4fComparison cx1 = nodeA.m_lx.lessEqual(maxX);
+            hkVector4fComparison cy0 = minY.lessEqual(nodeA.m_hy);
+            hkVector4fComparison cy1 = nodeA.m_ly.lessEqual(maxY);
+            hkVector4fComparison cz0 = minZ.lessEqual(nodeA.m_hz);
+            hkVector4fComparison cz1 = nodeA.m_lz.lessEqual(maxZ);
+
+            hkVector4fComparison cx; cx.setAnd(cx0, cx1);
+            hkVector4fComparison cy; cy.setAnd(cy0, cy1);
+            hkVector4fComparison cz; cz.setAnd(cz0, cz1);
+            hkVector4fComparison cxy; cxy.setAnd(cy, cx);
+            hkVector4fComparison overlap; overlap.setAnd(cxy, cz);
+
+            hkVector4fComparison leafOverlap; leafOverlap.setAndNot(overlap, isNode);
+            hkVector4fComparison nodeOverlap; nodeOverlap.setAnd(overlap, isNode);
+
+            hkIntVector nodeChildren;
+            int numNodes = CompactAndCount::compact(children, nodeOverlap, nodeChildren);
+            nodeChildren.storeNotAligned<4>(stackPtr);
+            stackPtr += numNodes;
+            remaining = stackPtr - stackBase;
+
+            hkIntVector leafChildren;
+            int numLeaves = CompactAndCount::compact(children, leafOverlap, leafChildren);
+            query.addLeaves(leafChildren, leafIdB4, numLeaves);
+        }
+    }
+
+    template void processBxAs<CompactAndCount_SSE42, 0, BufferedQuery>(
+        hkUint32* __restrict, BufferedQuery&, int, const hkcdSimdTree::Node*,
+        const hkIntVector&, const hkcdSimdTree::Node&, const hkIntVector&);
+}
+}   // namespace ns_hkcdSimdTreeUtils_processBxAs_hkcdSimdTreeOutOfLine_8
+#pragma pop_macro("HK_MASKTOCMP_F")
+
+// @f4 0x14186ed10
+namespace ns_hkcdSimdTreeUtils_CompactAndCount_GenericSimd_compactAndCount_hkcdSimdTreeOutOfLine {
+extern "C" {
+extern const __m128 g_vectorfConstants_46_m128_f32_0;
+extern const int hkcdSimdTreeUtils_Tables_g_maskToBitCount[16];
+}
+
+namespace hkcdSimdTreeUtils {
+struct CompactAndCount_GenericSimd {
+    static int compactAndCount(const hkVector4fComparison& comp, const hkIntVector& vIn0,
+                               const hkIntVector& vIn1, hkIntVector* __restrict vOut0,
+                               hkIntVector* __restrict vOut1);
+};
+}
+
+// src: PC_PDB_2019 0x14186ed10
+int hkcdSimdTreeUtils::CompactAndCount_GenericSimd::compactAndCount(
+    const hkVector4fComparison& comp, const hkIntVector& vIn0,
+    const hkIntVector& vIn1, hkIntVector* __restrict vOut0,
+    hkIntVector* __restrict vOut1)
+{
+    hkVector4f keys;
+    keys.m_quad = _mm_and_ps(comp.m_mask, g_vectorfConstants_46_m128_f32_0);
+
+    hkIntVector s0, s1;
+    {
+        hkVector4f kSwap, kHigh, kLow;
+        kSwap.setPermutation<hkVectorPermutation::YXWZ>(keys);
+        kHigh.setPermutation<hkVectorPermutation::YYWW>(keys);
+        kLow.setPermutation<hkVectorPermutation::XXZZ>(keys);
+        const hkVector4fComparison cmp = kLow.less(kHigh);
+        keys.setSelect(cmp, kSwap, keys);
+
+        hkIntVector t0, t1;
+        t0.setPermutation<hkVectorPermutation::YXWZ>(vIn0);
+        t1.setPermutation<hkVectorPermutation::YXWZ>(vIn1);
+        s0.setSelect(cmp, t0, vIn0);
+        s1.setSelect(cmp, t1, vIn1);
+    }
+    {
+        hkVector4f kSwap, kLow, kHigh;
+        kSwap.setPermutation<hkVectorPermutation::ZWXY>(keys);
+        kLow.setPermutation<hkVectorPermutation::XYXY>(keys);
+        kHigh.setPermutation<hkVectorPermutation::ZWZW>(keys);
+        const hkVector4fComparison cmp = kLow.less(kHigh);
+        keys.setSelect(cmp, kSwap, keys);
+
+        hkIntVector t0, t1;
+        t0.setPermutation<hkVectorPermutation::ZWXY>(s0);
+        t1.setPermutation<hkVectorPermutation::ZWXY>(s1);
+        s0.setSelect(cmp, t0, s0);
+        s1.setSelect(cmp, t1, s1);
+    }
+    {
+        hkVector4f kSwap, kLow, kHigh;
+        kSwap.setPermutation<hkVectorPermutation::XZYW>(keys);
+        kLow.setPermutation<hkVectorPermutation::XYYW>(keys);
+        kHigh.setPermutation<hkVectorPermutation::XZZW>(keys);
+        const hkVector4fComparison cmp = kLow.less(kHigh);
+        keys.setSelect(cmp, kSwap, keys);
+
+        hkIntVector t0, t1;
+        t0.setPermutation<hkVectorPermutation::XZYW>(s0);
+        t1.setPermutation<hkVectorPermutation::XZYW>(s1);
+        s0.setSelect(cmp, t0, s0);
+        s1.setSelect(cmp, t1, s1);
+    }
+    vOut0->m_quad = s0.m_quad;
+    vOut1->m_quad = s1.m_quad;
+    return hkcdSimdTreeUtils_Tables_g_maskToBitCount[comp.getMask()];
+}
+}   // namespace ns_hkcdSimdTreeUtils_CompactAndCount_GenericSimd_compactAndCount_hkcdSimdTreeOutOfLine
+
+// @f4 0x14186ef70
+namespace ns_hkcdSimdTreeUtils_BufferedQuery_flush {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x400];
+    unsigned char m400; // +0x400
+    uint8_t pad401[0x3ff];
+    Object2* m800; // +0x800
+    int m808; // +0x808
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1(Object*, void*, int);
+};
+
+
+void hkcdSimdTreeUtils_BufferedQuery_flush(Object* apArg1)
+{
+    if (apArg1->m808 > 0)
+    {
+        apArg1->m800->vf1(apArg1, &apArg1->m400, apArg1->m808);
+        apArg1->m808 = 0;
+    }
+}
+}   // namespace ns_hkcdSimdTreeUtils_BufferedQuery_flush
+
+// @f4 0x14186efe0
+namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x400];
+    unsigned char m400; // +0x400
+    uint8_t pad401[0x3ff];
+    Object3* m800; // +0x800
+    int m808; // +0x808
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1(void*, void*, int);
+};
+
+
+void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine(Object* apArg1)
+{
+    void* value2 = apArg1->m10;
+    if (apArg1->m10->m808 >= 0xc0)
+    {
+        Object2* value = apArg1->m10;
+        apArg1->m10->m800->vf1(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m808);
+        value->m808 = 0;
+        value2 = value;
+    }
+}
+}   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine
+
+// @f4 0x14186f030
+namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine_2 {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x400];
+    unsigned char m400; // +0x400
+    uint8_t pad401[0x3ff];
+    Object3* m800; // +0x800
+    int m808; // +0x808
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1(void*, void*, int);
+};
+
+
+void hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine_2(Object* apArg1)
+{
+    void* value2 = apArg1->m10;
+    if (apArg1->m10->m808 >= 0xc0)
+    {
+        Object2* value = apArg1->m10;
+        apArg1->m10->m800->vf1(apArg1->m10, &apArg1->m10->m400, apArg1->m10->m808);
+        value->m808 = 0;
+        value2 = value;
+    }
+}
+}   // namespace ns_hkcdSimdTreeUtils_PairwiseQueryWrapper_flushIfNeeded_hkcdSimdTreeOutOfLine_2
+
+// @f4 0x14186f080
+namespace ns_hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded {
+struct BufferOwner
+{
+    uint8_t unk00[0x400];
+    uint8_t buffer[0x400];
+    void* iface;
+    int32_t count;
+};
+
+struct BufferInterface
+{
+    virtual void unk00();
+    virtual void unk08(BufferOwner* owner, uint8_t* buffer, int32_t count);
+};
+
+void hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded(BufferOwner* owner)
+{
+    int32_t count = owner->count;
+    if (count >= 0xc0)
+    {
+        BufferInterface* iface = (BufferInterface*)owner->iface;
+        iface->unk08(owner, owner->buffer, count);
+        owner->count = 0;
+    }
+}
+}   // namespace ns_hkcdSimdTreeUtils_BufferedQuery_flushIfNeeded

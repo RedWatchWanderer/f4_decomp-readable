@@ -1,0 +1,565 @@
+// Functions of game/ai/combat/CombatBehavior in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include <new>
+#include <intrin.h>
+
+// @f4 0x1410bf000
+namespace ns_CombatBehavior_CheckTargetChanged {
+struct TargetState
+{
+	void* m_unk00;
+	void* m_unk08;
+	void* m_unk10;
+	void* m_unk18;
+	void* m_unk20;
+	void* m_unk28;
+	void* m_unk30;
+	void* m_unk38;
+	void* m_unk40;
+	void* m_unk48;
+	void* m_unk50;
+	void* m_unk58;
+	void* m_unk60;
+	int m_unk68;
+	int m_changedA;  // 6C
+	int m_changedB;  // 70
+};
+
+struct TargetHub
+{
+	void* m_unk00;
+	void* m_unk08;
+	void* m_unk10;
+	void* m_unk18;
+	void* m_unk20;
+	void* m_unk28;
+	void* m_unk30;
+	void* m_unk38;
+	void* m_unk40;
+	void* m_unk48;
+	void* m_unk50;
+	void* m_unk58;
+	void* m_unk60;
+	TargetState* m_state;  // 68
+};
+
+class CombatBehaviorThread
+{
+public:
+	bool GetInitialUpdate() const;
+
+	void* m_unk000;
+	void* m_unk008;
+	void* m_unk010;
+	void* m_unk018;
+	void* m_unk020;
+	void* m_unk028;
+	void* m_unk030;
+	void* m_unk038;
+	void* m_unk040;
+	void* m_unk048;
+	void* m_unk050;
+	void* m_unk058;
+	void* m_unk060;
+	void* m_unk068;
+	void* m_unk070;
+	void* m_unk078;
+	void* m_unk080;
+	void* m_unk088;
+	void* m_unk090;
+	void* m_unk098;
+	void* m_unk0A0;
+	void* m_unk0A8;
+	void* m_unk0B0;
+	void* m_unk0B8;
+	void* m_unk0C0;
+	void* m_unk0C8;
+	void* m_unk0D0;
+	void* m_unk0D8;
+	void* m_unk0E0;
+	void* m_unk0E8;
+	void* m_unk0F0;
+	void* m_unk0F8;
+	void* m_unk100;
+	void* m_unk108;
+	void* m_unk110;
+	void* m_unk118;
+	void* m_unk120;
+	void* m_unk128;
+	void* m_unk130;
+	void* m_unk138;
+	void* m_unk140;
+	int m_unk148;
+	int m_mode;  // 14C
+	void* m_unk150;
+	TargetHub* m_hub;  // 158
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+class CombatBehaviorAccessors
+{
+};
+
+class CombatBehavior : public CombatBehaviorAccessors
+{
+protected:
+	bool CheckTargetChanged();
+};
+
+// src: PC_PDB_2019 0x1410bf000
+bool CombatBehavior::CheckTargetChanged()
+{
+	if (CombatBehaviorController_pCurrentThread->m_mode == 1 && !CombatBehaviorController_pCurrentThread->GetInitialUpdate()) {
+		TargetState* state = CombatBehaviorController_pCurrentThread->m_hub->m_state;
+		return state->m_changedA != state->m_changedB ? true : false;
+	}
+	return false;
+}
+}   // namespace ns_CombatBehavior_CheckTargetChanged
+
+// @f4 0x1410bf070
+namespace ns_CombatBehavior_CreateChildThread {
+typedef uint64_t code_t(...);
+
+
+extern __declspec(thread) uint8_t CombatBehaviorController_pCurrentThread;
+extern uint64_t MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void CombatBehaviorController_AddThread(int64_t a1,uint64_t a2);
+uint64_t * CombatBehaviorThread_ctor(uint64_t *a1,int64_t a2,uint64_t a3);
+void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(int64_t a1,uint64_t a2);
+uint64_t MemoryManager_Allocate(uint64_t, int, int, int);
+void MemoryManager_UpdateInitState(uint64_t, uint64_t);
+
+int64_t CombatBehavior_CreateChildThread(uint64_t a1,uint32_t a2,char a3)
+{
+  int64_t l1;
+  int64_t l2;
+
+  l2 = *(int64_t *)(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread);
+  if (MemoryManager_Instance_uiinitFence != 2) {
+    MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer),(uint64_t)(&MemoryManager_Instance_uiinitFence));
+  }
+  l1 = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer),0x198,0,0);
+  if (l1 != 0) {
+    l2 = (int64_t)(CombatBehaviorThread_ctor((uint64_t *)(l1),*(uint64_t *)(l2 + 0x158),l2));
+  } else {
+    l2 = 0;
+  }
+  l1 = *(int64_t *)(*(int64_t *)(int64_t *) ((int64_t)&CombatBehaviorController_pCurrentThread) + 0x138);
+  *(uint32_t *)(l2 + 0x148) = 0;
+  CombatBehaviorThread_Descend_CombatBehaviorTreeNode(l2,*(uint64_t *)(*(int64_t *)(l1 + 0x18) + (uint64_t)a2 * 8));
+  *(int64_t *)(l2 + 0x140) = l1;
+  if (a3 != '\0') {
+    CombatBehaviorController_AddThread(*(uint64_t *)(l2 + 0x158),l2);
+  }
+  return l2;
+}
+}   // namespace ns_CombatBehavior_CreateChildThread
+
+// @f4 0x1410bf170
+namespace ns_CombatBehavior_StartChildThread {
+extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
+void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(uint64_t, uint64_t);
+void CombatBehaviorController_AddThread(uint64_t, uint64_t);
+
+void CombatBehavior_StartChildThread(uint64_t argument1,int64_t argument2,uint32_t argument3,char argument4)
+
+{
+  int64_t value1;
+  value1 = *(int64_t *)
+           (CombatBehaviorController_pCurrentThread + 0x138);
+  *(uint32_t *)(argument2 + 0x148) = 0;
+  CombatBehaviorThread_Descend_CombatBehaviorTreeNode((uint64_t)(argument2),(uint64_t)(*(uint64_t *)(*(int64_t *)(value1 + 0x18) + (uint64_t)argument3 * 8)))
+  ;
+  *(int64_t *)(argument2 + 0x140) = value1;
+  if (argument4 != '\0') {
+    CombatBehaviorController_AddThread((uint64_t)(*(uint64_t *)(argument2 + 0x158)),(uint64_t)(argument2));
+  }
+  return;
+}
+}   // namespace ns_CombatBehavior_StartChildThread
+
+// @f4 0x1410bf200
+namespace ns_CombatBehaviorNode_Validate {
+struct Self {
+    void* f00; void* f08; void* f10; void* f18;
+    unsigned int value;
+};
+
+// src: reasoned — true when the dword field at 0x20 is non-zero
+bool CombatBehaviorNode_Validate(Self* self)
+{
+    return self->value > 0;
+}
+}   // namespace ns_CombatBehaviorNode_Validate
+
+// @f4 0x1410bf210
+namespace ns_CombatBehaviorBranch_Validate {
+// CombatBehaviorBranch_Validate: true if the dword at 0x20 of self equals 1.
+// src: reasoned â€” cmp immediate + sete bool test (Q4).
+bool CombatBehaviorBranch_Validate(void* self) { return *(int*)((char*)self + 0x20) == 1; }
+}   // namespace ns_CombatBehaviorBranch_Validate
+
+// @f4 0x1410bf220
+namespace ns_CombatBehaviorAction_Validate {
+// src: reasoned - negated dword field test at 0x20
+bool CombatBehaviorAction_Validate(void* self)
+{
+    return !(*(int*)((char*)self + 0x20));
+}
+}   // namespace ns_CombatBehaviorAction_Validate
+
+// @f4 0x1410bf230
+namespace ns_lambda_adf0a914_ctor {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_adf0a914_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_lambda_adf0a914_ctor
+
+// @f4 0x1410bf240
+namespace ns_lambda_adf0a914_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_adf0a914_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_adf0a914_operator_call
+
+// @f4 0x1410bf2c0
+namespace ns_lambda_64543b26_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_64543b26_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_64543b26_operator_call
+
+// @f4 0x1410bf350
+namespace ns_lambda_7fa4746f_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_7fa4746f_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_7fa4746f_operator_call
+
+// @f4 0x1410bf370
+namespace ns_lambda_7fa4746f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
+
+bool lambda_7fa4746f_helper_func_cdecl(void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_7fa4746f_helper_func_cdecl
+
+// @f4 0x1410bf3c0
+namespace ns_lambda_76035701_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_76035701_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_76035701_operator_call
+
+// @f4 0x1410bf410
+namespace ns_lambda_76035701_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_76035701_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_76035701_helper_func_cdecl
+
+// @f4 0x142abb810
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior
+
+// @f4 0x142abb840
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehavior {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehavior()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_CombatBehavior
+
+// @f4 0x142abb850
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior
+
+// @f4 0x142abb860
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2
+
+// @f4 0x142abb870
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3
+
+// @f4 0x142abb880
+namespace ns_init_DEG_15_CombatBehavior {
+extern float DEG_1_CombatBehavior;
+extern float DEG_15_CombatBehavior;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_CombatBehavior()
+{
+    DEG_15_CombatBehavior = DEG_1_CombatBehavior * 15.0f;
+}
+}   // namespace ns_init_DEG_15_CombatBehavior
+
+// @f4 0x142abb8a0
+namespace ns_init_DEG_1_CombatBehavior {
+extern float DEG_TO_RAD_CombatBehavior;
+extern float DEG_1_CombatBehavior;
+
+void init_DEG_1_CombatBehavior()
+{
+    DEG_1_CombatBehavior = DEG_TO_RAD_CombatBehavior;
+}
+}   // namespace ns_init_DEG_1_CombatBehavior
+
+// @f4 0x142abb8c0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior {
+extern unsigned char EmptyIdentifierSC_CombatBehavior[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_CombatBehavior, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_CombatBehavior
+
+// @f4 0x142abb8d0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehavior {
+extern float fHk2BSScaleSC_CombatBehavior;
+extern float fBS2HkScaleSC_CombatBehavior;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_CombatBehavior()
+{
+    fBS2HkScaleSC_CombatBehavior = 1.0f / fHk2BSScaleSC_CombatBehavior;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehavior
+
+// @f4 0x142abb8f0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehavior {
+extern float DEG_15_CombatBehavior;
+extern float fMaxAngleToConsiderForwardC_CombatBehavior;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehavior()
+{
+    fMaxAngleToConsiderForwardC_CombatBehavior = DEG_15_CombatBehavior;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_CombatBehavior
+
+// @f4 0x142abb910
+namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehavior {
+extern float DEG_1_CombatBehavior;
+extern float fSmallAngleS_CombatBehavior;
+
+void init_Movement_Constants_fSmallAngleS_CombatBehavior()
+{
+    fSmallAngleS_CombatBehavior = DEG_1_CombatBehavior;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_CombatBehavior
+
+// @f4 0x142abb930
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehavior {
+extern float DEG_1_CombatBehavior;
+extern float fSmallAngleSpeedS_CombatBehavior;
+
+void init_Movement_Constants_fSmallAngleSpeedS_CombatBehavior()
+{
+    fSmallAngleSpeedS_CombatBehavior = DEG_1_CombatBehavior;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_CombatBehavior
+
+// @f4 0x142abb950
+namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehavior {
+extern float fBS2HkScaleSC_CombatBehavior;
+extern float vBS2HkScaleSC_CombatBehavior;
+extern float vBS2HkScaleSC_m128_f32_1_CombatBehavior;
+extern float vBS2HkScaleSC_m128_f32_2_CombatBehavior;
+
+void init_bhkConvert_vBS2HkScaleSC_CombatBehavior()
+{
+	vBS2HkScaleSC_CombatBehavior = fBS2HkScaleSC_CombatBehavior;
+	vBS2HkScaleSC_m128_f32_1_CombatBehavior = fBS2HkScaleSC_CombatBehavior;
+	vBS2HkScaleSC_m128_f32_2_CombatBehavior = fBS2HkScaleSC_CombatBehavior;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_CombatBehavior
+
+// @f4 0x142abb980
+namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehavior {
+extern float fHk2BSScaleSC_CombatBehavior;
+extern float vHk2BSScaleSC_CombatBehavior;
+extern float vHk2BSScaleSC_m128_f32_1_CombatBehavior;
+extern float vHk2BSScaleSC_m128_f32_2_CombatBehavior;
+
+void init_bhkConvert_vHk2BSScaleSC_CombatBehavior()
+{
+	vHk2BSScaleSC_CombatBehavior = fHk2BSScaleSC_CombatBehavior;
+	vHk2BSScaleSC_m128_f32_1_CombatBehavior = fHk2BSScaleSC_CombatBehavior;
+	vHk2BSScaleSC_m128_f32_2_CombatBehavior = fHk2BSScaleSC_CombatBehavior;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_CombatBehavior
+
+// @f4 0x142beb2b0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehavior
+
+// @f4 0x142beb310
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior
+
+// @f4 0x142beb320
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_2
+
+// @f4 0x142beb330
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_CombatBehavior_3

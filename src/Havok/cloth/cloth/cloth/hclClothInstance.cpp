@@ -1,0 +1,996 @@
+// Functions of Havok/cloth/cloth/cloth/hclClothInstance in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
+#include <new>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <stdint.h>
+
+// @f4 0x141ddd090
+namespace ns_hclClothInstance_postExecuteCloth {
+extern unsigned long hkMonitorStream_m_instance;   // TLS slot holding the thread's monitor stream
+
+class hkMonitorStream
+{
+public:
+    struct TimerCommand
+    {
+        const char* tag;
+        hkUint32 time;
+    };
+
+    // Field names inferred from buffer allocation and timer writes.
+    char* start;
+    char* current;
+    char* end;
+    char* limit;
+
+    void recordTimer(const char* tag)
+    {
+        if (current < limit)
+        {
+            TimerCommand* entry = reinterpret_cast<TimerCommand*>(current);
+            entry->tag = tag;
+            entry->time = static_cast<hkUint32>(__rdtsc());
+            current = reinterpret_cast<char*>(entry + 1);
+        }
+    }
+};
+
+class hclVectorBuffer
+{
+public:
+    void* m_data;
+    hkUint32 uiUnknown08;   // meaning unknown: cleared when a shadow shares the data
+    hkUint32 uiUnknown0C;   // meaning unknown
+    hkUint64 uiUnknown10;   // meaning unknown
+};
+
+class hclTriangleBuffer
+{
+public:
+    void* m_data;
+    hkUint32 uiUnknown08;   // meaning unknown: cleared when a shadow shares the data
+    hkUint32 uiUnknown0C;   // meaning unknown
+};
+
+class hclBuffer : public hkReferencedObject
+{
+public:
+    virtual void UnknownVirtual20();
+    virtual void UnknownVirtual28();
+    virtual void UnknownVirtual30();
+    virtual hkResult UnknownVirtual38();
+
+    hclVectorBuffer m_positions;
+    hclTriangleBuffer m_triangles;
+    hclVectorBuffer m_normals;
+    hclVectorBuffer m_tangents;
+    hclVectorBuffer m_biTangents;
+    hkMatrix4f m_worldFromMesh;
+    hkMatrix4f m_meshFromWorld;
+    unsigned int m_currentShadowIndex;
+};
+
+class hclTransformSet : public hkReferencedObject
+{
+public:
+    virtual void UnknownVirtual20();
+    virtual hkResult UnknownVirtual28();
+};
+
+class hclClothState : public hkReferencedObject
+{
+public:
+    struct BufferEntry   // name is a guess
+    {
+        int iBufferIdx;   // name is a guess
+        hkUint32 uiUnknown04;      // meaning unknown
+        hkUint32 uiUnknown08;      // meaning unknown
+        int iShadowIdx;   // name is a guess
+    };
+
+    struct TransformSetAccess
+    {
+        int iTransformSetIdx;   // name is a guess
+        hkUint32 uiUnknown04;      // meaning unknown
+        hkUint64 uiUnknown08;      // meaning unknown
+        hkUint64 uiUnknown10;      // meaning unknown
+        hkUint64 uiUnknown18;      // meaning unknown
+    };
+
+    hkUint64 uiUnknown10;   // meaning unknown
+    hkUint64 uiUnknown18;   // meaning unknown
+    hkUint64 uiUnknown20;   // meaning unknown
+    hkArray<BufferEntry, hkContainerHeapAllocator> bufferEntries;                // name is a guess
+    hkArray<TransformSetAccess, hkContainerHeapAllocator> transformSetEntries;    // name is a guess
+};
+
+class hclClothData : public hkReferencedObject
+{
+public:
+    hkUint64 uiUnknown10;   // meaning unknown
+    hkUint64 uiUnknown18;   // meaning unknown
+    hkUint64 uiUnknown20;   // meaning unknown
+    hkUint64 uiUnknown28;   // meaning unknown
+    hkUint64 uiUnknown30;   // meaning unknown
+    hkUint64 uiUnknown38;   // meaning unknown
+    hkUint64 uiUnknown40;   // meaning unknown
+    hkUint64 uiUnknown48;   // meaning unknown
+    hkUint64 uiUnknown50;   // meaning unknown
+    hkArray<hclClothState*, hkContainerHeapAllocator> clothStates;   // name is a guess
+};
+
+class hclWorld
+{
+public:
+    void _returnBuffer(void* buffer);
+    bool _reusingBuffers() const;
+};
+
+class hclSimClothInstance;
+class hclAction;
+class hclClothInstance;
+
+class hclOperatorExecutionData
+{
+public:
+    float m_timeStep;
+    hclWorld* m_world;
+    hclClothInstance* m_clothInstance;
+    void* m_runtimeBuffer;
+    hkBool m_onTheFlyNotifications;
+    float m_stateTiming;
+};
+
+class hclClothInstance : public hkReferencedObject
+{
+public:
+    void _postExecuteCloth(hclOperatorExecutionData& executionData);
+
+    const hclClothData* m_clothData;
+    unsigned int m_currentState;
+    float m_stateTiming;
+    hkArray<hclSimClothInstance*, hkContainerHeapAllocator> m_simClothInstances;
+    hkArray<hclBuffer*, hkContainerHeapAllocator> m_buffers;
+    hkArray<hclTransformSet*, hkContainerHeapAllocator> m_transformSets;
+    hkArray<const hclAction*, hkContainerHeapAllocator> m_actions;
+};
+
+// src: PC_PDB_2019 0x141ddd090
+void hclClothInstance::_postExecuteCloth(hclOperatorExecutionData& executionData)
+{
+    const hclClothState* state =
+        executionData.m_clothInstance->m_clothData->clothStates[executionData.m_clothInstance->m_currentState];
+    executionData.m_clothInstance->m_stateTiming = executionData.m_stateTiming;
+
+    static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->recordTimer("TtDisplay Release");
+    for (int i = 0; i < state->bufferEntries.getSize(); i++)
+    {
+        const hclClothState::BufferEntry& entry = state->bufferEntries[i];
+        const int bufferIndex = entry.iBufferIdx;
+        const int shadowIndex = entry.iShadowIdx;
+        if (executionData.m_onTheFlyNotifications)
+        {
+            executionData.m_clothInstance->m_buffers[bufferIndex]->UnknownVirtual38();
+        }
+        executionData.m_clothInstance->m_buffers[bufferIndex]->m_currentShadowIndex = bufferIndex;
+
+        if (bufferIndex != shadowIndex)
+        {
+            const hclBuffer* buffer = executionData.m_clothInstance->m_buffers[bufferIndex];
+            hclBuffer* shadow = executionData.m_clothInstance->m_buffers[shadowIndex];
+            if (shadow->m_triangles.m_data == buffer->m_triangles.m_data)
+                shadow->m_triangles.uiUnknown08 = 0;
+            if (shadow->m_positions.m_data == buffer->m_positions.m_data)
+                shadow->m_positions.uiUnknown08 = 0;
+            if (shadow->m_normals.m_data == buffer->m_normals.m_data)
+                shadow->m_normals.uiUnknown08 = 0;
+            if (shadow->m_tangents.m_data == buffer->m_tangents.m_data)
+                shadow->m_tangents.uiUnknown08 = 0;
+            if (shadow->m_biTangents.m_data == buffer->m_biTangents.m_data)
+                shadow->m_biTangents.uiUnknown08 = 0;
+        }
+    }
+    static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->recordTimer("Et");
+
+    if (executionData.m_onTheFlyNotifications)
+    {
+        for (int i = 0; i < state->transformSetEntries.getSize(); i++)
+        {
+            const int transformSetIndex = state->transformSetEntries[i].iTransformSetIdx;
+            executionData.m_clothInstance->m_transformSets[transformSetIndex]->UnknownVirtual28();
+        }
+    }
+
+    if (executionData.m_world->_reusingBuffers())
+    {
+        static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->recordTimer("TtRuntime Buffers Release");
+        executionData.m_world->_returnBuffer(executionData.m_runtimeBuffer);
+        executionData.m_runtimeBuffer = 0;
+        static_cast<hkMonitorStream*>(TlsGetValue(hkMonitorStream_m_instance))->recordTimer("Et");
+    }
+}
+}   // namespace ns_hclClothInstance_postExecuteCloth
+
+// @f4 0x141ddd2f0
+namespace ns_hclClothInstance_prepareTempBuffers {
+extern uint32_t hkMonitorStream_m_instance;
+extern const char string_2003[];
+extern const char string_92[];
+extern void* (*imp_TlsGetValue)(uint32_t);
+
+struct TraceEntry
+{
+    const char* label;
+    uint32_t ticks;
+    uint32_t unk0c;
+};
+
+struct TraceBuffer
+{
+    uint8_t unk00[0x08];
+    TraceEntry* write;
+    uint8_t unk10[0x08];
+    TraceEntry* end;
+};
+
+static inline void PushTrace(const char* label)
+{
+    TraceBuffer* trace = (TraceBuffer*)imp_TlsGetValue(hkMonitorStream_m_instance);
+    TraceEntry* entry = trace->write;
+    if (entry < trace->end)
+    {
+        entry->label = label;
+        entry->ticks = (uint32_t)__rdtsc();
+        trace->write = entry + 1;
+    }
+}
+
+struct ClothInstance;
+struct World;
+struct SourceGroup;
+struct Item;
+
+struct Link
+{
+    int32_t itemIndex;
+    int32_t unk04;
+    uint64_t unk08;
+};
+
+struct SourceGroup
+{
+    uint8_t unk00[0x18];
+    int32_t* itemIndices;
+    int32_t itemCount;
+    int32_t unk24;
+    Link* links;
+    int32_t linkCount;
+};
+
+struct World
+{
+    uint8_t unk00[0x48];
+    Item** items;
+    uint8_t unk50[0x08];
+    SourceGroup** groups;
+};
+
+struct ClothInstance
+{
+    uint8_t unk00[0x10];
+    World* world;
+    int32_t worldIndex;
+    uint32_t unk1c;
+    uint64_t unk20;
+    uint64_t unk28;
+    Item** externalItems;
+};
+
+struct Item
+{
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual uint8_t* unk28(uint8_t* buffer);
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual uint32_t unk50(const World* world, const ClothInstance* instance, uint8_t* buffer);
+    virtual uint32_t unk58(const ClothInstance* instance);
+    virtual void unk60(const ClothInstance* instance, uint8_t* buffer);
+};
+
+// src: PC_PDB_2019 0x141ddd2f0
+void* hclClothInstance_prepareTempBuffers(const ClothInstance* instance, const World* world, void* buffer)
+{
+    PushTrace(string_2003);
+
+    SourceGroup* group = instance->world->groups[instance->worldIndex];
+    uint8_t* cursor = static_cast<uint8_t*>(buffer);
+    uint32_t largest = 0;
+
+    for (int32_t i = 0; i < group->itemCount; ++i)
+    {
+        Item* item = instance->world->items[group->itemIndices[i]];
+        cursor += item->unk50(world, instance, cursor);
+        uint32_t value = item->unk58(instance);
+        if (value > largest)
+            largest = value;
+    }
+
+    for (int32_t i = 0; i < group->itemCount; ++i)
+    {
+        Item* item = instance->world->items[group->itemIndices[i]];
+        item->unk60(instance, cursor);
+    }
+
+    cursor += largest;
+
+    for (int32_t i = 0; i < group->linkCount; ++i)
+    {
+        int32_t itemIndex = *(const int32_t*)((uintptr_t)(i * 16) + (uintptr_t)group->links);
+        Item* item = instance->externalItems[itemIndex];
+        if (item)
+            cursor = item->unk28(cursor);
+    }
+
+    PushTrace(string_92);
+    return cursor;
+}
+}   // namespace ns_hclClothInstance_prepareTempBuffers
+
+// @f4 0x141ddd6a0
+namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_dtor {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_hclBuffer_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_dtor
+
+// @f4 0x141ddd700
+namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_dtor {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_hclSimClothInstance_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_dtor
+
+// @f4 0x141ddd760
+namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_dtor {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_hclTransformSet_hkContainerHeapAllocator_dtor(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_dtor
+
+// @f4 0x141ddd7f0
+namespace ns_hclClothInstance_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
+void hclClothInstance_operator_delete(void* p, hk_size_t nbytes)
+{
+    hkReferencedObject::operator delete(p, nbytes);
+}
+}   // namespace ns_hclClothInstance_operator_delete
+
+// @f4 0x141ddd870
+namespace ns_hclClothInstance_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+struct ClothAllocator
+{
+    virtual void Destroy(unsigned flags);
+    virtual void* Allocate(int bytes);
+    virtual void Free(void* address, int bytes);
+};
+
+struct ClothMemoryRouter
+{
+    void* routerState[11];
+    ClothAllocator* heap;
+};
+
+struct hclClothInstance
+{
+    void* vtable;
+    uint16_t references;
+    uint16_t allocationSize;
+    uint32_t flags;
+    uint64_t clothState[10];
+
+    hclClothInstance* hclClothInstance_scalar_deleting_dtor(unsigned deletionFlags);
+};
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+void hclClothInstance_dtor(hclClothInstance* cloth);
+
+hclClothInstance* hclClothInstance::hclClothInstance_scalar_deleting_dtor(unsigned deletionFlags)
+{
+    hclClothInstance_dtor(this);
+    if (deletionFlags & 1)
+    {
+        const uint16_t recordedSize = allocationSize;
+        int bytes = sizeof(hclClothInstance);
+        if (recordedSize != 0xffff)
+            bytes = recordedSize;
+
+        ClothMemoryRouter* router = static_cast<ClothMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        router->heap->Free(this, bytes);
+    }
+    return this;
+}
+}   // namespace ns_hclClothInstance_scalar_deleting_dtor
+
+// @f4 0x141ddd8d0
+namespace ns_hkArrayBase_hclBuffer_clearAndDeallocate {
+typedef void* Element;
+struct Allocator {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void ReturnMemory(void*, int);
+};
+struct Array {
+    Element* data;
+    int count;
+    int capacity;
+    void hkArrayBase_hclBuffer_clearAndDeallocate(Allocator& allocator);
+};
+// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
+void Array::hkArrayBase_hclBuffer_clearAndDeallocate(Allocator& allocator) {
+    count = 0;
+    if ((capacity & 0x80000000) == 0)
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+    data = 0;
+    capacity = 0x80000000;
+}
+}   // namespace ns_hkArrayBase_hclBuffer_clearAndDeallocate
+
+// @f4 0x141ddd930
+namespace ns_hkArrayBase_hclSimClothInstance_clearAndDeallocate {
+typedef void* Element;
+
+struct Allocator
+{
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void ReturnMemory(void*, int);
+};
+struct Array
+{
+    Element* data;
+    int count;
+    int capacity;
+    void hkArrayBase_hclSimClothInstance_clearAndDeallocate(Allocator& allocator);
+};
+// src: New Vegas Havok array clear and deallocate reference.
+void Array::hkArrayBase_hclSimClothInstance_clearAndDeallocate(Allocator& allocator)
+{
+    count = 0;
+    if ((capacity & 0x80000000) == 0)
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+    data = 0;
+    capacity = 0x80000000;
+}
+}   // namespace ns_hkArrayBase_hclSimClothInstance_clearAndDeallocate
+
+// @f4 0x141ddd990
+namespace ns_hkArrayBase_hclTransformSet_clearAndDeallocate {
+typedef void* Element;
+struct Allocator {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void ReturnMemory(void*, int);
+};
+struct Array {
+    Element* data;
+    int count;
+    int capacity;
+    void hkArrayBase_hclTransformSet_clearAndDeallocate(Allocator& allocator);
+};
+// src: New Vegas Havok array clear/deallocate reference; concrete original type unknown.
+void Array::hkArrayBase_hclTransformSet_clearAndDeallocate(Allocator& allocator) {
+    count = 0;
+    if ((capacity & 0x80000000) == 0)
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+    data = 0;
+    capacity = 0x80000000;
+}
+}   // namespace ns_hkArrayBase_hclTransformSet_clearAndDeallocate
+
+// @f4 0x141ddd9f0
+namespace ns_hkArrayBase_hclSimClothInstance_pushBack {
+// src: New Vegas reference; FO4 target uses its address-specific name.
+typedef void* Element;
+template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
+ for(int i=0; i<count; ++i) destination[i]=value;
+}
+struct Allocator;
+extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
+struct Array {
+ Element* data; int count; int capacity;
+ void hkArrayBase_hclSimClothInstance_pushBack(Allocator& allocator, const Element& value);
+};
+void Array::hkArrayBase_hclSimClothInstance_pushBack(Allocator& allocator, const Element& value) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,value);
+ ++count;
+}
+}   // namespace ns_hkArrayBase_hclSimClothInstance_pushBack
+
+// @f4 0x141ddda40
+namespace ns_hkArrayBase_hclBuffer_reserve {
+// The array-like object whose size field lives at offset 0xC.
+struct GrowTarget {
+    void* unk00;       // 0x0
+    uint32_t unk08;    // 0x8
+    uint32_t size;     // 0xC
+};
+
+// Grows/reallocates the backing store.  src: callee named in the pack.
+int* hkArrayUtil_reserve(int* out, void* alloc, GrowTarget* obj, int count, int elemSize);
+
+// Ensures the backing store can hold at least `count` elements; writes whether a
+// reallocation happened into *out and returns out.
+int* hkArrayBase_hclBuffer_reserve(GrowTarget* obj, int* out, void* alloc, int count)
+{
+    int cap = (int)(obj->size & 0x3fffffff);
+    if (cap < count) {
+        int wanted = count;
+        int doubled = cap + cap;
+        if (wanted < doubled)
+            wanted = doubled;
+        hkArrayUtil_reserve(out, alloc, obj, wanted, 8);
+        return out;
+    }
+    *out = 0;
+    return out;
+}
+}   // namespace ns_hkArrayBase_hclBuffer_reserve
+
+// @f4 0x141ddda90
+namespace ns_hkArrayBase_hclTransformSet_reserve {
+extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
+
+struct hkArray16 {
+    void* m_data;
+    int32_t m_size;
+    int32_t m_capacityAndFlags;
+};
+
+int32_t* hkArrayBase_hclTransformSet_reserve(hkArray16* self, int32_t* res, void* alloc, int numElem) {
+    int cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (cap < numElem) {
+        int cap2 = cap + cap;
+        hkArrayUtil_reserve(res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+        return res;
+    }
+    *res = 0;
+    return res;
+}
+}   // namespace ns_hkArrayBase_hclTransformSet_reserve
+
+// @f4 0x141dddae0
+namespace ns_hkArrayBase_hclBuffer_setSize {
+// src: Havok 2014 SDK (hkBaseTypes.h, hkArray.h, hkArray.inl, hkArrayUtil.h)
+class hkMemoryAllocator;
+
+enum hkResultEnum {
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+struct hkResult {
+    hkResult() {}
+    hkResult(hkResultEnum b) { m_enum = b; }
+
+    hkResultEnum m_enum;
+};
+
+hkResult hkArrayUtil_reserve(hkMemoryAllocator& a, void* array, int reqElem, int sizeElem);
+
+// Copy-constructs n plain-data items at t from tcopy.
+template <typename T>
+inline void constructWithCopy(T* t, int n, const T& tcopy)
+{
+    for (int i = 0; i < n; ++i) {
+        t[i] = tcopy;
+    }
+}
+
+template <typename T>
+class hkArrayBase {
+public:
+    enum {
+        CAPACITY_MASK = int(0x3FFFFFFF)
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & int(CAPACITY_MASK); }
+
+    hkResult _reserve(hkMemoryAllocator& alloc, int n)
+    {
+        const int capacity = getCapacity();
+        if (capacity < n) {
+            int cap2 = 2 * capacity;
+            int newSize = (n < cap2) ? cap2 : n;
+            return hkArrayUtil_reserve(alloc, this, newSize, sizeof(T));
+        }
+        return HK_SUCCESS;
+    }
+
+    void _setSize(hkMemoryAllocator& alloc, int n, const T& fill);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// Resizes the array to n entries, filling any new ones with a copy of fill.
+template <typename T>
+void hkArrayBase<T>::_setSize(hkMemoryAllocator& alloc, int n, const T& fill)
+{
+    _reserve(alloc, n);
+    constructWithCopy(m_data + m_size, n - m_size, fill);
+    m_size = n;
+}
+
+template class hkArrayBase<void*>;
+}   // namespace ns_hkArrayBase_hclBuffer_setSize
+
+// @f4 0x141dddb70
+namespace ns_hkArrayBase_hclTransformSet_setSize {
+extern "C" void hkArrayUtil_reserve(int32_t* res, void* alloc, void* arr, int numElem, int elemSize);
+struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArrayBase_hclTransformSet_setSize(hkArray8* self, void* alloc, int numElem, const uint64_t& fill) {
+    int cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (cap < numElem) {
+        int32_t res;
+        int cap2 = cap + cap;
+        hkArrayUtil_reserve(&res, alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+    }
+    int oldSize = self->m_size;
+    int count = numElem - oldSize;
+    uint64_t* dst = &self->m_data[oldSize];
+    for (int i = 0; i < count; ++i) {
+        dst[i] = fill;
+    }
+    self->m_size = numElem;
+}
+}   // namespace ns_hkArrayBase_hclTransformSet_setSize
+
+// @f4 0x141dddc30
+namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate {
+// Allocator interface; slot 4 frees a block of the given size.
+class BlockAllocator
+{
+public:
+    virtual ~BlockAllocator();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Free(void* memory, uint32_t size);
+};
+
+extern BlockAllocator hkContainerHeapAllocator_s_alloc;
+
+// Array of 8-byte items: bit 31 of capacity marks storage the array does not own.
+struct ItemArray
+{
+    uint64_t* items;
+    uint32_t size;      // 0x08
+    int32_t capacity;   // 0x0c
+};
+
+// Empties the array, freeing owned storage, and leaves it with no storage.
+void hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate(ItemArray* array)
+{
+    array->size = 0;
+    if (array->capacity >= 0)
+    {
+        BlockAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->Free(array->items, (array->capacity & 0x3fffffff) * sizeof(uint64_t));
+    }
+    array->items = 0;
+    array->capacity = 0x80000000;
+}
+}   // namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_clearAndDeallocate
+
+// @f4 0x141dddc90
+namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_clearAndDeallocate {
+struct AllocatorStub
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void Free(void *block, unsigned int bytes);
+};
+
+extern "C" char hkContainerHeapAllocator_s_alloc;
+
+struct BufferStub
+{
+    void *data;
+    unsigned int size;
+    unsigned int capacity;
+
+    // src: reasoned name - frees the block through the shared allocator and marks the buffer unallocated.
+    void FreeBlock();
+};
+
+void BufferStub::FreeBlock()
+{
+    unsigned int cap = this->capacity;
+    this->size = 0;
+
+    if ((int)cap >= 0) {
+        AllocatorStub *allocator = (AllocatorStub *)&hkContainerHeapAllocator_s_alloc;
+        allocator->Free(this->data, (cap & 0x3fffffff) * 8);
+        this->data = 0;
+        this->capacity = 0x80000000;
+        return;
+    }
+
+    this->data = 0;
+    this->capacity = 0x80000000;
+}
+}   // namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_clearAndDeallocate
+
+// @f4 0x141dddcf0
+namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_clearAndDeallocate {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_hclTransformSet_hkContainerHeapAllocator_clearAndDeallocate(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_clearAndDeallocate
+
+// @f4 0x141dddda0
+namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_pushBack {
+// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
+// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
+// stand-ins until include/ has them.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
+
+inline hkMemoryAllocator& ContainerAllocator()
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
+struct hkArrayUtil
+{
+    template <class T>
+    static void constructWithCopy(T* t, int n, const T& tcopy)
+    {
+        for (int i = 0; i < n; ++i)
+            t[i] = tcopy;
+    }
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
+template <class T>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void pushBack(const T& t);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
+
+template <class T>
+void hkArray<T>::pushBack(const T& t)
+{
+    if (m_size == getCapacity())
+        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    m_size++;
+}
+
+template void hkArray<uint64_t>::pushBack(const uint64_t& t);
+}   // namespace ns_hkArray_hclSimClothInstance_hkContainerHeapAllocator_pushBack
+
+// @f4 0x141ddde00
+namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_setSize {
+extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
+extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
+struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArray_hclBuffer_hkContainerHeapAllocator_setSize(hkArray8* self, int numElem, const uint64_t& fill) {
+    int cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (cap < numElem) {
+        int32_t res;
+        int cap2 = cap + cap;
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+    }
+    int oldSize = self->m_size;
+    int count = numElem - oldSize;
+    uint64_t* dst = &self->m_data[oldSize];
+    for (int i = 0; i < count; ++i) {
+        dst[i] = fill;
+    }
+    self->m_size = numElem;
+}
+}   // namespace ns_hkArray_hclBuffer_hkContainerHeapAllocator_setSize
+
+// @f4 0x141dddea0
+namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_setSize {
+extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
+extern "C" void hkArrayUtil_reserve(int32_t* res, const void** alloc, void* arr, int numElem, int elemSize);
+struct hkArray8 { uint64_t* m_data; int32_t m_size; int32_t m_capacityAndFlags; };
+void hkArray_hclTransformSet_hkContainerHeapAllocator_setSize(hkArray8* self, int numElem, const uint64_t& fill) {
+    int cap = self->m_capacityAndFlags & 0x3fffffff;
+    if (cap < numElem) {
+        int32_t res;
+        int cap2 = cap + cap;
+        hkArrayUtil_reserve(&res, hkContainerHeapAllocator_s_alloc, self, (numElem < cap2) ? cap2 : numElem, 8);
+    }
+    int oldSize = self->m_size;
+    int count = numElem - oldSize;
+    uint64_t* dst = &self->m_data[oldSize];
+    for (int i = 0; i < count; ++i) {
+        dst[i] = fill;
+    }
+    self->m_size = numElem;
+}
+}   // namespace ns_hkArray_hclTransformSet_hkContainerHeapAllocator_setSize

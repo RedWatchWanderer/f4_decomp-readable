@@ -1,0 +1,742 @@
+// Functions of Havok/animation/animation/playback/control/hkaAnimationControl in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+#include <intrin.h>
+#include <xmmintrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x1419ab950
+namespace ns_hkaAnimationControl_sampleTracks {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    float m10; // +0x10
+    uint8_t pad14[0x24];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x18];
+    Object3* m18; // +0x18
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(float, void*, void*);
+};
+
+
+void hkaAnimationControl_sampleTracks(Object* apArg1, void* apArg2, void* apArg3)
+{
+    apArg1->m38->m18->vf4(apArg1->m10, apArg2, apArg3);
+}
+}   // namespace ns_hkaAnimationControl_sampleTracks
+
+// @f4 0x1419ab980
+namespace ns_hkaAnimationControl_samplePartialTracks {
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+
+struct hkQsTransformf;
+
+struct TrackDispatcher {
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028(float reference, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights);
+};
+
+struct AnimationTarget {
+    uint8_t unknown000[0x18];
+    TrackDispatcher* unknown018;
+};
+
+struct hkaDefaultAnimationControl {
+    uint8_t unknown000[0x10];
+    float unknown010;
+    uint8_t unknown014[0x24];
+    AnimationTarget* unknown038;
+};
+
+void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* object, unsigned int trackCount, hkQsTransformf* transforms, unsigned int count, float* weights)
+{
+    TrackDispatcher* dispatcher = object->unknown038->unknown018;
+    dispatcher->unknown028(object->unknown010, trackCount, transforms, count, weights);
+}
+}   // namespace ns_hkaAnimationControl_samplePartialTracks
+
+// @f4 0x1419ab9c0
+namespace ns_hkaAnimationControl_setAnimationBinding {
+struct Object;
+
+struct Object
+{
+    char pad0[0x38];
+    void* m38; // +0x38
+};
+
+
+void hkaAnimationControl_initWeights(void*);
+
+struct HkReferencedObject
+{
+    virtual void vf1();
+    virtual void vf0();
+    virtual void vf2() throw();
+    virtual void vf3();
+    int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (0xffff0000 & oldVal) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* __restrict o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long oldVal, newVal;
+        long* word = (long*)&o->m8;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((0xffff & newVal) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+void hkaAnimationControl_setAnimationBinding(Object* apArg1, void* apArg2)
+{
+    if (apArg2 != 0)
+    {
+        HkAddReference(apArg2);
+    }
+    if ((&apArg1->m38)[0] != 0)
+    {
+        HkRemoveReference((apArg1->m38));
+    }
+    apArg1->m38 = apArg2;
+    hkaAnimationControl_initWeights(apArg1);
+}
+}   // namespace ns_hkaAnimationControl_setAnimationBinding
+
+// @f4 0x1419aba60
+namespace ns_hkaAnimationControl_addAnimationControlListener {
+// src: PC_PDB_2019 0x1419aba60
+
+extern char hkContainerHeapAllocator_s_alloc;
+extern void hkArrayUtil_reserveMore(void*, void*, int);
+
+// A Havok array of pointers: data, size, and the capacity with its flag bits.
+struct Array
+{
+    void* m_data;
+    int m_size;
+    int m_capacity;
+};
+
+// The listener owner: its listener array at +0x40.
+struct Owner
+{
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    Array m_listeners;  // 40
+    float m_motionTrackWeight;    // 50
+};
+
+// Appends a listener pointer to the owner's array, growing it by one step first when it is full.
+void hkaAnimationControl_addAnimationControlListener(Owner* self, void* listener)
+{
+    Array& a = self->m_listeners;
+    int n = a.m_capacity & 0x3fffffff;
+    if (a.m_size == n)
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &a, 8);
+    ((void**)a.m_data)[a.m_size] = listener;
+    ++a.m_size;
+}
+}   // namespace ns_hkaAnimationControl_addAnimationControlListener
+
+// @f4 0x1419abb20
+namespace ns_hkaAnimationControl_hasExtractedMotion {
+// src: PC_PDB_2019 0x1419abb20
+class hkaAnimationControl {
+public:
+    bool hasExtractedMotion() const;
+};
+
+bool hkaAnimationControl::hasExtractedMotion() const
+{
+    void* binding = *(void**)((char*)this + 0x38);
+    return binding != 0 &&
+        *(void**)((char*)(*(void**)((char*)binding + 0x18)) + 0x20) != 0;
+}
+}   // namespace ns_hkaAnimationControl_hasExtractedMotion
+
+// @f4 0x1419abb40
+namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrame {
+// src: PC_PDB_2019 0x1419abb40
+
+class hkQsTransformf;
+
+class hkaAnimationControl
+{
+public:
+    virtual void getExtractedMotionDeltaReferenceFrame(
+        float deltaTime, hkQsTransformf& deltaMotionOut) const;
+
+protected:
+    void getExtractedMotionDeltaReferenceFrameInternal(
+        float deltaTime, hkQsTransformf& deltaMotionOut, float fromTime, float toTime) const;
+};
+
+void hkaAnimationControl::getExtractedMotionDeltaReferenceFrame(
+    float deltaTime, hkQsTransformf& deltaMotionOut) const
+{
+    getExtractedMotionDeltaReferenceFrameInternal(deltaTime, deltaMotionOut, 0.0f, 0.0f);
+}
+}   // namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrame
+
+// @f4 0x1419abb60
+namespace ns_hkaAnimationControl_getNumberOfTransformTracks {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x18];
+    Object3* m18; // +0x18
+};
+
+struct Object3
+{
+    uint8_t pad0[0x18];
+    int m18; // +0x18
+};
+
+
+int hkaAnimationControl_getNumberOfTransformTracks(Object* apArg1)
+{
+    return apArg1->m38->m18->m18;
+}
+}   // namespace ns_hkaAnimationControl_getNumberOfTransformTracks
+
+// @f4 0x1419abb80
+namespace ns_hkaAnimationControl_getNumberOfFloatTracks {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x18];
+    Object3* m18; // +0x18
+};
+
+struct Object3
+{
+    uint8_t pad0[0x1c];
+    int m1c; // +0x1c
+};
+
+
+int hkaAnimationControl_getNumberOfFloatTracks(Object* apArg1)
+{
+    return apArg1->m38->m18->m1c;
+}
+}   // namespace ns_hkaAnimationControl_getNumberOfFloatTracks
+
+// @f4 0x1419abba0
+namespace ns_hkaAnimationControl_getNumTransformTrackToBoneIndices {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x28];
+    int m28; // +0x28
+};
+
+
+int hkaAnimationControl_getNumTransformTrackToBoneIndices(Object* apArg1)
+{
+    return apArg1->m38->m28;
+}
+}   // namespace ns_hkaAnimationControl_getNumTransformTrackToBoneIndices
+
+// @f4 0x1419abbb0
+namespace ns_hkaAnimationControl_getTransformTrackToBoneIndices {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x20];
+    void* m20; // +0x20
+};
+
+
+void* hkaAnimationControl_getTransformTrackToBoneIndices(Object* apArg1)
+{
+    return apArg1->m38->m20;
+}
+}   // namespace ns_hkaAnimationControl_getTransformTrackToBoneIndices
+
+// @f4 0x1419abbc0
+namespace ns_hkaAnimationControl_getNumFloatTrackToFloatSlotIndices {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x38];
+    int m38; // +0x38
+};
+
+
+int hkaAnimationControl_getNumFloatTrackToFloatSlotIndices(Object* apArg1)
+{
+    return apArg1->m38->m38;
+}
+}   // namespace ns_hkaAnimationControl_getNumFloatTrackToFloatSlotIndices
+
+// @f4 0x1419abbd0
+namespace ns_hkaAnimationControl_getFloatTrackToFloatSlotIndices {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x30];
+    void* m30; // +0x30
+};
+
+
+void* hkaAnimationControl_getFloatTrackToFloatSlotIndices(Object* apArg1)
+{
+    return apArg1->m38->m30;
+}
+}   // namespace ns_hkaAnimationControl_getFloatTrackToFloatSlotIndices
+
+// @f4 0x1419abbe0
+namespace ns_hkaAnimationControl_getNumPartitionIndices {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x48];
+    int m48; // +0x48
+};
+
+
+int hkaAnimationControl_getNumPartitionIndices(Object* apArg1)
+{
+    return apArg1->m38->m48;
+}
+}   // namespace ns_hkaAnimationControl_getNumPartitionIndices
+
+// @f4 0x1419abbf0
+namespace ns_hkaAnimationControl_getPartitionIndices {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    uint8_t pad0[0x40];
+    void* m40; // +0x40
+};
+
+
+void* hkaAnimationControl_getPartitionIndices(Object* apArg1)
+{
+    return apArg1->m38->m40;
+}
+}   // namespace ns_hkaAnimationControl_getPartitionIndices
+
+// @f4 0x1419abc00
+namespace ns_hkaAnimationControl_getSkeletonMapper {
+// src: PC_PDB_2019 0x1419abc00
+
+// hkaAnimationControl::getSkeletonMapper - virtual slot 17.
+// The control has no skeleton mapper to hand out here, so it returns null.
+
+class hkaSkeletonMapper;
+
+class hkaAnimationControl
+{
+public:
+    virtual const hkaSkeletonMapper* getSkeletonMapper() const;
+};
+
+const hkaSkeletonMapper* hkaAnimationControl::getSkeletonMapper() const
+{
+    return 0;
+}
+}   // namespace ns_hkaAnimationControl_getSkeletonMapper
+
+// @f4 0x1419abc10
+namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal {
+// src: PC_PDB_2019 0x1419abc10
+
+extern __m128 g_vectorfConstants_3_m128_f32_0;    // the unit scale triple
+extern __m128 g_vectorfConstants_32_m128_f32_0;    // the identity rotation
+
+struct hkVector4f
+{
+    __m128 m_quad;
+};
+
+struct hkQuaternionf
+{
+    __m128 m_vec;
+};
+
+class hkQsTransformf
+{
+public:
+    hkVector4f m_translation;   // 0x00
+    hkQuaternionf m_rotation;   // 0x10
+    hkVector4f m_scale;         // 0x20
+
+    void setIdentity()
+    {
+        m_translation.m_quad = _mm_setzero_ps();
+        m_rotation.m_vec = g_vectorfConstants_32_m128_f32_0;
+        m_scale.m_quad = g_vectorfConstants_3_m128_f32_0;
+    }
+};
+
+class hkaAnimation;
+
+// An animation samples the motion delta between two times.
+class hkaAnimation
+{
+public:
+    virtual void vfn00();
+    virtual void vfn01();
+    virtual void vfn02();
+    virtual void vfn03();
+    virtual void vfn04();
+    virtual void vfn05();
+    virtual void vfn06();
+    virtual void vfn07();
+    virtual void vfn08();
+    virtual void vfn09();
+    virtual void vfn10();
+    virtual void vfn11();
+    virtual void vfn12();
+    virtual void vfn13();
+    virtual void vfn14();
+    virtual void getExtractedMotionDelta( float localTime, float futureLocalTime, int loops,
+                                          hkQsTransformf& deltaMotionOut, float cropStartAmount,
+                                          float cropEndAmount ) const;
+};
+
+class hkaAnimationBinding
+{
+public:
+    void* m_vtable;                     // 0x00
+    int m_referenceCount;               // 0x08
+    int m_pad0c;                        // 0x0c
+    void* m_pad10;                      // 0x10
+    const hkaAnimation* m_animation;    // 0x18
+};
+
+struct hkArrayStub
+{
+    void* m_data;       // 0x00
+    int m_size;         // 0x08
+    int m_capacity;     // 0x0c
+};
+
+class hkaAnimationControl
+{
+public:
+    virtual void vfn0();
+    virtual void vfn1();
+    virtual void vfn2();
+    virtual void vfn3();
+    virtual void vfn4();
+    virtual void getFutureLocalTimeAndNumLoops( float deltaTime, float& futureLocalTime, int& loops ) const;
+
+    void getExtractedMotionDeltaReferenceFrameInternal( float deltaTime, hkQsTransformf& deltaMotionOut,
+                                                        float cropStartAmount, float cropEndAmount ) const;
+
+    int m_referenceCount;                    // 0x08
+    float m_pad0c;                           // 0x0c
+    float m_localTime;                       // 0x10
+    float m_weight;                          // 0x14
+    hkArrayStub m_transformTrackWeights;     // 0x18
+    hkArrayStub m_floatTrackWeights;         // 0x28
+    const hkaAnimationBinding* m_binding;    // 0x38
+    hkArrayStub m_listeners;                 // 0x40
+    float m_motionTrackWeight;               // 0x50
+};
+
+bool hkaAnimationControl_hasExtractedMotion( const hkaAnimationControl* pControl );  // hkaAnimationControl::hasExtractedMotion
+
+void hkaAnimationControl::getExtractedMotionDeltaReferenceFrameInternal(
+    float deltaTime, hkQsTransformf& deltaMotionOut, float cropStartAmount, float cropEndAmount ) const
+{
+    if ( !hkaAnimationControl_hasExtractedMotion( this ) )
+    {
+        deltaMotionOut.setIdentity();
+        return;
+    }
+
+    float futureLocalTime;
+    int loops;
+    getFutureLocalTimeAndNumLoops( deltaTime, futureLocalTime, loops );
+
+    const hkaAnimation* animation = m_binding->m_animation;
+    animation->getExtractedMotionDelta( m_localTime, futureLocalTime, loops, deltaMotionOut,
+                                        cropStartAmount, cropEndAmount );
+}
+}   // namespace ns_hkaAnimationControl_getExtractedMotionDeltaReferenceFrameInternal
+
+// @f4 0x1419abcd0
+namespace ns_hkaAnimationControl_initWeights {
+// src: PC_PDB_2019 0x1419abcd0
+
+class hkaAnimationBinding;
+class hkaAnimationControl;
+
+class hkaAnimation
+{
+public:
+    virtual ~hkaAnimation() {}
+    int m_reserved08[4];                 // 0x08 .. 0x18
+    int m_numTransformTracks;            // 0x18
+    int m_numFloatTracks;                // 0x1c
+};
+
+class hkaAnimationBinding
+{
+public:
+    virtual ~hkaAnimationBinding() {}
+    char m_reserved08[0x10];             // 0x08 .. 0x18
+    hkaAnimation const* m_animation;     // 0x18
+};
+
+class hkaAnimationControl : public hkReferencedObject
+{
+public:
+    float m_localTime;                                              // 0x10
+    float m_weight;                                                 // 0x14
+    hkArray<unsigned char, hkContainerHeapAllocator> m_transformTrackWeights; // 0x18
+    hkArray<unsigned char, hkContainerHeapAllocator> m_floatTrackWeights;     // 0x28
+    hkaAnimationBinding const* m_binding;                           // 0x38
+    hkArray<hkaAnimationControl*, hkContainerHeapAllocator> m_listeners;      // 0x40
+    float m_motionTrackWeight;                                      // 0x50
+
+protected:
+    void initWeights();
+};
+
+void hkaAnimationControl::initWeights()
+{
+    if (m_binding)
+    {
+        m_transformTrackWeights.reserve(16);
+        m_transformTrackWeights.setSize(m_binding->m_animation->m_numTransformTracks, (unsigned char)0xff);
+        m_floatTrackWeights.reserve(16);
+        m_floatTrackWeights.setSize(m_binding->m_animation->m_numFloatTracks, (unsigned char)0xff);
+    }
+}
+}   // namespace ns_hkaAnimationControl_initWeights
+
+// @f4 0x1419abf20
+namespace ns_hkArray_hkaAnimationControlListener_hkContainerHeapAllocator_dtor {
+// src: PC_PDB_2019 0x140060630 (twin 0x1419abf20)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f;
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void clearAndDeallocate() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_hkaAnimationControlListener_hkContainerHeapAllocator_dtor
+
+// @f4 0x1419abf90
+namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkaAnimationControl {
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
+    virtual void calcContentStatistics();
+    virtual void getClassType();
+    virtual void deleteObj();
+    union {
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+        long m_memSizeAndRefCount;
+    };
+};
+
+struct hkRefPtr {
+    hkReferencedObject* m_pntr;
+    ~hkRefPtr();
+};
+
+hkRefPtr::~hkRefPtr() {
+    hkReferencedObject* ptr = m_pntr;
+    if (ptr && ptr->m_memSizeAndFlags != 0) {
+        long oldVal;
+        long newVal;
+        do {
+            oldVal = ptr->m_memSizeAndRefCount;
+            newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
+        } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
+        if ((uint16_t)newVal == 0) {
+            ptr->deleteObj();
+        }
+    }
+    m_pntr = nullptr;
+}
+}   // namespace ns_hkRefPtr_hkaAnimationBinding_dtor_hkaAnimationControl
+
+// @f4 0x1419abff0
+namespace ns_hkaAnimationControl_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkaAnimationControl_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkaAnimationControl_operator_delete

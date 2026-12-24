@@ -1,0 +1,2522 @@
+// Functions of shared/facegen/BSFaceGenAnimationData in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <atomic>
+#include <intrin.h>
+#include <stdint.h>
+#include "MemoryManager.h"
+#include <new>
+#include <stdlib.h>
+#include <cstdlib>
+#include <string.h>
+#include "Setting.h"
+
+// @f4 0x140667cf0
+namespace ns_lambda_3917b636_operator_call_BSFaceGenAnimationData {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_3917b636_operator_call_BSFaceGenAnimationData(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_BSFaceGenAnimationData
+
+// @f4 0x140667d40
+namespace ns_lambda_4b841932_operator_call_BSFaceGenAnimationData {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+
+bool lambda_4b841932_operator_call_BSFaceGenAnimationData(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_BSFaceGenAnimationData
+
+// @f4 0x140667db0
+namespace ns_lambda_b4f61d57_operator_call_BSFaceGenAnimationData {
+struct MaskResponder14b5 {
+    virtual void open();
+    virtual void close();
+    virtual void sync();
+    virtual unsigned char consult(void* arg);   // 0x18
+};
+
+struct FlagHolder14b5 {
+    unsigned char* flags;            // 0x00
+    MaskResponder14b5* consulted;    // 0x08
+};
+
+int lambda_b4f61d57_operator_call_BSFaceGenAnimationData(FlagHolder14b5* self, void* unused, void* arg)
+{
+    if (arg != NULL) {
+        void* a = arg;
+        MaskResponder14b5* responder = self->consulted;
+        unsigned char* flags = self->flags;
+        unsigned char answer = responder->consult(a);
+        *flags &= answer;
+    }
+    return true;
+}
+}   // namespace ns_lambda_b4f61d57_operator_call_BSFaceGenAnimationData
+
+// @f4 0x140667e10
+namespace ns_lambda_8070c6ed_operator_call_BSFaceGenAnimationData {
+// lambda_8070c6ed_operator_call_BSFaceGenAnimationData: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+// answer into the result flag at +0x00. Always asks to continue (returns 1).
+// src: reasoned (name unknown)
+
+struct Item;
+
+class Checker {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool Unk04(Item* a_item);  // 20
+};
+
+struct Callback {
+    bool*              result;   // 00
+    Checker* checker;  // 08
+
+    uint32_t lambda_8070c6ed_operator_call_BSFaceGenAnimationData(void* a_key, Item* a_item);
+};
+
+uint32_t Callback::lambda_8070c6ed_operator_call_BSFaceGenAnimationData(void* a_key, Item* a_item)
+{
+    if (a_item) {
+        *result &= checker->Unk04(a_item);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_8070c6ed_operator_call_BSFaceGenAnimationData
+
+// @f4 0x140668040
+namespace ns_BSFaceGenAnimationData_ReleaseLipHandleIfFinished {
+extern const float real_3d088889;
+extern const float fDefaultEmotionTransitionTime_uValue_str;
+
+class LipSynchAnim
+{
+public:
+    float GetDuration() const { return frameCount * real_3d088889; }
+
+private:
+    unsigned int frameCount;
+};
+
+namespace LipSynchAnimDB
+{
+struct DBTraits;
+}
+
+namespace BSResource
+{
+struct EntryBase
+{
+    enum State
+    {
+        kStateMask = 0x70000000,
+        kLoaded = 0x30000000,
+        kInUse = 0x40000000
+    };
+
+    bool IsReady() const
+    {
+        unsigned int state = control & kStateMask;
+        return state == kLoaded || state == kInUse;
+    }
+
+    unsigned char resourceID[0xC];
+    unsigned int control;
+    unsigned char cacheLinks[0x10];
+};
+
+struct EntryDBBaseUtil
+{
+    static bool ReleaseEntryAction(EntryBase*);
+};
+
+template <class Traits, class DB>
+struct EntryDBTraits
+{
+    struct CArgs;
+};
+
+template <class Data, class Args>
+class Entry : public EntryBase
+{
+public:
+    Data data;
+};
+
+template <class EntryT>
+class EntryQueue
+{
+public:
+    void Push(EntryT*);
+
+private:
+    void* queueStorage[3];
+};
+
+template <class EntryT, unsigned int Buckets>
+class EntryBucketQueue
+{
+public:
+    void Push(EntryT* entry, unsigned int offset)
+    {
+        offset += currentBucket;
+        queues[offset & (Buckets - 1)].Push(entry);
+    }
+
+private:
+    EntryQueue<EntryT> queues[Buckets];
+    volatile unsigned int currentBucket;
+};
+
+template <class Traits>
+class EntryDB;
+
+typedef EntryDB<LipSynchAnimDB::DBTraits> LipEntryDB;
+typedef Entry<LipSynchAnim*, EntryDBTraits<LipSynchAnimDB::DBTraits, LipEntryDB>::CArgs> LipEntry;
+extern LipEntryDB* BSTSingletonSDMBase_pinstanceS_22;
+
+template <class Traits>
+class EntryDB
+{
+public:
+    static EntryDB* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_22; }
+
+    unsigned char resourceCache[0x2700];
+    EntryBucketQueue<LipEntry, 2> releaseQueue;
+};
+
+template <class EntryT, class DB>
+class RHandleType
+{
+public:
+    bool IsReady() const { return entry && entry->IsReady(); }
+    EntryT* entry;
+};
+}
+
+class BSSoundHandle
+{
+public:
+    BSSoundHandle() { Reset(); }
+
+    void Reset()
+    {
+        soundID = -1;
+        hasCachedState = false;
+        playbackState = 0;
+    }
+    bool IsPlaying() const;
+
+private:
+    unsigned int soundID;
+    bool hasCachedState;
+    unsigned char playbackState;
+};
+
+extern "C" bool BSSoundHandle_IsValid(const BSSoundHandle*);
+
+class BSFixedString
+{
+private:
+    const char* data;
+};
+
+namespace FaceEmotionalIdles
+{
+struct InstanceData
+{
+    unsigned int handle;
+    unsigned char instanceState[0x18];
+};
+
+enum TransitionRequestResult { kTransitionSucceeded };
+TransitionRequestResult TransitionToState(const BSFixedString&, const InstanceData&, float);
+}
+
+class BSFaceGenAnimationData
+{
+protected:
+    void ReleaseLipHandleIfFinished();
+
+private:
+    enum LipState
+    {
+        kDialogue = 1,
+        kFadingOut,
+        kIdle
+    };
+
+    typedef BSResource::RHandleType<BSResource::LipEntry, BSResource::LipEntryDB> LipHandle;
+    unsigned char animationData[0x2A0];
+    float lipTime;
+    FaceEmotionalIdles::InstanceData emotionalIdle;
+    LipHandle lipAnim;
+    BSSoundHandle lipSound;
+    BSFixedString emotionalExpression;
+    unsigned char eyeTrackingState[8];
+    LipState lipState;
+};
+
+// src: PC_PDB_2019 0x140668040
+void BSFaceGenAnimationData::ReleaseLipHandleIfFinished()
+{
+    if (lipAnim.IsReady() && !lipSound.IsPlaying() && !BSSoundHandle_IsValid(&lipSound)) {
+        if (!(lipAnim.entry->data->GetDuration() >= lipTime)) {
+            BSResource::LipEntry* entry = lipAnim.entry;
+            if (entry) {
+                lipAnim.entry = 0;
+                BSResource::LipEntryDB* db = BSResource::LipEntryDB::GetSingleton();
+                if (BSResource::EntryDBBaseUtil::ReleaseEntryAction(entry)) {
+                    db->releaseQueue.Push(entry, 1);
+                }
+            }
+            lipSound.Reset();
+            lipState = kFadingOut;
+            FaceEmotionalIdles::TransitionToState(emotionalExpression, emotionalIdle, fDefaultEmotionTransitionTime_uValue_str);
+        }
+    }
+}
+}   // namespace ns_BSFaceGenAnimationData_ReleaseLipHandleIfFinished
+
+// @f4 0x140668170
+namespace ns_BSFaceGenAnimationData_UpdateBlinking {
+static float interpolate(float from, float to, float fraction) {
+  return from + (to - from) * fraction;
+}
+static float clampedBlinkWeight(float value, float maxValue) {
+  float limited = maxValue;
+  if (value <= maxValue)
+    limited = value;
+  return limited > 0.0f ? limited : 0.0f;
+}
+struct FaceAnimationManager {
+  char state[0x34f0];
+  bool enabled;
+};
+extern FaceAnimationManager *BSTSingletonSDMBase_pinstanceS_24;
+extern bool bConstantsAllowForBlinking;
+extern bool bAllowBlinksDuringSpeech_uValue_str;                 // bAllowBlinksDuringSpeech
+extern float fBlinkDownTime_uValue_str, fBlinkUpTime_uValue_str; // fBlinkDownTime and fBlinkUpTime
+extern float fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str; // fBlinkDelayMin and fBlinkDelayMax
+extern float fFGBlinkClosedValue_uValue_str;                // fFGBlinkClosedValue
+extern float fBlinkDownTimeRecip,
+    fBlinkUpTimeRecip; // inverse closing and opening durations
+extern unsigned uFGBlinkLeftEyeMorphIndex_uValue_str,
+    uFGBlinkRightEyeMorphIndex_uValue_str; // left and right eye morph indices
+extern float BSRandom_Float(float minimum, float maximum);
+struct FaceDialogue {
+  unsigned state[3];
+  unsigned flags;
+};
+struct BSFaceGenAnimationData {
+  char controller[0x18];
+  float morphs[164];
+  enum BlinkState { Waiting, Closing, Opening, Reset, Forced } blinkState;
+  float blinkTimer, openValue;
+  char state[12];
+  FaceDialogue *dialogue;
+  char modes[19];
+  bool forceClosed;
+  void setMorph(unsigned index, float weight) {
+    morphs[index] = !(0.0f <= weight) ? 0.0f : weight;
+  }
+  void BlinkEyes(float fraction);
+};
+// src: settings fBlinkDownTime, fBlinkUpTime, bAllowBlinksDuringSpeech
+void BSFaceGenAnimationData_UpdateBlinking(BSFaceGenAnimationData *face, float delta) {
+  if (delta > 0.0f && BSTSingletonSDMBase_pinstanceS_24->enabled && bConstantsAllowForBlinking) {
+    float timer = face->blinkTimer;
+    switch (face->blinkState) {
+    case BSFaceGenAnimationData::Waiting:
+      if (face->dialogue) {
+        unsigned state = face->dialogue->flags & 0x70000000;
+        if ((state == 0x30000000 || state == 0x40000000) && !bAllowBlinksDuringSpeech_uValue_str)
+          break;
+      }
+      if (timer > delta)
+        timer -= delta;
+      else {
+        face->blinkState = BSFaceGenAnimationData::Closing;
+        timer = fBlinkDownTime_uValue_str;
+      }
+      {
+        float maxValue = fFGBlinkClosedValue_uValue_str;
+        float value = interpolate(face->openValue, maxValue, 0.0f);
+        float weight = clampedBlinkWeight(value, maxValue);
+        face->setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
+        face->setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
+      }
+      break;
+    case BSFaceGenAnimationData::Closing: {
+      float amount = 1.0f;
+      if (timer > delta) {
+        timer -= delta;
+        amount -= fBlinkDownTimeRecip * timer;
+      } else {
+        timer = fBlinkUpTime_uValue_str;
+        face->blinkState = BSFaceGenAnimationData::Opening;
+      }
+      {
+        float maxValue = fFGBlinkClosedValue_uValue_str;
+        float value = interpolate(face->openValue, maxValue, amount);
+        float weight = clampedBlinkWeight(value, maxValue);
+        face->setMorph(uFGBlinkLeftEyeMorphIndex_uValue_str, weight);
+        face->setMorph(uFGBlinkRightEyeMorphIndex_uValue_str, weight);
+      }
+      break;
+    }
+    case BSFaceGenAnimationData::Opening: {
+      float amount = 0.0f;
+      if (timer > delta) {
+        timer -= delta;
+        amount = fBlinkUpTimeRecip * timer;
+      } else {
+        timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
+        face->blinkState = BSFaceGenAnimationData::Waiting;
+      }
+      face->BlinkEyes(amount);
+      break;
+    }
+    case BSFaceGenAnimationData::Reset:
+      timer = BSRandom_Float(fBlinkDelayMin_uValue_str, fBlinkDelayMax_uValue_str);
+      face->blinkState = BSFaceGenAnimationData::Waiting;
+      break;
+    case BSFaceGenAnimationData::Forced:
+      if (face->forceClosed) {
+        float amount = 1.0f;
+        if (timer > delta) {
+          timer -= delta;
+          amount -= fBlinkDownTimeRecip * timer;
+        }
+        face->BlinkEyes(amount);
+      } else {
+        timer = fBlinkUpTime_uValue_str;
+        face->blinkState = BSFaceGenAnimationData::Opening;
+      }
+      break;
+    }
+    face->blinkTimer = timer;
+  }
+}
+}   // namespace ns_BSFaceGenAnimationData_UpdateBlinking
+
+// @f4 0x1406685f0
+namespace ns_BSFaceGenAnimationData_dtor {
+// src: RTTI vtable ??_7BSFaceGenAnimationData@@6B@
+extern const void* BSFaceGenAnimationData_vftable[];
+
+struct FaceGenResource;
+
+// Locked list of resources waiting to be released.
+struct ResourceReleaseQueue
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+// The two release queues the resource manager alternates between.
+struct ResourceReleaseQueues
+{
+    ResourceReleaseQueue queues[2];  // 00
+    uint32_t current;                // 30
+};
+
+struct ResourceManager
+{
+    ResourceReleaseQueues& ReleaseQueues() { return *reinterpret_cast<ResourceReleaseQueues*>(reinterpret_cast<uint8_t*>(this) + 0x2700); }
+};
+
+extern ResourceManager* BSTSingletonSDMBase_pinstanceS_22;
+
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(FaceGenResource* resource);
+void BSResource_EntryQueue_Push_BGSProcedureHeadtrack(ResourceReleaseQueue* queue, FaceGenResource* resource);
+
+struct AnimationHandle
+{
+    uint32_t id;
+    void FaceEmotionalIdles_InstanceData_dtor();
+};
+
+struct StringHandle
+{
+    const char* data;
+    void BSFixedString_dtor();
+};
+
+struct BSFaceGenAnimationData
+{
+    const void* const* vtable;
+
+    AnimationHandle& Handle() { return *reinterpret_cast<AnimationHandle*>(reinterpret_cast<uint8_t*>(this) + 0x2a4); }
+    FaceGenResource*& Resource() { return *reinterpret_cast<FaceGenResource**>(reinterpret_cast<uint8_t*>(this) + 0x2c0); }
+    StringHandle& Name() { return *reinterpret_cast<StringHandle*>(reinterpret_cast<uint8_t*>(this) + 0x2d0); }
+
+    void BSFaceGenAnimationData_dtor();
+};
+
+// Base class destructor.
+void NiExtraData_dtor(BSFaceGenAnimationData* data);
+
+// Destructor body: releases the name, hands the resource to the deferred release queue, frees the handle.
+void BSFaceGenAnimationData::BSFaceGenAnimationData_dtor()
+{
+    vtable = BSFaceGenAnimationData_vftable;
+    Name().BSFixedString_dtor();
+    FaceGenResource* resource = Resource();
+    if (resource)
+    {
+        ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_22;
+        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(resource))
+        {
+            ResourceReleaseQueues& queues = manager->ReleaseQueues();
+            uint32_t next = queues.current + 1;
+            const uint32_t* nextIndex = &next;
+            BSResource_EntryQueue_Push_BGSProcedureHeadtrack(&queues.queues[*nextIndex & 1], resource);
+        }
+    }
+    Handle().FaceEmotionalIdles_InstanceData_dtor();
+    NiExtraData_dtor(this);
+}
+}   // namespace ns_BSFaceGenAnimationData_dtor
+
+// @f4 0x140668690
+namespace ns_BSFaceGenAnimationData_Tag {
+extern int S2_BSFaceGenAnimationData;
+extern unsigned char tag_BSFaceGenAnimationData[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_BSFaceGenAnimationData_Tag_tag();
+
+void* BSFaceGenAnimationData_Tag()
+{
+    if ((S2_BSFaceGenAnimationData & 1) == 0)
+    {
+        S2_BSFaceGenAnimationData = S2_BSFaceGenAnimationData | 1;
+        BSFixedString_ctor_char(tag_BSFaceGenAnimationData, "FAD");
+        atexit_atonexit(atexit_BSFaceGenAnimationData_Tag_tag);
+    }
+    return tag_BSFaceGenAnimationData;
+}
+}   // namespace ns_BSFaceGenAnimationData_Tag
+
+// @f4 0x140668770
+namespace ns_BSFaceGenAnimationData_GetSpeechDelay {
+extern float fSpeechDelay_uValue_str;
+
+float BSFaceGenAnimationData_GetSpeechDelay()
+{
+    return fSpeechDelay_uValue_str;
+}
+}   // namespace ns_BSFaceGenAnimationData_GetSpeechDelay
+
+// @f4 0x140668800
+namespace ns_BSFaceGenAnimationData_ResetCurrentMorphsForDeath {
+struct Object;
+
+struct Object
+{
+	char pad00[0x2a8];
+	unsigned int u2a8;
+	float f2ac;
+};
+
+unsigned __int64 BSFaceGenAnimationData_ResetCurrentMorphs();
+
+void BSFaceGenAnimationData_ResetCurrentMorphsForDeath(Object* apThis, float afArg1)
+{
+	unsigned __int64 r0 = BSFaceGenAnimationData_ResetCurrentMorphs();
+	unsigned __int64 v0 = r0;
+	apThis->u2a8 = 5;
+	apThis->f2ac = afArg1;
+}
+}   // namespace ns_BSFaceGenAnimationData_ResetCurrentMorphsForDeath
+
+// @f4 0x140668900
+namespace ns_BSFaceGenAnimationData_TransitionToExpression {
+extern void* BSTSingletonSDMBase_pinstanceS_57;
+extern float fDefaultEmotionTransitionTime_uValue_str;
+extern float fVATSEmotionTransitionTime_uValue_str;
+
+int FaceEmotionalIdles_TransitionToState(void* arg, void* field, float tolerance);
+void BSFixedString_operator_assign_BSFixedString(void* target, void* arg);
+
+struct Owner
+{
+    uint8_t unk000[0x2a4];
+    uint8_t field2a4;
+    uint8_t unk2a5[0x2d0 - 0x2a5];
+    uint8_t target2d0;
+};
+
+bool BSFaceGenAnimationData_TransitionToExpression(Owner* owner, void* arg)
+{
+    void* global = BSTSingletonSDMBase_pinstanceS_57;
+    float tolerance = fDefaultEmotionTransitionTime_uValue_str;
+    if (*(int*)((uint8_t*)global + 0x40) != 0)
+        tolerance = fVATSEmotionTransitionTime_uValue_str;
+
+    int result = FaceEmotionalIdles_TransitionToState(arg, &owner->field2a4, tolerance);
+    if (result == -1)
+        return true;
+    if (result == 0)
+        BSFixedString_operator_assign_BSFixedString(&owner->target2d0, arg);
+    else
+        return false;
+    return true;
+}
+}   // namespace ns_BSFaceGenAnimationData_TransitionToExpression
+
+// @f4 0x140668980
+namespace ns_BSFaceGenAnimationData_GetEmotionalExpression {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x2a4];
+    unsigned char m8; // +0x8
+};
+
+void FaceEmotionalIdles_GetCurrentExpression(void*);
+
+void BSFaceGenAnimationData_GetEmotionalExpression(Object* apArg1)
+{
+    FaceEmotionalIdles_GetCurrentExpression(&apArg1->m8);
+}
+}   // namespace ns_BSFaceGenAnimationData_GetEmotionalExpression
+
+// @f4 0x140668e70
+namespace ns_BSFaceGenAnimationData_SetLipSynchAnimResource {
+extern "C" void BSResource_RHandleType_operator_assign_TESObjectREFR(void* self);
+extern "C" void FaceEmotionalIdles_TransitionForDialogue(void* a, void* b, float c);
+extern "C" void FaceEmotionalIdles_TransitionToState(void* a, void* b, float c);
+
+struct Cls {
+    uint8_t unk00[0x2a0];
+    uint32_t unk2a0;
+    uint8_t unk2a4[0x1c];
+    void* unk2c0;
+    uint8_t unk2c8[8];
+    uint8_t unk2d0[0x10];
+    uint32_t unk2e0;
+};
+
+extern "C" void BSFaceGenAnimationData_SetLipSynchAnimResource(Cls* self)
+{
+    BSResource_RHandleType_operator_assign_TESObjectREFR(&self->unk2c0);
+    void* p = self->unk2c0;
+    if (p != nullptr) {
+        uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0xc);
+        v &= 0x70000000U;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        v += 0xd0000000U;
+        if ((v & 0xefffffffU) == 0) {
+            FaceEmotionalIdles_TransitionForDialogue(&self->unk2d0, &self->unk2a4, 0.5f);
+            self->unk2e0 = 1;
+            self->unk2a0 = 0;
+            return;
+        }
+    }
+    if (self->unk2e0 != 3U) {
+        FaceEmotionalIdles_TransitionToState(&self->unk2d0, &self->unk2a4, 0.1f);
+        self->unk2e0 = 2;
+    }
+}
+}   // namespace ns_BSFaceGenAnimationData_SetLipSynchAnimResource
+
+// @f4 0x140668f30
+namespace ns_BSFaceGenAnimationData_GetBlinkStateString {
+struct BlinkStateOwner
+{
+    uint8_t unk000[0x2a8];
+    int32_t blinkState;
+};
+
+extern const char string_453[];
+extern const char string_454[];
+extern const char string_455[];
+extern const char string_456[];
+extern const char string_457[];
+extern const char string_458[];
+
+const char* BSFaceGenAnimationData_GetBlinkStateString(BlinkStateOwner* owner)
+{
+    const char* names[6];
+    names[0] = string_453;
+    names[1] = string_454;
+    names[2] = string_455;
+    names[3] = string_456;
+    names[4] = string_457;
+    names[5] = string_458;
+    return names[owner->blinkState];
+}
+}   // namespace ns_BSFaceGenAnimationData_GetBlinkStateString
+
+// @f4 0x140668fa0
+namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData {
+extern float fBlendInTimeAtStartOfLine_uValue_str;
+extern float fBlendOutTimeAtEndOfLine_uValue_str;
+
+struct Result
+{
+    uint64_t unknown000;
+    uint64_t unknown008;
+    uint64_t unknown010;
+    uint64_t unknown018;
+    uint32_t unknown020;
+    float unknown024;
+    float unknown028;
+    float unknown02c;
+    uint32_t unknown030;
+};
+
+Result* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData(Result* object, uint64_t first, uint64_t second, uint64_t third, uint32_t value, float number)
+{
+    object->unknown000 = first;
+    object->unknown008 = second;
+    object->unknown010 = third;
+    object->unknown018 = 0;
+    object->unknown020 = value;
+    object->unknown024 = number;
+    object->unknown028 = fBlendInTimeAtStartOfLine_uValue_str;
+    object->unknown02c = fBlendOutTimeAtEndOfLine_uValue_str;
+    object->unknown030 = 0;
+    return object;
+}
+}   // namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData
+
+// @f4 0x140668ff0
+namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData_2 {
+extern float fBlendInTimeAtStartOfLine_uValue_str;
+extern float fBlendOutTimeAtEndOfLine_uValue_str;
+
+struct BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData_2_Result
+{
+    uint64_t field000;
+    uint64_t field008;
+    uint64_t field010;
+    uint64_t field018;
+    uint32_t field020;
+    float field024;
+    float field028;
+    float field02c;
+    uint32_t field030;
+};
+
+BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData_2_Result* BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData_2(BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData_2_Result* object, uint64_t value000, uint64_t value008, uint64_t value010, uint32_t value020, float value024, uint64_t value018, uint32_t value030)
+{
+    object->field000 = value000;
+    object->field008 = value008;
+    object->field010 = value010;
+    object->field018 = value018;
+    object->field020 = value020;
+    object->field024 = value024;
+    object->field028 = fBlendInTimeAtStartOfLine_uValue_str;
+    object->field02c = fBlendOutTimeAtEndOfLine_uValue_str;
+    object->field030 = value030;
+    return object;
+}
+}   // namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLipFile_ctor_BSFaceGenAnimationData_2
+
+// @f4 0x140669050
+namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLip {
+enum SEX { Male, Female };
+class BSSoundHandle {
+public:
+  unsigned iSoundID;
+  bool bAssumeSuccess;
+  unsigned char eState;
+  bool IsPlaying() const;
+  unsigned GetPlaybackPosition() const;
+};
+extern unsigned char BSSoundHandle_IsValid(const BSSoundHandle *);
+class LipSynchAnim {
+public:
+  unsigned iNumFrames;
+  float Duration() const { return iNumFrames * (1.0f / 30.0f); }
+  bool IsOldVersion() const;
+  bool GetPhonemesForTime(float, float *, unsigned, SEX);
+};
+// src: PC_PDB_2019 bscore/bscoremath.h:141; Value is volatile unsigned int.
+template<class T> class BSTAtomicValue {
+public:
+  operator T() const { return Value; }
+  T Value;
+};
+struct LipResourceEntry {
+  unsigned fileID[3];
+  BSTAtomicValue<volatile unsigned> Ctrl; // src: PC_PDB_2019 BSResource::EntryBase +0xc
+  void *pStream;
+  LipResourceEntry *pNext;
+  LipSynchAnim *Data;
+};
+struct LipResourceHandle {
+  LipResourceEntry *entry;
+  bool IsReady() const {
+    if (!entry)
+      return false;
+    unsigned state = entry->Ctrl & 0x70000000;
+    return state == 0x30000000 || state == 0x40000000;
+  }
+};
+class BSFixedString;
+namespace FaceEmotionalIdles {
+struct InstanceData { unsigned uiInstanceHandle; };
+extern const BSFixedString &GetCurrentExpression(const InstanceData &);
+extern bool GetValuesForState(const BSFixedString &, float *);
+}
+extern float fSpeechDelay_uValue_str, fBlendInTimeAtStartOfLineGenerated_uValue_str, fBlendInTimeAtStartOfLineGeneratedLips_uValue_str;
+extern bool bBlendPCapEmotions_uValue_str;
+extern bool BlendOutLipFile_float_float_float_u_int(float, float, float *, unsigned);
+extern void BlendInLipFile_float_float_float_u_int_bool(float, float, float *, unsigned, bool);
+
+namespace BSFaceGenAnimationUtils {
+struct UpdateChannelsFromLipFile {
+  const LipResourceHandle &hLip;
+  BSSoundHandle hSound;
+  float *pSpeechChannelData, *pEmotionalData;
+  unsigned uiNumChannels;
+  float fCurrentTime;
+  const float fBlendInTime, fBlendOutTime;
+  SEX eSex;
+};
+enum UpdateFromLipResult { Unavailable = -1, Playing, Finished };
+// src: PC_PDB_2019 0x140669050
+UpdateFromLipResult UpdateChannelsFromLip(UpdateChannelsFromLipFile &arData,
+    float afDeltaTime, const FaceEmotionalIdles::InstanceData &arEmotionalData) {
+  if (!arData.hLip.IsReady())
+    return Unavailable;
+  LipSynchAnim *lip = arData.hLip.entry->Data;
+  float duration = lip ? lip->Duration() : 0.0f;
+  float time = 0.0f, offset = 0.0f;
+  if (!BSSoundHandle_IsValid(&arData.hSound)) {
+    time = arData.fCurrentTime + afDeltaTime;
+  } else if (arData.hSound.IsPlaying()) {
+    offset = lip && lip->IsOldVersion() ? fSpeechDelay_uValue_str : 0.0f;
+    time = arData.hSound.GetPlaybackPosition() * 0.001f + offset;
+    if (arData.fCurrentTime >= time)
+      time = arData.fCurrentTime + afDeltaTime;
+  }
+  float blendIn = lip && lip->IsOldVersion() ? fBlendInTimeAtStartOfLineGenerated_uValue_str : arData.fBlendInTime;
+  UpdateFromLipResult result;
+  if (lip && !(time >= duration - 1.0f / 30.0f)) {
+    if (time > lip->Duration() - arData.fBlendOutTime &&
+        lip->Duration() > arData.fBlendOutTime + blendIn) {
+      lip->GetPhonemesForTime(time, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
+      float elapsed = time - (lip->Duration() - arData.fBlendOutTime);
+      bool active = BlendOutLipFile_float_float_float_u_int(arData.fBlendOutTime, elapsed, arData.pSpeechChannelData, arData.uiNumChannels);
+      if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str) {
+        float stateData[54];
+        if (!lip->IsOldVersion() && arEmotionalData.uiInstanceHandle != ~0u &&
+            FaceEmotionalIdles::GetValuesForState(FaceEmotionalIdles::GetCurrentExpression(arEmotionalData), stateData))
+          memcpy_s(arData.pEmotionalData, sizeof(stateData), stateData, sizeof(stateData));
+        float weight = elapsed / arData.fBlendOutTime;
+        for (unsigned i = 0; i < arData.uiNumChannels; ++i)
+          arData.pEmotionalData[i] *= weight;
+      }
+      result = static_cast<unsigned char>(active) ? Playing : Finished;
+    } else {
+      unsigned active = lip->GetPhonemesForTime(time, arData.pSpeechChannelData, arData.uiNumChannels, arData.eSex);
+      if (!(time >= blendIn + offset) && lip->Duration() > blendIn + arData.fBlendOutTime) {
+        float elapsed = time - offset;
+        float weight = elapsed / blendIn;
+        float lips = elapsed / fBlendInTimeAtStartOfLineGeneratedLips_uValue_str;
+        if (lips > 1.0f) lips = 1.0f;
+        else if (!(lips >= 0.0f)) lips = 0.0f;
+        BlendInLipFile_float_float_float_u_int_bool(weight, lips, arData.pSpeechChannelData, arData.uiNumChannels, lip->IsOldVersion());
+        if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str) {
+          float emotional = 1.0f - weight;
+          for (unsigned i = 0; i < arData.uiNumChannels; ++i)
+            arData.pEmotionalData[i] *= emotional;
+        }
+      } else if (arData.pEmotionalData && bBlendPCapEmotions_uValue_str)
+        memset(arData.pEmotionalData, 0, arData.uiNumChannels * sizeof(float));
+      result = static_cast<unsigned char>(active) ? Playing : Finished;
+    }
+  } else {
+    memset(arData.pSpeechChannelData, 0, arData.uiNumChannels * sizeof(float));
+    result = time - afDeltaTime > duration ? Finished : Playing;
+  }
+  arData.fCurrentTime = time;
+  return result;
+}
+}
+}   // namespace ns_BSFaceGenAnimationUtils_UpdateChannelsFromLip
+
+// @f4 0x140669490
+namespace ns_lambda_5e1bb7e9_operator_call {
+struct Target;
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_5e1bb7e9_operator_call(Target** slot)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_5e1bb7e9_operator_call
+
+// @f4 0x1406694c0
+namespace ns_lambda_7e4e145a_operator_call {
+struct Target;
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_7e4e145a_operator_call(Target** slot)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_7e4e145a_operator_call
+
+// @f4 0x140669660
+namespace ns_UpdateBlendInTimeRecip {
+extern float fBlendInTimeRecip;   // the blend speed that goes with fBlendInTimeAtStartOfLine
+
+// src: reasoned name (the handler BSFaceGenAnimationData::InitSDM installs for fBlendInTimeAtStartOfLine)
+void OnBlendInTimeChanged(const Setting& setting)
+{
+    const float time = setting.Float();
+    if (time > 0.001f)
+        fBlendInTimeRecip = 1.0f / time;
+    else
+        fBlendInTimeRecip = 0.0f;
+}
+}   // namespace ns_UpdateBlendInTimeRecip
+
+// @f4 0x1406696a0
+namespace ns_BlendInLipFile {
+// BlendInLipFile_float_float_float_u_int_bool: 287 bytes.
+// Real name (PC_PDB_2019): `anonymous namespace'::BlendInLipFile
+// Declaration: void `anonymous namespace'::BlendInLipFile(float afWeight, float afWeightLips, float* apModify, unsigned int auiNumValues, bool abGenerated)
+// Original source file: Shared/FaceGen/BSFaceGenAnimationData.cpp
+// Tag it: // src: PC_PDB_2019 0x1406696a0
+// Read it with `python3 f4check.py --disasm 0x1406696a0` (from your own executable),
+// write it below, then check with `python3 f4check.py starter.cpp --pack .`
+
+// src: PC_PDB_2019 0x1406696a0
+
+namespace {
+typedef struct {
+    unsigned char generated;
+    unsigned char pad[15];
+} LipEntry;
+}
+
+extern "C" const LipEntry BSFaceGenMorphData_Morphs_0_bBlendIn[];
+
+namespace {
+void BlendInLipFile(float afWeight, float afWeightLips, float* apModify,
+                    unsigned int auiNumValues, bool abGenerated)
+{
+    unsigned int i = 0;
+    for (; i < auiNumValues; ++i) {
+        apModify[i] *= (abGenerated && !BSFaceGenMorphData_Morphs_0_bBlendIn[i].generated) ? afWeightLips : afWeight;
+    }
+}
+}
+}   // namespace ns_BlendInLipFile
+
+// @f4 0x140669930
+namespace ns_lambda_e76ed0ee_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_e76ed0ee_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_e76ed0ee_operator_call
+
+// @f4 0x1406699b0
+namespace ns_lambda_1000518a_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_1000518a_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_1000518a_operator_call
+
+// @f4 0x140669a60
+namespace ns_lambda_b6d06c61_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_b6d06c61_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_b6d06c61_operator_call
+
+// @f4 0x140669a80
+namespace ns_lambda_b6d06c61_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_b6d06c61_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_b6d06c61_helper_func_cdecl
+
+// @f4 0x140669ad0
+namespace ns_lambda_10572e4a_operator_call {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+
+bool lambda_10572e4a_operator_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_10572e4a_operator_call
+
+// @f4 0x140669b20
+namespace ns_lambda_10572e4a_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_10572e4a_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_10572e4a_helper_func_cdecl
+
+// @f4 0x140669ba0
+namespace ns_lambda_178738e0_operator_call {
+class TESForm;
+class FormEntryArray;
+
+struct FormEntry {
+    TESForm* form;
+};
+
+struct FormTypeCollector {
+    const uint8_t* formType;
+    FormEntryArray** output;
+};
+
+uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
+
+// src: reasoned name from comparing the form type before appending its entry.
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+{
+    const uint8_t wantedType = *collector->formType;
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    if (entryType == wantedType) {
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_178738e0_operator_call
+
+// @f4 0x140669be0
+namespace ns_lambda_0aceac51_operator_call {
+// The item appended by the shared array-append routine.
+struct AppendedItem;
+
+// Appends an item to a dynamic array; the second argument is the source item.
+extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* array, const AppendedItem* item);
+
+struct OwnerHolder {
+    void* array;          // +0x00
+};
+
+struct OwnerRoot {
+    OwnerHolder* holder;  // +0x00
+};
+
+// src: reasoned name -- forwards an item to the array held by a nested owner.
+int AppendViaOwner(OwnerRoot* root, const AppendedItem* item) {
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(root->holder->array, item);
+    return 1;
+}
+}   // namespace ns_lambda_0aceac51_operator_call
+
+// @f4 0x140669c20
+namespace ns_lambda_3cef1b28_operator_call {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target*** target;
+};
+
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int lambda_3cef1b28_operator_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    return 1;
+}
+}   // namespace ns_lambda_3cef1b28_operator_call
+
+// @f4 0x140669c90
+namespace ns_BSFaceGenAnimationData_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void BSFaceGenAnimationData_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* BSFaceGenAnimationData_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    BSFaceGenAnimationData_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BSFaceGenAnimationData_scalar_deleting_dtor
+
+// @f4 0x140669cf0
+namespace ns_BSFaceGenAnimationData_GetRTTI {
+struct NiRTTI;
+extern const NiRTTI BSFaceGenAnimationData_ms_RTTI;
+
+class BSFaceGenAnimationData {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* BSFaceGenAnimationData::GetRTTI() const
+{
+    return &BSFaceGenAnimationData_ms_RTTI;
+}
+}   // namespace ns_BSFaceGenAnimationData_GetRTTI
+
+// @f4 0x140669d00
+namespace ns_FaceEmotionalIdles_InstanceData_IsValid {
+bool FaceEmotionalIdles_InstanceData_IsValid(const int* value)
+{
+    return *value != -1;
+}
+}   // namespace ns_FaceEmotionalIdles_InstanceData_IsValid
+
+// @f4 0x140669d10
+namespace ns_BSFaceGenManager_QUseProceduralEyeBlinking {
+// src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x34F0.
+uint8_t BSFaceGenManager_QUseProceduralEyeBlinking(void* object)
+{
+    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x34F0);
+}
+}   // namespace ns_BSFaceGenManager_QUseProceduralEyeBlinking
+
+// @f4 0x142a51ab0
+namespace ns_init_BSFaceGenAnimationData_ms_RTTI {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+extern unsigned char BSFaceGenAnimationData_ms_RTTI[];
+extern unsigned char NiExtraData_ms_RTTI[];
+void NiRTTI_ctor(void*, const char*, void*);
+
+void init_BSFaceGenAnimationData_ms_RTTI()
+{
+    NiRTTI_ctor(BSFaceGenAnimationData_ms_RTTI, "BSFaceGenAnimationData", NiExtraData_ms_RTTI);
+}
+}   // namespace ns_init_BSFaceGenAnimationData_ms_RTTI
+
+// @f4 0x142a51ad0
+namespace ns_init_DEG_15_BSFaceGenAnimationData {
+extern float DEG_1_BSFaceGenAnimationData;
+extern float real_41700000;
+extern float DEG_15_BSFaceGenAnimationData;
+
+void init_DEG_15_BSFaceGenAnimationData()
+{
+	DEG_15_BSFaceGenAnimationData = real_41700000 * DEG_1_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_DEG_15_BSFaceGenAnimationData
+
+// @f4 0x142a51af0
+namespace ns_init_DEG_1_BSFaceGenAnimationData {
+extern float DEG_TO_RAD_BSFaceGenAnimationData;
+extern float DEG_1_BSFaceGenAnimationData;
+
+void init_DEG_1_BSFaceGenAnimationData()
+{
+    DEG_1_BSFaceGenAnimationData = DEG_TO_RAD_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_DEG_1_BSFaceGenAnimationData
+
+// @f4 0x142a51b10
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData {
+extern unsigned char EmptyIdentifierSC_BSFaceGenAnimationData[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSFaceGenAnimationData, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenAnimationData
+
+// @f4 0x142a51b20
+namespace ns_init_bAllowBlinksDuringSpeech {
+class Setting;
+
+// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class GameSettingCollection
+{
+public:
+    virtual ~GameSettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
+extern Setting bAllowBlinksDuringSpeech_2;   // GameSetting "bAllowBlinksDuringSpeech"
+void SettingT_GameSettingCollection_InitCollection();   // creates the GameSettingCollection singleton on first use
+void atexit_bAllowBlinksDuringSpeech();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the GameSetting "bAllowBlinksDuringSpeech": registers it with the GameSettingCollection.
+// src: STRING "bAllowBlinksDuringSpeech" (the key of the setting at bAllowBlinksDuringSpeech_2)
+void InitGameSetting_bAllowBlinksDuringSpeech()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Add(&bAllowBlinksDuringSpeech_2);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_bAllowBlinksDuringSpeech);
+}
+}   // namespace ns_init_bAllowBlinksDuringSpeech
+
+// @f4 0x142a51c50
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData {
+extern float fHk2BSScaleSC_BSFaceGenAnimationData;
+extern float fBS2HkScaleSC_BSFaceGenAnimationData;
+
+float init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData()
+{
+    fBS2HkScaleSC_BSFaceGenAnimationData = 1.0f / fHk2BSScaleSC_BSFaceGenAnimationData;
+    return 1.0f / fHk2BSScaleSC_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSFaceGenAnimationData
+
+// @f4 0x142a52d80
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSFaceGenAnimationData {
+extern float DEG_15_BSFaceGenAnimationData;
+extern float fMaxAngleToConsiderForwardC_BSFaceGenAnimationData;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSFaceGenAnimationData()
+{
+    fMaxAngleToConsiderForwardC_BSFaceGenAnimationData = DEG_15_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSFaceGenAnimationData
+
+// @f4 0x142a52da0
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSFaceGenAnimationData {
+extern float DEG_15_BSFaceGenAnimationData;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSFaceGenAnimationData;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSFaceGenAnimationData()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSFaceGenAnimationData = DEG_15_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BSFaceGenAnimationData
+
+// @f4 0x142a52f10
+namespace ns_init_Movement_Constants_fSmallAngleS_BSFaceGenAnimationData {
+extern float DEG_1_BSFaceGenAnimationData;
+extern float fSmallAngleS_BSFaceGenAnimationData;
+
+void init_Movement_Constants_fSmallAngleS_BSFaceGenAnimationData()
+{
+    fSmallAngleS_BSFaceGenAnimationData = DEG_1_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSFaceGenAnimationData
+
+// @f4 0x142a52f30
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSFaceGenAnimationData {
+extern float DEG_1_BSFaceGenAnimationData;
+extern float fSmallAngleSpeedS_BSFaceGenAnimationData;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BSFaceGenAnimationData()
+{
+    fSmallAngleSpeedS_BSFaceGenAnimationData = DEG_1_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSFaceGenAnimationData
+
+// @f4 0x142a530a0
+namespace ns_init_sNeutralEmotionalState {
+class Setting;
+
+// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class GameSettingCollection
+{
+public:
+    virtual ~GameSettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
+extern Setting sNeutralEmotionalState;   // GameSetting "sDefaultEmotionalState"
+void SettingT_GameSettingCollection_InitCollection();   // creates the GameSettingCollection singleton on first use
+void atexit_sNeutralEmotionalState();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the GameSetting "sDefaultEmotionalState": registers it with the GameSettingCollection.
+// src: STRING "sDefaultEmotionalState" (the key of the setting at sNeutralEmotionalState)
+void InitGameSetting_sDefaultEmotionalState()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Add(&sNeutralEmotionalState);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_sNeutralEmotionalState);
+}
+}   // namespace ns_init_sNeutralEmotionalState
+
+// @f4 0x142a53100
+namespace ns_init_uFGBlinkLeftEyeMorphIndex {
+class Setting;
+
+// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class GameSettingCollection
+{
+public:
+    virtual ~GameSettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
+extern Setting uFGBlinkLeftEyeMorphIndex_2;   // GameSetting "uFGBlinkLeftEyeMorphIndex"
+void SettingT_GameSettingCollection_InitCollection();   // creates the GameSettingCollection singleton on first use
+void atexit_uFGBlinkLeftEyeMorphIndex();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the GameSetting "uFGBlinkLeftEyeMorphIndex": registers it with the GameSettingCollection.
+// src: STRING "uFGBlinkLeftEyeMorphIndex" (the key of the setting at uFGBlinkLeftEyeMorphIndex_2)
+void InitGameSetting_uFGBlinkLeftEyeMorphIndex()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Add(&uFGBlinkLeftEyeMorphIndex_2);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_uFGBlinkLeftEyeMorphIndex);
+}
+}   // namespace ns_init_uFGBlinkLeftEyeMorphIndex
+
+// @f4 0x142a53160
+namespace ns_init_uFGBlinkRightEyeMorphIndex {
+class Setting;
+
+// src: RTTI (GameSettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class GameSettingCollection
+{
+public:
+    virtual ~GameSettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;   // the GameSettingCollection singleton
+extern Setting uFGBlinkRightEyeMorphIndex_2;   // GameSetting "uFGBlinkRightEyeMorphIndex"
+void SettingT_GameSettingCollection_InitCollection();   // creates the GameSettingCollection singleton on first use
+void atexit_uFGBlinkRightEyeMorphIndex();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the GameSetting "uFGBlinkRightEyeMorphIndex": registers it with the GameSettingCollection.
+// src: STRING "uFGBlinkRightEyeMorphIndex" (the key of the setting at uFGBlinkRightEyeMorphIndex_2)
+void InitGameSetting_uFGBlinkRightEyeMorphIndex()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Add(&uFGBlinkRightEyeMorphIndex_2);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_uFGBlinkRightEyeMorphIndex);
+}
+}   // namespace ns_init_uFGBlinkRightEyeMorphIndex
+
+// @f4 0x142a531c0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BSFaceGenAnimationData {
+extern float fBS2HkScaleSC_BSFaceGenAnimationData;
+extern float vBS2HkScaleSC_BSFaceGenAnimationData;
+extern float vBS2HkScaleSC_m128_f32_1_BSFaceGenAnimationData;
+extern float vBS2HkScaleSC_m128_f32_2_BSFaceGenAnimationData;
+
+void init_bhkConvert_vBS2HkScaleSC_BSFaceGenAnimationData()
+{
+	vBS2HkScaleSC_BSFaceGenAnimationData = fBS2HkScaleSC_BSFaceGenAnimationData;
+	vBS2HkScaleSC_m128_f32_1_BSFaceGenAnimationData = fBS2HkScaleSC_BSFaceGenAnimationData;
+	vBS2HkScaleSC_m128_f32_2_BSFaceGenAnimationData = fBS2HkScaleSC_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSFaceGenAnimationData
+
+// @f4 0x142a531f0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData {
+extern float fHk2BSScaleSC_BSFaceGenAnimationData;
+extern float vHk2BSScaleSC_BSFaceGenAnimationData;
+extern float vHk2BSScaleSC_m128_f32_1_BSFaceGenAnimationData;
+extern float vHk2BSScaleSC_m128_f32_2_BSFaceGenAnimationData;
+
+void init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData()
+{
+	vHk2BSScaleSC_BSFaceGenAnimationData = fHk2BSScaleSC_BSFaceGenAnimationData;
+	vHk2BSScaleSC_m128_f32_1_BSFaceGenAnimationData = fHk2BSScaleSC_BSFaceGenAnimationData;
+	vHk2BSScaleSC_m128_f32_2_BSFaceGenAnimationData = fHk2BSScaleSC_BSFaceGenAnimationData;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSFaceGenAnimationData
+
+// @f4 0x142bb61b0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenAnimationData {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSFaceGenAnimationData
+
+// @f4 0x142bb6250
+namespace ns_atexit_bAllowBlinksDuringSpeech {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "bAllowBlinksDuringSpeech".
+extern SettingT<GameSettingCollection> bAllowBlinksDuringSpeech_2;
+
+// Exit-time destructor of the game setting "bAllowBlinksDuringSpeech".  src: STRING "bAllowBlinksDuringSpeech" (the setting's key)
+void DestroyGameSetting_bAllowBlinksDuringSpeech()
+{
+    bAllowBlinksDuringSpeech_2.~SettingT();
+}
+}   // namespace ns_atexit_bAllowBlinksDuringSpeech
+
+// @f4 0x142bb62d0
+namespace ns_atexit_fAllowedBlendLipMorphOutSpeedPerSecond {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fAllowedBlendLipMorphOutSpeedPerSecond".
+extern SettingT<GameSettingCollection> fAllowedBlendLipMorphOutSpeedPerSecond_2;
+
+// Exit-time destructor of the game setting "fAllowedBlendLipMorphOutSpeedPerSecond".  src: STRING "fAllowedBlendLipMorphOutSpeedPerSecond" (the setting's key)
+void DestroyGameSetting_fAllowedBlendLipMorphOutSpeedPerSecond()
+{
+    fAllowedBlendLipMorphOutSpeedPerSecond_2.~SettingT();
+}
+}   // namespace ns_atexit_fAllowedBlendLipMorphOutSpeedPerSecond
+
+// @f4 0x142bb6310
+namespace ns_atexit_fBlendInTimeAtStartOfLine {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fBlendInTimeAtStartOfLine".
+extern SettingT<GameSettingCollection> fBlendInTimeAtStartOfLine_2;
+
+// Exit-time destructor of the game setting "fBlendInTimeAtStartOfLine".  src: STRING "fBlendInTimeAtStartOfLine" (the setting's key)
+void DestroyGameSetting_fBlendInTimeAtStartOfLine()
+{
+    fBlendInTimeAtStartOfLine_2.~SettingT();
+}
+}   // namespace ns_atexit_fBlendInTimeAtStartOfLine
+
+// @f4 0x142bb6350
+namespace ns_atexit_fBlendInTimeAtStartOfLineGenerated {
+struct GameSetting;
+
+class GameSettingCollection
+{
+public:
+    virtual ~GameSettingCollection();
+    virtual void Add(GameSetting* setting);
+    virtual void Remove(GameSetting* setting);
+};
+
+struct GameSetting
+{
+    const void* const* dispatchTable;
+};
+
+extern const void* const SettingT_GameSettingCollection_vftable[];
+extern GameSetting fBlendInTimeAtStartOfLineGenerated;
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(GameSetting* setting);
+
+void atexit_fBlendInTimeAtStartOfLineGenerated()
+{
+    fBlendInTimeAtStartOfLineGenerated.dispatchTable = SettingT_GameSettingCollection_vftable;
+    SettingT_GameSettingCollection_InitCollection();
+    SettingT_GameSettingCollection_pCollection->Remove(&fBlendInTimeAtStartOfLineGenerated);
+    Setting_dtor(&fBlendInTimeAtStartOfLineGenerated);
+}
+}   // namespace ns_atexit_fBlendInTimeAtStartOfLineGenerated
+
+// @f4 0x142bb6390
+namespace ns_atexit_fBlendInTimeAtStartOfLineGeneratedLips {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fBlendInTimeAtStartOfLineGeneratedLips".
+extern SettingT<GameSettingCollection> fBlendInTimeAtStartOfLineGeneratedLips_2;
+
+// Exit-time destructor of the game setting "fBlendInTimeAtStartOfLineGeneratedLips".  src: STRING "fBlendInTimeAtStartOfLineGeneratedLips" (the setting's key)
+void DestroyGameSetting_fBlendInTimeAtStartOfLineGeneratedLips()
+{
+    fBlendInTimeAtStartOfLineGeneratedLips_2.~SettingT();
+}
+}   // namespace ns_atexit_fBlendInTimeAtStartOfLineGeneratedLips
+
+// @f4 0x142bb63d0
+namespace ns_atexit_fBlendOutTimeAtEndOfLine {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fBlendOutTimeAtEndOfLine".
+extern SettingT<GameSettingCollection> fBlendOutTimeAtEndOfLine_2;
+
+// Exit-time destructor of the game setting "fBlendOutTimeAtEndOfLine".  src: STRING "fBlendOutTimeAtEndOfLine" (the setting's key)
+void DestroyGameSetting_fBlendOutTimeAtEndOfLine()
+{
+    fBlendOutTimeAtEndOfLine_2.~SettingT();
+}
+}   // namespace ns_atexit_fBlendOutTimeAtEndOfLine
+
+// @f4 0x142bb6410
+namespace ns_atexit_fBlinkDelayMax {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fBlinkDelayMax".
+extern SettingT<GameSettingCollection> fBlinkDelayMax_2;
+
+// Exit-time destructor of the game setting "fBlinkDelayMax".  src: STRING "fBlinkDelayMax" (the setting's key)
+void DestroyGameSetting_fBlinkDelayMax()
+{
+    fBlinkDelayMax_2.~SettingT();
+}
+}   // namespace ns_atexit_fBlinkDelayMax
+
+// @f4 0x142bb6450
+namespace ns_atexit_fBlinkDelayMin {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fBlinkDelayMin".
+extern SettingT<GameSettingCollection> fBlinkDelayMin_2;
+
+// Exit-time destructor of the game setting "fBlinkDelayMin".  src: STRING "fBlinkDelayMin" (the setting's key)
+void DestroyGameSetting_fBlinkDelayMin()
+{
+    fBlinkDelayMin_2.~SettingT();
+}
+}   // namespace ns_atexit_fBlinkDelayMin
+
+// @f4 0x142bb6490
+namespace ns_atexit_fBlinkDownTime {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fBlinkDownTime".
+extern SettingT<GameSettingCollection> fBlinkDownTime_2;
+
+// Exit-time destructor of the game setting "fBlinkDownTime".  src: STRING "fBlinkDownTime" (the setting's key)
+void DestroyGameSetting_fBlinkDownTime()
+{
+    fBlinkDownTime_2.~SettingT();
+}
+}   // namespace ns_atexit_fBlinkDownTime
+
+// @f4 0x142bb64d0
+namespace ns_atexit_fBlinkUpTime {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fBlinkUpTime".
+extern SettingT<GameSettingCollection> fBlinkUpTime_2;
+
+// Exit-time destructor of the game setting "fBlinkUpTime".  src: STRING "fBlinkUpTime" (the setting's key)
+void DestroyGameSetting_fBlinkUpTime()
+{
+    fBlinkUpTime_2.~SettingT();
+}
+}   // namespace ns_atexit_fBlinkUpTime
+
+// @f4 0x142bb6510
+namespace ns_atexit_fDefaultDialogueEmotionTransitionTime {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fDefaultDialogueEmotionTransitionTime".
+extern SettingT<GameSettingCollection> fDefaultDialogueEmotionTransitionTime_2;
+
+// Exit-time destructor of the game setting "fDefaultDialogueEmotionTransitionTime".  src: STRING "fDefaultDialogueEmotionTransitionTime" (the setting's key)
+void DestroyGameSetting_fDefaultDialogueEmotionTransitionTime()
+{
+    fDefaultDialogueEmotionTransitionTime_2.~SettingT();
+}
+}   // namespace ns_atexit_fDefaultDialogueEmotionTransitionTime
+
+// @f4 0x142bb6550
+namespace ns_atexit_fDefaultEmotionTransitionTime {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fDefaultEmotionTransitionTime".
+extern SettingT<GameSettingCollection> fDefaultEmotionTransitionTime_2;
+
+// Exit-time destructor of the game setting "fDefaultEmotionTransitionTime".  src: STRING "fDefaultEmotionTransitionTime" (the setting's key)
+void DestroyGameSetting_fDefaultEmotionTransitionTime()
+{
+    fDefaultEmotionTransitionTime_2.~SettingT();
+}
+}   // namespace ns_atexit_fDefaultEmotionTransitionTime
+
+// @f4 0x142bb6c50
+namespace ns_atexit_fFGBlinkClosedValue {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fFGBlinkClosedValue".
+extern SettingT<GameSettingCollection> fFGBlinkClosedValue_2;
+
+// Exit-time destructor of the game setting "fFGBlinkClosedValue".  src: STRING "fFGBlinkClosedValue" (the setting's key)
+void DestroyGameSetting_fFGBlinkClosedValue()
+{
+    fFGBlinkClosedValue_2.~SettingT();
+}
+}   // namespace ns_atexit_fFGBlinkClosedValue
+
+// @f4 0x142bb6c90
+namespace ns_atexit_fLidsFollowingEyesScale {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fLidsFollowingEyesScale".
+extern SettingT<GameSettingCollection> fLidsFollowingEyesScale_2;
+
+// Exit-time destructor of the game setting "fLidsFollowingEyesScale".  src: STRING "fLidsFollowingEyesScale" (the setting's key)
+void DestroyGameSetting_fLidsFollowingEyesScale()
+{
+    fLidsFollowingEyesScale_2.~SettingT();
+}
+}   // namespace ns_atexit_fLidsFollowingEyesScale
+
+// @f4 0x142bb6d50
+namespace ns_atexit_fMaxUpDownEyeMovementPerSecondTexCoords {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fMaxUpDownEyeMovementPerSecondTexCoords".
+extern SettingT<GameSettingCollection> fMaxUpDownEyeMovementPerSecondTexCoords_2;
+
+// Exit-time destructor of the game setting "fMaxUpDownEyeMovementPerSecondTexCoords".  src: STRING "fMaxUpDownEyeMovementPerSecondTexCoords" (the setting's key)
+void DestroyGameSetting_fMaxUpDownEyeMovementPerSecondTexCoords()
+{
+    fMaxUpDownEyeMovementPerSecondTexCoords_2.~SettingT();
+}
+}   // namespace ns_atexit_fMaxUpDownEyeMovementPerSecondTexCoords
+
+// @f4 0x142bb6d90
+namespace ns_atexit_fSpeechDelay {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fSpeechDelay".
+extern SettingT<GameSettingCollection> fSpeechDelay_2;
+
+// Exit-time destructor of the game setting "fSpeechDelay".  src: STRING "fSpeechDelay" (the setting's key)
+void DestroyGameSetting_fSpeechDelay()
+{
+    fSpeechDelay_2.~SettingT();
+}
+}   // namespace ns_atexit_fSpeechDelay
+
+// @f4 0x142bb6dd0
+namespace ns_atexit_fTimeBetweenHeadtrackSelectAndEyeMove {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fTimeBetweenHeadtrackSelectAndEyeMove".
+extern SettingT<GameSettingCollection> fTimeBetweenHeadtrackSelectAndEyeMove_2;
+
+// Exit-time destructor of the game setting "fTimeBetweenHeadtrackSelectAndEyeMove".  src: STRING "fTimeBetweenHeadtrackSelectAndEyeMove" (the setting's key)
+void DestroyGameSetting_fTimeBetweenHeadtrackSelectAndEyeMove()
+{
+    fTimeBetweenHeadtrackSelectAndEyeMove_2.~SettingT();
+}
+}   // namespace ns_atexit_fTimeBetweenHeadtrackSelectAndEyeMove
+
+// @f4 0x142bb6e10
+namespace ns_atexit_fVATSEmotionTransitionTime {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "fVATSEmotionTransitionTime".
+extern SettingT<GameSettingCollection> fVATSEmotionTransitionTime_2;
+
+// Exit-time destructor of the game setting "fVATSEmotionTransitionTime".  src: STRING "fVATSEmotionTransitionTime" (the setting's key)
+void DestroyGameSetting_fVATSEmotionTransitionTime()
+{
+    fVATSEmotionTransitionTime_2.~SettingT();
+}
+}   // namespace ns_atexit_fVATSEmotionTransitionTime
+
+// @f4 0x142bb6e50
+namespace ns_atexit_sNeutralEmotionalState {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "sDefaultEmotionalState".
+extern SettingT<GameSettingCollection> sNeutralEmotionalState;
+
+// Exit-time destructor of the game setting "sDefaultEmotionalState".  src: STRING "sDefaultEmotionalState" (the setting's key)
+void DestroyGameSetting_sDefaultEmotionalState()
+{
+    sNeutralEmotionalState.~SettingT();
+}
+}   // namespace ns_atexit_sNeutralEmotionalState
+
+// @f4 0x142bb6e90
+namespace ns_atexit_BSFaceGenAnimationData_Tag_tag {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char tag_BSFaceGenAnimationData;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSFaceGenAnimationData_Tag_tag() { BSFixedString_dtor(&tag_BSFaceGenAnimationData); }
+}   // namespace ns_atexit_BSFaceGenAnimationData_Tag_tag
+
+// @f4 0x142bb6ea0
+namespace ns_atexit_uFGBlinkLeftEyeMorphIndex {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "uFGBlinkLeftEyeMorphIndex".
+extern SettingT<GameSettingCollection> uFGBlinkLeftEyeMorphIndex_2;
+
+// Exit-time destructor of the game setting "uFGBlinkLeftEyeMorphIndex".  src: STRING "uFGBlinkLeftEyeMorphIndex" (the setting's key)
+void DestroyGameSetting_uFGBlinkLeftEyeMorphIndex()
+{
+    uFGBlinkLeftEyeMorphIndex_2.~SettingT();
+}
+}   // namespace ns_atexit_uFGBlinkLeftEyeMorphIndex
+
+// @f4 0x142bb6ee0
+namespace ns_atexit_uFGBlinkRightEyeMorphIndex {
+class Setting;
+
+void SettingT_GameSettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection game settings register with.  src: RTTI; virtual order: modding community
+class GameSettingCollection {
+public:
+    virtual ~GameSettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern GameSettingCollection* SettingT_GameSettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_GameSettingCollection_InitCollection();
+        SettingT_GameSettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The game setting "uFGBlinkRightEyeMorphIndex".
+extern SettingT<GameSettingCollection> uFGBlinkRightEyeMorphIndex_2;
+
+// Exit-time destructor of the game setting "uFGBlinkRightEyeMorphIndex".  src: STRING "uFGBlinkRightEyeMorphIndex" (the setting's key)
+void DestroyGameSetting_uFGBlinkRightEyeMorphIndex()
+{
+    uFGBlinkRightEyeMorphIndex_2.~SettingT();
+}
+}   // namespace ns_atexit_uFGBlinkRightEyeMorphIndex

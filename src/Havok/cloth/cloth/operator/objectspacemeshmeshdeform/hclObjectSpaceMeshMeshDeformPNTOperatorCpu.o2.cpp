@@ -1,0 +1,311 @@
+// Functions of Havok/cloth/cloth/operator/objectspacemeshmeshdeform/hclObjectSpaceMeshMeshDeformPNTOperatorCpu in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <stdint.h>
+#include <limits.h>
+#include <intrin.h>
+
+// @f4 0x141eb95c0
+namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_void {
+extern "C" {
+    extern void* hclObjectSpaceMeshMeshDeformPNTOperator_vftable[];
+    void __fastcall hclObjectSpaceMeshMeshDeformOperator_ctor(void* p, uint32_t id);
+    void __fastcall hkStringPtr_operator_assign_char(void* dst, const char* s);
+}
+
+struct _141eb95c0_Arr {
+    void* data;
+    uint32_t size;
+    uint32_t cap;
+    _141eb95c0_Arr() : data(0), size(0), cap(0x80000000u) {}
+};
+
+struct _141eb95c0_Base {
+    void* vtbl;
+    uint8_t pad08[8];
+    uint8_t nameSlot[0x98];
+    _141eb95c0_Base(uint32_t id) { hclObjectSpaceMeshMeshDeformOperator_ctor(this, id); }
+};
+
+struct _141eb95c0_Mid : public _141eb95c0_Base {
+    _141eb95c0_Mid(uint32_t id) : _141eb95c0_Base(id) {
+        vtbl = hclObjectSpaceMeshMeshDeformPNTOperator_vftable;
+    }
+};
+
+struct _141eb95c0_Op : public _141eb95c0_Mid {
+    _141eb95c0_Arr a1;
+    _141eb95c0_Arr a2;
+
+    // Constructs mesh operator with identifier, empty arrays, and operator name.
+    // src: reasoned name
+    _141eb95c0_Op();
+};
+
+_141eb95c0_Op::_141eb95c0_Op() : _141eb95c0_Mid(0x20) {
+    hkStringPtr_operator_assign_char(nameSlot, "Object-Space Mesh Mesh Deform Operator (PNT)");
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_ctor_void
+
+// @f4 0x141eb9630
+namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_dtor {
+struct HavokAllocator
+{
+    virtual ~HavokAllocator();
+    virtual void* BlockAllocate(int32_t bytes);
+    virtual void BlockFree(void* buffer, int32_t bytes);
+    virtual void* BufferAllocate(int32_t& bytes);
+    virtual void BufferFree(void* buffer, int32_t bytes);
+};
+
+extern HavokAllocator hkContainerHeapAllocator_s_alloc;
+extern const void* const hclObjectSpaceMeshMeshDeformPNTOperator_vftable[];
+
+struct DeformOperator
+{
+    const void* const* dispatch;
+    unsigned char operatorState[0xa0];
+};
+void hclObjectSpaceMeshMeshDeformOperator_dtor(DeformOperator* op);
+
+template <class Entry>
+struct DeformationBuffer
+{
+    Entry* entries;
+    int32_t count;
+    int32_t capacityAndFlags;
+
+    void ClearAndDeallocate()
+    {
+        const int32_t capacity = capacityAndFlags;
+        count = 0;
+        if (capacity >= 0)
+        {
+            HavokAllocator* heap = &hkContainerHeapAllocator_s_alloc;
+            heap->BufferFree(entries, (capacity & 0x3fffffff) * static_cast<int32_t>(sizeof(Entry)));
+        }
+        entries = 0;
+        capacityAndFlags = INT_MIN;
+    }
+};
+
+struct PositionNormalBlock { float values[96]; };
+struct PositionNormalTangentBlock { float values[192]; };
+
+struct MeshDeformPNTOperator : DeformOperator
+{
+    DeformationBuffer<PositionNormalBlock> positionNormalBlocks;
+    DeformationBuffer<PositionNormalTangentBlock> positionNormalTangentBlocks;
+
+    void hclObjectSpaceMeshMeshDeformPNTOperator_dtor();
+};
+
+void MeshDeformPNTOperator::hclObjectSpaceMeshMeshDeformPNTOperator_dtor()
+{
+    dispatch = hclObjectSpaceMeshMeshDeformPNTOperator_vftable;
+    positionNormalTangentBlocks.ClearAndDeallocate();
+    positionNormalBlocks.ClearAndDeallocate();
+    hclObjectSpaceMeshMeshDeformOperator_dtor(this);
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_dtor
+
+// @f4 0x141eb96f0
+namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuElfsSupported {
+class hclObjectSpaceMeshMeshDeformPNTOperator;
+
+unsigned int hclObjectSpaceMeshMeshDeformPNTOperator_spuElfsSupported(const hclObjectSpaceMeshMeshDeformPNTOperator*)
+{
+    return 0x1u;
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuElfsSupported
+
+// @f4 0x141eb9700
+namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported {
+void hclObjectSpaceMeshMeshDeformOperator_spuSupported(void*, void*);
+
+void* hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported(void* apArg1, void* apArg2)
+{
+    hclObjectSpaceMeshMeshDeformOperator_spuSupported(apArg1, apArg2);
+    return apArg2;
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_spuSupported
+
+// @f4 0x141eb9720
+namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage {
+struct UsageCollector;
+// Register the read usage of a buffer, and its usage by component.
+void hclBufferUsageTracker_flagTrianglesRead(UsageCollector* collector, uint32_t buffer);
+void hclBufferUsageTracker_flagAllVerticesRead(UsageCollector* collector, uint32_t buffer, uint32_t component);
+// Register one output component of the deform.
+void hclObjectSpaceDeformer_flagVerticesWritten(void* deformer, UsageCollector* collector, uint32_t buffer, uint32_t component);
+
+// Stand-in for hclObjectSpaceMeshMeshDeformPNTOperator.
+struct MeshDeformOperator {
+    char pad00[0x20];
+    uint32_t inputBuffer;   // 20
+    uint32_t outputBuffer;  // 24
+    char pad28[0x28];
+    char deformer[0x10];    // 50
+
+    void hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(UsageCollector* collector);
+};
+
+// src: RTTI - hclObjectSpaceMeshMeshDeformPNTOperator, virtual function slot 7: register buffer usage
+// (input buffer, then position, normal and tangent of the output buffer).
+void MeshDeformOperator::hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage(UsageCollector* collector)
+{
+    hclBufferUsageTracker_flagTrianglesRead(collector, inputBuffer);
+    hclBufferUsageTracker_flagAllVerticesRead(collector, inputBuffer, 0);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 0);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 1);
+    hclObjectSpaceDeformer_flagVerticesWritten(deformer, collector, outputBuffer, 2);
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_getBufferUsage
+
+// @f4 0x141eb97b0
+namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+
+struct ProfileEntry
+{
+    const char* name;
+    uint32_t cycles;
+};
+
+struct ProfileContext
+{
+    uint64_t unk00;
+    ProfileEntry* writePos;
+    uint64_t unk10;
+    ProfileEntry* endPos;
+
+    void Push(const char* name)
+    {
+        ProfileEntry* entry = writePos;
+        if (entry < endPos)
+        {
+            entry->name = name;
+            uint32_t t = (uint32_t)__rdtsc();
+            ProfileEntry* next = entry + 1;
+            entry->cycles = t;
+            writePos = next;
+        }
+    }
+};
+
+struct MeshObject
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    void* unkA8;
+    int32_t unkB0;
+    uint32_t unkB4;
+    void* unkB8;
+};
+
+struct FlagsObject
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    int8_t unk20;
+    uint8_t unk21;
+    uint16_t unk22;
+    uint32_t unk24;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    int8_t unk48;
+    uint8_t unk49;
+    uint16_t unk4A;
+    uint32_t unk4C;
+    uint64_t unk50;
+    uint64_t unk58;
+    int8_t unk60;
+};
+
+extern uint32_t hkMonitorStream_m_instance;
+extern const char string_92[];
+
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_3(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_4(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_5(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_6(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_7(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+void hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_8(MeshObject* mesh, void* data, void* arg2, FlagsObject* arg3);
+
+void hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu(MeshObject* mesh, void* arg2, FlagsObject* arg3)
+{
+    ProfileContext* context = (ProfileContext*)TlsGetValue(hkMonitorStream_m_instance);
+    context->Push("TtObject-Space Mesh Mesh Deform (PNT)");
+
+    unsigned code = (arg3->unk48 & 1) << 4;
+    code += (arg3->unk20 & 1) << 8;
+    code += arg3->unk60 & 1;
+
+    if (mesh->unkB0 > 0)
+    {
+        void* data = mesh->unkA8;
+        switch (code)
+        {
+        case 0x100:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_4(mesh, data, arg2, arg3);
+            break;
+        case 0x110:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_3(mesh, data, arg2, arg3);
+            break;
+        case 0x111:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_2(mesh, data, arg2, arg3);
+            break;
+        default:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC(mesh, data, arg2, arg3);
+            break;
+        }
+    }
+    else
+    {
+        void* data = mesh->unkB8;
+        switch (code)
+        {
+        case 0x100:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_8(mesh, data, arg2, arg3);
+            break;
+        case 0x110:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_7(mesh, data, arg2, arg3);
+            break;
+        case 0x111:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_6(mesh, data, arg2, arg3);
+            break;
+        default:
+            hclObjectSpaceMeshMeshDeformOperator_executeCpu_hclObjectSpaceMeshMeshDeformPNTOperatorC_5(mesh, data, arg2, arg3);
+            break;
+        }
+    }
+
+    context->Push(string_92);
+}
+}   // namespace ns_hclObjectSpaceMeshMeshDeformPNTOperator_executeCpu

@@ -1,0 +1,2396 @@
+// Functions of shared/tempeffects/BSTempEffectSPG in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <string.h>
+#include <intrin.h>
+#include "TESForm.h"
+#include <stdint.h>
+#include "NiPoint3.h"
+#include "MemoryManager.h"
+
+// @f4 0x140737170
+namespace ns_lambda_3917b636_operator_call_BSTempEffectSPG {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_3917b636_operator_call_BSTempEffectSPG(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_BSTempEffectSPG
+
+// @f4 0x1407371c0
+namespace ns_lambda_4b841932_operator_call_BSTempEffectSPG {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_BSTempEffectSPG(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_BSTempEffectSPG
+
+// @f4 0x140737210
+namespace ns_BSTempEffectSPG_ctor {
+struct Object;
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x28];
+	unsigned __int64 u30;
+	unsigned __int64 u38;
+	unsigned __int64 u40;
+	unsigned char u48;
+};
+
+extern void* BSTempEffectSPG_vftable[];
+void BSTempEffect_ctor_TESObjectCELL_float(Object*, unsigned int, float);
+
+Object* BSTempEffectSPG_ctor(Object* apThis)
+{
+	BSTempEffect_ctor_TESObjectCELL_float(apThis, 0, 0.0f);
+	apThis->pVtable = BSTempEffectSPG_vftable;
+	apThis->u30 = 0;
+	apThis->u38 = 0;
+	apThis->u40 = 0;
+	apThis->u48 = 0;
+	return apThis;
+}
+}   // namespace ns_BSTempEffectSPG_ctor
+
+// @f4 0x140737250
+namespace ns_BSTempEffectSPG_dtor {
+// A reference-counted object: refcount at +0x08, deletion through vtable slot 1.  src: reasoned name
+struct TempEffectObject
+{
+    virtual void Unknown00();
+    virtual void DeleteThis();  // slot 1
+
+    uint32_t m_uiRefCount;  // 0x08
+};
+
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* puiHash, uint64_t uiKey, uint32_t uiSeed);
+extern "C" bool BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(void* pMap, void* pBuckets, uint32_t uiHash, const uint64_t* puiKey, uint8_t* pRemoved);
+
+// The registration map and its bucket block.  src: reasoned name
+extern "C" uint8_t BSTempEffectSPG_AllEffectsMap_at_8[];
+extern "C" uint8_t* BSTempEffectSPG_AllEffectsMap_pTable;
+
+// The engine's base object; a destroyed effect chains to its destructor.  src: reasoned name
+class _BSTempEffect_dtor
+{
+public:
+    virtual ~_BSTempEffect_dtor();
+};
+
+// A timed shader-particle effect.  src: RTTI (class key)
+class BSTempEffectSPG : public _BSTempEffect_dtor
+{
+public:
+    virtual ~BSTempEffectSPG() throw();
+
+    uint8_t m_uiUnk008[0x28];
+    uint64_t m_uiKey;             // 0x30
+    TempEffectObject* m_pTarget;  // 0x38
+};
+
+// Removes the effect's key from the map and releases its target.  src: reasoned name
+BSTempEffectSPG::~BSTempEffectSPG() throw()
+{
+    uint64_t& ruiKey = m_uiKey;
+
+    uint32_t uiHash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&uiHash, ruiKey, 0);
+
+    uint8_t bRemoved;
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(BSTempEffectSPG_AllEffectsMap_at_8, BSTempEffectSPG_AllEffectsMap_pTable, uiHash, &ruiKey, &bRemoved);
+
+    TempEffectObject* pTarget = m_pTarget;
+    if (pTarget != NULL)
+    {
+        if (_InterlockedDecrement((long*)&pTarget->m_uiRefCount) == 0)
+            pTarget->DeleteThis();
+    }
+}
+}   // namespace ns_BSTempEffectSPG_dtor
+
+// @f4 0x1407372d0
+namespace ns_BSTempEffectSPG_Detach {
+class BSTempEffectSPG_Detach_Handler
+{
+public:
+    virtual void Unk000();
+    virtual void Unk001();
+    virtual void Unk002();
+    virtual void Unk003();
+    virtual void Unk004();
+    virtual void Unk005();
+    virtual void Unk006();
+    virtual void Unk007();
+    virtual void Unk008();
+    virtual void Unk009();
+    virtual void Unk00A();
+    virtual void Unk00B();
+    virtual void Unk00C();
+    virtual void Unk00D();
+    virtual void Unk00E();
+    virtual void Unk00F();
+    virtual void Unk010();
+    virtual void Unk011();
+    virtual void Unk012();
+    virtual void Unk013();
+    virtual void Unk014();
+    virtual void Unk015();
+    virtual void Unk016();
+    virtual void Unk017();
+    virtual void Unk018();
+    virtual void Unk019();
+    virtual void Unk01A();
+    virtual void Unk01B();
+    virtual void Unk01C();
+    virtual void Unk01D();
+    virtual void Unk01E();
+    virtual void Unk01F();
+    virtual void Unk020();
+    virtual void Unk021();
+    virtual void Unk022();
+    virtual void Unk023();
+    virtual void Unk024();
+    virtual void Unk025();
+    virtual void Unk026();
+    virtual void Unk027();
+    virtual void Unk028();
+    virtual void Unk029();
+    virtual void Unk02A();
+    virtual void Unk02B();
+    virtual void Unk02C();
+    virtual void Unk02D();
+    virtual void Unk02E();
+    virtual void Unk02F();
+    virtual void Unk030();
+    virtual void Unk031();
+    virtual void Unk032();
+    virtual void Unk033();
+    virtual void Unk034();
+    virtual void Unk035();
+    virtual void Unk036();
+    virtual void Unk037();
+    virtual void Unk038();
+    virtual void Unk039();
+    virtual void Unk03A();
+    virtual void Unk03B();
+    virtual void Unk03C();    virtual void Handle(void* data); // 0x1e8
+};
+
+struct BSTempEffectSPG_Detach_Data
+{
+    uint8_t                unk00[0x28];
+    BSTempEffectSPG_Detach_Handler* handler; // 0x28
+};
+
+// Reasoned: passes the data at 0x38 to its handler when both exist.
+struct BSTempEffectSPG_Detach_Object
+{
+    void BSTempEffectSPG_Detach();
+
+    uint8_t             unk00[0x38];
+    BSTempEffectSPG_Detach_Data* data; // 0x38
+};
+
+void BSTempEffectSPG_Detach_Object::BSTempEffectSPG_Detach()
+{
+    BSTempEffectSPG_Detach_Data* d = data;
+    if (d)
+    {
+        BSTempEffectSPG_Detach_Handler* handler = d->handler;
+        if (handler)
+            handler->Handle(d);
+    }
+}
+}   // namespace ns_BSTempEffectSPG_Detach
+
+// @f4 0x140737620
+namespace ns_BSTempEffectSPG_FadeOutSPG {
+struct Value0;
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int*, unsigned __int64, unsigned int);
+
+struct HashEntry0
+{
+	unsigned __int64 key;
+	Value0* value;
+	HashEntry0* next;
+};
+
+struct HashTable0
+{
+	char pad00[0xc];
+	unsigned int capacity;
+	char pad10[0x8];
+	HashEntry0* sentinel;
+	char pad20[0x8];
+	HashEntry0* entries;
+};
+
+struct HashIter0
+{
+	HashEntry0* entry;
+	bool operator!=(const HashIter0& aOther) const { return entry != aOther.entry; }
+	HashEntry0* operator->() const { return entry; }
+};
+
+inline HashIter0 Find(HashTable0& aTable, const unsigned __int64& arKey)
+{
+	unsigned int hash;
+	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, arKey, 0);
+	HashEntry0* result = 0;
+	if (aTable.entries)
+	{
+		HashEntry0* entry = &aTable.entries[hash & (aTable.capacity - 1)];
+		if (entry && entry->next)
+		{
+			do
+			{
+				if (entry->key == arKey)
+				{
+					result = entry;
+					break;
+				}
+				entry = entry->next;
+			} while (entry && entry != aTable.sentinel);
+		}
+	}
+	HashIter0 it = { result };
+	return it;
+}
+
+inline bool Get(HashTable0& aTable, const unsigned __int64& arKey, Value0*& arValue)
+{
+	HashIter0 it = Find(aTable, arKey);
+	HashIter0 end = { 0 };
+	const bool found = it != end;
+	if (found)
+		arValue = it->value;
+	return found;
+}
+
+struct Value0
+{
+	char pad00[0x40];
+	float f40;
+	unsigned int u44;
+	unsigned char u48;
+};
+
+extern HashTable0 BSTempEffectSPG_AllEffectsMap;
+
+void BSTempEffectSPG_FadeOutSPG(unsigned __int64 auiArg0, float afArg1)
+{
+	Value0* hv0;
+	bool r0 = Get(BSTempEffectSPG_AllEffectsMap, auiArg0, hv0);
+	if (r0)
+	{
+	if (hv0)
+	{
+	hv0->f40 = afArg1;
+	hv0->u44 = 0;
+	hv0->u48 = 0;
+	}
+	}
+}
+}   // namespace ns_BSTempEffectSPG_FadeOutSPG
+
+// @f4 0x1407376d0
+namespace ns_BSTempEffectSPG_SaveGame {
+extern "C" void BSTempEffect_SaveGame(void* self);
+extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm_u_int(void* self, void* data, uint32_t count);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
+
+struct Src {
+    uint8_t unk00[0x30];
+    void* unk30;
+    uint8_t unk38[8];
+    float f40;
+    float f44;
+    uint8_t b48;
+};
+
+struct Dst {
+    uint8_t unk00[8];
+    uint8_t* data;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+extern "C" void BSTempEffectSPG_SaveGame(Src* self, Dst* dst)
+{
+    BSTempEffect_SaveGame(self);
+    BGSSaveGameBuffer_SaveFormID_TESForm_u_int(dst, self->unk30, 0);
+
+    uint32_t idx = dst->size + 4;
+    float f0 = self->f40;
+    if (idx > dst->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    }
+    *reinterpret_cast<float*>(dst->data + dst->size) = f0;
+    dst->size = idx;
+
+    idx += 4;
+    float f1 = self->f44;
+    if (idx > dst->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    }
+    *reinterpret_cast<float*>(dst->data + dst->size) = f1;
+    dst->size = idx;
+
+    uint8_t b = self->b48;
+    idx += 1;
+    if (idx > dst->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    }
+    *(dst->data + dst->size) = b;
+    dst->size = idx;
+}
+}   // namespace ns_BSTempEffectSPG_SaveGame
+
+// @f4 0x140737790
+namespace ns_BSTempEffectSPG_LoadGame {
+class BGSShaderParticleGeometryData : public TESForm
+{
+public:
+    virtual ~BGSShaderParticleGeometryData();
+};
+
+struct Reader;
+
+void BSTempEffect_LoadGame();
+void BGSLoadGameBuffer_LoadDataEndian(Reader* reader, void* destination, uint32_t size, uint32_t align);
+void BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* value);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+inline TESForm* ReadForm(Reader* reader)
+{
+    uint32_t formID = 0;
+    BGSLoadGameBuffer_LoadFormID(reader, &formID);
+    return TESForm_GetFormByNumericID(formID);
+}
+
+struct ParticleLoadData
+{
+    uint8_t unk00[0x30];
+    BGSShaderParticleGeometryData* data;
+    uint32_t unk38;
+    uint32_t unk3c;
+    uint32_t unk40;
+    uint32_t unk44;
+    uint8_t unk48;
+};
+
+void BSTempEffectSPG_LoadGame(ParticleLoadData* output, Reader* reader)
+{
+    BSTempEffect_LoadGame();
+    output->data = dynamic_cast<BGSShaderParticleGeometryData*>(ReadForm(reader));
+    BGSLoadGameBuffer_LoadDataEndian(reader, &output->unk40, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &output->unk44, 4, 4);
+    return BGSLoadGameBuffer_LoadDataEndian(reader, &output->unk48, 1, 1);
+}
+}   // namespace ns_BSTempEffectSPG_LoadGame
+
+// @f4 0x140737840
+namespace ns_BSTempEffectSPG_FinishLoadGame {
+namespace BSCRC32
+{
+    void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
+}
+
+class BGSLoadGameBuffer;
+class BSGeometry;
+
+// src: PC_PDB_2019 (NiPointer<T>)
+template <class T>
+class NiPointer
+{
+public:
+    bool operator!() const { return m_pObject == 0; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019
+class BGSShaderParticleGeometryData
+{
+public:
+    void CreateShaderGeometry(float afWindSpeed, float afWindAngle, NiPointer<BSGeometry>& arspGeometry) const;
+};
+
+// src: PC_PDB_2019
+class Sky
+{
+public:
+    static Sky* GetInstance();
+
+    uint8_t pad000[0x31c];
+    float fWindSpeed;           // 31c
+    float fWindAngle;           // 320
+};
+
+extern float fPrecipWindMult_uValue_str;     // wind speed scale for the particle geometry (500.0)
+
+// src: symbol map (scatter table template parameters)
+struct BSTScatterTableDefaultKVStorage
+{
+};
+
+// src: symbol map
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy
+{
+};
+
+// src: symbol map (BSTScatterTableEntry<Key, Value, Storage>)
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry
+{
+    Key key;                        // 00
+    Value value;                    // 08
+    BSTScatterTableEntry* next;     // 10
+};
+
+// src: symbol map
+template <class Entry>
+struct BSTScatterTableHeapAllocator
+{
+};
+
+// src: symbol map (BSTScatterTableTraits<Key, Value, Storage, HashPolicy, Allocator, N>)
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, int N>
+struct BSTScatterTableTraits
+{
+    typedef Key KeyType;
+    typedef Value ValueType;
+    typedef BSTScatterTableEntry<Key, Value, Storage> EntryType;
+};
+
+template <class Traits>
+class BSTScatterTable;
+
+// src: symbol map (BSTScatterTableBase<Traits>; layout from the code)
+template <class Traits>
+class BSTScatterTableBase
+{
+    template <class> friend class BSTScatterTable;
+
+public:
+    typedef typename Traits::EntryType Entry;
+
+    static uint32_t CalcHash(const typename Traits::KeyType& arKey)
+    {
+        uint32_t hash;
+        BSCRC32::GenerateCRC(hash, (uint64_t)arKey, 0);
+        return hash;
+    }
+
+    uint8_t pad00[0x04];
+    uint32_t m_capacity;        // 04
+    uint32_t m_freeCount;       // 08
+    uint32_t m_freeIndex;       // 0c
+    Entry* m_sentinel;          // 10
+    uint8_t pad18[0x20 - 0x18];
+    Entry* m_entries;           // 20
+
+private:
+    void Rehash();
+};
+
+// src: symbol map (BSTScatterTableKernel<Traits>)
+template <class Traits>
+class BSTScatterTableKernel : public BSTScatterTableBase<Traits>
+{
+public:
+    typedef typename Traits::EntryType Entry;
+    typedef typename Traits::KeyType Key;
+    typedef typename Traits::ValueType Value;
+
+    // src: symbol map
+    struct NoOpPreviousValueFunctor
+    {
+    };
+
+    Entry* GetNewEntry(Entry* apEntries);
+
+    template <class Functor>
+    bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor);
+};
+
+// src: symbol map (BSTScatterTable<Traits>)
+template <class Traits>
+class BSTScatterTable : public BSTScatterTableKernel<Traits>
+{
+public:
+    typedef BSTScatterTableKernel<Traits> Kernel;
+
+    // BSTScatterTable::SetAt, inlined.  src: reasoned name
+    __forceinline void SetAt(const typename Traits::KeyType& arKey, const typename Traits::ValueType& arValue)
+    {
+        const uint32_t hash = this->CalcHash(arKey);
+        typename Kernel::NoOpPreviousValueFunctor functor;
+        while (!Kernel::SetAt(this->m_entries, hash, arKey, arValue, functor))
+            this->Rehash();
+    }
+};
+
+class BSTempEffectSPG;
+
+typedef BSTScatterTableTraits<BGSShaderParticleGeometryData*, BSTempEffectSPG*, BSTScatterTableDefaultKVStorage,
+                              BSTScatterTableDefaultHashPolicy<BGSShaderParticleGeometryData*>,
+                              BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSShaderParticleGeometryData*,
+                                                                                BSTempEffectSPG*,
+                                                                                BSTScatterTableDefaultKVStorage> >,
+                              8>
+    SPGEffectTraits;
+
+extern BSTScatterTable<SPGEffectTraits> BSTempEffectSPG_AllEffectsMap_at_8;     // geometry data -> its temp effect map (static)
+
+// src: PC_PDB_2019
+class BSTempEffect
+{
+public:
+    virtual ~BSTempEffect();
+    virtual void FinishLoadGame(BGSLoadGameBuffer* apBuffer);
+
+    uint8_t pad08[0x30 - 0x08];
+};
+
+// src: PC_PDB_2019
+class BSTempEffectSPG : public BSTempEffect
+{
+public:
+    virtual void FinishLoadGame(BGSLoadGameBuffer* apBuffer);
+
+    BGSShaderParticleGeometryData* pSPGData;    // 30
+    NiPointer<BSGeometry> spGeometry;           // 38
+    float fTotalFadeTime;                       // 40
+    float fFadeTime;                            // 44
+    bool bFadeIn;                               // 48
+};
+
+// src: PC_PDB_2019 0x140737840
+void BSTempEffectSPG::FinishLoadGame(BGSLoadGameBuffer*)
+{
+    BSTempEffectSPG_AllEffectsMap_at_8.SetAt(pSPGData, this);
+    if (pSPGData && !spGeometry) {
+        const float fWindAngle = Sky::GetInstance()->fWindAngle;
+        pSPGData->CreateShaderGeometry(Sky::GetInstance()->fWindSpeed * fPrecipWindMult_uValue_str, fWindAngle, spGeometry);
+    }
+}
+}   // namespace ns_BSTempEffectSPG_FinishLoadGame
+
+// @f4 0x140737940
+namespace ns_BSTempEffectSPG_CreateGeometry {
+uint64_t Sky_GetInstance();
+uint64_t BGSShaderParticleGeometryData_CreateShaderGeometry(uint64_t, float, float, uint64_t);
+
+extern float fPrecipWindMult_uValue_str;
+
+void BSTempEffectSPG_CreateGeometry(uint64_t arg1)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    if (value1 == 0) {
+        return;
+    }
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x38);
+    if (value2 != 0) {
+        return;
+    }
+    const uint64_t callResult1 = Sky_GetInstance();
+    const float value4 = *reinterpret_cast<const float*>(callResult1 + 0x320);
+    const uint64_t callResult2 = Sky_GetInstance();
+    const float value6 = fPrecipWindMult_uValue_str;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    const float value8 = *reinterpret_cast<const float*>(callResult2 + 0x31c);
+    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, arg1 + 0x38);
+    return;
+}
+}   // namespace ns_BSTempEffectSPG_CreateGeometry
+
+// @f4 0x1407379b0
+namespace ns_BSTempEffectSPG_KeepVisible {
+class NiNode;
+
+struct NiUpdateData
+{
+    NiUpdateData()
+        : fTime(0.0f)
+        , uiFlags08(0)
+        , uiFlags0C(0)
+        , uiFlags10(0)
+        , uiFlags14(0)
+        , uiFlags18(0)
+    {
+    }
+
+    float fTime;
+    uint32_t uiUnk04;
+    uint32_t uiFlags08;
+    uint32_t uiFlags0C;
+    uint32_t uiFlags10;
+    uint32_t uiFlags14;
+    uint32_t uiFlags18;
+};
+
+void ProcessForwardableRequest(void* apObject, void* apData);
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+    virtual void VFunc01();
+    virtual void VFunc02();
+    virtual void VFunc03();
+    virtual void VFunc04();
+    virtual void VFunc05();
+    virtual void VFunc06();
+    virtual void VFunc07();
+    virtual void VFunc08();
+    virtual void VFunc09();
+    virtual void VFunc0A();
+    virtual void VFunc0B();
+    virtual void VFunc0C();
+    virtual void VFunc0D();
+    virtual void VFunc0E();
+    virtual void VFunc0F();
+    virtual void VFunc10();
+    virtual void VFunc11();
+    virtual void VFunc12();
+    virtual void VFunc13();
+    virtual void VFunc14();
+    virtual void VFunc15();
+    virtual void VFunc16();
+    virtual void VFunc17();
+    virtual void VFunc18();
+    virtual void VFunc19();
+    virtual void VFunc1A();
+    virtual void VFunc1B();
+    virtual void VFunc1C();
+    virtual void VFunc1D();
+    virtual void VFunc1E();
+    virtual void VFunc1F();
+    virtual void VFunc20();
+    virtual void VFunc21();
+    virtual void VFunc22();
+    virtual void VFunc23();
+    virtual void VFunc24();
+    virtual void VFunc25();
+    virtual void VFunc26();
+    virtual void VFunc27();
+    virtual void VFunc28();
+    virtual void VFunc29();
+    virtual void VFunc2A();
+    virtual void VFunc2B();
+    virtual void VFunc2C();
+    virtual void VFunc2D();
+    virtual void VFunc2E();
+    virtual void VFunc2F();
+    virtual void VFunc30();
+    virtual void VFunc31();
+    virtual void VFunc32();
+    virtual void VFunc33();
+    virtual void VFunc34();
+    virtual void VFunc35();
+    virtual void VFunc36();
+    virtual void VFunc37();
+    virtual void VFunc38();
+    virtual void VFunc39();
+    virtual void AttachChild(NiAVObject* apChild, bool abFirstAvail);
+
+    void Update(NiUpdateData& arData)
+    {
+        ProcessForwardableRequest(this, &arData);
+    }
+
+    uint64_t unk08, unk10, unk18, unk20;
+    NiNode* pkParent;
+    uint64_t unk30, unk38, unk40, unk48, unk50, unk58;
+    NiPoint3 kLocalTranslate;
+};
+
+class NiNode : public NiAVObject
+{
+public:
+    NiAVObject* GetAt(uint32_t auiIndex) const
+    {
+        if (static_cast<uint16_t>(auiIndex) < usSize)
+            return ppBase[auiIndex];
+        return nullptr;
+    }
+
+    uint64_t unk6C_0, unk6C_1, unk6C_2, unk6C_3, unk6C_4, unk6C_5, unk6C_6, unk6C_7;
+    uint64_t unk6C_8, unk6C_9, unk6C_10, unk6C_11, unk6C_12, unk6C_13, unk6C_14, unk6C_15;
+    uint64_t unk6C_16, unk6C_17, unk6C_18, unk6C_19, unk6C_20, unk6C_21;
+    uint32_t unk124;
+    NiAVObject** ppBase;
+    uint16_t usAllocSize;
+    uint16_t usSize;
+};
+
+class TESObjectCELL
+{
+public:
+    NiNode* Get3D() const;
+
+    NiAVObject* GetChildNode(uint32_t auiIndex) const
+    {
+        NiNode* pNode = Get3D();
+        return pNode ? pNode->GetAt(auiIndex) : nullptr;
+    }
+};
+
+struct TES
+{
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0;
+    TESObjectCELL* pInteriorCell;
+};
+
+struct Main
+{
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
+    uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
+    uint64_t unkC0, unkC8, unkD0, unkD8, unkE0, unkE8, unkF0, unkF8;
+    uint64_t unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138;
+    NiAVObject* pWorldCamera;
+};
+
+extern TES* pPlayer_2;
+extern Main* Main_spWorldRoot;
+
+class BSGeometry : public NiAVObject
+{
+};
+
+class BGSShaderParticleGeometryData;
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+};
+
+class BSTempEffect
+{
+public:
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28;
+};
+
+class BSTempEffectSPG : public BSTempEffect
+{
+protected:
+    void KeepVisible();
+
+    BGSShaderParticleGeometryData* pSPGData;
+    NiPointer<BSGeometry> spGeometry;
+    float fTotalFadeTime;
+    float fFadeTime;
+    bool bFadeIn;
+};
+
+// Reattaches the particle geometry to the active cell node if needed, moves it to the camera position, and updates it.
+// src: PC_PDB_2019 0x1407379b0
+void BSTempEffectSPG::KeepVisible()
+{
+    NiAVObject* pChild = pPlayer_2->pInteriorCell->GetChildNode(4);
+    if (pChild != spGeometry->pkParent)
+    {
+        pChild->AttachChild(spGeometry, true);
+    }
+
+    BSGeometry* pGeom = spGeometry;
+    pGeom->kLocalTranslate = Main_spWorldRoot->pWorldCamera->kLocalTranslate;
+    NiUpdateData updatedata;
+    pGeom->Update(updatedata);
+}
+}   // namespace ns_BSTempEffectSPG_KeepVisible
+
+// @f4 0x140737a80
+namespace ns_lambda_100d128d_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_100d128d_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_100d128d_operator_call
+
+// @f4 0x140737b00
+namespace ns_lambda_6084ec76_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_6084ec76_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_6084ec76_operator_call
+
+// @f4 0x140737bd0
+namespace ns_lambda_3481f373_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3481f373_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3481f373_operator_call
+
+// @f4 0x140737c20
+namespace ns_lambda_3481f373_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3481f373_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3481f373_helper_func_cdecl
+
+// @f4 0x140737ca0
+namespace ns_lambda_0b6d3ac0_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_0b6d3ac0_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_0b6d3ac0_operator_call
+
+// @f4 0x140737cc0
+namespace ns_lambda_0b6d3ac0_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_0b6d3ac0_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_0b6d3ac0_helper_func_cdecl
+
+// @f4 0x140737cf0
+namespace ns_BSCRC32_CRC_BGSShaderParticleGeometryData_BGSShaderParticleGeometryData_u_int {
+extern "C" {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+}
+
+// BSCRC32_CRC_BGSShaderParticleGeometryData_BGSShaderParticleGeometryData_u_int: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_BGSShaderParticleGeometryData_BGSShaderParticleGeometryData_u_int(uint64_t* value, uint32_t seed)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    return hash;
+}
+}   // namespace ns_BSCRC32_CRC_BGSShaderParticleGeometryData_BGSShaderParticleGeometryData_u_int
+
+// @f4 0x140737d10
+namespace ns_BSCRC32_CRC_BGSShaderParticleGeometryData_BGSShaderParticleGeometryData_u_int_BSIntToType_8 {
+struct Key;
+struct Context;
+
+// A 32-bit handle.  src: reasoned name
+struct Handle {
+    uint32_t value;
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+
+// Returns the handle for the key.
+uint32_t BSCRC32_CRC_BGSShaderParticleGeometryData_BGSShaderParticleGeometryData_u_int_BSIntToType_8(Key** key, int flags, Context* context)
+{
+    Handle handle;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, flags);
+    return handle.value;
+}
+}   // namespace ns_BSCRC32_CRC_BGSShaderParticleGeometryData_BGSShaderParticleGeometryData_u_int_BSIntToType_8
+
+// @f4 0x140737d30
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG {
+// Bucket of a scatter table keyed by an 8-byte value.
+struct ScatterTableEntry64 {
+    uint64_t key;
+    uint64_t value;
+    ScatterTableEntry64* next;
+};
+
+// Scatter table header; the entry storage is passed separately.
+struct ScatterTable64 {
+    uint32_t pad00;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t pad0C;
+    ScatterTableEntry64* sentinel;
+};
+
+// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+{
+    bool removed = false;
+    if (entries) {
+        ScatterTableEntry64* entry = &entries[hash & (table->capacity - 1)];
+        if (entry->next) {
+            ScatterTableEntry64* prev = 0;
+            do {
+                if (entry->key == *key) {
+                    ScatterTableEntry64* next = entry->next;
+                    removed = true;
+                    if (next == table->sentinel) {
+                        if (prev) {
+                            prev->next = table->sentinel;
+                        }
+                        entry->next = 0;
+                    } else {
+                        entry->next = 0;
+                        memcpy_s(entry, sizeof(ScatterTableEntry64), next, sizeof(ScatterTableEntry64));
+                        next->next = 0;
+                    }
+                    ++table->freeCount;
+                } else {
+                    prev = entry;
+                    entry = entry->next;
+                }
+            } while (!removed && entry != table->sentinel);
+        }
+    }
+    return removed;
+}
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG
+
+// @f4 0x140737e00
+namespace ns_BSTScatterTableKernel_GetAt_BSTempEffectSPG {
+struct Node {
+    uint64_t key;
+    uint64_t val;
+    Node* next;
+};
+
+struct Map {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    Node* end;
+
+    bool BSTScatterTableKernel_GetAt_BSTempEffectSPG(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+};
+
+bool Map::BSTScatterTableKernel_GetAt_BSTempEffectSPG(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+    Node* found = 0;
+    if (buckets) {
+        Node* nd = &buckets[(capacity - 1) & hash];
+        if (nd && nd->next) {
+            do {
+                if (nd->key == *key) {
+                    found = nd;
+                    break;
+                }
+                nd = nd->next;
+            } while (nd && nd != end);
+        }
+    }
+    bool ok = (found != 0);
+    if (ok) {
+        *outVal = found->val;
+    }
+    return ok;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTempEffectSPG
+
+// @f4 0x140737e70
+namespace ns_BSTScatterTableBase_KillTable_void_BGSShaderParticleGeometryData_BSTempEffectSPG_bool {
+class HeapManager;
+extern HeapManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
+void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
+
+// One slot of a hash table: key, value and the chain link (null when the slot is empty).
+struct HashEntry
+{
+    void* key;
+    void* value;
+    HashEntry* next;
+};
+
+// A hash table whose slots live in one heap block.
+struct HashTable
+{
+    uint32_t unk00;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeOffset;
+    HashEntry* sentinel;
+    uint64_t unk18;
+    HashEntry* entries;
+
+    void BSTScatterTableBase_KillTable_void_BGSShaderParticleGeometryData_BSTempEffectSPG_bool(void (*destroy)(void** key, void** value), bool release);
+};
+
+// Runs destroy on every used slot and empties it; with release, frees the slot block as well.
+void HashTable::BSTScatterTableBase_KillTable_void_BGSShaderParticleGeometryData_BSTempEffectSPG_bool(void (*destroy)(void** key, void** value), bool release)
+{
+    HashEntry* entry = entries;
+    if (entry)
+    {
+        uint32_t count = capacity;
+        while (count)
+        {
+            --count;
+            if (entry->next)
+            {
+                destroy(&entry->key, &entry->value);
+                entry->next = 0;
+            }
+            ++entry;
+        }
+        if (release)
+        {
+            HashEntry* block = entries;
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+            capacity = 0;
+            entries = 0;
+        }
+    }
+    else
+    {
+        capacity = 0;
+    }
+    freeCount = capacity;
+    freeOffset = capacity;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_void_BGSShaderParticleGeometryData_BSTempEffectSPG_bool
+
+// @f4 0x140737f30
+namespace ns_BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData {
+// src: RTTI
+class BGSShaderParticleGeometryData : public TESForm {
+};
+
+struct Reader;
+bool BGSLoadGameBuffer_LoadFormID(Reader* reader, uint32_t* formID);
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+// Reads a form id and resolves it to a BGSShaderParticleGeometryData; returns whether the read worked.
+bool BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData(Reader* reader, BGSShaderParticleGeometryData** out)
+{
+    uint32_t formID = 0;
+    bool result = BGSLoadGameBuffer_LoadFormID(reader, &formID);
+    *out = dynamic_cast<BGSShaderParticleGeometryData*>(TESForm_GetFormByNumericID(formID));
+    return result;
+}
+}   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSShaderParticleGeometryData
+
+// @f4 0x140737f90
+namespace ns_BSTScatterTableKernel_SetAt_BSTempEffectSPG {
+// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
+struct ScatterTableEntry {
+    uint64_t           key;
+    uint64_t           value;
+    ScatterTableEntry* next;
+
+    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
+        key   = newKey;
+        value = newValue;
+        next  = nextEntry;
+    }
+};
+
+struct BSTScatterTable;
+
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTempEffectSPG(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+
+struct BSTScatterTable {
+    uint32_t           flagsOrReserved;
+    uint32_t           capacity;
+    uint32_t           freeCount;
+    uint32_t           lastFreeIndex;
+    ScatterTableEntry* sentinel;
+
+    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
+    bool BSTScatterTableKernel_SetAt_BSTempEffectSPG(
+        ScatterTableEntry* entries,
+        uint32_t           hash,
+        const uint64_t*    key,
+        const uint64_t*    value);
+};
+
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTempEffectSPG(
+    ScatterTableEntry* entries,
+    uint32_t           hash,
+    const uint64_t*    key,
+    const uint64_t*    value) {
+    bool result = false;
+    if (entries) {
+        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        if (!entry->next) {
+            entry->Set(*key, *value, sentinel);
+            --freeCount;
+            result = true;
+        } else {
+            ScatterTableEntry* cur = entry;
+            do {
+                if (cur->key == *key) {
+                    cur->value = *value;
+                    result     = true;
+                    break;
+                }
+                cur = cur->next;
+            } while (cur != sentinel);
+
+            if (!result) {
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTempEffectSPG(this, entries);
+                if (freeEntry) {
+                    uint32_t existingHash;
+                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
+                    if (entry == home) {
+                        freeEntry->Set(*key, *value, entry->next);
+                        entry->next = freeEntry;
+                    } else {
+                        while (home->next != entry) {
+                            home = home->next;
+                        }
+                        memcpy_s(
+                            freeEntry,
+                            sizeof(ScatterTableEntry),
+                            entry,
+                            sizeof(ScatterTableEntry));
+                        home->next = freeEntry;
+                        entry->Set(*key, *value, sentinel);
+                    }
+                    result = true;
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTempEffectSPG
+
+// @f4 0x140738100
+namespace ns_BSTScatterTableBase_SetAtImpl_BSTempEffectSPG {
+// Header of a scatter (open hash) table: only the slot array pointer is used here.
+struct ScatterTableHeader20 {
+    uint8_t pad00[0x20];  // 00
+    void* entries;      // 20  slot array
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);  // hashes a 64-bit key
+bool BSTScatterTableKernel_SetAt_BSTempEffectSPG(ScatterTableHeader20* table, void* entries, uint32_t hash, const uint64_t* key, void* arg1, void* arg2);  // tries to insert
+void BSTScatterTableBase_Rehash_BSTempEffectSPG(ScatterTableHeader20* table);  // grows the table
+
+// The table's hash of a key.
+inline uint32_t HashKey(uint64_t key)
+{
+    uint32_t result;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&result, key, 0);
+    return result;
+}
+
+// src: reasoned name (real name unknown). Hashes the key, then inserts it, growing the table until the insert finds room.
+void BSTScatterTableBase_SetAtImpl_BSTempEffectSPG(ScatterTableHeader20* table, const uint64_t* key, void* arg1, void* arg2)
+{
+    const uint32_t hash = HashKey(*key);
+    while (!BSTScatterTableKernel_SetAt_BSTempEffectSPG(table, table->entries, hash, key, arg1, arg2)) {
+        BSTScatterTableBase_Rehash_BSTempEffectSPG(table);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTempEffectSPG
+
+// @f4 0x1407382b0
+namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor {
+uint64_t ITempEffectFactory_RegisterFactory(uint8_t, uint64_t);
+
+extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
+
+uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor(uint64_t arg1)
+{
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable);
+    ITempEffectFactory_RegisterFactory(6, arg1);
+    return arg1;
+}
+}   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_ctor
+
+// @f4 0x140738320
+namespace ns_BSTScatterTableBase_dtor_BSTempEffectSPG {
+struct Entry {
+    void* value;
+    void* owner;
+    void* data;
+};
+
+struct Collection {
+    uint32_t type;
+    uint32_t size;
+    uint32_t capacity;
+    uint32_t flags;
+    void* first;
+    void* second;
+    Entry* entries;
+};
+
+void BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData_BSTempEffectSPG(Entry* entry, void** owner);
+extern char MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
+
+// Releases every entry that still holds data, frees the entry storage and resets the collection.
+void BSTScatterTableBase_dtor_BSTempEffectSPG(Collection* object)
+{
+    Entry* entry = object->entries;
+    if (entry) {
+        uint32_t count = object->size;
+        while (count-- != 0) {
+            if (entry->data) {
+                BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData_BSTempEffectSPG(entry, &entry->owner);
+                entry->data = 0;
+            }
+            ++entry;
+        }
+        Entry* memory = object->entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        object->size = 0;
+        object->capacity = 0;
+        object->entries = 0;
+        object->flags = 0;
+        return;
+    }
+    object->size = 0;
+    object->capacity = 0;
+    object->flags = 0;
+}
+}   // namespace ns_BSTScatterTableBase_dtor_BSTempEffectSPG
+
+// @f4 0x140738420
+namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor {
+uint64_t ITempEffectFactory_UnregisterFactory(uint8_t);
+
+extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
+extern unsigned char ITempEffectFactory_vftable[];
+
+uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor(uint64_t arg1)
+{
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable);
+    ITempEffectFactory_UnregisterFactory(6);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
+    return reinterpret_cast<uintptr_t>(ITempEffectFactory_vftable);
+}
+}   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor
+
+// @f4 0x140738470
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectSPG {
+extern int MemoryManager_Instance_uiinitFence;
+extern uint64_t MemoryManager_Instance_cbuffer;
+
+struct OwnedObject
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* payload;             // 0x10
+};
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
+
+void* BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectSPG(OwnedObject* object, uint32_t flags)
+{
+    object->payload = 0;
+
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTempEffectSPG
+
+// @f4 0x1407384c0
+namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_scalar_deleting_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char ITempEffectFactory_vftable[];
+extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+
+void* ConcreteTempEffectFactory_BSTempEffectSPG_6_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    apArg1->m0 = ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable;
+    ITempEffectFactory_UnregisterFactory(6, apArg2);
+    apArg1->m0 = ITempEffectFactory_vftable;
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_scalar_deleting_dtor
+
+// @f4 0x140738530
+namespace ns_BSTempEffectSPG_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void BSTempEffectSPG_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BSTempEffectSPG_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    BSTempEffectSPG_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSTempEffectSPG_scalar_deleting_dtor
+
+// @f4 0x140738590
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTempEffectSPG {
+class MemoryManager;
+class ArrayAllocator;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSTScatterTableHeapAllocator_Allocate_BSTempEffectSPG(ArrayAllocator*, uint32_t count)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    const size_t elementSize = 24;
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSTempEffectSPG
+
+// @f4 0x140738600
+namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_Create {
+struct Result1;
+
+struct Result1
+{
+	void** pVtable;
+	char pad08[0x28];
+	unsigned __int64 u30;
+	unsigned __int64 u38;
+	unsigned __int64 u40;
+	unsigned char u48;
+};
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern void* BSTempEffectSPG_vftable[];
+void MemoryManager_UpdateInitState(void*, void*);
+void BSTempEffect_ctor_TESObjectCELL_float(Result1*, unsigned int, float);
+
+Result1* ConcreteTempEffectFactory_BSTempEffectSPG_6_Create()
+{
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
+	if (r1)
+	{
+	BSTempEffect_ctor_TESObjectCELL_float(r1, 0, 0.0f);
+	r1->pVtable = BSTempEffectSPG_vftable;
+	r1->u30 = 0;
+	r1->u38 = 0;
+	r1->u40 = 0;
+	r1->u48 = 0;
+	return r1;
+	}
+	return r1;
+}
+}   // namespace ns_ConcreteTempEffectFactory_BSTempEffectSPG_6_Create
+
+// @f4 0x140738680
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTempEffectSPG {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_BSTempEffectSPG(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSTempEffectSPG
+
+// @f4 0x1407386e0
+namespace ns_BSTScatterTableKernel_GetAt_BSTempEffectSPG_2 {
+// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
+struct ScatterEntry24 {
+    uint64_t key;          // 00
+    uint64_t value;        // 08
+    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+};
+
+// Header of the table (only the members these functions touch).
+struct ScatterTable24 {
+    uint32_t pad00;            // 00
+    uint32_t capacity;         // 04  power of two
+    uint32_t freeCount;        // 08
+    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
+    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+};
+
+// The slot a hash maps to.
+inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
+{
+    return &entries[hash & (table->capacity - 1)];
+}
+
+// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
+ScatterEntry24* BSTScatterTableKernel_GetAt_BSTempEffectSPG_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
+{
+    ScatterEntry24* result = NULL;
+    if (entries) {
+        ScatterEntry24* entry = SlotFor(table, entries, hash);
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    result = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != table->sentinel);
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSTempEffectSPG_2
+
+// @f4 0x140738740
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+
+// One chained entry of the map: the key, the value and the next entry.
+struct HashEntry {
+    const void *key;    // +0x00
+    uint64_t value;     // +0x08
+    HashEntry *next;    // +0x10
+};
+
+// The map: a bucket array of chained entries plus the end marker it stops at.
+struct HashTable {
+    uint32_t unk000;      // +0x00
+    uint32_t mask;        // +0x04
+    uint32_t unk008;      // +0x08
+    uint32_t unk00c;      // +0x0c
+    HashEntry *end;       // +0x10
+    uint64_t unk018;      // +0x18
+    HashEntry *buckets;   // +0x20
+};
+
+bool BSTScatterTableBase_GetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG(HashTable *table, const void **key, uint64_t *out)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+
+    HashEntry *found = 0;
+    HashEntry *buckets = table->buckets;
+    if (buckets) {
+        uint64_t index = (table->mask - 1) & (uint64_t)hash;
+        HashEntry *entry = &buckets[index];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry)
+                    break;
+            } while (entry != table->end);
+        }
+    }
+
+    bool result = found != 0;
+    if (result)
+        *out = found->value;
+
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG
+
+// @f4 0x1407387e0
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSTempEffectSPG {
+// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
+struct ScatterEntry24 {
+    uint64_t key;          // 00
+    uint64_t value;        // 08
+    ScatterEntry24* next;  // 10  NULL = free slot; the table's sentinel ends a chain
+};
+
+// Header of the table (only the members these functions touch).
+struct ScatterTable24 {
+    uint32_t pad00;            // 00
+    uint32_t capacity;         // 04  power of two
+    uint32_t freeCount;        // 08
+    uint32_t freeIndex;        // 0C  where the search for a free slot resumes
+    ScatterEntry24* sentinel;  // 10  end-of-chain marker
+};
+
+// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
+ScatterEntry24* BSTScatterTableKernel_GetNewEntry_BSTempEffectSPG(ScatterTable24* table, ScatterEntry24* entries)
+{
+    ScatterEntry24* result = NULL;
+    const uint32_t freeCount = table->freeCount;
+    if (freeCount) {
+        const uint32_t mask = table->capacity - 1;
+        do {
+            table->freeIndex = (table->freeIndex - 1) & mask;
+            ScatterEntry24* entry = &entries[table->freeIndex];
+            if (!entry->next) {
+                result = entry;
+            }
+        } while (!result);
+        table->freeCount = freeCount - 1;
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSTempEffectSPG
+
+// @f4 0x140738840
+namespace ns_BSTempEffectSPG_GetRTTI {
+struct NiRTTI;
+extern const NiRTTI BSTempEffectSPG_ms_RTTI;
+
+class BSTempEffectSPG {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* BSTempEffectSPG::GetRTTI() const
+{
+    return &BSTempEffectSPG_ms_RTTI;
+}
+}   // namespace ns_BSTempEffectSPG_GetRTTI
+
+// @f4 0x140738850
+namespace ns_BSTempEffectSPG_GetType {
+// src: RTTI .?AVBSTempEffectSPG@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
+// are not known yet, and parameters the bodies do not use are left out.
+class BSTempEffectSPG {
+public:
+    virtual uint32_t GetType();  // vtable slot 47
+};
+
+// Returns the constant 6 for this class.
+uint32_t BSTempEffectSPG::GetType()
+{
+    return 6;
+}
+}   // namespace ns_BSTempEffectSPG_GetType
+
+// @f4 0x140738860
+namespace ns_BSTScatterTableDefaultHashPolicy_BGSShaderParticleGeometryData_Hash {
+struct Key;
+struct Context;
+
+// A 32-bit handle.  src: reasoned name
+struct Handle {
+    uint32_t value;
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(Handle* handle, Key* key, int flags);
+
+// Returns the handle for the key.
+uint32_t BSTScatterTableDefaultHashPolicy_BGSShaderParticleGeometryData_Hash(Context* context, Key** key)
+{
+    Handle handle;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&handle, *key, 0);
+    return handle.value;
+}
+}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSShaderParticleGeometryData_Hash
+
+// @f4 0x1407388f0
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData_BSTempEffectSPG {
+// Does nothing (an empty override or callback).
+void BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData_BSTempEffectSPG()
+{
+}
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSShaderParticleGeometryData_BSTempEffectSPG
+
+// @f4 0x140738900
+namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSTempEffectSPG {
+// Returns the object pointer it is given.
+void* BSTScatterTableDefaultKVStorage_QKey_BSTempEffectSPG(void* object) {
+    return object;
+}
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSTempEffectSPG
+
+// @f4 0x140738910
+namespace ns_BSTScatterTableEntry_QKey_BSTempEffectSPG {
+// Returns the object pointer it is given.
+void* BSTScatterTableEntry_QKey_BSTempEffectSPG(void* object) {
+    return object;
+}
+}   // namespace ns_BSTScatterTableEntry_QKey_BSTempEffectSPG
+
+// @f4 0x140738920
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTempEffectSPG {
+// src: reasoned name
+
+extern unsigned char BSTScatterTableKernel_deadbeef_149[];
+
+void* BSTScatterTableKernel_QTerminatorAddr_BSTempEffectSPG()
+{
+    return BSTScatterTableKernel_deadbeef_149;
+}
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSTempEffectSPG
+
+// @f4 0x140738930
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTempEffectSPG {
+// An object whose second word is handed out by address.
+struct Object
+{
+    uint64_t unk00; // 000
+    uint64_t unk08; // 008
+};
+
+// Returns the address of the object's field at 0x08.
+uint64_t* BSTScatterTableDefaultKVStorage_QValue_BSTempEffectSPG(Object* object)
+{
+    return &object->unk08;
+}
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSTempEffectSPG
+
+// @f4 0x140738940
+namespace ns_BSTScatterTableEntry_QValue_BSTempEffectSPG {
+struct UnkObject {
+    uint64_t unk00;
+    uint8_t unk08;
+};
+
+void* BSTScatterTableEntry_QValue_BSTempEffectSPG(UnkObject* self) {
+    return &self->unk08;
+}
+}   // namespace ns_BSTScatterTableEntry_QValue_BSTempEffectSPG
+
+// @f4 0x140738950
+namespace ns_BSTScatterTableBase_Rehash_BSTempEffectSPG {
+// src: modding community
+struct MemoryManager;
+// src: reasoned
+extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+// src: reasoned
+extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+// src: reasoned
+extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
+// src: reasoned
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+
+// src: reasoned
+extern "C" MemoryManager MemoryManager_Instance_cbuffer;
+// src: reasoned
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+
+// src: modding community
+struct MemoryManager {
+    static MemoryManager* GetSingleton() {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        return &MemoryManager_Instance_cbuffer;
+    }
+};
+
+// BSTScatterTable<uint64_t, uint64_t> entry; value type unverified  // src: modding community
+struct ScatterEntry {
+    uint64_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+// src: modding community
+struct BSTScatterTable;
+// src: reasoned
+extern "C" void BSTScatterTableKernel_SetAt_BSTempEffectSPG_2(
+    BSTScatterTable* table,
+    ScatterEntry* entries,
+    uint32_t hash,
+    ScatterEntry* sourceEntry);
+
+// BSTScatterTable  // src: modding community
+struct BSTScatterTable {
+    uint32_t tableFlags;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFree;
+    const ScatterEntry* sentinel;
+    uint64_t allocatorTag;
+    ScatterEntry* entries;
+
+    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
+    void BSTScatterTableBase_Rehash_BSTempEffectSPG();
+};
+
+void BSTScatterTable::BSTScatterTableBase_Rehash_BSTempEffectSPG() {
+    uint32_t oldCapacity = capacity;
+    ScatterEntry* oldEntries = entries;
+    uint32_t newCapacity = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
+
+    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
+        MemoryManager_Allocate(
+            MemoryManager::GetSingleton(),
+            static_cast<size_t>(newCapacity) * sizeof(ScatterEntry),
+            0,
+            false));
+    capacity = newCapacity;
+    freeCount = newCapacity;
+    entries = newEntries;
+    lastFree = newCapacity;
+
+    if (newEntries) {
+        ScatterEntry* cur = newEntries;
+        for (uint32_t count = newCapacity; count != 0; --count) {
+            cur->next = nullptr;
+            ++cur;
+        }
+    }
+
+    if (oldEntries) {
+        ScatterEntry* entry = oldEntries;
+        uint32_t remaining = oldCapacity;
+        while (remaining != 0) {
+            --remaining;
+            if (entry->next != nullptr) {
+                uint32_t hash;
+                BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+                BSTScatterTableKernel_SetAt_BSTempEffectSPG_2(this, entries, hash, entry);
+            }
+            ++entry;
+        }
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), oldEntries, false);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_Rehash_BSTempEffectSPG
+
+// @f4 0x140738a60
+namespace ns_BSTHashMapBase_Remove_BGSShaderParticleGeometryData {
+struct UnkTable
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* unk20;
+};
+
+struct UnkOwner
+{
+    uint64_t unk00;
+    UnkTable table;
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+
+void BSTHashMapBase_Remove_BGSShaderParticleGeometryData(UnkOwner* owner, uint64_t* key)
+{
+    UnkTable* table = &owner->table;
+    uint32_t hash;
+    bool result;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(table, table->unk20, hash, key, &result);
+}
+}   // namespace ns_BSTHashMapBase_Remove_BGSShaderParticleGeometryData
+
+// @f4 0x140738ab0
+namespace ns_BSTScatterTableKernel_Remove_BSTempEffectSPG {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(void* self, void* a, void* b, void* c, void* scratch);
+
+uintptr_t BSTScatterTableKernel_Remove_BSTempEffectSPG(void* self, void* a, void* b, void* c)
+{
+    uintptr_t scratch[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(self, a, b, c, scratch);
+}
+}   // namespace ns_BSTScatterTableKernel_Remove_BSTempEffectSPG
+
+// @f4 0x140738ad0
+namespace ns_BSTScatterTableBase_RemoveImpl_BGSShaderParticleGeometryData {
+struct HashMap
+{
+	uint64_t unk00;  // 00
+	uint64_t unk08;  // 08
+	uint64_t unk10;  // 10
+	uint64_t unk18;  // 18
+	void* entries;   // 20
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+
+bool BSTScatterTableBase_RemoveImpl_BGSShaderParticleGeometryData(HashMap* a_map, void** a_key)
+{
+	uint32_t hash;
+	bool result;
+	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BSTempEffectSPG(a_map, a_map->entries, hash, a_key, &result);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSShaderParticleGeometryData
+
+// @f4 0x140738b30
+namespace ns_BSTScatterTableKernel_SetAt_BSTempEffectSPG_2 {
+struct HashEntry
+{
+    uint64_t key;
+    uint64_t value;
+    HashEntry* next;
+};
+
+struct HashTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    HashEntry* chainEnd;
+};
+
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSTempEffectSPG(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+
+bool BSTScatterTableKernel_SetAt_BSTempEffectSPG_2(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
+{
+    bool inserted = false;
+    if (entries) {
+        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+        } else {
+            HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSTempEffectSPG(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), entry, sizeof(*entry));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket)
+                    home = home->next;
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), entry, sizeof(*entry));
+                bucket->next = table->chainEnd;
+            }
+        }
+        inserted = true;
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSTempEffectSPG_2
+
+// @f4 0x140738c80
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG {
+// The key and value object types are opaque here: only their addresses are used.
+struct BGSShaderParticleGeometryData;         // src: PDB 1.10.155
+struct BSTempEffectSPG;                       // src: PDB 1.10.155
+
+// src: PDB 1.10.155 (BSTScatterTableBase for BGSShaderParticleGeometryData keys)
+struct SpgScatterTable
+{
+    char reserved[0x20];
+    void* pTable;                             // +0x20
+};
+
+struct NoOpPreviousValueFunctor {};           // src: PDB 1.10.155
+
+unsigned int* BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned int* out, unsigned __int64 data, unsigned int seed);  // src: PDB 1.10.155 (BSCRC32::GenerateCRC)
+bool BSTScatterTableKernel_SetAt_BSTempEffectSPG(SpgScatterTable* self, void* table, unsigned int crc,
+                   const BGSShaderParticleGeometryData** key, BSTempEffectSPG** value,
+                   NoOpPreviousValueFunctor* functor);  // src: PDB 1.10.155 (SetAt)
+void BSTScatterTableBase_Rehash_BSTempEffectSPG(SpgScatterTable* self);     // src: PDB 1.10.155 (Rehash)
+
+// BSTScatterTableBase<...>::SetAtImpl  // src: PDB 1.10.155
+bool BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG(SpgScatterTable* self, const BGSShaderParticleGeometryData** aKey,
+                   BSTempEffectSPG** aValue)
+{
+    unsigned int aiCRC;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&aiCRC, (unsigned __int64)*aKey, 0);
+    unsigned int v6 = aiCRC;
+    NoOpPreviousValueFunctor functor;
+    bool result = BSTScatterTableKernel_SetAt_BSTempEffectSPG(self, self->pTable, v6, aKey, aValue, &functor);
+    while ( !result )
+    {
+        BSTScatterTableBase_Rehash_BSTempEffectSPG(self);
+        result = BSTScatterTableKernel_SetAt_BSTempEffectSPG(self, self->pTable, v6, aKey, aValue, &functor);
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSShaderParticleGeometryData_BSTempEffectSPG
+
+// @f4 0x142a640a0
+namespace ns_init_BSTempEffectSPG_AllEffectsMap {
+void atexit_BSTempEffectSPG_AllEffectsMap();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSTempEffectSPG_AllEffectsMap()
+{
+    atexit_atonexit(atexit_BSTempEffectSPG_AllEffectsMap);
+}
+}   // namespace ns_init_BSTempEffectSPG_AllEffectsMap
+
+// @f4 0x142a640b0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG
+
+// @f4 0x142a640e0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSTempEffectSPG {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSTempEffectSPG()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BSTempEffectSPG
+
+// @f4 0x142a640f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG
+
+// @f4 0x142a64100
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2
+
+// @f4 0x142a64110
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3
+
+// @f4 0x142a64120
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4
+
+// @f4 0x142a64130
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5
+
+// @f4 0x142a64140
+namespace ns_init_BSTempEffectSPG_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSTempEffectSPG_ms_RTTI;
+extern TypeInfo BSTempEffect_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSTempEffectSPG type by name.  src: STRING "BSTempEffectSPG"
+void init_BSTempEffectSPG_ms_RTTI()
+{
+    NiRTTI_ctor(&BSTempEffectSPG_ms_RTTI, "BSTempEffectSPG", &BSTempEffect_ms_RTTI);
+}
+}   // namespace ns_init_BSTempEffectSPG_ms_RTTI
+
+// @f4 0x142a64160
+namespace ns_init_DEG_15_BSTempEffectSPG {
+extern float DEG_1_BSTempEffectSPG;
+extern float DEG_15_BSTempEffectSPG;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_BSTempEffectSPG()
+{
+    DEG_15_BSTempEffectSPG = DEG_1_BSTempEffectSPG * 15.0f;
+}
+}   // namespace ns_init_DEG_15_BSTempEffectSPG
+
+// @f4 0x142a64180
+namespace ns_init_DEG_1_BSTempEffectSPG {
+extern float DEG_TO_RAD_BSTempEffectSPG;
+extern float DEG_1_BSTempEffectSPG;
+
+void init_DEG_1_BSTempEffectSPG()
+{
+    DEG_1_BSTempEffectSPG = DEG_TO_RAD_BSTempEffectSPG;
+}
+}   // namespace ns_init_DEG_1_BSTempEffectSPG
+
+// @f4 0x142a641a0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectSPG {
+extern unsigned char EmptyIdentifierSC_BSTempEffectSPG[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectSPG()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BSTempEffectSPG, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BSTempEffectSPG
+
+// @f4 0x142a641b0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTempEffectSPG {
+extern float fHk2BSScaleSC_BSTempEffectSPG;
+extern float fBS2HkScaleSC_BSTempEffectSPG;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_BSTempEffectSPG()
+{
+    fBS2HkScaleSC_BSTempEffectSPG = 1.0f / fHk2BSScaleSC_BSTempEffectSPG;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSTempEffectSPG
+
+// @f4 0x142a641d0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectSPG {
+extern float DEG_15_BSTempEffectSPG;
+extern float fMaxAngleToConsiderForwardC_BSTempEffectSPG;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectSPG()
+{
+    fMaxAngleToConsiderForwardC_BSTempEffectSPG = DEG_15_BSTempEffectSPG;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSTempEffectSPG
+
+// @f4 0x142a641f0
+namespace ns_init_Movement_Constants_fSmallAngleS_BSTempEffectSPG {
+extern float DEG_1_BSTempEffectSPG;
+extern float fSmallAngleS_BSTempEffectSPG;
+
+void init_Movement_Constants_fSmallAngleS_BSTempEffectSPG()
+{
+    fSmallAngleS_BSTempEffectSPG = DEG_1_BSTempEffectSPG;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSTempEffectSPG
+
+// @f4 0x142a64210
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectSPG {
+extern float DEG_1_BSTempEffectSPG;
+extern float fSmallAngleSpeedS_BSTempEffectSPG;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectSPG()
+{
+    fSmallAngleSpeedS_BSTempEffectSPG = DEG_1_BSTempEffectSPG;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSTempEffectSPG
+
+// @f4 0x142a64230
+namespace ns_init_sSPGTempEffectFactory {
+extern unsigned char sSPGTempEffectFactory[];
+void ITempEffectFactory_RegisterFactory(unsigned char, void*);
+void atexit_atonexit(void (*)());
+void atexit_sSPGTempEffectFactory();
+
+void init_sSPGTempEffectFactory()
+{
+    ITempEffectFactory_RegisterFactory(6, sSPGTempEffectFactory);
+    atexit_atonexit(atexit_sSPGTempEffectFactory);
+}
+}   // namespace ns_init_sSPGTempEffectFactory
+
+// @f4 0x142a64260
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTempEffectSPG {
+extern float fBS2HkScaleSC_BSTempEffectSPG;
+extern float vBS2HkScaleSC_BSTempEffectSPG;
+extern float vBS2HkScaleSC_m128_f32_1_BSTempEffectSPG;
+extern float vBS2HkScaleSC_m128_f32_2_BSTempEffectSPG;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_BSTempEffectSPG()
+{
+    vBS2HkScaleSC_BSTempEffectSPG = fBS2HkScaleSC_BSTempEffectSPG;
+    vBS2HkScaleSC_m128_f32_1_BSTempEffectSPG = fBS2HkScaleSC_BSTempEffectSPG;
+    vBS2HkScaleSC_m128_f32_2_BSTempEffectSPG = fBS2HkScaleSC_BSTempEffectSPG;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSTempEffectSPG
+
+// @f4 0x142a64290
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BSTempEffectSPG {
+extern float fHk2BSScaleSC_BSTempEffectSPG;
+extern float vHk2BSScaleSC_BSTempEffectSPG;
+extern float vHk2BSScaleSC_m128_f32_1_BSTempEffectSPG;
+extern float vHk2BSScaleSC_m128_f32_2_BSTempEffectSPG;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vHk2BSScaleSC_BSTempEffectSPG()
+{
+    vHk2BSScaleSC_BSTempEffectSPG = fHk2BSScaleSC_BSTempEffectSPG;
+    vHk2BSScaleSC_m128_f32_1_BSTempEffectSPG = fHk2BSScaleSC_BSTempEffectSPG;
+    vHk2BSScaleSC_m128_f32_2_BSTempEffectSPG = fHk2BSScaleSC_BSTempEffectSPG;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSTempEffectSPG
+
+// @f4 0x142bbd4f0
+namespace ns_atexit_BSTempEffectSPG_AllEffectsMap {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSTempEffectSPG_AllEffectsMap_at_8;
+void BSTScatterTableBase_dtor_BSTempEffectSPG(void *object);
+
+void atexit_BSTempEffectSPG_AllEffectsMap() { BSTScatterTableBase_dtor_BSTempEffectSPG(&BSTempEffectSPG_AllEffectsMap_at_8); }
+}   // namespace ns_atexit_BSTempEffectSPG_AllEffectsMap
+
+// @f4 0x142bbd500
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSTempEffectSPG
+
+// @f4 0x142bbd560
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG
+
+// @f4 0x142bbd570
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_2
+
+// @f4 0x142bbd580
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_3
+
+// @f4 0x142bbd590
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_4
+
+// @f4 0x142bbd5a0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTempEffectSPG_5
+
+// @f4 0x142bbd5b0
+namespace ns_atexit_sSPGTempEffectFactory {
+extern unsigned char ITempEffectFactory_vftable[];
+extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
+extern void* sSPGTempEffectFactory;
+void ITempEffectFactory_UnregisterFactory(unsigned char);
+
+void* atexit_sSPGTempEffectFactory()
+{
+    sSPGTempEffectFactory = ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable;
+    ITempEffectFactory_UnregisterFactory(6);
+    sSPGTempEffectFactory = ITempEffectFactory_vftable;
+    return ITempEffectFactory_vftable;
+}
+}   // namespace ns_atexit_sSPGTempEffectFactory

@@ -1,0 +1,372 @@
+// Functions of game/script/eventhandlers/BGSGameScriptTimerEventHandler in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <functional>
+
+// @f4 0x14146e360
+namespace ns_GameScript_TimerEventHandler_CancelAllGameTimeTimers {
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+struct MemoryContextScope {
+    explicit MemoryContextScope(uint32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
+    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    uint32_t saved;
+};
+
+struct Set {
+    void BSTBinaryHeap_ConditionalRemoveImpl(void* const& a_object);   // ConditionalRemoveImpl<RemoveTimerItemWithObjectFunctor>
+};
+
+namespace BSScript { class Object; }
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class RefManager> class BSTSmartPointer { public: T* ptr; };
+
+namespace GameScript {
+class TimerEventHandler {
+public:
+    void CancelAllGameTimeTimers(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject);
+
+    uint8_t unk00[0x70];
+    BSSpinLock lock;           // +0x70
+    uint8_t unk78[0x18];
+    Set gameTimeTimers;   // +0x90
+};
+}
+
+// src: PC_PDB_2019 0x14146e360
+// Removes every game-time timer of the object, under the lock, with the memory context set to 0x12.
+void GameScript::TimerEventHandler::CancelAllGameTimeTimers(const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>& apObject)
+{
+    if (apObject.ptr) {
+        MemoryContextScope context(0x12);
+        BSAutoLock<BSSpinLock> guard(lock);
+        void* object = apObject.ptr;
+        gameTimeTimers.BSTBinaryHeap_ConditionalRemoveImpl(object);
+    }
+}
+}   // namespace ns_GameScript_TimerEventHandler_CancelAllGameTimeTimers
+
+// @f4 0x14146e420
+namespace ns_GameScript_TimerEventHandler_DumpTimerInfoToLog {
+struct LockGuard {
+    explicit LockGuard(BSSpinLock* l) : target(l) { target->Lock(); }
+    ~LockGuard() { if (target) target->Unlock(); }
+    BSSpinLock* target;
+};
+
+struct StrRef_146e420 {
+    void* vtbl;
+    const char* lit;
+    uint64_t bsStr;
+};
+
+struct VObj_146e420 {
+    uint8_t unk00[8];
+};
+
+struct Obj_146e420 {
+    uint8_t unk00[0x18];
+    VObj_146e420* vobj;
+    uint8_t unk20[0x70 - 0x20];
+    BSSpinLock lock;
+    uint8_t sub78[0x90 - 0x78];
+    uint8_t sub90[8];
+};
+
+extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+extern "C" void __fastcall BSScript_ICachedErrorMessage_ctor(StrRef_146e420* s);
+extern "C" void __fastcall BSFixedString_ctor_void(uint64_t* bsStr);
+extern "C" void __fastcall BSFixedString_dtor(uint64_t* bsStr);
+extern "C" void __fastcall BSScript_ICachedErrorMessage_dtor(StrRef_146e420* s);
+extern "C" void __fastcall BSTArray_ForEach_lambda_0319b62d(void* sub, Obj_146e420** pSelf);
+extern "C" void __fastcall BSTArray_ForEach_lambda_be1fd3be(void* sub, Obj_146e420** pSelf);
+
+typedef void (__fastcall *V1e8_146e420)(VObj_146e420*, StrRef_146e420*, uint32_t);
+
+void __fastcall target_14146e420(Obj_146e420* self) {
+    LockGuard guard(&self->lock);
+    {
+        VObj_146e420* v = self->vobj;
+        StrRef_146e420 s;
+        BSScript_ICachedErrorMessage_ctor(&s);
+        s.vtbl = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        s.lit = "Real-time timers:";
+        BSFixedString_ctor_void(&s.bsStr);
+        void** vtbl = *reinterpret_cast<void***>(v);
+        reinterpret_cast<V1e8_146e420>(vtbl[0x1e8 / 8])(v, &s, 0);
+        BSFixedString_dtor(&s.bsStr);
+        BSScript_ICachedErrorMessage_dtor(&s);
+    }
+    Obj_146e420* tmp1 = self;
+    BSTArray_ForEach_lambda_0319b62d(self->sub78, &tmp1);
+    {
+        VObj_146e420* v = self->vobj;
+        StrRef_146e420 s;
+        BSScript_ICachedErrorMessage_ctor(&s);
+        s.vtbl = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        s.lit = "Game-time timers:";
+        BSFixedString_ctor_void(&s.bsStr);
+        void** vtbl = *reinterpret_cast<void***>(v);
+        reinterpret_cast<V1e8_146e420>(vtbl[0x1e8 / 8])(v, &s, 0);
+        BSFixedString_dtor(&s.bsStr);
+        BSScript_ICachedErrorMessage_dtor(&s);
+    }
+    Obj_146e420* tmp2 = self;
+    BSTArray_ForEach_lambda_be1fd3be(self->sub90, &tmp2);
+}
+}   // namespace ns_GameScript_TimerEventHandler_DumpTimerInfoToLog
+
+// @f4 0x14146e560
+namespace ns_GameScript_TimerEventHandler_ForEachTimer {
+namespace BSContainer {
+    enum ForEachResult {
+        kAbort = 0,
+        kContinue = 1
+    };
+}
+
+namespace BSScript {
+    class Object {
+    public:
+        uint32_t uiFlags;
+        uint32_t pad04;
+        void* pType;
+        const char* sCurrentState;
+        void* pLockStructure;
+        uint64_t hHandle;
+        uint32_t uiRefCountAndHandleLock;
+        uint32_t pad2C;
+    };
+}
+
+class GameVM {
+public:
+    uint32_t GetCurrentVMTime() const;
+};
+
+extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+
+template <class Sig>
+class BSTThreadScrapFunction : public std::function<Sig> {
+};
+
+template <class T>
+struct BSTSmartPointer {
+    T* pPointer;
+    T* operator->() const { return pPointer; }
+    operator bool() const { return pPointer != 0; }
+};
+
+namespace GameScript {
+    namespace Internal {
+        struct ScriptTimer {
+            uint32_t unk00;
+            uint32_t uiExpireTime;
+            uint32_t uiTimerID;
+            uint32_t pad0C;
+            const BSScript::Object* pObject;
+        };
+    }
+
+    struct TimerQueue {
+        BSTArrayHeapAllocator alloc;
+        BSTArrayBase base;
+
+        struct const_iterator {
+            const BSTSmartPointer<Internal::ScriptTimer>* p;
+            const_iterator(const BSTSmartPointer<Internal::ScriptTimer>* ptr) : p(ptr) {}
+            bool operator!=(const const_iterator& o) const { return p != o.p; }
+            const_iterator& operator++() { ++p; return *this; }
+            const BSTSmartPointer<Internal::ScriptTimer>& operator*() const { return *p; }
+        };
+
+        const_iterator begin() const {
+            return const_iterator(base.size == 0 ? 0 : static_cast<const BSTSmartPointer<Internal::ScriptTimer>*>(alloc.data));
+        }
+        const_iterator end() const {
+            return const_iterator(base.size == 0 ? 0 : static_cast<const BSTSmartPointer<Internal::ScriptTimer>*>(alloc.data) + base.size);
+        }
+
+        template <class F>
+        void ForEach(F aFunctor) const {
+            for (const BSTSmartPointer<Internal::ScriptTimer>& spTimer : *this) {
+                if (aFunctor(spTimer) != BSContainer::kContinue)
+                    break;
+            }
+        }
+    };
+
+    class TimerEventHandler {
+    public:
+        virtual ~TimerEventHandler();
+
+        void ForEachTimer(
+            const BSScript::Object& aObject,
+            const BSTThreadScrapFunction<BSContainer::ForEachResult(unsigned int, float)>& aFunctor) const;
+
+        uint64_t unk08;
+        uint64_t unk10;
+        uint64_t unk18;
+        uint64_t unk20;
+        uint64_t unk28;
+        uint64_t unk30;
+        uint64_t unk38;
+        uint64_t unk40;
+        uint64_t unk48;
+        uint64_t unk50;
+        uint64_t unk58;
+        uint64_t unk60;
+        uint64_t unk68;
+        mutable BSSpinLock TimerLock;
+        TimerQueue Timers;
+    };
+}
+
+// src: PC_PDB_2019 0x14146e560
+void GameScript::TimerEventHandler::ForEachTimer(
+    const BSScript::Object& aObject,
+    const BSTThreadScrapFunction<BSContainer::ForEachResult(unsigned int, float)>& aFunctor) const
+{
+    BSAutoLock<BSSpinLock> lock(TimerLock);
+
+    Timers.ForEach([&](const BSTSmartPointer<Internal::ScriptTimer>& spTimer) -> BSContainer::ForEachResult {
+        if (spTimer && spTimer->pObject == &aObject)
+        {
+            float seconds = static_cast<float>(spTimer->uiExpireTime - BSTSingletonSDMBase_pinstanceS_45->GetCurrentVMTime()) * 0.001f;
+            return aFunctor(spTimer->uiTimerID, seconds);
+        }
+        return BSContainer::kContinue;
+    });
+}
+}   // namespace ns_GameScript_TimerEventHandler_ForEachTimer
+
+// @f4 0x14146e680
+namespace ns_GameScript_TimerEventHandler_ForEachGameTimeTimer {
+namespace BSContainer {
+    enum ForEachResult {
+        kAbort = 0,
+        kContinue = 1
+    };
+}
+
+namespace BSScript {
+    class Object {
+    public:
+        uint32_t uiFlags;
+        uint32_t pad04;
+        void* pType;
+        const char* sCurrentState;
+        void* pLockStructure;
+        uint64_t hHandle;
+        uint32_t uiRefCountAndHandleLock;
+        uint32_t pad2C;
+    };
+}
+
+class GameVM {
+public:
+    uint32_t GetCurrentVMTime() const;
+    uint32_t GetCurrentVMGameTime() const;
+};
+
+extern GameVM* BSTSingletonSDMBase_pinstanceS_45;
+
+template <class Sig>
+class BSTThreadScrapFunction : public std::function<Sig> {
+};
+
+template <class T>
+struct BSTSmartPointer {
+    T* pPointer;
+    T* operator->() const { return pPointer; }
+    operator bool() const { return pPointer != 0; }
+};
+
+namespace GameScript {
+    namespace Internal {
+        struct ScriptTimer {
+            uint32_t unk00;
+            uint32_t uiExpireTime;
+            uint32_t uiTimerID;
+            uint32_t pad0C;
+            const BSScript::Object* pObject;
+        };
+    }
+
+    struct TimerQueue {
+        BSTArrayHeapAllocator alloc;
+        BSTArrayBase base;
+
+        struct const_iterator {
+            const BSTSmartPointer<Internal::ScriptTimer>* p;
+            const_iterator(const BSTSmartPointer<Internal::ScriptTimer>* ptr) : p(ptr) {}
+            bool operator!=(const const_iterator& o) const { return p != o.p; }
+            const_iterator& operator++() { ++p; return *this; }
+            const BSTSmartPointer<Internal::ScriptTimer>& operator*() const { return *p; }
+        };
+
+        const_iterator begin() const {
+            return const_iterator(base.size == 0 ? 0 : static_cast<const BSTSmartPointer<Internal::ScriptTimer>*>(alloc.data));
+        }
+        const_iterator end() const {
+            return const_iterator(base.size == 0 ? 0 : static_cast<const BSTSmartPointer<Internal::ScriptTimer>*>(alloc.data) + base.size);
+        }
+
+        template <class F>
+        void ForEach(F aFunctor) const {
+            for (const BSTSmartPointer<Internal::ScriptTimer>& spTimer : *this) {
+                if (aFunctor(spTimer) != BSContainer::kContinue)
+                    break;
+            }
+        }
+    };
+
+    class TimerEventHandler {
+    public:
+        virtual ~TimerEventHandler();
+
+        void ForEachTimer(
+            const BSScript::Object& aObject,
+            const BSTThreadScrapFunction<BSContainer::ForEachResult(unsigned int, float)>& aFunctor) const;
+        void ForEachGameTimeTimer(
+            const BSScript::Object& aObject,
+            const BSTThreadScrapFunction<BSContainer::ForEachResult(unsigned int, float)>& aFunctor) const;
+
+        uint64_t unk08;
+        uint64_t unk10;
+        uint64_t unk18;
+        uint64_t unk20;
+        uint64_t unk28;
+        uint64_t unk30;
+        uint64_t unk38;
+        uint64_t unk40;
+        uint64_t unk48;
+        uint64_t unk50;
+        uint64_t unk58;
+        uint64_t unk60;
+        uint64_t unk68;
+        mutable BSSpinLock TimerLock;
+        TimerQueue Timers;
+        TimerQueue GameTimeTimers;
+    };
+}
+
+// src: PC_PDB_2019 0x14146e680
+void GameScript::TimerEventHandler::ForEachGameTimeTimer(
+    const BSScript::Object& aObject,
+    const BSTThreadScrapFunction<BSContainer::ForEachResult(unsigned int, float)>& aFunctor) const
+{
+    BSAutoLock<BSSpinLock> lock(TimerLock);
+
+    GameTimeTimers.ForEach([&](const BSTSmartPointer<Internal::ScriptTimer>& spTimer) -> BSContainer::ForEachResult {
+        if (spTimer && spTimer->pObject == &aObject)
+        {
+            float hours = static_cast<float>(spTimer->uiExpireTime - BSTSingletonSDMBase_pinstanceS_45->GetCurrentVMGameTime()) * 0.001f * 24.0f;
+            return aFunctor(spTimer->uiTimerID, hours);
+        }
+        return BSContainer::kContinue;
+    });
+}
+}   // namespace ns_GameScript_TimerEventHandler_ForEachGameTimeTimer

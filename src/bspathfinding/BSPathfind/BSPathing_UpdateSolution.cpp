@@ -1,0 +1,34 @@
+#include "f4_common.h"
+
+class BSPathBuilder;
+class NiPoint3;
+namespace BSPathing {
+enum UPDATE_DETAILED_PATH_RESULT {};
+}
+uint32_t BSPathing_UpdateSolution(uint8_t *self, uint8_t *a1, uint8_t *a2, uint32_t a3,uint8_t *a4);
+class BSPathBuilder {
+public:
+    ::BSPathing::UPDATE_DETAILED_PATH_RESULT UpdateDetailedPath(unsigned int, ::NiPoint3 const &);
+};
+
+extern __declspec(thread) uint32_t etMemContextS_2;
+uint8_t BSPathBuilder_ctor(uint8_t *, uint8_t *, uint8_t *);
+void BSPathBuilder_dtor(uint8_t *);
+
+class MemoryContextScope {
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
+    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    uint32_t uiPrevious;
+};
+uint32_t BSPathing_UpdateSolution(uint8_t *self, uint8_t *a1, uint8_t *a2, uint32_t a3,uint8_t *a4)
+{
+    uint32_t UVar2;
+    uint8_t s68[96];
+
+    MemoryContextScope ctx0(0x4a);
+    BSPathBuilder_ctor(s68,a1,a2);
+    UVar2 = ((uint32_t)(((::BSPathBuilder *)(s68))->UpdateDetailedPath(a3, *(::NiPoint3 const *)(a4))));
+    BSPathBuilder_dtor(s68);
+    return UVar2;
+}

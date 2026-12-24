@@ -1,0 +1,1433 @@
+// Functions of shared/tesforms/gameplay/BGSMusicTrackFormWrapper in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include "MemoryManager.h"
+#include <stddef.h>
+#include "BSTArray.h"
+#include <stdlib.h>
+#include <intrin.h>
+
+// @f4 0x1404ba6a0
+namespace ns_BGSMusicTrackFormWrapper_ctor {
+struct TESForm
+{
+  TESForm();
+  virtual void UpdateForm();
+  uint64_t field08;
+  uint64_t field10;
+  uint8_t field18;
+  uint8_t field19;
+  uint8_t field1a;
+  uint8_t field1b;
+  uint32_t field1c;
+};
+
+struct BSIMusicTrack
+{
+  BSIMusicTrack() : field28(0) {}
+  virtual void UpdateTrack();
+  uint32_t field28;
+};
+
+struct BGSMusicTrackFormWrapper : TESForm, BSIMusicTrack
+{
+  BGSMusicTrackFormWrapper();
+  uint64_t field30;
+};
+
+// src: RTTI
+BGSMusicTrackFormWrapper::BGSMusicTrackFormWrapper() : TESForm(), BSIMusicTrack()
+{
+  field30 = 0;
+  field1a = 0x78;
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_ctor
+
+// @f4 0x1404ba6e0
+namespace ns_BGSMusicTrackFormWrapper_dtor {
+extern "C" void* BGSMusicTrackFormWrapper_vftable;
+extern "C" void* BGSMusicTrackFormWrapper_vftable_2;
+extern "C" void* BSIMusicTrack_vftable;
+extern "C" void BGSMusicTrackFormWrapper_ClearData(void* self);
+extern "C" void TESForm_dtor(void* self);
+
+extern "C" void BGSMusicTrackFormWrapper_dtor(void* self)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    *reinterpret_cast<void**>(p) = &BGSMusicTrackFormWrapper_vftable;
+    *reinterpret_cast<void**>(p + 0x20) = &BGSMusicTrackFormWrapper_vftable_2;
+    BGSMusicTrackFormWrapper_ClearData(self);
+    *reinterpret_cast<void**>(p + 0x20) = &BSIMusicTrack_vftable;
+    TESForm_dtor(self);
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_dtor
+
+// @f4 0x1404ba730
+namespace ns_BGSMusicTrackFormWrapper_Load {
+enum ChunkID
+{
+    CHUNK_OBND = 0x444E424F,
+    CHUNK_EDID = 0x44494445,
+    CHUNK_VMAD = 0x44414D56,
+    CHUNK_DATA = 0x41544144,
+    CHUNK_OBTE = 0x4554424F,
+    CHUNK_OBLT = 0x544C424F,
+    CHUNK_OBML = 0x4C4D424F,
+    CHUNK_MODL = 0x4C444F4D,
+    CHUNK_MODT = 0x54444F4D,
+    CHUNK_STCP = 0x50435453,
+    CHUNK_PTRN = 0x4E525450,
+    CHUNK_DNAM = 0x4D414E44,
+    CHUNK_CNAM = 0x4D414E43,
+};
+
+class TESFile
+{
+public:
+    uint8_t TESFile_GetTESForm();                                      // form type of the current record
+    ChunkID GetTESChunk();                                      // type of the current chunk
+    bool NextChunk();
+    bool GetChunkData(void* buffer, uint32_t size);             // reads the current chunk
+
+    uint8_t pad000[0x2b0];
+    uint16_t m_formVersion; // 2b0
+    uint8_t pad2b2[0x2b8 - 0x2b2];
+    uint32_t m_chunkSize;   // 2b8
+};
+
+class BGSObjectTemplate
+{
+public:
+    void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
+};
+
+struct ScrapBuffer
+{
+    void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(uint32_t size, uint32_t alignment);       // constructor: allocates the buffer
+    void MemoryManager_AutoScrapBuffer_dtor();                                         // destructor: frees it
+
+    char* m_data;
+};
+
+extern __declspec(thread) uint32_t etMemContextS_2;  // memory context of this thread
+
+struct FormTypeScope
+{
+    FormTypeScope(uint32_t type) : m_saved(etMemContextS_2) { etMemContextS_2 = type; }
+    void Restore() { etMemContextS_2 = m_saved; }
+    uint32_t m_saved;
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void vf001();
+    virtual void vf002();
+    virtual void vf003();
+    virtual void vf004();
+    virtual void vf005();
+    virtual void vf006();
+    virtual void vf007();
+    virtual void vf008();
+    virtual void vf009();
+    virtual void vf00a();
+    virtual void vf00b();
+    virtual void vf00c();
+    virtual void vf00d();
+    virtual void vf00e();
+    virtual void vf00f();
+    virtual void vf010();
+    virtual void vf011();
+    virtual void vf012();
+    virtual void vf013();
+    virtual void vf014();
+    virtual void vf015();
+    virtual void vf016();
+    virtual void vf017();
+    virtual void vf018();
+    virtual void vf019();
+    virtual void vf01a();
+    virtual void vf01b();
+    virtual void vf01c();
+    virtual void vf01d();
+    virtual void vf01e();
+    virtual void vf01f();
+    virtual void vf020();
+    virtual void vf021();
+    virtual void vf022();
+    virtual void vf023();
+    virtual void vf024();
+    virtual void vf025();
+    virtual void vf026();
+    virtual void vf027();
+    virtual void vf028();
+    virtual void vf029();
+    virtual void vf02a();
+    virtual void LoadBoundData(TESFile* file);
+    virtual void vf02c();
+    virtual void LoadPreviewTransform(TESFile* file);
+    virtual void vf02e();
+    virtual void vf02f();
+    virtual void vf030();
+    virtual void vf031();
+    virtual void vf032();
+    virtual void vf033();
+    virtual void vf034();
+    virtual void vf035();
+    virtual void vf036();
+    virtual void vf037();
+    virtual void vf038();
+    virtual void vf039();
+    virtual void vf03a();
+    virtual bool SetFormEditorID(const char* editorID);
+    virtual void vf03c();
+    virtual void vf03d();
+    virtual void vf03e();
+    virtual void vf03f();
+    virtual void vf040();
+    virtual void vf041();
+    virtual void vf042();
+    virtual void vf043();
+    virtual BGSObjectTemplate* GetObjectTemplate();
+
+    void LoadForm(TESFile* file);                            // loads the record header
+    void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
+    void LoadVMData(TESFile* file);                            // loads VMAD
+    void LoadSoundTagComponent(TESFile* file);                            // loads STCP
+    void TESForm_LoadData(TESFile* file, void* data, uint32_t size); // copies the chunk into data
+
+    uint8_t pad08[0x14 - 0x08];
+    uint32_t m_formID;      // 14
+    uint8_t pad18[0x20 - 0x18];
+};
+
+class TESModel
+{
+public:
+    virtual ~TESModel();
+    void TESModel_LoadModelChunk(TESFile* file);                            // loads MODL/MODT
+
+    uint8_t pad08[0x30 - 0x08];
+};
+
+class TESTexture
+{
+public:
+    virtual ~TESTexture();
+    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
+
+    uint8_t pad08[0x10 - 0x08];
+};
+
+class TESFullName
+{
+public:
+    virtual ~TESFullName();
+    virtual void fn01();
+    virtual void fn02();
+    virtual void fn03();
+    virtual void fn04();
+    virtual void fn05();
+    virtual void fn06();
+    virtual void fn07();
+    virtual const char* GetFullName();                           // slot 8
+    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
+
+    uint8_t pad08[0x10 - 0x08];
+};
+
+class BSIMusicTrack
+{
+public:
+    virtual ~BSIMusicTrack();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void Load(TESFile* file);                             // slot 12
+};
+
+class MusicTrackCreator
+{
+public:
+    virtual ~MusicTrackCreator();
+    virtual BSIMusicTrack* Create();                              // slot 1
+};
+
+struct MusicTrackCreatorEntry
+{
+    uint32_t key;
+    MusicTrackCreator* value;
+    MusicTrackCreatorEntry* next;
+};
+
+struct MusicTrackCreatorHash;
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(MusicTrackCreatorHash* hash, uint32_t key, uint32_t seed);
+
+struct MusicTrackCreatorHash
+{
+    MusicTrackCreatorHash() {}
+    uint32_t m_value;
+};
+
+class MusicTrackFactory
+{
+public:
+    static MusicTrackFactory* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();                    // singleton
+
+    MusicTrackCreatorEntry* Find(const uint32_t& key)
+    {
+        MusicTrackCreatorHash hash;
+        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        if (!m_entries)
+            return 0;
+        MusicTrackCreatorEntry* entry = &m_entries[hash.m_value & (m_capacity - 1)];
+        MusicTrackCreatorEntry* found = 0;
+        if (entry && entry->next) {
+            do {
+                if (entry->key == key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != m_eolist);
+        }
+        return found;
+    }
+
+    uint8_t pad00[0x0c];
+    uint32_t m_capacity;                // 0c
+    uint8_t pad10[0x18 - 0x10];
+    MusicTrackCreatorEntry* m_eolist;   // 18
+    uint8_t pad20[0xe0 - 0x20];
+    MusicTrackCreatorEntry* m_entries;  // e0
+};
+
+class BGSMusicTrackFormWrapper : public TESForm
+{
+public:
+    bool Load(TESFile* file);
+
+    uint8_t pad20[0x30 - 0x20];
+    BSIMusicTrack* m_track;             // 30
+};
+
+// src: RTTI (BGSMusicTrackFormWrapper vtable slot 9 = TESForm::Load in the modding community's TESForm layout)
+bool BGSMusicTrackFormWrapper::Load(TESFile* file)
+{
+    bool result = true;
+    LoadForm(file);
+    ChunkID chunk = file->GetTESChunk();
+    while (chunk) {
+        switch (chunk) {
+        case CHUNK_OBND:
+            LoadBoundData(file);
+            break;
+        case CHUNK_EDID: {
+            FormTypeScope scope(0x62);
+            ScrapBuffer buffer;
+            buffer.MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(file->m_chunkSize, 8);
+            char* editorID = buffer.m_data;
+            file->GetChunkData(editorID, file->m_chunkSize);
+            SetFormEditorID(editorID);
+            buffer.MemoryManager_AutoScrapBuffer_dtor();
+            scope.Restore();
+            break;
+        }
+        case CHUNK_VMAD:
+            LoadVMData(file);
+            break;
+        case CHUNK_OBTE:
+        case CHUNK_OBLT:
+        case CHUNK_OBML: {
+            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            if (objectTemplate)
+                objectTemplate->BGSMod_Template_Items_Load(file);
+            break;
+        }
+        case CHUNK_CNAM: {
+            uint32_t type = 0;
+            file->GetChunkData(&type, 4);
+            BSIMusicTrack* track = 0;
+            MusicTrackCreatorEntry* entry = MusicTrackFactory::BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack()->Find(type);
+            if (entry && entry->value)
+                track = entry->value->Create();
+            m_track = track;
+            if (track)
+                track->Load(file);
+            else
+                result = false;
+            break;
+        }
+        case CHUNK_STCP:
+            LoadSoundTagComponent(file);
+            break;
+        case CHUNK_PTRN:
+            LoadPreviewTransform(file);
+            break;
+        }
+        if (!file->NextChunk())
+            break;
+        chunk = file->GetTESChunk();
+    }
+    return result;
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_Load
+
+// @f4 0x1404ba9d0
+namespace ns_BGSMusicTrackFormWrapper_InitItemImpl {
+// Finishes initializing a music track wrapper the first time: unless form flag bit 3 is already set, hands this
+// form to its track's slot 0B and then calls the form step that sets that flag.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    bool TestFlag(uint32_t bit) const { return ((formFlags >> bit) & 1) != 0; }
+    void SetInitialized(bool value);
+
+    unsigned char unknown008[0x8];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    unsigned char unknown014[0xC];
+};
+
+// BSIMusicTrack's slots 00-0A after CommonLibF4 TESForms.h; slot 0B named by its offset.
+class BSIMusicTrack
+{
+public:
+    virtual ~BSIMusicTrack();
+    virtual void DoUpdate();
+    virtual void DoPlay();
+    virtual void DoPause();
+    virtual void DoFinish(bool immediate, float fadeTime);
+    virtual float GetDurationImpl() const;
+    virtual uint32_t GetType() const;
+    virtual bool TestCanPlay() const;
+    virtual uint32_t GetMusicStatus() const;
+    virtual void DoSetDuckingAttenuation(uint16_t ducking);
+    virtual void DoClearDucking();
+    virtual void unknown058(TESForm* form);
+
+    unsigned char unknown008[0x8];
+};
+
+class BGSMusicTrack : public BSIMusicTrack
+{
+};
+
+// src: RTTI (BGSMusicTrackFormWrapper); bases and trackImpl after CommonLibF4 TESForms.h.
+class BGSMusicTrackFormWrapper : public TESForm, public BSIMusicTrack
+{
+public:
+    void InitItemImpl();
+
+    BGSMusicTrack* trackImpl;
+};
+
+void BGSMusicTrackFormWrapper::InitItemImpl()
+{
+    if (!TestFlag(3) && trackImpl)
+    {
+        trackImpl->unknown058(this);
+        SetInitialized(true);
+    }
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_InitItemImpl
+
+// @f4 0x1404baa10
+namespace ns_BGSMusicTrackFormWrapper_ClearData {
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t& crc, uint32_t key, uint32_t seed);
+
+class Listener;
+
+class Subject
+{
+public:
+    virtual ~Subject();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual uint32_t GetID();
+};
+
+class Listener
+{
+public:
+    virtual ~Listener();
+    virtual void Unk01();
+    virtual void OnRelease(Subject* subject);
+};
+
+struct ListenerEntry
+{
+    uint32_t key;
+    Listener* value;
+    ListenerEntry* next;
+};
+
+struct ListenerIterator
+{
+    ListenerEntry* entry;
+
+    ListenerIterator(ListenerEntry* e) : entry(e) {}
+};
+
+struct ListenerMap
+{
+    uint32_t unk00;
+    uint32_t capacity;
+    uint32_t free;
+    uint32_t good;
+    ListenerEntry* sentinel;
+    ListenerEntry storage[8];
+    ListenerEntry* entries;
+
+    ListenerIterator Find(const uint32_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int_u_int(hash, key, 0);
+        ListenerEntry* found = 0;
+        if (entries) {
+            ListenerEntry* entry = &entries[hash & (capacity - 1)];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) {
+                        found = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != sentinel);
+            }
+        }
+        return ListenerIterator(found);
+    }
+};
+
+struct ListenerManager
+{
+    uint64_t unk00;
+    ListenerMap listeners;
+};
+
+ListenerManager* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+
+struct SubjectHolder
+{
+    uint8_t unk00[0x30];
+    Subject* subject;
+
+    void BGSMusicTrackFormWrapper_ClearData();
+};
+
+// Tells the listener registered for the held subject's id that it is released, then forgets the subject.
+void SubjectHolder::BGSMusicTrackFormWrapper_ClearData()
+{
+    if (subject) {
+        uint32_t id = subject->GetID();
+        Subject* released = subject;
+        ListenerManager* manager = BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+        ListenerIterator it = manager->listeners.Find(id);
+        if (it.entry && it.entry->value)
+            it.entry->value->OnRelease(released);
+        subject = 0;
+    }
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_ClearData
+
+// @f4 0x1404baae0
+namespace ns_BGSMusicTrackFormWrapper_DoUpdate {
+// BGSMusicTrackFormWrapper_DoUpdate: calls virtual function 1 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();  // 08
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_DoUpdate();
+};
+
+void Object::BGSMusicTrackFormWrapper_DoUpdate()
+{
+    inner->Unk01();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_DoUpdate
+
+// @f4 0x1404bab00
+namespace ns_BGSMusicTrackFormWrapper_DoPlay {
+// BGSMusicTrackFormWrapper_DoPlay: calls virtual function 2 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();  // 10
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_DoPlay();
+};
+
+void Object::BGSMusicTrackFormWrapper_DoPlay()
+{
+    inner->Unk02();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_DoPlay
+
+// @f4 0x1404bab20
+namespace ns_BGSMusicTrackFormWrapper_DoPause {
+// BGSMusicTrackFormWrapper_DoPause: calls virtual function 3 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();  // 18
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_DoPause();
+};
+
+void Object::BGSMusicTrackFormWrapper_DoPause()
+{
+    inner->Unk03();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_DoPause
+
+// @f4 0x1404bab40
+namespace ns_BGSMusicTrackFormWrapper_DoFinish {
+// BGSMusicTrackFormWrapper_DoFinish: calls virtual function 4 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();  // 20
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_DoFinish();
+};
+
+void Object::BGSMusicTrackFormWrapper_DoFinish()
+{
+    inner->Unk04();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_DoFinish
+
+// @f4 0x1404bab60
+namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl {
+// BGSMusicTrackFormWrapper_GetDurationImpl: calls virtual function 5 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();  // 28
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_GetDurationImpl();
+};
+
+void Object::BGSMusicTrackFormWrapper_GetDurationImpl()
+{
+    inner->Unk05();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_GetDurationImpl
+
+// @f4 0x1404bab80
+namespace ns_BGSMusicTrackFormWrapper_GetType {
+// BGSMusicTrackFormWrapper_GetType: calls virtual function 6 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();  // 30
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_GetType();
+};
+
+void Object::BGSMusicTrackFormWrapper_GetType()
+{
+    inner->Unk06();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_GetType
+
+// @f4 0x1404baba0
+namespace ns_BGSMusicTrackFormWrapper_TestCanPlay {
+// BGSMusicTrackFormWrapper_TestCanPlay: calls virtual function 7 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();  // 38
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_TestCanPlay();
+};
+
+void Object::BGSMusicTrackFormWrapper_TestCanPlay()
+{
+    inner->Unk07();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_TestCanPlay
+
+// @f4 0x1404babc0
+namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus {
+// BGSMusicTrackFormWrapper_GetMusicStatus: calls virtual function 8 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();  // 40
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_GetMusicStatus();
+};
+
+void Object::BGSMusicTrackFormWrapper_GetMusicStatus()
+{
+    inner->Unk08();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_GetMusicStatus
+
+// @f4 0x1404babe0
+namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation {
+// BGSMusicTrackFormWrapper_DoSetDuckingAttenuation: calls virtual function 9 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();  // 48
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_DoSetDuckingAttenuation();
+};
+
+void Object::BGSMusicTrackFormWrapper_DoSetDuckingAttenuation()
+{
+    inner->Unk09();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_DoSetDuckingAttenuation
+
+// @f4 0x1404bac00
+namespace ns_BGSMusicTrackFormWrapper_DoClearDucking {
+// BGSMusicTrackFormWrapper_DoClearDucking: calls virtual function 10 of the object held at +0x10.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();  // 50
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    Inner* inner;  // 10
+
+    void BGSMusicTrackFormWrapper_DoClearDucking();
+};
+
+void Object::BGSMusicTrackFormWrapper_DoClearDucking()
+{
+    inner->Unk0A();
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_DoClearDucking
+
+// @f4 0x1404bac10
+namespace ns_BSTScatterTableKernel_GetAt_BGSMusicTrackFormWrapper {
+struct TableEntry
+{
+	uint32_t key;
+	void* value;
+	TableEntry* next;
+};
+
+struct TableHeader
+{
+	uint32_t unk00;
+	uint32_t capacity;
+	uint64_t unk08;
+	TableEntry* sentinel;
+};
+
+// Finds the entry for key in the bucket chain and copies its value out.
+bool BSTScatterTableKernel_GetAt_BGSMusicTrackFormWrapper(TableHeader* table, TableEntry* entries, uint32_t hash, const uint32_t* key, void** value)
+{
+	TableEntry* found = NULL;
+	if (entries)
+	{
+		TableEntry* entry = &entries[hash & (table->capacity - 1)];
+		if (entry && entry->next)
+		{
+			do
+			{
+				if (entry->key == *key)
+				{
+					found = entry;
+					break;
+				}
+				entry = entry->next;
+			} while (entry && entry != table->sentinel);
+		}
+	}
+	bool ok = found != NULL;
+	if (ok)
+		*value = found->value;
+	return ok;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BGSMusicTrackFormWrapper
+
+// @f4 0x1404bac80
+namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_ctor {
+class TESForm;
+class BGSMusicTrackFormWrapper;
+
+// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
+class IFormFactory {
+public:
+    IFormFactory(const char* name)
+        : name(name)
+    {
+    }
+
+    virtual TESForm* Create() = 0;
+
+    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
+    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+    const char* name;
+};
+
+// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
+void IFormFactory_dtor(IFormFactory* factory);
+
+// The factory of the forms of type FormType, which are T objects.  src: RTTI
+template <class T, int FormType>
+class ConcreteFormFactory : public IFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    virtual TESForm* Create();
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::ConcreteFormFactory(const char* name)
+    : IFormFactory(name)
+{
+    RegisterFormFactory(120, this);
+}
+}   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_ctor
+
+// @f4 0x1404bacf0
+namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_dtor {
+class TESForm;
+class BGSMusicTrackFormWrapper;
+
+// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
+class IFormFactory {
+public:
+    IFormFactory(const char* name)
+        : name(name)
+    {
+    }
+
+    virtual TESForm* Create() = 0;
+
+    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
+    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+    const char* name;
+};
+
+// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
+void IFormFactory_dtor(IFormFactory* factory);
+
+// The factory of the forms of type FormType, which are T objects.  src: RTTI
+template <class T, int FormType>
+class ConcreteFormFactory : public IFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    virtual TESForm* Create();
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::~ConcreteFormFactory()
+{
+    IFormFactory_UnregisterFormFactory(120);
+    IFormFactory_dtor(this);
+}
+}   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_dtor
+
+// @f4 0x1404bad60
+namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+// The form factory for BGSMusicTrackFormWrapper (form type 0x78).
+struct BGSMusicTrackFormWrapperFormFactory {
+    const void* vtable;
+};
+
+extern const void* const ConcreteFormFactory_BGSMusicTrackFormWrapper_120_vftable; // ConcreteFormFactory<BGSMusicTrackFormWrapper, 120> vtable
+void IFormFactory_UnregisterFormFactory(uint8_t formType);
+void IFormFactory_dtor(BGSMusicTrackFormWrapperFormFactory* factory);
+
+// src: RTTI ConcreteFormFactory<BGSMusicTrackFormWrapper,120> (scalar deleting destructor)
+BGSMusicTrackFormWrapperFormFactory* BGSMusicTrackFormWrapperFormFactory_DeletingDestructor(BGSMusicTrackFormWrapperFormFactory* factory, unsigned int flags)
+{
+    factory->vtable = &ConcreteFormFactory_BGSMusicTrackFormWrapper_120_vftable;
+    IFormFactory_UnregisterFormFactory(0x78);
+    IFormFactory_dtor(factory);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+    }
+    return factory;
+}
+}   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_scalar_deleting_dtor
+
+// @f4 0x1404badd0
+namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMusicTrackFormWrapper {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+void IFormFactory_dtor(void* factory);
+void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+class BGSMusicTrackFormWrapper;
+
+template<class Form, uint32_t FormType>
+struct ConcreteFormFactory
+{
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+
+    virtual Form* Create();
+};
+
+struct MusicTrackFactory : ConcreteFormFactory<BGSMusicTrackFormWrapper, 0x78>
+{
+    MusicTrackFactory* ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMusicTrackFormWrapper(uint32_t flags);
+};
+
+MusicTrackFactory* MusicTrackFactory::ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMusicTrackFormWrapper(uint32_t flags)
+{
+    this->ConcreteFormFactory::~ConcreteFormFactory();
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMusicTrackFormWrapper
+
+// @f4 0x1404bae40
+namespace ns_BGSMusicTrackFormWrapper_scalar_deleting_dtor {
+extern "C" void* BGSMusicTrackFormWrapper_vftable;
+extern "C" void* BGSMusicTrackFormWrapper_vftable_2;
+extern "C" void* BSIMusicTrack_vftable;
+extern "C" void BGSMusicTrackFormWrapper_ClearData(void* self);
+extern "C" void TESForm_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" uint8_t MemoryManager_Instance_cbuffer;
+
+struct BGSMusicTrackFormWrapper {
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* vtable20;
+};
+
+extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_dtor(BGSMusicTrackFormWrapper* self, int flags)
+{
+    self->vtable = &BGSMusicTrackFormWrapper_vftable;
+    self->vtable20 = &BGSMusicTrackFormWrapper_vftable_2;
+    BGSMusicTrackFormWrapper_ClearData(self);
+    self->vtable20 = &BSIMusicTrack_vftable;
+    TESForm_dtor(self);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+    }
+    return self;
+}
+}   // namespace ns_BGSMusicTrackFormWrapper_scalar_deleting_dtor
+
+// @f4 0x1404baef0
+namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Create {
+class BSFixedString;
+class FactoryManager;
+
+class FactoryCreator
+{
+public:
+    virtual ~FactoryCreator();
+    virtual void* Create();
+};
+
+FactoryManager* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+FactoryCreator* BSTFactoryManager_GetFactory_BGSMusicTrackFormWrapper(FactoryManager* manager, const BSFixedString& name);
+
+// src: reasoned name (singleton creator table lookup by name, then the creator's Create slot)
+void* CreateByName(const BSFixedString& name)
+{
+    void* result = 0;
+    FactoryCreator* creator = BSTFactoryManager_GetFactory_BGSMusicTrackFormWrapper(BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack(), name);
+    if (creator)
+        result = creator->Create();
+    return result;
+}
+}   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Create
+
+// @f4 0x1404bafb0
+namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy {
+extern "C" void* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+extern "C" void* BSTFactoryManager_GetFactory_BGSMusicTrackFormWrapper(void* self, void* key);
+
+extern "C" void BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy(void* self, void* arg)
+{
+    void* ctx = BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+    void* obj = BSTFactoryManager_GetFactory_BGSMusicTrackFormWrapper(ctx, self);
+    if (obj != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(obj);
+        typedef void (*Func)(void*, void*);
+        Func func = reinterpret_cast<Func>(vtable[2]);
+        func(obj, arg);
+    }
+}
+}   // namespace ns_BSTCreateFactoryManager_unsigned_int_BSIMusicTrack_8_Destroy
+
+// @f4 0x1404bb000
+namespace ns_BSTScatterTableKernel_GetAt_BGSMusicTrackFormWrapper_2 {
+// A node stored in one of the table's hash buckets.
+struct HashNode
+{
+    uint32_t key;      // +0x00
+    uint32_t field04;  // +0x04
+    uint64_t field08;  // +0x08
+    HashNode* next;    // +0x10
+};
+
+// The header of the chained hash table.
+struct HashTable
+{
+    uint32_t field00;  // +0x00
+    uint32_t count;    // +0x04
+    uint64_t field08;  // +0x08
+    HashNode* end;     // +0x10
+
+    HashNode* BSTScatterTableKernel_GetAt_BGSMusicTrackFormWrapper_2(HashNode* buckets, uint32_t hash, uint32_t* key);
+};
+
+// Looks up a node by key in the bucket selected by the hash, stopping at the
+// table's end sentinel.  Returns the matching node, or null.
+HashNode* HashTable::BSTScatterTableKernel_GetAt_BGSMusicTrackFormWrapper_2(HashNode* buckets, uint32_t hash, uint32_t* key)
+{
+    HashNode* found = nullptr;
+    if (!buckets)
+        goto done;
+
+    HashNode* node = &buckets[(this->count - 1) & hash];
+    if (!node)
+        goto done;
+    if (!node->next)
+        goto done;
+
+    uint32_t wanted = *key;
+    do
+    {
+        if (node->key == wanted)
+        {
+            found = node;
+            break;
+        }
+        node = node->next;
+        if (!node)
+            goto done;
+    } while (node != this->end);
+
+done:
+    return found;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BGSMusicTrackFormWrapper_2
+
+// @f4 0x1404bb060
+namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSIMusicTrack {
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+
+struct HashEntry
+{
+    uint32_t key;
+    void* value;
+    HashEntry* next;
+};
+
+struct HashTable
+{
+    uint32_t unk00;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeOffset;
+    HashEntry* sentinel;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    uint64_t unkC0;
+    uint64_t unkC8;
+    uint64_t unkD0;
+    HashEntry* entries;
+
+    bool BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSIMusicTrack(const uint32_t& key, void*& value) const;
+};
+
+bool HashTable::BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSIMusicTrack(const uint32_t& key, void*& value) const
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    HashEntry* found = 0;
+    if (entries)
+    {
+        HashEntry* entry = &entries[hash & (capacity - 1)];
+        if (entry && entry->next)
+        {
+            do
+            {
+                if (entry->key == key)
+                {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    bool ok = found != 0;
+    if (ok)
+        value = found->value;
+    return ok;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_u_int_IBSTCreator_BSIMusicTrack
+
+// @f4 0x1404bb110
+namespace ns_BSTFactoryManager_GetFactory_BGSMusicTrackFormWrapper {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+
+struct Entry { uint32_t key; void* value; Entry* next; };
+
+struct Table {
+    uint8_t pad0[0x4];
+    uint32_t capacity;
+    uint8_t pad8[0x8];
+    Entry* sentinel;
+    uint8_t pad18[0xc0];
+    Entry* entries;
+
+    __forceinline Entry* find(const uint32_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+        Entry* result = 0;
+        if (entries) {
+            Entry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x8];
+    Table table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* table, const uint32_t& key)
+{
+    void* value = 0;
+    Entry* e = table->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_BSTFactoryManager_GetFactory_BGSMusicTrackFormWrapper
+
+// @f4 0x1404bb1a0
+namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormID {
+class IFormFactory;
+enum class ENUM_FORM_ID;
+
+// src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+ENUM_FORM_ID GetBGSMusicTrackFormWrapperFactoryFormID(const IFormFactory*)
+{
+    return static_cast<ENUM_FORM_ID>(0x78);
+}
+}   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormID
+
+// @f4 0x1404bb1b0
+namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_GetFormName
+
+// @f4 0x1404bb1c0
+namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSMusicTrackFormWrapper {
+class IFormFactory;
+enum class OBJECT_CATEGORY_TYPE;
+
+// src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+OBJECT_CATEGORY_TYPE GetBGSMusicTrackFormWrapperFactoryObjectCategory(const IFormFactory*)
+{
+    return static_cast<OBJECT_CATEGORY_TYPE>(0x8);
+}
+}   // namespace ns_ConcreteObjectFormFactory_GetObjectCategory_BGSMusicTrackFormWrapper
+
+// @f4 0x1404bb1d0
+namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace ns_ConcreteObjectFormFactory_GetObjectName_BGSMusicTrackFormWrapper
+
+// @f4 0x1404bb1e0
+namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSMusicTrackFormWrapper {
+class IFormFactory;
+enum class OBJECT_TYPE;
+
+// src: BGSMusicTrackFormWrapper factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+OBJECT_TYPE GetBGSMusicTrackFormWrapperFactoryObjectType(const IFormFactory*)
+{
+    return static_cast<OBJECT_TYPE>(0x4d);
+}
+}   // namespace ns_ConcreteObjectFormFactory_GetObjectType_BGSMusicTrackFormWrapper
+
+// @f4 0x1404bb1f0
+namespace ns_BSIMusicTrack_GetTrackType {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+};
+
+
+void BSIMusicTrack_GetTrackType(__int64 a0)
+{
+    (*(__int64*)((char*)((__int64)(a0))));
+    ((vc0*)((__int64)(a0)))->s6();
+    return;
+}
+}   // namespace ns_BSIMusicTrack_GetTrackType
+
+// @f4 0x1404bb200
+namespace ns_BSTScatterTableKernel_HashToEntry_BGSMusicTrackFormWrapper {
+extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BGSMusicTrackFormWrapper(void* rcx, uint64_t rdx, uint32_t r8) {
+    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
+
+    uint64_t mask = static_cast<uint64_t>(r8);
+    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
+
+    uint64_t offset = intermediate + (intermediate * 2);
+
+    return rdx + (offset * 8);
+}
+}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMusicTrackFormWrapper
+
+// @f4 0x1429d0630
+namespace ns_init_sMusicTrackFactory {
+// Form-factory registration for BGSMusicTrackFormWrapper (form id 0x78).
+// src: RTTI (ConcreteObjectFormFactory<BGSMusicTrackFormWrapper,...> vtable in the image).
+
+extern "C" {
+    extern void* sMusicTrackFactory;   // registration slot (holds a factory vtable pointer)
+    extern unsigned char ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8_vftable;   // ConcreteObjectFormFactory<BGSMusicTrackFormWrapper,...> vtable
+    void IFormFactory_RegisterFormFactory(unsigned char, void*);
+    void atexit_sMusicTrackFactory();
+    void atexit_atonexit(void*);
+}
+
+void init_sMusicTrackFactory()
+{
+    IFormFactory_RegisterFormFactory(0x78, &sMusicTrackFactory);
+    sMusicTrackFactory = (void*)&ConcreteObjectFormFactory_BGSMusicTrackFormWrapper_120_77_8_vftable;
+    return atexit_atonexit((void*)&atexit_sMusicTrackFactory);
+}
+}   // namespace ns_init_sMusicTrackFactory
+
+// @f4 0x142b6be20
+namespace ns_atexit_sMusicTrackFactory {
+// Registers the BGSMusicTrackFormWrapper form factory with the form factory registry.
+void atexit_sMusicTrackFactory();
+
+extern void* sMusicTrackFactory;   // current form factory being registered
+extern char  ConcreteFormFactory_BGSMusicTrackFormWrapper_120_vftable;   // ConcreteFormFactory<BGSMusicTrackFormWrapper> vtable
+extern void IFormFactory_UnregisterFormFactory(unsigned char a);
+extern void IFormFactory_dtor(void* a);
+
+void atexit_sMusicTrackFactory()
+{
+    sMusicTrackFactory = &ConcreteFormFactory_BGSMusicTrackFormWrapper_120_vftable;
+    IFormFactory_UnregisterFormFactory(0x78u);
+    IFormFactory_dtor(&sMusicTrackFactory);
+}
+}   // namespace ns_atexit_sMusicTrackFactory

@@ -1,0 +1,51 @@
+#include "f4_common.h"
+
+class BSFixedString;
+class BSUIMessageData;
+class UI;
+enum UI_MESSAGE_TYPE {};
+namespace InterfaceStrings { ::BSFixedString const & QMainMenu(); }
+namespace InterfaceStrings { ::BSFixedString const & QPauseMenu(); }
+namespace InterfaceStrings { ::BSFixedString const & QPauseMenuBackOutFromLoadGame(); }
+namespace InterfaceStrings { ::BSFixedString const & QRefreshMenu(); }
+void RevertUIFromBadSave(void);
+class BSUIMessageData {
+public:
+    static void SendUIStringBoolMessage(::BSFixedString const &, ::UI_MESSAGE_TYPE, ::BSFixedString const &, bool);
+};
+class UI {
+public:
+    bool GetMenuOpen(::BSFixedString const &);
+};
+
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_26;
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+class MemoryContextScope {
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
+    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    uint32_t uiPrevious;
+};
+void RevertUIFromBadSave(void)
+{
+    uint8_t *self;
+    bool v2;
+    uint8_t *v3;
+    uint8_t *v4;
+
+    MemoryContextScope ctx0(0x42);
+    self = BSTSingletonSDMBase_pinstanceS_26;
+    v3 = ((uint8_t *)&(::InterfaceStrings::QPauseMenu()));
+    v2 = ((::UI *)(self))->GetMenuOpen(*(::BSFixedString const *)(v3));
+    if (v2) {
+        v3 = ((uint8_t *)&(::InterfaceStrings::QPauseMenuBackOutFromLoadGame()));
+        v4 = ((uint8_t *)&(::InterfaceStrings::QPauseMenu()));
+    }
+    else {
+        v3 = ((uint8_t *)&(::InterfaceStrings::QRefreshMenu()));
+        v4 = ((uint8_t *)&(::InterfaceStrings::QMainMenu()));
+    }
+    ::BSUIMessageData::SendUIStringBoolMessage(*(::BSFixedString const *)(v4), (::UI_MESSAGE_TYPE)(0), *(::BSFixedString const *)(v3), true);
+    return;
+}

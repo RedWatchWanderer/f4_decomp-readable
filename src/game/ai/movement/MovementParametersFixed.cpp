@@ -1,0 +1,762 @@
+// Functions of game/ai/movement/MovementParametersFixed in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include "NiPoint3.h"
+#include <stdint.h>
+#include <intrin.h>
+#include <emmintrin.h>
+#include "BSSpinLock.h"
+#include "BSFixedString.h"
+#include <string.h>
+#include <new>
+#include "BSTArray.h"
+
+// @f4 0x1409c3bb0
+namespace ns_lambda_3917b636_operator_call_MovementParametersFixed {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_3917b636_operator_call_MovementParametersFixed(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_MovementParametersFixed
+
+// @f4 0x1409c3c00
+namespace ns_lambda_4b841932_operator_call_MovementParametersFixed {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_MovementParametersFixed(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_MovementParametersFixed
+
+// @f4 0x1409c3c50
+namespace ns_MovementParametersFixed_ctor_void {
+// src: PC_PDB_2019 0x1409c3c50 (class layout from the same build)
+extern char MovementParametersFixed_vftable[];   // MovementParametersFixed's vtable
+
+class MovementParametersFixed
+{
+public:
+    MovementParametersFixed();
+
+    void* vtable;                    // 00 (IMovementParameters)
+    uint32_t unk08;                  // 08 (IMovementParameters)
+    uint32_t pad0C;                  // 0C
+    NiPoint3 MaxRotationSpeedMult;   // 10
+    float fMaxSpeed;                 // 1C
+    float fAcceleration;             // 20
+    float fDeceleration;             // 24
+    float fAngleAcceleration;        // 28
+    uint32_t hActor;                 // 2C
+};
+
+MovementParametersFixed::MovementParametersFixed()
+{
+    unk08 = 0;
+    ((void**)this)[0] = (void*)MovementParametersFixed_vftable;
+    MaxRotationSpeedMult.x = -1.0f;
+    MaxRotationSpeedMult.y = -1.0f;
+    MaxRotationSpeedMult.z = -1.0f;
+    fMaxSpeed = -1.0f;
+    fAcceleration = -1.0f;
+    fDeceleration = -1.0f;
+    fAngleAcceleration = -1.0f;
+    hActor = 0;
+}
+}   // namespace ns_MovementParametersFixed_ctor_void
+
+// @f4 0x1409c3ca0
+namespace ns_MovementParametersFixed_dtor {
+// The destructor of IMovementParameters: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
+
+// src: RTTI
+class IMovementParameters {
+public:
+    virtual ~IMovementParameters();
+};
+
+IMovementParameters::~IMovementParameters()
+{
+}
+}   // namespace ns_MovementParametersFixed_dtor
+
+// @f4 0x1409c3cc0
+namespace ns_MovementParametersFixed_ctor_MovementParametersFixed {
+struct Position
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct MovementLimits
+{
+    float speed;
+    float acceleration;
+    float turnSpeed;
+    float tolerance;
+};
+
+struct MovementParameters
+{
+    const void* const* vtable;
+    uint32_t references;
+};
+
+struct MovementParametersFixed : MovementParameters
+{
+    Position destination;
+    MovementLimits limits;
+    uint32_t movementFlags;
+};
+
+extern const void* const MovementParametersFixed_vftable[];
+
+MovementParametersFixed* MovementParametersFixed_ctor_MovementParametersFixed(MovementParametersFixed* parameters,
+                                      const uint32_t& flags, float speed, float acceleration,
+                                      float turnSpeed, const Position& destination, float tolerance)
+{
+    parameters->references = 0;
+    parameters->vtable = MovementParametersFixed_vftable;
+    parameters->destination = destination;
+    parameters->limits.speed = speed;
+    parameters->limits.acceleration = acceleration;
+    parameters->limits.turnSpeed = turnSpeed;
+    parameters->limits.tolerance = tolerance;
+    parameters->movementFlags = flags;
+    return parameters;
+}
+}   // namespace ns_MovementParametersFixed_ctor_MovementParametersFixed
+
+// @f4 0x1409c3d20
+namespace ns_MovementParametersFixed_GetMaxSpeed {
+// Looks the form up by its id and stores it in the out pointer.  src: reasoned name
+extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(uint32_t* key, void** object);
+
+// Measures the target sub-object at the given parameter.  src: reasoned name
+extern "C" float IMovementState_NormalizeSpeed(void* target, float parameter);
+
+// The value reported when the form is missing.  src: reasoned name
+extern "C" const float real_3f800000;
+
+// The reference header every form carries at +0x20: the deleting virtual and the
+// reference count.  src: reasoned name (shared release code)
+struct FormHandleHeader {
+    virtual void Unknown00();
+    virtual void DeleteThis();
+    long handleAndCount;  // +0x08
+
+    inline void Release()
+    {
+        if ((_InterlockedDecrement(&handleAndCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+// A form as the handle resolver returns it.  src: reasoned name
+struct FormRef {
+    char pad00[0x20];
+    FormHandleHeader header;  // +0x20
+    char pad30[0x128 - 0x30];
+    char target;              // +0x128
+};
+
+// The holder: the lookup key and the parameter handed to the measurement.
+struct Holder {
+    char pad1c[0x1c];
+    float parameter;  // +0x1c
+    char pad20[0x2c - 0x20];
+    uint32_t key;     // +0x2c
+};
+
+// Measures the found form and drops the temporary reference.
+float MovementParametersFixed_GetMaxSpeed(Holder* self)
+{
+    FormRef* resolved = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&self->key, (void**)&resolved);
+
+    FormRef* form = resolved;
+
+    if (form != 0) {
+        float value = IMovementState_NormalizeSpeed(&form->target, self->parameter);
+        form->header.Release();
+        return value;
+    }
+
+    return real_3f800000;
+}
+}   // namespace ns_MovementParametersFixed_GetMaxSpeed
+
+// @f4 0x1409c3db0
+namespace ns_MovementParametersFixed_GetAcceleration {
+extern float real_40000000;  // a float setting or constant
+
+// src: reasoned name (one instance of a value getter). Returns the float.
+float MovementParametersFixed_GetAcceleration()
+{
+    return real_40000000;
+}
+}   // namespace ns_MovementParametersFixed_GetAcceleration
+
+// @f4 0x1409c3dc0
+namespace ns_MovementParametersFixed_GetDeceleration {
+extern float real_40000000;  // a float setting or constant
+
+// src: reasoned name (one instance of a value getter). Returns the float.
+float MovementParametersFixed_GetDeceleration()
+{
+    return real_40000000;
+}
+}   // namespace ns_MovementParametersFixed_GetDeceleration
+
+// @f4 0x1409c3dd0
+namespace ns_MovementParametersFixed_GetRotationSpeedMult {
+// src: REASONED copies the observed fields in order.
+void CopyDword10To0And14To4And18To8(const uint32_t* src, uint32_t* dest) {
+    dest[0] = src[4];
+    dest[1] = src[5];
+    dest[2] = src[6];
+}
+}   // namespace ns_MovementParametersFixed_GetRotationSpeedMult
+
+// @f4 0x1409c3df0
+namespace ns_MovementParametersFixed_GetAngleAcceleration {
+extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* self, void** out);
+extern "C" float IMovementState_NormalizeAngleAcceleration(void* self, float a);
+extern "C" float real_3f800000;
+
+struct Cls {
+    uint8_t unk00[0x28];
+    float unk28;
+    uint8_t unk2c[0x4];
+};
+
+struct RefCounted {
+    uint8_t unk00[8];
+    volatile long refCount;
+};
+
+extern "C" float MovementParametersFixed_GetAngleAcceleration(Cls* self)
+{
+    void* result = nullptr;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&self->unk2c, &result);
+    void* ptr = result;
+    if (ptr != nullptr) {
+        float r = IMovementState_NormalizeAngleAcceleration(reinterpret_cast<uint8_t*>(ptr) + 0x128, self->unk28);
+        RefCounted* rc = reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(ptr) + 0x20);
+        long old = _InterlockedExchangeAdd(&rc->refCount, -1);
+        long val = old - 1;
+        if ((val & 0x3ff) == 0) {
+            void** vtbl = *reinterpret_cast<void***>(rc);
+            reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+        }
+        return r;
+    }
+    return real_3f800000;
+}
+}   // namespace ns_MovementParametersFixed_GetAngleAcceleration
+
+// @f4 0x1409c3e90
+namespace ns_MovementParametersFixed_GetType {
+extern int MovementParametersFixed_GetClassType_icrc;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+
+int MovementParametersFixed_GetType()
+{
+    if (MovementParametersFixed_GetClassType_icrc == 0)
+    {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+    }
+    return MovementParametersFixed_GetClassType_icrc;
+}
+}   // namespace ns_MovementParametersFixed_GetType
+
+// @f4 0x1409c3ed0
+namespace ns_MovementParametersFixed_Write {
+// The fixed movement parameters written out to a stream.  src: RTTI
+struct MovementParametersFixed {
+    char pad00[0x10];
+    float f10;   // +0x10
+    float f14;   // +0x14
+    float f18;   // +0x18
+    float f1c;   // +0x1c
+    float f20;   // +0x20
+    float f24;   // +0x24
+    float f28;   // +0x28
+};
+
+// The stream the parameters are written to.  src: reasoned name
+class MovementWriter {
+public:
+    virtual void Unused();
+    virtual void Write(float value);
+};
+
+// Writes the movement parameters in their on-disk order.  src: reasoned name
+void MovementParametersFixed_Write(MovementParametersFixed* self, MovementWriter* writer)
+{
+    writer->Write(self->f1c);
+    writer->Write(self->f20);
+    writer->Write(self->f24);
+    writer->Write(self->f10);
+    writer->Write(self->f14);
+    writer->Write(self->f18);
+    writer->Write(self->f28);
+}
+}   // namespace ns_MovementParametersFixed_Write
+
+// @f4 0x1409c4070
+namespace ns_lambda_28812ad4_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_28812ad4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_28812ad4_operator_call
+
+// @f4 0x1409c40f0
+namespace ns_lambda_ff5bd5f3_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_ff5bd5f3_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_ff5bd5f3_operator_call
+
+// @f4 0x1409c4180
+namespace ns_lambda_b2c37769_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_b2c37769_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_b2c37769_operator_call
+
+// @f4 0x1409c41a0
+namespace ns_lambda_b2c37769_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_b2c37769_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+    return true;
+}
+}   // namespace ns_lambda_b2c37769_helper_func_cdecl
+
+// @f4 0x1409c41f0
+namespace ns_lambda_6ddd36ca_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_6ddd36ca_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_6ddd36ca_operator_call
+
+// @f4 0x1409c4240
+namespace ns_lambda_6ddd36ca_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_6ddd36ca_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_6ddd36ca_helper_func_cdecl
+
+// @f4 0x1409c42a0
+namespace ns_MovementParametersFixed_scalar_deleting_dtor {
+class IMovementParameters {
+public:
+    virtual ~IMovementParameters() {}
+    IMovementParameters* MovementParametersFixed_scalar_deleting_dtor(uint32_t deleteFlags);
+};
+
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+IMovementParameters* IMovementParameters::MovementParametersFixed_scalar_deleting_dtor(uint32_t deleteFlags)
+{
+    IMovementParameters::~IMovementParameters();
+    if (deleteFlags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_MovementParametersFixed_scalar_deleting_dtor
+
+// @f4 0x1409c42f0
+namespace ns_MovementParametersFixed_GetClassType {
+extern int MovementParametersFixed_GetClassType_icrc;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+
+int MovementParametersFixed_GetClassType()
+{
+    if (MovementParametersFixed_GetClassType_icrc == 0)
+    {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&MovementParametersFixed_GetClassType_icrc, "MovementParametersFixed", 0, 0);
+    }
+    return MovementParametersFixed_GetClassType_icrc;
+}
+}   // namespace ns_MovementParametersFixed_GetClassType
+
+// @f4 0x142a73be0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed
+
+// @f4 0x142a73c10
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementParametersFixed {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementParametersFixed()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementParametersFixed
+
+// @f4 0x142a73c20
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed
+
+// @f4 0x142a73c30
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2
+
+// @f4 0x142a73c40
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3
+
+// @f4 0x142a73c50
+namespace ns_init_DEG_15_MovementParametersFixed {
+extern float DEG_1_MovementParametersFixed;
+extern float real_41700000;
+extern float DEG_15_MovementParametersFixed;
+
+void init_DEG_15_MovementParametersFixed()
+{
+	DEG_15_MovementParametersFixed = real_41700000 * DEG_1_MovementParametersFixed;
+}
+}   // namespace ns_init_DEG_15_MovementParametersFixed
+
+// @f4 0x142a73c70
+namespace ns_init_DEG_1_MovementParametersFixed {
+extern float DEG_TO_RAD_MovementParametersFixed;
+extern float DEG_1_MovementParametersFixed;
+
+void init_DEG_1_MovementParametersFixed()
+{
+    DEG_1_MovementParametersFixed = DEG_TO_RAD_MovementParametersFixed;
+}
+}   // namespace ns_init_DEG_1_MovementParametersFixed
+
+// @f4 0x142a73c90
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed {
+extern unsigned char EmptyIdentifierSC_MovementParametersFixed[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MovementParametersFixed, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementParametersFixed
+
+// @f4 0x142a73ca0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed {
+extern float fHk2BSScaleSC_MovementParametersFixed;
+extern float fBS2HkScaleSC_MovementParametersFixed;
+
+float init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed()
+{
+    fBS2HkScaleSC_MovementParametersFixed = 1.0f / fHk2BSScaleSC_MovementParametersFixed;
+    return 1.0f / fHk2BSScaleSC_MovementParametersFixed;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementParametersFixed
+
+// @f4 0x142a73cc0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementParametersFixed {
+extern float DEG_15_MovementParametersFixed;
+extern float fMaxAngleToConsiderForwardC_MovementParametersFixed;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementParametersFixed()
+{
+    fMaxAngleToConsiderForwardC_MovementParametersFixed = DEG_15_MovementParametersFixed;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementParametersFixed
+
+// @f4 0x142a73ce0
+namespace ns_init_Movement_Constants_fSmallAngleS_MovementParametersFixed {
+extern float DEG_1_MovementParametersFixed;
+extern float fSmallAngleS_MovementParametersFixed;
+
+void init_Movement_Constants_fSmallAngleS_MovementParametersFixed()
+{
+    fSmallAngleS_MovementParametersFixed = DEG_1_MovementParametersFixed;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementParametersFixed
+
+// @f4 0x142a73d00
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementParametersFixed {
+extern float DEG_1_MovementParametersFixed;
+extern float fSmallAngleSpeedS_MovementParametersFixed;
+
+void init_Movement_Constants_fSmallAngleSpeedS_MovementParametersFixed()
+{
+    fSmallAngleSpeedS_MovementParametersFixed = DEG_1_MovementParametersFixed;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementParametersFixed
+
+// @f4 0x142a73d20
+namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed {
+extern float fBS2HkScaleSC_MovementParametersFixed;
+extern float vBS2HkScaleSC_MovementParametersFixed;
+extern float vBS2HkScaleSC_m128_f32_1_MovementParametersFixed;
+extern float vBS2HkScaleSC_m128_f32_2_MovementParametersFixed;
+
+void init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed()
+{
+	vBS2HkScaleSC_MovementParametersFixed = fBS2HkScaleSC_MovementParametersFixed;
+	vBS2HkScaleSC_m128_f32_1_MovementParametersFixed = fBS2HkScaleSC_MovementParametersFixed;
+	vBS2HkScaleSC_m128_f32_2_MovementParametersFixed = fBS2HkScaleSC_MovementParametersFixed;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementParametersFixed
+
+// @f4 0x142a73d50
+namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementParametersFixed {
+extern float fHk2BSScaleSC_MovementParametersFixed;
+extern float vHk2BSScaleSC_MovementParametersFixed;
+extern float vHk2BSScaleSC_m128_f32_1_MovementParametersFixed;
+extern float vHk2BSScaleSC_m128_f32_2_MovementParametersFixed;
+
+void init_bhkConvert_vHk2BSScaleSC_MovementParametersFixed()
+{
+	vHk2BSScaleSC_MovementParametersFixed = fHk2BSScaleSC_MovementParametersFixed;
+	vHk2BSScaleSC_m128_f32_1_MovementParametersFixed = fHk2BSScaleSC_MovementParametersFixed;
+	vHk2BSScaleSC_m128_f32_2_MovementParametersFixed = fHk2BSScaleSC_MovementParametersFixed;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementParametersFixed
+
+// @f4 0x142bc61c0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementParametersFixed
+
+// @f4 0x142bc6220
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed
+
+// @f4 0x142bc6230
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_2
+
+// @f4 0x142bc6240
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementParametersFixed_3

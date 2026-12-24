@@ -1,0 +1,1028 @@
+// Functions of game/interface/companionapp/commands/ToggleRadioStationCommand in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include "BSTArray.h"
+#include <intrin.h>
+
+// @f4 0x1409fb9b0
+namespace ns_lambda_3917b636_operator_call_ToggleRadioStationCommand {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_3917b636_operator_call_ToggleRadioStationCommand(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_ToggleRadioStationCommand
+
+// @f4 0x1409fba00
+namespace ns_lambda_4b841932_operator_call_ToggleRadioStationCommand {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_ToggleRadioStationCommand(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_ToggleRadioStationCommand
+
+// @f4 0x1409fba50
+namespace ns_ToggleRadioStationCommand_ctor {
+// The command's vtable.  src: RTTI (??_7ToggleRadioStationCommand@@6B@)
+extern "C" void* ToggleRadioStationCommand_vftable;
+
+// PipboyCommand constructor (the command base class).  src: reasoned name
+// (0x1409f9510, the base constructor that installs ??_7PipboyCommand@@6B@)
+extern "C" void PipboyCommand_ctor(void* self, int32_t commandType);
+
+// A Pipboy command that toggles the radio station.  src: RTTI
+// (??_7ToggleRadioStationCommand@@6B@)
+struct ToggleRadioStationCommand
+{
+    void* vtable;             // 0x00
+    uint8_t base008[0x20];    // 0x08  the PipboyCommand part
+    int32_t station;          // 0x28
+
+    ToggleRadioStationCommand(int32_t commandType);
+};
+
+// src: RTTI (??_7ToggleRadioStationCommand@@6B@)
+ToggleRadioStationCommand::ToggleRadioStationCommand(int32_t commandType)
+{
+    PipboyCommand_ctor(this, commandType);
+    this->vtable = &ToggleRadioStationCommand_vftable;
+    this->station = -1;
+}
+}   // namespace ns_ToggleRadioStationCommand_ctor
+
+// @f4 0x1409fba80
+namespace ns_ToggleRadioStationCommand_Init {
+// src: reasoned name. The record that keeps the computed value at +0x28.
+struct ComputedAt28 {
+    char unk00[0x28];
+    uint32_t value;  // 28
+};
+
+void* Json_Value_operator_index_jsoncpp(void* source, uint32_t index);  // the source's entry
+uint32_t Json_Value_asUInt(void* entry);  // the entry's value
+
+// src: reasoned name (one instance of a template). Stores the value of the source's first entry.
+void ToggleRadioStationCommand_Init(ComputedAt28* record, void* source)
+{
+    record->value = Json_Value_asUInt(Json_Value_operator_index_jsoncpp(source, 0));
+}
+}   // namespace ns_ToggleRadioStationCommand_Init
+
+// @f4 0x1409fbab0
+namespace ns_ToggleRadioStationCommand_DoValidate {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    int m8; // +0x8
+    uint8_t padc[0x1c];
+    int m28; // +0x28
+};
+
+struct Object2
+{
+    uint8_t pad0[0xa28];
+    unsigned char ma28; // +0xa28
+};
+
+extern Object2* BSTSingletonSDMBase_pinstanceS_40;
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* PipboyCommandResult_ctor(void*, int, bool, int);
+void* PipboyRadioData_GetRadioStation(void*, int);
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+
+void* ToggleRadioStationCommand_DoValidate(Object* apArg1)
+{
+    void* result = PipboyRadioData_GetRadioStation(&BSTSingletonSDMBase_pinstanceS_40->ma28, apArg1->m28);
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    if (result3 != 0)
+    {
+        return PipboyCommandResult_ctor(result3, apArg1->m8, (result != 0), 0);
+    }
+    return result3;
+}
+}   // namespace ns_ToggleRadioStationCommand_DoValidate
+
+// @f4 0x1409fbcf0
+namespace ns_lambda_4f79e47e_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_4f79e47e_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_4f79e47e_operator_call
+
+// @f4 0x1409fbd70
+namespace ns_lambda_37f7e61a_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_37f7e61a_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_37f7e61a_operator_call
+
+// @f4 0x1409fbdf0
+namespace ns_lambda_600eba8b_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_600eba8b_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_600eba8b_operator_call
+
+// @f4 0x1409fbe70
+namespace ns_lambda_b29339de_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_23;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_TES_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_b29339de_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_b29339de_operator_call
+
+// @f4 0x1409fbef0
+namespace ns_lambda_bc4e6334_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_16;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_TES(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_bc4e6334_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_bc4e6334_operator_call
+
+// @f4 0x1409fbf80
+namespace ns_lambda_f225283f_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_f225283f_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_f225283f_operator_call
+
+// @f4 0x1409fbfa0
+namespace ns_lambda_f225283f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_f225283f_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+    return true;
+}
+}   // namespace ns_lambda_f225283f_helper_func_cdecl
+
+// @f4 0x1409fbff0
+namespace ns_lambda_e9a2382a_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_e9a2382a_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_e9a2382a_operator_call
+
+// @f4 0x1409fc040
+namespace ns_lambda_e9a2382a_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_e9a2382a_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_e9a2382a_helper_func_cdecl
+
+// @f4 0x1409fc0a0
+namespace ns_lambda_b551c527_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_b551c527_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_b551c527_operator_call
+
+// @f4 0x1409fc0f0
+namespace ns_lambda_b551c527_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_b551c527_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_b551c527_helper_func_cdecl
+
+// @f4 0x1409fc150
+namespace ns_lambda_34275022_operator_call {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_34275022_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    return true;
+}
+}   // namespace ns_lambda_34275022_operator_call
+
+// @f4 0x1409fc170
+namespace ns_lambda_34275022_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_23;
+void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_34275022_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, object);
+    return true;
+}
+}   // namespace ns_lambda_34275022_helper_func_cdecl
+
+// @f4 0x1409fc1a0
+namespace ns_lambda_355c5e4f_operator_call {
+// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_355c5e4f_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    return true;
+}
+}   // namespace ns_lambda_355c5e4f_operator_call
+
+// @f4 0x1409fc1c0
+namespace ns_lambda_355c5e4f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_16;
+void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_355c5e4f_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, object);
+    return true;
+}
+}   // namespace ns_lambda_355c5e4f_helper_func_cdecl
+
+// @f4 0x1409fc210
+namespace ns_BSTScatterTableKernel_GetAt_ToggleRadioStationCommand {
+struct BucketNode {
+    unsigned long long key;                   // +0x00
+    unsigned long long value;                 // +0x08
+    BucketNode* next;                         // +0x10
+};
+
+struct HashMapCtl {
+    unsigned int f0;                          // +0x00
+    unsigned int bucketCount;                 // +0x04
+    unsigned int pad0;                        // +0x08
+    unsigned int pad1;                        // +0x0c
+    BucketNode* end;                          // +0x10
+};
+
+bool BSTScatterTableKernel_GetAt_ToggleRadioStationCommand(HashMapCtl* map, BucketNode** table, unsigned int want,
+                   const unsigned long long* keyp, unsigned long long* outValue)
+{
+    BucketNode* hit = NULL;
+    if (table != NULL) {
+        unsigned int m = map->bucketCount - 1;
+        unsigned long long idx = (unsigned long long)(m & want);
+        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
+        if (nd != NULL && nd->next != NULL) {
+            unsigned long long key = *keyp;
+            do {
+                if (nd->key == key) {
+                    hit = nd;
+                    break;
+                }
+                nd = nd->next;
+            } while (nd != NULL && nd != map->end);
+        }
+    }
+    bool found = (hit != NULL);
+    if (found) {
+        *outValue = hit->value;
+    }
+    return found;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_ToggleRadioStationCommand
+
+// @f4 0x1409fc280
+namespace ns_PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[8];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x20];
+    ScatterTable table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+{
+    void* value = 0;
+    ScatterEntry* e = self->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_PipboyObject_GetPrimitiveMember_float_ToggleRadioStationCommand
+
+// @f4 0x1409fc310
+namespace ns_PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[8];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x20];
+    ScatterTable table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+{
+    void* value = 0;
+    ScatterEntry* e = self->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_PipboyObject_GetPrimitiveMember_bool_ToggleRadioStationCommand
+
+// @f4 0x1409fc3d0
+namespace ns_ToggleRadioStationCommand_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void PipboyCommand_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* ToggleRadioStationCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    PipboyCommand_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_ToggleRadioStationCommand_scalar_deleting_dtor
+
+// @f4 0x1409fc440
+namespace ns_BSTScatterTableKernel_GetAt_ToggleRadioStationCommand_2 {
+struct TableEntry {
+    uint64_t key;
+    uint64_t value;
+    TableEntry* next;
+};
+
+struct HashTable {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    TableEntry* sentinel;
+
+    TableEntry* BSTScatterTableKernel_GetAt_ToggleRadioStationCommand_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+};
+
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_ToggleRadioStationCommand_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+    TableEntry* res = 0;
+    if (table) {
+        TableEntry* entry = &table[hash & (capacity - 1)];
+        if (entry && entry->next) {
+            uint64_t k = key;
+            do {
+                if (entry->key == k) {
+                    res = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_ToggleRadioStationCommand_2
+
+// @f4 0x1409fc4a0
+namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_PipboyValue {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+
+// One chained entry of the map: the key, the value and the next entry.
+struct HashEntry {
+    const void *key;    // +0x00
+    uint64_t value;     // +0x08
+    HashEntry *next;    // +0x10
+};
+
+// The map: a bucket array of chained entries plus the end marker it stops at.
+struct HashTable {
+    uint32_t unk000;      // +0x00
+    uint32_t mask;        // +0x04
+    uint32_t unk008;      // +0x08
+    uint32_t unk00c;      // +0x0c
+    HashEntry *end;       // +0x10
+    uint64_t unk018;      // +0x18
+    HashEntry *buckets;   // +0x20
+};
+
+bool BSTScatterTableBase_GetAtImpl_BSFixedString_PipboyValue(HashTable *table, const void **key, uint64_t *out)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+
+    HashEntry *found = 0;
+    HashEntry *buckets = table->buckets;
+    if (buckets) {
+        uint64_t index = (table->mask - 1) & (uint64_t)hash;
+        HashEntry *entry = &buckets[index];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry)
+                    break;
+            } while (entry != table->end);
+        }
+    }
+
+    bool result = found != 0;
+    if (result)
+        *out = found->value;
+
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_PipboyValue
+
+// @f4 0x142a76e50
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand
+
+// @f4 0x142a76e80
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ToggleRadioStationCommand {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ToggleRadioStationCommand()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ToggleRadioStationCommand
+
+// @f4 0x142a76e90
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ToggleRadioStationCommand {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ToggleRadioStationCommand
+
+// @f4 0x142a76ee0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand
+
+// @f4 0x142a76ef0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2
+
+// @f4 0x142a76f00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3
+
+// @f4 0x142a76f10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4
+
+// @f4 0x142a76f20
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5
+
+// @f4 0x142a76f30
+namespace ns_init_DEG_15_ToggleRadioStationCommand {
+extern float DEG_1_ToggleRadioStationCommand;
+extern float real_41700000;
+extern float DEG_15_ToggleRadioStationCommand;
+
+void init_DEG_15_ToggleRadioStationCommand()
+{
+	DEG_15_ToggleRadioStationCommand = real_41700000 * DEG_1_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_DEG_15_ToggleRadioStationCommand
+
+// @f4 0x142a76f50
+namespace ns_init_DEG_1_ToggleRadioStationCommand {
+extern float DEG_TO_RAD_ToggleRadioStationCommand;
+extern float DEG_1_ToggleRadioStationCommand;
+
+void init_DEG_1_ToggleRadioStationCommand()
+{
+    DEG_1_ToggleRadioStationCommand = DEG_TO_RAD_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_DEG_1_ToggleRadioStationCommand
+
+// @f4 0x142a76f70
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ToggleRadioStationCommand {
+extern unsigned char EmptyIdentifierSC_ToggleRadioStationCommand[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_ToggleRadioStationCommand()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ToggleRadioStationCommand, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ToggleRadioStationCommand
+
+// @f4 0x142a76f80
+namespace ns_init_bhkConvert_fBS2HkScaleSC_ToggleRadioStationCommand {
+extern float fHk2BSScaleSC_ToggleRadioStationCommand;
+extern float fBS2HkScaleSC_ToggleRadioStationCommand;
+
+float init_bhkConvert_fBS2HkScaleSC_ToggleRadioStationCommand()
+{
+    fBS2HkScaleSC_ToggleRadioStationCommand = 1.0f / fHk2BSScaleSC_ToggleRadioStationCommand;
+    return 1.0f / fHk2BSScaleSC_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ToggleRadioStationCommand
+
+// @f4 0x142a76fa0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ToggleRadioStationCommand {
+extern float DEG_15_ToggleRadioStationCommand;
+extern float fMaxAngleToConsiderForwardC_ToggleRadioStationCommand;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_ToggleRadioStationCommand()
+{
+    fMaxAngleToConsiderForwardC_ToggleRadioStationCommand = DEG_15_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ToggleRadioStationCommand
+
+// @f4 0x142a76fc0
+namespace ns_init_Movement_Constants_fSmallAngleS_ToggleRadioStationCommand {
+extern float DEG_1_ToggleRadioStationCommand;
+extern float fSmallAngleS_ToggleRadioStationCommand;
+
+void init_Movement_Constants_fSmallAngleS_ToggleRadioStationCommand()
+{
+    fSmallAngleS_ToggleRadioStationCommand = DEG_1_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_ToggleRadioStationCommand
+
+// @f4 0x142a76fe0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ToggleRadioStationCommand {
+extern float DEG_1_ToggleRadioStationCommand;
+extern float fSmallAngleSpeedS_ToggleRadioStationCommand;
+
+void init_Movement_Constants_fSmallAngleSpeedS_ToggleRadioStationCommand()
+{
+    fSmallAngleSpeedS_ToggleRadioStationCommand = DEG_1_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ToggleRadioStationCommand
+
+// @f4 0x142a77000
+namespace ns_init_bhkConvert_vBS2HkScaleSC_ToggleRadioStationCommand {
+extern float fBS2HkScaleSC_ToggleRadioStationCommand;
+extern float vBS2HkScaleSC_ToggleRadioStationCommand;
+extern float vBS2HkScaleSC_m128_f32_1_ToggleRadioStationCommand;
+extern float vBS2HkScaleSC_m128_f32_2_ToggleRadioStationCommand;
+
+void init_bhkConvert_vBS2HkScaleSC_ToggleRadioStationCommand()
+{
+	vBS2HkScaleSC_ToggleRadioStationCommand = fBS2HkScaleSC_ToggleRadioStationCommand;
+	vBS2HkScaleSC_m128_f32_1_ToggleRadioStationCommand = fBS2HkScaleSC_ToggleRadioStationCommand;
+	vBS2HkScaleSC_m128_f32_2_ToggleRadioStationCommand = fBS2HkScaleSC_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ToggleRadioStationCommand
+
+// @f4 0x142a77030
+namespace ns_init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand {
+extern float fHk2BSScaleSC_ToggleRadioStationCommand;
+extern float vHk2BSScaleSC_ToggleRadioStationCommand;
+extern float vHk2BSScaleSC_m128_f32_1_ToggleRadioStationCommand;
+extern float vHk2BSScaleSC_m128_f32_2_ToggleRadioStationCommand;
+
+void init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand()
+{
+	vHk2BSScaleSC_ToggleRadioStationCommand = fHk2BSScaleSC_ToggleRadioStationCommand;
+	vHk2BSScaleSC_m128_f32_1_ToggleRadioStationCommand = fHk2BSScaleSC_ToggleRadioStationCommand;
+	vHk2BSScaleSC_m128_f32_2_ToggleRadioStationCommand = fHk2BSScaleSC_ToggleRadioStationCommand;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ToggleRadioStationCommand
+
+// @f4 0x142bc77f0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ToggleRadioStationCommand
+
+// @f4 0x142bc7850
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand
+
+// @f4 0x142bc7860
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_2
+
+// @f4 0x142bc7870
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_3
+
+// @f4 0x142bc7880
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_4
+
+// @f4 0x142bc7890
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ToggleRadioStationCommand_5

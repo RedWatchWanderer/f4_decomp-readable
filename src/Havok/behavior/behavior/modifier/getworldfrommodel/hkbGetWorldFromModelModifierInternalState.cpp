@@ -1,0 +1,140 @@
+// Functions of Havok/behavior/behavior/modifier/getworldfrommodel/hkbGetWorldFromModelModifierInternalState in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <windows.h>
+#include <emmintrin.h>
+#include <xmmintrin.h>
+#include <intrin.h>
+#include <cstddef>
+#include <new>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x141fcbf50
+namespace ns_hkbGetWorldFromModelModifier_createInternalState {
+// src: PC_PDB_2019 0x141fcbf50 hkbGetWorldFromModelModifierInternalState allocation helper (heap blockAlloc + placement construct)
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+class hkMemoryAllocator {
+public:
+  virtual void v0();
+  virtual void* blockAlloc(int numBytes);
+};
+class hkbGetWorldFromModelModifierInternalState {
+public:
+  virtual ~hkbGetWorldFromModelModifierInternalState();
+  unsigned int m_memSizeAndRefCount;
+  hkbGetWorldFromModelModifierInternalState() : m_memSizeAndRefCount(0xffff0001) {}
+};
+hkbGetWorldFromModelModifierInternalState* hkbGetWorldFromModelModifier_createInternalState()
+{
+  char* tls = (char*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryAllocator* heap = *(hkMemoryAllocator**)(tls + 0x58);
+  void* p = heap->blockAlloc(0x30);
+  hkbGetWorldFromModelModifierInternalState* r = 0;
+  if (p) r = new (p) hkbGetWorldFromModelModifierInternalState();
+  return r;
+}
+}   // namespace ns_hkbGetWorldFromModelModifier_createInternalState
+
+// @f4 0x141fcbfa0
+namespace ns_hkbGetWorldFromModelModifier_getInternalState {
+class CopySource
+{
+public:
+    uint8_t m_unk000[0x60];  // 0x000
+    __m128  m_v060;          // 0x060
+    __m128  m_v070;          // 0x070
+};
+
+class CopyTarget
+{
+public:
+    uint8_t m_unk000[0x10];  // 0x000
+    __m128  m_v010;          // 0x010
+    __m128  m_v020;          // 0x020
+};
+
+void hkbGetWorldFromModelModifier_getInternalState(const CopySource* pSource, CopyTarget* pTarget)
+{
+    pTarget->m_v010 = pSource->m_v060;
+    pTarget->m_v020 = pSource->m_v070;
+}
+}   // namespace ns_hkbGetWorldFromModelModifier_getInternalState
+
+// @f4 0x141fcbfc0
+namespace ns_hkbGetWorldFromModelModifier_setInternalState {
+class hkVector4f {
+public:
+    hkVector4f& operator=(const hkVector4f& other)
+    {
+        m_quad = other.m_quad;
+        return *this;
+    }
+
+    __m128 m_quad;
+};
+
+class hkQuaternionf {
+public:
+    hkVector4f m_vec;
+};
+
+class hkBaseObject {
+public:
+    virtual ~hkBaseObject();
+};
+
+class hkReferencedObject : public hkBaseObject {
+public:
+    unsigned int m_memSizeAndRefCount; // +0x08
+};
+
+class hkbModifier : public hkReferencedObject {
+public:
+    uint8_t unk10[0x60 - 0x10];
+};
+
+class hkbGetWorldFromModelModifierInternalState : public hkReferencedObject {
+public:
+    hkVector4f m_translationOut; // +0x10
+    hkQuaternionf m_rotationOut; // +0x20
+};
+
+class hkbGetWorldFromModelModifier : public hkbModifier {
+public:
+    virtual void setInternalState(const hkReferencedObject& internalStateIn);
+
+    hkVector4f m_translationOut; // +0x60
+    hkQuaternionf m_rotationOut; // +0x70
+};
+
+// Restores the modifier's outputs from a saved internal state object.
+void hkbGetWorldFromModelModifier::setInternalState(const hkReferencedObject& internalStateIn)
+// src: PC_PDB_2019 0x141fcbfc0
+{
+    const hkbGetWorldFromModelModifierInternalState& internalState =
+        static_cast<const hkbGetWorldFromModelModifierInternalState&>(internalStateIn);
+    m_translationOut = internalState.m_translationOut;
+    m_rotationOut = internalState.m_rotationOut;
+}
+}   // namespace ns_hkbGetWorldFromModelModifier_setInternalState
+
+// @f4 0x141fcbfe0
+namespace ns_hkbGetWorldFromModelModifierInternalState_ctor_void {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+};
+
+extern unsigned char hkbGetWorldFromModelModifierInternalState_vftable[];
+
+Object* hkbGetWorldFromModelModifierInternalState_ctor_void(Object* apArg1)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m0 = hkbGetWorldFromModelModifierInternalState_vftable;
+    return apArg1;
+}
+}   // namespace ns_hkbGetWorldFromModelModifierInternalState_ctor_void

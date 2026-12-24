@@ -1,0 +1,239 @@
+// Functions of game/script/bindings/BGSActorValueBindings in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+#include <intrin.h>
+#include <stdint.h>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+
+// @f4 0x1413a4e20
+namespace ns_GameScript_BindActorValueTypeToScript {
+// Receives named entries by id.  src: reasoned name
+struct Sink {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
+};
+
+struct Holder {
+    Sink* sink;
+};
+
+// Reports entry 98 as "ActorValue".  src: STRING "ActorValue"
+void GameScript_BindActorValueTypeToScript(Holder* holder)
+{
+    holder->sink->Report(98, "ActorValue");
+}
+}   // namespace ns_GameScript_BindActorValueTypeToScript
+
+// @f4 0x1413a4e40
+namespace ns_GameScript_BindActorValueToScript {
+// Does nothing (an empty override or callback).
+void GameScript_BindActorValueToScript()
+{
+}
+}   // namespace ns_GameScript_BindActorValueToScript
+
+// @f4 0x1413a4e50
+namespace ns_lambda_3be798f6_ctor {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_3be798f6_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_lambda_3be798f6_ctor
+
+// @f4 0x1413a4e60
+namespace ns_lambda_3be798f6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3be798f6_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3be798f6_operator_call
+
+// @f4 0x1413a4ef0
+namespace ns_lambda_c1b5c7f4_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_c1b5c7f4_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_c1b5c7f4_operator_call
+
+// @f4 0x1413a4f10
+namespace ns_lambda_c1b5c7f4_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
+
+bool lambda_c1b5c7f4_helper_func_cdecl(void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_c1b5c7f4_helper_func_cdecl
+
+// @f4 0x142ad61b0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings
+
+// @f4 0x142ad61c0
+namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings {
+struct FixedString
+{
+    const char* data;
+};
+
+extern FixedString sBaseObjectNameC_BGSActorValueBindings;
+FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings();
+int atexit_atonexit(void (*cleanup)());
+
+int init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings()
+{
+    BSFixedString_ctor_char(&sBaseObjectNameC_BGSActorValueBindings, "ScriptObject");
+    return atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings
+
+// @f4 0x142ad61f0
+namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings {
+extern unsigned char string_2[];
+extern unsigned char sEmptyStateNameC_BGSActorValueBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings();
+
+void init_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings()
+{
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSActorValueBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings
+
+// @f4 0x142ad6220
+namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings {
+struct FixedString;
+
+extern FixedString sSelfVarNameC_BGSActorValueBindings;
+void BSFixedString_ctor_char(FixedString* destination, const char* text);
+void atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings();
+int atexit_atonexit(void (*cleanup)());
+
+int init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings()
+{
+    BSFixedString_ctor_char(&sSelfVarNameC_BGSActorValueBindings, "self");
+    return atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings
+
+// @f4 0x142ad6250
+namespace ns_init_BSScript_Constants_sStateVarNameC_BGSActorValueBindings {
+class BSFixedString;
+extern BSFixedString sStateVarNameC_BGSActorValueBindings;
+
+void BSFixedString_ctor_char(BSFixedString* string, const char* value);
+void atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings();
+int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sStateVarNameC_BGSActorValueBindings()
+{
+    BSFixedString_ctor_char(&sStateVarNameC_BGSActorValueBindings, "::State");
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSActorValueBindings
+
+// @f4 0x142ad6280
+namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings {
+extern unsigned char string_2[];
+extern unsigned char sUngroupedPropertyGroupNameC_BGSActorValueBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings();
+
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings()
+{
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSActorValueBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings
+
+// @f4 0x142bf8590
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSActorValueBindings
+
+// @f4 0x142bf85a0
+namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_BGSActorValueBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSActorValueBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSActorValueBindings
+
+// @f4 0x142bf85b0
+namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_BGSActorValueBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSActorValueBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActorValueBindings
+
+// @f4 0x142bf85c0
+namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_BGSActorValueBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSActorValueBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActorValueBindings
+
+// @f4 0x142bf85d0
+namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_BGSActorValueBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings() { BSFixedString_dtor(&sStateVarNameC_BGSActorValueBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActorValueBindings
+
+// @f4 0x142bf85e0
+namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_BGSActorValueBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSActorValueBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorValueBindings

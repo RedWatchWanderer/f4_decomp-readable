@@ -1,0 +1,492 @@
+// Functions of shared/tesforms/objects/TESLight in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "NiPoint3.h"
+#include <math.h>
+#include "Setting.h"
+
+// @f4 0x14031fec0
+namespace ns_TESObjectLIGH_Load {
+// src: RTTI (TESObjectLIGH, virtual slot 9). Loads a light record from the
+// plugin file: reads every chunk, then fixes old DATA values.
+
+struct TESFile
+{
+    uint64_t unk000[86];
+    uint16_t version;            // +0x2b0
+    uint16_t unk2b2;
+    uint32_t unk2b4;
+    uint32_t chunkSize;          // +0x2b8
+};
+
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+struct ContextSave
+{
+    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
+    void Restore() { etMemContextS_2 = old; }
+    uint32_t old;
+};
+
+struct ScrapBuffer
+{
+    char* data;
+};
+
+struct FullNameText
+{
+    void* text;
+};
+
+class TESObjectLIGH
+{
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual bool Load(TESFile* file);
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
+    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
+    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
+    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
+    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
+    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
+    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
+    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
+    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
+    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+
+    uint64_t unk008[12];
+    uint8_t  model[0x30];        // +0x068
+    uint64_t unk098;             // +0x098
+    float    unk0a0;             // +0x0a0
+    uint32_t unk0a4;
+    uint8_t  texture0a8[0x10];   // +0x0a8
+    uint8_t  icon[0x38];         // +0x0b8
+    uint8_t  destructible[0x20]; // +0x0f0
+    uint8_t  properties[0x18];   // +0x110
+    uint8_t  keywords[0x20];     // +0x128
+    uint8_t  data148[0x10];      // +0x148
+    union {
+        uint64_t data158;        // +0x158
+        struct {
+            float fade;          // +0x158
+            float fov;           // +0x15c
+        };
+    };
+    uint32_t unk160;
+    float    nearClip;           // +0x164
+    uint32_t unk168[2];
+    float    unk170;             // +0x170
+    float    unk174;             // +0x174
+    float    unk178;             // +0x178
+    uint32_t unk17c;
+    uint32_t fnam;               // +0x180
+    uint32_t unk184;
+    uint64_t snam;               // +0x188
+    uint8_t  texture190[0x20];   // +0x190
+    uint64_t lnam;               // +0x1b0
+    uint64_t wgdr;               // +0x1b8
+};
+
+uint8_t TESFile_GetTESForm(TESFile* file);
+void    TESForm_LoadForm(TESObjectLIGH* form, TESFile* file);
+void    TESForm_SetInitialized(TESObjectLIGH* form, uint32_t value);
+int32_t TESFile_GetTESChunk(TESFile* file);
+bool    TESFile_NextChunk(TESFile* file);
+bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void    TESForm_LoadData(TESObjectLIGH* form, TESFile* file, void* buffer, uint32_t size);
+void    TESTexture_LoadTextureChunk(void* texture, TESFile* file);
+void    TESForm_LoadVMData(TESObjectLIGH* form, TESFile* file);
+void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
+void    BGSLocalizedString_ctor_void(FullNameText* text);
+void    BGSLocalizedString_LoadChunk(FullNameText* text, TESFile* file);
+void    TESFullName_SetSparseFullName(TESObjectLIGH* form, FullNameText* text);
+void    BSFixedStringCS_dtor(FullNameText* text);
+void    BGSMessageIcon_LoadMessageIcon(void* icon, TESFile* file);
+void    TESForm_LoadSoundTagComponent(TESObjectLIGH* form, TESFile* file);
+void    TESModel_LoadModelChunk(void* model, TESFile* file);
+void    BGSPropertySheet_Load(void* properties, TESFile* file);
+void    BGSKeywordForm_Load(void* keywords, TESFile* file);
+void    BGSDestructibleObjectForm_LoadChunk(void* destructible, TESFile* file);
+
+bool TESObjectLIGH::Load(TESFile* file)
+{
+    if (TESFile_GetTESForm(file) != 0x22)
+        return false;
+    TESForm_LoadForm(this, file);
+    TESForm_SetInitialized(this, 0);
+    data158 = 0;
+    unk178 = -1.0f;
+    int32_t chunk = TESFile_GetTESChunk(file);
+    while (chunk) {
+        switch (chunk) {
+        case 0x43444f4d:
+            {
+                float value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                unk0a0 = value;
+            }
+            break;
+        case 0x41544144:
+            TESForm_LoadData(this, file, data148, 0x38);
+            break;
+        case 0x304d414e:
+            TESTexture_LoadTextureChunk(texture190, file);
+            break;
+        case 0x44494445:
+            {
+                ContextSave context(0x62);
+                ScrapBuffer buffer;
+                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                char* text = buffer.data;
+                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                SetFormEditorID(text);
+                MemoryManager_AutoScrapBuffer_dtor(&buffer);
+                context.Restore();
+            }
+            break;
+        case 0x44414d56:
+            TESForm_LoadVMData(this, file);
+            break;
+        case 0x444e424f:
+            LoadBounds(file);
+            break;
+        case 0x4554424f:
+        case 0x4c4d424f:
+        case 0x544c424f:
+            {
+                void* objectTemplate = GetObjectTemplate();
+                if (objectTemplate)
+                    BGSMod_Template_Items_Load(objectTemplate, file);
+            }
+            break;
+        case 0x4c4c5546:
+            {
+                FullNameText name;
+                BGSLocalizedString_ctor_void(&name);
+                BGSLocalizedString_LoadChunk(&name, file);
+                TESFullName_SetSparseFullName(this, &name);
+                BSFixedStringCS_dtor(&name);
+            }
+            break;
+        case 0x4d414e46:
+            TESFile_GetChunkData_void_u_int(file, &fnam, 4);
+            break;
+        case 0x4e4f4349:
+            TESTexture_LoadTextureChunk(texture0a8, file);
+            break;
+        case 0x4d414e53:
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                snam = value;
+            }
+            break;
+        case 0x4d414e4c:
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                lnam = value;
+            }
+            break;
+        case 0x4e525450:
+            LoadPattern(file);
+            break;
+        case 0x50435453:
+            TESForm_LoadSoundTagComponent(this, file);
+            break;
+        case 0x4f43494d:
+            BGSMessageIcon_LoadMessageIcon(icon, file);
+            break;
+        case 0x52444757:
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                wgdr = value;
+            }
+            break;
+        case 0x44444f4d:
+        case 0x4c444f4d:
+        case 0x44534f4d:
+        case 0x54444f4d:
+            TESModel_LoadModelChunk(model, file);
+            break;
+        case 0x53505250:
+            BGSPropertySheet_Load(properties, file);
+            break;
+        case 0x53444f4d:
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                unk098 = value;
+            }
+            break;
+        case 0x5a49534b:
+            BGSKeywordForm_Load(keywords, file);
+            break;
+        case 0x434d4144:
+        case 0x44545344:
+        case 0x54534544:
+            BGSDestructibleObjectForm_LoadChunk(destructible, file);
+            break;
+        }
+        if (chunk == 0x41544144) {
+            if (fov == 0.0f)
+                fov = 90.0f;
+            if (fade == 0.0f)
+                fade = 1.0f;
+            if (unk178 == -1.0f) {
+                unk170 = 0.0f;
+                unk174 = 1.0f;
+                unk178 = 2.0f;
+            }
+            if (nearClip > 1.0f)
+                nearClip = 1.0f;
+            else if (nearClip < 0.0f)
+                nearClip = 0.0f;
+        }
+        if (!TESFile_NextChunk(file))
+            break;
+        chunk = TESFile_GetTESChunk(file);
+    }
+    return true;
+}
+}   // namespace ns_TESObjectLIGH_Load
+
+// @f4 0x140321e10
+namespace ns_TESObjectLIGH_GetLightDistance {
+class NiNode;
+class BSGeometry;
+
+class NiAVObject {
+public:
+  virtual ~NiAVObject();
+  virtual void V01();
+  virtual void V02();
+  virtual void V03();
+  virtual NiNode *IsNode();
+  virtual void V05();
+  virtual void V06();
+  virtual void V07();
+  virtual BSGeometry *IsGeometry();
+  char objectData[0xb0 - 8];
+  NiPoint3 worldBoundCenter;
+  float worldBoundRadius;
+};
+
+class NiNode : public NiAVObject {
+public:
+  char nodeData[0x128 - 0xc0];
+  NiAVObject **childrenData;
+  unsigned short childrenCapacity;
+  unsigned short childrenSize;
+};
+
+class BSGeometry : public NiAVObject {};
+
+class TESObjectLIGH {
+public:
+  static bool GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLightPoint, float &rfRadius);
+};
+
+// src: PC_PDB_2019 0x140321e10
+bool TESObjectLIGH::GetLightDistance(NiAVObject *pObject, const NiPoint3 &rLightPoint, float &rfRadius) {
+  bool bFound = false;
+  if (!pObject)
+    return false;
+  NiNode *pNode = pObject->IsNode();
+  if (pNode) {
+    float dx = rLightPoint.x - pNode->worldBoundCenter.x;
+    float dy = rLightPoint.y - pNode->worldBoundCenter.y;
+    float dz = rLightPoint.z - pNode->worldBoundCenter.z;
+    float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pNode->worldBoundRadius;
+    if (!(fDistance > rfRadius)) {
+      unsigned i = pNode->childrenSize;
+      while (i) {
+        --i;
+        NiAVObject *pChild = pNode->childrenData[i];
+        bFound |= GetLightDistance(pChild, rLightPoint, rfRadius);
+      }
+    }
+  } else {
+    BSGeometry *pGeometry = pObject->IsGeometry();
+    if (pGeometry) {
+      float dx = rLightPoint.x - pGeometry->worldBoundCenter.x;
+      float dy = rLightPoint.y - pGeometry->worldBoundCenter.y;
+      float dz = rLightPoint.z - pGeometry->worldBoundCenter.z;
+      float fDistance = sqrtf(dx * dx + dy * dy + dz * dz) - pGeometry->worldBoundRadius;
+      if (fDistance < rfRadius) {
+        rfRadius = fDistance;
+        bFound = true;
+      }
+    }
+  }
+  return bFound;
+}
+}   // namespace ns_TESObjectLIGH_GetLightDistance
+
+// @f4 0x140321fa0
+namespace ns_GetAttenuationSettings {
+// Validates a group of settings: combines three switches into a mode mask (4 when none is on), resets two counters
+// that are 3 or more to their defaults and two scales that are zero to 1.0, notifying each changed setting.
+
+class Setting  // src: RTTI
+{
+public:
+	virtual void Unk00();
+
+	void SettingHandlerMap_SettingUpdated();  // the value changed
+
+	union
+	{
+		bool b;
+		uint32_t u;
+		float f;
+	} value;            // 08
+	const char* name;   // 10
+};
+
+extern Setting ATTENUATION_SETTINGS_eLinearMethod;
+extern Setting ATTENUATION_SETTINGS_eQuadraticMethod;
+extern Setting ATTENUATION_SETTINGS_fLinearRadiusMult;
+extern Setting ATTENUATION_SETTINGS_fQuadraticRadiusMult;
+extern Setting bUseConstant_TESLight;
+extern Setting bUseLinear_TESLight;
+extern Setting bUseQuadratic_TESLight;
+
+extern uint8_t ATTENUATION_SETTINGS_cUsageFlags;  // mode mask
+
+bool GetAttenuationSettings()
+{
+	uint8_t mask = 0;
+	if (bUseConstant_TESLight.value.b == true)
+		mask = 1;
+	if (bUseLinear_TESLight.value.b == true)
+		mask |= 2;
+	if (bUseQuadratic_TESLight.value.b == true)
+		mask |= 4;
+	if (!mask)
+		mask = 4;
+	ATTENUATION_SETTINGS_cUsageFlags = mask;
+
+	if (ATTENUATION_SETTINGS_eLinearMethod.value.u >= 3) {
+		ATTENUATION_SETTINGS_eLinearMethod.value.u = 1;
+		ATTENUATION_SETTINGS_eLinearMethod.SettingHandlerMap_SettingUpdated();
+	}
+	if (ATTENUATION_SETTINGS_eQuadraticMethod.value.u >= 3) {
+		ATTENUATION_SETTINGS_eQuadraticMethod.value.u = 2;
+		ATTENUATION_SETTINGS_eQuadraticMethod.SettingHandlerMap_SettingUpdated();
+	}
+	if (ATTENUATION_SETTINGS_fLinearRadiusMult.value.f == 0.0f) {
+		ATTENUATION_SETTINGS_fLinearRadiusMult.value.f = 1.0f;
+		ATTENUATION_SETTINGS_fLinearRadiusMult.SettingHandlerMap_SettingUpdated();
+	}
+	if (ATTENUATION_SETTINGS_fQuadraticRadiusMult.value.f == 0.0f) {
+		ATTENUATION_SETTINGS_fQuadraticRadiusMult.value.f = 1.0f;
+		ATTENUATION_SETTINGS_fQuadraticRadiusMult.SettingHandlerMap_SettingUpdated();
+	}
+	return true;
+}
+}   // namespace ns_GetAttenuationSettings
+
+// @f4 0x140322080
+namespace ns_SetLightAttenuation {
+struct NiRTTI {
+  const char *pcName;
+  const NiRTTI *pkBaseRTTI;
+};
+
+class NiLight {
+public:
+  virtual ~NiLight();
+  virtual void *GetFlattenedSceneGraph();
+  virtual const NiRTTI *GetRTTI() const;
+  bool IsKindOf(const NiRTTI *pkRTTI) const {
+    for (const NiRTTI *pkType = GetRTTI(); pkType; pkType = pkType->pkBaseRTTI)
+      if (pkType == pkRTTI)
+        return true;
+    return false;
+  }
+};
+
+extern NiRTTI NiPointLight_ms_RTTI;
+
+class NiPointLight : public NiLight {
+public:
+  char pad[0x170 - 8];
+  float m_fAtten0;
+  float m_fAtten1;
+  float m_fAtten2;
+};
+
+struct LightingState {
+  char pad[0x58];
+  void *pShadowCaster;
+};
+extern LightingState *tes_2;
+extern unsigned int ATTENUATION_SETTINGS_cUsageFlags;
+
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_fConstantValue; // fConstantValue
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_bOutQuadInLin; // bOutQuadInLin
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_eLinearMethod; // eLinearMethod
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_fLinearRadiusMult; // fLinearRadiusMult
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_fLinearValue; // fLinearValue
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_eQuadraticMethod; // eQuadraticMethod
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_fQuadraticRadiusMult; // fQuadraticRadiusMult
+extern SettingT<INISettingCollection> ATTENUATION_SETTINGS_fQuadraticValue; // fQuadraticValue
+
+// src: PC_PDB_2019 0x140322080
+void SetLightAttenuation(NiLight *apLight, unsigned int aiRadius) {
+  NiPointLight *pPointLight =
+      apLight ? (apLight->IsKindOf(&NiPointLight_ms_RTTI) ? (NiPointLight *)apLight : 0)
+              : 0;
+  if (!pPointLight)
+    return;
+
+  pPointLight->m_fAtten0 = (ATTENUATION_SETTINGS_cUsageFlags & 1) ? ATTENUATION_SETTINGS_fConstantValue.uValue.f : 0.0f;
+  pPointLight->m_fAtten1 = 0.0f;
+  pPointLight->m_fAtten2 = 0.0f;
+
+  if ((ATTENUATION_SETTINGS_cUsageFlags & 2) ||
+      (tes_2->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
+    float fRadius = (float)aiRadius * ATTENUATION_SETTINGS_fLinearRadiusMult.uValue.f;
+    switch (ATTENUATION_SETTINGS_eLinearMethod.uValue.u) {
+    case 0:
+      pPointLight->m_fAtten1 = ATTENUATION_SETTINGS_fLinearValue.uValue.f;
+      break;
+    case 1:
+    default:
+      pPointLight->m_fAtten1 =
+          fRadius != 0.0f ? ATTENUATION_SETTINGS_fLinearValue.uValue.f * (1.0f / fRadius) : 0.01f;
+      break;
+    case 2:
+      pPointLight->m_fAtten1 = fRadius != 0.0f
+                                   ? ATTENUATION_SETTINGS_fLinearValue.uValue.f / (fRadius * fRadius)
+                                   : 0.01f;
+      break;
+    }
+  }
+
+  if ((ATTENUATION_SETTINGS_cUsageFlags & 4) ||
+      (!tes_2->pShadowCaster && ATTENUATION_SETTINGS_bOutQuadInLin.uValue.b == true)) {
+    float fRadius = (float)aiRadius * ATTENUATION_SETTINGS_fQuadraticRadiusMult.uValue.f;
+    switch (ATTENUATION_SETTINGS_eQuadraticMethod.uValue.u) {
+    case 0:
+      pPointLight->m_fAtten2 = ATTENUATION_SETTINGS_fQuadraticValue.uValue.f;
+      break;
+    case 1:
+      pPointLight->m_fAtten2 =
+          fRadius != 0.0f ? ATTENUATION_SETTINGS_fQuadraticValue.uValue.f * (1.0f / (float)aiRadius)
+                          : 0.01f;
+      break;
+    default:
+      pPointLight->m_fAtten2 = fRadius != 0.0f
+                                   ? ATTENUATION_SETTINGS_fQuadraticValue.uValue.f / (fRadius * fRadius)
+                                   : 0.01f;
+      break;
+    }
+  }
+}
+}   // namespace ns_SetLightAttenuation

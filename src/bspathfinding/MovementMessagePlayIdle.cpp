@@ -1,0 +1,701 @@
+// Functions of bspathfinding/MovementMessagePlayIdle in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "NiPoint3.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+
+// @f4 0x142537e30
+namespace ns_MovementMessagePlayIdle_ctor_void {
+struct Member10
+{
+	char data[0x90];
+};
+
+struct Membera0
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	void** pVtable;
+	volatile unsigned int u8;
+	char pad0c[0x4];
+	Member10 k10;
+	Membera0 ka0;
+	volatile unsigned __int64 ua8;
+};
+extern void* MovementMessagePlayIdle_vftable[];
+void MovementCorrection_ctor_void(void* apThis);
+void BSFixedString_ctor_void(void* apThis);
+
+Object* MovementMessagePlayIdle_ctor_void(Object* apThis)
+{
+	apThis->u8 = 0;
+	apThis->pVtable = MovementMessagePlayIdle_vftable;
+	MovementCorrection_ctor_void(&apThis->k10);
+	BSFixedString_ctor_void(&apThis->ka0);
+	apThis->ua8 = 0;
+	return apThis;
+}
+}   // namespace ns_MovementMessagePlayIdle_ctor_void
+
+// @f4 0x142537e80
+namespace ns_MovementMessagePlayIdle_ctor_MovementMessagePlayIdle {
+// src: symbol map (??0BSFixedString@@QEAA@AEBV0@@Z)
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& other) throw();
+
+    const char* data;
+};
+
+class RefObject_142537e80
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void AddRef();
+};
+
+struct RefPtr_142537e80
+{
+    RefObject_142537e80* ptr;
+
+    RefPtr_142537e80(const RefPtr_142537e80& other) throw()
+    {
+        ptr = other.ptr;
+        RefObject_142537e80* p = other.ptr;
+        if (p)
+            p->AddRef();
+    }
+};
+
+class Member_MovementCorrection_ctor_MovementCorrection
+{
+public:
+    Member_MovementCorrection_ctor_MovementCorrection(void* arg) throw();
+
+    char pad[0x90];
+};
+
+struct MessageHeader_142537e80
+{
+    MessageHeader_142537e80() throw() : unk08(0) {}
+
+    uint32_t unk08;             // 0x08
+    uint32_t pad0c;
+};
+
+// src: RTTI (class name)
+class MovementMessagePlayIdle : public MessageHeader_142537e80
+{
+public:
+    MovementMessagePlayIdle(uint32_t id, const BSFixedString& name, void* owner, const RefPtr_142537e80& target) throw();
+    virtual ~MovementMessagePlayIdle();
+
+    Member_MovementCorrection_ctor_MovementCorrection member;    // 0x10
+    BSFixedString name;             // 0xa0
+    RefPtr_142537e80 target;        // 0xa8
+    uint32_t id;                    // 0xb0
+};
+
+MovementMessagePlayIdle::MovementMessagePlayIdle(uint32_t id_, const BSFixedString& name_, void* owner, const RefPtr_142537e80& target_) throw()
+    : member(owner), name(name_), target(target_), id(id_)
+{
+}
+}   // namespace ns_MovementMessagePlayIdle_ctor_MovementMessagePlayIdle
+
+// @f4 0x142537f00
+namespace ns_MovementMessagePlayIdle_dtor {
+extern "C" void BSFixedString_dtor(void* self);
+extern "C" void MovementCorrection_dtor(void* self);
+extern "C" void MovementMessage_dtor(void* self);
+extern "C" void* MovementMessagePlayIdle_vftable;
+
+struct Cls_142537f00 {
+    void* vtable;
+    uint8_t unk08[0x98];
+    uint8_t unk_a0[0x8];
+    void* unk_a8;
+};
+
+extern "C" void MovementMessagePlayIdle_dtor(Cls_142537f00* self)
+{
+    void* rdi = self->unk_a8;
+    self->vtable = &MovementMessagePlayIdle_vftable;
+    if (rdi != nullptr) {
+        void** vtbl = *reinterpret_cast<void***>(rdi);
+        if (reinterpret_cast<int(*)(void*)>(vtbl[3])(rdi) == 0) {
+            void** vtbl2 = *reinterpret_cast<void***>(rdi);
+            reinterpret_cast<void(*)(void*, int)>(vtbl2[0])(rdi, 1);
+        }
+    }
+    BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0xa0);
+    MovementCorrection_dtor(reinterpret_cast<uint8_t*>(self) + 0x10);
+    MovementMessage_dtor(self);
+}
+}   // namespace ns_MovementMessagePlayIdle_dtor
+
+// @f4 0x142537f70
+namespace ns_MovementMessagePlayIdle_GetType {
+extern int icrc_MovementMessagePlayIdle;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+
+int MovementMessagePlayIdle_GetType()
+{
+    if (icrc_MovementMessagePlayIdle == 0)
+    {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", 0, 0);
+    }
+    return icrc_MovementMessagePlayIdle;
+}
+}   // namespace ns_MovementMessagePlayIdle_GetType
+
+// @f4 0x142537fb0
+namespace ns_MovementMessagePlayIdle_GetClassType {
+extern int icrc_MovementMessagePlayIdle;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+
+int MovementMessagePlayIdle_GetClassType()
+{
+    if (icrc_MovementMessagePlayIdle == 0)
+    {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", 0, 0);
+    }
+    return icrc_MovementMessagePlayIdle;
+}
+}   // namespace ns_MovementMessagePlayIdle_GetClassType
+
+// @f4 0x142538050
+namespace ns_MovementMessagePlayIdle_Read {
+// src: reasoned (a serialisation stream)
+class Stream
+{
+public:
+    virtual void ReadPointer(void* value); // slot 0
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void ReadUInt32(uint32_t* value); // slot 12
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void ReadFloat(float* value);     // slot 15
+};
+
+void MovementCorrection_Read(void* message, Stream* stream); // loads the base message
+
+// src: RTTI
+class MovementMessagePlayIdle
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Load(Stream* stream); // slot 4
+
+    uint64_t unk08;
+    uint8_t  base[0x90];  // 0x10
+    void*    idle;        // 0xA0
+    float    unkA8;       // 0xA8
+    uint32_t unkAC;
+    uint32_t unkB0;       // 0xB0
+};
+
+// Virtual slot 4: reads the message from the stream.
+void MovementMessagePlayIdle::Load(Stream* stream)
+{
+    unkB0 = 0;
+    stream->ReadUInt32(&unkB0);
+    MovementCorrection_Read(base, stream);
+    stream->ReadFloat(&unkA8);
+    stream->ReadPointer(&idle);
+}
+}   // namespace ns_MovementMessagePlayIdle_Read
+
+// @f4 0x1425380b0
+namespace ns_AutoRegisterCreator_ctor_MovementMessagePlayIdle {
+template <class T0, uint32_t N1>
+class BSTSmartPointerPathingFactoryManager;
+class MovementMessage;
+class MovementMessagePlayIdle;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > > : public BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<MovementMessage>* creator = this;
+        BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<MovementMessagePlayIdle, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<MovementMessagePlayIdle, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_MovementMessagePlayIdle
+
+// @f4 0x142538100
+namespace ns_AutoRegisterFactory_ctor_MovementMessagePlayIdle {
+template <class T0, uint32_t N1>
+class BSTSmartPointerPathingFactoryManager;
+class MovementMessage;
+class MovementMessagePlayIdle;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(uint32_t& key, IBSTCreator<MovementMessage>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage >, BSTSmartPointerPathingFactoryManager<MovementMessage, 64 > >::AutoRegisterFactory(uint32_t& key)
+{
+    IBSTCreator<MovementMessage>* creator = this;
+    BSTSingletonImplicit_QInstance_MovementControllerNPC()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_MovementMessage(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_MovementMessagePlayIdle
+
+// @f4 0x142538150
+namespace ns_AutoRegisterPathing_ctor_MovementMessagePlayIdle {
+extern const uint8_t AutoRegisterFactory_vftable_578;
+extern const uint8_t AutoRegisterPathing_vftable_10;
+
+struct Factory {
+    const void* vtable;
+};
+
+struct FactoryManager {
+    uint8_t field_0[0x618];
+    void* registry;
+};
+
+struct FactoryInstance {
+    uint64_t field_0;
+    FactoryManager manager;
+};
+
+FactoryInstance* BSTSingletonImplicit_QInstance_MovementControllerNPC();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_MovementMessageActorCollision(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+                   Factory** owner, bool* inserted);
+void BSTScatterTableBase_Rehash_MovementMessageActorCollision(FactoryManager* manager);
+
+// Registers the factory with the factory manager, retrying until the registration is accepted.
+Factory* AutoRegisterPathing_ctor_MovementMessagePlayIdle(Factory* factory, uint32_t id)
+{
+    bool inserted;
+    uint32_t hash;
+    Factory* owner;
+
+    owner = factory;
+    uint32_t key = id;
+    factory->vtable = &AutoRegisterFactory_vftable_578;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementControllerNPC()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    uint32_t bucket = hash;
+    while (!BSTScatterTableKernel_SetAt_MovementMessageActorCollision(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_MovementMessageActorCollision(manager);
+    }
+    factory->vtable = &AutoRegisterPathing_vftable_10;
+    return factory;
+}
+}   // namespace ns_AutoRegisterPathing_ctor_MovementMessagePlayIdle
+
+// @f4 0x142538260
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePlayIdle {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class MovementMessage;
+
+// src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePlayIdle(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePlayIdle(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementMessagePlayIdle
+
+// @f4 0x1425382b0
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePlayIdle {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class MovementMessage;
+
+// src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePlayIdle(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePlayIdle(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementMessagePlayIdle
+
+// @f4 0x142538300
+namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePlayIdle {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class MovementMessage;
+
+// src: RTTI (IBSTCreator<MovementMessage>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePlayIdle(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePlayIdle(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessagePlayIdle
+
+// @f4 0x142538350
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePlayIdle {
+class MovementMessage;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePlayIdle_ScalarDeletingDestructor(IBSTCreator<MovementMessage>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<MovementMessage>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessagePlayIdle
+
+// @f4 0x1425383a0
+namespace ns_MovementMessagePlayIdle_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    unsigned char m10; // +0x10
+    uint8_t pad11[0x8f];
+    unsigned char ma0; // +0xa0
+    uint8_t pada1[0x7];
+    Object2* ma8; // +0xa8
+};
+
+struct Object2
+{
+    virtual void* vf0(int);
+    virtual void vf1();
+    virtual void vf2();
+    virtual int vf3(int);
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MovementMessagePlayIdle_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, Object*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* BSFixedString_dtor(void*);
+void* MovementCorrection_dtor(void*);
+void* MovementMessage_dtor(Object*);
+
+Object* MovementMessagePlayIdle_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    Object2* value = apArg1->ma8;
+    apArg1->m0 = MovementMessagePlayIdle_vftable;
+    if (value != 0)
+    {
+        int result = value->vf3(apArg2);
+        if (result == 0)
+        {
+            value->vf0(1);
+        }
+    }
+    BSFixedString_dtor(&apArg1->ma0);
+    MovementCorrection_dtor(&apArg1->m10);
+    MovementMessage_dtor(apArg1);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_MovementMessagePlayIdle_scalar_deleting_dtor
+
+// @f4 0x142538450
+namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create {
+struct Result1;
+
+struct Member10_Result1
+{
+	char data[0x90];
+};
+
+struct Membera0_Result1
+{
+	char data[0x8];
+};
+
+struct Result1
+{
+	void** pVtable;
+	unsigned int u8;
+	char pad0c[0x4];
+	Member10_Result1 k10;
+	Membera0_Result1 ka0;
+	unsigned __int64 ua8;
+};
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern void* MovementMessagePlayIdle_vftable[];
+void MemoryManager_UpdateInitState(void*, void*);
+void MovementCorrection_ctor_void(void*);
+void BSFixedString_ctor_void(void*);
+
+Result1* BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create()
+{
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0xb8, 0, false));
+	if (r1)
+	{
+	r1->u8 = 0;
+	r1->pVtable = MovementMessagePlayIdle_vftable;
+	MovementCorrection_ctor_void(&r1->k10);
+	BSFixedString_ctor_void(&r1->ka0);
+	r1->ua8 = 0;
+	return r1;
+	}
+	return r1;
+}
+}   // namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create
+
+// @f4 0x1425384e0
+#pragma push_macro("MovementMessage_DESTRUCTOR_DECLARED")
+namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy {
+// src: BSTDerivedCreator RTTI identifies the product's base interface.
+
+#ifndef MovementMessage_DESTRUCTOR_DECLARED
+#define MovementMessage_DESTRUCTOR_DECLARED
+class MovementMessage {
+public:
+    virtual ~MovementMessage();
+};
+#endif
+
+void BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy(void*, MovementMessage* product)
+{
+    delete product;
+}
+}   // namespace ns_BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Destroy
+#pragma pop_macro("MovementMessage_DESTRUCTOR_DECLARED")
+
+// @f4 0x142b3c6b0
+namespace ns_init_autoRegisterMovementMessagePlayIdle {
+// Registration record for one movement message type.
+struct MessageRegistration
+{
+    uint64_t data;
+};
+
+extern uint32_t icrc_MovementMessagePlayIdle;
+extern MessageRegistration autoRegisterMovementMessagePlayIdle;
+
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* crc, const char* text, uint32_t length, uint32_t flags);
+void AutoRegisterPathing_ctor_MovementMessagePlayIdle(MessageRegistration* registration, uint32_t typeId);
+int atexit_atonexit(void (*function)());
+void atexit_autoRegisterMovementMessagePlayIdle();
+
+// Static initialiser: hashes the message name once, registers the message type and schedules its teardown.
+void init_autoRegisterMovementMessagePlayIdle()
+{
+    if (!icrc_MovementMessagePlayIdle)
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_MovementMessagePlayIdle, "MovementMessagePlayIdle", 0, 0);
+    AutoRegisterPathing_ctor_MovementMessagePlayIdle(&autoRegisterMovementMessagePlayIdle, icrc_MovementMessagePlayIdle);
+    atexit_atonexit(atexit_autoRegisterMovementMessagePlayIdle);
+}
+}   // namespace ns_init_autoRegisterMovementMessagePlayIdle
+
+// @f4 0x142c031e0
+namespace ns_atexit_autoRegisterMovementMessagePlayIdle {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_MovementMessage_vftable;
+extern void* autoRegisterMovementMessagePlayIdle;
+
+void atexit_autoRegisterMovementMessagePlayIdle()
+{
+    autoRegisterMovementMessagePlayIdle = &IBSTCreator_MovementMessage_vftable;
+}
+}   // namespace ns_atexit_autoRegisterMovementMessagePlayIdle

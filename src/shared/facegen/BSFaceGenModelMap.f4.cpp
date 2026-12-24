@@ -1,0 +1,1129 @@
+// Functions of shared/facegen/BSFaceGenModelMap in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "NiRefObject.h"
+#include "BSFixedString.h"
+#include <intrin.h>
+#include <string.h>
+
+// @f4 0x1406800f0
+namespace ns_BSFaceGenModelMap_GetAt_char_NiPointer_BSFaceGenModel {
+// BSFaceGenModelMap::GetAt (0x1406800f0): finds a cached face model by name and marks it used.
+
+// A key string built for the lookup through the engine's BSFixedString constructor and destructor.
+class KeyString : public BSFixedString
+{
+public:
+    KeyString() {}
+    ~KeyString() { BSFixedString_dtor(); }
+
+    KeyString* BSFixedString_ctor_char(const char* apString);   // BSFixedString::BSFixedString(const char*), returns this
+    void BSFixedString_dtor();                       // BSFixedString::~BSFixedString()
+};
+
+inline bool operator==(const BSFixedString& arLhs, const BSFixedString& arRhs) { return arLhs.pData == arRhs.pData; }
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
+}
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    volatile unsigned int uiWriterThread;
+    volatile unsigned int uiLockValue;
+};
+
+class BSAutoReadLock
+{
+public:
+    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (pLock)
+            pLock->UnlockRead();
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(const NiPointer& rhs)
+    {
+        T* pOld = m_pObject;
+        if (pOld != rhs.m_pObject)
+        {
+            T* pNew = rhs.m_pObject;
+            if (pNew)
+                pNew->IncRefCount();
+            m_pObject = pNew;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+
+class BSFaceGenModel : public NiRefObject
+{
+};
+
+template <class Key, class Value>
+struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Key, class Value>
+class BSTScatterTable
+{
+public:
+    typedef BSTScatterTableEntry<Key, Value> entry_type;
+
+    __forceinline entry_type* FindImpl(const Key& kKey, unsigned int uiHash) const
+    {
+        entry_type* pFound = 0;
+        if (pEntries)
+        {
+            entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->kKey == kKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                    if (!pEntry)
+                        break;
+                } while (pEntry != pSentinel);
+            }
+        }
+        return pFound;
+    }
+
+    __forceinline bool GetValue(const Key& kKey, Value& rValue) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey.pData, 0);
+        entry_type* pEntry = FindImpl(kKey, uiHash);
+        bool bFound = pEntry ? true : false;
+        if (bFound)
+            rValue = pEntry->kValue;
+        return bFound;
+    }
+
+    unsigned int uiPad00;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiGood;
+    entry_type* pSentinel;
+    unsigned __int64 uiAllocatorPad;
+    entry_type* pEntries;
+};
+
+extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
+
+class BSFaceGenModelMap
+{
+public:
+    // a map entry: the model, and when it was last handed out
+    class Entry : public NiRefObject
+    {
+    public:
+        NiPointer<BSFaceGenModel> spModel;          // 10
+        volatile __int64 iLastAccessTime;           // 18
+
+        void Touch() { _InterlockedCompareExchange64(&iLastAccessTime, GetTickCount64(), iLastAccessTime); }
+    };
+
+    virtual ~BSFaceGenModelMap();
+
+    bool GetAt(const char* apcKey, NiPointer<BSFaceGenModel>& aspModel);
+    __forceinline bool GetEntry(const BSFixedString& kName, NiPointer<Entry>& rspEntry) const
+    {
+        BSAutoReadLock kLocker(&Lock);
+        return Map.GetValue(kName, rspEntry);
+    }
+
+    BSTScatterTable<BSFixedString, NiPointer<Entry> > Map;      // 08
+    mutable BSReadWriteLock Lock;                               // 30
+    bool bHasFaceGenData;                                       // 38
+};
+
+// src: PC_PDB_2019 0x1406800f0
+bool BSFaceGenModelMap::GetAt(const char* apcKey, NiPointer<BSFaceGenModel>& aspModel)
+{
+    bool bResult = false;
+    if (apcKey && *apcKey)
+    {
+        NiPointer<Entry> spEntry;
+        bool bFound;
+        {
+            KeyString kKey;
+            bFound = GetEntry(*kKey.BSFixedString_ctor_char(apcKey), spEntry);
+        }
+        if (bFound)
+        {
+            spEntry->Touch();
+            aspModel = spEntry->spModel;
+            bHasFaceGenData = true;
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+}   // namespace ns_BSFaceGenModelMap_GetAt_char_NiPointer_BSFaceGenModel
+
+// @f4 0x140680260
+namespace ns_BSFaceGenModelMap_GetAt_BSFaceGenModelMap {
+class BSFixedString
+{
+public:
+    BSFixedString(const char* apString);
+    ~BSFixedString();
+    bool operator==(const BSFixedString& rhs) const { return pString == rhs.pString; }
+
+    const char* pString;
+};
+
+namespace BSCRC32
+{
+    void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
+}
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    volatile unsigned int uiWriterThread;
+    volatile unsigned int uiLockValue;
+};
+
+class BSAutoReadLock
+{
+public:
+    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (pLock)
+            pLock->UnlockRead();
+    }
+
+    BSReadWriteLock* pLock;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(const NiPointer& rhs)
+    {
+        T* pOld = m_pObject;
+        if (pOld != rhs.m_pObject)
+        {
+            T* pNew = rhs.m_pObject;
+            if (pNew)
+                pNew->IncRefCount();
+            m_pObject = pNew;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    const BSTSmartPointer& operator=(const BSTSmartPointer& rhs);
+
+    T* pObject;
+};
+
+class BSFaceGenModelMeshData;
+
+class BSFaceGenModel : public NiRefObject
+{
+public:
+    BSTSmartPointer<BSFaceGenModelMeshData> spMeshData;
+};
+
+template <class Key, class Value>
+struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+
+template <class Key, class Value>
+class BSTScatterTable
+{
+public:
+    typedef BSTScatterTableEntry<Key, Value> entry_type;
+
+    __forceinline entry_type* FindImpl(const Key& kKey, unsigned int uiHash) const
+    {
+        entry_type* pFound = 0;
+        if (pEntries)
+        {
+            entry_type* pEntry = &pEntries[uiHash & (uiCapacity - 1)];
+            if (pEntry && pEntry->pNext)
+            {
+                do
+                {
+                    if (pEntry->kKey == kKey)
+                    {
+                        pFound = pEntry;
+                        break;
+                    }
+                    pEntry = pEntry->pNext;
+                    if (!pEntry)
+                        break;
+                } while (pEntry != pSentinel);
+            }
+        }
+        return pFound;
+    }
+
+    __forceinline bool GetValue(const Key& kKey, Value& rValue) const
+    {
+        unsigned int uiHash;
+        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey.pString, 0);
+        entry_type* pEntry = FindImpl(kKey, uiHash);
+        bool bFound = pEntry ? true : false;
+        if (bFound)
+            rValue = pEntry->kValue;
+        return bFound;
+    }
+
+    unsigned int uiPad00;
+    unsigned int uiCapacity;
+    unsigned int uiFree;
+    unsigned int uiGood;
+    entry_type* pSentinel;
+    unsigned __int64 uiAllocatorPad;
+    entry_type* pEntries;
+};
+
+class BSFaceGenModelMap
+{
+public:
+    // a map entry: the model, kept alive while it is handed out
+    class Entry : public NiRefObject
+    {
+    public:
+        NiPointer<BSFaceGenModel> spModel;
+    };
+
+    virtual ~BSFaceGenModelMap();
+
+    bool GetAt(const char* apName, NiPointer<BSFaceGenModel>& rspModel, BSTSmartPointer<BSFaceGenModelMeshData>& rspMeshData) const;
+    __forceinline bool GetEntry(const BSFixedString& kName, NiPointer<Entry>& rspEntry) const
+    {
+        BSAutoReadLock kLocker(&kLock);
+        return kMap.GetValue(kName, rspEntry);
+    }
+
+    BSTScatterTable<BSFixedString, NiPointer<Entry> > kMap;
+    mutable BSReadWriteLock kLock;
+};
+
+// src: PC_PDB_2019 0x140680260
+bool BSFaceGenModelMap::GetAt(const char* apName, NiPointer<BSFaceGenModel>& rspModel, BSTSmartPointer<BSFaceGenModelMeshData>& rspMeshData) const
+{
+    bool bResult = false;
+    if (apName && *apName)
+    {
+        NiPointer<Entry> spEntry;
+        bool bFound = GetEntry(BSFixedString(apName), spEntry);
+        if (bFound)
+        {
+            rspModel = spEntry->spModel;
+            rspMeshData = rspModel->spMeshData;
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+}   // namespace ns_BSFaceGenModelMap_GetAt_BSFaceGenModelMap
+
+// @f4 0x1406803d0
+namespace ns_BSFaceGenModelMap_RemoveAllUnusedModels {
+class BSReadWriteLock {
+  unsigned writerThread;
+  volatile unsigned lockCount;
+
+public:
+  void UnlockWrite();
+};
+extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
+class BSWriteLockGuard {
+  BSReadWriteLock *lock;
+
+public:
+  BSWriteLockGuard(BSReadWriteLock &l) : lock(&l) { BSReadWriteLock_LockForWrite(lock); }
+  ~BSWriteLockGuard() {
+    if (lock)
+      lock->UnlockWrite();
+  }
+};
+
+class BSFixedString {
+public:
+  const char *data;
+  ~BSFixedString();
+};
+extern BSFixedString &BSFixedString_operator_assign_BSFixedString(BSFixedString *self,
+                                    const BSFixedString &aRhs);
+extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &aiCRC, unsigned __int64 auiData,
+                          unsigned aInitialValue);
+
+class NiRefObject {
+public:
+  virtual ~NiRefObject();
+  virtual void DeleteThis();
+  long references;
+  void AddRef() { _InterlockedIncrement(&references); }
+  void Release() {
+    unsigned count = _InterlockedDecrement(&references);
+    if (!count)
+      DeleteThis();
+  }
+};
+template <class T> class NiPointer {
+  T *ptr;
+
+public:
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    T *old = ptr;
+    if (old)
+      old->Release();
+  }
+  T *get() const { return ptr; }
+  void set(T *next) {
+    if (ptr != next) {
+      T *old = ptr;
+      ptr = next;
+      if (next)
+        next->AddRef();
+      if (old)
+        old->Release();
+    }
+  }
+  NiPointer &operator=(const NiPointer &other) {
+    T *old = ptr;
+    T *next = other.ptr;
+    if (old != next) {
+      if (next)
+        next->AddRef();
+      ptr = next;
+      if (old)
+        old->Release();
+    }
+    return *this;
+  }
+};
+struct BSTDefaultScatterTable;
+template <class K, class V, class Policy> class BSTHashMap {
+public:
+  struct Entry {
+    K key;
+    V value;
+    Entry *next;
+    // A null link marks the bucket free before its reference is released.
+    void clear() {
+      auto *old = value.get();
+      next = 0;
+      if (old)
+        value.~V();
+      key.~K();
+    }
+  };
+  unsigned __int64 allocator;
+  unsigned bucketState, capacity, freeCount, lastFree;
+  Entry *sentinel;
+  void *allocation;
+  Entry *entries;
+
+  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->next == 0; }
+  struct Iterator {
+    Entry *current, *limit;
+    ~Iterator() {}
+    bool operator!=(const Iterator &other) const {
+      return current != other.current;
+    }
+    void skip() {
+      while (isEmpty(current, limit))
+        ++current;
+    }
+  };
+  Iterator end() const {
+    Entry *last = entries ? entries + capacity : 0;
+    Iterator it = {last, last};
+    return it;
+  }
+  Iterator begin() const {
+    Iterator it = {0, 0};
+    if (entries) {
+      it.current = entries;
+      it.limit = entries + capacity;
+      it.skip();
+    }
+    return it;
+  }
+};
+
+class BSFaceGenModelMap {
+  class Entry : public NiRefObject {
+  public:
+    NiRefObject *model;
+  };
+  typedef BSTHashMap<BSFixedString, NiPointer<Entry>, BSTDefaultScatterTable>
+      ModelTable;
+  ModelTable Map;
+  BSReadWriteLock Lock;
+  bool bHasFaceGenData;
+
+public:
+  void RemoveAllUnusedModels();
+};
+
+// src: PC_PDB_2019 0x1406803d0
+void BSFaceGenModelMap::RemoveAllUnusedModels() {
+  NiPointer<Entry> model;
+  BSWriteLockGuard guard(Lock);
+  ModelTable::Iterator first = Map.begin();
+  ModelTable::Iterator iter = {first.current, first.limit};
+  while (iter != Map.end()) {
+    if (iter.current)
+      model.set(iter.current->value.get());
+    if (model.get()->model->references == 1) {
+      typedef ModelTable::Entry Bucket;
+      Bucket *const &slot = iter.current;
+      Bucket *next = slot;
+      if (slot) {
+        Bucket *vacated = slot->next;
+        if (vacated) {
+          if (vacated == Map.sentinel) {
+            unsigned hash;
+            BSCRC32_GenerateCRC_u_int_u_int64_u_int(
+                hash, reinterpret_cast<unsigned __int64>(slot->key.data), 0);
+            Bucket *previous = Map.entries + (hash & (Map.capacity - 1));
+            if (previous != slot) {
+              while (previous->next != slot)
+                previous = previous->next;
+              previous->next = Map.sentinel;
+            }
+            vacated = slot;
+            ++next;
+          } else {
+            BSFixedString_operator_assign_BSFixedString(&slot->key, vacated->key);
+            slot->value = vacated->value;
+            slot->next = vacated->next;
+            if (vacated < slot)
+              ++next;
+          }
+          vacated->clear();
+          ++Map.freeCount;
+        }
+        while (ModelTable::isEmpty(next, iter.limit))
+          ++next;
+      }
+      iter.current = next;
+    } else {
+      do {
+        ++iter.current;
+      } while (ModelTable::isEmpty(iter.current, iter.limit));
+    }
+  }
+}
+}   // namespace ns_BSFaceGenModelMap_RemoveAllUnusedModels
+
+// @f4 0x1406806a0
+namespace ns_BSFaceGenModelMap_UnloadAllMeshData {
+class BSReadWriteLock {
+  unsigned writerThread;
+  volatile unsigned lockCount;
+
+public:
+  void UnlockWrite();
+};
+extern void BSReadWriteLock_LockForWrite(BSReadWriteLock *);
+class BSWriteLockGuard {
+  BSReadWriteLock *lock;
+
+public:
+  BSWriteLockGuard(BSReadWriteLock &l) : lock(&l) { BSReadWriteLock_LockForWrite(lock); }
+  ~BSWriteLockGuard() {
+    if (lock)
+      lock->UnlockWrite();
+  }
+};
+
+class BSFixedString {
+public:
+  const char *data;
+  ~BSFixedString();
+};
+extern BSFixedString &BSFixedString_operator_assign_BSFixedString(BSFixedString *self,
+                                    const BSFixedString &aRhs);
+extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(unsigned &aiCRC, unsigned __int64 auiData,
+                          unsigned aInitialValue);
+
+class NiRefObject {
+public:
+  virtual ~NiRefObject();
+  virtual void DeleteThis();
+  long references;
+  void AddRef() { _InterlockedIncrement(&references); }
+  void Release() {
+    unsigned count = _InterlockedDecrement(&references);
+    if (!count)
+      DeleteThis();
+  }
+};
+template <class T> class NiPointer {
+  T *ptr;
+
+public:
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    T *old = ptr;
+    if (old)
+      old->Release();
+  }
+  T *get() const { return ptr; }
+  void set(T *next) {
+    if (ptr != next) {
+      T *old = ptr;
+      ptr = next;
+      if (next)
+        next->AddRef();
+      if (old)
+        old->Release();
+    }
+  }
+  NiPointer &operator=(const NiPointer &other) {
+    T *old = ptr;
+    T *next = other.ptr;
+    if (old != next) {
+      if (next)
+        next->AddRef();
+      ptr = next;
+      if (old)
+        old->Release();
+    }
+    return *this;
+  }
+};
+struct BSTDefaultScatterTable;
+template <class K, class V, class Policy> class BSTHashMap {
+public:
+  struct Entry {
+    K key;
+    V value;
+    Entry *next;
+    // A null link marks the bucket free before its reference is released.
+    void clear() {
+      auto *old = value.get();
+      next = 0;
+      if (old)
+        value.~V();
+      key.~K();
+    }
+  };
+  unsigned __int64 allocator;
+  unsigned bucketState, capacity, freeCount, lastFree;
+  Entry *sentinel;
+  void *allocation;
+  Entry *entries;
+
+  static bool isEmpty(Entry *e, Entry *end) { return e < end && e->next == 0; }
+  struct Iterator {
+    Entry *current, *limit;
+    ~Iterator() {}
+    bool operator!=(const Iterator &other) const {
+      return current != other.current;
+    }
+    void skip() {
+      while (isEmpty(current, limit))
+        ++current;
+    }
+  };
+  Iterator end() const {
+    Entry *last = entries ? entries + capacity : 0;
+    Iterator it = {last, last};
+    return it;
+  }
+  Iterator begin() const {
+    Iterator it = {0, 0};
+    if (entries) {
+      it.current = entries;
+      it.limit = entries + capacity;
+      it.skip();
+    }
+    return it;
+  }
+};
+
+class BSFaceGenModel : public NiRefObject {
+public:
+};
+extern void BSFaceGenModel_UnloadMeshData(BSFaceGenModel *self);
+
+class BSFaceGenModelMap {
+  class Entry : public NiRefObject {
+  public:
+    BSFaceGenModel *model;
+  };
+  typedef BSTHashMap<BSFixedString, NiPointer<Entry>, BSTDefaultScatterTable>
+      ModelTable;
+  ModelTable Map;
+  BSReadWriteLock Lock;
+  bool bHasFaceGenData;
+
+public:
+  void UnloadAllMeshData();
+};
+
+// src: PC_PDB_2019 0x1406806a0
+void BSFaceGenModelMap::UnloadAllMeshData() {
+  NiPointer<Entry> model;
+  BSWriteLockGuard guard(Lock);
+  ModelTable::Iterator first = Map.begin();
+  ModelTable::Iterator iter = {first.current, first.limit};
+  while (iter != Map.end()) {
+    if (iter.current)
+      model.set(iter.current->value.get());
+    if (model.get() && model.get()->model && (unsigned)model.get()->model->references > 1) {
+      BSFaceGenModel_UnloadMeshData(model.get()->model);
+      do {
+        ++iter.current;
+      } while (ModelTable::isEmpty(iter.current, iter.limit));
+    } else {
+      typedef ModelTable::Entry Bucket;
+      Bucket *const &slot = iter.current;
+      Bucket *next = slot;
+      if (slot) {
+        Bucket *vacated = slot->next;
+        if (vacated) {
+          if (vacated == Map.sentinel) {
+            unsigned hash;
+            BSCRC32_GenerateCRC_u_int_u_int64_u_int(
+                hash, reinterpret_cast<unsigned __int64>(slot->key.data), 0);
+            Bucket *previous = Map.entries + (hash & (Map.capacity - 1));
+            if (previous != slot) {
+              while (previous->next != slot)
+                previous = previous->next;
+              previous->next = Map.sentinel;
+            }
+            vacated = slot;
+            ++next;
+          } else {
+            BSFixedString_operator_assign_BSFixedString(&slot->key, vacated->key);
+            slot->value = vacated->value;
+            slot->next = vacated->next;
+            if (vacated < slot)
+              ++next;
+          }
+          vacated->clear();
+          ++Map.freeCount;
+        }
+        while (ModelTable::isEmpty(next, iter.limit))
+          ++next;
+      }
+      iter.current = next;
+    }
+  }
+}
+}   // namespace ns_BSFaceGenModelMap_UnloadAllMeshData
+
+// @f4 0x140680920
+namespace ns_BSFaceGenModelMap_GetAt_BSFixedString_NiPointer_BSFaceGenModelMap_Entry {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct BSReadWriteLock
+{
+    void BSReadWriteLock_LockForRead() throw();     // LockForWrite
+    void BSReadWriteLock_UnlockRead() throw();     // UnlockWrite
+
+    uint32_t writerThread;
+    volatile uint32_t lockCount;
+};
+
+struct BSAutoWriteLock
+{
+    explicit BSAutoWriteLock(BSReadWriteLock* lock) throw() : lock(lock) { lock->BSReadWriteLock_LockForRead(); }
+    ~BSAutoWriteLock() throw()
+    {
+        if (lock)
+            lock->BSReadWriteLock_UnlockRead();
+    }
+
+    BSReadWriteLock* lock;
+};
+
+struct HashEntry;
+struct RefPtr;
+
+struct HashTable
+{
+    // size 0x28 (lock follows in Owner)
+    bool Get(HashEntry* entries, uint32_t hash, const uint64_t* key, RefPtr& out);
+
+    char pad00[0x20];
+    HashEntry* entries;             // 0x20
+};
+
+struct Owner_140680920
+{
+    bool BSFaceGenModelMap_GetAt(const uint64_t* key, RefPtr& out);
+
+    char pad00[8];
+    HashTable table;                // 0x08
+    BSReadWriteLock lock; // 0x30
+};
+
+bool Owner_140680920::BSFaceGenModelMap_GetAt(const uint64_t* key, RefPtr& out)
+{
+    BSAutoWriteLock guard(&lock);
+    HashTable* t = &table;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    return t->Get(t->entries, hash, key, out);
+}
+}   // namespace ns_BSFaceGenModelMap_GetAt_BSFixedString_NiPointer_BSFaceGenModelMap_Entry
+
+// @f4 0x1406809b0
+namespace ns_BSFaceGenModelMap_SetAt_BSFixedString_NiPointer_BSFaceGenModelMap_Entry {
+void BSReadWriteLock_LockForWrite(void* lock);
+void BSReadWriteLock_UnlockWrite(void* lock);
+bool BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BSFaceGenModelMap_Entry(void* object, void* key, void* value);
+
+struct ScopedWriteLock {
+    ScopedWriteLock(void* lock) : held(lock)
+    {
+        BSReadWriteLock_LockForWrite(lock);
+    }
+
+    ~ScopedWriteLock()
+    {
+        if (held != 0)
+            BSReadWriteLock_UnlockWrite(held);
+    }
+
+    void* held;
+};
+
+struct Owner {
+    uint8_t unk00[0x8];
+    uint8_t table[0x28];
+    uint8_t lock[0x8];
+};
+
+bool BSFaceGenModelMap_SetAt(Owner* owner, void* key, void* value)
+{
+    ScopedWriteLock scope(owner->lock);
+    return BSTScatterTableBase_SetAtImpl_BSFixedString_NiPointer_BSFaceGenModelMap_Entry(owner->table, key, value);
+}
+}   // namespace ns_BSFaceGenModelMap_SetAt_BSFixedString_NiPointer_BSFaceGenModelMap_Entry
+
+// @f4 0x140680c10
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFaceGenModelMap {
+extern void BSFixedString_dtor(void* str);
+
+struct FixedStr {
+    uint64_t data;
+    __forceinline ~FixedStr() {
+        BSFixedString_dtor(this);
+    }
+};
+struct RefObj {
+    virtual ~RefObj();
+    virtual void DeleteThis();
+    volatile long refCount;
+};
+
+struct NiPtr {
+    RefObj* ptr;
+
+    __forceinline ~NiPtr() {
+        RefObj* p = ptr;
+        if (p) {
+            long c = _InterlockedExchangeAdd(&p->refCount, -1) - 1;
+            if (c == 0) {
+                p->DeleteThis();
+            }
+        }
+    }
+
+};
+
+struct ScatterEntry {
+    FixedStr key;
+    NiPtr value;
+    ScatterEntry* next;
+
+    __forceinline ~ScatterEntry() {
+        next = 0;
+    }
+};
+
+struct AlwaysMatch {};
+
+struct ScatterTable {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry* sentinel;
+
+    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, AlwaysMatch* pred);
+};
+
+// src: PC_PDB_2019 0x140680c10
+bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const FixedStr* key, AlwaysMatch* pred) {
+    bool removed = false;
+    if (entries) {
+        ScatterEntry* cur = &entries[hash & (capacity - 1)];
+        if (cur->next) {
+            ScatterEntry* prev = 0;
+            do {
+                if (cur->key.data == key->data) {
+                    ScatterEntry* next = cur->next;
+                    removed = true;
+                    if (next == sentinel) {
+                        if (prev) {
+                            prev->next = sentinel;
+                        }
+                        cur->~ScatterEntry();
+                    } else {
+                        cur->~ScatterEntry();
+                        memcpy_s(cur, sizeof(ScatterEntry), next, sizeof(ScatterEntry));
+                        next->next = 0;
+                    }
+                    ++freeCount;
+                } else {
+                    prev = cur;
+                    cur = cur->next;
+                }
+            } while (!removed && cur != sentinel);
+        }
+    }
+    return removed;
+}
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFaceGenModelMap
+
+// @f4 0x140680de0
+namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_NiPointer_BSFaceGenModelMap_Entry_bool {
+// The engine heap.  src: PC_PDB_2019
+class MemoryManager {
+public:
+    // src: PC_PDB_2019 0x1400048a0
+    static MemoryManager& Instance();
+
+    // src: PC_PDB_2019 0x141b0f2e0
+    void Deallocate(void* block, bool aligned);
+
+protected:
+    // src: PC_PDB_2019 0x141b0f450
+    static void UpdateInitState(char* manager, uint32_t* state);
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& MemoryManager::Instance()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+// src: PC_PDB_2019
+class BSFixedString {
+public:
+    // src: PC_PDB_2019 0x141b41e60
+    ~BSFixedString();
+
+    const char* data;
+};
+
+// src: PC_PDB_2019
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        if (newRefCount == 0) {
+            DeleteThis();
+        }
+    }
+
+    long refCount;
+};
+
+// src: PC_PDB_2019
+template <class T>
+class NiPointer {
+public:
+    ~NiPointer()
+    {
+        T* held = object;
+        if (held) {
+            held->DecRefCount();
+        }
+    }
+
+    T* object;
+};
+
+namespace BSFaceGenModelMap {
+// src: PC_PDB_2019
+class Entry : public NiRefObject {
+};
+}
+
+// src: PC_PDB_2019
+struct BSTScatterTableDefaultKVStorage {
+};
+
+// src: PC_PDB_2019
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy {
+};
+
+// src: PC_PDB_2019
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry {
+    Key key;
+    Value value;
+    BSTScatterTableEntry* next;
+};
+
+// src: PC_PDB_2019
+template <class Entry>
+struct BSTScatterTableHeapAllocator {
+    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+
+    uint64_t unk00;
+};
+
+// src: PC_PDB_2019
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, uint32_t ChunkSize>
+struct BSTScatterTableTraits {
+    typedef Key key_type;
+    typedef Value mapped_type;
+    typedef BSTScatterTableEntry<Key, Value, Storage> entry_type;
+    typedef Allocator allocator_type;
+};
+
+// src: PC_PDB_2019
+template <class Traits>
+class BSTScatterTableBase {
+public:
+    typedef typename Traits::key_type key_type;
+    typedef typename Traits::mapped_type mapped_type;
+    typedef typename Traits::entry_type entry_type;
+
+private:
+    template <class Functor>
+    void KillTable(Functor& functor, bool freeEntries);
+
+    uint32_t unk00;
+    uint32_t capacity;
+    uint32_t free;
+    uint32_t lastFree;
+    entry_type* sentinel;
+    typename Traits::allocator_type allocator;
+    entry_type* entries;
+};
+
+// Hands every used entry to the functor, destroys it and optionally frees the entry block.
+// src: PC_PDB_2019 0x140680de0
+template <class Traits>
+template <class Functor>
+void BSTScatterTableBase<Traits>::KillTable(Functor& functor, bool freeEntries)
+{
+    if (entries) {
+        entry_type* entry = entries;
+        uint32_t count = capacity;
+        while (count) {
+            --count;
+            if (entry->next) {
+                functor(entry->key, entry->value);
+                entry->next = 0;
+                entry->~entry_type();
+            }
+            ++entry;
+        }
+        if (freeEntries) {
+            allocator.Deallocate(entries);
+            capacity = 0;
+            entries = 0;
+        }
+    } else {
+        capacity = 0;
+    }
+    free = capacity;
+    lastFree = capacity;
+}
+
+typedef BSTScatterTableEntry<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, BSTScatterTableDefaultKVStorage> TableEntry;
+typedef BSTScatterTableTraits<BSFixedString, NiPointer<BSFaceGenModelMap::Entry>, BSTScatterTableDefaultKVStorage,
+    BSTScatterTableDefaultHashPolicy<BSFixedString>, BSTScatterTableHeapAllocator<TableEntry>, 8> TableTraits;
+
+template void BSTScatterTableBase<TableTraits>::KillTable(
+    void (&functor)(BSFixedString const&, NiPointer<BSFaceGenModelMap::Entry> const&), bool freeEntries);
+}   // namespace ns_BSTScatterTableBase_KillTable_void_BSFixedString_NiPointer_BSFaceGenModelMap_Entry_bool

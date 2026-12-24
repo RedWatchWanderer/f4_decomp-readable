@@ -1,0 +1,1248 @@
+// Functions of bsgraphics/win32/directxtex/DirectXTexImage in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+
+// @f4 0x141d3f000
+namespace ns_DirectX_ScratchImage_Initialize1D {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize1D in
+// DirectXTexImage.cpp: sets up a scratch 1D texture (array) image.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+HRESULT DirectX_ScratchImage_Initialize2D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels); // ScratchImage::Initialize2D
+
+static inline bool IsValid(DXGI_FORMAT fmt)
+{
+    return (static_cast<size_t>(fmt) >= 1 && static_cast<size_t>(fmt) <= 99);
+}
+
+HRESULT DirectX_ScratchImage_Initialize1D(ScratchImage* self, DXGI_FORMAT fmt, size_t length, size_t arraySize, size_t mipLevels)
+{
+    if (!IsValid(fmt) || !length || !arraySize)
+        return 0x80070057; // E_INVALIDARG
+
+    // 1D is a special case of the 2D case
+    HRESULT hr = DirectX_ScratchImage_Initialize2D(self, fmt, length, 1, arraySize, mipLevels);
+    if (hr < 0)
+        return hr;
+
+    self->metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
+
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_Initialize1D
+
+// @f4 0x141d3f060
+namespace ns_DirectX_ScratchImage_Initialize2D {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize2D in
+// DirectXTexImage.cpp: sets up a scratch 2D texture (array) image.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+void DirectX_ScratchImage_Release(ScratchImage* images); // ScratchImage::Release
+bool DirectX_CalculateMipLevels(size_t width, size_t height, size_t& mipLevels);               // _CalculateMipLevels
+void DirectX_DetermineImageArray(const TexMetadata& metadata, uint32_t cpFlags, size_t& nImages, size_t& pixelSize); // _DetermineImageArray
+bool DirectX_SetupImageArray(uint8_t* pMemory, size_t pixelSize, const TexMetadata& metadata, uint32_t cpFlags, Image* images, size_t nImages); // _SetupImageArray
+void* ourMemalign_u_int_u_int64(size_t alignment, size_t size); // aligned allocation
+
+static inline bool IsValid(DXGI_FORMAT fmt)
+{
+    return (static_cast<size_t>(fmt) >= 1 && static_cast<size_t>(fmt) <= 99);
+}
+
+HRESULT DirectX_ScratchImage_Initialize2D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels)
+{
+    if (!IsValid(fmt) || !width || !height || !arraySize)
+        return 0x80070057; // E_INVALIDARG
+
+    if (!DirectX_CalculateMipLevels(width, height, mipLevels))
+        return 0x80070057;
+
+    DirectX_ScratchImage_Release(self);
+
+    self->metadata.width = width;
+    self->metadata.height = height;
+    self->metadata.depth = 1;
+    self->metadata.arraySize = arraySize;
+    self->metadata.mipLevels = mipLevels;
+    self->metadata.miscFlags = 0;
+    self->metadata.format = fmt;
+    self->metadata.dimension = 3; // TEX_DIMENSION_TEXTURE2D
+
+    size_t pixelSizeOut, nimagesOut;
+    DirectX_DetermineImageArray(self->metadata, 0, nimagesOut, pixelSizeOut);
+    size_t nimages = nimagesOut;
+
+    self->image = new Image[nimages];
+    if (!self->image)
+        return 0x8007000e; // E_OUTOFMEMORY
+
+    self->nimages = nimages;
+    memset(self->image, 0, sizeof(Image) * nimages);
+    size_t pixelSize = pixelSizeOut;
+
+    self->memory = reinterpret_cast<uint8_t*>(ourMemalign_u_int_u_int64(16, pixelSize));
+    if (!self->memory)
+    {
+        DirectX_ScratchImage_Release(self);
+        return 0x8007000e;
+    }
+    self->size = pixelSize;
+    if (!DirectX_SetupImageArray(self->memory, pixelSize, self->metadata, 0, self->image, nimages))
+    {
+        DirectX_ScratchImage_Release(self);
+        return 0x80004005; // E_FAIL
+    }
+
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_Initialize2D
+
+// @f4 0x141d3f1e0
+namespace ns_DirectX_ScratchImage_Initialize3D {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize3D in
+// DirectXTexImage.cpp: sets up a scratch volume texture image.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+void DirectX_ScratchImage_Release(ScratchImage* images); // ScratchImage::Release
+bool DirectX_CalculateMipLevels3D(size_t width, size_t height, size_t depth, size_t& mipLevels); // _CalculateMipLevels3D
+void DirectX_DetermineImageArray(const TexMetadata& metadata, uint32_t cpFlags, size_t& nImages, size_t& pixelSize); // _DetermineImageArray
+bool DirectX_SetupImageArray(uint8_t* pMemory, size_t pixelSize, const TexMetadata& metadata, uint32_t cpFlags, Image* images, size_t nImages); // _SetupImageArray
+void* ourMemalign_u_int_u_int64(size_t alignment, size_t size); // aligned allocation
+
+static inline bool IsValid(DXGI_FORMAT fmt)
+{
+    return (static_cast<size_t>(fmt) >= 1 && static_cast<size_t>(fmt) <= 99);
+}
+
+HRESULT DirectX_ScratchImage_Initialize3D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t depth, size_t mipLevels)
+{
+    if (!IsValid(fmt) || !width || !height || !depth)
+        return 0x80070057; // E_INVALIDARG
+
+    if (!DirectX_CalculateMipLevels3D(width, height, depth, mipLevels))
+        return 0x80070057;
+
+    DirectX_ScratchImage_Release(self);
+
+    self->metadata.width = width;
+    self->metadata.height = height;
+    self->metadata.depth = depth;
+    self->metadata.arraySize = 1;
+    self->metadata.mipLevels = mipLevels;
+    self->metadata.miscFlags = 0;
+    self->metadata.format = fmt;
+    self->metadata.dimension = 4; // TEX_DIMENSION_TEXTURE3D
+
+    size_t pixelSizeOut, nimagesOut;
+    DirectX_DetermineImageArray(self->metadata, 0, nimagesOut, pixelSizeOut);
+    size_t nimages = nimagesOut;
+
+    self->image = new Image[nimages];
+    if (!self->image)
+    {
+        DirectX_ScratchImage_Release(self);
+        return 0x8007000e; // E_OUTOFMEMORY
+    }
+
+    self->nimages = nimages;
+    memset(self->image, 0, sizeof(Image) * nimages);
+    size_t pixelSize = pixelSizeOut;
+
+    self->memory = reinterpret_cast<uint8_t*>(ourMemalign_u_int_u_int64(16, pixelSize));
+    if (!self->memory)
+    {
+        DirectX_ScratchImage_Release(self);
+        return 0x8007000e;
+    }
+    self->size = pixelSize;
+    if (!DirectX_SetupImageArray(self->memory, pixelSize, self->metadata, 0, self->image, nimages))
+    {
+        DirectX_ScratchImage_Release(self);
+        return 0x80004005; // E_FAIL
+    }
+
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_Initialize3D
+
+// @f4 0x141d3f360
+namespace ns_DirectX_ScratchImage_InitializeCube {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeCube in
+// DirectXTexImage.cpp: sets up a scratch cube map (array) image.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+HRESULT DirectX_ScratchImage_Initialize2D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels); // ScratchImage::Initialize2D
+
+static inline bool IsValid(DXGI_FORMAT fmt)
+{
+    return (static_cast<size_t>(fmt) >= 1 && static_cast<size_t>(fmt) <= 99);
+}
+
+HRESULT DirectX_ScratchImage_InitializeCube(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t nCubes, size_t mipLevels)
+{
+    if (!IsValid(fmt) || !width || !height || !nCubes)
+        return 0x80070057; // E_INVALIDARG
+
+    // A DirectX11 cubemap is just a 2D texture array that is a multiple of 6 for each cube
+    HRESULT hr = DirectX_ScratchImage_Initialize2D(self, fmt, width, height, nCubes * 6, mipLevels);
+    if (hr < 0)
+        return hr;
+
+    self->metadata.miscFlags |= 4; // TEX_MISC_TEXTURECUBE
+
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_InitializeCube
+
+// @f4 0x141d3f3d0
+namespace ns_DirectX_ScratchImage_InitializeFromImage {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeFromImage in
+// DirectXTexImage.cpp: makes a scratch image holding a copy of one image.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+HRESULT DirectX_ScratchImage_Initialize2D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels); // ScratchImage::Initialize2D
+
+static inline bool IsValid(DXGI_FORMAT fmt)
+{
+    return (static_cast<size_t>(fmt) >= 1 && static_cast<size_t>(fmt) <= 99);
+}
+
+void DirectX_CopyScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, uint32_t flags); // _CopyScanline
+
+// ScratchImage::Initialize1D
+static inline HRESULT Initialize1D(ScratchImage* self, DXGI_FORMAT fmt, size_t length, size_t arraySize, size_t mipLevels)
+{
+    if (!IsValid(fmt) || !length || !arraySize)
+        return 0x80070057; // E_INVALIDARG
+
+    // 1D is a special case of the 2D case
+    HRESULT hr = DirectX_ScratchImage_Initialize2D(self, fmt, length, 1, arraySize, mipLevels);
+    if (hr < 0)
+        return hr;
+
+    self->metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
+
+    return 0;
+}
+
+HRESULT DirectX_ScratchImage_InitializeFromImage(ScratchImage* self, const Image& srcImage, bool allow1D)
+{
+    HRESULT hr = (srcImage.height > 1 || !allow1D)
+                 ? DirectX_ScratchImage_Initialize2D(self, srcImage.format, srcImage.width, srcImage.height, 1, 1)
+                 : Initialize1D(self, srcImage.format, srcImage.width, 1, 1);
+
+    if (hr < 0)
+        return hr;
+
+    const uint8_t* sptr = reinterpret_cast<const uint8_t*>(srcImage.pixels);
+    if (!sptr)
+        return 0x80004003; // E_POINTER
+
+    uint8_t* dptr = reinterpret_cast<uint8_t*>(self->image[0].pixels);
+    if (!dptr)
+        return 0x80004003;
+
+    for (size_t y = 0; y < srcImage.height; ++y)
+    {
+        DirectX_CopyScanline(dptr, self->image[0].rowPitch, sptr, srcImage.rowPitch, srcImage.format, 0); // TEXP_SCANLINE_NONE
+        sptr += srcImage.rowPitch;
+        dptr += self->image[0].rowPitch;
+    }
+
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_InitializeFromImage
+
+// @f4 0x141d3f510
+namespace ns_DirectX_ScratchImage_InitializeArrayFromImages {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeArrayFromImages in
+// DirectXTexImage.cpp: makes a scratch texture array holding copies of several images.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+HRESULT DirectX_ScratchImage_Initialize2D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels); // ScratchImage::Initialize2D
+
+static inline bool IsValid(DXGI_FORMAT fmt)
+{
+    return (static_cast<size_t>(fmt) >= 1 && static_cast<size_t>(fmt) <= 99);
+}
+
+void DirectX_CopyScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, uint32_t flags); // _CopyScanline
+
+// ScratchImage::Initialize1D
+static inline HRESULT Initialize1D(ScratchImage* self, DXGI_FORMAT fmt, size_t length, size_t arraySize, size_t mipLevels)
+{
+    if (!IsValid(fmt) || !length || !arraySize)
+        return 0x80070057; // E_INVALIDARG
+
+    // 1D is a special case of the 2D case
+    HRESULT hr = DirectX_ScratchImage_Initialize2D(self, fmt, length, 1, arraySize, mipLevels);
+    if (hr < 0)
+        return hr;
+
+    self->metadata.dimension = 2; // TEX_DIMENSION_TEXTURE1D
+
+    return 0;
+}
+
+HRESULT DirectX_ScratchImage_InitializeArrayFromImages(ScratchImage* self, const Image* images, size_t nImages, bool allow1D)
+{
+    if (!images || !nImages)
+        return 0x80070057; // E_INVALIDARG
+
+    DXGI_FORMAT format = images[0].format;
+    size_t width = images[0].width;
+    size_t height = images[0].height;
+
+    for (size_t index = 0; index < nImages; ++index)
+    {
+        if (!images[index].pixels)
+            return 0x80004003; // E_POINTER
+
+        if (images[index].format != format || images[index].width != width || images[index].height != height)
+        {
+            // All images must be the same format, width, and height
+            return 0x80004005; // E_FAIL
+        }
+    }
+
+    HRESULT hr = (height > 1 || !allow1D)
+                 ? DirectX_ScratchImage_Initialize2D(self, format, width, height, nImages, 1)
+                 : Initialize1D(self, format, width, nImages, 1);
+
+    if (hr < 0)
+        return hr;
+
+    for (size_t index = 0; index < nImages; ++index)
+    {
+        const uint8_t* sptr = reinterpret_cast<const uint8_t*>(images[index].pixels);
+        if (!sptr)
+            return 0x80004003;
+
+        uint8_t* dptr = reinterpret_cast<uint8_t*>(self->image[index].pixels);
+        if (!dptr)
+            return 0x80004003;
+
+        for (size_t y = 0; y < height; ++y)
+        {
+            DirectX_CopyScanline(dptr, self->image[index].rowPitch, sptr, images[index].rowPitch, format, 0); // TEXP_SCANLINE_NONE
+            sptr += images[index].rowPitch;
+            dptr += self->image[index].rowPitch;
+        }
+    }
+
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_InitializeArrayFromImages
+
+// @f4 0x141d3f740
+namespace ns_DirectX_ScratchImage_InitializeCubeFromImages {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::InitializeCubeFromImages in
+// DirectXTexImage.cpp: makes a scratch cube map holding copies of 6*n images.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+HRESULT DirectX_ScratchImage_InitializeArrayFromImages(ScratchImage* self, const Image* images, size_t nImages, bool allow1D); // ScratchImage::InitializeArrayFromImages
+
+HRESULT DirectX_ScratchImage_InitializeCubeFromImages(ScratchImage* self, const Image* images, size_t nImages)
+{
+    if (!images || !nImages)
+        return 0x80070057; // E_INVALIDARG
+
+    // A DirectX11 cubemap is just a 2D texture array that is a multiple of 6 for each cube
+    if ((nImages % 6) != 0)
+        return 0x80070057;
+
+    HRESULT hr = DirectX_ScratchImage_InitializeArrayFromImages(self, images, nImages, false);
+    if (hr < 0)
+        return hr;
+
+    self->metadata.miscFlags |= 4; // TEX_MISC_TEXTURECUBE
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_InitializeCubeFromImages
+
+// @f4 0x141d3f7b0
+namespace ns_DirectX_ScratchImage_Initialize3DFromImages {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Initialize3DFromImages in
+// DirectXTexImage.cpp: makes a scratch volume texture holding copies of its depth slices.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+void* operator_new_array(size_t size);
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+
+    static void* operator new[](size_t size) { return operator_new_array(size); }
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+HRESULT DirectX_ScratchImage_Initialize2D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels); // ScratchImage::Initialize2D
+
+
+void DirectX_CopyScanline(void* pDestination, size_t outSize, const void* pSource, size_t inSize, DXGI_FORMAT format, uint32_t flags); // _CopyScanline
+
+HRESULT DirectX_ScratchImage_Initialize3D(ScratchImage* self, DXGI_FORMAT fmt, size_t width, size_t height, size_t depth, size_t mipLevels); // ScratchImage::Initialize3D
+
+HRESULT DirectX_ScratchImage_Initialize3DFromImages(ScratchImage* self, const Image* images, size_t depth)
+{
+    if (!images || !depth)
+        return 0x80070057; // E_INVALIDARG
+
+    DXGI_FORMAT format = images[0].format;
+    size_t width = images[0].width;
+    size_t height = images[0].height;
+
+    for (size_t slice = 0; slice < depth; ++slice)
+    {
+        if (!images[slice].pixels)
+            return 0x80004003; // E_POINTER
+
+        if (images[slice].format != format || images[slice].width != width || images[slice].height != height)
+        {
+            // All images must be the same format, width, and height
+            return 0x80004005; // E_FAIL
+        }
+    }
+
+    HRESULT hr = DirectX_ScratchImage_Initialize3D(self, format, width, height, depth, 1);
+
+    if (hr < 0)
+        return hr;
+
+    for (size_t slice = 0; slice < depth; ++slice)
+    {
+        const uint8_t* sptr = reinterpret_cast<const uint8_t*>(images[slice].pixels);
+        if (!sptr)
+            return 0x80004003;
+
+        uint8_t* dptr = reinterpret_cast<uint8_t*>(self->image[slice].pixels);
+        if (!dptr)
+            return 0x80004003;
+
+        for (size_t y = 0; y < height; ++y)
+        {
+            DirectX_CopyScanline(dptr, self->image[slice].rowPitch, sptr, images[slice].rowPitch, format, 0); // TEXP_SCANLINE_NONE
+            sptr += images[slice].rowPitch;
+            dptr += self->image[slice].rowPitch;
+        }
+    }
+
+    return 0;
+}
+}   // namespace ns_DirectX_ScratchImage_Initialize3DFromImages
+
+// @f4 0x141d3f990
+namespace ns_DirectX_ScratchImage_Release {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::Release in
+// DirectXTexImage.cpp: frees a scratch image.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+
+static inline void GameFree(void* memory, bool aligned)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(memory, aligned);
+}
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    uint32_t    dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+void DirectX_ScratchImage_Release(ScratchImage* self)
+{
+    self->nimages = 0;
+    self->size = 0;
+
+    if (self->image)
+    {
+        GameFree(self->image, false); // delete [] _image
+        self->image = 0;
+    }
+
+    if (self->memory)
+    {
+        GameFree(self->memory, true); // _aligned_free
+        self->memory = 0;
+    }
+
+    memset(&self->metadata, 0, sizeof(self->metadata));
+}
+}   // namespace ns_DirectX_ScratchImage_Release
+
+// @f4 0x141d3fa60
+namespace ns_DirectX_ScratchImage_GetImage {
+// src: DirectXTex (MIT License, Microsoft Corporation), ScratchImage::GetImage in
+// DirectXTexImage.cpp: finds one image by mip level, array item and depth slice.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+};
+
+enum TEX_DIMENSION
+{
+    TEX_DIMENSION_TEXTURE1D = 2,
+    TEX_DIMENSION_TEXTURE2D = 3,
+    TEX_DIMENSION_TEXTURE3D = 4
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    TEX_DIMENSION dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+const Image* DirectX_ScratchImage_GetImage(const ScratchImage* self, size_t mip, size_t item, size_t slice)
+{
+    if (mip >= self->metadata.mipLevels)
+        return 0;
+
+    size_t index = 0;
+
+    switch (self->metadata.dimension)
+    {
+    case TEX_DIMENSION_TEXTURE1D:
+    case TEX_DIMENSION_TEXTURE2D:
+        if (slice > 0)
+            return 0;
+
+        if (item >= self->metadata.arraySize)
+            return 0;
+
+        index = item * (self->metadata.mipLevels) + mip;
+        break;
+
+    case TEX_DIMENSION_TEXTURE3D:
+        if (item > 0)
+        {
+            // No support for arrays of volumes
+            return 0;
+        }
+        else
+        {
+            size_t d = self->metadata.depth;
+
+            for (size_t level = 0; level < mip; ++level)
+            {
+                index += d;
+                if (d > 1)
+                    d >>= 1;
+            }
+
+            if (slice >= d)
+                return 0;
+
+            index += slice;
+        }
+        break;
+
+    default:
+        return 0;
+    }
+
+    return &self->image[index];
+}
+}   // namespace ns_DirectX_ScratchImage_GetImage
+
+// @f4 0x141d3faf0
+namespace ns_DirectX_DetermineImageArray {
+// src: DirectXTex (MIT License, Microsoft Corporation), _DetermineImageArray in
+// DirectXTexImage.cpp: counts the images and pixel bytes a texture needs.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+};
+
+enum TEX_DIMENSION
+{
+    TEX_DIMENSION_TEXTURE1D = 2,
+    TEX_DIMENSION_TEXTURE2D = 3,
+    TEX_DIMENSION_TEXTURE3D = 4
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    TEX_DIMENSION dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch
+
+void DirectX_DetermineImageArray(const TexMetadata& metadata, uint32_t cpFlags, size_t& nImages, size_t& pixelSize)
+{
+    size_t totalPixelSize = 0;
+    size_t nimages = 0;
+
+    switch (metadata.dimension)
+    {
+    case TEX_DIMENSION_TEXTURE1D:
+    case TEX_DIMENSION_TEXTURE2D:
+        for (size_t item = 0; item < metadata.arraySize; ++item)
+        {
+            size_t w = metadata.width;
+            size_t h = metadata.height;
+
+            for (size_t level = 0; level < metadata.mipLevels; ++level)
+            {
+                size_t rowPitch, slicePitch;
+                DirectX_ComputePitch(metadata.format, w, h, rowPitch, slicePitch, cpFlags);
+
+                totalPixelSize += slicePitch;
+                ++nimages;
+
+                if (h > 1)
+                    h >>= 1;
+                if (w > 1)
+                    w >>= 1;
+            }
+        }
+        break;
+
+    case TEX_DIMENSION_TEXTURE3D:
+        {
+            size_t w = metadata.width;
+            size_t h = metadata.height;
+            size_t d = metadata.depth;
+
+            for (size_t level = 0; level < metadata.mipLevels; ++level)
+            {
+                size_t rowPitch, slicePitch;
+                DirectX_ComputePitch(metadata.format, w, h, rowPitch, slicePitch, cpFlags);
+
+                for (size_t slice = 0; slice < d; ++slice)
+                {
+                    totalPixelSize += slicePitch;
+                    ++nimages;
+                }
+
+                if (h > 1)
+                    h >>= 1;
+                if (w > 1)
+                    w >>= 1;
+                if (d > 1)
+                    d >>= 1;
+            }
+        }
+        break;
+
+    default:
+        break;
+    }
+
+    nImages = nimages;
+    pixelSize = totalPixelSize;
+}
+}   // namespace ns_DirectX_DetermineImageArray
+
+// @f4 0x141d3fc80
+namespace ns_DirectX_SetupImageArray {
+// src: DirectXTex (MIT License, Microsoft Corporation), _SetupImageArray in
+// DirectXTexImage.cpp: fills in the image list over one block of pixel memory.
+
+typedef long HRESULT;
+
+enum DXGI_FORMAT
+{
+    DXGI_FORMAT_UNKNOWN = 0,
+    DXGI_FORMAT_BC1_TYPELESS = 70,
+    DXGI_FORMAT_BC5_SNORM = 84,
+    DXGI_FORMAT_BC6H_TYPELESS = 94,
+    DXGI_FORMAT_BC7_UNORM_SRGB = 99
+};
+
+
+struct Image
+{
+    size_t      width;
+    size_t      height;
+    DXGI_FORMAT format;
+    size_t      rowPitch;
+    size_t      slicePitch;
+    uint8_t*    pixels;
+};
+
+enum TEX_DIMENSION
+{
+    TEX_DIMENSION_TEXTURE1D = 2,
+    TEX_DIMENSION_TEXTURE2D = 3,
+    TEX_DIMENSION_TEXTURE3D = 4
+};
+
+struct TexMetadata
+{
+    size_t      width;
+    size_t      height;
+    size_t      depth;
+    size_t      arraySize;
+    size_t      mipLevels;
+    uint32_t    miscFlags;
+    DXGI_FORMAT format;
+    TEX_DIMENSION dimension;
+};
+
+struct ScratchImage
+{
+    size_t      nimages;
+    size_t      size;
+    TexMetadata metadata;
+    Image*      image;
+    uint8_t*    memory;
+};
+
+void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch
+
+bool DirectX_SetupImageArray(uint8_t* pMemory, size_t pixelSize, const TexMetadata& metadata, uint32_t cpFlags, Image* images, size_t nImages)
+{
+    if (!images)
+        return false;
+
+    size_t index = 0;
+    uint8_t* pixels = pMemory;
+    const uint8_t* pEndBits = pMemory + pixelSize;
+
+    switch (metadata.dimension)
+    {
+    case TEX_DIMENSION_TEXTURE1D:
+    case TEX_DIMENSION_TEXTURE2D:
+        if (metadata.arraySize == 0 || metadata.mipLevels == 0)
+            return false;
+
+        for (size_t item = 0; item < metadata.arraySize; ++item)
+        {
+            size_t w = metadata.width;
+            size_t h = metadata.height;
+
+            for (size_t level = 0; level < metadata.mipLevels; ++level)
+            {
+                if (index >= nImages)
+                    return false;
+
+                size_t rowPitch, slicePitch;
+                DirectX_ComputePitch(metadata.format, w, h, rowPitch, slicePitch, cpFlags);
+
+                images[index].width = w;
+                images[index].height = h;
+                images[index].format = metadata.format;
+                images[index].rowPitch = rowPitch;
+                images[index].slicePitch = slicePitch;
+                images[index].pixels = pixels;
+                ++index;
+
+                pixels += slicePitch;
+                if (pixels > pEndBits)
+                    return false;
+
+                if (h > 1)
+                    h >>= 1;
+
+                if (w > 1)
+                    w >>= 1;
+            }
+        }
+        return true;
+
+    case TEX_DIMENSION_TEXTURE3D:
+        {
+            if (metadata.mipLevels == 0 || metadata.depth == 0)
+                return false;
+
+            size_t w = metadata.width;
+            size_t h = metadata.height;
+            size_t d = metadata.depth;
+
+            for (size_t level = 0; level < metadata.mipLevels; ++level)
+            {
+                size_t rowPitch, slicePitch;
+                DirectX_ComputePitch(metadata.format, w, h, rowPitch, slicePitch, cpFlags);
+
+                for (size_t slice = 0; slice < d; ++slice)
+                {
+                    if (index >= nImages)
+                        return false;
+
+                    // all slices of one mip level sit next to each other in memory
+                    images[index].width = w;
+                    images[index].height = h;
+                    images[index].format = metadata.format;
+                    images[index].rowPitch = rowPitch;
+                    images[index].slicePitch = slicePitch;
+                    images[index].pixels = pixels;
+                    ++index;
+
+                    pixels += slicePitch;
+                    if (pixels > pEndBits)
+                        return false;
+                }
+
+                if (h > 1)
+                    h >>= 1;
+
+                if (w > 1)
+                    w >>= 1;
+
+                if (d > 1)
+                    d >>= 1;
+            }
+        }
+        return true;
+
+    default:
+        return false;
+    }
+}
+}   // namespace ns_DirectX_SetupImageArray

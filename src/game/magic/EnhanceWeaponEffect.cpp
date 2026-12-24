@@ -1,0 +1,2553 @@
+// Functions of game/magic/EnhanceWeaponEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <new>
+#include <stdint.h>
+#include "MemoryManager.h"
+#include "Actor.h"
+#include <type_traits>
+#include "TESForm.h"
+
+// @f4 0x140d22510
+namespace ns_lambda_3917b636_operator_call_EnhanceWeaponEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_EnhanceWeaponEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_EnhanceWeaponEffect
+
+// @f4 0x140d22560
+namespace ns_lambda_4b841932_operator_call_EnhanceWeaponEffect {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_EnhanceWeaponEffect(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_EnhanceWeaponEffect
+
+// @f4 0x140d225c0
+namespace ns_lambda_a06376a7_operator_call {
+struct Target;
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_a06376a7_operator_call(Target** slot)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_a06376a7_operator_call
+
+// @f4 0x140d225f0
+namespace ns_lambda_15025c6c_operator_call {
+struct Target;
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_15025c6c_operator_call(Target** slot)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_15025c6c_operator_call
+
+// @f4 0x140d22630
+namespace ns_lambda_af7db0ed_operator_call {
+extern "C" void* Actor_GetCurrentWeaponEnchantment(void* self, uint32_t id);
+
+struct lambda_af7db0ed_operator_call_Struct {
+    uint8_t* unk00;
+    uint64_t* unk08;
+    uint8_t* unk10;
+};
+
+extern "C" bool lambda_af7db0ed_operator_call(lambda_af7db0ed_operator_call_Struct* self, void* param)
+{
+    uint32_t id = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(param) + 0x18);
+    void* result = Actor_GetCurrentWeaponEnchantment(*reinterpret_cast<void**>(self->unk08), id);
+    *self->unk00 = (result != nullptr);
+    *self->unk10 = 1;
+    return *self->unk00 != 0;
+}
+}   // namespace ns_lambda_af7db0ed_operator_call
+
+// @f4 0x140d22690
+namespace ns_lambda_1214fe9e_operator_call {
+// addr: 0x140d22690
+// src: PC_PDB_2019 0x140d22690
+// src: public symbol name, PC_PDB_2019 0x140d22690
+
+// BGSEquipIndex
+struct BGSEquipIndex_140d22690
+{
+    uint32_t uiIndex;
+};
+
+struct EnchantmentItem;
+struct MagicItem;
+
+// Actor
+struct Actor_140d22690
+{
+    // GetCurrentWeaponEnchantment
+    EnchantmentItem* Actor_GetCurrentWeaponEnchantment(BGSEquipIndex_140d22690 aIndex) const throw();
+    // SetCurrentWeaponEnchantment
+    void Actor_SetCurrentWeaponEnchantment(EnchantmentItem* apEnchantment, BGSEquipIndex_140d22690 aIndex) throw();
+    // SetSelectedSpell
+    void Actor_SetSelectedSpell(int aeSource, MagicItem* apSpell) throw();
+};
+
+int Actor_GetMagicCastingSource_BGSEquipIndex(Actor_140d22690* apActor, BGSEquipIndex_140d22690 aIndex) throw();
+
+// BGSObjectInstanceT<TESObjectWEAP> equip data
+struct EquippedWeapon
+{
+    uint8_t pad00[0x18];
+    BGSEquipIndex_140d22690 equipIndex;
+};
+
+// BSContainer::ForEachResult
+enum ForEachResult_140d22690
+{
+    kStop = 0,
+    kContinue = 1
+};
+
+// captured lambda state
+struct Lambda
+{
+    Actor_140d22690** ppActor;
+    EnchantmentItem** ppEnchantment;
+    uint32_t* puiMask;
+};
+
+ForEachResult_140d22690 lambda_1214fe9e_operator_call(Lambda* self, const EquippedWeapon& arEquippedWeapon) throw()
+{
+    if (!(*self->ppActor)->Actor_GetCurrentWeaponEnchantment(arEquippedWeapon.equipIndex))
+    {
+        (*self->ppActor)->Actor_SetCurrentWeaponEnchantment(*self->ppEnchantment, arEquippedWeapon.equipIndex);
+        (*self->ppActor)->Actor_SetSelectedSpell(Actor_GetMagicCastingSource_BGSEquipIndex(*self->ppActor, arEquippedWeapon.equipIndex),
+            (MagicItem*)*self->ppEnchantment);
+    }
+    *self->puiMask |= 1 << arEquippedWeapon.equipIndex.uiIndex;
+    return kContinue;
+}
+}   // namespace ns_lambda_1214fe9e_operator_call
+
+// @f4 0x140d22740
+namespace ns_lambda_83504d80_operator_call {
+extern "C" uint64_t Actor_GetCurrentWeaponEnchantment(void* self, uint32_t index);
+extern "C" void Actor_SetCurrentWeaponEnchantment(void* self, uint32_t a, uint32_t b);
+extern "C" uint32_t Actor_GetMagicCastingSource_BGSEquipIndex(void* self, uint32_t index);
+extern "C" void Actor_SetSelectedSpell(void* self, uint32_t a, uint32_t b);
+
+struct lambda_83504d80_operator_call_Inner {
+    uint64_t unk00;
+};
+
+struct lambda_83504d80_operator_call_Arg {
+    uint8_t unk00[0x18];
+    uint32_t unk18;
+};
+
+struct lambda_83504d80_operator_call_Self {
+    lambda_83504d80_operator_call_Inner** unk00;
+    uint64_t* unk08;
+};
+
+extern "C" uint32_t lambda_83504d80_operator_call(lambda_83504d80_operator_call_Self* self, lambda_83504d80_operator_call_Arg* arg)
+{
+    uint64_t result = Actor_GetCurrentWeaponEnchantment(self->unk00[0], arg->unk18);
+    uint64_t* ptr = reinterpret_cast<uint64_t*>(self->unk08);
+    if (result == *ptr) {
+        Actor_SetCurrentWeaponEnchantment(self->unk00[0], 0, arg->unk18);
+        uint32_t value = Actor_GetMagicCastingSource_BGSEquipIndex(self->unk00[0], arg->unk18);
+        Actor_SetSelectedSpell(self->unk00[0], value, 0);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_83504d80_operator_call
+
+// @f4 0x140d227b0
+namespace ns_CheckEnhanceWeaponTarget {
+// src: PC_PDB_2019 0x140d227b0
+
+class Actor;
+
+class MagicTarget {
+public:
+    Actor* GetTargetAsActor();
+};
+
+namespace ActiveEffectFactory {
+struct CheckTargetArgs {
+    MagicTarget* target;
+};
+}
+
+class Actor {
+public:
+    virtual void vf_000(); virtual void vf_001(); virtual void vf_002(); virtual void vf_003();
+    virtual void vf_004(); virtual void vf_005(); virtual void vf_006(); virtual void vf_007();
+    virtual void vf_008(); virtual void vf_009(); virtual void vf_00A(); virtual void vf_00B();
+    virtual void vf_00C(); virtual void vf_00D(); virtual void vf_00E(); virtual void vf_00F();
+    virtual void vf_010(); virtual void vf_011(); virtual void vf_012(); virtual void vf_013();
+    virtual void vf_014(); virtual void vf_015(); virtual void vf_016(); virtual void vf_017();
+    virtual void vf_018(); virtual void vf_019(); virtual void vf_01A(); virtual void vf_01B();
+    virtual void vf_01C(); virtual void vf_01D(); virtual void vf_01E(); virtual void vf_01F();
+    virtual void vf_020(); virtual void vf_021(); virtual void vf_022(); virtual void vf_023();
+    virtual void vf_024(); virtual void vf_025(); virtual void vf_026(); virtual void vf_027();
+    virtual void vf_028(); virtual void vf_029(); virtual void vf_02A(); virtual void vf_02B();
+    virtual void vf_02C(); virtual void vf_02D(); virtual void vf_02E(); virtual void vf_02F();
+    virtual void vf_030(); virtual void vf_031(); virtual void vf_032(); virtual void vf_033();
+    virtual void vf_034(); virtual void vf_035(); virtual void vf_036(); virtual void vf_037();
+    virtual void vf_038(); virtual void vf_039(); virtual void vf_03A(); virtual void vf_03B();
+    virtual void vf_03C(); virtual void vf_03D(); virtual void vf_03E(); virtual void vf_03F();
+    virtual void vf_040(); virtual void vf_041(); virtual void vf_042(); virtual void vf_043();
+    virtual void vf_044(); virtual void vf_045(); virtual void vf_046(); virtual void vf_047();
+    virtual void vf_048(); virtual void vf_049(); virtual void vf_04A(); virtual void vf_04B();
+    virtual void vf_04C(); virtual void vf_04D(); virtual void vf_04E(); virtual void vf_04F();
+    virtual void vf_050(); virtual void vf_051(); virtual void vf_052(); virtual void vf_053();
+    virtual void vf_054(); virtual void vf_055(); virtual void vf_056(); virtual void vf_057();
+    virtual void vf_058(); virtual void vf_059(); virtual void vf_05A(); virtual void vf_05B();
+    virtual void vf_05C(); virtual void vf_05D(); virtual void vf_05E(); virtual void vf_05F();
+    virtual void vf_060(); virtual void vf_061(); virtual void vf_062(); virtual void vf_063();
+    virtual void vf_064(); virtual void vf_065(); virtual void vf_066(); virtual void vf_067();
+    virtual void vf_068(); virtual void vf_069(); virtual void vf_06A(); virtual void vf_06B();
+    virtual void vf_06C(); virtual void vf_06D(); virtual void vf_06E(); virtual void vf_06F();
+    virtual void vf_070(); virtual void vf_071(); virtual void vf_072(); virtual void vf_073();
+    virtual void vf_074(); virtual void vf_075(); virtual void vf_076(); virtual void vf_077();
+    virtual void vf_078(); virtual void vf_079(); virtual void vf_07A(); virtual void vf_07B();
+    virtual void vf_07C(); virtual void vf_07D(); virtual void vf_07E(); virtual void vf_07F();
+    virtual void vf_080(); virtual void vf_081(); virtual void vf_082(); virtual void vf_083();
+    virtual void vf_084(); virtual void vf_085(); virtual void vf_086(); virtual void vf_087();
+    virtual void vf_088(); virtual void vf_089(); virtual void vf_08A(); virtual void vf_08B();
+    virtual void vf_08C(); virtual void vf_08D(); virtual void vf_08E(); virtual void vf_08F();
+    virtual void vf_090(); virtual void vf_091(); virtual void vf_092(); virtual void vf_093();
+    virtual void vf_094(); virtual void vf_095(); virtual void vf_096(); virtual void vf_097();
+    virtual void vf_098(); virtual void vf_099(); virtual void vf_09A(); virtual void vf_09B();
+    virtual void vf_09C(); virtual void vf_09D(); virtual void vf_09E(); virtual void vf_09F();
+    virtual void vf_0A0(); virtual void vf_0A1(); virtual void vf_0A2(); virtual void vf_0A3();
+    virtual void vf_0A4(); virtual void vf_0A5(); virtual void vf_0A6(); virtual void vf_0A7();
+    virtual void vf_0A8(); virtual void vf_0A9(); virtual void vf_0AA(); virtual void vf_0AB();
+    virtual void vf_0AC(); virtual void vf_0AD(); virtual void vf_0AE(); virtual void vf_0AF();
+    virtual void vf_0B0(); virtual void vf_0B1(); virtual void vf_0B2(); virtual void vf_0B3();
+    virtual void vf_0B4(); virtual void vf_0B5(); virtual void vf_0B6(); virtual void vf_0B7();
+    virtual void vf_0B8(); virtual void vf_0B9(); virtual void vf_0BA(); virtual void vf_0BB();
+    virtual void vf_0BC(); virtual void vf_0BD(); virtual void vf_0BE(); virtual void vf_0BF();
+    virtual bool fn_600(bool b);
+    int GetEnhanceSlot() { return (weaponInstance >> 1) & 7; }
+    uint8_t pad_008[0x134 - 0x8];
+    uint32_t weaponInstance;
+    uint8_t pad_138[0x300 - 0x138];
+    void* process;
+};
+
+struct lambda_76cad91b02cd94bdcb604ac7f6bb98ce {
+    bool* bresult;
+    Actor** pactor;
+};
+
+void AIProcess_ForEachEquippedWeapon_lambda_76cad91b(void* process, lambda_76cad91b02cd94bdcb604ac7f6bb98ce& lam);
+
+// `anonymous namespace'::CheckEnhanceWeaponTarget
+bool CheckEnhanceWeaponTarget_ActiveEffectFactory_CheckTargetArgs(ActiveEffectFactory::CheckTargetArgs& arArgs) {
+    bool bresult = false;
+    MagicTarget* ptarget = arArgs.target;
+    if (ptarget) {
+        Actor* pactor = ptarget->GetTargetAsActor();
+        if (pactor && !pactor->fn_600(false) && pactor->GetEnhanceSlot() >= 3) {
+            lambda_76cad91b02cd94bdcb604ac7f6bb98ce lam;
+            lam.bresult = &bresult;
+            lam.pactor = &pactor;
+            AIProcess_ForEachEquippedWeapon_lambda_76cad91b(pactor->process, lam);
+        }
+    }
+    return bresult;
+}
+}   // namespace ns_CheckEnhanceWeaponTarget
+
+// @f4 0x140d22860
+namespace ns_lambda_76cad91b_operator_call {
+extern "C" void* Actor_GetCurrentWeaponEnchantment(void* self, uint32_t id);
+
+struct Param {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint32_t unk18;
+};
+
+struct lambda_76cad91b_operator_call_Struct {
+    uint8_t* flag;
+    void** container;
+};
+
+extern "C" bool lambda_76cad91b_operator_call(lambda_76cad91b_operator_call_Struct* self, Param* param)
+{
+    void* result = Actor_GetCurrentWeaponEnchantment(*self->container, param->unk18);
+    *self->flag = (result == nullptr);
+    return *self->flag == 0;
+}
+}   // namespace ns_lambda_76cad91b_operator_call
+
+// @f4 0x140d228b0
+namespace ns_lambda_2b6dd718_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_2b6dd718_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_2b6dd718_operator_call
+
+// @f4 0x140d22930
+namespace ns_lambda_4e7d4917_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_4e7d4917_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_4e7d4917_operator_call
+
+// @f4 0x140d229b0
+namespace ns_lambda_8e444168_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_8e444168_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_8e444168_operator_call
+
+// @f4 0x140d22a40
+namespace ns_lambda_82fab050_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_82fab050_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_82fab050_operator_call
+
+// @f4 0x140d22a90
+namespace ns_lambda_82fab050_helper_func_cdecl {
+struct QueuedEntry {
+    char pad0[0xc];
+    volatile uint32_t flags;
+};
+
+struct PendingEntryQueue {
+    void* head;
+};
+
+struct EntryQueueOwner {
+    char pad0[0x100];
+    PendingEntryQueue pendingQueue;
+};
+
+extern EntryQueueOwner* BSTSingletonSDMBase_pinstanceS;
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(PendingEntryQueue* queue, QueuedEntry* entry);
+
+// Queues the entry when its state bits read 1 or 2
+// src: reasoned name
+bool lambda_82fab050_helper_func_cdecl(QueuedEntry** entryRef)
+{
+    EntryQueueOwner* owner = BSTSingletonSDMBase_pinstanceS;
+    QueuedEntry* entry = *entryRef;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&owner->pendingQueue, entry);
+        state = entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_82fab050_helper_func_cdecl
+
+// @f4 0x140d22b10
+namespace ns_lambda_2f74f30a_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_2f74f30a_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_2f74f30a_operator_call
+
+// @f4 0x140d22b30
+namespace ns_lambda_2f74f30a_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_2f74f30a_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_2f74f30a_helper_func_cdecl
+
+// @f4 0x140d22b80
+namespace ns_lambda_863d5447_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_863d5447_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_863d5447_operator_call
+
+// @f4 0x140d22bd0
+namespace ns_lambda_863d5447_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_863d5447_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_863d5447_helper_func_cdecl
+
+// @f4 0x140d22c50
+namespace ns_lambda_c05d4c9a_operator_call {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target** target;
+};
+
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int lambda_c05d4c9a_operator_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    return 1;
+}
+}   // namespace ns_lambda_c05d4c9a_operator_call
+
+// @f4 0x140d22c90
+namespace ns_lambda_7064ed5d_operator_call {
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
+
+int lambda_7064ed5d_operator_call(void* apArg1)
+{
+    apArg1 = *(void**)*(void**)(apArg1);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
+    return 1;
+}
+}   // namespace ns_lambda_7064ed5d_operator_call
+
+// @f4 0x140d22cc0
+namespace ns_lambda_b872efcb_operator_call {
+struct ResultFlagsRef
+{
+    uint8_t* found;
+    uint8_t* unk08;
+    uint8_t* done;
+};
+
+struct LookupContext
+{
+    uint8_t* unk00;
+    uint8_t* unk08;
+};
+
+struct LookupRequest
+{
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0C;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint32_t key;
+};
+
+void* Actor_GetCurrentWeaponEnchantment(void* table, uint32_t key);
+
+struct ResultState
+{
+    ResultFlagsRef* refs;
+};
+
+bool lambda_b872efcb_operator_call(ResultState* state, LookupRequest* request)
+{
+    ResultFlagsRef* refs = state->refs;
+    uint8_t** tableSlot = (uint8_t**)refs->unk08;
+    void* found = Actor_GetCurrentWeaponEnchantment(*tableSlot, request->key);
+    *refs->found = found != 0;
+    *refs->done = 1;
+    return *refs->found != 0;
+}
+}   // namespace ns_lambda_b872efcb_operator_call
+
+// @f4 0x140d22d30
+namespace ns_lambda_b87a6658_operator_call {
+uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
+void Actor_SetCurrentWeaponEnchantment(uint64_t, uint64_t, uint64_t);
+uint64_t Actor_GetMagicCastingSource_BGSEquipIndex(uint64_t, uint64_t);
+void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
+
+uint64_t lambda_b87a6658_operator_call(int64_t *argument1,int64_t argument2)
+
+{
+  uint64_t *value1;
+  uint32_t value2;
+  int64_t value3;
+
+  value1 = (uint64_t *)*argument1;
+  value3 = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(argument2 + 0x18)));
+  if (value3 == *(int64_t *)value1[1]) {
+    Actor_SetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)*value1),(uint64_t)(0),(uint64_t)(*(uint32_t *)(argument2 + 0x18)));
+    value2 = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex((uint64_t)(*(uint64_t *)*value1),(uint64_t)(*(uint32_t *)(argument2 + 0x18))));
+    Actor_SetSelectedSpell((uint64_t)(*(uint64_t *)*value1),(uint64_t)(value2),(uint64_t)(0));
+  }
+  return 1;
+}
+}   // namespace ns_lambda_b87a6658_operator_call
+
+// @f4 0x140d22db0
+namespace ns_lambda_24ea6ca6_operator_call {
+uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint64_t);
+
+bool lambda_24ea6ca6_operator_call(uint64_t *argument1,int64_t argument2)
+
+{
+
+  int64_t value1;
+
+  argument1 = (uint64_t *)*argument1;
+
+  value1 = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)argument1[1]),(uint64_t)(*(uint32_t *)(argument2 + 0x18)));
+
+  *(bool *)*argument1 = value1 == 0;
+
+  return *(char *)*argument1 == '\0';
+
+}
+}   // namespace ns_lambda_24ea6ca6_operator_call
+
+// @f4 0x140d22e10
+namespace ns_lambda_fe513496_operator_call {
+struct Form
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint16_t unk18;
+    uint8_t formType;
+};
+
+struct Collector
+{
+    void* unk00;
+};
+
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
+
+struct Functor
+{
+    const uint8_t* formType;
+    Collector** collector;
+
+    uint32_t operator()(Form** form) const
+    {
+        if ((*form)->formType == *formType)
+            BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add((*collector)->unk00, form);
+        return 1;
+    }
+};
+
+uint32_t lambda_fe513496_operator_call(Functor* self, Form** form)
+{
+    return (*self)(form);
+}
+}   // namespace ns_lambda_fe513496_operator_call
+
+// @f4 0x140d22e70
+namespace ns_lambda_56082231_operator_call {
+extern uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint32_t);
+
+int lambda_56082231_operator_call(uint64_t *argument1,int64_t *argument2)
+{
+  uint64_t *value1;
+  int64_t value2;
+
+  if (*(char *)(*argument2 + 0x1a) == *(char *)*argument1) {
+    value1 = *(uint64_t **)argument1[1];
+    value2 = Actor_GetCurrentWeaponEnchantment((uint64_t)(*(uint64_t *)value1[1]), (uint32_t)((int)argument2[3]));
+    *(bool *)*value1 = value2 != 0;
+    *(uint8_t *)value1[2] = 1;
+    return *(char *)*value1 != '\0';
+  }
+  return true;
+}
+}   // namespace ns_lambda_56082231_operator_call
+
+// @f4 0x140d22fa0
+namespace ns_lambda_50f60f70_operator_call {
+struct Key22 {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint16_t unk18;
+    uint8_t kind1a;
+};
+
+struct Inner22 {
+    void *ptr00;
+};
+
+struct Obj22 {
+    uint8_t *flag00;
+    Inner22 *inner08;
+};
+
+struct Slot22 {
+    uint8_t *tag00;
+    Obj22 **obj08;
+};
+
+struct Rec22 {
+    Key22 *key00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint32_t val18;
+};
+
+void *Actor_GetCurrentWeaponEnchantment(void *p, uint32_t v);
+
+int lambda_50f60f70_operator_call(Slot22 *a, Rec22 *b)
+{
+    uint8_t tag = *a->tag00;
+    if (b->key00->kind1a == tag) {
+        Obj22 *o = *a->obj08;
+        void *r = Actor_GetCurrentWeaponEnchantment(o->inner08->ptr00, b->val18);
+        *o->flag00 = (r == nullptr);
+        return *o->flag00 == 0;
+    }
+    return 1;
+}
+}   // namespace ns_lambda_50f60f70_operator_call
+
+// @f4 0x140d23000
+namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231 {
+struct Info {
+    char pad[0x1a];
+    uint8_t kind;
+};
+
+struct Elem {
+    Info* info;
+    char pad[0x10];
+    uint32_t id;
+    char pad2[12];
+};
+
+struct Out {
+    uint8_t* flag;
+    void** src;
+    uint8_t* done;
+};
+
+struct Functor {
+    uint8_t* kind;
+    Out** out;
+};
+
+struct Array {
+    Elem* data;
+    uint32_t pad;
+    uint32_t pad2;
+    uint32_t size;
+
+    Elem* begin() { return size == 0 ? 0 : data; }
+    Elem* end() { return size == 0 ? 0 : data + size; }
+};
+
+void* Actor_GetCurrentWeaponEnchantment(void* table, uint32_t id);
+
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(Array* arr, Functor* f)
+{
+    Elem* it = arr->begin();
+    Elem* last = arr->end();
+    int result = 1;
+    for (; it != last; ++it)
+    {
+        if (it->info->kind == *f->kind)
+        {
+            Out* o = *f->out;
+            void* r = Actor_GetCurrentWeaponEnchantment(*o->src, it->id);
+            *o->flag = r != 0;
+            *o->done = 1;
+            result = *o->flag != 0;
+            if (result != 1)
+                break;
+        }
+        else
+        {
+            result = 1;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231
+
+// @f4 0x140d230d0
+namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91 {
+// addr: 0x140d230d0
+// src: public symbol name, PC_PDB_2019 0x140d230d0
+// BSTArray<EquippedItem>::ForEach with the lambda that filters equipped items by form type
+// and clears the weapon enchantment that the effect had applied.
+
+class EnchantmentItem;
+class MagicItem;
+
+class BGSEquipIndex
+{
+public:
+    uint32_t uiIndex;
+};
+
+enum CastingSource
+{
+    kLeftHand = 0
+};
+
+class Actor_140d230d0
+{
+public:
+    // GetCurrentWeaponEnchantment
+    EnchantmentItem* Actor_GetCurrentWeaponEnchantment(BGSEquipIndex aIndex) const;
+    // SetCurrentWeaponEnchantment
+    void Actor_SetCurrentWeaponEnchantment(EnchantmentItem* apEnchantment, BGSEquipIndex aIndex);
+    // SetSelectedSpell
+    void Actor_SetSelectedSpell(CastingSource aeSource, MagicItem* apSpell);
+};
+
+CastingSource Actor_GetMagicCastingSource_BGSEquipIndex(Actor_140d230d0* apActor, BGSEquipIndex aIndex);
+
+struct TESForm
+{
+    char pad00[0x1a];
+    uint8_t ucFormType;
+};
+
+struct EquippedItem_140d230d0
+{
+    TESForm* pObject;     // 0x00
+    char pad08[0x10];
+    BGSEquipIndex equipIndex;       // 0x18
+    char pad1c[0x0c];
+};
+
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+
+// captures of the inner lambda: the actor and the enchantment to remove
+struct ClearEnchantLambda
+{
+    Actor_140d230d0** ppActor;
+    EnchantmentItem** ppEnchantment;
+
+    ForEachResult operator()(EquippedItem_140d230d0& arItem) const
+    {
+        if ((*ppActor)->Actor_GetCurrentWeaponEnchantment(arItem.equipIndex) == *ppEnchantment)
+        {
+            (*ppActor)->Actor_SetCurrentWeaponEnchantment(0, arItem.equipIndex);
+            (*ppActor)->Actor_SetSelectedSpell(Actor_GetMagicCastingSource_BGSEquipIndex(*ppActor, arItem.equipIndex), 0);
+        }
+        return kContinue;
+    }
+};
+
+// captures of the outer lambda: the form type filter and the inner functor
+struct FormTypeLambda
+{
+    uint8_t* peFormType;
+    ClearEnchantLambda** ppFunctor;
+
+    ForEachResult operator()(EquippedItem_140d230d0& arItem) const
+    {
+        if (arItem.pObject->ucFormType == *peFormType)
+            return (**ppFunctor)(arItem);
+        return kContinue;
+    }
+};
+
+struct EquippedItemArray
+{
+    EquippedItem_140d230d0* pData;
+    uint32_t uiCapacity;
+    uint32_t pad0c;
+    uint32_t uiSize;
+
+    EquippedItem_140d230d0* begin() { EquippedItem_140d230d0* r = 0; if (uiSize) r = pData; return r; }
+    EquippedItem_140d230d0* end() { EquippedItem_140d230d0* r = 0; if (uiSize) r = pData + uiSize; return r; }
+    ForEachResult BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(FormTypeLambda& arFunctor);
+};
+
+ForEachResult EquippedItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(FormTypeLambda& arFunctor)
+{
+    EquippedItem_140d230d0* it = begin();
+    EquippedItem_140d230d0* itEnd = end();
+    for (; it != itEnd; ++it)
+    {
+        if (arFunctor(*it) == kStop)
+            return kStop;
+    }
+    return kContinue;
+}
+}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91
+
+// @f4 0x140d231a0
+namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400 {
+// BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400: hands each item of an array whose object has the filter's type to lambda_1214fe9e_operator_call with the filter's
+// target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
+// filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
+
+struct TypedObject
+{
+    uint8_t unknown000[0x1a];
+    uint8_t type;
+};
+
+struct Item
+{
+    TypedObject* object;
+    uint8_t unknown008[0x20];
+};
+
+class Target;
+
+uint32_t lambda_1214fe9e_operator_call(Target* target, Item* item);
+
+struct TypeFilter
+{
+    uint32_t operator()(Item& item) const
+    {
+        return item.object->type == *type ? lambda_1214fe9e_operator_call(*target, &item) : 1;
+    }
+
+    const uint8_t* type;
+    Target** target;
+};
+
+struct ItemArray
+{
+    bool empty() const { return base.size == 0; }
+    Item* begin() { return empty() ? 0 : static_cast<Item*>(allocator.data); }
+    Item* end() { return empty() ? 0 : static_cast<Item*>(allocator.data) + base.size; }
+
+    uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400(TypeFilter& filter);
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400(TypeFilter& filter)
+{
+    uint32_t result = 1;
+    for (Item& item : *this)
+    {
+        result = filter(item);
+        if (result != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_9315e400
+
+// @f4 0x140d23240
+namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70 {
+struct Info {
+    char pad[0x1a];
+    uint8_t kind;
+};
+
+struct Elem {
+    Info* info;
+    char pad[0x10];
+    uint32_t id;
+    char pad2[12];
+};
+
+struct Out {
+    uint8_t* flag;
+    void** src;
+};
+
+struct Functor {
+    uint8_t* kind;
+    Out** out;
+};
+
+struct Array {
+    Elem* data;
+    uint32_t pad;
+    uint32_t pad2;
+    uint32_t size;
+
+    Elem* begin() { return size == 0 ? 0 : data; }
+    Elem* end() { return size == 0 ? 0 : data + size; }
+};
+
+void* Actor_GetCurrentWeaponEnchantment(void* table, uint32_t id);
+
+int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(Array* arr, Functor* f)
+{
+    Elem* it = arr->begin();
+    Elem* last = arr->end();
+    int result = 1;
+    for (; it != last; ++it)
+    {
+        if (it->info->kind == *f->kind)
+        {
+            Out* o = *f->out;
+            void* r = Actor_GetCurrentWeaponEnchantment(*o->src, it->id);
+            *o->flag = r == 0;
+            result = *o->flag == 0;
+            if (result != 1)
+                break;
+        }
+        else
+        {
+            result = 1;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70
+
+// @f4 0x140d23300
+namespace ns_AIProcess_ForEachEquippedItem_lambda_46c95da9 {
+// addr: 0x140d23300
+// src: public symbol name, PC_PDB_2019 0x140d23300
+// AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
+// items under the equip lock and calls the functor for every item of the given form type.
+
+namespace BSContainer {
+enum ForEachResult : __int32 {
+	Stop = 0x0,
+	Continue = 0x1,
+	SkipChildren = 0x2,
+};
+}
+
+struct AIProcess_140d23300;
+
+struct TESForm {
+	__int64 pad0;
+	__int64 pad8;
+	__int64 pad10;
+	unsigned __int16 pad18;
+	unsigned char ucFormType;
+};
+
+struct EquippedItem {
+	TESForm* pObject;
+	__int64 pad8;
+	__int64 pad10;
+	__int64 pad18;
+	__int64 pad20;
+};
+
+struct EquippedItemArray {
+	EquippedItem* pData;
+	unsigned int uiCapacity;
+	unsigned int pad0c;
+	unsigned int uiSize;
+};
+
+struct Lambda_1214fe9eccfa2beaaceb14232bf98925 {
+};
+
+struct Lambda_46c95da931c95f837b881d834a372dc9 {
+	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
+};
+
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess_140d23300* thisPtr);
+EquippedItemArray* __fastcall AIProcess_GetEquippedItemArray(AIProcess_140d23300* thisPtr);
+
+BSContainer::ForEachResult __fastcall lambda_1214fe9e_operator_call(
+	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
+	EquippedItem* arItem);
+
+BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_46c95da9(
+	AIProcess_140d23300* thisPtr,
+	unsigned char aeFormType,
+	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
+{
+	BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(thisPtr);
+	if (pLock) {
+		pLock->Lock();
+	}
+	EquippedItemArray* pItems = AIProcess_GetEquippedItemArray(thisPtr);
+	BSContainer::ForEachResult result;
+	if (!pItems) {
+		result = BSContainer::Continue;
+	} else {
+		result = BSContainer::Continue;
+		EquippedItem* pIter = nullptr;
+		if (pItems->uiSize) {
+			pIter = pItems->pData;
+		}
+		EquippedItem* pEnd = pItems->uiSize == 0 ? nullptr : pItems->pData + pItems->uiSize;
+		for (; pIter != pEnd; ++pIter) {
+			if (pIter->pObject->ucFormType == aeFormType) {
+				result = lambda_1214fe9e_operator_call(arFunctor.arFunctor, pIter);
+			} else {
+				result = BSContainer::Continue;
+			}
+			if (result != BSContainer::Continue) {
+				break;
+			}
+		}
+	}
+	if (pLock) {
+		pLock->Unlock();
+	}
+	return result;
+}
+}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_46c95da9
+
+// @f4 0x140d233f0
+namespace ns_AIProcess_ForEachEquippedItem_lambda_24ea6ca6 {
+struct FlagValue;
+struct PointerPair {
+    FlagValue* first;
+    void* second;
+};
+
+struct FlagValue {
+    uint8_t value;
+    FlagValue(bool flag) : value(flag ? 1 : 0) {}
+};
+
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
+void* AIProcess_GetEquippedItemArray(void* object);
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(void* object, PointerPair* pair);
+
+uint32_t AIProcess_ForEachEquippedItem_lambda_24ea6ca6(void* object, FlagValue flag, void* input)
+{
+    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
+    if (lock) {
+        BSSpinLock_Lock(lock, NULL);
+    }
+    uint32_t result;
+    void* target = AIProcess_GetEquippedItemArray(object);
+    if (target) {
+        PointerPair pair = { &flag, input };
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(target, &pair);
+    } else {
+        result = 1;
+    }
+    if (lock) {
+        uint32_t lockCount = lock->lockCount;
+        if (lockCount - 1 == 0) {
+            lock->owningThread = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+    return result;
+}
+}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_24ea6ca6
+
+// @f4 0x140d234a0
+namespace ns_AIProcess_ForEachEquippedItem_lambda_b872efcb {
+struct FlagValue;
+struct PointerPair {
+    FlagValue* first;
+    void* second;
+};
+
+struct FlagValue {
+    uint8_t value;
+    FlagValue(bool flag) : value(flag ? 1 : 0) {}
+};
+
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
+void* AIProcess_GetEquippedItemArray(void* object);
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(void* object, PointerPair* pair);
+
+uint32_t AIProcess_ForEachEquippedItem_lambda_b872efcb(void* object, FlagValue flag, void* input)
+{
+    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
+    if (lock) {
+        BSSpinLock_Lock(lock, NULL);
+    }
+    uint32_t result;
+    void* target = AIProcess_GetEquippedItemArray(object);
+    if (target) {
+        PointerPair pair = { &flag, input };
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(target, &pair);
+    } else {
+        result = 1;
+    }
+    if (lock) {
+        uint32_t lockCount = lock->lockCount;
+        if (lockCount - 1 == 0) {
+            lock->owningThread = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+    return result;
+}
+}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b872efcb
+
+// @f4 0x140d23550
+namespace ns_AIProcess_ForEachEquippedItem_lambda_b87a6658 {
+struct FlagValue;
+struct PointerPair {
+    FlagValue* first;
+    void* second;
+};
+
+struct FlagValue {
+    uint8_t value;
+    FlagValue(bool flag) : value(flag ? 1 : 0) {}
+};
+
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
+void* AIProcess_GetEquippedItemArray(void* object);
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(void* object, PointerPair* pair);
+
+uint32_t AIProcess_ForEachEquippedItem_lambda_b87a6658(void* object, FlagValue flag, void* input)
+{
+    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
+    if (lock) {
+        BSSpinLock_Lock(lock, NULL);
+    }
+    uint32_t result;
+    void* target = AIProcess_GetEquippedItemArray(object);
+    if (target) {
+        PointerPair pair = { &flag, input };
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(target, &pair);
+    } else {
+        result = 1;
+    }
+    if (lock) {
+        uint32_t lockCount = lock->lockCount;
+        if (lockCount - 1 == 0) {
+            lock->owningThread = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+    return result;
+}
+}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_b87a6658
+
+// @f4 0x140d23600
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_1214fe9e {
+// Walks the equipped weapons of the process, calling back for the given list.
+int AIProcess_ForEachEquippedItem_lambda_46c95da9(void* process, uint8_t listId, const void** callbackSlot);
+
+// Visit the equipped weapons of one list, passing the caller's callback through.
+int AIProcess_ForEachEquippedWeapon_lambda_1214fe9e(void* process, const void* callback)
+{
+    const void* slot = callback;
+    return AIProcess_ForEachEquippedItem_lambda_46c95da9(process, 0x2b, &slot);
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_1214fe9e
+
+// @f4 0x140d23620
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_76cad91b {
+// Stand-in (Q5 flagged until include/ has the class).
+class Rel {
+public:
+    uint32_t f00;       // +0x00
+    long refc;          // +0x04
+};
+
+extern void* AIProcess_GetEquippedItemArrayLock(void*);
+extern void BSSpinLock_Lock(void*, int);
+extern void* AIProcess_GetEquippedItemArray(void*);
+extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(void*, void**);
+
+int AIProcess_ForEachEquippedWeapon_lambda_76cad91b(Rel* self, void* p2)
+{
+    void* q = p2;
+    char c = '+';
+    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    if (obj) {
+        BSSpinLock_Lock(obj, 0);
+    }
+    int res;
+    void* t = AIProcess_GetEquippedItemArray(self);
+    if (t) {
+        void* pr[2] = { &c, &q };
+        res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_50f60f70(t, pr);
+    } else {
+        res = 1;
+    }
+    if (obj) {
+        long old = obj->refc;
+        long nw = old - 1;
+        if (nw == 0) {
+            obj->f00 = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange(&obj->refc, 0, old);
+        } else {
+            _InterlockedDecrement(&obj->refc);
+        }
+    }
+    return res;
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_76cad91b
+
+// @f4 0x140d236c0
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_83504d80 {
+// Stand-in (Q5 flagged until include/ has the class).
+class Rel {
+public:
+    uint32_t f00;       // +0x00
+    long refc;          // +0x04
+};
+
+extern void* AIProcess_GetEquippedItemArrayLock(void*);
+extern void BSSpinLock_Lock(void*, int);
+extern void* AIProcess_GetEquippedItemArray(void*);
+extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(void*, void**);
+
+int AIProcess_ForEachEquippedWeapon_lambda_83504d80(Rel* self, void* p2)
+{
+    void* q = p2;
+    char c = '+';
+    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    if (obj) {
+        BSSpinLock_Lock(obj, 0);
+    }
+    int res;
+    void* t = AIProcess_GetEquippedItemArray(self);
+    if (t) {
+        void* pr[2] = { &c, &q };
+        res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_72db9b91(t, pr);
+    } else {
+        res = 1;
+    }
+    if (obj) {
+        long old = obj->refc;
+        long nw = old - 1;
+        if (nw == 0) {
+            obj->f00 = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange(&obj->refc, 0, old);
+        } else {
+            _InterlockedDecrement(&obj->refc);
+        }
+    }
+    return res;
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_83504d80
+
+// @f4 0x140d23760
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_af7db0ed {
+// Stand-in (Q5 flagged until include/ has the class).
+class Rel {
+public:
+    uint32_t f00;       // +0x00
+    long refc;          // +0x04
+};
+
+extern void* AIProcess_GetEquippedItemArrayLock(void*);
+extern void BSSpinLock_Lock(void*, int);
+extern void* AIProcess_GetEquippedItemArray(void*);
+extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(void*, void**);
+
+int AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(Rel* self, void* p2)
+{
+    void* q = p2;
+    char c = '+';
+    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    if (obj) {
+        BSSpinLock_Lock(obj, 0);
+    }
+    int res;
+    void* t = AIProcess_GetEquippedItemArray(self);
+    if (t) {
+        void* pr[2] = { &c, &q };
+        res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_56082231(t, pr);
+    } else {
+        res = 1;
+    }
+    if (obj) {
+        long old = obj->refc;
+        long nw = old - 1;
+        if (nw == 0) {
+            obj->f00 = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange(&obj->refc, 0, old);
+        } else {
+            _InterlockedDecrement(&obj->refc);
+        }
+    }
+    return res;
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_af7db0ed
+
+// @f4 0x140d23810
+namespace ns_EnhanceWeaponEffect_ctor {
+struct Object
+{
+	void** pVtable;
+	char pad08[0xb0];
+	void** pVtableb8;
+	unsigned __int64 uc0;
+};
+extern void* EnhanceWeaponEffect_vftable[];
+void DualValueModifierEffect_ctor(Object* apThis);
+extern void* EnhanceWeaponEffect_vftable_2[];
+
+Object* EnhanceWeaponEffect_ctor(Object* apThis)
+{
+	DualValueModifierEffect_ctor(apThis);
+	apThis->pVtable = EnhanceWeaponEffect_vftable;
+	apThis->uc0 = 0;
+	apThis->pVtableb8 = EnhanceWeaponEffect_vftable_2;
+	return apThis;
+}
+}   // namespace ns_EnhanceWeaponEffect_ctor
+
+// @f4 0x140d23880
+namespace ns_BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
+void MemoryManager_Deallocate(MemoryManager*, void*, bool);
+
+struct ActorInventoryEvent;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink() {}
+    BSTEventSink* BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor(uint32_t deletionFlags);
+};
+
+template <>
+BSTEventSink<ActorInventoryEvent>*
+BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor(uint32_t deletionFlags)
+{
+    this->BSTEventSink::~BSTEventSink();
+    if (deletionFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor
+
+// @f4 0x140d238d0
+namespace ns_EnhanceWeaponEffect_scalar_deleting_dtor {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
+
+struct Object
+{
+	char pad00[0xb8];
+	void** pVtableb8;
+};
+extern void* BSTEventSink_ActorInventoryEvent_vftable[];
+void ActiveEffect_dtor(Object* apThis);
+
+Object* EnhanceWeaponEffect_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+{
+	apThis->pVtableb8 = BSTEventSink_ActorInventoryEvent_vftable;
+	ActiveEffect_dtor(apThis);
+	if (auiFlags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+	}
+	return apThis;
+}
+}   // namespace ns_EnhanceWeaponEffect_scalar_deleting_dtor
+
+// @f4 0x140d23940
+namespace ns_EnhanceWeaponEffect_CheckCast {
+// addr: 0x140d23940
+// src: PC_PDB_2019 0x140d23940
+// src: reasoned from the PDB name EnhanceWeaponEffect::CheckCast, field layout reasoned from use
+
+unsigned int AppendPointerAndGetId(void* apPointer);
+
+struct Actor_140d23940;
+struct MagicCaster
+{
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v0a();
+    virtual void v0b();
+    virtual void v0c();
+    virtual Actor_140d23940* GetCasterAsActor();
+};
+
+struct EnchantFunctor
+{
+    bool* pAllEnchanted;
+    Actor_140d23940** ppActor;
+    bool* pFound;
+};
+
+struct InventoryList;
+void AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(InventoryList* apList, EnchantFunctor* apFunctor);
+
+struct Actor_140d23940
+{
+    char pad0[0x134];
+    unsigned int bFlag0 : 1;
+    unsigned int uiState : 3;
+    char pad1[0x300 - 0x138];
+    InventoryList* pInventory;
+};
+
+const char* EnhanceWeaponEffect_GetWeaponEnchantedString();
+const char* EnhanceWeaponEffect_GetNoWeaponString_address();
+
+extern unsigned int uiWeaponEnchantedReason;
+extern unsigned int uiNoWeaponReason;
+
+bool EnhanceWeaponEffect_CheckCast(MagicCaster* apCaster, void* apItem, void* apEffect, unsigned int& auiReason)
+{
+    if (apCaster)
+    {
+        Actor_140d23940* pcasterActor = apCaster->GetCasterAsActor();
+        if (pcasterActor && pcasterActor->pInventory)
+        {
+            bool bfound = false;
+            bool ballEnchanted = true;
+            EnchantFunctor functor;
+            functor.pAllEnchanted = &ballEnchanted;
+            functor.ppActor = &pcasterActor;
+            functor.pFound = &bfound;
+            AIProcess_ForEachEquippedWeapon_lambda_af7db0ed(pcasterActor->pInventory, &functor);
+            if (bfound && (int)pcasterActor->uiState >= 3)
+            {
+                if (ballEnchanted)
+                {
+                    if (uiWeaponEnchantedReason == 0xFFFFFFFF)
+                        uiWeaponEnchantedReason = AppendPointerAndGetId((void*)&EnhanceWeaponEffect_GetWeaponEnchantedString);
+                    auiReason = uiWeaponEnchantedReason;
+                    return false;
+                }
+                return true;
+            }
+            if (uiNoWeaponReason == 0xFFFFFFFF)
+                uiNoWeaponReason = AppendPointerAndGetId((void*)&EnhanceWeaponEffect_GetNoWeaponString_address);
+            auiReason = uiNoWeaponReason;
+        }
+    }
+    return false;
+}
+}   // namespace ns_EnhanceWeaponEffect_CheckCast
+
+// @f4 0x140d23a30
+namespace ns_EnhanceWeaponEffect_ClearTargetImpl {
+class Actor;
+class AIProcess;
+
+class MagicTarget
+{
+public:
+    Actor* GetTargetAsActor();
+};
+
+struct ActorInventoryEvent;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+class AIProcess
+{
+public:
+    void AIProcess_UnregisterActorInventoryEventSink(BSTEventSink<ActorInventoryEvent>* apSink);
+};
+
+class Actor
+{
+public:
+    char pad[0x300];
+    AIProcess* currentProcess;     // 0x300
+
+    AIProcess* GetCurrentProcess() const { return currentProcess; }
+};
+
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+
+    char pad08[0x58 - 0x8];
+    MagicTarget* pTarget;          // 0x58
+    char pad60[0xb8 - 0x60];
+
+    Actor* GetTargetActor() const { return pTarget ? pTarget->GetTargetAsActor() : 0; }
+};
+
+class ValueModifierEffect : public ActiveEffect
+{
+public:
+    virtual void ClearTargetImpl();
+};
+
+class DualValueModifierEffect : public ValueModifierEffect
+{
+};
+
+class ActorValueInfo;
+
+class EnhanceWeaponEffect : public DualValueModifierEffect, public BSTEventSink<ActorInventoryEvent>
+{
+public:
+    virtual void ClearTargetImpl();
+
+    const ActorValueInfo* pSecondaryActorValue;   // 0xc0
+};
+
+// src: PC_PDB_2019 0x140d23a30
+void EnhanceWeaponEffect::ClearTargetImpl()
+{
+    Actor* actor = GetTargetActor();
+    AIProcess* process = actor ? actor->GetCurrentProcess() : 0;
+    if (process)
+        process->AIProcess_UnregisterActorInventoryEventSink(this);
+    ValueModifierEffect::ClearTargetImpl();
+}
+}   // namespace ns_EnhanceWeaponEffect_ClearTargetImpl
+
+// @f4 0x140d23a80
+namespace ns_EnhanceWeaponEffect_ClearWeaponEnchantment {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    uint8_t pad0[0x78];
+    Object2* m78;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x1a];
+    unsigned char m1a;
+};
+
+struct Object3
+{
+    uint8_t pad0[0x58];
+    void* m58;
+    void EnhanceWeaponEffect_ClearWeaponEnchantment();
+};
+
+struct Object4
+{
+    uint8_t pad0[0x300];
+    void* m300;
+};
+
+struct StackObj20
+{
+    void* m0;
+    void* __restrict m8;
+};
+
+Object* ActiveEffect_QEffectSetting(void*);
+Object4* MagicTarget_GetTargetAsActor(void*);
+void* AIProcess_ForEachEquippedWeapon_lambda_83504d80(void*, void*);
+
+void Object3::EnhanceWeaponEffect_ClearWeaponEnchantment()
+{
+    void* tmp2;
+    void* tmp;
+    StackObj20 tmp3;
+    void* value5 = 0;
+    if (((Object*)ActiveEffect_QEffectSetting(this))->m78 != 0)
+    {
+        void* value4 = 0;
+        if (((Object*)ActiveEffect_QEffectSetting(this))->m78->m1a == 0x18)
+        {
+            Object* result3;
+            result3 = (Object*)ActiveEffect_QEffectSetting(this);
+            value4 = result3->m78;
+            value5 = value4;
+        }
+    }
+    void* value6;
+    value6 = this->m58;
+    tmp = value5;
+    if (value6 && value5 != 0)
+    {
+        Object4* result4 = (Object4*)MagicTarget_GetTargetAsActor(value6);
+        tmp2 = result4;
+        if (result4 != 0)
+        {
+            tmp3.m0 = &tmp2;
+            tmp3.m8 = &tmp;
+            AIProcess_ForEachEquippedWeapon_lambda_83504d80(result4->m300, &tmp3);
+        }
+    }
+}
+}   // namespace ns_EnhanceWeaponEffect_ClearWeaponEnchantment
+
+// @f4 0x140d23b10
+namespace ns_EnhanceWeaponEffect_Finish {
+class TESForm
+{
+public:
+    char pad00[0x1a];
+    uint8_t formType;       // 0x1a
+};
+
+class EffectSetting
+{
+public:
+    char pad00[0x78];
+    TESForm* pAssociatedForm;   // 0x78
+};
+
+class MagicTarget
+{
+public:
+    Actor* GetTargetAsActor();
+};
+
+template <class T> class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+struct ActorInventoryEvent;
+
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Finish();
+    EffectSetting* QEffectSetting() const;
+
+    char pad08[0x58 - 0x8];
+    MagicTarget* pTarget;       // 0x58
+    char pad60[0xb8 - 0x60];
+};
+
+class ValueModifierEffect : public ActiveEffect
+{
+protected:
+    virtual void Finish();
+};
+
+class DualValueModifierEffect : public ValueModifierEffect
+{
+};
+
+void AIProcess_UnregisterActorInventoryEventSink(AIProcess* apProcess, BSTEventSink<ActorInventoryEvent>* apSink);
+
+struct EquippedWeaponFunctor
+{
+    Actor** ppActor;
+    TESForm** ppForm;
+};
+void AIProcess_ForEachEquippedWeapon_lambda_83504d80(AIProcess* apProcess, EquippedWeaponFunctor* apFunctor);
+
+static inline void ForEachEquippedWeapon(MagicTarget* apTarget, TESForm* apForm)
+{
+    if (apTarget && apForm)
+    {
+        Actor* pActor = apTarget->GetTargetAsActor();
+        if (pActor)
+        {
+            EquippedWeaponFunctor kFunctor;
+            kFunctor.ppActor = &pActor;
+            kFunctor.ppForm = &apForm;
+            AIProcess_ForEachEquippedWeapon_lambda_83504d80(pActor->pCurrentProcess, &kFunctor);
+        }
+    }
+}
+
+class EnhanceWeaponEffect : public DualValueModifierEffect, public BSTEventSink<ActorInventoryEvent>
+{
+public:
+    virtual void Finish();
+
+    const void* pSecondaryActorValue;   // 0xc0
+};
+
+// src: PC_PDB_2019 0x140d23b10
+void EnhanceWeaponEffect::Finish()
+{
+    Actor* pActor = pTarget ? pTarget->GetTargetAsActor() : 0;
+    AIProcess* pProcess = pActor ? pActor->pCurrentProcess : 0;
+    TESForm* pForm = 0;
+    if (pProcess)
+        AIProcess_UnregisterActorInventoryEventSink(pProcess, this);
+
+    if (QEffectSetting()->pAssociatedForm)
+    {
+        if (QEffectSetting()->pAssociatedForm->formType == 0x18)
+            pForm = QEffectSetting()->pAssociatedForm;
+    }
+
+    ForEachEquippedWeapon(pTarget, pForm);
+    ValueModifierEffect::Finish();
+}
+}   // namespace ns_EnhanceWeaponEffect_Finish
+
+// @f4 0x140d23be0
+namespace ns_EnhanceWeaponEffect_FinishLoadGame {
+extern "C" bool EnhanceWeaponEffect_SetWeaponEnchantment(void* self);
+extern "C" void ActiveEffect_Dispel(void* self, bool flag);
+extern "C" void ActiveEffect_FinishLoadGame(void* self, void* arg);
+
+struct Cls {
+    uint8_t unk00[0x84];
+    uint32_t flags84;
+};
+
+extern "C" void EnhanceWeaponEffect_FinishLoadGame(Cls* self, void* arg)
+{
+    uint8_t v = static_cast<uint8_t>(self->flags84 >> 0xf);
+    uint8_t n = static_cast<uint8_t>(~v);
+    if ((n & 1) != 0) {
+        if (!EnhanceWeaponEffect_SetWeaponEnchantment(self)) {
+            ActiveEffect_Dispel(self, true);
+            return;
+        }
+    }
+    ActiveEffect_FinishLoadGame(self, arg);
+}
+}   // namespace ns_EnhanceWeaponEffect_FinishLoadGame
+
+// @f4 0x140d23c40
+namespace ns_EnhanceWeaponEffect_GetAdditionalActorValue {
+struct Obj {
+    char m_pad_0x0[0xc0];
+    void* m_value;
+};
+
+void* EnhanceWeaponEffect_GetAdditionalActorValue(Obj* self) { return self->m_value; }
+}   // namespace ns_EnhanceWeaponEffect_GetAdditionalActorValue
+
+// @f4 0x140d23c50
+namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment {
+uint64_t ActiveEffect_QEffectSetting(uint64_t);
+
+uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t arg1)
+{
+    const uint64_t callResult91 = ActiveEffect_QEffectSetting(arg1);
+    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(callResult91 + 0x78);
+    if (!(value141 == 0)) {
+        const uint64_t callResult241 = ActiveEffect_QEffectSetting(arg1);
+        const uint64_t value291 = *reinterpret_cast<const uint64_t*>(callResult241 + 0x78);
+        const uint8_t value331 = *reinterpret_cast<const uint8_t*>(value291 + 0x1a);
+        if (!(value331 != 0x18)) {
+            const uint64_t callResult421 = ActiveEffect_QEffectSetting(arg1);
+            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(callResult421 + 0x78);
+            return value471;
+        } else {
+            return static_cast<uint64_t>(0);
+        }
+    } else {
+        return static_cast<uint64_t>(0);
+    }
+}
+}   // namespace ns_EnhanceWeaponEffect_GetAssociatedEnchantment
+
+// @f4 0x140d23ca0
+namespace ns_EnhanceWeaponEffect_GetNoWeaponString {
+// Same code as 0x140043c10 (matched). Original name unknown.
+
+extern void* sMagicEnhanceWeaponNoWeapon_uValue_str;
+
+void* EnhanceWeaponEffect_GetNoWeaponString()
+{
+    return sMagicEnhanceWeaponNoWeapon_uValue_str;
+}
+}   // namespace ns_EnhanceWeaponEffect_GetNoWeaponString
+
+// @f4 0x140d23cb0
+namespace ns_EnhanceWeaponEffect_GetSecondaryAVWeight {
+extern float real_3f800000;
+
+float EnhanceWeaponEffect_GetSecondaryAVWeight()
+{
+    return real_3f800000;
+}
+}   // namespace ns_EnhanceWeaponEffect_GetSecondaryAVWeight
+
+// @f4 0x140d23cc0
+namespace ns_EnhanceWeaponEffect_GetWeaponEnchantedString {
+extern void* sMagicEnhanceWeaponWeaponEnchanted_uValue_str;
+
+void* EnhanceWeaponEffect_GetWeaponEnchantedString()
+{
+    return sMagicEnhanceWeaponWeaponEnchanted_uValue_str;
+}
+}   // namespace ns_EnhanceWeaponEffect_GetWeaponEnchantedString
+
+// @f4 0x140d23db0
+namespace ns_EnhanceWeaponEffect_ProcessEvent {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+struct Object6;
+
+struct Object
+{
+    uint8_t pad0[0x40];
+    void* m40;
+    uint8_t pad48[0x70];
+    void* mb8;
+    uint8_t padc0[0x60];
+    void* m120;
+};
+
+struct Object2
+{
+    int m0;
+};
+
+struct Object3
+{
+    uint8_t pad0[0x130];
+    void* m130;
+};
+
+struct Object4
+{
+    void* m0;
+    uint8_t pad8[0x108];
+    void* m110;
+};
+
+struct Object5
+{
+    uint32_t m0;
+};
+
+struct Object6
+{
+    uint8_t pad0[0x300];
+    void* m300;
+};
+
+extern "C" uint64_t Actor_GetMagicEquipSlot(uint64_t, uint64_t);
+extern "C" uint64_t TESObjectREFR_GetEquipIndex(uint64_t, uint64_t, uint64_t);
+void* BSTSingletonImplicit_ActorValue_QInstance();
+void ActiveEffect_Dispel(uint64_t, uint8_t);
+Object6* MagicTarget_GetTargetAsActor(void*);
+void Actor_SetCurrentWeaponEnchantment(int64_t, uint64_t, uint32_t);
+void Actor_SetSelectedSpell(int64_t, uint32_t, uint64_t);
+
+int EnhanceWeaponEffect_ProcessEvent(Object* apThis, Object2* apEvent, void* apSource)
+{
+    Object6* actor;
+    Object4* sink;
+    void* spell;
+    Object3* instance;
+    bool sameActorValue;
+    uint64_t equipSlot;
+    Object5* equipIndex;
+    uint32_t equipIndexValue;
+    uint64_t equipSlot2;
+    Object5* equipIndex2;
+    uint32_t equipIndexValue2;
+
+    actor = (Object6*)MagicTarget_GetTargetAsActor(*(void**)((uint8_t*)apThis - 0x60));
+    uint8_t* base = (uint8_t*)apThis;
+    sink = (Object4*)(base - 0xb8);
+    void* vtable = *(void**)sink;
+    spell = ((void* (*)(void*))(*(void**)((uint8_t*)vtable + 0x110)))(sink);
+    instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance();
+    if ((*(void**)(base - 0x20) == instance->m130) ||
+        ((spell != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), spell == instance->m130))))
+    {
+        sameActorValue = true;
+    }
+    else
+    {
+        sameActorValue = false;
+    }
+
+    if (apEvent->m0)
+    {
+        if (apEvent->m0 != 2)
+        {
+            return 0;
+        }
+        if ((0 != actor) && (actor->m300 != 0))
+        {
+            uint32_t source0 = 0;
+            uint32_t source1 = sameActorValue == 0 ? 1 : 0;
+            Actor_SetSelectedSpell((int64_t)actor, source1, source0);
+            equipSlot = Actor_GetMagicEquipSlot((uint64_t)actor, source1);
+            equipIndex = (Object5*)TESObjectREFR_GetEquipIndex((uint64_t)actor, (uint64_t)&equipIndexValue, equipSlot);
+            Actor_SetCurrentWeaponEnchantment((int64_t)actor, 0, equipIndex->m0);
+
+            if (spell != 0)
+            {
+                uint32_t source2 = sameActorValue != 0 ? 1 : 0;
+                Actor_SetSelectedSpell((int64_t)actor, source2, 0);
+                equipSlot2 = Actor_GetMagicEquipSlot((uint64_t)actor, source2);
+                equipIndex2 = (Object5*)TESObjectREFR_GetEquipIndex((uint64_t)actor, (uint64_t)&equipIndexValue2, equipSlot2);
+                Actor_SetCurrentWeaponEnchantment((int64_t)actor, 0, equipIndex2->m0);
+            }
+        }
+    }
+    ActiveEffect_Dispel((uint64_t)sink, 1);
+    return 0;
+}
+}   // namespace ns_EnhanceWeaponEffect_ProcessEvent
+
+// @f4 0x140d23ee0
+namespace ns_EnhanceWeaponEffect_Revert {
+class Actor;
+class AIProcess;
+
+class MagicTarget
+{
+public:
+    Actor* GetTargetAsActor();
+};
+
+struct ActorInventoryEvent;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+class AIProcess
+{
+public:
+    void AIProcess_UnregisterActorInventoryEventSink(BSTEventSink<ActorInventoryEvent>* apSink);
+};
+
+class Actor
+{
+public:
+    char pad[0x300];
+    AIProcess* currentProcess;     // 0x300
+
+    AIProcess* GetCurrentProcess() const { return currentProcess; }
+};
+
+class BGSLoadFormBuffer;
+
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    char pad08[0x58 - 0x8];
+    MagicTarget* pTarget;          // 0x58
+    char pad60[0xb8 - 0x60];
+
+    Actor* GetTargetActor() const { return pTarget ? pTarget->GetTargetAsActor() : 0; }
+};
+
+class ValueModifierEffect : public ActiveEffect
+{
+public:
+    virtual void ClearTargetImpl();
+};
+
+class DualValueModifierEffect : public ValueModifierEffect
+{
+};
+
+class ActorValueInfo;
+
+class EnhanceWeaponEffect : public DualValueModifierEffect, public BSTEventSink<ActorInventoryEvent>
+{
+public:
+    virtual void Revert(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    const ActorValueInfo* pSecondaryActorValue;   // 0xc0
+};
+
+// src: PC_PDB_2019 0x140d23ee0
+void EnhanceWeaponEffect::Revert(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    ActiveEffect::Revert(apLoadGameBuffer);
+    Actor* actor = GetTargetActor();
+    AIProcess* process = actor ? actor->GetCurrentProcess() : 0;
+    if (process)
+        process->AIProcess_UnregisterActorInventoryEventSink(this);
+}
+}   // namespace ns_EnhanceWeaponEffect_Revert
+
+// @f4 0x140d23f40
+namespace ns_EnhanceWeaponEffect_SetWeaponEnchantment {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x78];
+    Object2* m78; // +0x78
+};
+
+struct Object2
+{
+    uint8_t pad0[0x1a];
+    unsigned char m1a; // +0x1a
+};
+
+struct Object3
+{
+    uint8_t pad0[0x58];
+    void* m58; // +0x58
+    uint8_t pad60[0x38];
+    void* m98; // +0x98
+    uint8_t pada0[0x20];
+    void* mc0; // +0xc0
+};
+
+struct Object4
+{
+    uint8_t pad0[0x300];
+    void* m300; // +0x300
+};
+
+struct Object5
+{
+    uint8_t pad0[0x130];
+    void* m130; // +0x130
+    uint8_t pad138[0x158];
+    void* m290; // +0x290
+};
+
+struct StackObj20
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+    void* m10; // +0x10
+};
+
+Object5* BSTSingletonImplicit_ActorValue_QInstance();
+Object* ActiveEffect_QEffectSetting(void*);
+Object4* MagicTarget_GetTargetAsActor(void*);
+void* AIProcess_ForEachEquippedItem_lambda_46c95da9(void*, unsigned char, void*);
+
+uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(Object3* apArg1)
+{
+    void* tmp;
+    void* tmp2;
+    int tmp3;
+    void* tmp4;
+    StackObj20 tmp5;
+    void* value5 = 0;
+    Object* result = (Object*)ActiveEffect_QEffectSetting(apArg1);
+    if ((&result->m78)[0] != 0)
+    {
+        Object* result2 = (Object*)ActiveEffect_QEffectSetting(apArg1);
+        void* value4 = 0;
+        if (result2->m78->m1a == 0x18)
+        {
+            Object* result3 = (Object*)ActiveEffect_QEffectSetting(apArg1);
+            value4 = result3->m78;
+            value5 = value4;
+        }
+    }
+    void* value6 = apArg1->m58;
+    tmp = value5;
+    if (value6 != 0 && value5)
+    {
+        Object4* result4 = (Object4*)MagicTarget_GetTargetAsActor(value6);
+        tmp2 = result4;
+        if (result4 != 0)
+        {
+            tmp3 = 0;
+            tmp5.m0 = &tmp2;
+            tmp5.m8 = &tmp;
+            tmp5.m10 = &tmp3;
+            tmp4 = &tmp5;
+            AIProcess_ForEachEquippedItem_lambda_46c95da9((&result4->m300)[0], 0x2b, &tmp4);
+            if ((unsigned int)tmp3 > 1)
+            {
+                if ((tmp3 & 1) == 0)
+                {
+                    Object5* result6 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+                    void* value10 = (&result6->m130)[0];
+                    (&apArg1->mc0)[0] = 0;
+                    apArg1->m98 = value10;
+                    return true;
+                }
+            }
+            if (1 == tmp3)
+            {
+                Object5* result7 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+                void* value12 = result7->m290;
+                apArg1->mc0 = 0;
+                apArg1->m98 = value12;
+                return true;
+            }
+            Object5* result8 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+            void* value14 = (&result8->m130)[0];
+            Object5* result9 = (Object5*)BSTSingletonImplicit_ActorValue_QInstance();
+            void* value16 = result9->m290;
+            apArg1->mc0 = value14;
+            (&apArg1->m98)[0] = value16;
+            return true;
+        }
+    }
+    return false;
+}
+}   // namespace ns_EnhanceWeaponEffect_SetWeaponEnchantment
+
+// @f4 0x140d24080
+namespace ns_EnhanceWeaponEffect_Start {
+void ActiveEffect_Dispel(void*, bool);
+void ValueModifierEffect_Start(void*);
+uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(void*);
+
+void EnhanceWeaponEffect_Start(void* object)
+{
+    if (EnhanceWeaponEffect_SetWeaponEnchantment(object) == 0) {
+        ActiveEffect_Dispel(object, true);
+        return;
+    }
+    ValueModifierEffect_Start(object);
+}
+}   // namespace ns_EnhanceWeaponEffect_Start
+
+// @f4 0x142a9edd0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect
+
+// @f4 0x142a9ee00
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EnhanceWeaponEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EnhanceWeaponEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EnhanceWeaponEffect
+
+// @f4 0x142a9ee10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect
+
+// @f4 0x142a9ee20
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2
+
+// @f4 0x142a9ee30
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3
+
+// @f4 0x142a9ee40
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4
+
+// @f4 0x142a9ee50
+namespace ns_init_DEG_15_EnhanceWeaponEffect {
+extern float DEG_1_EnhanceWeaponEffect;
+extern float real_41700000;
+extern float DEG_15_EnhanceWeaponEffect;
+
+void init_DEG_15_EnhanceWeaponEffect()
+{
+	DEG_15_EnhanceWeaponEffect = real_41700000 * DEG_1_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_DEG_15_EnhanceWeaponEffect
+
+// @f4 0x142a9ee70
+namespace ns_init_DEG_1_EnhanceWeaponEffect {
+extern float DEG_TO_RAD_EnhanceWeaponEffect;
+extern float DEG_1_EnhanceWeaponEffect;
+
+void init_DEG_1_EnhanceWeaponEffect()
+{
+    DEG_1_EnhanceWeaponEffect = DEG_TO_RAD_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_DEG_1_EnhanceWeaponEffect
+
+// @f4 0x142a9ee90
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect {
+extern unsigned char EmptyIdentifierSC_EnhanceWeaponEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_EnhanceWeaponEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EnhanceWeaponEffect
+
+// @f4 0x142a9eea0
+namespace ns_init_enhanceWeaponRegistrar {
+extern unsigned char enhanceWeaponRegistrar[];
+
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), void (*)(), void (*)());
+void CheckEnhanceWeaponTarget_ActiveEffectFactory_CheckTargetArgs();
+void EnhanceWeaponEffect_CheckCast();
+void EnhanceWeaponEffect_Instantiate();
+
+void init_enhanceWeaponRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(enhanceWeaponRegistrar, 39, EnhanceWeaponEffect_Instantiate, EnhanceWeaponEffect_CheckCast, CheckEnhanceWeaponTarget_ActiveEffectFactory_CheckTargetArgs);
+}
+}   // namespace ns_init_enhanceWeaponRegistrar
+
+// @f4 0x142a9eee0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_EnhanceWeaponEffect {
+extern float fHk2BSScaleSC_EnhanceWeaponEffect;
+extern float fBS2HkScaleSC_EnhanceWeaponEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_EnhanceWeaponEffect()
+{
+    fBS2HkScaleSC_EnhanceWeaponEffect = 1.0f / fHk2BSScaleSC_EnhanceWeaponEffect;
+    return 1.0f / fHk2BSScaleSC_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_EnhanceWeaponEffect
+
+// @f4 0x142a9ef00
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EnhanceWeaponEffect {
+extern float DEG_15_EnhanceWeaponEffect;
+extern float fMaxAngleToConsiderForwardC_EnhanceWeaponEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_EnhanceWeaponEffect()
+{
+    fMaxAngleToConsiderForwardC_EnhanceWeaponEffect = DEG_15_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EnhanceWeaponEffect
+
+// @f4 0x142a9ef20
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect {
+extern float DEG_15_EnhanceWeaponEffect;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect = DEG_15_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_EnhanceWeaponEffect
+
+// @f4 0x142a9ef40
+namespace ns_init_Movement_Constants_fSmallAngleS_EnhanceWeaponEffect {
+extern float DEG_1_EnhanceWeaponEffect;
+extern float fSmallAngleS_EnhanceWeaponEffect;
+
+void init_Movement_Constants_fSmallAngleS_EnhanceWeaponEffect()
+{
+    fSmallAngleS_EnhanceWeaponEffect = DEG_1_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_EnhanceWeaponEffect
+
+// @f4 0x142a9ef60
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EnhanceWeaponEffect {
+extern float DEG_1_EnhanceWeaponEffect;
+extern float fSmallAngleSpeedS_EnhanceWeaponEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_EnhanceWeaponEffect()
+{
+    fSmallAngleSpeedS_EnhanceWeaponEffect = DEG_1_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EnhanceWeaponEffect
+
+// @f4 0x142a9ef80
+namespace ns_init_bhkConvert_vBS2HkScaleSC_EnhanceWeaponEffect {
+extern float fBS2HkScaleSC_EnhanceWeaponEffect;
+extern float vBS2HkScaleSC_EnhanceWeaponEffect;
+extern float vBS2HkScaleSC_m128_f32_1_EnhanceWeaponEffect;
+extern float vBS2HkScaleSC_m128_f32_2_EnhanceWeaponEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_EnhanceWeaponEffect()
+{
+	vBS2HkScaleSC_EnhanceWeaponEffect = fBS2HkScaleSC_EnhanceWeaponEffect;
+	vBS2HkScaleSC_m128_f32_1_EnhanceWeaponEffect = fBS2HkScaleSC_EnhanceWeaponEffect;
+	vBS2HkScaleSC_m128_f32_2_EnhanceWeaponEffect = fBS2HkScaleSC_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_EnhanceWeaponEffect
+
+// @f4 0x142a9efb0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect {
+extern float fHk2BSScaleSC_EnhanceWeaponEffect;
+extern float vHk2BSScaleSC_EnhanceWeaponEffect;
+extern float vHk2BSScaleSC_m128_f32_1_EnhanceWeaponEffect;
+extern float vHk2BSScaleSC_m128_f32_2_EnhanceWeaponEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect()
+{
+	vHk2BSScaleSC_EnhanceWeaponEffect = fHk2BSScaleSC_EnhanceWeaponEffect;
+	vHk2BSScaleSC_m128_f32_1_EnhanceWeaponEffect = fHk2BSScaleSC_EnhanceWeaponEffect;
+	vHk2BSScaleSC_m128_f32_2_EnhanceWeaponEffect = fHk2BSScaleSC_EnhanceWeaponEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_EnhanceWeaponEffect
+
+// @f4 0x142bd9510
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EnhanceWeaponEffect
+
+// @f4 0x142bd9570
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect
+
+// @f4 0x142bd9580
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_2
+
+// @f4 0x142bd9590
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_3
+
+// @f4 0x142bd95a0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EnhanceWeaponEffect_4

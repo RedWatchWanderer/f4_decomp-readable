@@ -1,0 +1,3478 @@
+// Functions of bnet/FixedString in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+#include <algorithm>
+#include <utility>
+#include <stdint.h>
+#include <intrin.h>
+#include <string.h>
+#include <cstring>
+#include <atomic>
+#include <vector>
+#include "BSSpinLock.h"
+#include <cstdint>
+#include <memory>
+#include <stdarg.h>
+#include <type_traits>
+#include <xmemory>
+#include <cstdarg>
+#include <stdexcept>
+#include <stddef.h>
+#include <bitset>
+#include "BSTArray.h"
+#include <cstddef>
+#include <stdlib.h>
+#include <stdio.h>
+#include <wchar.h>
+#include <math.h>
+
+// @f4 0x1425a8fe0
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_char {
+// src: PC_PDB_2019 0x1425a8fe0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_2(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_2(this);
+}
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_char
+
+// @f4 0x1425a90e0
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_dtor {
+struct ArrayBuffer
+{
+    void* data;
+    uint64_t size;
+    uint64_t capacity;
+};
+
+typedef void (*DataReleaser)(void* data);
+
+extern DataReleaser bnet_impl_detail_ToValue_ctor_helper_address;
+
+void bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_dtor(ArrayBuffer* buffer)
+{
+    if (buffer->data != NULL)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(buffer->data);
+        buffer->data = NULL;
+        buffer->size = 0;
+        buffer->capacity = 0;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1425af6f0
+namespace ns_bnet_impl_FixedString_4_1_1_bnet_impl_StdAllocator_char_dtor {
+// A three-pointer block that owns its first pointer.
+struct OwnedBlock
+{
+    void* data;       // 0x00
+    void* unk08;      // 0x08
+    void* unk10;      // 0x10
+};
+
+// Deallocator the engine publishes for these blocks.
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+// Releases the owned block and clears the three pointers.
+void bnet_impl_FixedString_4_1_1_bnet_impl_StdAllocator_char_dtor(OwnedBlock* block)
+{
+    if (block->data != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(block->data);
+        block->data = nullptr;
+        block->unk08 = nullptr;
+        block->unk10 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_4_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1425af720
+namespace ns_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1425df2a0
+namespace ns_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1425df2d0
+namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1425df300
+namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1425e2780
+namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_char {
+// src: PC_PDB_2019 0x1425e2780
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_BSModsManager(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_BSModsManager(this);
+}
+}   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_char
+
+// @f4 0x1425e8ca0
+namespace ns_bnet_impl_FixedString_256_1_0_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1425e8ca0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_4(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_4(this);
+}
+}   // namespace ns_bnet_impl_FixedString_256_1_0_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425e9330
+namespace ns_bnet_impl_FixedString_256_1_0_bnet_impl_StdAllocator_char_dtor {
+// A three-pointer block that owns its first pointer.
+struct OwnedBlock
+{
+    void* data;       // 0x00
+    void* unk08;      // 0x08
+    void* unk10;      // 0x10
+};
+
+// Deallocator the engine publishes for these blocks.
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+// Releases the owned block and clears the three pointers.
+void bnet_impl_FixedString_256_1_0_bnet_impl_StdAllocator_char_dtor(OwnedBlock* block)
+{
+    if (block->data != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(block->data);
+        block->data = nullptr;
+        block->unk08 = nullptr;
+        block->unk10 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_256_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1425e9770
+namespace ns_bnet_impl_FixedString_operator_assign {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_4(BnetBuffer* self);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    BnetBuffer& Reset();
+};
+BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_4(this); return *this; }
+}   // namespace ns_bnet_impl_FixedString_operator_assign
+
+// @f4 0x1425f9390
+namespace ns_bnet_impl_FixedString_4_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1425f9390
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_9(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_9(this);
+}
+}   // namespace ns_bnet_impl_FixedString_4_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425f93d0
+namespace ns_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char {
+void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(void*, void*, void*);
+
+void* bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(void* apArg1, void* apArg2)
+{
+    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
+    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    void* r8 = *(void**)((uint8_t*)apArg2 + 8);
+    void* rdx = (uint8_t*)apArg2 + 0x10;
+    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(apArg1, rdx, r8);
+    return apArg1;
+}
+}   // namespace ns_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char
+
+// @f4 0x1425f9400
+namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char {
+// Small-buffer string: header, length, then the inline characters.
+struct InlineString
+{
+    void* vtable;
+    uint64_t length;    // 0x08
+    char buffer[0x10];  // 0x10
+};
+
+void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_5(InlineString* string, const char* text, uint64_t length);
+
+// Copy-constructs string from other: starts empty, then assigns other's characters.
+InlineString* bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char(InlineString* string, const InlineString* other)
+{
+    string->length = 0;
+    string->buffer[0] = 0;
+    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_5(string, other->buffer, other->length);
+    return string;
+}
+}   // namespace ns_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_33_0_1_bnet_impl_StdAllocator_char
+
+// @f4 0x1425f9430
+namespace ns_bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_Append_11(void*, void*, void*);
+
+void* bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor(void* apArg1, void* apArg2)
+{
+    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
+    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    void* r8 = *(void**)((uint8_t*)apArg2 + 8);
+    void* rdx = (uint8_t*)apArg2 + 0x10;
+    bnet_impl_detail_FixedString_Append_11(apArg1, rdx, r8);
+    return apArg1;
+}
+}   // namespace ns_bnet_impl_FixedString_37_0_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425f9460
+namespace ns_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1425f9460
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_12(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_12(this);
+}
+}   // namespace ns_bnet_impl_FixedString_65_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425f94a0
+namespace ns_bnet_impl_FixedString_129_0_1_bnet_impl_StdAllocator_char_ctor {
+// Buffer of a fixed-capacity string: an allocator pointer, the current
+// length and the character data. src: reasoned
+struct BNetFixedBuffer {
+	void* allocator;
+	unsigned __int64 length;
+	char data;
+};
+
+// Appends characters to a fixed-size string buffer. src: reasoned
+void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_7(BNetFixedBuffer* target, const char* text, unsigned __int64 length);
+
+// Clears the buffer and copies in the contents of another one. src: reasoned
+BNetFixedBuffer* bnet_impl_FixedString_129_0_1_bnet_impl_StdAllocator_char_ctor(BNetFixedBuffer* target, const BNetFixedBuffer* source)
+{
+	target->length = 0;
+	target->data = 0;
+	bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_7(target, &source->data, source->length);
+	return target;
+}
+}   // namespace ns_bnet_impl_FixedString_129_0_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425f9d80
+namespace ns_bnet_impl_FixedString_operator_assign_2 {
+struct bnet_impl_FixedString_operator_assign;
+void bnet_impl_detail_FixedString_Append_7(bnet_impl_FixedString_operator_assign* apThis);
+
+struct Ptr
+{
+	void* p;
+	Ptr() : p(0) {}
+};
+
+struct bnet_impl_FixedString_operator_assign
+{
+	char pad00[8];
+	Ptr kData;
+	bool bFlag;
+	bnet_impl_FixedString_operator_assign();
+};
+
+bnet_impl_FixedString_operator_assign::bnet_impl_FixedString_operator_assign() :
+	bFlag(false)
+{
+	bnet_impl_detail_FixedString_Append_7(this);
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_2
+
+// @f4 0x1425f9db0
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_3(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_3(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x1425f9e20
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_char {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_2(BnetBuffer* self);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    BnetBuffer& Reset();
+};
+BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_2(this); return *this; }
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_char
+
+// @f4 0x1425fc160
+namespace ns_bnet_impl_FixedString_operator_assign_3 {
+extern "C" void bnet_impl_detail_FixedString_Append_14(void* dst, const char* src, void* ptr);
+
+struct _Base_1425fc160 {
+    uint8_t pad00[0x8];
+    void* ptr;
+};
+
+struct _MoveObj_1425fc160 : _Base_1425fc160 {
+    char buf[8];
+
+    _MoveObj_1425fc160* MoveConstruct(_MoveObj_1425fc160* rhs);
+};
+
+// Move-constructs by zeroing destination, transferring payload via bnet_impl_detail_FixedString_Append_14, and clearing source.
+// src: reasoned name
+_MoveObj_1425fc160* _MoveObj_1425fc160::MoveConstruct(_MoveObj_1425fc160* rhs) {
+    ptr = 0;
+    buf[0] = 0;
+    bnet_impl_detail_FixedString_Append_14(this, rhs->buf, rhs->ptr);
+    rhs->ptr = 0;
+    rhs->buf[0] = 0;
+    return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_3
+
+// @f4 0x1425fe520
+namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
+struct StringHeapStorage {
+    char* first;
+    char* last;
+    char* capacityEnd;
+    StringHeapStorage() : first(0), last(0), capacityEnd(0) {}
+    ~StringHeapStorage() { if (first) bnet_impl_detail_ToValue_ctor_helper(first); }
+};
+
+namespace bnet { namespace _impl {
+template<class T> class StdAllocator;
+namespace _detail {
+template<class C, int Capacity, int Grow, int Terminate, class Allocator>
+class FixedString {
+protected:
+    StringHeapStorage heap;
+    size_t length;
+    char local[Capacity];
+    size_t heapCapacity() const { return heap.capacityEnd - heap.first; }
+    const char* data() const { return heapCapacity() ? heap.first : local; }
+    size_t size() const { return length; }
+    void copyFrom(const FixedString& other) { Append(other.data(), other.size()); }
+private:
+    void Append(const C*, size_t);
+};
+} } }
+
+class InlineStringValue32 : public bnet::_impl::_detail::FixedString<char,32,1,1,bnet::_impl::StdAllocator<char> > {
+public:
+    InlineStringValue32(const InlineStringValue32& other);
+};
+
+// src: reasoned from inline character capacity and string append
+InlineStringValue32::InlineStringValue32(const InlineStringValue32& other) {
+    length = 0;
+    local[0] = '\0';
+    heap.last = heap.first;
+    copyFrom(other);
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425fe580
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
+struct StringHeapStorage {
+    char* first;
+    char* last;
+    char* capacityEnd;
+    StringHeapStorage() : first(0), last(0), capacityEnd(0) {}
+    ~StringHeapStorage() { if (first) bnet_impl_detail_ToValue_ctor_helper(first); }
+};
+
+class InlineString40 {
+    StringHeapStorage heap;
+    size_t length;
+    char local[40];
+    size_t heapCapacity() const { return heap.capacityEnd - heap.first; }
+    const char* data() const { return heapCapacity() ? heap.first : local; }
+    size_t size() const { return length; }
+public:
+    void bnet_impl_detail_FixedString_Append_3(const char*, size_t);
+    InlineString40(const InlineString40& other);
+};
+
+// src: reasoned from inline character capacity and string append
+InlineString40::InlineString40(const InlineString40& other) : length(0) {
+    local[0] = '\0';
+    heap.last = heap.first;
+    bnet_impl_detail_FixedString_Append_3(other.data(), other.size());
+}
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425fe5e0
+namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
+struct StringHeapStorage {
+    char* first;
+    char* last;
+    char* capacityEnd;
+    StringHeapStorage() : first(0), last(0), capacityEnd(0) {}
+    ~StringHeapStorage() { if (first) bnet_impl_detail_ToValue_ctor_helper(first); }
+};
+
+class InlineString2000 {
+    StringHeapStorage heap;
+    size_t length;
+    char local[2000];
+    size_t heapCapacity() const { return heap.capacityEnd - heap.first; }
+    const char* data() const { return heapCapacity() ? heap.first : local; }
+    size_t size() const { return length; }
+public:
+    void bnet_impl_detail_FixedString_Append_15(const char*, size_t);
+    InlineString2000(const InlineString2000& other);
+};
+
+// src: reasoned from inline character capacity and string append
+InlineString2000::InlineString2000(const InlineString2000& other) : length(0) {
+    local[0] = '\0';
+    heap.last = heap.first;
+    bnet_impl_detail_FixedString_Append_15(other.data(), other.size());
+}
+}   // namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1425ff110
+namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(BnetBuffer* self, const char* data, size_t size);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
+    BnetBuffer& Assign(const BnetBuffer& o);
+};
+BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(this, o.Data(), n); return *this; }
+}   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x1425ff160
+namespace ns_bnet_impl_FixedString_operator_assign_4 {
+void bnet_impl_detail_FixedString_Append_14(void*, void*, void*);
+
+void* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char(void* apArg1, void* apArg2)
+{
+    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
+    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    void* r8 = *(void**)((uint8_t*)apArg2 + 8);
+    void* rdx = (uint8_t*)apArg2 + 0x10;
+    bnet_impl_detail_FixedString_Append_14(apArg1, rdx, r8);
+    return apArg1;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_4
+
+// @f4 0x1425ff190
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
+// A text buffer with 40 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[40];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_3(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_2(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_2(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_3(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_operator_assign_2
+
+// @f4 0x1425ff1e0
+namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign {
+// A text buffer with 64 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[64];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_BSModsManager_10(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_BSModsManager_10(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x1425ff230
+namespace ns_bnet_impl_FixedString_operator_assign_5 {
+struct StringBuffer
+{
+    char* first;
+    char* current;
+    char* limit;
+    uint64_t length;
+    char buf[0x7d0];
+
+    void Clear() { length = 0; buf[0] = 0; current = first; }
+    bool IsHeap() const { return (limit - first) != 0; }
+    const char* Data() const { return IsHeap() ? first : buf; }
+    StringBuffer* bnet_impl_FixedString_operator_assign_2(const StringBuffer& other);
+    void bnet_impl_detail_FixedString_Append_15(const char* data, uint64_t length);
+};
+
+StringBuffer* StringBuffer::bnet_impl_FixedString_operator_assign_2(const StringBuffer& other)
+{
+    Clear();
+    uint64_t len = other.length;
+    bnet_impl_detail_FixedString_Append_15(other.Data(), len);
+    return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_5
+
+// @f4 0x142606db0
+namespace ns_bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char_dtor {
+// A three-pointer block that owns its first pointer.
+struct OwnedBlock
+{
+    void* data;       // 0x00
+    void* unk08;      // 0x08
+    void* unk10;      // 0x10
+};
+
+// Deallocator the engine publishes for these blocks.
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+// Releases the owned block and clears the three pointers.
+void bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char_dtor(OwnedBlock* block)
+{
+    if (block->data != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(block->data);
+        block->data = nullptr;
+        block->unk08 = nullptr;
+        block->unk10 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142606e40
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char {
+// A text buffer with 1800 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[1800];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_18(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_18(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1800_1_0_bnet_impl_StdAllocator_char
+
+// @f4 0x14260a830
+namespace ns_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char {
+extern "C" void bnet_impl_detail_FixedString_Append_14(void* dst, const char* src, void* ptr);
+
+struct _Base_14260a830 {
+    uint8_t pad00[0x8];
+    void* ptr;
+};
+
+struct _MoveObj_14260a830 : _Base_14260a830 {
+    char buf[8];
+
+    _MoveObj_14260a830* MoveConstruct(_MoveObj_14260a830* rhs);
+};
+
+// Move-constructs by zeroing destination, transferring payload via bnet_impl_detail_FixedString_Append_14, and clearing source.
+// src: reasoned name
+_MoveObj_14260a830* _MoveObj_14260a830::MoveConstruct(_MoveObj_14260a830* rhs) {
+    ptr = 0;
+    buf[0] = 0;
+    bnet_impl_detail_FixedString_Append_14(this, rhs->buf, rhs->ptr);
+    rhs->ptr = 0;
+    rhs->buf[0] = 0;
+    return this;
+}
+}   // namespace ns_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char
+
+// @f4 0x14260a890
+namespace ns_bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_ctor_8(void* apThis);
+
+void* bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_8(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x14260a8d0
+namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64 {
+// src: PC_PDB_2019 0x14260a8d0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_15(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_15(this);
+}
+}   // namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+
+// @f4 0x14260a910
+namespace ns_bnet_impl_FixedString_150_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x14260a910
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_21(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_21(this);
+}
+}   // namespace ns_bnet_impl_FixedString_150_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x14260b8c0
+namespace ns_bnet_impl_FixedString_4096_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_4096_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_4096_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x14260b8f0
+namespace ns_bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_1500_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x14260b920
+namespace ns_bnet_impl_FixedString_150_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_150_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_150_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x14260b950
+namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_dtor {
+struct RawVectorStorage
+{
+    void* begin;
+    void* end;
+    void* capacityEnd;
+};
+
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* memory);
+
+// src: reasoned name; frees a vector allocation and resets its storage pointers.
+void ReleaseRawVectorAllocation(RawVectorStorage* vector)
+{
+    if (vector->begin) {
+        bnet_impl_detail_ToValue_ctor_helper_address(vector->begin);
+        vector->begin = 0;
+        vector->end = 0;
+        vector->capacityEnd = 0;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142612020
+namespace ns_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_dtor {
+struct BufferRange
+{
+    char* begin;
+    char* end;
+    char* capacityEnd;
+};
+
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* buffer);
+
+void bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_dtor(BufferRange* range)
+{
+    if (range->begin)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(range->begin);
+        range->begin = 0;
+        range->end = 0;
+        range->capacityEnd = 0;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142612050
+namespace ns_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x14261ad70
+namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor {
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
+namespace bnet {
+namespace _impl {
+template <class T> class StdAllocator {};
+
+template <int N, int A, int B, class Alloc>
+class FixedString
+{
+public:
+    FixedString(const FixedString& other) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
+    }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
+};
+
+template FixedString<10, 1, 1, StdAllocator<char>>::FixedString(const FixedString<10, 1, 1, StdAllocator<char>>&);
+}  // namespace _impl
+}  // namespace bnet
+
+}   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x14261add0
+namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+void bnet_impl_detail_FixedString_ctor_11(void* apThis);
+
+void* bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_11(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x14261f140
+namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_wchar_t {
+struct Storage
+{
+    Storage() { memset(this, 0, offsetof(Storage, owned) + sizeof(owned)); current = begin; }
+    ~Storage();
+
+    char* begin;        // 0x00
+    char* current;      // 0x08
+    char* limit;        // 0x10
+    char* end;          // 0x18
+    bool owned;         // 0x20
+};
+
+struct Buffer
+{
+    Buffer(const char* string);
+
+    Storage storage;
+};
+
+size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const char* string);
+void bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(Buffer* buffer, const char* data, size_t size);
+
+Buffer::Buffer(const char* string)
+{
+    bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(this, string, bnet_impl_StringUtil_CodePointLength_wchar_t(string) + 1);
+}
+}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_wchar_t
+
+// @f4 0x14261f4f0
+namespace ns_bnet_impl_FixedString_operator_assign_6 {
+__int64 bnet_impl_StringUtil_CodePointLength_wchar_t(const void* apString);
+void bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(void* apThis, const void* apString, __int64 aiLength);
+
+void* bnet_impl_FixedString_operator_assign_3(void* apThis, const void* apString)
+{
+	bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(apThis, apString, bnet_impl_StringUtil_CodePointLength_wchar_t(apString) + 1);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_6
+
+// @f4 0x142621ee0
+namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142621f10
+namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142621f40
+namespace ns_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142621f70
+namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142621fa0
+namespace ns_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char_dtor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void* memory);   // free routine
+
+struct Buffer
+{
+    void* data;                 // 0x00
+    uint64_t size;              // 0x08
+    uint64_t capacity;          // 0x10
+};
+
+// Frees the buffer's memory through the free routine and clears it.
+void bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char_dtor(Buffer* buffer)
+{
+    if (buffer->data)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(buffer->data);
+        buffer->data = 0;
+        buffer->size = 0;
+        buffer->capacity = 0;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142627ba0
+namespace ns_bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x142627ba0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_33(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_33(this);
+}
+}   // namespace ns_bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x142627ed0
+namespace ns_bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_4048_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x14262bc00
+namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+void bnet_impl_detail_FixedString_ctor_12(void* apThis);
+
+void* bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_12(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x14262fac0
+namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_BSModsManager_10(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_2(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_BSModsManager_10(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_operator_assign_2
+
+// @f4 0x142631d00
+namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_operator_assign_2
+
+// @f4 0x1426338c0
+namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64 {
+// src: PC_PDB_2019 0x1426338c0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_BSModsManager_12(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_BSModsManager_12(this);
+}
+}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+
+// @f4 0x1426356a0
+namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char {
+void bnet_impl_detail_FixedString_ctor_13(void* apThis);
+
+void* bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_13(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char
+
+// @f4 0x142635a90
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char {
+struct SmallBuffer
+{
+    char* begin;
+    char* end;
+    char* limit;
+    size_t size;
+    char inlineData[1];
+
+    void Clear()
+    {
+        size = 0;
+        inlineData[0] = '\0';
+        end = begin;
+    }
+
+    SmallBuffer* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(SmallBuffer& source);
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBuffer* destination, SmallBuffer* source);
+void bnet_impl_detail_FixedString_Append_BSModsManager_12(SmallBuffer* destination, const char* data, size_t size);
+
+SmallBuffer* SmallBuffer::bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char(SmallBuffer& source)
+{
+    Clear();
+    if (source.limit - source.begin != 0)
+    {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(this, &source);
+        size = source.size;
+    }
+    else
+    {
+        bnet_impl_detail_FixedString_Append_BSModsManager_12(this, source.inlineData, source.size);
+    }
+    source.Clear();
+    return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char
+
+// @f4 0x142638790
+namespace ns_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1426387c0
+namespace ns_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142638b30
+namespace ns_bnet_impl_FixedString_operator_assign_7 {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(BnetBuffer* self);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    BnetBuffer& Reset();
+};
+BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_BSBNetAccountManager_3(this); return *this; }
+}   // namespace ns_bnet_impl_FixedString_operator_assign_7
+
+// @f4 0x14263b570
+namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_BSModsManager_2(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_BSModsManager_2(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x14263cf80
+namespace ns_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor {
+// The heap block of a small-buffer string: used once the text outgrows the inline buffer.
+struct HeapBlock {
+    HeapBlock() : first(0), last(0), end(0) {}
+    ~HeapBlock();
+    void clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
+// A string with a 500-byte inline buffer (the bnet memory logger's text buffer; name unknown).
+class StringBuffer_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor {
+public:
+    StringBuffer_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor(const StringBuffer_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor& other);
+
+    const char* data() const { return capacity() ? heap.first : inlineBuffer; }
+    size_t capacity() const { return heap.end - heap.first; }
+    void bnet_impl_detail_FixedString_Append_38(const char* text, size_t length);   // append
+    void Assign(const StringBuffer_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor& o) { heap.clear(); size_t length = o.size; bnet_impl_detail_FixedString_Append_38(o.data(), length); }
+
+    HeapBlock heap;
+    size_t size;
+    char inlineBuffer[500];
+};
+
+StringBuffer_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor::StringBuffer_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor(const StringBuffer_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor& other) : size(0)
+{
+    inlineBuffer[0] = 0;
+    Assign(other);
+}
+}   // namespace ns_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x14263d340
+namespace ns_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_500_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x14263e6a0
+namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign_2 {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_BSModsManager_2(BnetBuffer* self, const char* data, size_t size);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
+    BnetBuffer& Assign(const BnetBuffer& o);
+};
+BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_BSModsManager_2(this, o.Data(), n); return *this; }
+}   // namespace ns_bnet_impl_FixedString_10_1_1_bnet_impl_StdAllocator_char_operator_assign_2
+
+// @f4 0x14263e6f0
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_BSModsManager_6(BnetBuffer* self, const char* data, size_t size);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
+    BnetBuffer& Assign(const BnetBuffer& o);
+};
+BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_BSModsManager_6(this, o.Data(), n); return *this; }
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char
+
+// @f4 0x14263e740
+namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_operator_assign {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_39(BnetBuffer* self, const char* data, size_t size);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
+    BnetBuffer& Assign(const BnetBuffer& o);
+};
+BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_39(this, o.Data(), n); return *this; }
+}   // namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x142644210
+namespace ns_bnet_impl_FixedString_operator_assign_8 {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_41(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_operator_assign_4(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_41(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_8
+
+// @f4 0x142644280
+namespace ns_bnet_impl_FixedString_operator_assign_9 {
+// A text buffer with 2048 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[2048];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_41(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_operator_assign_5(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_operator_assign_5(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_41(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_9
+
+// @f4 0x1426442d0
+namespace ns_bnet_impl_FixedString_operator_assign_10 {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_40(BnetBuffer* self);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    BnetBuffer& Reset();
+};
+BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_40(this); return *this; }
+}   // namespace ns_bnet_impl_FixedString_operator_assign_10
+
+// @f4 0x142646610
+namespace ns_bnet_impl_FixedString_operator_assign_11 {
+struct bnet_impl_FixedString_operator_assign_6;
+void bnet_impl_detail_FixedString_Append_6(bnet_impl_FixedString_operator_assign_6* apThis);
+
+struct Ptr
+{
+	void* p;
+	Ptr() : p(0) {}
+};
+
+struct bnet_impl_FixedString_operator_assign_6
+{
+	char pad00[8];
+	Ptr kData;
+	bool bFlag;
+	bnet_impl_FixedString_operator_assign_6();
+};
+
+bnet_impl_FixedString_operator_assign_6::bnet_impl_FixedString_operator_assign_6() :
+	bFlag(false)
+{
+	bnet_impl_detail_FixedString_Append_6(this);
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_11
+
+// @f4 0x142647f50
+namespace ns_bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x142647f50
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_43(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_43(this);
+}
+}   // namespace ns_bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x142648370
+namespace ns_bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_dtor {
+// A three-pointer block that owns its first pointer.
+struct OwnedBlock
+{
+    void* data;       // 0x00
+    void* unk08;      // 0x08
+    void* unk10;      // 0x10
+};
+
+// Deallocator the engine publishes for these blocks.
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+// Releases the owned block and clears the three pointers.
+void bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_dtor(OwnedBlock* block)
+{
+    if (block->data != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(block->data);
+        block->data = nullptr;
+        block->unk08 = nullptr;
+        block->unk10 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_49_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142650190
+namespace ns_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_ctor_16(void* apThis);
+
+void* bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_16(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x142652230
+namespace ns_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor_char {
+struct bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor;
+void bnet_impl_detail_FixedString_Append_19(bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor* apThis);
+
+struct Ptr
+{
+	void* p;
+	Ptr() : p(0) {}
+};
+
+struct bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor
+{
+	char pad00[8];
+	Ptr kData;
+	bool bFlag;
+	bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor();
+};
+
+bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor::bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor() :
+	bFlag(false)
+{
+	bnet_impl_detail_FixedString_Append_19(this);
+}
+}   // namespace ns_bnet_impl_FixedString_512_0_0_bnet_impl_StdAllocator_char_ctor_char
+
+// @f4 0x142664d20
+namespace ns_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_ctor {
+// Copy constructor of a bnet dynamic string (unnamed in the symbol map): clears, then appends the source text.
+class DynFixedString_142665bb0
+{
+public:
+    DynFixedString_142665bb0(const DynFixedString_142665bb0& other);
+    const char* c_str() const { return m_heap.capacity() == 0 ? m_inline : &m_heap[0]; }
+    void Append(const char* text, unsigned __int64 length);
+    std::vector<char> m_heap;
+    volatile unsigned __int64 m_length;
+    char m_inline[16];
+};
+
+DynFixedString_142665bb0::DynFixedString_142665bb0(const DynFixedString_142665bb0& other) : m_length(0)
+{
+    m_inline[0] = 0;
+    m_heap.clear();
+    unsigned __int64 length = other.m_length;
+    Append(other.c_str(), length);
+}
+}   // namespace ns_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x142665370
+namespace ns_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142665670
+namespace ns_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_operator_assign {
+// A text buffer with 64 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[64];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_48(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_48(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_64_1_0_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x142667970
+namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+void bnet_impl_detail_FixedString_ctor_18(void* apThis);
+
+void* bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_18(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_2000_1_1_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x142667ed0
+namespace ns_bnet_impl_FixedString_operator_assign_12 {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_15(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_operator_assign_7(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_15(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_12
+
+// @f4 0x142670310
+namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor {
+// Copy constructor (append function bnet_impl_detail_FixedString_Append_39 unnamed) of a bnet dynamic string (unnamed in the symbol map): clears, then appends the source text.
+class DynFixedString
+{
+public:
+    DynFixedString(const DynFixedString& other);
+    const char* c_str() const { return m_heap.capacity() == 0 ? m_inline : &m_heap[0]; }
+    void bnet_impl_detail_FixedString_Append_39(const char* text, unsigned __int64 length);
+    std::vector<char> m_heap;
+    volatile unsigned __int64 m_length;
+    char m_inline[16];
+};
+
+DynFixedString::DynFixedString(const DynFixedString& other) : m_length(0)
+{
+    m_inline[0] = 0;
+    m_heap.clear();
+    unsigned __int64 length = other.m_length;
+    bnet_impl_detail_FixedString_Append_39(other.c_str(), length);
+}
+}   // namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426703b0
+namespace ns_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char_ctor {
+// Copy constructor (append function bnet_impl_detail_FixedString_Append_52 unnamed) of a bnet dynamic string (unnamed in the symbol map): clears, then appends the source text.
+class DynFixedString
+{
+public:
+    DynFixedString(const DynFixedString& other);
+    const char* c_str() const { return m_heap.capacity() == 0 ? m_inline : &m_heap[0]; }
+    void bnet_impl_detail_FixedString_Append_52(const char* text, unsigned __int64 length);
+    std::vector<char> m_heap;
+    volatile unsigned __int64 m_length;
+    char m_inline[16];
+};
+
+DynFixedString::DynFixedString(const DynFixedString& other) : m_length(0)
+{
+    m_inline[0] = 0;
+    m_heap.clear();
+    unsigned __int64 length = other.m_length;
+    bnet_impl_detail_FixedString_Append_52(other.c_str(), length);
+}
+}   // namespace ns_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x142672c70
+namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_dtor {
+// A three-pointer block that owns its first pointer.
+struct OwnedBlock
+{
+    void* data;       // 0x00
+    void* unk08;      // 0x08
+    void* unk10;      // 0x10
+};
+
+// Deallocator the engine publishes for these blocks.
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+// Releases the owned block and clears the three pointers.
+void bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_dtor(OwnedBlock* block)
+{
+    if (block->data != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(block->data);
+        block->data = nullptr;
+        block->unk08 = nullptr;
+        block->unk10 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1426731a0
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char {
+void bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(void*, void*, void*);
+
+void* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char(void* apArg1, void* apArg2)
+{
+    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
+    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    void* r8 = *(void**)((uint8_t*)apArg2 + 8);
+    void* rdx = (uint8_t*)apArg2 + 0x10;
+    bnet_impl_detail_FixedString_Append_BSBethesdaPlatform_2(apArg1, rdx, r8);
+    return apArg1;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_256_0_1_bnet_impl_StdAllocator_char
+
+// @f4 0x1426731d0
+namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_operator_assign {
+// A text buffer with 50 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[50];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_53(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_53(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x142673220
+namespace ns_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_operator_assign {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_29(BnetBuffer* self, const char* data, size_t size);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    const char* Data() const { return (heap - begin) ? begin : inlineBuf; }
+    BnetBuffer& Assign(const BnetBuffer& o);
+};
+BnetBuffer& BnetBuffer::Assign(const BnetBuffer& o) { Clear(); size_t n = o.size; bnet_impl_detail_FixedString_Append_29(this, o.Data(), n); return *this; }
+}   // namespace ns_bnet_impl_FixedString_80_1_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x142673270
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char {
+// A text buffer with 200 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[200];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_52(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_52(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_200_1_1_bnet_impl_StdAllocator_char
+
+// @f4 0x142674a90
+namespace ns_bnet_impl_FixedString_4096_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x142674a90
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_16(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_16(this);
+}
+}   // namespace ns_bnet_impl_FixedString_4096_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426751c0
+namespace ns_bnet_impl_FixedString_4000_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_4000_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_4000_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142675220
+namespace ns_bnet_impl_FixedString_operator_assign_13 {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_16(BnetBuffer* self);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    BnetBuffer& Reset();
+};
+BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_16(this); return *this; }
+}   // namespace ns_bnet_impl_FixedString_operator_assign_13
+
+// @f4 0x142675250
+namespace ns_bnet_impl_FixedString_operator_assign_14 {
+struct BnetBuffer;
+void bnet_impl_detail_FixedString_Append_54(BnetBuffer* self);
+struct BnetBuffer {
+    char* begin; char* end; char* heap; size_t size; char inlineBuf[8];
+    void Clear() { size = 0; inlineBuf[0] = 0; end = begin; }
+    BnetBuffer& Reset();
+};
+BnetBuffer& BnetBuffer::Reset() { Clear(); bnet_impl_detail_FixedString_Append_54(this); return *this; }
+}   // namespace ns_bnet_impl_FixedString_operator_assign_14
+
+// @f4 0x142681790
+namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char {
+void bnet_impl_detail_FixedString_Append_60(void*, void*, void*);
+
+void* bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char(void* apArg1, void* apArg2)
+{
+    *(uintptr_t*)((uint8_t*)apArg1 + 8) = 0;
+    *(uint8_t*)((uint8_t*)apArg1 + 0x10) = 0;
+    void* r8 = *(void**)((uint8_t*)apArg2 + 8);
+    void* rdx = (uint8_t*)apArg2 + 0x10;
+    bnet_impl_detail_FixedString_Append_60(apArg1, rdx, r8);
+    return apArg1;
+}
+}   // namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char
+
+// @f4 0x1426817c0
+namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64 {
+struct bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64;
+void bnet_impl_detail_FixedString_Append_60(bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64* apThis);
+
+struct Ptr
+{
+	void* p;
+	Ptr() : p(0) {}
+};
+
+struct bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+{
+	char pad00[8];
+	Ptr kData;
+	bool bFlag;
+	bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64();
+};
+
+bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64::bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64() :
+	bFlag(false)
+{
+	bnet_impl_detail_FixedString_Append_60(this);
+}
+}   // namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+
+// @f4 0x142681800
+namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64 {
+// src: PC_PDB_2019 0x142681800
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_BSBNetAccountManager_2(this);
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+
+// @f4 0x142681840
+namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64 {
+// src: PC_PDB_2019 0x142681840
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_BSModsManager_10(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_BSModsManager_10(this);
+}
+}   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+
+// @f4 0x142681db0
+namespace ns_bnet_impl_FixedString_6000_1_0_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_6000_1_0_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_6000_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142681f70
+namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_operator_assign {
+extern "C" void bnet_impl_detail_FixedString_Append_60(void* dst, const char* src, void* ptr);
+
+struct _Base_142681f70 {
+    uint8_t pad00[0x8];
+    void* ptr;
+};
+
+struct _MoveObj_142681f70 : _Base_142681f70 {
+    char buf[8];
+
+    _MoveObj_142681f70* MoveConstruct(_MoveObj_142681f70* rhs);
+};
+
+// Move-constructs by zeroing destination, transferring payload via bnet_impl_detail_FixedString_Append_60, and clearing source.
+// src: reasoned name
+_MoveObj_142681f70* _MoveObj_142681f70::MoveConstruct(_MoveObj_142681f70* rhs) {
+    ptr = 0;
+    buf[0] = 0;
+    bnet_impl_detail_FixedString_Append_60(this, rhs->buf, rhs->ptr);
+    rhs->ptr = 0;
+    rhs->buf[0] = 0;
+    return this;
+}
+}   // namespace ns_bnet_impl_FixedString_4_0_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x142681fc0
+namespace ns_bnet_impl_FixedString_operator_assign_15 {
+struct bnet_impl_FixedString_operator_assign_8;
+void bnet_impl_detail_FixedString_Append_19(bnet_impl_FixedString_operator_assign_8* apThis);
+
+struct Ptr
+{
+	void* p;
+	Ptr() : p(0) {}
+};
+
+struct bnet_impl_FixedString_operator_assign_8
+{
+	char pad00[8];
+	Ptr kData;
+	bool bFlag;
+	bnet_impl_FixedString_operator_assign_8();
+};
+
+bnet_impl_FixedString_operator_assign_8::bnet_impl_FixedString_operator_assign_8() :
+	bFlag(false)
+{
+	bnet_impl_detail_FixedString_Append_19(this);
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_15
+
+// @f4 0x142683f80
+namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_ctor_21();
+
+void *bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor(void *object) {
+  bnet_impl_detail_FixedString_ctor_21();
+  return object;
+}
+}   // namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x142683fa0
+namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor_2 {
+namespace bnet { namespace _impl { template <class T> class StdAllocator {}; } }
+
+namespace std
+{
+template <class T, class A>
+class vector
+{
+public:
+    vector() : first(0), last(0), end(0) {}
+    ~vector();
+    T* first;
+    T* last;
+    T* end;
+};
+}
+
+struct DynFixedString
+{
+    void Append(const char* text, size_t length);
+
+    DynFixedString() : count(0) { buf[0] = 0; buffer.last = buffer.first; }
+    DynFixedString(const DynFixedString& other);
+
+    std::vector<char, bnet::_impl::StdAllocator<char> > buffer;
+    uint64_t count;
+    char buf[1];
+};
+
+// src: PC_PDB_2019 0x142683fa0 (stand-in name)
+DynFixedString::DynFixedString(const DynFixedString& other)
+    : count(0)
+{
+    buf[0] = 0;
+    buffer.last = buffer.first;
+    uint64_t length = other.count;
+    const char* text = other.buffer.end - other.buffer.first != 0 ? other.buffer.first : other.buf;
+    Append(text, length);
+}
+}   // namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x142684000
+namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor_char {
+// src: PC_PDB_2019 0x142684000
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_61(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_61(this);
+}
+}   // namespace ns_bnet_impl_FixedString_4000_1_0_bnet_impl_StdAllocator_char_ctor_char
+
+// @f4 0x142684380
+namespace ns_bnet_impl_FixedString_operator_assign_16 {
+struct Move {
+    char* begin; char* cur; char* p10; void* count; char buf[1];
+    void Clear() { count = 0; buf[0] = 0; cur = begin; }
+};
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(Move* self, Move* other);
+void bnet_impl_detail_FixedString_Append_62(Move* self, void* buf, void* count);
+Move* bnet_impl_FixedString_operator_assign_9(Move* self, Move* other)
+{
+    self->Clear();
+    if (other->p10 - other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(self, other);
+        self->count = other->count;
+    } else {
+        bnet_impl_detail_FixedString_Append_62(self, other->buf, other->count);
+    }
+    other->Clear();
+    return self;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_16
+
+// @f4 0x1426843f0
+namespace ns_bnet_impl_FixedString_operator_assign_17 {
+// A text buffer with 4000 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[4000];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_62(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_operator_assign_10(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_operator_assign_10(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_62(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_17
+
+// @f4 0x1426860f0
+namespace ns_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_37_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142688590
+namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char {
+void bnet_impl_detail_FixedString_ctor_22(void* apThis);
+
+void* bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_22(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char
+
+// @f4 0x1426885b0
+namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor_char {
+// src: PC_PDB_2019 0x1426885b0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_65(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_65(this);
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_ctor_char
+
+// @f4 0x142688c10
+namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142688f40
+namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_operator_assign {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_66(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_66(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_32_1_0_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x14268e690
+namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
+struct StringHeapStorage {
+    char* first;
+    char* last;
+    char* capacityEnd;
+    StringHeapStorage() : first(0), last(0), capacityEnd(0) {}
+    ~StringHeapStorage() { if (first) bnet_impl_detail_ToValue_ctor_helper(first); }
+};
+
+class InlineString300 {
+    StringHeapStorage heap;
+    size_t length;
+    char local[300];
+    size_t heapCapacity() const { return heap.capacityEnd - heap.first; }
+    const char* data() const { return heapCapacity() ? heap.first : local; }
+    size_t size() const { return length; }
+public:
+    void bnet_impl_detail_FixedString_Append_67(const char*, size_t);
+    InlineString300(const InlineString300& other);
+};
+
+// src: reasoned from inline character capacity and string append
+InlineString300::InlineString300(const InlineString300& other) : length(0) {
+    local[0] = '\0';
+    heap.last = heap.first;
+    bnet_impl_detail_FixedString_Append_67(other.data(), other.size());
+}
+}   // namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x14268e6f0
+namespace ns_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char_ctor {
+// bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
+// std::vector<char> storage + length + inline buffer. Neutral stand-in name: this instantiation's
+// Append (bnet_impl_detail_FixedString_Append_68) is not in the symbol map, so the buffer size is unknown.
+class FixedString_14268e6f0
+{
+public:
+    FixedString_14268e6f0(const FixedString_14268e6f0& that);
+
+private:
+    void bnet_impl_detail_FixedString_Append_68(const char* ptr, size_t len);     // Append
+    const char* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
+    size_t length() const { return m_length; }
+
+    std::vector<char> m_data;       // 0x00
+    size_t m_length;                // 0x18
+    char m_buffer[1];               // 0x20
+};
+
+FixedString_14268e6f0::FixedString_14268e6f0(const FixedString_14268e6f0& that) : m_length(0)
+{
+    m_buffer[0] = 0;
+    m_data.clear();
+    bnet_impl_detail_FixedString_Append_68(that.c_str(), that.length());
+}
+}   // namespace ns_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x14268f990
+namespace ns_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_operator_assign {
+// A text buffer with 16 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[16];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_28(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_operator_assign(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_28(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_16_1_0_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x14268f9e0
+namespace ns_bnet_impl_FixedString_operator_assign_18 {
+// A text buffer with 300 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[300];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_67(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_operator_assign_11(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_operator_assign_11(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_67(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_18
+
+// @f4 0x14268fa30
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char {
+// A text buffer with 1000 bytes of inline storage; a heap block replaces it when the text outgrows it.
+struct TextBuffer
+{
+	char* m_heapBegin;
+	char* m_cursor;
+	char* m_heapEnd;
+	unsigned long long m_length;
+	char m_inline[1000];
+
+	unsigned long long HeapCapacity() const { return m_heapEnd - m_heapBegin; }
+	const char* Text() const { return HeapCapacity() ? m_heapBegin : m_inline; }
+	unsigned long long Length() const { return m_length; }
+	void Clear()
+	{
+		m_length = 0;
+		m_inline[0] = 0;
+		m_cursor = m_heapBegin;
+	}
+
+	void bnet_impl_detail_FixedString_Append_68(const char* a_text, unsigned long long a_length);
+	TextBuffer* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char(const TextBuffer& a_other);
+};
+
+TextBuffer* TextBuffer::bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char(const TextBuffer& a_other)
+{
+	Clear();
+	bnet_impl_detail_FixedString_Append_68(a_other.Text(), a_other.Length());
+	return this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1000_1_0_bnet_impl_StdAllocator_char
+
+// @f4 0x1426958f0
+namespace ns_bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_dtor {
+// A three-pointer block that owns its first pointer.
+struct OwnedBlock
+{
+    void* data;       // 0x00
+    void* unk08;      // 0x08
+    void* unk10;      // 0x10
+};
+
+// Deallocator the engine publishes for these blocks.
+extern void (*bnet_impl_detail_ToValue_ctor_helper_address)(void*);
+
+// Releases the owned block and clears the three pointers.
+void bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_dtor(OwnedBlock* block)
+{
+    if (block->data != nullptr)
+    {
+        bnet_impl_detail_ToValue_ctor_helper_address(block->data);
+        block->data = nullptr;
+        block->unk08 = nullptr;
+        block->unk10 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x142696610
+namespace ns_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set {
+extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_8(void* rcx);
+
+void bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
+    uint64_t* field_18 = (uint64_t*)((uint8_t*)rcx + 0x18);
+    *field_18 = 0;
+
+    uint8_t* field_20 = (uint8_t*)((uint8_t*)rcx + 0x20);
+    *field_20 = 0;
+
+    void* vtable = *(void**)rcx;
+    void** field_8 = (void**)((uint8_t*)rcx + 0x8);
+    *field_8 = vtable;
+
+    bnet_impl_detail_FixedString_Append_BSModsManager_8(rcx);
+}
+}   // namespace ns_bnet_impl_FixedString_50_1_1_bnet_impl_StdAllocator_char_Set
+
+// @f4 0x142696630
+namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set {
+extern "C" void bnet_impl_detail_FixedString_Append_BSModsManager_10(void* rcx);
+
+void bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set(void* rcx) {
+    uint64_t* field_18 = (uint64_t*)((uint8_t*)rcx + 0x18);
+    *field_18 = 0;
+
+    uint8_t* field_20 = (uint8_t*)((uint8_t*)rcx + 0x20);
+    *field_20 = 0;
+
+    void* vtable = *(void**)rcx;
+    void** field_8 = (void**)((uint8_t*)rcx + 0x8);
+    *field_8 = vtable;
+
+    bnet_impl_detail_FixedString_Append_BSModsManager_10(rcx);
+}
+}   // namespace ns_bnet_impl_FixedString_64_1_1_bnet_impl_StdAllocator_char_Set
+
+// @f4 0x14269a330
+namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char {
+void bnet_impl_detail_FixedString_ctor_23(void* apThis);
+
+void* bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_23(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char
+
+// @f4 0x14269a350
+namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_char {
+// src: PC_PDB_2019 0x14269a350
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_BSModsManager_3(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_BSModsManager_3(this);
+}
+}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_char
+
+// @f4 0x14269e2a0
+namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64 {
+// src: PC_PDB_2019 0x14269e2a0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_BSModsManager_4(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_BSModsManager_4(this);
+}
+}   // namespace ns_bnet_impl_FixedString_256_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+
+// @f4 0x1426a8c20
+namespace ns_bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1426a8c20
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_75(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_75(this);
+}
+}   // namespace ns_bnet_impl_FixedString_16_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426a8c60
+namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+void bnet_impl_detail_FixedString_ctor_24(void* apThis);
+
+void* bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_24(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_300_1_1_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x1426a8c80
+namespace ns_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_ctor_25(void* apThis);
+
+void* bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_25(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_20_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426a8ca0
+namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_ctor_26(void* apThis);
+
+void* bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_26(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426a8cc0
+namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor_2 {
+
+// The growing part of the string. Only this has a destructor, so only this is undone when a
+// constructor fails.
+struct TextBuffer
+{
+    TextBuffer() : first(0), last(0), end(0) {}
+    ~TextBuffer();
+
+    void Clear() { last = first; }
+
+    char* first;
+    char* last;
+    char* end;
+};
+
+namespace bnet {
+namespace _impl {
+template <class T> class StdAllocator {};
+
+template <int N, int A, int B, class Alloc>
+class FixedString
+{
+public:
+    FixedString(const FixedString& other) : m_length(0)
+    {
+        m_buffer[0] = 0;
+        m_data.Clear();
+        Append(other.c_str(), other.length());
+    }
+    size_t capacity() const { return m_data.end - m_data.first; }
+    const char* c_str() const { return capacity() ? &m_data.first[0] : m_buffer; }
+    uint64_t length() const { return m_length; }
+    void Append(const char* text, uint64_t length);
+
+    TextBuffer m_data;      // +0x0
+    uint64_t m_length;      // +0x18
+    char m_buffer[N];       // +0x20
+};
+
+template FixedString<512, 1, 0, StdAllocator<char>>::FixedString(const FixedString<512, 1, 0, StdAllocator<char>>&);
+}  // namespace _impl
+}  // namespace bnet
+
+}   // namespace ns_bnet_impl_FixedString_512_1_0_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x1426a8d20
+namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+void bnet_impl_detail_FixedString_ctor_27(void* apThis);
+
+void* bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_27(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_33_1_1_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x1426a8d40
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+void bnet_impl_detail_FixedString_ctor_28(void* apThis);
+
+void* bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_28(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_2
+
+// @f4 0x1426a8d60
+namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_ctor_29(void* apThis);
+
+void* bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_29(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426a8d80
+namespace ns_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_ctor {
+void bnet_impl_detail_FixedString_ctor_30(void* apThis);
+
+void* bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_30(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_14_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426aa670
+namespace ns_bnet_impl_FixedString_operator_assign_19 {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_67(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_operator_assign_12(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_67(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_19
+
+// @f4 0x1426aa6e0
+namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_operator_assign {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_77(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_77(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_70_1_1_bnet_impl_StdAllocator_char_operator_assign
+
+// @f4 0x1426b6760
+namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_wchar_t {
+struct Storage
+{
+    Storage() { memset(this, 0, offsetof(Storage, owned) + sizeof(owned)); current = begin; }
+    ~Storage();
+
+    char* begin;        // 0x00
+    char* current;      // 0x08
+    char* limit;        // 0x10
+    char* end;          // 0x18
+    bool owned;         // 0x20
+};
+
+struct Buffer
+{
+    Buffer(const char* string);
+
+    Storage storage;
+};
+
+size_t bnet_impl_StringUtil_CodePointLength_wchar_t(const char* string);
+void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(Buffer* buffer, const char* data, size_t size);
+
+Buffer::Buffer(const char* string)
+{
+    bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(this, string, bnet_impl_StringUtil_CodePointLength_wchar_t(string) + 1);
+}
+}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_ctor_wchar_t
+
+// @f4 0x1426b6ae0
+namespace ns_bnet_impl_FixedString_160_1_1_bnet_impl_StdAllocator_char_dtor {
+extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_helper(void*);
+
+struct Object
+{
+    void* field1;
+    void* field2;
+    void* field3;
+};
+
+void bnet_impl_FixedString_160_1_1_bnet_impl_StdAllocator_char_dtor(Object* apArg1)
+{
+    void* ptr = apArg1->field1;
+    if (ptr) {
+        bnet_impl_detail_ToValue_ctor_helper(ptr);
+        apArg1->field1 = nullptr;
+        apArg1->field2 = nullptr;
+        apArg1->field3 = nullptr;
+    }
+}
+}   // namespace ns_bnet_impl_FixedString_160_1_1_bnet_impl_StdAllocator_char_dtor
+
+// @f4 0x1426b6e60
+namespace ns_bnet_impl_FixedString_operator_assign_20 {
+__int64 bnet_impl_StringUtil_CodePointLength_wchar_t(const void* apString);
+void bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(void* apThis, const void* apString, __int64 aiLength);
+
+void* bnet_impl_FixedString_operator_assign_13(void* apThis, const void* apString)
+{
+	bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(apThis, apString, bnet_impl_StringUtil_CodePointLength_wchar_t(apString) + 1);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_20
+
+// @f4 0x1426b8400
+namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t {
+uint64_t bnet_impl_StringUtil_CodePointLength_wchar_t(void* source);
+uint64_t bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(void* object, void* source, uint64_t count);
+
+uint64_t bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t(void* object, void* source)
+{
+    uint64_t count = bnet_impl_StringUtil_CodePointLength_wchar_t(source);
+    return bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t_u_int64(object, source, count + 1);
+}
+}   // namespace ns_bnet_impl_FixedString_128_1_1_bnet_impl_StdAllocator_char_Set_wchar_t
+
+// @f4 0x1426be7d0
+namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor {
+extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
+struct StringHeapStorage {
+    char* first;
+    char* last;
+    char* capacityEnd;
+    StringHeapStorage() : first(0), last(0), capacityEnd(0) {}
+    ~StringHeapStorage() { if (first) bnet_impl_detail_ToValue_ctor_helper(first); }
+};
+
+class InlineString1800 {
+    StringHeapStorage heap;
+    size_t length;
+    char local[1800];
+    size_t heapCapacity() const { return heap.capacityEnd - heap.first; }
+    const char* data() const { return heapCapacity() ? heap.first : local; }
+    size_t size() const { return length; }
+public:
+    void bnet_impl_detail_FixedString_Append_85(const char*, size_t);
+    InlineString1800(const InlineString1800& other);
+};
+
+// src: reasoned from inline character capacity and string append
+InlineString1800::InlineString1800(const InlineString1800& other) : length(0) {
+    local[0] = '\0';
+    heap.last = heap.first;
+    bnet_impl_detail_FixedString_Append_85(other.data(), other.size());
+}
+}   // namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426bf070
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_46(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_46(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1100_1_1_bnet_impl_StdAllocator_char
+
+// @f4 0x1426bf0e0
+namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char {
+struct SmallBufferArray
+{
+    char* begin;        // 00
+    void* current;      // 08
+    char* storage;      // 10
+    uint64_t size; // 18
+    char buffer[8];      // 20
+};
+
+void std_vector_char_bnet_impl_StdAllocator_char_operator_assign(SmallBufferArray* a_dst, SmallBufferArray* a_src);
+void bnet_impl_detail_FixedString_Append_85(SmallBufferArray* a_dst, void* a_data, uint64_t a_size);
+
+SmallBufferArray* bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char(SmallBufferArray* a_this, SmallBufferArray* a_other)
+{
+    a_this->size = 0;
+    a_this->buffer[0] = 0;
+    a_this->current = a_this->begin;
+    if (a_other->storage - a_other->begin != 0) {
+        std_vector_char_bnet_impl_StdAllocator_char_operator_assign(a_this, a_other);
+        a_this->size = a_other->size;
+    } else {
+        bnet_impl_detail_FixedString_Append_85(a_this, a_other->buffer, a_other->size);
+    }
+    a_other->size = 0;
+    a_other->buffer[0] = 0;
+    a_other->current = a_other->begin;
+    return a_this;
+}
+}   // namespace ns_bnet_impl_FixedString_operator_assign_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char
+
+// @f4 0x1426cd970
+namespace ns_bnet_impl_FixedString_6000_1_0_bnet_impl_StdAllocator_char_ctor {
+// src: PC_PDB_2019 0x1426cd970
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_90(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_90(this);
+}
+}   // namespace ns_bnet_impl_FixedString_6000_1_0_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426ceaf0
+namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_ctor {
+// bnet-style fixed string (same shape as bnet::_impl::_detail::FixedString, PC_PDB_2019 0x1425dc310):
+// std::vector<char> storage + length + inline buffer. Neutral stand-in name: this instantiation's
+// Append (bnet_impl_detail_FixedString_Append_53) is not in the symbol map, so the buffer size is unknown.
+class FixedString_1426ceaf0
+{
+public:
+    FixedString_1426ceaf0(const FixedString_1426ceaf0& that);
+
+private:
+    void bnet_impl_detail_FixedString_Append_53(const char* ptr, size_t len);     // Append
+    const char* c_str() const { return m_data.capacity() ? &m_data[0] : m_buffer; }
+    size_t length() const { return m_length; }
+
+    std::vector<char> m_data;       // 0x00
+    size_t m_length;                // 0x18
+    char m_buffer[1];               // 0x20
+};
+
+FixedString_1426ceaf0::FixedString_1426ceaf0(const FixedString_1426ceaf0& that) : m_length(0)
+{
+    m_buffer[0] = 0;
+    m_data.clear();
+    bnet_impl_detail_FixedString_Append_53(that.c_str(), that.length());
+}
+}   // namespace ns_bnet_impl_FixedString_50_1_0_bnet_impl_StdAllocator_char_ctor
+
+// @f4 0x1426d19b0
+namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64 {
+// src: PC_PDB_2019 0x1426d19b0
+struct FixedVectorBase
+{
+	void* volatile m_p0;
+	void* volatile m_p1;
+	void* m_p2;
+
+	FixedVectorBase() : m_p0(0), m_p1(0), m_p2(0) {}
+	~FixedVectorBase();
+};
+
+struct FixedVectorImpl2 : FixedVectorBase
+{
+	void* m_p3;
+	unsigned char m_b0;
+
+	FixedVectorImpl2();
+};
+
+void bnet_impl_detail_FixedString_Append_3(void* apThis);
+
+FixedVectorImpl2::FixedVectorImpl2()
+{
+	m_p3 = 0;
+	m_b0 = 0;
+	m_p1 = m_p0;
+	bnet_impl_detail_FixedString_Append_3(this);
+}
+}   // namespace ns_bnet_impl_FixedString_40_1_1_bnet_impl_StdAllocator_char_ctor_char_u_int64
+
+// @f4 0x1426dc1b0
+namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor_2 {
+void bnet_impl_detail_FixedString_ctor_31(void* apThis);
+
+void* bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor(void* apThis)
+{
+	bnet_impl_detail_FixedString_ctor_31(apThis);
+	return apThis;
+}
+}   // namespace ns_bnet_impl_FixedString_1800_1_1_bnet_impl_StdAllocator_char_ctor_2

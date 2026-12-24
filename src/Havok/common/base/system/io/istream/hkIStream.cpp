@@ -1,0 +1,861 @@
+// Functions of Havok/common/base/system/io/istream/hkIStream in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x1417c9410
+namespace ns_hkIstream_ctor_hkStreamReader {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    void* m10; // +0x10
+};
+
+
+extern unsigned char hkIstream_vftable[];
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkAddReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal + 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+    }
+}
+
+void* hkIstream_ctor_hkStreamReader(Object* apArg1, void* apArg2)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m0 = hkIstream_vftable;
+    if (apArg2 != 0)
+    {
+        HkAddReference(apArg2);
+    }
+    apArg1->m10 = apArg2;
+    return apArg1;
+}
+}   // namespace ns_hkIstream_ctor_hkStreamReader
+
+// @f4 0x1417c9510
+namespace ns_hkIstream_ctor_void_int {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    void* m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x58];
+    Object3* m58; // +0x58
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void* vf1(int);
+};
+
+
+extern int hkMemoryRouter_s_memoryRouter;
+extern unsigned char hkIstream_vftable[];
+void* hkMemoryStreamReader_ctor(void*, void*, int, int);
+extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+Object* hkIstream_ctor_void_int(Object* apArg1, void* apArg2, int apArg3)
+{
+    apArg1->m8 = 0xffff0001;
+    (&apArg1->m0)[0] = hkIstream_vftable;
+    apArg1->m10 = 0;
+    Object2* result = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* result2 = result->m58->vf1(0 + 0x28);
+    void* value4 = 0;
+    if (result2 != 0)
+    {
+        void* result3 = hkMemoryStreamReader_ctor(result2, apArg2, apArg3, 0 + 2);
+        value4 = result3;
+    }
+    if (apArg1->m10 != 0 && (void*)apArg1->m10 != (void*)value4)
+    {
+        HkRemoveReference(apArg1->m10);
+    }
+    apArg1->m10 = value4;
+    return apArg1;
+}
+}   // namespace ns_hkIstream_ctor_void_int
+
+// @f4 0x1417c95e0
+namespace ns_hkIstream_ctor_hkMemoryTrack {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    void* m0;
+    unsigned int m8;
+    uint8_t padc[0x4];
+    void* m10;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x58];
+    Object3* m58;
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void* vf1(int);
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+extern unsigned char hkIstream_vftable[];
+void* hkMemoryTrackStreamReader_ctor(void*, void*, int, int);
+extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8;
+};
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+Object* hkIstream_ctor_hkMemoryTrack(Object* apArg1, void* apArg2)
+{
+    apArg1->m8 = 0xffff0001;
+    (&apArg1->m0)[0] = hkIstream_vftable;
+    apArg1->m10 = 0;
+    Object2* result = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* result2 = result->m58->vf1(0x28);
+    void* value4 = 0;
+    if (result2 != 0)
+    {
+        void* result3 = hkMemoryTrackStreamReader_ctor(result2, apArg2, 2, 0);
+        value4 = result3;
+    }
+    if (apArg1->m10 != 0 && (void*)apArg1->m10 != (void*)value4)
+    {
+        HkRemoveReference(apArg1->m10);
+    }
+    apArg1->m10 = value4;
+    return apArg1;
+}
+}   // namespace ns_hkIstream_ctor_hkMemoryTrack
+
+// @f4 0x1417c96a0
+namespace ns_hkIstream_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    void* m10; // +0x10
+};
+
+
+extern unsigned char hkBaseObject_vftable[];
+extern unsigned char hkIstream_vftable[];
+
+struct HkReferencedObject
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    unsigned int m8; // +0x8
+};
+
+static inline void HkRemoveReference(void* p)
+{
+    HkReferencedObject* o = (HkReferencedObject*)p;
+    if (((o->m8 >> 16) & 0xffff) != 0)
+    {
+        long* word = (long*)&o->m8;
+        long oldVal, newVal;
+        do
+        {
+            oldVal = *word;
+            newVal = (oldVal & 0xffff0000) | ((oldVal - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(word, newVal, oldVal) != oldVal);
+        if ((newVal & 0xffff) == 0)
+        {
+            o->vf3();
+        }
+    }
+}
+
+void* hkIstream_dtor(Object* apArg1)
+{
+    apArg1->m0 = hkIstream_vftable;
+    if (apArg1->m10 != 0)
+    {
+        HkRemoveReference(apArg1->m10);
+    }
+    apArg1->m10 = 0;
+    apArg1->m0 = hkBaseObject_vftable;
+    return hkBaseObject_vftable;
+}
+}   // namespace ns_hkIstream_dtor
+
+// @f4 0x1417c9720
+namespace ns_hkIstream_isOk {
+struct Result {
+    uint8_t value;
+};
+
+struct Provider {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual Result* unk20(Result* out);
+};
+
+struct Holder {
+    uint64_t unk00;
+    uint64_t unk08;
+    Provider* provider;
+};
+
+Result* hkIstream_isOk(Holder* holder, Result* out) {
+    Provider* provider = holder->provider;
+    if (provider != 0) {
+        provider->unk20(out);
+    } else {
+        out->value = 0;
+    }
+    return out;
+}
+}   // namespace ns_hkIstream_isOk
+
+// @f4 0x1417c9760
+namespace ns_hkIstream_operator_shr_hkBool {
+class hkBool {
+public:
+    unsigned char m_value;
+};
+
+class hkStreamReader {
+public:
+    virtual ~hkStreamReader() {}
+    virtual void reservedFirst() {}
+    virtual void reservedSecond() {}
+    virtual void reservedThird() {}
+    virtual void reservedFourth() {}
+    virtual void reservedFifth() {}
+    virtual int skip(int n) { return n; }
+    virtual int peek(void* buf, int n) { return n; }
+};
+
+namespace hkString {
+int strNcmp(const char* a, const char* b, int n);
+}
+
+void eatWhiteSpace(hkStreamReader& reader);
+
+class hkIstream {
+    char m_base[16];
+
+public:
+    hkStreamReader* m_streamReader;
+    hkIstream& operator>>(hkBool& b);
+};
+
+hkIstream& hkIstream::operator>>(hkBool& b)  // src: PC_PDB_2019 0x1417c9760
+{
+    eatWhiteSpace(*m_streamReader);
+    char buf[6];
+    int len = m_streamReader->peek(buf, 6);
+
+    if (len >= 4 && hkString::strNcmp(buf, "true", 4) == 0) {
+        char c = buf[4];
+        if (len == 4 || c == ' ' || c == '\t' || c == '\n' || c == '\r') {
+            b.m_value = 1;
+            m_streamReader->skip(4);
+            return *this;
+        }
+    }
+
+    if (len >= 5 && hkString::strNcmp(buf, "false", 4) == 0) {
+        char c = buf[5];
+        if (len == 5 || c == ' ' || c == '\t' || c == '\n' || c == '\r') {
+            b.m_value = 0;
+            m_streamReader->skip(5);
+            return *this;
+        }
+    }
+
+    if (len == 0) m_streamReader->skip(len + 1);
+    b.m_value = 0;
+    return *this;
+}
+}   // namespace ns_hkIstream_operator_shr_hkBool
+
+// @f4 0x1417c9870
+namespace ns_hkIstream_operator_shr_char {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5(void*, int);
+};
+
+
+void* hkIstream_operator_shr_char(Object* apArg1, void* apArg2)
+{
+    apArg1->m10->vf5(apArg2, 1);
+    return apArg1;
+}
+}   // namespace ns_hkIstream_operator_shr_char
+
+// @f4 0x1417c98a0
+namespace ns_hkIstream_operator_shr_short {
+extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
+
+int64_t hkIstream_operator_shr_short(int64_t argument1,short *argument2)
+{
+  short value1;
+  char buffer8 [8];
+
+  value1 = (short)readInteger64_hkIStream((uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(buffer8));
+  if (buffer8[0] != '\0') {
+    value1 = -value1;
+  }
+  *argument2 = value1;
+  return argument1;
+}
+}   // namespace ns_hkIstream_operator_shr_short
+
+// @f4 0x1417c98e0
+namespace ns_hkIstream_operator_shr_u_short {
+extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
+
+int64_t hkIstream_operator_shr_u_short(int64_t argument1,short *argument2)
+{
+  short value1;
+  char buffer8 [8];
+
+  value1 = (short)readInteger64_hkIStream((uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(buffer8));
+  if (buffer8[0] != '\0') {
+    value1 = -value1;
+  }
+  *argument2 = value1;
+  return argument1;
+}
+}   // namespace ns_hkIstream_operator_shr_u_short
+
+// @f4 0x1417c9920
+namespace ns_hkIstream_operator_shr_int {
+struct Context {
+    uint64_t unk00;
+    uint64_t unk08;
+    void* inner;
+};
+
+struct ResultSlot_1417c9920 {
+    uint8_t flag;
+};
+
+int readInteger64_hkIStream(void* inner, ResultSlot_1417c9920* out);
+
+Context* hkIstream_operator_shr_int(Context* context, int* result)
+{
+    ResultSlot_1417c9920 slot;
+    int value = readInteger64_hkIStream(context->inner, &slot);
+    if (slot.flag != 0)
+        value = -value;
+    *result = value;
+    return context;
+}
+}   // namespace ns_hkIstream_operator_shr_int
+
+// @f4 0x1417c9960
+namespace ns_hkIstream_operator_shr_u_int {
+struct ResultSlot_1417c9920;
+
+struct Context {
+    uint64_t unk00;
+    uint64_t unk08;
+    void* inner;
+};
+
+struct ResultSlot_1417c9960 {
+    uint8_t flag;
+};
+int readInteger64_hkIStream(void*,ResultSlot_1417c9920*);
+
+Context* hkIstream_operator_shr_u_int(Context* context, int* result)
+{
+    ResultSlot_1417c9960 slot;
+    int value = readInteger64_hkIStream(context->inner, (ResultSlot_1417c9920*)&slot);
+    if (slot.flag != 0)
+        value = -value;
+    *result = value;
+    return context;
+}
+}   // namespace ns_hkIstream_operator_shr_u_int
+
+// @f4 0x1417c99a0
+namespace ns_hkIstream_operator_shr_float {
+struct Holder {
+    uint64_t unk00;
+    uint64_t unk08;
+    void* inner;
+};
+
+float readFloat_hkIStream(void* inner);
+
+Holder* hkIstream_operator_shr_float(Holder* self, float* out)
+{
+    *out = readFloat_hkIStream(self->inner);
+    return self;
+}
+}   // namespace ns_hkIstream_operator_shr_float
+
+// @f4 0x1417c99e0
+namespace ns_hkIstream_operator_shr_double {
+struct DataHolder {
+    void* unk00;
+    void* unk08;
+    void* source;
+};
+
+float readFloat_hkIStream(void* source);
+
+DataHolder* hkIstream_operator_shr_double(DataHolder* holder, double* out)
+{
+    float value = readFloat_hkIStream(holder->source);
+    *out = (double)value;
+    return holder;
+}
+}   // namespace ns_hkIstream_operator_shr_double
+
+// @f4 0x1417c9a20
+namespace ns_hkIstream_operator_shr_int64 {
+struct ResultHolder
+{
+    uint8_t flag;
+};
+
+struct SourceObject
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* provider;
+};
+
+int64_t readInteger64_hkIStream(void* provider, ResultHolder* result);
+
+SourceObject* hkIstream_operator_shr_int64(SourceObject* source, int64_t* output)
+{
+    ResultHolder result;
+    int64_t value = readInteger64_hkIStream(source->provider, &result);
+    if (result.flag != 0)
+        value = -value;
+    *output = value;
+    return source;
+}
+}   // namespace ns_hkIstream_operator_shr_int64
+
+// @f4 0x1417c9a60
+namespace ns_hkIstream_operator_shr_u_int64 {
+extern uint64_t readInteger64_hkIStream(uint64_t, uint64_t);
+
+int64_t hkIstream_operator_shr_u_int64(int64_t argument1,int64_t *argument2)
+{
+  int64_t value1;
+  char buffer8 [8];
+
+  value1 = readInteger64_hkIStream((uint64_t)(*(uint64_t *)(argument1 + 0x10)), (uint64_t)(buffer8));
+  if (buffer8[0] != '\0') {
+    value1 = -value1;
+  }
+  *argument2 = value1;
+  return argument1;
+}
+}   // namespace ns_hkIstream_operator_shr_u_int64
+
+// @f4 0x1417c9ca0
+namespace ns_hkIstream_getline {
+class hkStreamReader : public hkReferencedObject
+{
+public:
+    virtual hkBool isOk() const = 0;
+    virtual int read(void* buf, int nbytes) = 0;
+    virtual int skip(int nbytes);
+    virtual int peek(void* buf, int n);
+};
+
+void eatWhiteSpace(hkStreamReader& reader);
+
+class hkIstream : public hkReferencedObject
+{
+public:
+    int getline(char* str, int maxsize, char delim = '\n');
+
+protected:
+    hkRefPtr<hkStreamReader> m_streamReader;
+};
+
+// Reads up to the delimiter; returns chars read, or -1 if maxsize was reached first.
+// src: PC_PDB_2019 0x1417c9ca0
+int hkIstream::getline(char* str, int maxsize, char delim)
+{
+    eatWhiteSpace(*m_streamReader);
+    int nbytes = m_streamReader->peek(str, maxsize);
+    for (int i = 0; i < nbytes; ++i)
+    {
+        if (str[i] == delim)
+        {
+            str[i] = 0;
+            m_streamReader->skip(i + 1);
+            return i;
+        }
+    }
+    if (nbytes > 0 && nbytes < maxsize)
+    {
+        // end of file before the delimiter
+        m_streamReader->skip(nbytes);
+        str[nbytes] = 0;
+        return nbytes;
+    }
+    if (nbytes == 0 && maxsize > 0)
+    {
+        m_streamReader->skip(1);
+    }
+    m_streamReader->skip(nbytes);
+    if (maxsize)
+    {
+        str[0] = 0;
+    }
+    return -1;
+}
+}   // namespace ns_hkIstream_getline
+
+// @f4 0x1417c9d90
+namespace ns_hkIstream_read {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+};
+
+
+void hkIstream_read(Object* apArg1)
+{
+    apArg1->m10->vf5();
+}
+}   // namespace ns_hkIstream_read
+
+// @f4 0x1417c9db0
+namespace ns_hkIstream_setStreamReader {
+typedef uint16_t hkUint16;
+typedef uint32_t hkUint32;
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void __first_virtual_table_function__();
+    virtual const void* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
+
+    // The low 16 bits are the reference count; objects without a memory size are not counted.
+    // (Havok declares these HK_FORCE_INLINE.)
+    __forceinline void addReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+        }
+    }
+
+    __forceinline void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            hkUint32 oldValue;
+            hkUint32 newValue;
+            do
+            {
+                oldValue = m_memSizeAndRefCount;
+                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
+            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+            if ((newValue & 0xffff) == 0)
+            {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    mutable hkUint32 m_memSizeAndRefCount;
+};
+
+template<typename T>
+class hkRefPtr
+{
+public:
+    __forceinline void operator=(T* e)
+    {
+        if (e)
+        {
+            e->addReference();
+        }
+        if (m_pntr)
+        {
+            m_pntr->removeReference();
+        }
+        m_pntr = e;
+    }
+
+    T* m_pntr;
+};
+
+class hkStreamReader : public hkReferencedObject
+{
+};
+
+class hkIstream : public hkReferencedObject
+{
+public:
+    void setStreamReader(hkStreamReader* newReader);
+
+
+    hkRefPtr<hkStreamReader> m_streamReader;
+};
+
+// src: PC_PDB_2019 0x1417c9db0
+void hkIstream::setStreamReader(hkStreamReader* newReader)
+{
+    m_streamReader = newReader;
+}
+}   // namespace ns_hkIstream_setStreamReader
+
+// @f4 0x1417c9e40
+namespace ns_eatWhiteSpace {
+// src: PC_PDB_2019 0x1417c9e40
+
+class hkStreamReader
+{
+public:
+    // The engine's virtual order is fixed ABI: skip is slot 6 (vtable + 0x30) and peek is
+    // slot 7 (vtable + 0x38). The stream header is not part of the shared include set.
+    virtual ~hkStreamReader();
+    virtual void m_vtableSlot01();
+    virtual void m_vtableSlot02();
+    virtual void m_vtableSlot03();
+    virtual bool isOk() const;
+    virtual int read(void* buf, int nbytes);
+    virtual int skip(int nbytes);
+    virtual int peek(void* buf, int nbytes);
+};
+
+inline bool isWhiteSpace(char c)
+{
+    return c == ' ' || c == '\t' || c == '\n' || c == '\r';
+}
+
+void eatWhiteSpace(hkStreamReader& reader)
+{
+    char buf[0x40];
+    int n;
+    while ((n = reader.peek(buf, 0x40)) != 0)
+    {
+        int numSkipped = 0;
+        int i = 0;
+        while (i < n)
+        {
+            if (!isWhiteSpace(buf[i]))
+            {
+                reader.skip(numSkipped);
+                return;
+            }
+            ++i;
+            ++numSkipped;
+        }
+        reader.skip(n);
+    }
+}
+}   // namespace ns_eatWhiteSpace
+
+// @f4 0x1417c9ef0
+namespace ns_readInteger64 {
+class hkBool;
+class hkStreamReader : public hkReferencedObject
+{
+public:
+    virtual hkBool isOk() const = 0;
+    virtual int read(void* buffer, int size) = 0;
+    virtual int skip(int size);
+    virtual int peek(void* buffer, int size);
+};
+
+void eatWhiteSpace(hkStreamReader& reader);
+
+// src: PC_PDB_2019 0x1417c9ef0
+uint64_t readInteger64(hkStreamReader& reader, bool& negOut)
+{
+    eatWhiteSpace(reader);
+    negOut = false;
+
+    char storage[256]; // Lookahead buffer for the numeric token.
+    uint64_t result = 0;
+    int index = 0;
+    int length = reader.peek(storage, sizeof(storage) - 1);
+    if (length != 0) {
+        if (storage[0] == '+') {
+            index = 1;
+        } else if (storage[0] == '-') {
+            negOut = true;
+            index = 1;
+        }
+
+        unsigned base;
+        if (index + 3 < length && storage[index] == '0' &&
+            (storage[index + 1] == 'X' || storage[index + 1] == 'x') &&
+            ((storage[index + 2] >= '0' && storage[index + 2] <= '9') ||
+             (storage[index + 2] >= 'A' && storage[index + 2] <= 'F') ||
+             (storage[index + 2] >= 'a' && storage[index + 2] <= 'f'))) {
+            base = 16;
+            index += 2;
+        } else if (index + 2 < length && storage[index] == '0' &&
+                   storage[index + 1] >= '0' && storage[index + 1] <= '9') {
+            base = 8;
+            ++index;
+        } else {
+            base = 10;
+        }
+
+        for (; index < length; ++index) {
+            char c = storage[index];
+            unsigned digit = -1;
+            if (c >= '0' && c <= '9')
+                digit = c - '0';
+            else if (c > 'A' && c <= 'F')
+                digit = c - 'A' + 10;
+            else if (c > 'a' && c <= 'f')
+                digit = c - 'a' + 10;
+            if (digit >= base)
+                break;
+            result = result * base + digit;
+        }
+        reader.skip(index);
+        return result;
+    }
+    reader.skip(1);
+    return 0;
+}
+}   // namespace ns_readInteger64

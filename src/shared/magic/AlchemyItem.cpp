@@ -1,0 +1,2383 @@
+// Functions of shared/magic/AlchemyItem in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+#include "BaseFormComponent.h"
+#include "TESForm.h"
+#include "IKeywordFormBase.h"
+#include <stdint.h>
+#include <string.h>
+#include <intrin.h>
+
+// @f4 0x14006a180
+namespace ns_AlchemyItem_CopyMagicItemData {
+// CopyMagicItemData: AlchemyItem, virtual function slot 125. Copies the potion data and the name
+// string from another form of the same type.
+
+struct NameString
+{
+    void* data;
+};
+
+void BSFixedStringCS_operator_assign_BSFixedString(NameString* a_dst, NameString* a_src);
+
+struct AlchemyItemData
+{
+    unsigned int value;
+    unsigned int flags;
+    void* addiction;
+    unsigned int addictionChance;
+    void* consumeSound;
+};
+
+class AlchemyItem
+{
+public:
+    virtual void Unk_00();
+
+    void CopyMagicItemData(AlchemyItem* a_other);
+
+    unsigned char pad008[0x12];
+    unsigned char formType;
+    unsigned char pad01b[0x18d];
+    AlchemyItemData data;
+    NameString name;
+};
+
+void AlchemyItem::CopyMagicItemData(AlchemyItem* a_other)
+{
+    if (a_other && a_other->formType == formType) {
+        data.value = a_other->data.value;
+        data.flags = a_other->data.flags;
+        data.addiction = a_other->data.addiction;
+        data.addictionChance = a_other->data.addictionChance;
+        data.consumeSound = a_other->data.consumeSound;
+        BSFixedStringCS_operator_assign_BSFixedString(&name, &a_other->name);
+    }
+}
+}   // namespace ns_AlchemyItem_CopyMagicItemData
+
+// @f4 0x14006a1d0
+namespace ns_AlchemyItem_Data_LoadFrom {
+// src: PC_PDB_2019 0x14006a1d0
+// src: PC_PDB_2019 0x14006a1d0
+
+struct LoadBuf {
+    uint64_t f0;
+    uint64_t f8;
+    uint8_t* m_ptr;
+
+    void Read(void* dst, uint32_t size) {
+        for (uint32_t i = 0; i < size; ++i) {
+            ((uint8_t*)dst)[i] = *m_ptr++;
+        }
+    }
+};
+
+struct AlchemyData {
+    int32_t costOverride;
+    uint32_t flags;
+    uint64_t pAddictionItem;
+    float fAddictionChance;
+    uint32_t f14;
+    uint64_t pConsumptionSound;
+
+    void LoadFrom(LoadBuf* buf);
+};
+
+void AlchemyData::LoadFrom(LoadBuf* buf) {
+    uint32_t f1 = 0;
+    uint32_t f2 = 0;
+    uint32_t f3 = 0;
+    uint32_t f4 = 0;
+    buf->Read(&f1, 4);
+    buf->Read(&f2, 4);
+    buf->Read(&f3, 4);
+    buf->Read(&fAddictionChance, 4);
+    buf->Read(&f4, 4);
+    costOverride = (int32_t)f1;
+    flags = f2;
+    pAddictionItem = f3;
+    pConsumptionSound = f4;
+}
+}   // namespace ns_AlchemyItem_Data_LoadFrom
+
+// @f4 0x14006a330
+namespace ns_GetComponentsALCH {
+class TESBoundObject : public TESForm
+{
+public:
+    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk60;
+};
+
+class TESFullName : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
+{
+public:
+    uint64_t unk10, unk18;
+};
+
+class BGSModelMaterialSwap : public BaseFormComponent
+{
+public:
+    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+};
+
+class TESIcon : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSMessageIcon : public BaseFormComponent
+{
+public:
+    uint64_t unk08, unk10;
+};
+
+class TESWeightForm : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSEquipType : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSDestructibleObjectForm : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSPickupPutdownSounds : public BaseFormComponent
+{
+public:
+    uint64_t unk08, unk10;
+};
+
+class BGSCraftingUseSound : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class MagicItem :
+    public TESBoundObject,
+    public TESFullName,
+    public BGSKeywordForm
+{
+public:
+    uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;
+};
+
+// The first part of the class: up to the component this function returns.
+class AlchemyItem :
+    public MagicItem,
+    public BGSModelMaterialSwap,
+    public TESIcon,
+    public BGSMessageIcon,
+    public TESWeightForm,
+    public BGSEquipType,
+    public BGSDestructibleObjectForm,
+    public BGSPickupPutdownSounds,
+    public BGSCraftingUseSound
+{
+};
+
+enum COMPONENT_ID
+{
+    COMPONENT_ID_CCUS = 0x53554343   // the sound of using it for crafting
+};
+
+// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// Returns the component with the given id of an ingestible, or null.
+BaseFormComponent* GetComponentsALCH(TESForm* form, unsigned int componentID)
+{
+    AlchemyItem* const item = static_cast<AlchemyItem*>(form);
+    if (componentID == COMPONENT_ID_CCUS)
+        return static_cast<BGSCraftingUseSound*>(item);
+    return 0;
+}
+}   // namespace ns_GetComponentsALCH
+
+// @f4 0x14006a360
+namespace ns_lambda_501d91a8_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_501d91a8_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_501d91a8_operator_call
+
+// @f4 0x14006a3e0
+namespace ns_lambda_6c94efec_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_6c94efec_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_6c94efec_operator_call
+
+// @f4 0x14006a470
+namespace ns_lambda_93f128c3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_93f128c3_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_93f128c3_operator_call
+
+// @f4 0x14006a490
+namespace ns_lambda_93f128c3_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_93f128c3_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_93f128c3_helper_func_cdecl
+
+// @f4 0x14006a4c0
+namespace ns_lambda_b0dcce42_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_b0dcce42_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_b0dcce42_operator_call
+
+// @f4 0x14006a510
+namespace ns_lambda_b0dcce42_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_b0dcce42_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_b0dcce42_helper_func_cdecl
+
+// @f4 0x14006a690
+namespace ns_TESFile_GetChunkFormID_BGSSoundDescriptorForm {
+extern bool TESFile_GetChunkData_void_u_int(void* stream, void* destination, uint32_t bytes);
+
+// src: reasoned name; reads a 32-bit value and widens it when the stream read succeeds.
+bool ReadWidenedUnsignedValue(void* stream, uint64_t* output)
+{
+    uint32_t value = 0;
+    bool result = TESFile_GetChunkData_void_u_int(stream, &value, sizeof(value));
+    if (result)
+        *output = value;
+    return result;
+}
+}   // namespace ns_TESFile_GetChunkFormID_BGSSoundDescriptorForm
+
+// @f4 0x14006a700
+#pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma push_macro("F4_FORM_REFERENCE_SpellItem_DEFINED")
+namespace ns_TESForm_InitItemTT_SpellItem_TESForm_DefaultFormIDResolver_SpellItem {
+class TESFile;
+#ifndef F4_FORM_REFERENCE_BASE_DEFINED
+#define F4_FORM_REFERENCE_BASE_DEFINED
+template <class T>
+union FormReference {
+    uint32_t id;
+    T* form;
+};
+#endif
+
+#ifndef F4_FORM_REFERENCE_SpellItem_DEFINED
+#define F4_FORM_REFERENCE_SpellItem_DEFINED
+class SpellItem : public TESForm {};
+#endif
+
+extern TESFile* TESForm_GetFile(TESForm* owner, int index);
+extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
+extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
+
+bool TESForm_InitItemTT_SpellItem_TESForm_DefaultFormIDResolver_SpellItem(FormReference<SpellItem>& reference, uint32_t& id, TESForm* owner)
+{
+    bool resolved = true;
+    id = reference.id;
+    if (id && owner) {
+        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(id);
+        reference.form = dynamic_cast<SpellItem*>(form);
+        resolved = reference.form != 0;
+    }
+    return resolved;
+}
+}   // namespace ns_TESForm_InitItemTT_SpellItem_TESForm_DefaultFormIDResolver_SpellItem
+#pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma pop_macro("F4_FORM_REFERENCE_SpellItem_DEFINED")
+
+// @f4 0x14006a780
+namespace ns_ConcreteFormFactory_AlchemyItem_48_ctor {
+class AlchemyItem;
+extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
+extern void IFormFactory_UnregisterFormFactory(uint8_t type);
+extern void IFormFactory_dtor(void* factory);
+
+template <class Form, uint32_t Type>
+class ConcreteFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    const char* name;
+};
+
+// src: RTTI for ConcreteFormFactory<AlchemyItem, 48>; registers the named form factory.
+template <>
+ConcreteFormFactory<AlchemyItem, 48>::ConcreteFormFactory(const char* name) : name(name)
+{
+    IFormFactory_RegisterFormFactory(48, this);
+}
+}   // namespace ns_ConcreteFormFactory_AlchemyItem_48_ctor
+
+// @f4 0x14006a7b0
+namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_ctor {
+class AlchemyItem;
+extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
+extern void IFormFactory_UnregisterFormFactory(uint8_t type);
+extern void IFormFactory_dtor(void* factory);
+
+template <class Form, uint32_t Type>
+class ConcreteFormFactory {
+public:
+    ConcreteFormFactory(const char* name) : name(name) { IFormFactory_RegisterFormFactory(static_cast<uint8_t>(Type), this); }
+    virtual ~ConcreteFormFactory();
+    const char* name;
+};
+
+template <class Form, uint32_t Type, uint32_t Kind, uint32_t Category>
+class ConcreteObjectFormFactory : public ConcreteFormFactory<Form, Type> {
+public:
+    ConcreteObjectFormFactory(const char* name);
+    virtual ~ConcreteObjectFormFactory();
+};
+
+// src: RTTI for the alchemy-item object factory specialization.
+template <>
+ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::ConcreteObjectFormFactory(const char* name)
+    : ConcreteFormFactory<AlchemyItem, 48>(name)
+{}
+}   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_ctor
+
+// @f4 0x14006a7f0
+namespace ns_AlchemyItem_Data_ctor {
+void BGSLocalizedString_ctor_void(void*);
+struct Obj {
+    uint32_t f0;
+    uint32_t f4;
+    uint64_t f8;
+    uint32_t f10;
+    char pad14[4];
+    uint64_t f18;
+};
+Obj* AlchemyItem_Data_ctor(Obj* self)
+{
+    uint32_t z = 0;
+    self->f0 = 0xffffffff;
+    self->f4 = z;
+    BGSLocalizedString_ctor_void((char*)self + 0x20);
+    self->f0 = 0xffffffff;
+    self->f4 = z;
+    self->f8 = z;
+    self->f10 = z;
+    self->f18 = z;
+    return self;
+}
+}   // namespace ns_AlchemyItem_Data_ctor
+
+// @f4 0x14006a870
+namespace ns_ConcreteFormFactory_AlchemyItem_48_dtor {
+class AlchemyItem;
+extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
+extern void IFormFactory_UnregisterFormFactory(uint8_t type);
+extern void IFormFactory_dtor(void* factory);
+
+template <class Form, uint32_t Type>
+class ConcreteFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    const char* name;
+};
+
+// src: RTTI for ConcreteFormFactory<AlchemyItem, 48>; unregisters the form factory.
+template <>
+ConcreteFormFactory<AlchemyItem, 48>::~ConcreteFormFactory()
+{
+    IFormFactory_UnregisterFormFactory(48);
+    IFormFactory_dtor(this);
+}
+}   // namespace ns_ConcreteFormFactory_AlchemyItem_48_dtor
+
+// @f4 0x14006a8a0
+namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_dtor {
+class AlchemyItem;
+extern void IFormFactory_RegisterFormFactory(uint8_t type, void* factory);
+extern void IFormFactory_UnregisterFormFactory(uint8_t type);
+extern void IFormFactory_dtor(void* factory);
+
+template <class Form, uint32_t Type>
+class ConcreteFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory() {
+        IFormFactory_UnregisterFormFactory(static_cast<uint8_t>(Type));
+        IFormFactory_dtor(this);
+    }
+    const char* name;
+};
+
+template <class Form, uint32_t Type, uint32_t Kind, uint32_t Category>
+class ConcreteObjectFormFactory : public ConcreteFormFactory<Form, Type> {
+public:
+    ConcreteObjectFormFactory(const char* name);
+    virtual ~ConcreteObjectFormFactory();
+};
+
+// src: RTTI for the alchemy-item object factory specialization; destroys its form-factory base.
+template <>
+ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::~ConcreteObjectFormFactory()
+{}
+}   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_dtor
+
+// @f4 0x14006a910
+namespace ns_BGSLocalizedString_operator_assign {
+struct InternedStringStorage;
+extern void BSFixedStringCS_operator_assign_BSFixedString(InternedStringStorage* target, const InternedStringStorage* source);
+
+InternedStringStorage* BGSLocalizedString_operator_assign(InternedStringStorage* target, const InternedStringStorage* source)
+{
+    BSFixedStringCS_operator_assign_BSFixedString(target, source);
+    return target;
+}
+}   // namespace ns_BGSLocalizedString_operator_assign
+
+// @f4 0x14006a930
+namespace ns_AlchemyItem_Data_operator_assign {
+struct InternedStringStorage {
+    const char* text;
+};
+struct FormRecord {
+    uint32_t type;
+    uint32_t flags;
+    void* primaryObject;
+    uint32_t count;
+    void* secondaryObject;
+    InternedStringStorage name;
+};
+extern void BSFixedStringCS_operator_assign_BSFixedString(InternedStringStorage* target, const InternedStringStorage* source);
+
+FormRecord* AlchemyItem_Data_operator_assign(FormRecord* target, const FormRecord* source)
+{
+    target->type = source->type;
+    target->flags = source->flags;
+    target->primaryObject = source->primaryObject;
+    target->count = source->count;
+    target->secondaryObject = source->secondaryObject;
+    BSFixedStringCS_operator_assign_BSFixedString(&target->name, &source->name);
+    return target;
+}
+}   // namespace ns_AlchemyItem_Data_operator_assign
+
+// @f4 0x14006a980
+namespace ns_TESForm_DefaultFormIDResolver_SpellItem_operator_call {
+class SpellItem : public TESForm {};
+extern TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+// src: RTTI for TESForm and SpellItem; looks up a form and checks the requested type.
+SpellItem* LookupSpellItem(void* context, const uint32_t* formID)
+{
+    (void)context;
+    return dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(*formID));
+}
+}   // namespace ns_TESForm_DefaultFormIDResolver_SpellItem_operator_call
+
+// @f4 0x14006aa10
+namespace ns_AlchemyItem_vector_deleting_dtor {
+struct ThunkPrimaryBase {
+    virtual ~ThunkPrimaryBase();
+    virtual void AlchemyItem_scalar_deleting_dtor();
+    char pad[0x60];
+};
+
+struct ThunkSecondaryBase {
+    virtual void AlchemyItem_scalar_deleting_dtor();
+};
+
+class AlchemyItem : public ThunkPrimaryBase, public ThunkSecondaryBase {
+public:
+    // src: RTTI 0x14006aa10
+    virtual void AlchemyItem_scalar_deleting_dtor();
+};
+
+template <class T>
+void InstantiateVtable() {
+    T obj;
+    (void)&obj;
+}
+
+template void InstantiateVtable<AlchemyItem>();
+}   // namespace ns_AlchemyItem_vector_deleting_dtor
+
+// @f4 0x14006aa1c
+namespace ns_AlchemyItem_vector_deleting_dtor_2 {
+// src: RTTI AlchemyItem bases and reasoned component layout
+class TESBoundObject : public TESForm
+{
+public:
+    struct Bounds
+    {
+        short xMin, yMin, zMin;
+        short xMax, yMax, zMax;
+    } bounds;
+
+    struct ObjectTemplate
+    {
+        void* items;
+        unsigned int capacity;
+        unsigned int count;
+        void* defaultInstance;
+    } objectTemplate;
+
+    struct PreviewTransform : BaseFormComponent
+    {
+        TESForm* transform;
+    } previewTransform;
+
+    struct SoundTag : BaseFormComponent
+    {
+        const char* tag;
+    } soundTag;
+};
+
+class TESFullName : public BaseFormComponent
+{
+public:
+    const char* fullName;
+};
+
+// src: RTTI AlchemyItem, slot zero represented by its deleting destructor signature
+class AlchemyItem;
+class MagicItem : public TESBoundObject
+{
+public:
+    MagicItem();
+    TESFullName name;
+    virtual AlchemyItem* AlchemyItem_scalar_deleting_dtor(unsigned int flags);
+};
+
+class BGSKeywordForm
+{
+public:
+    virtual AlchemyItem* AlchemyItem_scalar_deleting_dtor(unsigned int flags);
+};
+
+// src: PC_PDB_2019 0x14006aa1c
+// The keyword form shares the deleting destructor with the primary base.
+class AlchemyItem : public MagicItem, public BGSKeywordForm
+{
+public:
+    AlchemyItem() {}
+    virtual ~AlchemyItem();
+    virtual AlchemyItem* AlchemyItem_scalar_deleting_dtor(unsigned int flags);
+};
+
+// src: reasoned form factory instantiation for the AlchemyItem virtual tables
+template <class Form>
+struct FormFactory
+{
+    static Form* Create() { return new Form; }
+};
+
+template struct FormFactory<AlchemyItem>;
+}   // namespace ns_AlchemyItem_vector_deleting_dtor_2
+
+// @f4 0x14006aa40
+#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
+namespace ns_ConcreteFormFactory_AlchemyItem_48_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
+extern void IFormFactory_dtor(void* factory);
+
+class AlchemyItem;
+#ifndef CONCRETE_FORM_FACTORY_DECLARED
+#define CONCRETE_FORM_FACTORY_DECLARED
+template<class Form, int FormType>
+class ConcreteFormFactory {
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+#endif
+
+ConcreteFormFactory<AlchemyItem, 48>* ConcreteFormFactory_AlchemyItem_48_scalar_deleting_dtor(ConcreteFormFactory<AlchemyItem, 48>* object, unsigned int flags)
+{
+    object->ConcreteFormFactory<AlchemyItem, 48>::~ConcreteFormFactory();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_ConcreteFormFactory_AlchemyItem_48_scalar_deleting_dtor
+#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
+
+// @f4 0x14006aab0
+#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
+namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
+extern void IFormFactory_dtor(void* factory);
+
+class AlchemyItem;
+#ifndef CONCRETE_FORM_FACTORY_DECLARED
+#define CONCRETE_FORM_FACTORY_DECLARED
+template<class Form, int FormType>
+class ConcreteFormFactory {
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+#endif
+
+ConcreteFormFactory<AlchemyItem, 48>* ConcreteObjectFormFactory_AlchemyItem_48_17_2_scalar_deleting_dtor(ConcreteFormFactory<AlchemyItem, 48>* object, unsigned int flags)
+{
+    object->ConcreteFormFactory<AlchemyItem, 48>::~ConcreteFormFactory();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_scalar_deleting_dtor
+#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
+
+// @f4 0x14006ab20
+namespace ns_AlchemyItem_scalar_deleting_dtor {
+class AlchemyItem {
+public:
+    void* AlchemyItem_scalar_deleting_dtor(unsigned int flags);
+};
+
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void AlchemyItem_dtor(void* object);
+
+void* AlchemyItem::AlchemyItem_scalar_deleting_dtor(unsigned int flags)
+{
+    AlchemyItem_dtor(this);
+    if (flags & 1u) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_AlchemyItem_scalar_deleting_dtor
+
+// @f4 0x14006ab80
+namespace ns_IFormFactory_scalar_deleting_dtor {
+class IFormFactory {
+public:
+    void* IFormFactory_scalar_deleting_dtor(unsigned int flags);
+};
+
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_dtor(void* object);
+
+void* IFormFactory::IFormFactory_scalar_deleting_dtor(unsigned int flags)
+{
+    IFormFactory_dtor(this);
+    if (flags & 1u) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_IFormFactory_scalar_deleting_dtor
+
+// @f4 0x14006abe0
+namespace ns_ConcreteFormFactory_AlchemyItem_48_Create {
+class MemoryManager;
+class AlchemyItem;
+enum class ENUM_FORM_ID : int;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+extern AlchemyItem* AlchemyItem_ctor(void* storage);
+
+template <class Form, ENUM_FORM_ID FormID>
+class ConcreteFormFactory;
+
+template <>
+class ConcreteFormFactory<AlchemyItem, static_cast<ENUM_FORM_ID>(48)> {
+public:
+    virtual AlchemyItem* Create();
+};
+
+// src: RTTI identifies the form factory specialization.
+AlchemyItem* ConcreteFormFactory<AlchemyItem, static_cast<ENUM_FORM_ID>(48)>::Create()
+{
+    const int initialized = 2;
+    if (MemoryManager_Instance_uiinitFence != initialized) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+
+    const size_t formSize = 0x1e0;
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    if (storage) {
+        return AlchemyItem_ctor(storage);
+    }
+    return nullptr;
+}
+}   // namespace ns_ConcreteFormFactory_AlchemyItem_48_Create
+
+// @f4 0x14006ac30
+namespace ns_TESBoundObject_CreateInstanceData {
+// Returns zero.
+int TESBoundObject_CreateInstanceData()
+{
+    return 0;
+}
+}   // namespace ns_TESBoundObject_CreateInstanceData
+
+// @f4 0x14006ac40
+namespace ns_TESObject_DecRef {
+// Reports failure: the call always yields zero.
+int TESObject_DecRef()
+{
+    return 0;
+}
+}   // namespace ns_TESObject_DecRef
+
+// @f4 0x14006ac50
+namespace ns_TESBoundObject_GetBaseInstanceData {
+// Returns zero.
+int TESBoundObject_GetBaseInstanceData()
+{
+    return 0;
+}
+}   // namespace ns_TESBoundObject_GetBaseInstanceData
+
+// @f4 0x14006ac60
+namespace ns_AlchemyItem_GetCastingType {
+class AlchemyItem;
+
+unsigned int AlchemyItem_GetCastingType(const AlchemyItem*)
+{
+    return 0x1u;
+}
+}   // namespace ns_AlchemyItem_GetCastingType
+
+// @f4 0x14006ac70
+namespace ns_MagicItem_GetChargeTime {
+// Returns a zero-valued option or vector component.
+float MagicItem_GetChargeTime()
+{
+    return 0.0f;
+}
+}   // namespace ns_MagicItem_GetChargeTime
+
+// @f4 0x14006ac80
+namespace ns_AlchemyItem_GetChunkID {
+class AlchemyItem;
+
+unsigned int AlchemyItem_GetChunkID(const AlchemyItem*)
+{
+    return 0x54494e45u;
+}
+}   // namespace ns_AlchemyItem_GetChunkID
+
+// @f4 0x14006ac90
+namespace ns_TESForm_GetDangerous {
+// Tells whether the form is dangerous: form flag bit 17.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+// src: RTTI (TESForm); the target is its GetDangerous (src: CommonLibF4 TESForms.h, slot 20).
+class TESForm
+{
+public:
+    bool GetDangerous() const;
+
+    unsigned char unknown000[0x10];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+};
+
+bool TESForm::GetDangerous() const
+{
+    return ((formFlags >> 17) & 1) ? true : false;
+}
+}   // namespace ns_TESForm_GetDangerous
+
+// @f4 0x14006aca0
+namespace ns_AlchemyItem_GetData_AlchemyItem {
+// An object with an embedded member at offset 0x1A8.
+struct Object {
+    uint8_t unk000[0x1A8];
+    uint8_t unk1A8[8];
+
+    void* AlchemyItem_GetData_AlchemyItem();
+};
+
+// Returns the address of the embedded member at 0x1A8.
+void* Object::AlchemyItem_GetData_AlchemyItem()
+{
+    return unk1A8;
+}
+}   // namespace ns_AlchemyItem_GetData_AlchemyItem
+
+// @f4 0x14006acb0
+namespace ns_AlchemyItem_GetData_AlchemyItem_2 {
+struct Obj { char m_pad[1]; };
+Obj* AlchemyItem_GetData_AlchemyItem_2(Obj* self) { return (Obj*)((char*)self + 0x1a8); }
+}   // namespace ns_AlchemyItem_GetData_AlchemyItem_2
+
+// @f4 0x14006acc0
+namespace ns_AlchemyItem_GetDataSize {
+class AlchemyItem;
+
+unsigned int AlchemyItem_GetDataSize(const AlchemyItem*)
+{
+    return 0x28u;
+}
+}   // namespace ns_AlchemyItem_GetDataSize
+
+// @f4 0x14006acd0
+namespace ns_BGSDefaultObjectManager_GetDefaultObject {
+extern void* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+// src: reasoned — retrieves a signed-index entry from the registry's pointer table.
+void* GetIndexedRegistryEntry(int32_t index)
+{
+    void* registry = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+    return reinterpret_cast<void**>(static_cast<uint8_t*>(registry) + 0x20)[index];
+}
+}   // namespace ns_BGSDefaultObjectManager_GetDefaultObject
+
+// @f4 0x14006acf0
+namespace ns_AlchemyItem_GetDelivery {
+// Returns zero.
+int AlchemyItem_GetDelivery()
+{
+    return 0;
+}
+}   // namespace ns_AlchemyItem_GetDelivery
+
+// @f4 0x14006ad00
+namespace ns_TESForm_GetDescriptionOwnerFile {
+// src: RTTI (vtable of AlchemyItem); this slot forwards to the base-class implementation with index -1.
+class TESFile;
+
+class TESForm {
+public:
+    TESFile* GetFile(int fileIndex);
+};
+
+class AlchemyItem : public TESForm {
+public:
+    TESFile* GetFile(int fileIndex);
+};
+
+TESFile* AlchemyItem::GetFile(int) {
+    return TESForm::GetFile(-1);
+}
+}   // namespace ns_TESForm_GetDescriptionOwnerFile
+
+// @f4 0x14006ad10
+namespace ns_BGSEquipType_GetEquipSlot_TBO_InstanceData {
+struct Object
+{
+    uint8_t unk00[0x8];
+    uint64_t value; // 0x08
+};
+
+// Returns the 64-bit field at offset 0x8.
+uint64_t BGSEquipType_GetEquipSlot_TBO_InstanceData(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_BGSEquipType_GetEquipSlot_TBO_InstanceData
+
+// @f4 0x14006ad20
+namespace ns_TESForm_GetFormEditorID {
+// src: reasoned name
+
+extern unsigned char string_2[];
+
+void* TESForm_GetFormEditorID()
+{
+    return string_2;
+}
+}   // namespace ns_TESForm_GetFormEditorID
+
+// @f4 0x14006ad30
+namespace ns_TESForm_GetFormEditorIDLength {
+extern bool TESForm_GetFormEditorIDLength_bcheckingLength;
+
+class FormWithName {
+public:
+    virtual void UnusedSlot0();
+    virtual void UnusedSlot1();
+    virtual void UnusedSlot2();
+    virtual void UnusedSlot3();
+    virtual void UnusedSlot4();
+    virtual void UnusedSlot5();
+    virtual void UnusedSlot6();
+    virtual void UnusedSlot7();
+    virtual void UnusedSlot8();
+    virtual void UnusedSlot9();
+    virtual void UnusedSlot10();
+    virtual void UnusedSlot11();
+    virtual void UnusedSlot12();
+    virtual void UnusedSlot13();
+    virtual void UnusedSlot14();
+    virtual void UnusedSlot15();
+    virtual void UnusedSlot16();
+    virtual void UnusedSlot17();
+    virtual void UnusedSlot18();
+    virtual void UnusedSlot19();
+    virtual void UnusedSlot20();
+    virtual void UnusedSlot21();
+    virtual void UnusedSlot22();
+    virtual void UnusedSlot23();
+    virtual void UnusedSlot24();
+    virtual void UnusedSlot25();
+    virtual void UnusedSlot26();
+    virtual void UnusedSlot27();
+    virtual void UnusedSlot28();
+    virtual void UnusedSlot29();
+    virtual void UnusedSlot30();
+    virtual void UnusedSlot31();
+    virtual void UnusedSlot32();
+    virtual void UnusedSlot33();
+    virtual void UnusedSlot34();
+    virtual void UnusedSlot35();
+    virtual void UnusedSlot36();
+    virtual void UnusedSlot37();
+    virtual void UnusedSlot38();
+    virtual void UnusedSlot39();
+    virtual void UnusedSlot40();
+    virtual void UnusedSlot41();
+    virtual void UnusedSlot42();
+    virtual void UnusedSlot43();
+    virtual void UnusedSlot44();
+    virtual void UnusedSlot45();
+    virtual void UnusedSlot46();
+    virtual void UnusedSlot47();
+    virtual void UnusedSlot48();
+    virtual void UnusedSlot49();
+    virtual void UnusedSlot50();
+    virtual void UnusedSlot51();
+    virtual void UnusedSlot52();
+    virtual void UnusedSlot53();
+    virtual void UnusedSlot54();
+    virtual void UnusedSlot55();
+    virtual void UnusedSlot56();
+    virtual void UnusedSlot57();
+    virtual const char* GetName() const;
+};
+
+size_t TESForm_GetFormEditorIDLength(const FormWithName* form) {
+    if (!TESForm_GetFormEditorIDLength_bcheckingLength) {
+        TESForm_GetFormEditorIDLength_bcheckingLength = true;
+        const char* name = form->GetName();
+        TESForm_GetFormEditorIDLength_bcheckingLength = false;
+        if (name) {
+            return strlen(name);
+        }
+    }
+    return 0;
+}
+}   // namespace ns_TESForm_GetFormEditorIDLength
+
+// @f4 0x14006ad80
+namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormID {
+class IFormFactory;
+enum class ENUM_FORM_ID;
+
+// src: AlchemyItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+ENUM_FORM_ID GetAlchemyItemFactoryFormID(const IFormFactory*)
+{
+    return static_cast<ENUM_FORM_ID>(0x30);
+}
+}   // namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormID
+
+// @f4 0x14006ad90
+namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormName {
+struct Object
+{
+    uint8_t unk00[0x8];
+    uint64_t value; // 0x08
+};
+
+// Returns the 64-bit field at offset 0x8.
+uint64_t ConcreteFormFactory_AlchemyItem_48_GetFormName(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_ConcreteFormFactory_AlchemyItem_48_GetFormName
+
+// @f4 0x14006ada0
+namespace ns_TESForm_GetIgnoredBySandbox {
+// Always false (a trivial override).
+bool TESForm_GetIgnoredBySandbox()
+{
+    return false;
+}
+}   // namespace ns_TESForm_GetIgnoredBySandbox
+
+// @f4 0x14006adb0
+namespace ns_TESForm_GetKnown {
+// Tells whether the form is known: form flag bit 6.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+// src: RTTI (TESForm); the target is its GetKnown (src: CommonLibF4 TESForms.h, slot 1B).
+class TESForm
+{
+public:
+    bool GetKnown() const;
+
+    unsigned char unknown000[0x10];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+};
+
+bool TESForm::GetKnown() const
+{
+    return ((formFlags >> 6) & 1) ? true : false;
+}
+}   // namespace ns_TESForm_GetKnown
+
+// @f4 0x14006adc0
+namespace ns_TESTexture_GetMaxAllowedSize {
+// Returns zero.
+int TESTexture_GetMaxAllowedSize()
+{
+    return 0;
+}
+}   // namespace ns_TESTexture_GetMaxAllowedSize
+
+// @f4 0x14006add0
+namespace ns_MagicItem_GetMaxEffectCount {
+// Returns zero.
+int MagicItem_GetMaxEffectCount()
+{
+    return 0;
+}
+}   // namespace ns_MagicItem_GetMaxEffectCount
+
+// @f4 0x14006ade0
+namespace ns_TESForm_GetMustUpdate {
+// Tells whether the form must update: form flag bit 8.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+// src: RTTI (TESForm); the target is its GetMustUpdate (src: CommonLibF4 TESForms.h, slot 25).
+class TESForm
+{
+public:
+    bool GetMustUpdate() const;
+
+    unsigned char unknown000[0x10];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+};
+
+bool TESForm::GetMustUpdate() const
+{
+    return ((formFlags >> 8) & 1) ? true : false;
+}
+}   // namespace ns_TESForm_GetMustUpdate
+
+// @f4 0x14006adf0
+namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectCategory {
+class IFormFactory;
+enum class OBJECT_CATEGORY_TYPE;
+
+// src: AlchemyItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+OBJECT_CATEGORY_TYPE GetAlchemyItemFactoryObjectCategory(const IFormFactory*)
+{
+    return static_cast<OBJECT_CATEGORY_TYPE>(0x2);
+}
+}   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectCategory
+
+// @f4 0x14006ae00
+namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName {
+struct Object
+{
+    uint8_t unk00[0x8];
+    uint64_t value; // 0x08
+};
+
+// Returns the 64-bit field at offset 0x8.
+uint64_t ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectName
+
+// @f4 0x14006ae10
+namespace ns_TESBoundObject_GetObjectTemplate {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint8_t unk30;
+};
+
+void* TESBoundObject_GetObjectTemplate(UnkObject* self) {
+    return &self->unk30;
+}
+}   // namespace ns_TESBoundObject_GetObjectTemplate
+
+// @f4 0x14006ae20
+namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectType {
+class IFormFactory;
+enum class OBJECT_TYPE;
+
+// src: AlchemyItem factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+OBJECT_TYPE GetAlchemyItemFactoryObjectType(const IFormFactory*)
+{
+    return static_cast<OBJECT_TYPE>(0x11);
+}
+}   // namespace ns_ConcreteObjectFormFactory_AlchemyItem_48_17_2_GetObjectType
+
+// @f4 0x14006ae30
+namespace ns_TESForm_GetObjectTypeName {
+// src: reasoned name
+
+extern unsigned char string_2[];
+
+void* TESForm_GetObjectTypeName()
+{
+    return string_2;
+}
+}   // namespace ns_TESForm_GetObjectTypeName
+
+// @f4 0x14006ae40
+namespace ns_TESBoundObject_GetObjectVoiceType {
+// Returns zero.
+int TESBoundObject_GetObjectVoiceType()
+{
+    return 0;
+}
+}   // namespace ns_TESBoundObject_GetObjectVoiceType
+
+// @f4 0x14006ae50
+namespace ns_TESForm_GetObstacle {
+// Tells whether the form is an obstacle: form flag bit 25.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+// src: RTTI (TESForm); the target is its GetObstacle (src: CommonLibF4 TESForms.h, slot 22).
+class TESForm
+{
+public:
+    bool GetObstacle() const;
+
+    unsigned char unknown000[0x10];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+};
+
+bool TESForm::GetObstacle() const
+{
+    return ((formFlags >> 25) & 1) ? true : false;
+}
+}   // namespace ns_TESForm_GetObstacle
+
+// @f4 0x14006ae60
+namespace ns_TESForm_GetOnLocalMap {
+// Tells whether the form shows on the local map: form flag bit 9 clear.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+// src: RTTI (TESForm); the target is its GetOnLocalMap (src: CommonLibF4 TESForms.h, slot 24).
+class TESForm
+{
+public:
+    bool GetOnLocalMap() const;
+
+    unsigned char unknown000[0x10];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+};
+
+bool TESForm::GetOnLocalMap() const
+{
+    return ((formFlags >> 9) & 1) ? false : true;
+}
+}   // namespace ns_TESForm_GetOnLocalMap
+
+// @f4 0x14006ae70
+namespace ns_TESForm_GetPlayable {
+// Tells whether the form is playable: form flag bit 2 clear.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+class TBO_InstanceData;
+
+// src: RTTI (TESForm); the target is its GetPlayable (src: CommonLibF4 TESForms.h, slot 1D).
+class TESForm
+{
+public:
+    bool GetPlayable(const TBO_InstanceData* data) const;
+
+    unsigned char unknown000[0x10];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+};
+
+bool TESForm::GetPlayable(const TBO_InstanceData* data) const
+{
+    return ((formFlags >> 2) & 1) ? false : true;
+}
+}   // namespace ns_TESForm_GetPlayable
+
+// @f4 0x14006ae80
+namespace ns_TESBoundObject_GetPreviewTransform {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint8_t unk50;
+};
+
+void* TESBoundObject_GetPreviewTransform(UnkObject* self) {
+    return &self->unk50;
+}
+}   // namespace ns_TESBoundObject_GetPreviewTransform
+
+// @f4 0x14006ae90
+namespace ns_TESForm_GetRandomAnim {
+struct Self {
+    void* f000; void* f008; short f010;
+    unsigned char value;
+};
+
+// src: reasoned - low bit of the byte at 0x12
+bool TESForm_GetRandomAnim(Self* self)
+{
+    if (self->value & 1)
+        return true;
+    return false;
+}
+}   // namespace ns_TESForm_GetRandomAnim
+
+// @f4 0x14006aea0
+namespace ns_TESObject_GetRefCount {
+// Returns zero.
+int TESObject_GetRefCount()
+{
+    return 0;
+}
+}   // namespace ns_TESObject_GetRefCount
+
+// @f4 0x14006aeb0
+namespace ns_TESForm_GetSavedFormType {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint16_t unk18;
+    uint8_t unk1A;
+};
+
+unsigned int TESForm_GetSavedFormType(UnkObject* self) {
+    return self->unk1A;
+}
+}   // namespace ns_TESForm_GetSavedFormType
+
+// @f4 0x14006aec0
+namespace ns_AlchemyItem_GetSpellType {
+class AlchemyItem;
+
+unsigned int AlchemyItem_GetSpellType(const AlchemyItem*)
+{
+    return 0x7u;
+}
+}   // namespace ns_AlchemyItem_GetSpellType
+
+// @f4 0x14006aed0
+namespace ns_TESObject_GetWaterType {
+// Returns zero.
+int TESObject_GetWaterType()
+{
+    return 0;
+}
+}   // namespace ns_TESObject_GetWaterType
+
+// @f4 0x14006aee0
+namespace ns_TESBoundObject_HandleRemoveItemFromContainer {
+// Does nothing (an empty override or callback).
+void TESBoundObject_HandleRemoveItemFromContainer()
+{
+}
+}   // namespace ns_TESBoundObject_HandleRemoveItemFromContainer
+
+// @f4 0x14006aef0
+namespace ns_TESObject_IncRef {
+// Returns zero.
+int TESObject_IncRef()
+{
+    return 0;
+}
+}   // namespace ns_TESObject_IncRef
+
+// @f4 0x14006af00
+namespace ns_AlchemyItem_Data_Initialize {
+struct HandleSlot {
+    int32_t index;
+    uint32_t count;
+    void* data;
+    uint32_t flags;
+    void* next;
+
+    void Reset();
+};
+
+// src: reasoned name (returns the slot to its empty state)
+void HandleSlot::Reset()
+{
+    index = -1;
+    count = 0;
+    data = 0;
+    flags = 0;
+    next = 0;
+}
+}   // namespace ns_AlchemyItem_Data_Initialize
+
+// @f4 0x14006af20
+namespace ns_MagicItem_Data_Initialize {
+struct Object
+{
+	unsigned int u0;
+	unsigned int u4;
+};
+
+
+void MagicItem_Data_Initialize(Object* apThis)
+{
+	apThis->u0 = 0xffffffff;
+	apThis->u4 = 0;
+}
+}   // namespace ns_MagicItem_Data_Initialize
+
+// @f4 0x14006af30
+namespace ns_MagicItem_IsAutoCalc {
+// src: PC_PDB_2019 0x14006af30 (declaration types; members are read and written at byte offsets)
+
+struct Data
+{
+    int32_t costOverride;
+    uint32_t flags;
+    bool IsFlagSet(uint32_t bit) const { return bit < 32 && (flags & (1u << bit)) != 0; }
+};
+
+bool MagicItem_IsAutoCalc(uint8_t* self)
+{
+    uint64_t t0;
+    Data* data;
+    t0 = *(uint64_t*)(self);
+    data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
+    return !data->IsFlagSet(0);
+}
+}   // namespace ns_MagicItem_IsAutoCalc
+
+// @f4 0x14006af50
+namespace ns_TESObject_IsBoundAnimObject {
+// Always false (a trivial override).
+bool TESObject_IsBoundAnimObject()
+{
+    return false;
+}
+}   // namespace ns_TESObject_IsBoundAnimObject
+
+// @f4 0x14006af60
+namespace ns_TESBoundObject_IsBoundObject {
+// Always true (a trivial override).
+bool TESBoundObject_IsBoundObject()
+{
+    return true;
+}
+}   // namespace ns_TESBoundObject_IsBoundObject
+
+// @f4 0x14006af70
+namespace ns_MagicItem_Data_IsFlagSet {
+struct S {
+    char unk00[4];
+    uint32_t flags;
+};
+
+bool MagicItem_Data_IsFlagSet(S* self, uint32_t bit)
+{
+    if (bit >= 32)
+        goto fail;
+    if ((self->flags & (1u << bit)) == 0)
+        goto fail;
+    return true;
+fail:
+    return false;
+}
+}   // namespace ns_MagicItem_Data_IsFlagSet
+
+// @f4 0x14006af90
+namespace ns_MagicItem_IsFlagSet {
+// src: reasoned bounds-checked lookup of one of 32 virtual property flags.
+bool HasIndexedVirtualFlag(void *object, uint32_t index) {
+  typedef const uint8_t *(*Query)(void *);
+  const uint8_t *property = reinterpret_cast<Query>(
+      (*static_cast<void ***>(object))[128])(object);
+  if (index < 32 &&
+      (*reinterpret_cast<const uint32_t *>(property + 4) & (1u << index)))
+    return true;
+  return false;
+}
+}   // namespace ns_MagicItem_IsFlagSet
+
+// @f4 0x14006afc0
+namespace ns_AlchemyItem_IsFood {
+struct S { void* vtbl; };
+
+bool AlchemyItem_IsFood(S* self)
+{
+    void** vt = *(void***)self;
+    void* r = ((void*(*)(void*))vt[0x400/8])(self);
+    if (!(*(uint8_t*)((char*)r + 4) & 2)) goto fail;
+    void** vt2 = *(void***)self;
+    if (((bool(*)(void*))vt2[0x3a8/8])(self)) goto fail;
+    return true;
+fail:
+    return false;
+}
+}   // namespace ns_AlchemyItem_IsFood
+
+// @f4 0x14006b000
+namespace ns_TESForm_IsFormTypeChild {
+// Always false (a trivial override).
+bool TESForm_IsFormTypeChild()
+{
+    return false;
+}
+}   // namespace ns_TESForm_IsFormTypeChild
+
+// @f4 0x14006b010
+namespace ns_TESForm_IsHeadingMarker {
+// Always false (a trivial override).
+bool TESForm_IsHeadingMarker()
+{
+    return false;
+}
+}   // namespace ns_TESForm_IsHeadingMarker
+
+// @f4 0x14006b020
+namespace ns_TESForm_IsHeadtrackMarker {
+// Always false (a trivial override).
+bool TESForm_IsHeadtrackMarker()
+{
+    return false;
+}
+}   // namespace ns_TESForm_IsHeadtrackMarker
+
+// @f4 0x14006b030
+namespace ns_MagicItem_IsMagicItem {
+// Always true (a trivial override).
+bool MagicItem_IsMagicItem()
+{
+    return true;
+}
+}   // namespace ns_MagicItem_IsMagicItem
+
+// @f4 0x14006b040
+namespace ns_AlchemyItem_IsMedicine {
+// addr: 0x14006b040
+// src: reasoned name
+
+struct Result { uint32_t field0; volatile uint32_t flags; };
+
+struct Vtable {
+    char pad[0x400];
+    Result* (*getResult)(void*);
+};
+
+struct Self {
+    Vtable* vtable;
+};
+
+uint32_t AlchemyItem_IsMedicine(Self* self)
+{
+    Result* result = self->vtable->getResult(self);
+    return (result->flags >> 16) & 1u;
+}
+}   // namespace ns_AlchemyItem_IsMedicine
+
+// @f4 0x14006b060
+namespace ns_TESObject_IsObject {
+// Always true (a trivial override).
+bool TESObject_IsObject()
+{
+    return true;
+}
+}   // namespace ns_TESObject_IsObject
+
+// @f4 0x14006b070
+namespace ns_AlchemyItem_IsPoison {
+struct I {
+    virtual void* f0();
+    virtual void* f1();
+    virtual void* f2();
+    virtual void* f3();
+    virtual void* f4();
+    virtual void* f5();
+    virtual void* f6();
+    virtual void* f7();
+    virtual void* f8();
+    virtual void* f9();
+    virtual void* f10();
+    virtual void* f11();
+    virtual void* f12();
+    virtual void* f13();
+    virtual void* f14();
+    virtual void* f15();
+    virtual void* f16();
+    virtual void* f17();
+    virtual void* f18();
+    virtual void* f19();
+    virtual void* f20();
+    virtual void* f21();
+    virtual void* f22();
+    virtual void* f23();
+    virtual void* f24();
+    virtual void* f25();
+    virtual void* f26();
+    virtual void* f27();
+    virtual void* f28();
+    virtual void* f29();
+    virtual void* f30();
+    virtual void* f31();
+    virtual void* f32();
+    virtual void* f33();
+    virtual void* f34();
+    virtual void* f35();
+    virtual void* f36();
+    virtual void* f37();
+    virtual void* f38();
+    virtual void* f39();
+    virtual void* f40();
+    virtual void* f41();
+    virtual void* f42();
+    virtual void* f43();
+    virtual void* f44();
+    virtual void* f45();
+    virtual void* f46();
+    virtual void* f47();
+    virtual void* f48();
+    virtual void* f49();
+    virtual void* f50();
+    virtual void* f51();
+    virtual void* f52();
+    virtual void* f53();
+    virtual void* f54();
+    virtual void* f55();
+    virtual void* f56();
+    virtual void* f57();
+    virtual void* f58();
+    virtual void* f59();
+    virtual void* f60();
+    virtual void* f61();
+    virtual void* f62();
+    virtual void* f63();
+    virtual void* f64();
+    virtual void* f65();
+    virtual void* f66();
+    virtual void* f67();
+    virtual void* f68();
+    virtual void* f69();
+    virtual void* f70();
+    virtual void* f71();
+    virtual void* f72();
+    virtual void* f73();
+    virtual void* f74();
+    virtual void* f75();
+    virtual void* f76();
+    virtual void* f77();
+    virtual void* f78();
+    virtual void* f79();
+    virtual void* f80();
+    virtual void* f81();
+    virtual void* f82();
+    virtual void* f83();
+    virtual void* f84();
+    virtual void* f85();
+    virtual void* f86();
+    virtual void* f87();
+    virtual void* f88();
+    virtual void* f89();
+    virtual void* f90();
+    virtual void* f91();
+    virtual void* f92();
+    virtual void* f93();
+    virtual void* f94();
+    virtual void* f95();
+    virtual void* f96();
+    virtual void* f97();
+    virtual void* f98();
+    virtual void* f99();
+    virtual void* f100();
+    virtual void* f101();
+    virtual void* f102();
+    virtual void* f103();
+    virtual void* f104();
+    virtual void* f105();
+    virtual void* f106();
+    virtual void* f107();
+    virtual void* f108();
+    virtual void* f109();
+    virtual void* f110();
+    virtual void* f111();
+    virtual void* f112();
+    virtual void* f113();
+    virtual void* f114();
+    virtual void* f115();
+    virtual void* f116();
+    virtual void* f117();
+    virtual void* f118();
+    virtual void* f119();
+    virtual void* f120();
+    virtual void* f121();
+    virtual void* f122();
+    virtual void* f123();
+    virtual void* f124();
+    virtual void* f125();
+    virtual void* f126();
+    virtual void* f127();
+    virtual void* f128();
+};
+
+uint32_t AlchemyItem_IsPoison(I* self)
+{
+    void* p = self->f128();
+    uint32_t bits = *(uint32_t*)((char*)p + 4);
+    return (bits >> 0x11) & 1;
+}
+}   // namespace ns_AlchemyItem_IsPoison
+
+// @f4 0x14006b090
+namespace ns_TESForm_IsReference_AlchemyItem {
+// Returns zero.
+int TESForm_IsReference_AlchemyItem()
+{
+    return 0;
+}
+}   // namespace ns_TESForm_IsReference_AlchemyItem
+
+// @f4 0x14006b0a0
+namespace ns_TESForm_IsReference_AlchemyItem_2 {
+// Returns zero.
+int TESForm_IsReference_AlchemyItem_2()
+{
+    return 0;
+}
+}   // namespace ns_TESForm_IsReference_AlchemyItem_2
+
+// @f4 0x14006b0b0
+namespace ns_TESForm_IsWater {
+// Always false (a trivial override).
+bool TESForm_IsWater()
+{
+    return false;
+}
+}   // namespace ns_TESForm_IsWater
+
+// @f4 0x14006b0c0
+namespace ns_AlchemyItem_Data_LoadAddictionName {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x20];
+    unsigned char m20; // +0x20
+};
+
+void BGSLocalizedString_LoadChunk(void*);
+
+void AlchemyItem_Data_LoadAddictionName(Object* apArg1)
+{
+    BGSLocalizedString_LoadChunk(&apArg1->m20);
+}
+}   // namespace ns_AlchemyItem_Data_LoadAddictionName
+
+// @f4 0x14006b0d0
+namespace ns_TESForm_LoadEdit {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+};
+
+
+void TESForm_LoadEdit(__int64 a0)
+{
+    (*(__int64*)((char*)((__int64)(a0))));
+    ((vc0*)((__int64)(a0)))->s9();
+    return;
+}
+}   // namespace ns_TESForm_LoadEdit
+
+// @f4 0x14006b0e0
+namespace ns_TESForm_LoadPartial {
+// Always true (a trivial override).
+bool TESForm_LoadPartial()
+{
+    return true;
+}
+}   // namespace ns_TESForm_LoadPartial
+
+// @f4 0x14006b0f0
+namespace ns_TESForm_LoopingActivate {
+// TESForm_LoopingActivate: 29 bytes, AlchemyItem, virtual function slot 63.
+// Forwards its arguments to virtual slot 64 with the last two arguments set to 0 and 1.
+// AlchemyItem is not in include/ yet, so it is declared here by name only (Q5).
+
+struct AlchemyItem;
+
+typedef void* (*AlchemyItemSlot64)(AlchemyItem* self, void* a, void* b, uint32_t c, uint32_t d);
+
+void* TESForm_LoopingActivate(AlchemyItem* self, void* a, void* b)
+{
+    void** vtable = *reinterpret_cast<void***>(self);
+    return reinterpret_cast<AlchemyItemSlot64>(vtable[64])(self, a, b, 0, 1);
+}
+}   // namespace ns_TESForm_LoopingActivate
+
+// @f4 0x14006b120
+namespace ns_TESBoundObject_OnCheckModels {
+// Does nothing (an empty override or callback).
+void TESBoundObject_OnCheckModels()
+{
+}
+}   // namespace ns_TESBoundObject_OnCheckModels
+
+// @f4 0x14006b130
+namespace ns_TESBoundObject_OnCopyReference {
+// Does nothing (an empty override or callback).
+void TESBoundObject_OnCopyReference()
+{
+}
+}   // namespace ns_TESBoundObject_OnCopyReference
+
+// @f4 0x14006b140
+namespace ns_TESBoundObject_OnFinishScale {
+// Does nothing (an empty override or callback).
+void TESBoundObject_OnFinishScale()
+{
+}
+}   // namespace ns_TESBoundObject_OnFinishScale
+
+// @f4 0x14006b150
+namespace ns_TESBoundObject_OnRemove3D {
+// Does nothing (an empty override or callback).
+void TESBoundObject_OnRemove3D()
+{
+}
+}   // namespace ns_TESBoundObject_OnRemove3D
+
+// @f4 0x14006b160
+namespace ns_ActorValue_QALCHEMY {
+struct SharedEffectResources;
+extern SharedEffectResources* BSTSingletonImplicit_ActorValue_QInstance();
+
+void* ActorValue_QALCHEMY()
+{
+    SharedEffectResources* resources = BSTSingletonImplicit_ActorValue_QInstance();
+    return *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(resources) + 0x28);
+}
+}   // namespace ns_ActorValue_QALCHEMY
+
+// @f4 0x14006b1a0
+namespace ns_TESForm_QAvailableInGame {
+// Always true (a trivial override).
+bool TESForm_QAvailableInGame()
+{
+    return true;
+}
+}   // namespace ns_TESForm_QAvailableInGame
+
+// @f4 0x14006b1b0
+namespace ns_AlchemyItem_QConsumptionSound {
+struct SharedEffectResources;
+
+void* AlchemyItem_QConsumptionSound(const SharedEffectResources* resources)
+{
+    return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x1c0);
+}
+}   // namespace ns_AlchemyItem_QConsumptionSound
+
+// @f4 0x14006b1c0
+namespace ns_AlchemyItem_Data_QConsumptionSound {
+struct Object
+{
+    uint8_t unk00[0x18];
+    uint64_t value; // 0x18
+};
+
+// Returns the 64-bit field at offset 0x18.
+uint64_t AlchemyItem_Data_QConsumptionSound(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_AlchemyItem_Data_QConsumptionSound
+
+// @f4 0x14006b1d0
+namespace ns_BGSDefaultObjectManager_QDefaultObject {
+struct SharedEffectResources;
+
+// src: reasoned name; selects a resource from the indexed pointer table.
+void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t index)
+{
+    void* const* entries = reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x20);
+    return entries[index];
+}
+}   // namespace ns_BGSDefaultObjectManager_QDefaultObject
+
+// @f4 0x14006b1e0
+namespace ns_TESForm_QHasCurrents {
+class TESForm {
+public:
+    virtual ~TESForm();
+    void* sourceFiles;      // 0x08
+    unsigned int formFlags; // 0x10
+    unsigned int formID;    // 0x14
+};
+
+class AlchemyItem : public TESForm {
+public:
+    bool IsFlagged() const;
+};
+
+// src: RTTI â€” AlchemyItem, virtual function slot 33: tests formFlags bit 19.
+bool AlchemyItem::IsFlagged() const
+{
+    if (formFlags & 0x80000)
+        return true;
+    return false;
+}
+}   // namespace ns_TESForm_QHasCurrents
+
+// @f4 0x14006b1f0
+namespace ns_BSTSingletonImplicit_ActorValue_QInstance {
+struct LS { volatile long v; };
+extern LS BSTSingletonImplicit_ActorValue_QInstance_initBarrier;
+extern "C" {
+    extern int BSTSingletonImplicit_ActorValue_QInstance_local_static_guard;
+    extern char BSTSingletonImplicit_ActorValue_QInstance_instance;
+    extern char atexit_BSTSingletonImplicit_instance_AlchemyItem;
+    void ActorValue_ctor(void*);
+    void atexit_atonexit(void*);
+    __declspec(dllimport) void __stdcall Sleep(uint32_t);
+}
+
+class Factory {
+public:
+    void* BSTSingletonImplicit_ActorValue_QInstance();
+};
+
+void* Factory::BSTSingletonImplicit_ActorValue_QInstance()
+{
+    long state = BSTSingletonImplicit_ActorValue_QInstance_initBarrier.v;
+    if (state != 2) {
+        long old = _InterlockedCompareExchange(&BSTSingletonImplicit_ActorValue_QInstance_initBarrier.v, 1, 0);
+        state = old;
+        if (old == 1) {
+            for (uint32_t i = 0; ; ) {
+                if (i < 10000) { ++i; Sleep(0); }
+                else Sleep(1);
+                state = BSTSingletonImplicit_ActorValue_QInstance_initBarrier.v;
+                if (state != 1) break;
+            }
+        }
+    }
+    int flags = BSTSingletonImplicit_ActorValue_QInstance_local_static_guard;
+    void* obj = &BSTSingletonImplicit_ActorValue_QInstance_instance;
+    if (!(flags & 1)) {
+        flags |= 1;
+        BSTSingletonImplicit_ActorValue_QInstance_local_static_guard = flags;
+        ActorValue_ctor(obj);
+        atexit_atonexit(&atexit_BSTSingletonImplicit_instance_AlchemyItem);
+    }
+    if (state == 0) {
+        _mm_mfence();
+        BSTSingletonImplicit_ActorValue_QInstance_initBarrier.v = 2;
+    }
+    return obj;
+}
+}   // namespace ns_BSTSingletonImplicit_ActorValue_QInstance
+
+// @f4 0x14006b2a0
+namespace ns_BSTSingletonImplicit_BGSDefaultObjectManager_QInstance {
+// The default-object manager singleton; only its address and constructor matter here.
+// src: PDB 1.10.155 BGSDefaultObjectManager
+struct BGSDefaultObjectManager {
+    unsigned char storage[0x10];
+};
+
+extern "C" {
+    // src: PDB 1.10.155 BGSDefaultObjectManager::BGSDefaultObjectManager
+    void __fastcall BGSDefaultObjectManager_ctor(BGSDefaultObjectManager* instance);
+    // Register a cleanup callback to run at process exit.
+    int __cdecl atexit_atonexit(void (__cdecl* cleanup)());
+    // src: PDB 1.10.155 `dynamic atexit destructor for 'instance'`
+    void __cdecl atexit_BSTSingletonImplicit_instance_AlchemyItem_2();
+    __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
+}
+
+// Thread-safe initialization state of the function-local static.
+extern "C" volatile long BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier;                // init barrier: 0 idle, 1 initializing, 2 ready
+extern "C" int BSTSingletonImplicit_local_static_guard_4;                          // local static guard
+extern "C" BGSDefaultObjectManager BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance;      // the singleton instance
+
+// src: PDB 1.10.155 BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance
+extern "C" BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()
+{
+    long state = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier;
+    if (state != 2)
+    {
+        state = _InterlockedCompareExchange(&BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier, 1, 0);
+        if (state == 1)
+        {
+            unsigned int spin = 0;
+            do
+            {
+                Sleep(spin < 10000 ? (++spin, 0u) : 1u);
+                state = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier;
+            } while (state == 1);
+        }
+    }
+
+    int guard = BSTSingletonImplicit_local_static_guard_4;
+    if ((guard & 1) == 0)
+    {
+        BSTSingletonImplicit_local_static_guard_4 = guard | 1;
+        BGSDefaultObjectManager_ctor(&BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance);
+        atexit_atonexit(atexit_BSTSingletonImplicit_instance_AlchemyItem_2);
+    }
+
+    BGSDefaultObjectManager* instance = &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance;
+    if (state == 0)
+    {
+        _mm_mfence();
+        BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_initBarrier = 2;
+    }
+    return instance;
+}
+}   // namespace ns_BSTSingletonImplicit_BGSDefaultObjectManager_QInstance
+
+// @f4 0x14006b350
+namespace ns_TESForm_QIsLODLandObject {
+// Always false (a trivial override).
+bool TESForm_QIsLODLandObject()
+{
+    return false;
+}
+}   // namespace ns_TESForm_QIsLODLandObject
+
+// @f4 0x14006b360
+namespace ns_TESBoundObject_QSupportsCountPerInstance {
+// Always false (a trivial override).
+bool TESBoundObject_QSupportsCountPerInstance()
+{
+    return false;
+}
+}   // namespace ns_TESBoundObject_QSupportsCountPerInstance
+
+// @f4 0x14006b370
+namespace ns_TESForm_SaveObjectBound {
+// Does nothing (an empty override or callback).
+void TESForm_SaveObjectBound()
+{
+}
+}   // namespace ns_TESForm_SaveObjectBound
+
+// @f4 0x14006b380
+namespace ns_TESForm_SavePreviewTransform {
+// Does nothing (an empty override or callback).
+void TESForm_SavePreviewTransform()
+{
+}
+}   // namespace ns_TESForm_SavePreviewTransform
+
+// @f4 0x14006b390
+namespace ns_AlchemyItem_SetAddictionItem {
+struct Obj {
+    char m_pad_0x0[0x1b0];
+    void* m_value;
+};
+
+void AlchemyItem_SetAddictionItem(Obj* self, void* v) { self->m_value = v; }
+}   // namespace ns_AlchemyItem_SetAddictionItem
+
+// @f4 0x14006b3a0
+namespace ns_AlchemyItem_Data_SetAddictionItem {
+struct Object
+{
+    uint64_t unk00;
+    void*    unk08;
+};
+
+void AlchemyItem_Data_SetAddictionItem(Object* self, void* value)
+{
+    self->unk08 = value;
+}
+}   // namespace ns_AlchemyItem_Data_SetAddictionItem
+
+// @f4 0x14006b3b0
+namespace ns_TESObject_SetAutoCalc {
+class TESObject;
+
+// src: RTTI and CommonLibF4, TESObject::SetAutoCalc, slot 0x4D.
+extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
+{
+}
+}   // namespace ns_TESObject_SetAutoCalc
+
+// @f4 0x14006b3c0
+namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex {
+// BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
+// src: reasoned â€” movss setter shape.
+struct Self {
+    void* f00;
+    void* f08;
+    void* f10;
+    void* f18;
+    void* f20;
+    void* f28;
+    void* f30;
+    float value;
+};
+void BGSModelMaterialSwap_SetColorRemappingIndex(Self* self, float v) { self->value = v; }
+}   // namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex
+
+// @f4 0x14006b3d0
+namespace ns_AlchemyItem_SetConsumptionSound {
+struct Obj {
+    char m_pad_0x0[0x1c0];
+    void* m_value;
+};
+
+void AlchemyItem_SetConsumptionSound(Obj* self, void* v) { self->m_value = v; }
+}   // namespace ns_AlchemyItem_SetConsumptionSound
+
+// @f4 0x14006b3e0
+namespace ns_AlchemyItem_Data_SetConsumptionSound {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    void* unk18;
+};
+
+void AlchemyItem_Data_SetConsumptionSound(UnkObject* self, void* value) {
+    self->unk18 = value;
+}
+}   // namespace ns_AlchemyItem_Data_SetConsumptionSound
+
+// @f4 0x14006b3f0
+namespace ns_MagicItem_Data_SetCostOverride {
+// Writes a 32-bit value through the given pointer.
+void MagicItem_Data_SetCostOverride(int* target, int value)
+{
+    *target = value;
+}
+}   // namespace ns_MagicItem_Data_SetCostOverride
+
+// @f4 0x14006b400
+namespace ns_BGSEquipType_SetEquipSlot {
+struct ObjectB
+{
+    uint64_t unk00;
+    void*    unk08;
+};
+
+void BGSEquipType_SetEquipSlot(ObjectB* self, void* value)
+{
+    self->unk08 = value;
+}
+}   // namespace ns_BGSEquipType_SetEquipSlot
+
+// @f4 0x14006b410
+namespace ns_MagicItem_Data_SetFlags {
+// Stores a 32-bit value in the field after the first one in the object.
+void MagicItem_Data_SetFlags(int* object, int value)
+{
+    object[1] = value;
+}
+}   // namespace ns_MagicItem_Data_SetFlags
+
+// @f4 0x14006b420
+namespace ns_TESForm_SetFormEditorID {
+// Always true (a trivial override).
+bool TESForm_SetFormEditorID()
+{
+    return true;
+}
+}   // namespace ns_TESForm_SetFormEditorID
+
+// @f4 0x14006b430
+namespace ns_TESForm_SetFormType {
+// Stores a byte flag in the object's field at offset 0x1A.
+void TESForm_SetFormType(uint8_t* object, uint8_t value)
+{
+    object[0x1A] = value;
+}
+}   // namespace ns_TESForm_SetFormType
+
+// @f4 0x14006b440
+namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    void* unk30;
+};
+
+void BGSModelMaterialSwap_SetMaterialSwapForm(UnkObject* self, void* value) {
+    self->unk30 = value;
+}
+}   // namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm
+
+// @f4 0x14006b450
+namespace ns_TESBoundObject_SetObjectVoiceType {
+// Does nothing (an empty override or callback).
+void TESBoundObject_SetObjectVoiceType()
+{
+}
+}   // namespace ns_TESBoundObject_SetObjectVoiceType
+
+// @f4 0x14006b460
+namespace ns_BGSPickupPutdownSounds_SetPickupSound {
+struct ObjectC
+{
+    void* unk00;
+    void* unk08;
+};
+
+void BGSPickupPutdownSounds_SetPickupSound(ObjectC* self, void* value)
+{
+    self->unk08 = value;
+}
+}   // namespace ns_BGSPickupPutdownSounds_SetPickupSound
+
+// @f4 0x14006b470
+namespace ns_BGSPickupPutdownSounds_SetPutdownSound {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    void* unk10;
+};
+
+void BGSPickupPutdownSounds_SetPutdownSound(UnkObject* self, void* value) {
+    self->unk10 = value;
+}
+}   // namespace ns_BGSPickupPutdownSounds_SetPutdownSound
+
+// @f4 0x1429a2f90
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem
+
+// @f4 0x1429a2fa0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2
+
+// @f4 0x1429a2fb0
+namespace ns_init_ALCHregister {
+extern char GetComponentsALCH_TESForm_u_int;
+extern char ALCHregister;
+void RegisterComponentAccessFunction_ctor(void *text, uint8_t value, void *data);
+
+void init_ALCHregister() { RegisterComponentAccessFunction_ctor(&ALCHregister, 0x30, &GetComponentsALCH_TESForm_u_int); }
+}   // namespace ns_init_ALCHregister
+
+// @f4 0x1429a2fd0
+namespace ns_init_sAlchemyFactory {
+extern void* sAlchemyFactory;
+extern void* ConcreteObjectFormFactory_AlchemyItem_48_17_2_vftable[];
+void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
+void atexit_sAlchemyFactory();
+int atexit_atonexit(void (*apFunc)());
+
+void init_sAlchemyFactory()
+{
+	IFormFactory_RegisterFormFactory(0x30, &sAlchemyFactory);
+	sAlchemyFactory = ConcreteObjectFormFactory_AlchemyItem_48_17_2_vftable;
+	atexit_atonexit(atexit_sAlchemyFactory);
+}
+}   // namespace ns_init_sAlchemyFactory
+
+// @f4 0x142b52a60
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem
+
+// @f4 0x142b52a70
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AlchemyItem_2
+
+// @f4 0x142b52a80
+namespace ns_atexit_BSTSingletonImplicit_instance_AlchemyItem {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSTSingletonImplicit_ActorValue_QInstance_instance;
+void ActorValue_dtor(void *object);
+
+void atexit_BSTSingletonImplicit_instance_AlchemyItem() { ActorValue_dtor(&BSTSingletonImplicit_ActorValue_QInstance_instance); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_AlchemyItem
+
+// @f4 0x142b52a90
+namespace ns_atexit_BSTSingletonImplicit_instance_AlchemyItem_2 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance;
+void BGSDefaultObjectManager_dtor(void *object);
+
+void atexit_BSTSingletonImplicit_instance_AlchemyItem_2() { BGSDefaultObjectManager_dtor(&BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance); }
+}   // namespace ns_atexit_BSTSingletonImplicit_instance_AlchemyItem_2

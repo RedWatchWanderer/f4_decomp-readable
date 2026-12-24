@@ -1,0 +1,142 @@
+#include "f4_common.h"
+
+class BSFaceGenManager;
+class BSInputDeviceManager;
+class BSInputEventQueue;
+class BSInputEventReceiver;
+class BSSystemUtility;
+class GameUIModel;
+class LoadingMenu;
+class PipboyCompanionService;
+class PipboyInventoryData;
+class UI;
+namespace BSGraphics {
+class Context;
+class Renderer;
+}
+namespace JobListManager {
+class ServingThread;
+}
+namespace BSSystemFileStreamer { void EnableBulkLoading(bool); }
+namespace BSMusicManager { void Update(); }
+namespace BSGraphics {
+class Renderer {
+public:
+    void Begin(unsigned int);
+    void End();
+    void SetContext(::BSGraphics::Context *);
+};
+}
+namespace JobListManager {
+class ServingThread {
+private:
+    void DisplayLoadingScreen();
+};
+}
+class BSFaceGenManager {
+public:
+    void UpdatePendingCustomizationTextures();
+};
+class BSInputDeviceManager {
+public:
+    void PollInputDevices(float);
+};
+class BSInputEventQueue {
+public:
+    void StartInputProcessing(::BSInputEventReceiver &);
+};
+class BSSystemUtility {
+public:
+    static ::BSSystemUtility & QInstance();
+    bool GetUserSignedIn() const;
+};
+class GameUIModel {
+public:
+    void UpdateSaveLoadMessage();
+};
+class LoadingMenu {
+public:
+    static void Render();
+};
+class PipboyCompanionService {
+public:
+    static void Update();
+    void SendDataUpdate();
+};
+class PipboyInventoryData {
+public:
+    void RepopulateItemCards(bool);
+};
+class UI {
+public:
+    void ProcessMessages();
+    void AdvanceMenus();
+};
+
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_24;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_26;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_37;
+extern int64_t BSTSingletonSDMBase_pinstanceS_40;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_116;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_120;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_122;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_172;
+extern uint8_t * BSTSingletonSDMBase_pinstanceS_254;
+extern float appTimer_fRealTimeDelta;
+extern uint8_t BSGraphics_gRenderer;
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+uint8_t BSGraphics_Renderer_Lock(uint8_t *);
+uint8_t BSGraphics_Renderer_Unlock(uint8_t *);
+
+uint8_t BSSystemUtility_Update(uint8_t *);
+
+class MemoryContextScope {
+public:
+    MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS_2) { etMemContextS_2 = auiContext; }
+    ~MemoryContextScope() { etMemContextS_2 = uiPrevious; }
+    uint32_t uiPrevious;
+};
+// src: PC_PDB_2019 0x140cbfe30
+void JobListManager::ServingThread::DisplayLoadingScreen()
+{
+    uint8_t *self = (uint8_t *)this;
+    int v2;
+    bool v4;
+    uint8_t *v5;
+
+    MemoryContextScope ctx0(0x45);
+    ::BSSystemFileStreamer::EnableBulkLoading(true);
+    v2 = *(int *)(self + 0x68);
+    while ((v2 == 2 && (v5 = ((uint8_t *)&(::BSSystemUtility::QInstance())), v5[0xbd] == (uint8_t)0x0))) {
+        v5 = ((uint8_t *)&(::BSSystemUtility::QInstance()));
+        BSSystemUtility_Update(v5);
+        v5 = ((uint8_t *)&(::BSSystemUtility::QInstance()));
+        if (((v5[0xe4] == (uint8_t)0x0) || (v4 = ((::BSSystemUtility *)(v5))->GetUserSignedIn(), v4)) && (::PipboyCompanionService::Update(), BSTSingletonSDMBase_pinstanceS_122 != (uint8_t *)0x0)) {
+            ((::PipboyCompanionService *)(BSTSingletonSDMBase_pinstanceS_122))->SendDataUpdate();
+        }
+        ((::GameUIModel *)(BSTSingletonSDMBase_pinstanceS_172))->UpdateSaveLoadMessage();
+        ((::BSInputEventQueue *)(BSTSingletonSDMBase_pinstanceS_120))->StartInputProcessing(*(::BSInputEventReceiver *)(BSTSingletonSDMBase_pinstanceS_37));
+        ((::BSInputEventQueue *)(BSTSingletonSDMBase_pinstanceS_120))->StartInputProcessing(*(::BSInputEventReceiver *)(BSTSingletonSDMBase_pinstanceS_254));
+        ((::BSInputEventQueue *)(BSTSingletonSDMBase_pinstanceS_120))->StartInputProcessing(*(::BSInputEventReceiver *)(BSTSingletonSDMBase_pinstanceS_26));
+        ((::PipboyInventoryData *)((uint8_t *)(BSTSingletonSDMBase_pinstanceS_40 + 0x358)))->RepopulateItemCards(true);
+        ((::UI *)((uint8_t *)BSTSingletonSDMBase_pinstanceS_26))->ProcessMessages();
+        ((::UI *)((uint8_t *)BSTSingletonSDMBase_pinstanceS_26))->AdvanceMenus();
+        BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
+        ((::BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->Begin(0);
+        ((::BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->SetContext((::BSGraphics::Context *)((uint8_t *)0x0));
+        ::LoadingMenu::Render();
+        if (BSTSingletonSDMBase_pinstanceS_24 != (uint8_t *)0x0) {
+            BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
+            ((::BSFaceGenManager *)(BSTSingletonSDMBase_pinstanceS_24))->UpdatePendingCustomizationTextures();
+            BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
+        }
+        ((::BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->End();
+        BSGraphics_Renderer_Unlock(&BSGraphics_gRenderer);
+        ::BSMusicManager::Update();
+        ((::BSInputDeviceManager *)(BSTSingletonSDMBase_pinstanceS_116))->PollInputDevices(appTimer_fRealTimeDelta);
+        v2 = *(int *)(self + 0x68);
+    }
+    ::BSSystemFileStreamer::EnableBulkLoading(false);
+    return;
+}

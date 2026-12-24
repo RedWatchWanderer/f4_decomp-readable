@@ -1,0 +1,584 @@
+// Functions of game/magic/EtherealizationEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stddef.h>
+#include <stdint.h>
+#include <type_traits>
+#include <intrin.h>
+
+// @f4 0x140c5d430
+namespace ns_lambda_3917b636_operator_call_EtherealizationEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_EtherealizationEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_EtherealizationEffect
+
+// @f4 0x140c5d480
+namespace ns_lambda_4b841932_operator_call_EtherealizationEffect {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_4b841932_operator_call_EtherealizationEffect(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_EtherealizationEffect
+
+// @f4 0x140c5d500
+namespace ns_EtherealizationEffect_Instantiate {
+extern "C" {
+    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+    extern uint8_t MemoryManager_Instance_cbuffer[];
+    extern void* EtherealizationEffect_vftable[];
+    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
+    void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
+    void* ActiveEffect_ctor(void* mem, void* a, void* b, void* c);
+}
+
+struct _140c5d500_Tls {
+    uint32_t prev;
+    _140c5d500_Tls(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
+    ~_140c5d500_Tls() { etMemContextS_2 = prev; }
+};
+
+struct _140c5d500_Obj {
+    void* vtbl;
+};
+
+// Allocates and constructs an active effect instance under guarded TLS state.
+// src: reasoned name
+void* CreateEffect(void* a, void* b, void* c) {
+    _140c5d500_Tls guard(0x5c);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    _140c5d500_Obj* obj = (_140c5d500_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
+    if (obj) {
+        ActiveEffect_ctor(obj, a, b, c);
+        obj->vtbl = EtherealizationEffect_vftable;
+    } else {
+        obj = 0;
+    }
+    return obj;
+}
+}   // namespace ns_EtherealizationEffect_Instantiate
+
+// @f4 0x140c5d5c0
+namespace ns_EtherealizationEffect_Update {
+class EtherealizationEffect;
+
+// src: RTTI (slot 5 of EtherealizationEffect's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void EtherealizationEffect_Update(EtherealizationEffect* object)
+{
+}
+}   // namespace ns_EtherealizationEffect_Update
+
+// @f4 0x140c5d5d0
+namespace ns_EtherealizationEffect_Start {
+// Starts the effect: when the target is an actor, makes it a ghost.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+// src: RTTI (Actor)
+class Actor
+{
+public:
+    void SetGhost(bool ghost);   // makes the actor a ghost or not
+};
+
+// src: RTTI (MagicTarget; a base of Actor at +0x110)
+class MagicTarget
+{
+public:
+    Actor* GetTargetAsActor();   // the target as an actor, or null
+};
+
+// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+
+    unsigned char unknown008[0x50];
+    MagicTarget* target;   // 058
+};
+
+// src: RTTI (EtherealizationEffect)
+class EtherealizationEffect : public ActiveEffect
+{
+public:
+    void Start();
+};
+
+void EtherealizationEffect::Start()
+{
+    if (target)
+    {
+        Actor* actor = target->GetTargetAsActor();
+        if (actor)
+            actor->SetGhost(true);
+    }
+}
+}   // namespace ns_EtherealizationEffect_Start
+
+// @f4 0x140c5d600
+namespace ns_EtherealizationEffect_Finish {
+// Finishes the effect: when the target is an actor, makes it no longer a ghost.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+// src: RTTI (Actor)
+class Actor
+{
+public:
+    void SetGhost(bool ghost);   // makes the actor a ghost or not
+};
+
+// src: RTTI (MagicTarget; a base of Actor at +0x110)
+class MagicTarget
+{
+public:
+    Actor* GetTargetAsActor();   // the target as an actor, or null
+};
+
+// src: RTTI (ActiveEffect; BSIntrusiveRefCounted at +8); the effect item and target fields are named in our own words
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+
+    unsigned char unknown008[0x50];
+    MagicTarget* target;   // 058
+};
+
+// src: RTTI (EtherealizationEffect)
+class EtherealizationEffect : public ActiveEffect
+{
+public:
+    void Finish();
+};
+
+void EtherealizationEffect::Finish()
+{
+    if (target)
+    {
+        Actor* actor = target->GetTargetAsActor();
+        if (actor)
+            actor->SetGhost(false);
+    }
+}
+}   // namespace ns_EtherealizationEffect_Finish
+
+// @f4 0x140c5d640
+namespace ns_lambda_c742d3e0_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_c742d3e0_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_c742d3e0_operator_call
+
+// @f4 0x140c5d6c0
+namespace ns_lambda_6efc9884_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_6efc9884_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_6efc9884_operator_call
+
+// @f4 0x140c5d750
+namespace ns_lambda_41f6bbc3_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_41f6bbc3_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_41f6bbc3_operator_call
+
+// @f4 0x140c5d770
+namespace ns_lambda_41f6bbc3_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_41f6bbc3_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_41f6bbc3_helper_func_cdecl
+
+// @f4 0x140c5d7c0
+namespace ns_lambda_0bac9f57_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_0bac9f57_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_0bac9f57_operator_call
+
+// @f4 0x140c5d810
+namespace ns_lambda_0bac9f57_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_0bac9f57_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_0bac9f57_helper_func_cdecl
+
+// @f4 0x140c5d880
+namespace ns_EtherealizationEffect_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class EtherealizationEffect;
+
+void ActiveEffect_dtor(EtherealizationEffect* object);  // EtherealizationEffect's destructor
+
+// src: RTTI (slot 0 of EtherealizationEffect's vtable, .?AVEtherealizationEffect@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(EtherealizationEffect* object, unsigned int flags)
+{
+    ActiveEffect_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_EtherealizationEffect_scalar_deleting_dtor
+
+// @f4 0x142a95da0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect
+
+// @f4 0x142a95dd0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EtherealizationEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EtherealizationEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_EtherealizationEffect
+
+// @f4 0x142a95de0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect
+
+// @f4 0x142a95df0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2
+
+// @f4 0x142a95e00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3
+
+// @f4 0x142a95e10
+namespace ns_init_DEG_15_EtherealizationEffect {
+extern float DEG_1_EtherealizationEffect;
+extern float real_41700000;
+extern float DEG_15_EtherealizationEffect;
+
+void init_DEG_15_EtherealizationEffect()
+{
+	DEG_15_EtherealizationEffect = real_41700000 * DEG_1_EtherealizationEffect;
+}
+}   // namespace ns_init_DEG_15_EtherealizationEffect
+
+// @f4 0x142a95e30
+namespace ns_init_DEG_1_EtherealizationEffect {
+extern float DEG_TO_RAD_EtherealizationEffect;
+extern float DEG_1_EtherealizationEffect;
+
+void init_DEG_1_EtherealizationEffect()
+{
+    DEG_1_EtherealizationEffect = DEG_TO_RAD_EtherealizationEffect;
+}
+}   // namespace ns_init_DEG_1_EtherealizationEffect
+
+// @f4 0x142a95e50
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EtherealizationEffect {
+extern unsigned char EmptyIdentifierSC_EtherealizationEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_EtherealizationEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_EtherealizationEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_EtherealizationEffect
+
+// @f4 0x142a95e60
+namespace ns_init_ehterealizeRegistrar {
+extern unsigned char ehterealizeRegistrar[];
+
+void ActiveEffect_CheckTargetActorsOnly();
+void EtherealizationEffect_Instantiate();
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
+
+void init_ehterealizeRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(ehterealizeRegistrar, 41, EtherealizationEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+}
+}   // namespace ns_init_ehterealizeRegistrar
+
+// @f4 0x142a95e90
+namespace ns_init_bhkConvert_fBS2HkScaleSC_EtherealizationEffect {
+extern float fHk2BSScaleSC_EtherealizationEffect;
+extern float fBS2HkScaleSC_EtherealizationEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_EtherealizationEffect()
+{
+    fBS2HkScaleSC_EtherealizationEffect = 1.0f / fHk2BSScaleSC_EtherealizationEffect;
+    return 1.0f / fHk2BSScaleSC_EtherealizationEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_EtherealizationEffect
+
+// @f4 0x142a95eb0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EtherealizationEffect {
+extern float DEG_15_EtherealizationEffect;
+extern float fMaxAngleToConsiderForwardC_EtherealizationEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_EtherealizationEffect()
+{
+    fMaxAngleToConsiderForwardC_EtherealizationEffect = DEG_15_EtherealizationEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_EtherealizationEffect
+
+// @f4 0x142a95ed0
+namespace ns_init_Movement_Constants_fSmallAngleS_EtherealizationEffect {
+extern float DEG_1_EtherealizationEffect;
+extern float fSmallAngleS_EtherealizationEffect;
+
+void init_Movement_Constants_fSmallAngleS_EtherealizationEffect()
+{
+    fSmallAngleS_EtherealizationEffect = DEG_1_EtherealizationEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_EtherealizationEffect
+
+// @f4 0x142a95ef0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EtherealizationEffect {
+extern float DEG_1_EtherealizationEffect;
+extern float fSmallAngleSpeedS_EtherealizationEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_EtherealizationEffect()
+{
+    fSmallAngleSpeedS_EtherealizationEffect = DEG_1_EtherealizationEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_EtherealizationEffect
+
+// @f4 0x142a95f10
+namespace ns_init_bhkConvert_vBS2HkScaleSC_EtherealizationEffect {
+extern float fBS2HkScaleSC_EtherealizationEffect;
+extern float vBS2HkScaleSC_EtherealizationEffect;
+extern float vBS2HkScaleSC_m128_f32_1_EtherealizationEffect;
+extern float vBS2HkScaleSC_m128_f32_2_EtherealizationEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_EtherealizationEffect()
+{
+	vBS2HkScaleSC_EtherealizationEffect = fBS2HkScaleSC_EtherealizationEffect;
+	vBS2HkScaleSC_m128_f32_1_EtherealizationEffect = fBS2HkScaleSC_EtherealizationEffect;
+	vBS2HkScaleSC_m128_f32_2_EtherealizationEffect = fBS2HkScaleSC_EtherealizationEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_EtherealizationEffect
+
+// @f4 0x142a95f40
+namespace ns_init_bhkConvert_vHk2BSScaleSC_EtherealizationEffect {
+extern float fHk2BSScaleSC_EtherealizationEffect;
+extern float vHk2BSScaleSC_EtherealizationEffect;
+extern float vHk2BSScaleSC_m128_f32_1_EtherealizationEffect;
+extern float vHk2BSScaleSC_m128_f32_2_EtherealizationEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_EtherealizationEffect()
+{
+	vHk2BSScaleSC_EtherealizationEffect = fHk2BSScaleSC_EtherealizationEffect;
+	vHk2BSScaleSC_m128_f32_1_EtherealizationEffect = fHk2BSScaleSC_EtherealizationEffect;
+	vHk2BSScaleSC_m128_f32_2_EtherealizationEffect = fHk2BSScaleSC_EtherealizationEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_EtherealizationEffect
+
+// @f4 0x142bd5080
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EtherealizationEffect
+
+// @f4 0x142bd50e0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect
+
+// @f4 0x142bd50f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_2
+
+// @f4 0x142bd5100
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_EtherealizationEffect_3

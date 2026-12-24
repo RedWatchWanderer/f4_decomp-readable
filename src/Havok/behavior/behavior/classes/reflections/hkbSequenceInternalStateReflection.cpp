@@ -1,0 +1,117 @@
+// Functions of Havok/behavior/behavior/classes/reflections/hkbSequenceInternalStateReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+#include <stdint.h>
+
+// @f4 0x141de7070
+namespace ns_finishLoadedObjecthkbSequenceInternalState {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hkbSequenceInternalState_vftable;
+
+void finishLoadedObjecthkbSequenceInternalState(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbSequenceInternalState_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbSequenceInternalState
+
+// @f4 0x141de7090
+namespace ns_cleanupLoadedObjecthkbSequenceInternalState {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbSequenceInternalState(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSequenceInternalState
+
+// @f4 0x141de70a0
+namespace ns_getVtablehkbSequenceInternalState {
+extern unsigned char hkbSequenceInternalState_vftable[];
+
+void* getVtablehkbSequenceInternalState()
+{
+    return hkbSequenceInternalState_vftable;
+}
+}   // namespace ns_getVtablehkbSequenceInternalState
+
+// @f4 0x141de70b0
+namespace ns_hkbSequenceInternalState_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char hkbSequenceInternalState_vftable[];
+
+Object* hkbSequenceInternalState_ctor(Object* apArg1)
+{
+    apArg1->m0 = hkbSequenceInternalState_vftable;
+    return apArg1;
+}
+}   // namespace ns_hkbSequenceInternalState_ctor
+
+// @f4 0x141de70c0
+namespace ns_hkbSequenceInternalState_operator_new_u_int64_void {
+class hkbSequenceInternalState {
+public:
+    static void * operator new(unsigned __int64, void *);
+};
+
+void * hkbSequenceInternalState::operator new(unsigned __int64, void * arg1)
+{
+    return arg1;
+}
+}   // namespace ns_hkbSequenceInternalState_operator_new_u_int64_void
+
+// @f4 0x142aff200
+namespace ns_init_hkbSequenceInternalStateClass {
+extern unsigned char hkbSequenceInternalStateClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbSequenceInternalStateClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbSequenceInternalStateClass()
+{
+    hkClass_ctor(hkbSequenceInternalStateClass, "hkbSequenceInternalState", hkReferencedObjectClass_2, 88, 0, 0, 0, 0, hkbSequenceInternalStateClass_Members, 6, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbSequenceInternalStateClass
+
+// @f4 0x142aff270
+namespace ns_init_hkbSequenceInternalStateTypeInfo {
+extern const void* hkbSequenceInternalStateTypeInfo;
+extern const void* hkbSequenceInternalStateTypeInfo_m_scopedName;
+extern void (*hkbSequenceInternalStateTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbSequenceInternalStateTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbSequenceInternalStateTypeInfo_m_vtable;
+extern unsigned __int64 hkbSequenceInternalStateTypeInfo_m_size;
+extern char string_2054[];
+extern char string_2055[];
+void* getVtablehkbSequenceInternalState();
+void finishLoadedObjecthkbSequenceInternalState();
+void cleanupLoadedObjecthkbSequenceInternalState();
+
+void init_hkbSequenceInternalStateTypeInfo()
+{
+	void* pResult = getVtablehkbSequenceInternalState();
+	hkbSequenceInternalStateTypeInfo = string_2054;
+	hkbSequenceInternalStateTypeInfo_m_scopedName = string_2055;
+	hkbSequenceInternalStateTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSequenceInternalState;
+	hkbSequenceInternalStateTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSequenceInternalState;
+	hkbSequenceInternalStateTypeInfo_m_vtable = pResult;
+	hkbSequenceInternalStateTypeInfo_m_size = 0x58;
+}
+}   // namespace ns_init_hkbSequenceInternalStateTypeInfo

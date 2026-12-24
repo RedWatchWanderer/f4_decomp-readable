@@ -1,0 +1,1087 @@
+// Functions of bsshader/BSMultiIndexTriShapeUtils in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include "Setting.h"
+
+// @f4 0x142841880
+namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty {
+extern "C" void* BSFadeNode_FindParentFadeNode(void* self);
+extern "C" void BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoProcessShaderProperty(void* self, void* pair);
+
+struct Cls {
+    uint8_t unk00[0x10];
+};
+
+extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(Cls* self, void* arg)
+{
+    void* res = BSFadeNode_FindParentFadeNode(self);
+    if (res != nullptr) {
+        void* tmp[2];
+        tmp[0] = arg;
+        tmp[1] = res;
+        BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoProcessShaderProperty(self, tmp);
+    }
+}
+}   // namespace ns_BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty
+
+// @f4 0x1428418d0
+namespace ns_BSMultiIndexTriShapeUtils_ClearMultiIndexData {
+struct Scratch {
+    void* value;
+};
+void* BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoClearMultiIndexData(void* object, Scratch* scratch);
+
+// Calls BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoClearMultiIndexData with a scratch output it does not read back.
+void* BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* object)
+{
+    Scratch scratch;
+    return BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoClearMultiIndexData(object, &scratch);
+}
+}   // namespace ns_BSMultiIndexTriShapeUtils_ClearMultiIndexData
+
+// @f4 0x142841930
+namespace ns_BSMaterialObject_dtor {
+class NiProperty {
+public:
+    virtual void Slot0();
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;     // 0x08
+};
+
+inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+    ~NiPointer() throw()
+    {
+        T* p = m_pObject;
+        if (p && AtomicDecrement(&p->m_uiRefCount) == 0)
+            p->DeleteThis();
+    }
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    ~BSTArray() throw();
+    void Clear() throw()
+    {
+        if (data)
+        {
+            uint32_t n = size;
+            if (n != 0)
+            {
+                T* e = (T*)data;
+                uint64_t i = n;
+                do {
+                    e->~T();
+                    ++e;
+                    --i;
+                } while (i != 0);
+            }
+            Deallocate();
+            size = 0;
+        }
+    }
+};
+
+class BSMaterialObject
+{
+public:
+    virtual ~BSMaterialObject() throw();
+    char DirectionalData[0x30];         // 0x08
+    BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator> PropertyA;   // 0x38
+};
+
+// src: PC_PDB_2019 0x142841930
+BSMaterialObject::~BSMaterialObject() throw()
+{
+    PropertyA.Clear();
+}
+}   // namespace ns_BSMaterialObject_dtor
+
+// @f4 0x1428419b0
+namespace ns_BSMaterialObject_EnsureLoaded {
+class BSMaterialObject;
+
+void BSMaterialObject_EnsureLoaded(BSMaterialObject*)
+{
+}
+}   // namespace ns_BSMaterialObject_EnsureLoaded
+
+// @f4 0x1428419c0
+namespace ns_BSMultiIndexTriShapeUtils_VectorToHash {
+namespace BSMultiIndexTriShapeUtils {
+
+static inline float FastFloor(float value)
+{
+    float whole = static_cast<float>(static_cast<int>(value));
+    if (!(value - whole >= 0.0f))
+        whole -= 1.0f;
+    return whole;
+}
+
+// src: PC_PDB_2019 0x1428419c0
+unsigned int VectorToHash(const NiPoint3& arVector, float afThreshold)
+{
+    float fx = arVector.x * 0.5f + 0.5f;
+    float fy = arVector.y * 0.5f + 0.5f;
+    float fz = arVector.z * 0.5f + 0.5f;
+
+    unsigned int x = static_cast<unsigned int>(static_cast<int>(FastFloor(fx * 63.0f)));
+    unsigned int y = static_cast<unsigned int>(static_cast<int>(FastFloor(fy * 63.0f)));
+    unsigned int z = static_cast<unsigned int>(static_cast<int>(FastFloor(fz * 63.0f)));
+    unsigned int w = static_cast<unsigned int>(static_cast<int>(FastFloor(afThreshold)));
+
+    return (((((w << 6) | z) << 6) | y) << 6) | x;
+}
+
+} // namespace BSMultiIndexTriShapeUtils
+}   // namespace ns_BSMultiIndexTriShapeUtils_VectorToHash
+
+// @f4 0x142841b60
+namespace ns_lambda_f81ffd9b_operator_call {
+// Object whose first word keys the handle it owns.
+struct HandleOwner
+{
+    uint32_t key;   // +0x00
+};
+
+// Opaque entry of the global handle store.
+struct HandleEntry;
+
+// The store keeps its entry table 0x200 bytes into the global object.
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_23;
+
+void BSResource_Streamer_RescheduleEntry_TES_2(void* table, void* entry, uint32_t key);
+
+// Drops the handle held through the pointer to pointer when it is set.
+bool lambda_f81ffd9b_operator_call(HandleOwner* owner, void** handle)
+{
+    void* entry = *handle;
+    if (entry)
+    {
+        BSResource_Streamer_RescheduleEntry_TES_2((char*)BSTSingletonSDMBase_pinstanceS_23 + 0x200, entry, owner->key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_f81ffd9b_operator_call
+
+// @f4 0x142841bf0
+namespace ns_lambda_5b987494_operator_call {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_5b987494_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    return true;
+}
+}   // namespace ns_lambda_5b987494_operator_call
+
+// @f4 0x142841c10
+namespace ns_lambda_5b987494_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_23;
+void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_5b987494_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	return true;
+}
+}   // namespace ns_lambda_5b987494_helper_func_cdecl
+
+// @f4 0x142841c40
+namespace ns_BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty {
+class BSShaderProperty
+{
+public:
+    void SetFlag(uint32_t flag, bool value);
+
+    char pad00[0x48];
+    void* extra;                // 0x48
+};
+
+struct Geometry
+{
+    char pad00[0x1c0];
+    BSShaderProperty* property; // 0x1c0
+};
+
+struct Context
+{
+    Geometry* geometry;   // 0x00
+    void* extra;                    // 0x08
+};
+
+class Item
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual const void* GetType();      // 0x10
+};
+
+extern char BSLightingShaderProperty_ms_RTTI[];
+void BSMultiIndexTriShape_CloneAdditionalShaderProperty(Geometry* geometry, Item* item);
+
+struct ItemArray
+{
+    Item** data;      // 0x00
+    uint32_t pad08;
+    uint32_t pad0c;
+    uint32_t size;              // 0x10
+
+    Item** begin() { return size == 0 ? 0 : data; }
+    Item** end() { return size == 0 ? 0 : data + size; }
+
+    int BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty(Context* ctx);
+};
+
+int ItemArray::BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty(Context* ctx)
+{
+    Item** it = begin();
+    Item** last = end();
+    for (; it != last; ++it)
+    {
+        Item* item = *it;
+        if (item && item->GetType() == (const void*)BSLightingShaderProperty_ms_RTTI)
+        {
+            BSMultiIndexTriShape_CloneAdditionalShaderProperty(ctx->geometry, *it);
+            ctx->geometry->property->extra = ctx->extra;
+            ctx->geometry->property->SetFlag(0x1a, true);
+        }
+    }
+    return 1;
+}
+}   // namespace ns_BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty
+
+// @f4 0x142841cf0
+namespace ns_BSMaterialObject_ForEachProperty {
+class Object;
+
+struct Member38_Object
+{
+	char data[0x8];
+};
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	char pad08[0x30];
+	Member38_Object k38;
+};
+
+void BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty(void*, unsigned __int64);
+
+void BSMaterialObject_ForEachProperty(Object* apThis, unsigned __int64 auiArg1)
+{
+	apThis->V1();
+	BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty(&apThis->k38, auiArg1);
+}
+}   // namespace ns_BSMaterialObject_ForEachProperty
+
+// @f4 0x142841d20
+namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils {
+struct NiRTTI;
+extern const NiRTTI BSTriShape_ms_RTTI, BSMultiIndexTriShape_ms_RTTI, BSMeshLODTriShape_ms_RTTI, BSLODMultiIndexTriShape_ms_RTTI,
+    BSLightingShaderProperty_ms_RTTI;
+// The enclosing geometry query selects this category.
+enum MemoryCategory { Geometry = 0x24 };
+extern __declspec(thread) MemoryCategory etMemContextS_2;
+struct MemoryContextScope {
+  MemoryCategory previous;
+  MemoryContextScope(MemoryCategory id) : previous(etMemContextS_2) {
+    etMemContextS_2 = id;
+  }
+  ~MemoryContextScope() { etMemContextS_2 = previous; }
+};
+struct NiNode;
+struct BSTriShape;
+struct NiObject {
+  virtual ~NiObject();
+  virtual void DeleteThis();
+  virtual const NiRTTI *GetRTTI() const;
+};
+struct NiAVObject : NiObject {
+  virtual const NiNode *AsConstNode() const;
+  virtual NiNode *AsNode();
+  virtual void *AsSwitchNode();
+  virtual void *AsFadeNode();
+  virtual void *AsMultiBoundNode();
+  virtual void *AsGeometry();
+  virtual void *AsTriStrips();
+  virtual BSTriShape *AsTriShape();
+};
+inline bool isType(const NiObject *p, const NiRTTI &t) {
+  if (!p)
+    return false;
+  return p->GetRTTI() == &t;
+}
+struct NiNode : NiAVObject {
+  char sceneData[0x120];
+  NiAVObject **children;
+  unsigned short capacity, size;
+  NiAVObject *childAt(unsigned i) const { return children[i]; }
+};
+struct NiAlphaProperty {
+  char property[0x28];
+  unsigned short flags;
+};
+struct BSShaderProperty : NiObject {
+  char propertyData[0x28];
+  unsigned __int64 flags;
+};
+struct BSTriShape : NiAVObject {
+  char geometry[0x128];
+  NiAlphaProperty *alpha;
+  BSShaderProperty *shader;
+};
+
+enum VisitResult { Continue, Stop };
+struct GeometryVisit {
+  float direction[3], cosine;
+  bool *found;
+  VisitResult operator()(NiAVObject *object) const {
+    BSTriShape *shape = object->AsTriShape();
+    bool tri = isType(shape, BSTriShape_ms_RTTI);
+    bool multi = isType(shape, BSMultiIndexTriShape_ms_RTTI);
+    bool lod = isType(shape, BSMeshLODTriShape_ms_RTTI);
+    bool lodMulti = isType(shape, BSLODMultiIndexTriShape_ms_RTTI);
+    bool decal = false, alphaTest = false, blend = false;
+    if (shape && (tri || multi || lod || lodMulti)) {
+      BSShaderProperty *shader = shape->shader;
+      bool lighting = isType(shader, BSLightingShaderProperty_ms_RTTI);
+      if ((shader->flags & (1ull << 26)) > 0)
+        decal = true;
+      NiAlphaProperty *alpha = shape->alpha;
+      if (alpha) {
+        alphaTest = ((alpha->flags >> 9) & 1) != 0;
+        blend = (alpha->flags & 1) != 0;
+      }
+      if (lighting && !alphaTest && !blend && (!decal || multi)) {
+        MemoryContextScope scope(Geometry);
+        float threshold = cosine;
+        (void)threshold;
+      }
+    }
+    return Continue;
+  }
+};
+// src: the geometry RTTI tests and the scene traversal virtuals.
+VisitResult BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(NiAVObject *object, GeometryVisit &visitor) {
+  VisitResult result = Continue;
+  if (object) {
+    NiNode *node = object->AsNode();
+    if (node) {
+      unsigned count = node->size;
+      for (unsigned i = 0; i < count && result != Stop; ++i)
+        result = BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils(node->childAt(i), visitor);
+    }
+    if (result != Stop)
+      result = visitor(object);
+  }
+  return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphAVObjectsPostOrder_BSMultiIndexTriShapeUtils
+
+// @f4 0x142841f30
+namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoClearMultiIndexData {
+extern "C" void BSMultiIndexTriShape_RemoveAdditionalTriList(void* p);
+
+struct NiNode;
+struct BSGeom {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void* GetMulti();
+};
+struct NiAVObject {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual NiNode* IsNode();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual BSGeom* IsGeometry();
+};
+struct NiNode : public NiAVObject {
+    uint8_t pad08[0x120];
+    NiAVObject** children;
+    uint16_t arraySize;
+    uint16_t childrenCount;
+};
+struct Functor {
+
+    uint32_t operator()(BSGeom* g) const {
+        void* m = g->GetMulti();
+        if (m) {
+            BSMultiIndexTriShape_RemoveAdditionalTriList(m);
+        }
+        return 0;
+    }
+};
+
+// Recursively traverses scenegraph geometries and applies the visitor.
+// src: PC_PDB_2019 0x142841f30
+uint32_t Traverse(NiAVObject* obj, Functor& fn) {
+    uint32_t res = 0;
+    if (obj) {
+        BSGeom* geom = obj->IsGeometry();
+        if (geom) {
+            res = fn(geom);
+        } else {
+            NiNode* node = obj->IsNode();
+            if (node) {
+                uint32_t count = node->childrenCount;
+                for (uint32_t i = 0; i < count && res != 1; ++i) {
+                    NiAVObject* child = node->children[i];
+                    res = Traverse(child, fn);
+                }
+            }
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoClearMultiIndexData
+
+// @f4 0x142842000
+namespace ns_BSVisit_TraverseScenegraphGeometries_BSMultiIndexTriShapeUtils {
+struct Node;
+struct Leaf;
+
+// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
+class Object {
+public:
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual Node* AsNode();
+    virtual void Unk28();
+    virtual void Unk30();
+    virtual void Unk38();
+    virtual Leaf* AsLeaf();
+};
+
+struct Node {
+    uint8_t unk00[0x128];
+    Object** children;    // 0x128
+    uint16_t capacity;              // 0x130
+    uint16_t count;                 // 0x132
+};
+
+// Visits one leaf; 1 stops the walk.
+int BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_operator_call(void* visitor, Leaf* leaf);
+
+// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
+int BSVisit_TraverseScenegraphGeometries_BSMultiIndexTriShapeUtils(Object* object, void* visitor)
+{
+    int result = 0;
+    if (object) {
+        if (Leaf* leaf = object->AsLeaf()) {
+            result = BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_operator_call(visitor, leaf);
+        } else if (Node* node = object->AsNode()) {
+            uint32_t count = node->count;
+            for (uint32_t i = 0; i < count; ++i) {
+                if (result == 1)
+                    break;
+                Object* child = node->children[i];
+                result = BSVisit_TraverseScenegraphGeometries_BSMultiIndexTriShapeUtils(child, visitor);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_BSMultiIndexTriShapeUtils
+
+// @f4 0x1428420c0
+namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoProcessShaderProperty {
+struct Node;
+struct Leaf;
+
+// A scene object: either a leaf the visitor handles, or a node whose children are visited in turn.
+class Object {
+public:
+    virtual void Unk00();
+    virtual void Unk08();
+    virtual void Unk10();
+    virtual void Unk18();
+    virtual Node* AsNode();
+    virtual void Unk28();
+    virtual void Unk30();
+    virtual void Unk38();
+    virtual Leaf* AsLeaf();
+};
+
+struct Node {
+    uint8_t unk00[0x128];
+    Object** children;    // 0x128
+    uint16_t capacity;              // 0x130
+    uint16_t count;                 // 0x132
+};
+
+// Visits one leaf; 1 stops the walk.
+int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(void* visitor, Leaf* leaf);
+
+// Walks the object and its children depth first, handing every leaf to the visitor until it answers 1.
+int BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoProcessShaderProperty(Object* object, void* visitor)
+{
+    int result = 0;
+    if (object) {
+        if (Leaf* leaf = object->AsLeaf()) {
+            result = BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(visitor, leaf);
+        } else if (Node* node = object->AsNode()) {
+            uint32_t count = node->count;
+            for (uint32_t i = 0; i < count; ++i) {
+                if (result == 1)
+                    break;
+                Object* child = node->children[i];
+                result = BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoProcessShaderProperty(child, visitor);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphGeometries_NiAVObject_BSMultiIndexTriShapeUtils_DoProcessShaderProperty
+
+// @f4 0x1428422a0
+namespace ns_NiPointer_BSMultiIndexTriShape_operator_assign {
+// Private stand-ins (Q5 debt): reference-counted objects with the count at
+// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
+// with 1 in edx to free).
+struct RefCounted42a {
+    virtual void reset();
+    virtual void deleteSelf(unsigned long flags);
+    long count;                       // 0x08
+};
+
+struct RefCell42a {
+    RefCounted42a* held;              // 0x00
+};
+
+// Replaces the held pointer: raises the newcomer's count, stores it, then
+// drops the predecessor, freeing it when the count reaches zero.
+RefCell42a* NiPointer_BSMultiIndexTriShape_operator_assign(RefCell42a* self, RefCounted42a* next)
+{
+    RefCounted42a* prev = self->held;
+
+    if (prev != next) {
+        if (next != NULL) {
+            _InterlockedIncrement(&next->count);
+        }
+        self->held = next;
+        if (prev != NULL) {
+            if (_InterlockedDecrement(&prev->count) == 0) {
+                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+            }
+        }
+    }
+
+    return self;
+}
+}   // namespace ns_NiPointer_BSMultiIndexTriShape_operator_assign
+
+// @f4 0x142842370
+namespace ns_BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call {
+class Arg1;
+
+class Arg1
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14();
+	virtual void V15();
+	virtual void V16();
+	virtual void V17();
+	virtual void V18();
+	virtual void V19();
+	virtual void V20();
+	virtual void V21();
+	virtual void V22();
+	virtual void V23();
+	virtual void V24();
+	virtual void V25();
+	virtual void V26();
+	virtual void V27();
+	virtual void V28();
+	virtual void V29();
+	virtual void V30();
+	virtual void V31();
+	virtual void V32();
+	virtual void V33();
+	virtual void V34();
+	virtual void V35();
+	virtual void V36();
+	virtual void V37();
+	virtual void V38();
+	virtual void V39();
+	virtual void V40();
+	virtual void V41();
+	virtual void V42();
+	virtual void V43();
+	virtual void V44();
+	virtual void V45();
+	virtual void V46();
+	virtual void V47();
+	virtual void V48();
+	virtual void V49();
+	virtual void V50();
+	virtual void V51();
+	virtual void V52();
+	virtual void V53();
+	virtual void V54();
+	virtual void V55();
+	virtual void V56();
+	virtual void V57();
+	virtual void V58();
+	virtual void V59();
+	virtual void V60();
+	virtual void V61();
+	virtual void V62();
+	virtual void V63();
+	virtual unsigned __int64 V64();
+};
+
+void BSMultiIndexTriShape_RemoveAdditionalTriList(unsigned __int64);
+
+unsigned int BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call(void*, Arg1* apArg1)
+{
+	unsigned __int64 r0 = apArg1->V64();
+	unsigned __int64 v0 = r0;
+	if (v0)
+	{
+	BSMultiIndexTriShape_RemoveAdditionalTriList(v0);
+	}
+	return 0;
+}
+}   // namespace ns_BSMultiIndexTriShapeUtils_DoClearMultiIndexData_operator_call
+
+// @f4 0x1428423a0
+namespace ns_BSMultiIndexTriShapeUtils_DoProcessMultiIndexGeometry_operator_call {
+class NiRTTI
+{
+public:
+    const char* m_pcName;
+    const NiRTTI* m_pkBaseRTTI;
+};
+
+extern NiRTTI BSTriShape_ms_RTTI;
+extern NiRTTI BSMultiIndexTriShape_ms_RTTI;
+extern NiRTTI BSMeshLODTriShape_ms_RTTI;
+extern NiRTTI BSLODMultiIndexTriShape_ms_RTTI;
+extern NiRTTI BSLightingShaderProperty_ms_RTTI;
+
+class BSGeometry;
+
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void v08();
+    virtual const NiRTTI* GetRTTI() const;
+    virtual void v18();
+    virtual void v20();
+    virtual void v28();
+    virtual void v30();
+    virtual void v38();
+    virtual void v40();
+    virtual void v48();
+    virtual BSGeometry* IsGeometry();
+};
+
+class NiAVObject : public NiObject
+{
+public:
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    void* unk50;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+    void* unk78;
+    void* unk80;
+    void* unk88;
+    void* unk90;
+    void* unk98;
+    void* unka0;
+    void* unka8;
+    void* unkb0;
+    void* unkb8;
+    void* unkc0;
+    void* unkc8;
+    void* unkd0;
+    void* unkd8;
+    void* unke0;
+    void* unke8;
+    void* unkf0;
+    void* unkf8;
+    void* unk100;
+    void* unk108;
+    void* unk110;
+    void* unk118;
+};
+
+class BSShaderProperty : public NiObject
+{
+public:
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    uint64_t m_uiFlags;
+};
+
+class NiAlphaProperty : public NiObject
+{
+public:
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    uint16_t m_uFlags;
+};
+
+class BSGeometry : public NiAVObject
+{
+public:
+    void* unk120;
+    void* unk128;
+    NiAlphaProperty* m_spAlphaProperty;
+    BSShaderProperty* m_spShaderProperty;
+};
+
+namespace BSVisit
+{
+    enum BSVisitControl
+    {
+        BS_VISIT_CONTINUE = 0,
+        BS_VISIT_STOP = 1
+    };
+}
+
+
+namespace BSMultiIndexTriShapeUtils
+{
+    class DoProcessMultiIndexGeometry
+    {
+    public:
+        NiPoint3 vWorldDirection;
+        float fThreshold;
+        bool& bProcessed;
+        BSVisit::BSVisitControl operator()(NiAVObject* apAVObject);
+    };
+}
+
+// src: PC_PDB_2019 0x1428423a0
+BSVisit::BSVisitControl BSMultiIndexTriShapeUtils::DoProcessMultiIndexGeometry::operator()(NiAVObject* apAVObject)
+{
+    BSGeometry* pGeometry = apAVObject->IsGeometry();
+    bool bType0;
+    bool bType1;
+    bool bType2;
+    bool bType3;
+    if (!pGeometry)
+    {
+        bType0 = false;
+        bType1 = false;
+        bType2 = false;
+        bType3 = false;
+    }
+    else
+    {
+        bType0 = pGeometry->GetRTTI() == &BSTriShape_ms_RTTI;
+        bType1 = pGeometry->GetRTTI() == &BSMultiIndexTriShape_ms_RTTI;
+        bType2 = pGeometry->GetRTTI() == &BSMeshLODTriShape_ms_RTTI;
+        bType3 = pGeometry->GetRTTI() == &BSLODMultiIndexTriShape_ms_RTTI;
+    }
+    bool bFlag = false;
+    bool bAlphaTest = false;
+    bool bAlphaBlend = false;
+    if (pGeometry && (bType0 || bType1 || bType2 || bType3))
+    {
+        BSShaderProperty* pShader = pGeometry->m_spShaderProperty;
+        bool bLighting;
+        if (!pShader)
+            bLighting = false;
+        else
+            bLighting = pShader->GetRTTI() == &BSLightingShaderProperty_ms_RTTI;
+        if ((pShader->m_uiFlags & 0x4000000) > 0)
+            bFlag = true;
+        NiAlphaProperty* pAlpha = pGeometry->m_spAlphaProperty;
+        if (pAlpha)
+        {
+            bAlphaTest = (pAlpha->m_uFlags >> 9) & 1;
+            bAlphaBlend = pAlpha->m_uFlags & 1;
+        }
+        if (bLighting && !bAlphaTest && !bAlphaBlend && (!bFlag || bType1))
+        {
+            const uint32_t previousContext = etMemContextS_2;
+            etMemContextS_2 = 0;
+            float fTmp = this->fThreshold;
+            (void)fTmp;
+            etMemContextS_2 = previousContext;
+        }
+    }
+    return BSVisit::BS_VISIT_CONTINUE;
+}
+}   // namespace ns_BSMultiIndexTriShapeUtils_DoProcessMultiIndexGeometry_operator_call
+
+// @f4 0x142842700
+namespace ns_BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call {
+
+void BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty(void* array, void* functor);
+
+struct BSMultiIndexTriShape;
+struct BSFadeNode;
+struct BSGeometry;
+
+struct NiColorA {
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct BSMultiIndexTriShape {
+    char padding[0x1cc];
+    NiColorA fMaterialParams;
+    float fMaterialScale;
+    float fNormalDampener;
+};
+
+struct BSGeometryVTbl {
+    void* reserved[0x40];
+    BSMultiIndexTriShape* (*IsMultiIndexTriShape)(BSGeometry*);
+};
+
+struct BSGeometry {
+    BSGeometryVTbl* vftable;
+};
+
+struct BSMaterialObjectVTbl {
+    void (*destructor)(void*);
+    void (*EnsureLoaded)(void*);
+};
+
+struct BSMaterialObject {
+    BSMaterialObjectVTbl* vftable;
+    float fFalloffScale;
+    float fFalloffBias;
+    float fNoiseUVScale;
+    float fMaterialUVScale;
+    float projectionDir[3];
+    float fNormalDampener;
+    float fRed;
+    float fGreen;
+    float fBlue;
+    int biSinglePass;
+    BSTArrayBase PropertyA;
+};
+
+struct DoProcessShaderProperty {
+    BSMaterialObject* pMaterial;
+    BSFadeNode* pFadeNode;
+};
+
+struct DoSetShaderProperty {
+    BSMultiIndexTriShape* pMITriShape;
+    BSFadeNode* pFadeNode;
+};
+
+int BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call(DoProcessShaderProperty* self, BSGeometry* apGeometry)
+{
+    BSMultiIndexTriShape* tri = apGeometry->vftable->IsMultiIndexTriShape(apGeometry);
+    if (tri)
+    {
+        BSFadeNode* fadeNode = self->pFadeNode;
+        BSMaterialObject* material = self->pMaterial;
+        {
+            DoSetShaderProperty setShaderPropertyFunctor;
+            setShaderPropertyFunctor.pFadeNode = fadeNode;
+            setShaderPropertyFunctor.pMITriShape = tri;
+            material->vftable->EnsureLoaded(material);
+            BSTArray_ForEach_BSMultiIndexTriShapeUtils_DoSetShaderProperty(&material->PropertyA, &setShaderPropertyFunctor);
+        }
+
+        NiColorA params = tri->fMaterialParams;
+        params.r = self->pMaterial->fFalloffScale;
+        params.g = self->pMaterial->fFalloffBias;
+        params.b = 1.0f / self->pMaterial->fNoiseUVScale;
+        tri->fMaterialParams = params;
+        float fScale = 0.0001f;
+        if (1.0f / self->pMaterial->fMaterialUVScale >= fScale)
+            fScale = 1.0f / self->pMaterial->fMaterialUVScale;
+        tri->fMaterialScale = fScale;
+        tri->fNormalDampener = self->pMaterial->fNormalDampener;
+    }
+    return 0;
+}
+}   // namespace ns_BSMultiIndexTriShapeUtils_DoProcessShaderProperty_operator_call
+
+// @f4 0x142842800
+namespace ns_BSMultiIndexTriShapeUtils_DoSetShaderProperty_operator_call {
+struct NiRTTI;
+
+// src: RTTI and the virtual type query.
+class NiObject
+{
+public:
+    virtual ~NiObject();
+    virtual void DeleteThis();
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI and the shader flag setter.
+struct BSShaderProperty
+{
+    void SetFlag(unsigned int flag, bool enabled);
+
+    uintptr_t unknown00, unknown08, unknown10, unknown18;
+    uintptr_t unknown20, unknown28, unknown30, unknown38;
+    uintptr_t unknown40;
+    void* shaderData;
+};
+
+// src: reasoned from the shader property used while combining geometry.
+struct CombinedGeometry
+{
+    uintptr_t unknown000, unknown008, unknown010, unknown018;
+    uintptr_t unknown020, unknown028, unknown030, unknown038;
+    uintptr_t unknown040, unknown048, unknown050, unknown058;
+    uintptr_t unknown060, unknown068, unknown070, unknown078;
+    uintptr_t unknown080, unknown088, unknown090, unknown098;
+    uintptr_t unknown0A0, unknown0A8, unknown0B0, unknown0B8;
+    uintptr_t unknown0C0, unknown0C8, unknown0D0, unknown0D8;
+    uintptr_t unknown0E0, unknown0E8, unknown0F0, unknown0F8;
+    uintptr_t unknown100, unknown108, unknown110, unknown118;
+    uintptr_t unknown120, unknown128, unknown130, unknown138;
+    uintptr_t unknown140, unknown148, unknown150, unknown158;
+    uintptr_t unknown160, unknown168, unknown170, unknown178;
+    uintptr_t unknown180, unknown188, unknown190, unknown198;
+    uintptr_t unknown1A0, unknown1A8, unknown1B0, unknown1B8;
+    BSShaderProperty* shaderProperty;
+};
+
+// src: reasoned from the callback's lighting property check and shader data assignment.
+struct CombinedGeometryShaderVisitor
+{
+    CombinedGeometry* geometry;
+    void* shaderData;
+
+    int Visit(NiObject* const& property) const;
+};
+
+extern const NiRTTI BSLightingShaderProperty_ms_RTTI;
+void BSMultiIndexTriShape_CloneAdditionalShaderProperty(CombinedGeometry* geometry, NiObject* property);
+
+// src: reasoned from the callback's shader data assignment.
+int CombinedGeometryShaderVisitor::Visit(NiObject* const& property) const
+{
+    const auto hasLightingType = [](NiObject* candidate) {
+        return candidate && candidate->GetRTTI() == &BSLightingShaderProperty_ms_RTTI;
+    };
+    if (property && hasLightingType(property)) {
+        BSMultiIndexTriShape_CloneAdditionalShaderProperty(geometry, property);
+        geometry->shaderProperty->shaderData = shaderData;
+        geometry->shaderProperty->SetFlag(26, true);
+    }
+    return 1;
+}
+}   // namespace ns_BSMultiIndexTriShapeUtils_DoSetShaderProperty_operator_call

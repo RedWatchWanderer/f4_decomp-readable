@@ -1,0 +1,1564 @@
+// Functions of bscompanion/BSCompanionConnection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSSpinLock.h"
+#include <emmintrin.h>
+#include <type_traits>
+#include <atomic>
+#include "MemoryManager.h"
+#include <vector>
+#include <new>
+#include <memory>
+#include <stdint.h>
+
+// @f4 0x141b0b220
+namespace ns_BSCompanionConnection_QueueMessageNoCopy {
+extern "C" __declspec(dllimport) int ReleaseSemaphore(void* semaphore, long releaseCount,
+                                                     long* previousCount);
+
+struct QueueLock
+{
+    long owner;
+    long count;
+};
+
+void BSSpinLock_Lock(QueueLock* lock, uint32_t spinCount);
+
+struct QueueGuard
+{
+    QueueLock* lock;
+
+    void Enter(QueueLock* queueLock)
+    {
+        lock = queueLock;
+        BSSpinLock_Lock(lock, 0);
+    }
+
+    void Leave()
+    {
+        if (lock)
+        {
+            long current = lock->count;
+            long remaining = current - 1;
+            if (!remaining)
+            {
+                lock->owner = remaining;
+                _mm_mfence();
+                _InterlockedCompareExchange(&lock->count, remaining, current);
+            }
+            else
+            {
+                _InterlockedDecrement(&lock->count);
+            }
+        }
+    }
+};
+
+struct Request;
+struct RequestContext;
+struct RequestNode;
+
+struct WorkRequest
+{
+    Request* request;
+    RequestContext* context;
+    bool highPriority;
+    bool canceled;
+};
+
+struct RequestQueue
+{
+    void* vtable;
+    void* workerThread;
+    void* shutdownEvent;
+    QueueLock lock;
+    RequestNode* pending;
+    RequestNode* completed;
+    void* completionEvent;
+    void* pendingSemaphore;
+};
+
+bool BSTList_AddBack_BSCompanionConnection_BSCompanionMessage(RequestNode** pending, const WorkRequest* request);
+
+int BSCompanionConnection_QueueMessageNoCopy(RequestQueue* queue, Request* request, RequestContext* context,
+                  bool highPriority)
+{
+    QueueGuard guard;
+    guard.Enter(&queue->lock);
+    {
+        WorkRequest entry = {request, context, highPriority, false};
+        BSTList_AddBack_BSCompanionConnection_BSCompanionMessage(&queue->pending, &entry);
+    }
+    guard.Leave();
+    return ReleaseSemaphore(queue->pendingSemaphore, 1, 0);
+}
+}   // namespace ns_BSCompanionConnection_QueueMessageNoCopy
+
+// @f4 0x141b0b2d0
+namespace ns_BSCompanionConnection_SyncSendMessage {
+struct ItemBuffer
+{
+    uint32_t unk00;
+    uint8_t unk04;
+};
+
+struct BufferHolder
+{
+    ItemBuffer* unk00;
+};
+
+struct Object
+{
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28(void* data, uint64_t size);
+};
+
+void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(BufferHolder* holder, uint32_t count, uint32_t itemSize);
+void MemoryManager_AutoScrapBuffer_dtor(BufferHolder* holder);
+
+void BSCompanionConnection_SyncSendMessage(Object* object, void* data, uint64_t size, uint8_t flag)
+{
+    BufferHolder holder;
+    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&holder, 5, 8);
+    ItemBuffer* __restrict buffer = holder.unk00;
+    uint32_t packed;
+    buffer->unk04 = flag;
+    packed = (uint32_t)size;
+    memcpy_s(buffer, 5, &packed, 4);
+    object->unk28(buffer, 5);
+    if (size != 0 && data != 0)
+        object->unk28(data, size);
+    MemoryManager_AutoScrapBuffer_dtor(&holder);
+}
+}   // namespace ns_BSCompanionConnection_SyncSendMessage
+
+// @f4 0x141b0b380
+namespace ns_BSCompanionConnection_IsReceptionQueueEmpty {
+// Takes the spin lock (spins, then sleeps, until this thread owns it).
+void BSSpinLock_Lock(BSSpinLock* a_lock, int a_unused);
+
+// Holds a spin lock for its lifetime.
+struct SpinLockGuardb0b380
+{
+	BSSpinLock* m_lock;
+
+	explicit SpinLockGuardb0b380(BSSpinLock* a_lock) : m_lock(a_lock) { BSSpinLock_Lock(a_lock, 0); }
+	~SpinLockGuardb0b380()
+	{
+		if (m_lock) {
+			uint32_t count = m_lock->lockCount;
+			uint32_t next = count - 1;
+			if (next == 0) {
+				m_lock->owningThread = 0;
+				_mm_mfence();
+				_InterlockedCompareExchange((long*)&m_lock->lockCount, next, count);
+			} else {
+				_InterlockedDecrement((long*)&m_lock->lockCount);
+			}
+		}
+	}
+};
+
+// A node of a circular list: the next node first.
+struct ListNodeb0b380
+{
+	ListNodeb0b380* m_next;  // 00
+};
+
+// An object with a spin lock at +0x28 and a circular list at +0x30.
+struct LockedListb0b380
+{
+	void*            unk00;   // 00
+	void*            unk08;   // 08
+	void*            unk10;   // 10
+	void*            unk18;   // 18
+	void*            unk20;   // 20
+	BSSpinLock       m_lock;  // 28
+	ListNodeb0b380*  m_head;  // 30
+
+	bool BSCompanionConnection_IsReceptionQueueEmpty();
+};
+
+// Under the lock: true when the list has no node or only the head that points back at itself.
+bool LockedListb0b380::BSCompanionConnection_IsReceptionQueueEmpty()
+{
+	SpinLockGuardb0b380 guard(&m_lock);
+	return !m_head || m_head->m_next == m_head;
+}
+}   // namespace ns_BSCompanionConnection_IsReceptionQueueEmpty
+
+// @f4 0x141b0b3f0
+namespace ns_BSCompanionConnection_UnqueueReceivedMessage {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
+void Json_Value_ctor_Json_Value(void* dst, void* src) throw();
+void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(void* p) throw();
+
+struct BSAutoLock
+{
+    explicit BSAutoLock(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoLock() throw()
+    {
+        if (lock)
+        {
+            uint32_t expected = lock->lockCount;
+            uint32_t count = expected - 1;
+            if (count == 0)
+            {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
+            }
+            else
+            {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct Holder
+{
+    char* data;
+};
+
+struct Owner
+{
+    void* BSCompanionConnection_UnqueueReceivedMessage(void* out);
+
+    char pad[0x28];
+    BSSpinLock lock;            // 0x28
+    Holder* holder;   // 0x30
+};
+
+void* Owner::BSCompanionConnection_UnqueueReceivedMessage(void* out)
+{
+    BSAutoLock guard(&lock);
+    Json_Value_ctor_Json_Value(out, *(char**)holder + 0x10);
+    BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(&holder);
+    return out;
+}
+}   // namespace ns_BSCompanionConnection_UnqueueReceivedMessage
+
+// @f4 0x141b0b480
+namespace ns_BSCompanionConnection_ClearReceptionQueue {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
+void BSTList_Json_Value_BSTListHeapAllocator_Clear(void* member) throw();
+
+// Holds the spin lock for its scope.
+struct BSAutoLock
+{
+    explicit BSAutoLock(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoLock() throw()
+    {
+        if (lock)
+        {
+            uint32_t expected = lock->lockCount;
+            uint32_t count = expected - 1;
+            if (count == 0)
+            {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
+            }
+            else
+            {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct Locked
+{
+    char pad00[0x28];
+    BSSpinLock lock;        // 0x28
+    char member[8];         // 0x30
+
+    void BSCompanionConnection_ClearReceptionQueue();
+};
+
+void Locked::BSCompanionConnection_ClearReceptionQueue()
+{
+    BSAutoLock guard(&lock);
+    BSTList_Json_Value_BSTListHeapAllocator_Clear(member);
+}
+}   // namespace ns_BSCompanionConnection_ClearReceptionQueue
+
+// @f4 0x141b0b4e0
+namespace ns_BSCompanionConnection_PrepareHeader {
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, unsigned long long size, const void* source, unsigned long long count);
+
+// src: reasoned; a 32-bit value followed by a tag byte
+struct Tagged {
+    unsigned char value[4];  // 00
+    unsigned char tag;       // 04
+};
+
+// src: CRT import (memcpy_s); writes the tag and copies the 32-bit value in front of it. Name unknown.
+int BSCompanionConnection_PrepareHeader(void* unused, unsigned char tag, unsigned int value, Tagged* out)
+{
+    out->tag = tag;
+    unsigned int local = value;
+    return memcpy_s(out, 5, &local, 4);
+}
+}   // namespace ns_BSCompanionConnection_PrepareHeader
+
+// @f4 0x141b0b510
+namespace ns_BSCompanionConnection_ParseHeader {
+extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
+
+extern "C" void BSCompanionConnection_ParseHeader(void* unused, uint8_t* src, uint64_t* out, uint8_t* flag)
+{
+    *flag = src[4];
+    uint32_t value;
+    memcpy_s(&value, 8, src, 4);
+    *out = value;
+}
+}   // namespace ns_BSCompanionConnection_ParseHeader
+
+// @f4 0x141b0b550
+namespace ns_BSCompanionConnection_QueueReceivedMessage {
+struct JsonValue
+{
+    uint64_t payload;
+    uint32_t typeAndFlags;
+    void* comments;
+    int64_t startOffset;
+    int64_t endOffset;
+};
+
+struct JsonReader
+{
+    std::aligned_storage<0xc0, 8>::type parserState;
+};
+
+struct RecursiveSpinLock
+{
+    uint32_t owner;
+    long depth;
+
+    void Release()
+    {
+        const long previous = depth;
+        const long remaining = previous - 1;
+        if (!remaining)
+        {
+            owner = remaining;
+            _mm_mfence();
+            _InterlockedCompareExchange(&depth, remaining, previous);
+        }
+        else
+        {
+            _InterlockedDecrement(&depth);
+        }
+    }
+};
+
+struct SettingsTree
+{
+    void* root;
+};
+
+struct JsonSettings
+{
+    std::aligned_storage<0x28, 8>::type settingsState;
+    RecursiveSpinLock lock;
+    SettingsTree tree;
+};
+
+void Json_Value_ctor_Json_ValueType(JsonValue* value, uint32_t type);
+JsonReader* Json_Reader_ctor(JsonReader* reader);
+bool Json_Reader_parse_char_char_Json_Value_bool(JsonReader* reader, const char* begin, const char* end,
+                   JsonValue* root, bool collectComments);
+void Json_Reader_dtor(JsonReader* reader);
+void BSSpinLock_Lock(RecursiveSpinLock* lock, uint32_t spinCount);
+void BSTList_Json_Value_BSTListHeapAllocator_AddBack(SettingsTree* tree, const JsonValue* root);
+void Json_Value_dtor(JsonValue* value);
+
+void BSCompanionConnection_QueueReceivedMessage(JsonSettings* settings, const char* begin, const char* end)
+{
+    struct ParseState
+    {
+        JsonValue root;
+        JsonReader reader;
+    };
+    ParseState parse;
+    Json_Value_ctor_Json_ValueType(&parse.root, 0);
+    const bool parsed = Json_Reader_parse_char_char_Json_Value_bool(Json_Reader_ctor(&parse.reader), begin, end, &parse.root, true);
+    Json_Reader_dtor(&parse.reader);
+    if (parsed)
+    {
+        RecursiveSpinLock* lock = &settings->lock;
+        BSSpinLock_Lock(lock, 0);
+        BSTList_Json_Value_BSTListHeapAllocator_AddBack(&settings->tree, &parse.root);
+        if (lock)
+        {
+            lock->Release();
+        }
+    }
+    Json_Value_dtor(&parse.root);
+}
+}   // namespace ns_BSCompanionConnection_QueueReceivedMessage
+
+// @f4 0x141b0b610
+namespace ns_BSCompanionConnection_Receive {
+extern float fKeepAliveReceiveTimeoutMs_uValue_str;
+extern unsigned iMaxIncomingMessageSize_uValue_str;
+extern float BSPrecisionTimer_fFrequencyMS;
+
+extern "C" {
+bool BSByteBuffer_Write_function_void_u_char_u_int64_u_int64_u_int64(void* aBuffer, void* aFunction, uint64_t aSize);       // BSByteBuffer::Write  // src: PDB 1.10.155
+void BSByteBuffer_Clear(void* aBuffer);                                        // BSByteBuffer::Clear  // src: PDB 1.10.155
+void BSCompanionConnection_QueueReceivedMessage(void* aConnection, const unsigned char* aBegin, const unsigned char* aEnd); // QueueReceivedMessage  // src: PDB 1.10.155
+void* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor(void* aDestination, void* aSource);                   // std::function copy  // src: PDB 1.10.155
+int64_t BSPrecisionTimer_GetTimer();                                                  // BSPrecisionTimer::GetTimer  // src: PDB 1.10.155
+}
+
+struct FuncCopyVTable
+{
+    void* (*Copy)(void* aSelf, void* aDestination);
+};
+
+struct FuncImpl
+{
+    FuncCopyVTable* VTable; // 0x00
+};
+
+struct FunctionObject // src: PDB 1.10.155
+{
+    char Storage[0x18]; // 0x00
+    void* Impl;         // 0x18
+};
+
+union MessageSizeStorage
+{
+    uint64_t Full;
+    uint32_t Low;
+};
+
+struct BSByteBuffer // src: PDB 1.10.155
+{
+    char Pad00[0x18];         // 0x00
+    unsigned char* pData;     // 0x18
+    char Pad20[0x8];          // 0x20
+    uint64_t Offset;          // 0x28
+};
+
+struct BSCompanionConnection // src: PDB 1.10.155
+{
+    void** VTable;                    // 0x00
+    int64_t StartTime;                // 0x08
+    int64_t TargetTime;               // 0x10
+    char Pad18[0x30];                 // 0x18
+    BSByteBuffer ReceiveBuffer;       // 0x48
+    FunctionObject ReceiveCoreFunc;   // 0x78
+};
+
+void BSCompanionConnection_Receive(BSCompanionConnection* apConnection) // src: PC_PDB_2019 0x141b0b610
+{
+    BSByteBuffer_Clear(&apConnection->ReceiveBuffer);
+
+    FunctionObject* coreFunc = &apConnection->ReceiveCoreFunc;
+    FuncImpl* impl = (FuncImpl*)coreFunc->Impl;
+    FunctionObject source;
+    if (impl == nullptr)
+    {
+        source.Impl = nullptr;
+    }
+    else if (impl == (FuncImpl*)coreFunc)
+    {
+        source.Impl = impl->VTable->Copy(impl, &source);
+    }
+    else
+    {
+        source.Impl = impl->VTable->Copy(impl, nullptr);
+    }
+
+    if (!BSByteBuffer_Write_function_void_u_char_u_int64_u_int64_u_int64(&apConnection->ReceiveBuffer, &source, 5))
+        return;
+
+    unsigned char* pData = apConnection->ReceiveBuffer.pData;
+    unsigned char messageType = pData[4];
+    MessageSizeStorage sizeStorage;
+    memcpy_s(&sizeStorage, sizeof(sizeStorage), pData, 4);
+    size_t messageSize = sizeStorage.Low;
+
+    if (messageSize > iMaxIncomingMessageSize_uValue_str)
+    {
+        ((void (**)(BSCompanionConnection*))apConnection->VTable)[2](apConnection);
+        return;
+    }
+
+    float timeout = fKeepAliveReceiveTimeoutMs_uValue_str;
+    apConnection->StartTime = BSPrecisionTimer_GetTimer();
+    apConnection->TargetTime = (int64_t)(float)(BSPrecisionTimer_fFrequencyMS * timeout);
+
+    if (messageType == 0)
+        return;
+
+    if (messageType == 5)
+    {
+        BSByteBuffer_Clear(&apConnection->ReceiveBuffer);
+        void* copied = std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor(&source, &apConnection->ReceiveCoreFunc);
+        if (BSByteBuffer_Write_function_void_u_char_u_int64_u_int64_u_int64(&apConnection->ReceiveBuffer, copied, messageSize))
+        {
+            BSCompanionConnection_QueueReceivedMessage(apConnection, apConnection->ReceiveBuffer.pData,
+                          apConnection->ReceiveBuffer.pData + apConnection->ReceiveBuffer.Offset);
+            return;
+        }
+    }
+
+    ((void (**)(BSCompanionConnection*))apConnection->VTable)[2](apConnection);
+}
+}   // namespace ns_BSCompanionConnection_Receive
+
+// @f4 0x141b0b870
+namespace ns_BSCompanionConnection_IsSendQueueEmpty {
+// Takes the spin lock (spins, then sleeps, until this thread owns it).
+void BSSpinLock_Lock(BSSpinLock* a_lock, int a_unused);
+
+// Holds a spin lock for its lifetime.
+struct SpinLockGuardb0b870
+{
+	BSSpinLock* m_lock;
+
+	explicit SpinLockGuardb0b870(BSSpinLock* a_lock) : m_lock(a_lock) { BSSpinLock_Lock(a_lock, 0); }
+	~SpinLockGuardb0b870()
+	{
+		if (m_lock) {
+			uint32_t count = m_lock->lockCount;
+			uint32_t next = count - 1;
+			if (next == 0) {
+				m_lock->owningThread = 0;
+				_mm_mfence();
+				_InterlockedCompareExchange((long*)&m_lock->lockCount, next, count);
+			} else {
+				_InterlockedDecrement((long*)&m_lock->lockCount);
+			}
+		}
+	}
+};
+
+// A node of a circular list: the next node first.
+struct ListNodeb0b870
+{
+	ListNodeb0b870* m_next;  // 00
+};
+
+// An object with a spin lock at +0x18 and a circular list at +0x20.
+struct LockedListb0b870
+{
+	void*            unk00;   // 00
+	void*            unk08;   // 08
+	void*            unk10;   // 10
+	BSSpinLock       m_lock;  // 18
+	ListNodeb0b870*  m_head;  // 20
+
+	bool BSCompanionConnection_IsSendQueueEmpty();
+};
+
+// Under the lock: true when the list has no node or only the head that points back at itself.
+bool LockedListb0b870::BSCompanionConnection_IsSendQueueEmpty()
+{
+	SpinLockGuardb0b870 guard(&m_lock);
+	return !m_head || m_head->m_next == m_head;
+}
+}   // namespace ns_BSCompanionConnection_IsSendQueueEmpty
+
+// @f4 0x141b0b980
+namespace ns_std_function_operator_assign_lambda_6bb2d850 {
+extern "C" void* std_Func_impl_vftable_158;
+
+struct Cls {
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    void* ptr18;
+};
+
+extern "C" Cls* std_function_operator_assign_lambda_6bb2d850(Cls* self, void** src)
+{
+    void* p = self->ptr18;
+    if (p != nullptr) {
+        void** vt = *reinterpret_cast<void***>(p);
+        bool flag = (p != self) ? true : false;
+        reinterpret_cast<void(*)(void*, bool)>(vt[4])(p, flag);
+        self->ptr18 = nullptr;
+    }
+    self->vtable = &std_Func_impl_vftable_158;
+    self->unk08 = *reinterpret_cast<uint64_t*>(src);
+    std::atomic_signal_fence(std::memory_order_seq_cst);
+    self->ptr18 = self;
+    return self;
+}
+}   // namespace ns_std_function_operator_assign_lambda_6bb2d850
+
+// @f4 0x141b0b9d0
+namespace ns_std_Allocate_BSCompanionConnection {
+// std_Allocate_BSCompanionConnection: allocates room for a_count 24-byte items from the engine heap; throws bad_alloc when the size
+// overflows or the heap has no room, returns null for a count of zero.
+// src: reasoned (the shape of an STL allocator's allocate over the engine heap)
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
+extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
+void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
+
+struct Item {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+};
+
+// The engine's allocation: start the heap if needed, then take the block from it.
+inline void* HeapAllocate(size_t a_size)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+}
+
+Item* std_Allocate_BSCompanionConnection(size_t a_count)
+{
+    void* block = 0;
+    if (a_count == 0) {
+    } else if (static_cast<size_t>(-1) / sizeof(Item) < a_count ||
+               (block = HeapAllocate(a_count * sizeof(Item))) == 0) {
+        std::_Xbad_alloc();
+    }
+    return static_cast<Item*>(block);
+}
+}   // namespace ns_std_Allocate_BSCompanionConnection
+
+// @f4 0x141b0bc30
+namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor {
+// A reference-counted object with a cloning virtual.  src: reasoned name
+class SharedObject
+{
+public:
+    virtual SharedObject* Clone(SharedObject* pDst);  // 0x00
+
+    uint8_t m_auUnk008[0x10];                          // 0x08
+    SharedObject* m_pObject;                           // 0x18
+};
+
+// Clones the source object into a fresh holder.  src: reasoned name
+SharedObject* std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor(SharedObject* pDst, SharedObject* pSrc)
+{
+    SharedObject* pObject = pSrc->m_pObject;
+    if (pObject == NULL)
+    {
+        pDst->m_pObject = NULL;
+        return pDst;
+    }
+    if (pObject == pSrc)
+    {
+        pDst->m_pObject = pObject->Clone(pDst);
+        return pDst;
+    }
+    pDst->m_pObject = pObject->Clone(NULL);
+    return pDst;
+}
+}   // namespace ns_std_function_void_cdecl_unsigned_char_unsigned_int64_unsigned_int64_ctor
+
+// @f4 0x141b0bc90
+namespace ns_BSTList_dtor_BSCompanionConnection {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void BSTList_Clear_BSCompanionConnection(void*);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void BSTList_dtor_BSCompanionConnection(void* apArg1)
+{
+    BSTList_Clear_BSCompanionConnection(apArg1);
+    void* obj = *(void**)apArg1;
+    if (obj != nullptr)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        *(void**)apArg1 = nullptr;
+    }
+}
+}   // namespace ns_BSTList_dtor_BSCompanionConnection
+
+// @f4 0x141b0bcf0
+namespace ns_BSTList_Json_Value_BSTListHeapAllocator_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void BSTList_Json_Value_BSTListHeapAllocator_Clear(void*);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void BSTList_Json_Value_BSTListHeapAllocator_dtor(void* apArg1)
+{
+    BSTList_Json_Value_BSTListHeapAllocator_Clear(apArg1);
+    void* obj = *(void**)apArg1;
+    if (obj != nullptr)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        *(void**)apArg1 = nullptr;
+    }
+}
+}   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_dtor
+
+// @f4 0x141b0bdc0
+namespace ns_std_Func_base_scalar_deleting_dtor_BSCompanionConnection {
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint8_t std_Func_base_vftable_32[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+}
+
+void* std_Func_base_scalar_deleting_dtor_BSCompanionConnection(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_32;
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace ns_std_Func_base_scalar_deleting_dtor_BSCompanionConnection
+
+// @f4 0x141b0be10
+namespace ns_std_Func_impl_scalar_deleting_dtor_BSCompanionConnection {
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint8_t std_Func_base_vftable_32[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+}
+
+void* std_Func_impl_scalar_deleting_dtor_BSCompanionConnection(void** self, uint32_t flags) {
+    *self = std_Func_base_vftable_32;
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace ns_std_Func_impl_scalar_deleting_dtor_BSCompanionConnection
+
+// @f4 0x141b0be60
+namespace ns_BSCompanionConnection_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class BSCompanionConnection;
+
+void BSCompanionConnection_dtor(BSCompanionConnection* object);  // BSCompanionConnection's destructor
+
+// src: RTTI (slot 0 of BSCompanionConnection's vtable, .?AVBSCompanionConnection@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSCompanionConnection* object, unsigned int flags)
+{
+    BSCompanionConnection_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSCompanionConnection_scalar_deleting_dtor
+
+// @f4 0x141b0bec0
+namespace ns_Json_Value_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void Json_Value_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* Json_Value_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    Json_Value_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_Json_Value_scalar_deleting_dtor
+
+// @f4 0x141b0bf50
+namespace ns_BSTList_AddBack_BSCompanionConnection_BSCompanionMessage {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+
+void MemoryManager_UpdateInitState(void*, void*);
+void* MemoryManager_Allocate(void*, int, int, int);
+
+struct BSCompanionMessage
+{
+    uint64_t field0;
+    uint64_t field8;
+    uint64_t field10;
+};
+
+struct BSTListNode
+{
+    BSTListNode* next;
+    BSTListNode* prev;
+    BSCompanionMessage value;
+};
+
+static inline void* AllocateListNode()
+{
+    uint32_t alignment = 0;
+    void* allocator = MemoryManager_Instance_cbuffer;
+    uint32_t flags = 0;
+    uint32_t size = alignment + 0x28;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(allocator, size, flags, alignment);
+}
+
+struct BSTListBSCompanionMessage
+{
+    BSTListNode* pList;
+
+    bool BSTList_AddBack_BSCompanionConnection_BSCompanionMessage(const BSCompanionMessage& aValue);
+};
+
+bool BSTListBSCompanionMessage::BSTList_AddBack_BSCompanionConnection_BSCompanionMessage(const BSCompanionMessage& aValue)
+{
+    bool result = false;
+    if (pList == 0)
+    {
+        pList = (BSTListNode*)AllocateListNode();
+        if (pList != 0)
+        {
+            pList->next = pList;
+            pList->prev = pList;
+        }
+    }
+    if (pList != 0)
+    {
+        BSTListNode* node = (BSTListNode*)AllocateListNode();
+        if (node != 0)
+        {
+            BSCompanionMessage* value = (BSCompanionMessage*)((uint8_t*)node + 0x10);
+            if (value != 0)
+                *value = aValue;
+            node->next = pList;
+            node->prev = pList->prev;
+            pList->prev->next = node;
+            (&pList->prev)[0] = node;
+            result = true;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTList_AddBack_BSCompanionConnection_BSCompanionMessage
+
+// @f4 0x141b0c190
+namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 40, 0, false);
+}
+}   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate
+
+// @f4 0x141b0c1d0
+namespace ns_BSTListHeapAllocator_Json_Value_Allocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSTListHeapAllocator_Json_Value_Allocate()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 56, 0, false);
+}
+}   // namespace ns_BSTListHeapAllocator_Json_Value_Allocate
+
+// @f4 0x141b0c230
+namespace ns_BSTList_Clear_BSCompanionConnection {
+struct MemoryPool;
+
+struct ListNode
+{
+    ListNode* next;
+    ListNode* prev;
+};
+
+struct ListOwner
+{
+    ListNode* head;
+};
+
+void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
+void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
+
+extern MemoryPool MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void BSTList_Clear_BSCompanionConnection(ListOwner* owner)
+{
+    if (owner->head != NULL)
+    {
+        ListNode* node = owner->head->next;
+        while (node != owner->head)
+        {
+            ListNode* next = node->next;
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            node = next;
+        }
+        owner->head->prev = owner->head;
+        owner->head->next = owner->head;
+    }
+}
+}   // namespace ns_BSTList_Clear_BSCompanionConnection
+
+// @f4 0x141b0c2b0
+namespace ns_BSTList_Json_Value_BSTListHeapAllocator_Clear {
+extern "C" void Json_Value_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer;
+
+struct Node {
+    Node* next;
+    Node* prev;
+    uint64_t unk10;
+    uint64_t unk18;
+};
+
+struct List {
+    Node* head;
+};
+
+extern "C" void BSTList_Json_Value_BSTListHeapAllocator_Clear(List* self)
+{
+    Node* head = self->head;
+    if (head != nullptr) {
+        Node* node = head->next;
+        if (node != head) {
+            do {
+                Node* next = node->next;
+                Json_Value_dtor(&node->unk10);
+                if (MemoryManager_Instance_uiinitFence != 2) {
+                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                }
+                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+                node = next;
+            } while (node != self->head);
+        }
+        Node* h = self->head;
+        h->prev = h;
+        Node* h2 = self->head;
+        h2->next = h2;
+    }
+}
+}   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_Clear
+
+// @f4 0x141b0c370
+namespace ns_BSTList_CreateList_BSCompanionConnection {
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer;
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
+
+struct Node {
+    Node* next;
+    Node* prev;
+};
+
+struct List {
+    Node* head;
+};
+
+extern "C" bool BSTList_CreateList_BSCompanionConnection(List* self)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    Node* node = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0));
+    self->head = node;
+    if (node != nullptr) {
+        node->next = node;
+        Node* head = self->head;
+        head->prev = head;
+    }
+    return self->head != nullptr;
+}
+}   // namespace ns_BSTList_CreateList_BSCompanionConnection
+
+// @f4 0x141b0c3d0
+namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateList {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+struct ListLink
+{
+    ListLink* next;
+    ListLink* previous;
+};
+
+struct LinkedList
+{
+    ListLink* sentinel;
+
+    int32_t BSTList_Json_Value_BSTListHeapAllocator_CreateList();
+};
+
+int32_t LinkedList::BSTList_Json_Value_BSTListHeapAllocator_CreateList()
+{
+    const size_t nodeSize = 56;
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    sentinel = static_cast<ListLink*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, nodeSize, 0, false));
+    if (sentinel)
+    {
+        sentinel->next = sentinel;
+        sentinel->previous = sentinel;
+    }
+    return sentinel != 0 ? 1 : 0;
+}
+}   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateList
+
+// @f4 0x141b0c430
+namespace ns_BSTList_CreateNode_BSCompanionConnection_BSCompanionMessage {
+// src: reasoned name (std::list _Buynode shape with the engine allocator): allocates a list node from the
+// MemoryManager and copy-constructs the 24-byte value into it; the links are set by the caller.
+
+extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
+extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
+void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
+
+struct Value
+{
+    void* first;    // 00
+    void* second;   // 08
+    void* third;    // 10
+};
+
+struct Node
+{
+    Node* next;    // 00
+    Node* prev;    // 08
+    Value value;   // 10
+};
+
+class List
+{
+public:
+    Node* BuyNode(const Value& value);
+};
+
+Node* List::BuyNode(const Value& value)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    Node* node = (Node*)MemoryManager_Instance_cbuffer.Allocate(sizeof(Node), 0, false);
+    if (node)
+        ::new ((void*)&node->value) Value(value);
+    return node;
+}
+}   // namespace ns_BSTList_CreateNode_BSCompanionConnection_BSCompanionMessage
+
+// @f4 0x141b0c4a0
+namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateNode {
+struct Result1;
+
+struct Member10_Result1
+{
+	char data[0x8];
+};
+
+struct Result1
+{
+	char pad00[0x10];
+	Member10_Result1 k10;
+};
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
+void Json_Value_ctor_Json_Value(void*, unsigned __int64);
+
+Result1* BSTList_Json_Value_BSTListHeapAllocator_CreateNode(void*, unsigned __int64 auiArg1)
+{
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	if (r1)
+	{
+	if (&r1->k10)
+	{
+	Json_Value_ctor_Json_Value(&r1->k10, auiArg1);
+	}
+	}
+	return r1;
+}
+}   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateNode
+
+// @f4 0x141b0c510
+namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate
+
+// @f4 0x141b0c550
+namespace ns_BSTListHeapAllocator_Json_Value_Deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTListHeapAllocator_Json_Value_Deallocate(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTListHeapAllocator_Json_Value_Deallocate
+
+// @f4 0x141b0c590
+namespace ns_BSTList_DestroyList_BSCompanionConnection {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void BSTList_DestroyList_BSCompanionConnection(void* apArg1)
+{
+    void* lValue = *(void**)apArg1;
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    *(void**)apArg1 = 0;
+}
+}   // namespace ns_BSTList_DestroyList_BSCompanionConnection
+
+// @f4 0x141b0c5e0
+namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(void* apArg1)
+{
+    void* lValue = *(void**)apArg1;
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    *(void**)apArg1 = 0;
+}
+}   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList
+
+// @f4 0x141b0c740
+namespace ns_BSTList_RemoveFirst {
+struct ListNode
+{
+    ListNode* previous;
+    ListNode* next;
+};
+
+struct NodeList
+{
+    ListNode* head;
+};
+
+struct Object
+{
+    NodeList* list;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
+
+void BSTList_RemoveFirst(Object* object)
+{
+    NodeList* list = object->list;
+    ListNode* node = list->head;
+
+    node->next->previous = node->previous;
+    node->previous->next = node->next;
+    node->next = NULL;
+    node->previous = NULL;
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Instance_cbuffer.Deallocate(node, false);
+}
+}   // namespace ns_BSTList_RemoveFirst
+
+// @f4 0x141b0c7a0
+namespace ns_BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst {
+extern "C" void Json_Value_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer;
+
+struct Node {
+    Node* next;
+    Node* prev;
+    uint8_t unk10[0x10];
+};
+
+struct List {
+    Node* head;
+};
+
+extern "C" void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(List* self)
+{
+    Node* node = self->head->next;
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
+    node->prev = nullptr;
+    node->next = nullptr;
+    Json_Value_dtor(&node->unk10);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+}
+}   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst
+
+// @f4 0x141b0c810
+namespace ns_std_Func_impl_Copy_BSCompanionConnection {
+// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
+struct CopyableBlock {
+    void* vtable;
+    void* payload;
+};
+
+extern char std_Func_impl_vftable_158;
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
+void MemoryManager_UpdateInitState(void* heap, void* flag);
+
+namespace std {
+__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
+}
+
+// Copies the payload of the source into a block; allocates the block when none is supplied.
+CopyableBlock* std_Func_impl_Copy_BSCompanionConnection(CopyableBlock* source, CopyableBlock* where) {
+    if (where == nullptr) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (where == nullptr) {
+            std::_Xbad_alloc();
+        }
+    }
+    where->vtable = &std_Func_impl_vftable_158;
+    where->payload = source->payload;
+    return where;
+}
+}   // namespace ns_std_Func_impl_Copy_BSCompanionConnection
+
+// @f4 0x141b0c880
+namespace ns_std_Func_impl_Delete_this_BSCompanionConnection {
+// src: RTTI. std::_Func_impl<std::_Callable_obj<lambda_6bb2d850...>, std::allocator<...>, ...>, virtual slot 4:
+// _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
+// the MemoryManager).
+
+extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state);
+void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
+
+struct MemoryManagerAllocator
+{
+    template <class T> void destroy(T* object) { object->~T(); }
+    void deallocate(void* block, size_t)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    }
+};
+
+struct Lambda6bb2d850FuncImpl
+{
+    virtual Lambda6bb2d850FuncImpl* _Copy(void* where) = 0;
+    virtual Lambda6bb2d850FuncImpl* _Move(void* where) = 0;
+    virtual void _Do_call() = 0;
+    virtual const void* _Target_type() const = 0;
+    virtual void _Delete_this(bool deallocate);
+    virtual ~Lambda6bb2d850FuncImpl() {}
+
+    MemoryManagerAllocator allocator;
+};
+
+void Lambda6bb2d850FuncImpl::_Delete_this(bool deallocate)
+{
+    MemoryManagerAllocator al = allocator;
+    al.destroy(this);
+    if (deallocate)
+        al.deallocate(this, 1);
+}
+}   // namespace ns_std_Func_impl_Delete_this_BSCompanionConnection
+
+// @f4 0x141b0c8e0
+namespace ns_std_Func_impl_Do_call_u_char_u_int64_u_int64 {
+class Target {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void* Slot06(void* a, void* b);
+};
+
+struct Holder {
+    void* unk00;               // 00
+    Target* target;  // 08
+};
+
+// src: reasoned; slot 6 of the held target with the two values the arguments point to. Name unknown.
+void* std_Func_impl_Do_call_u_char_u_int64_u_int64(const Holder* holder, void* const* a, void* const* b)
+{
+    return holder->target->Slot06(*a, *b);
+}
+}   // namespace ns_std_Func_impl_Do_call_u_char_u_int64_u_int64
+
+// @f4 0x141b0c900
+namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection {
+void* std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection(void* value)
+{
+    return value;
+}
+}   // namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection
+
+// @f4 0x141b0c910
+namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection_2 {
+void* std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection_2(void* value)
+{
+    return value;
+}
+}   // namespace ns_std_Callable_base_lambda_6bb2d850_0_Get_BSCompanionConnection_2
+
+// @f4 0x141b0c920
+namespace ns_std_Func_impl_Get_BSCompanionConnection {
+struct UnkObject {
+    uint64_t unk00;
+    uint8_t unk08;
+};
+
+void* std_Func_impl_Get_BSCompanionConnection(UnkObject* self) {
+    return &self->unk08;
+}
+}   // namespace ns_std_Func_impl_Get_BSCompanionConnection
+
+// @f4 0x141b0c930
+namespace ns_std_Func_impl_Move_BSCompanionConnection {
+// Stand-in for the block this routine fills in: a vtable pointer and one payload word.
+struct CopyableBlock {
+    void* vtable;
+    void* payload;
+};
+
+extern char std_Func_impl_vftable_158;
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
+void MemoryManager_UpdateInitState(void* heap, void* flag);
+
+namespace std {
+__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
+}
+
+// Copies the payload of the source into a block; allocates the block when none is supplied.
+CopyableBlock* std_Func_impl_Move_BSCompanionConnection(CopyableBlock* source, CopyableBlock* where) {
+    if (where == nullptr) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        if (where == nullptr) {
+            std::_Xbad_alloc();
+        }
+    }
+    where->vtable = &std_Func_impl_vftable_158;
+    where->payload = source->payload;
+    return where;
+}
+}   // namespace ns_std_Func_impl_Move_BSCompanionConnection
+
+// @f4 0x141b0c9a0
+namespace ns_std_Func_class_Reset_Func_class_void_u_char_u_int64_u_int64_Nil_Nil_Nil_Nil {
+struct Node
+{
+    virtual Node* unknown000(Node* other) = 0;
+    uint8_t unknown008[0x10];
+    Node* unknown018;
+};
+
+void std_Func_class_Reset_Func_class_void_u_char_u_int64_u_int64_Nil_Nil_Nil_Nil(Node* object, Node* source)
+{
+    Node* owner = source->unknown018;
+    if (owner == NULL)
+    {
+        object->unknown018 = NULL;
+        return;
+    }
+    if (owner == source)
+        object->unknown018 = owner->unknown000(object);
+    else
+        object->unknown018 = owner->unknown000(NULL);
+}
+}   // namespace ns_std_Func_class_Reset_Func_class_void_u_char_u_int64_u_int64_Nil_Nil_Nil_Nil
+
+// @f4 0x141b0ca10
+namespace ns_std_Func_impl_Target_type_BSCompanionConnection {
+// src: reasoned name
+
+extern unsigned char lambda_6bb2d850_RTTI_Type_Descriptor[];
+
+void* std_Func_impl_Target_type_BSCompanionConnection()
+{
+    return lambda_6bb2d850_RTTI_Type_Descriptor;
+}
+}   // namespace ns_std_Func_impl_Target_type_BSCompanionConnection
+
+// @f4 0x141b0ca20
+namespace ns_std_allocator_allocate_BSCompanionConnection {
+class MemoryManager;
+class GameAllocator;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+// src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
+void* Allocate24ByteElements(GameAllocator*, size_t count)
+{
+    const size_t elementSize = 24;
+    void* memory = nullptr;
+    if (count != 0) {
+        if (count <= SIZE_MAX / elementSize) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+        }
+        if (!memory) {
+            std::_Xbad_alloc();
+        }
+    }
+    return memory;
+}
+}   // namespace ns_std_allocator_allocate_BSCompanionConnection
+
+// @f4 0x141b0ca90
+namespace ns_std_allocator_deallocate_BSCompanionConnection {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void std_allocator_deallocate_BSCompanionConnection(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_std_allocator_deallocate_BSCompanionConnection

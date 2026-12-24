@@ -1,0 +1,153 @@
+// Functions of Havok/physics/constraint/classes/reflections/hkpPulleyConstraintDataReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+
+// @f4 0x141df2c90
+namespace ns_finishLoadedObjecthkpPulleyConstraintDataAtoms {
+// Empty stub: returns immediately without touching any state.
+void finishLoadedObjecthkpPulleyConstraintDataAtoms() {
+}
+}   // namespace ns_finishLoadedObjecthkpPulleyConstraintDataAtoms
+
+// @f4 0x141df2ca0
+namespace ns_cleanupLoadedObjecthkpPulleyConstraintDataAtoms {
+// Empty stub: returns immediately without touching any state.
+void cleanupLoadedObjecthkpPulleyConstraintDataAtoms() {
+}
+}   // namespace ns_cleanupLoadedObjecthkpPulleyConstraintDataAtoms
+
+// @f4 0x141df2cb0
+namespace ns_finishLoadedObjecthkpPulleyConstraintData {
+extern uint8_t hkpPulleyConstraintData_vftable[];
+extern void hkpConstraintData_ctor(void);
+
+void finishLoadedObjecthkpPulleyConstraintData(uint64_t *argument1)
+{
+  if (argument1 != (uint64_t *)0x0) {
+    hkpConstraintData_ctor();
+    *argument1 = reinterpret_cast<uint64_t>(hkpPulleyConstraintData_vftable);
+  }
+  return;
+}
+}   // namespace ns_finishLoadedObjecthkpPulleyConstraintData
+
+// @f4 0x141df2ce0
+namespace ns_cleanupLoadedObjecthkpPulleyConstraintData {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkpPulleyConstraintData(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkpPulleyConstraintData
+
+// @f4 0x141df2cf0
+namespace ns_getVtablehkpPulleyConstraintData {
+class hkFinishLoadedObjectFlag
+{
+public:
+    int m_value;  // 0x00
+};
+
+class hkpConstraintData
+{
+public:
+    hkpConstraintData(hkFinishLoadedObjectFlag flag);
+
+    virtual void Unk00();
+};
+
+class hkpPulleyConstraintData : public hkpConstraintData
+{
+public:
+    hkpPulleyConstraintData(hkFinishLoadedObjectFlag flag) : hkpConstraintData(flag) {}
+
+    uint8_t m_pad[0x88];  // 0x08
+};
+
+void* getVtablehkpPulleyConstraintData()
+{
+    hkFinishLoadedObjectFlag flag = { 0 };
+    hkpPulleyConstraintData temp(flag);
+    return *(void**)&temp;
+}
+}   // namespace ns_getVtablehkpPulleyConstraintData
+
+// @f4 0x141df2d40
+namespace ns_hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char hkpPulleyConstraintData_vftable[];
+void hkpConstraintData_ctor(void*);
+
+void* hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+{
+    hkpConstraintData_ctor(apArg1);
+    apArg1->m0 = hkpPulleyConstraintData_vftable;
+    return apArg1;
+}
+}   // namespace ns_hkpPulleyConstraintData_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x142b09000
+namespace ns_init_hkpPulleyConstraintDataAtomsClass {
+extern unsigned char hkpPulleyConstraintData_AtomsClass_Members[];
+extern unsigned char hkpPulleyConstraintDataAtomsClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkpPulleyConstraintDataAtomsClass()
+{
+    hkClass_ctor(hkpPulleyConstraintDataAtomsClass, "hkpPulleyConstraintDataAtoms", 0, 112, 0, 0, 0, 0, hkpPulleyConstraintData_AtomsClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkpPulleyConstraintDataAtomsClass
+
+// @f4 0x142b09060
+namespace ns_init_hkpPulleyConstraintDataClass {
+extern unsigned char hkpPulleyConstraintDataClass_Members[];
+extern unsigned char hkpConstraintDataClass[];
+extern unsigned char hkpPulleyConstraintDataClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkpPulleyConstraintDataClass()
+{
+    hkClass_ctor(hkpPulleyConstraintDataClass, "hkpPulleyConstraintData", hkpConstraintDataClass, 144, 0, 0, 0, 0, hkpPulleyConstraintDataClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkpPulleyConstraintDataClass
+
+// @f4 0x142b090d0
+namespace ns_init_hkpPulleyConstraintDataTypeInfo {
+extern const void* hkpPulleyConstraintDataTypeInfo;
+extern const void* hkpPulleyConstraintDataTypeInfo_m_scopedName;
+extern void (*hkpPulleyConstraintDataTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkpPulleyConstraintDataTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkpPulleyConstraintDataTypeInfo_m_vtable;
+extern unsigned __int64 hkpPulleyConstraintDataTypeInfo_m_size;
+extern char string_2177[];
+extern char string_2178[];
+void* getVtablehkpPulleyConstraintData();
+void finishLoadedObjecthkpPulleyConstraintData();
+void cleanupLoadedObjecthkpPulleyConstraintData();
+
+void init_hkpPulleyConstraintDataTypeInfo()
+{
+	void* pResult = getVtablehkpPulleyConstraintData();
+	hkpPulleyConstraintDataTypeInfo = string_2177;
+	hkpPulleyConstraintDataTypeInfo_m_scopedName = string_2178;
+	hkpPulleyConstraintDataTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkpPulleyConstraintData;
+	hkpPulleyConstraintDataTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkpPulleyConstraintData;
+	hkpPulleyConstraintDataTypeInfo_m_vtable = pResult;
+	hkpPulleyConstraintDataTypeInfo_m_size = 0x90;
+}
+}   // namespace ns_init_hkpPulleyConstraintDataTypeInfo

@@ -9,7 +9,7 @@
 // Including this header before hkPlanarPrelude.h is a redefinition error (C2011).
 //
 // The router's thread-local slot (hkMemoryRouter::s_memoryRouter in the SDK) is read through its placeholder
-// DAT_145b02960, because the static member's own name is not in the symbol map. Do not declare DAT_145b02960 or
+// hkMemoryRouter_s_memoryRouter, because the static member's own name is not in the symbol map. Do not declare hkMemoryRouter_s_memoryRouter or
 // TlsGetValue again in the unit.
 #pragma once
 #ifndef F4_HAVOK_BASE_H
@@ -25,7 +25,7 @@ typedef signed __int64 hkLong;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
-extern unsigned long DAT_145b02960;   // hkMemoryRouter::s_memoryRouter: the TLS slot holding the thread's router
+extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter: the TLS slot holding the thread's router
 
 #ifndef HK_MASKTOCMP_F   // hkPlanarPrelude.h (or a unit about to include it) already provides the classes below
 
@@ -111,7 +111,7 @@ protected:
 };
 
 // The container heap allocator. Its static instance (s_alloc in the SDK) is not in the symbol map; units declare it by
-// its placeholder: extern hkContainerHeapAllocator::Allocator DAT_14382a4d0;
+// its placeholder: extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;
 struct hkContainerHeapAllocator
 {
     struct Allocator : public hkMemoryAllocator
@@ -128,12 +128,12 @@ struct hkContainerHeapAllocator
 
 inline hkMemoryRouter& __cdecl hkMemoryRouter::getInstance()
 {
-    return *static_cast<hkMemoryRouter*>(TlsGetValue(DAT_145b02960));
+    return *static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
 inline hkMemoryRouter* __cdecl hkMemoryRouter::getInstancePtr()
 {
-    return static_cast<hkMemoryRouter*>(TlsGetValue(DAT_145b02960));
+    return static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
 }
 
 class hkBaseObject

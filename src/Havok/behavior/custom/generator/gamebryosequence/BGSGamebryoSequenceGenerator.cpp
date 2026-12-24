@@ -1,0 +1,1127 @@
+// Functions of Havok/behavior/custom/generator/gamebryosequence/BGSGamebryoSequenceGenerator in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <xmmintrin.h>
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x14171e070
+namespace ns_BGSGamebryoSequenceGenerator_isValid {
+void* hkStringPtr_operator_assign_char(void* text, const char* message);
+
+struct Object {
+    char unk00[0x88];
+    void* sequence;  // 88
+};
+
+// src: a string in the executable ("m_pSequence is NULL (unset)."); validates the sequence, writing the error. Name unknown.
+bool BGSGamebryoSequenceGenerator_isValid(const Object* object, void* unused, void* error)
+{
+    if (!object->sequence) {
+        hkStringPtr_operator_assign_char(error, "m_pSequence is NULL (unset).");
+        return false;
+    }
+    return true;
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_isValid
+
+// @f4 0x14171e0b0
+namespace ns_BGSGamebryoSequenceGenerator_cloneNode {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* BGSGamebryoSequenceGenerator_ctor_BGSGamebryoSequenceGenerator(void* mem, void* arg);
+
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+struct hkMemoryRouter {
+    uint64_t unk00[11];
+    hkMemoryAllocator* m_heap;
+};
+
+// src: Havok SDK (hkMemoryRouter heap alloc + construct)
+void* AllocAndConstruct(void* arg) {
+    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* mem = router->m_heap->blockAlloc(0xb8);
+    return mem ? BGSGamebryoSequenceGenerator_ctor_BGSGamebryoSequenceGenerator(mem, arg) : 0;
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_cloneNode
+
+// @f4 0x14171e100
+namespace ns_BGSGamebryoSequenceGenerator_GetBlendPercentage {
+struct FadeState {
+    char pad[0x90];
+    int8_t direction;
+    char pad91[3];
+    float progress;
+};
+
+inline float ClampFloat(float value, float lo, float hi)
+{
+    return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_load_ss(&value), _mm_load_ss(&lo)), _mm_load_ss(&hi)));
+}
+
+// src: reasoned name (fade alpha from the direction and progress, clamped to [0,1])
+float GetFadeAlpha(const FadeState* state)
+{
+    float alpha = 1.0f;
+    switch (state->direction) {
+    case 1:
+        alpha = state->progress;
+        break;
+    case 2:
+        alpha = 1.0f - state->progress;
+        break;
+    }
+    return ClampFloat(alpha, 0.0f, 1.0f);
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_GetBlendPercentage
+
+// @f4 0x14171e160
+namespace ns_BGSGamebryoSequenceGenerator_ctor_BGSGamebryoSequenceGenerator {
+extern "C" void* hkbGenerator_vftable;
+extern "C" void* BGSGamebryoSequenceGenerator_vftable;
+void hkbNode_ctor_hkbNode(void*, const void*);
+void hkbGeneratorPartitionInfo_ctor_void(void*);
+
+struct hkbNode {
+    void* vftable;
+    uint8_t pad8[0x28];
+    void* m30;
+    uint8_t pad38[0x18];
+
+    hkbNode(const hkbNode& other)
+    {
+        hkbNode_ctor_hkbNode(this, &other);
+    }
+};
+
+struct hkbGeneratorPartitionInfo {
+    uint8_t data[0x28];
+
+    hkbGeneratorPartitionInfo(int)
+    {
+        hkbGeneratorPartitionInfo_ctor_void(this);
+    }
+};
+
+struct hkbGenerator : hkbNode {
+    hkbGeneratorPartitionInfo m_partitionInfo;
+    void* m78;
+    uint8_t pad80[0x8];
+
+    hkbGenerator(const hkbGenerator& other)
+        : hkbNode(other)
+        , m_partitionInfo((vftable = &hkbGenerator_vftable, 0))
+    {
+        m78 = 0;
+    }
+};
+
+struct hkArray {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+
+    hkArray()
+        : m_data(0)
+        , m_size(0)
+        , m_capacityAndFlags(0x80000000)
+    {
+    }
+};
+
+struct BGSGamebryoSequenceGenerator : hkbGenerator {
+    char* m_pSequence;
+    int8_t m_eBlendModeFunction;
+    float m_fPercent;
+    int8_t m_eUseTimePercentage;
+    float m_fTimePercent;
+    hkArray m_events;
+    float m_fTime;
+    uint8_t m_bDelayedActivate;
+    uint8_t m_bLooping;
+
+    BGSGamebryoSequenceGenerator(const BGSGamebryoSequenceGenerator& arCopy);
+};
+
+BGSGamebryoSequenceGenerator::BGSGamebryoSequenceGenerator(const BGSGamebryoSequenceGenerator& arCopy)
+    : hkbGenerator(arCopy)
+    , m_pSequence((vftable = &BGSGamebryoSequenceGenerator_vftable, arCopy.m_pSequence))
+    , m_eBlendModeFunction(arCopy.m_eBlendModeFunction)
+    , m_fPercent(arCopy.m_fPercent)
+    , m_eUseTimePercentage(arCopy.m_eUseTimePercentage)
+    , m_fTimePercent(arCopy.m_fTimePercent)
+    , m_events()
+    , m_fTime(arCopy.m_fTime)
+    , m_bDelayedActivate(0)
+    , m_bLooping(1)
+{
+    m30 = 0;
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_ctor_BGSGamebryoSequenceGenerator
+
+// @f4 0x14171e220
+namespace ns_hkArrayUtil_destruct_BGSGamebryoSequenceTrigger {
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    ~hkRefPtr()
+    {
+        if (m_pntr) {
+            m_pntr->removeReference();
+        }
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+
+// class key unknown (no RTTI)
+class BGSGamebryoSequenceTrigger {
+public:
+    uint8_t pad00[0x10];  // src: reasoned (the pointer's offset)
+    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+};
+
+// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
+namespace hkTrait {
+template <int VALUE>
+struct TraitBool {
+};
+}
+
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    template <class T>
+    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
+    {
+        for (int i = count - 1; i >= 0; i--) {
+            elements[i].~T();
+        }
+    }
+};
+
+// Destroys count items, the last first.  src: modding community (Buffout 4 PDB)
+template <>
+void hkArrayUtil::destruct<BGSGamebryoSequenceTrigger>(BGSGamebryoSequenceTrigger* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
+{
+    for (int i = count - 1; i >= 0; i--) {
+        elements[i].~BGSGamebryoSequenceTrigger();
+    }
+}
+}   // namespace ns_hkArrayUtil_destruct_BGSGamebryoSequenceTrigger
+
+// @f4 0x14171e340
+namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_dtor {
+// src: PC_PDB_2019 0x14171e340
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkReferencedObject
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void DeleteThis() const;
+
+	union
+	{
+		mutable volatile long m_memSizeAndRefCount;
+		struct
+		{
+			unsigned short m_refCount;
+			unsigned short m_memSize;
+		};
+	};
+
+	void removeReference() const
+	{
+		if (m_memSize == 0)
+			return;
+		for (;;)
+		{
+			long old = m_memSizeAndRefCount;
+			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
+			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
+			{
+				if ((unsigned short)value == 0)
+					DeleteThis();
+				break;
+			}
+		}
+	}
+};
+
+struct Elem
+{
+	char m_head[16];
+	hkReferencedObject* m_ref;
+
+	~Elem()
+	{
+		if (m_ref != 0)
+			m_ref->removeReference();
+		m_ref = 0;
+	}
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x14171e340
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_dtor
+
+// @f4 0x14171e420
+namespace ns_BGSGamebryoSequenceGenerator_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* BGSGamebryoSequenceGenerator_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_operator_new
+
+// @f4 0x14171e450
+namespace ns_BGSGamebryoSequenceGenerator_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
+void BGSGamebryoSequenceGenerator_operator_delete(void* p, hk_size_t nbytes)
+{
+    hkReferencedObject::operator delete(p, nbytes);
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_operator_delete
+
+// @f4 0x14171e4a0
+namespace ns_BGSGamebryoSequenceTrigger_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void BGSGamebryoSequenceTrigger_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x18);
+    }
+}
+}   // namespace ns_BGSGamebryoSequenceTrigger_operator_delete
+
+// @f4 0x14171e510
+namespace ns_BGSGamebryoSequenceGenerator_scalar_deleting_dtor {
+void BGSGamebryoSequenceGenerator_dtor(void* object);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
+
+// src: RTTI BGSGamebryoSequenceGenerator; REASONED destroys the object and conditionally releases its storage.
+void* DeleteBGSGamebryoSequenceGenerator(void* object, uint32_t flags) {
+    BGSGamebryoSequenceGenerator_dtor(object);
+    if (flags & 1) {
+        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
+        const uint32_t size = storedSize == 0xFFFF ? 184 : storedSize;
+        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        void* allocator = *reinterpret_cast<void**>(context + 0x58);
+        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
+        methods[2](allocator, object, size);
+    }
+    return object;
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_scalar_deleting_dtor
+
+// @f4 0x14171e570
+namespace ns_BGSGamebryoSequenceTrigger_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+union ReferenceState {
+    long packed;
+    struct {
+        unsigned long references : 16;
+        unsigned long sizeAndFlags : 16;
+    };
+};
+
+struct CountedObject;
+typedef void (*ReleaseMethod)(CountedObject*);
+struct CountedObject {
+    ReleaseMethod* methods;
+    ReferenceState state;
+};
+
+struct ThreadAllocator;
+typedef void (*FreeBlockMethod)(ThreadAllocator*, void*, int);
+struct ThreadAllocator {
+    FreeBlockMethod* methods;
+};
+
+// src: Reasoned from the reference release and optional 24-byte block deallocation.
+void* DestroyCountedObjectHolder(void* holder, unsigned flags) {
+    CountedObject*& object = *reinterpret_cast<CountedObject**>(
+        static_cast<char*>(holder) + 16);
+    CountedObject* target = object;
+    if (target && target->state.sizeAndFlags) {
+        long before;
+        ReferenceState after;
+
+        do {
+            before = target->state.packed;
+            after.packed = before;
+            --after.references;
+        } while (_InterlockedCompareExchange(&target->state.packed, after.packed, before) != before);
+        if (after.references == 0)
+            target->methods[3](target);
+    }
+    object = 0;
+    if ((flags & 1) && holder) {
+        char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        ThreadAllocator* allocator = *reinterpret_cast<ThreadAllocator**>(router + 0x58);
+        allocator->methods[2](allocator, holder, 24);
+    }
+    return holder;
+}
+}   // namespace ns_BGSGamebryoSequenceTrigger_scalar_deleting_dtor
+
+// @f4 0x14171e610
+namespace ns_IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence {
+class Type;
+
+class Type
+{
+
+public:
+	virtual void V0();
+	virtual unsigned char V1(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+};
+
+extern Type* IGamebryoSequenceGeneratorHolderSingleton_pInstance;
+
+unsigned char IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3)
+{
+	Type* v0 = IGamebryoSequenceGeneratorHolderSingleton_pInstance;
+	if (v0)
+	{
+	unsigned char r0 = v0->V1(auiArg0, auiArg1, auiArg2, auiArg3);
+	return (unsigned char)r0;
+	}
+	return 0;
+}
+}   // namespace ns_IGamebryoSequenceGeneratorHolderSingleton_ActivateSequence
+
+// @f4 0x14171e6b0
+namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate {
+// src: PC_PDB_2019 0x14171e6b0
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+class hkReferencedObject
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void DeleteThis() const;
+
+	union
+	{
+		mutable volatile long m_memSizeAndRefCount;
+		struct
+		{
+			unsigned short m_refCount;
+			unsigned short m_memSize;
+		};
+	};
+
+	void removeReference() const
+	{
+		if (m_memSize == 0)
+			return;
+		for (;;)
+		{
+			long old = m_memSizeAndRefCount;
+			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
+			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
+			{
+				if ((unsigned short)value == 0)
+					DeleteThis();
+				break;
+			}
+		}
+	}
+};
+
+class BGSGamebryoSequenceTrigger
+{
+public:
+	char m_pad0[0x10];
+	hkReferencedObject* m_pSequence;
+
+	~BGSGamebryoSequenceTrigger()
+	{
+		if (m_pSequence != 0)
+			m_pSequence->removeReference();
+		m_pSequence = 0;
+	}
+};
+
+template <typename T>
+class hkArrayBase
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	void _clearAndDeallocate(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x14171e6b0
+template <typename T>
+void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+
+template class hkArrayBase<BGSGamebryoSequenceTrigger>;
+}   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clearAndDeallocate
+
+// @f4 0x14171e790
+namespace ns_BGSGamebryoSequenceGenerator_canRecycleOutput {
+class BGSGamebryoSequenceGenerator;
+
+bool BGSGamebryoSequenceGenerator_canRecycleOutput(const BGSGamebryoSequenceGenerator*)
+{
+    return true;
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_canRecycleOutput
+
+// @f4 0x14171e7a0
+namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear {
+// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
+class hkReferencedObject {
+public:
+    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
+    virtual ~hkReferencedObject();
+    virtual void* getClassType();
+    virtual void* __first_virtual_table_function__();
+    virtual void deleteThisReferencedObject();
+
+    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
+    // src: reasoned
+    void removeReference()
+    {
+        if (m_memSize != 0) {
+            long oldValue;
+            long newValue;
+            do {
+                oldValue = m_memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((newValue & 0xFFFF) == 0) {
+                deleteThisReferencedObject();
+            }
+        }
+    }
+
+    union {
+        long m_memSizeAndRefCount;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSize;
+        };
+    };
+};
+
+
+// A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkRefPtr {
+public:
+    ~hkRefPtr()
+    {
+        if (m_pntr) {
+            m_pntr->removeReference();
+        }
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+
+// class key unknown (no RTTI)
+class BGSGamebryoSequenceTrigger {
+public:
+    uint8_t pad00[0x10];  // src: reasoned (the pointer's offset)
+    hkRefPtr<hkReferencedObject> m_object;  // src: reasoned (the one member with a destructor)
+};
+
+// Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
+namespace hkTrait {
+template <int VALUE>
+struct TraitBool {
+};
+}
+
+// Havok's untyped array helpers.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    template <class T>
+    static void destruct(T* elements, int count, hkTrait::TraitBool<0> hasTrivialDestructor)
+    {
+        for (int i = count - 1; i >= 0; i--) {
+            elements[i].~T();
+        }
+    }
+};
+
+// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator {
+public:
+    // Slot order: src: reasoned (bufFree is slot 4)
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* block, int numBytes);
+    virtual void* bufAlloc(int& numBytes);
+    virtual void bufFree(void* buffer, int numBytes);
+};
+
+// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF, DONT_DEALLOCATE_FLAG = 0x80000000 };
+
+    void clear();
+    void _clearAndDeallocate(hkMemoryAllocator& allocator);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// Destroys every item; keeps the block.  src: modding community (Buffout 4 PDB)
+template <>
+void hkArrayBase<BGSGamebryoSequenceTrigger>::clear()
+{
+    BGSGamebryoSequenceTrigger* elements = m_data;
+    for (int i = m_size - 1; i >= 0; i--) {
+        elements[i].~BGSGamebryoSequenceTrigger();
+    }
+    m_size = 0;
+}
+}   // namespace ns_hkArrayBase_BGSGamebryoSequenceTrigger_clear
+
+// @f4 0x14171e850
+namespace ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceGenerator {
+// src: PC_PDB_2019 0x14171e850
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkReferencedObject
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void DeleteThis() const;
+
+	union
+	{
+		mutable volatile long m_memSizeAndRefCount;
+		struct
+		{
+			unsigned short m_refCount;
+			unsigned short m_memSize;
+		};
+	};
+
+	void removeReference() const
+	{
+		if (m_memSize == 0)
+			return;
+		for (;;)
+		{
+			long old = m_memSizeAndRefCount;
+			long value = (long)((((unsigned int)old - 1) ^ (unsigned int)old) & 0xFFFF) ^ old;
+			if (_InterlockedCompareExchange(&m_memSizeAndRefCount, value, old) == old)
+			{
+				if ((unsigned short)value == 0)
+					DeleteThis();
+				break;
+			}
+		}
+	}
+};
+
+struct Elem
+{
+	char m_head[16];
+	hkReferencedObject* m_ref;
+
+	~Elem()
+	{
+		if (m_ref != 0)
+			m_ref->removeReference();
+		m_ref = 0;
+	}
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x14171e850
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkArray_clearAndDeallocate_BGSGamebryoSequenceGenerator
+
+// @f4 0x14171e920
+namespace ns_hkbGeneratorOutput_clearPoseData {
+extern hkVector4f g_vectorfConstants_2_m128_f32_0;
+
+// stand-in: hkbGeneratorOutput
+class hkbGeneratorOutput {
+public:
+  struct TrackHeader {
+    short m_capacity, m_numData, m_dataOffset, m_elementSizeBytes;
+    float m_onFraction;
+    signed char m_flags, m_type;
+  };
+  struct Tracks {
+    int m_numBytes, m_numTracks;
+    char masterAlignment[8];
+    TrackHeader m_trackHeaders[1];
+  } *m_tracks;
+  bool m_deleteTracks;
+
+  bool hasTrack(int id) const {
+    return m_tracks->m_numTracks > id && !(m_tracks->m_trackHeaders[id].m_flags & 16);
+  }
+  int getNumPoseLocal() const {
+    if (hasTrack(2)) return m_tracks->m_trackHeaders[2].m_numData;
+    return 0;
+  }
+  int getNumBoneWeights() const {
+    if (hasTrack(2)) return m_tracks->m_trackHeaders[2].m_numData + 1;
+    return 0;
+  }
+  void clearPoseData();
+};
+
+// src: PC_PDB_2019 0x14171e920
+void hkbGeneratorOutput::clearPoseData()
+{
+  if (hasTrack(2)) {
+    const int numPoseLocal = getNumPoseLocal();
+    char *base = reinterpret_cast<char *>(m_tracks);
+    hkQsTransformf *poseLocal = reinterpret_cast<hkQsTransformf *>(base + m_tracks->m_trackHeaders[2].m_dataOffset);
+    hkString::memSet16(poseLocal, &g_vectorfConstants_2_m128_f32_0, (sizeof(hkQsTransformf) * numPoseLocal) >> 4);
+
+    const int numBoneWeights = getNumBoneWeights();
+    float *boneWeights = reinterpret_cast<float *>(reinterpret_cast<char *>(m_tracks) + m_tracks->m_trackHeaders[2].m_dataOffset
+        + m_tracks->m_trackHeaders[2].m_numData * sizeof(hkQsTransformf));
+    hkString::memSet4(boneWeights, 0, (sizeof(float) * numBoneWeights) >> 2);
+  }
+}
+}   // namespace ns_hkbGeneratorOutput_clearPoseData
+
+// @f4 0x14171ea10
+namespace ns_BGSGamebryoSequenceGenerator_setLocalTime {
+struct Record
+{
+    unsigned int unk00;
+    unsigned int unk04;
+    unsigned int unk08;
+    unsigned int unk0c;
+    unsigned int unk10;
+    unsigned int unk14;
+    unsigned int unk18;
+    unsigned int unk1c;
+    unsigned int unk20;
+    unsigned int unk24;
+    unsigned int unk28;
+    unsigned int unk2c;
+    unsigned int unk30;
+    unsigned int unk34;
+    unsigned int unk38;
+    unsigned int unk3c;
+    unsigned int unk40;
+    unsigned int unk44;
+    unsigned int unk48;
+    unsigned int unk4c;
+    unsigned int unk50;
+    unsigned int unk54;
+    unsigned int unk58;
+    unsigned int unk5c;
+    unsigned int unk60;
+    unsigned int unk64;
+    unsigned int unk68;
+    unsigned int unk6c;
+    unsigned int unk70;
+    unsigned int unk74;
+    unsigned int unk78;
+    unsigned int unk7c;
+    unsigned int unk80;
+    unsigned int unk84;
+    unsigned int unk88;
+    unsigned int unk8c;
+    unsigned int unk90;
+    unsigned int unk94;
+    unsigned int unk98;
+    unsigned int unk9c;
+    unsigned int unka0;
+    unsigned int unka4;
+    unsigned int unka8;
+    unsigned int unkac;
+    float value;
+};
+void BGSGamebryoSequenceGenerator_setLocalTime(Record* record, unsigned int context, float value)
+{
+    record->value = value;
+}
+}   // namespace ns_BGSGamebryoSequenceGenerator_setLocalTime

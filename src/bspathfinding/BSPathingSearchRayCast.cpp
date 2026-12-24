@@ -1,0 +1,1152 @@
+// Functions of bspathfinding/BSPathingSearchRayCast in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+#include <atomic>
+#include <intrin.h>
+#include <stdint.h>
+#include "NiPoint3.h"
+#include "BSTArray.h"
+#include "BSScrapArray.h"
+#include <locale>
+
+// @f4 0x142555620
+namespace ns_BSPathingSearchRayCast_ctor {
+extern const float BSPrecisionTimer_fFrequencyMS;
+
+class BSPathingLocation
+{
+public:
+    BSPathingLocation();
+    char pad00[0x30];
+};
+
+class BSPrecisionTimer
+{
+public:
+    BSPrecisionTimer()
+        : iStart(0)
+        , iLimit(0)
+    {
+    }
+
+    static long long GetTimer();
+    long long iStart;
+    long long iLimit;
+};
+
+class BSPathingSearchRayCast
+{
+public:
+    BSPathingSearchRayCast(float afUpdateTime);
+    virtual ~BSPathingSearchRayCast();
+
+    BSPathingLocation StartLocation;
+    BSPathingLocation GoalLocation;
+    void* spRequest;
+    char pad70[0x90 - 0x70];
+    int iStackSize;
+    int pad94;
+    void* pHavokWorld;
+    void* pPickData;
+    BSPrecisionTimer UpdateTimer;
+    float fMaxDrop;
+    float fMaxStep;
+    float fMaxJump;
+};
+
+// src: PC_PDB_2019 0x142555620
+BSPathingSearchRayCast::BSPathingSearchRayCast(float afUpdateTime)
+    : spRequest(0)
+    , iStackSize(0)
+    , pHavokWorld(0)
+    , pPickData(0)
+    , UpdateTimer()
+    , fMaxDrop(256.0f)
+    , fMaxStep(32.0f)
+    , fMaxJump(0.0f)
+{
+    if (afUpdateTime >= 3.402823466e+38f)
+    {
+        return;
+    }
+    UpdateTimer.iStart = BSPrecisionTimer::GetTimer();
+    UpdateTimer.iLimit = (long long)(BSPrecisionTimer_fFrequencyMS * afUpdateTime);
+}
+}   // namespace ns_BSPathingSearchRayCast_ctor
+
+// @f4 0x1425556d0
+namespace ns_BSPathingSearchRayCast_dtor {
+uint64_t BSPathingLocation_dtor(uint64_t);
+class DispatchInterface_2a {
+public:
+
+    virtual uint64_t Invoke(uint32_t) = 0;
+};
+
+extern unsigned char BSPathingSearchRayCast_vftable[];
+
+uint64_t BSPathingSearchRayCast_dtor(uint64_t arg1)
+{
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(BSPathingSearchRayCast_vftable);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+    if (value2 == 0) {
+        const uint64_t callResult1 = BSPathingLocation_dtor(arg1 + 0x38);
+        return BSPathingLocation_dtor(arg1 + 0x8);
+    }
+    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1);
+    if (atomicValue3 != 0) {
+        const uint64_t callResult1 = BSPathingLocation_dtor(arg1 + 0x38);
+        return BSPathingLocation_dtor(arg1 + 0x8);
+    }
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_2a*>(value2)->Invoke(1);
+    BSPathingLocation_dtor(arg1 + 0x38);
+    return BSPathingLocation_dtor(arg1 + 0x8);
+}
+}   // namespace ns_BSPathingSearchRayCast_dtor
+
+// @f4 0x142555fb0
+namespace ns_BSPathingSearchRayCast_InitRayCasts {
+typedef void* (*ResolveInstanceMethod)(void* source);
+
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
+void* MemoryManager_Allocate(void* allocator, size_t size, unsigned int alignment, bool aligned);
+unsigned char* bhkPickData_ctor_void(void* storage);
+void** BSPathingLocation_GetCell(void* component);
+
+// src: REASONED resolves the source instance and initializes its companion configuration.
+bool InitializeCompanionConfiguration(unsigned char* owner) {
+    unsigned char* component = *reinterpret_cast<unsigned char**>(owner + 0x68);
+    void* source = *BSPathingLocation_GetCell(component + 0x10);
+    auto methods = *static_cast<ResolveInstanceMethod**>(source);
+    void* instance = methods[7](source);
+    *reinterpret_cast<void**>(owner + 0x98) = instance;
+    if (!instance) {
+        return false;
+    }
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xE0, 16, true);
+    unsigned char* configuration = storage ? bhkPickData_ctor_void(storage) : nullptr;
+    *reinterpret_cast<unsigned char**>(owner + 0xA0) = configuration;
+    *reinterpret_cast<uint32_t*>(configuration + 0x0C) = 0x6002A;
+    return true;
+}
+}   // namespace ns_BSPathingSearchRayCast_InitRayCasts
+
+// @f4 0x142557080
+namespace ns_ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576 {
+void* BSTArrayInternal_SwapElements(void*, void*, void*, int);
+
+struct Node
+{
+    uint8_t data[0x48];
+};
+
+struct SmallAllocator
+{
+    uint32_t flags;
+    uint32_t size;
+    union
+    {
+        Node* data;
+        Node buffer[8];
+    };
+
+    Node* GetData()
+    {
+        return (flags >> 31) ? buffer : data;
+    }
+};
+
+struct Array
+{
+    SmallAllocator alloc;
+
+    Node& operator[](uint32_t index)
+    {
+        return alloc.GetData()[index];
+    }
+};
+
+void ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576(Array& arArray, uint32_t auiStart, uint32_t auiEnd)
+{
+    if (auiStart >= auiEnd)
+        return;
+
+    uint32_t start = auiStart;
+    uint32_t end = auiEnd;
+
+    while (start < end)
+    {
+        Node temp;
+        BSTArrayInternal_SwapElements(&arArray[start], &arArray[end], &temp, 0x48);
+        ++start;
+        --end;
+    }
+}
+}   // namespace ns_ArrayReverse_BSPathingNode_BSTSmallArrayHeapAllocator_576
+
+// @f4 0x142557120
+namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingLocation_BSPathingSearchRayCast {
+// src: reasoned name (BSTSmallArray fill shape): copy-constructs count items from a value starting at index, in a
+// small array of 0x48-byte items (top bit of the capacity word = inline storage); the by-value argument is then
+// destroyed.
+
+struct CopyContext;
+extern CopyContext NiPoint3_ZERO_2;
+
+struct Item48;
+Item48* BSPathingNode_ctor_BSPathingLocation_NiPoint3(Item48* item, const Item48& source, CopyContext* context) throw();   // copy with context
+void BSPathingLocation_dtor(Item48* item) throw();                                                  // ~Item48
+
+struct Item48
+{
+    Item48(const Item48& rhs) { BSPathingNode_ctor_BSPathingLocation_NiPoint3(this, rhs, &NiPoint3_ZERO_2); }
+    ~Item48() { BSPathingLocation_dtor(this); }
+
+    char unk00[0x48];
+};
+
+struct Item48SmallArray
+{
+    Item48* GetData() { return (capacity & 0x80000000) ? (Item48*)&inlineData : heapData; }
+    void FillItems(uint32_t index, uint32_t count, Item48 value);
+
+    uint32_t capacity;           // 00
+    union {
+        Item48* heapData;        // 08
+        char inlineData[0x48];   // 08
+    };
+};
+
+void Item48SmallArray::FillItems(uint32_t index, uint32_t count, Item48 value)
+{
+    Item48* item = GetData() + index;
+    for (uint32_t i = 0; i < count; ++i) {
+        ::new ((void*)item) Item48(value);
+        ++item;
+    }
+}
+}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingLocation_BSPathingSearchRayCast
+
+// @f4 0x142557190
+namespace ns_BSTArray_ConstructItems_BSPathingSearchRayCast {
+class BSPathingLocation;
+class BSPathingNode;
+class MovementMessage {
+public:
+    virtual ~MovementMessage();
+    volatile long refCount;
+};
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy> class BSTSmartPointer {
+    T* ptr;
+public:
+    BSTSmartPointer(const BSTSmartPointer&);
+    ~BSTSmartPointer() {
+        T* object = ptr;
+        if (object && _InterlockedDecrement(&object->refCount) == 0)
+            delete object;
+    }
+};
+typedef BSTSmartPointer<MovementMessage, BSTSmartPointerIntrusiveRefCount> ActionPointer;
+
+extern void BSPathingLocation_dtor(BSPathingLocation*) throw();
+extern void BSPathingNode_ctor_BSPathingNode_3(BSPathingNode*, const BSPathingLocation&, const ActionPointer&, const NiPoint3&) throw();
+
+class BSPathingLocation {
+public:
+    BSPathingLocation(const BSPathingLocation&);
+    ~BSPathingLocation() throw() { BSPathingLocation_dtor(this); }
+private:
+    NiPoint3 Location;
+    const class BSNavmeshInfo* pNavMesh;
+    const void* pNavMeshes;
+    class BSPathingCell* spCell;
+    unsigned short usTriangle;
+    unsigned char uiFlags, uiClientData;
+};
+
+extern const NiPoint3 NiPoint3_ZERO_2;
+
+class BSPathingNode {
+public:
+    BSPathingNode(const BSPathingLocation& location, const ActionPointer& action, const NiPoint3& point = NiPoint3_ZERO_2) throw()
+    {
+        BSPathingNode_ctor_BSPathingNode_3(this, location, action, point);
+    }
+private:
+    unsigned __int64 nodeData[9];
+};
+
+template <unsigned Bytes>
+class BSTSmallArrayHeapAllocator {
+protected:
+    unsigned capacity;
+    union {
+        void* heap;
+        unsigned char local[Bytes];
+    };
+    void* GetData() { return (capacity & 0x80000000u) ? local : heap; }
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    template <class P0, class P1>
+    void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P0 aP0, P1 aP1);
+};
+
+template <> template <>
+// src: PC_PDB_2019 0x142557190
+void BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::ConstructItems<BSPathingLocation, ActionPointer>(unsigned aiStartIndex, unsigned aiCount, BSPathingLocation aP0, ActionPointer aP1)
+{
+    BSPathingNode* next = static_cast<BSPathingNode*>(GetData()) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        new (next) BSPathingNode(aP0, aP1);
+}
+}   // namespace ns_BSTArray_ConstructItems_BSPathingSearchRayCast
+
+// @f4 0x142557240
+namespace ns_BSTArray_CopyTo_BSPathingSearchRayCast {
+template <uint32_t BufferSize>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t uiAllocSize : 31;
+    uint32_t uiUsingInternalBuffer : 1;
+    union {
+        void* pHeap;
+        char cBuffer[BufferSize];
+    } Data;
+
+    const void* GetBuffer() const
+    {
+        return uiUsingInternalBuffer ? static_cast<const void*>(Data.cBuffer) : Data.pHeap;
+    }
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* GetData() { return static_cast<T*>(this->data); }
+    T& operator[](uint32_t auiIndex) { return GetData()[auiIndex]; }
+
+    bool SetSize(uint32_t auiSize);
+    uint32_t Add(const T& arItem);
+
+    template <class T2, class Allocator2>
+    bool CopyTo(BSTArray<T2, Allocator2>& arDestArray) const;
+};
+
+template <class T, uint32_t N>
+class BSTArray<T, BSTSmallArrayHeapAllocator<N> > : public BSTSmallArrayHeapAllocator<N>, public BSTArrayBase {
+public:
+    struct const_iterator {
+        explicit const_iterator(const T* apCurrent) : pCurrent(apCurrent) {}
+        const T& operator*() const { return *pCurrent; }
+        const_iterator& operator++()
+        {
+            ++pCurrent;
+            return *this;
+        }
+        bool operator!=(const const_iterator& arOther) const { return pCurrent != arOther.pCurrent; }
+        const T* pCurrent;
+    };
+
+    const_iterator begin() const
+    {
+        return const_iterator(size == 0 ? nullptr : static_cast<const T*>(this->GetBuffer()));
+    }
+
+    const_iterator end() const
+    {
+        return const_iterator(size == 0 ? nullptr : static_cast<const T*>(this->GetBuffer()) + size);
+    }
+
+    template <class T2, class Allocator2>
+    bool CopyTo(BSTArray<T2, Allocator2>& arDestArray) const;
+};
+
+class BSPathingLocation {
+public:
+    BSPathingLocation& operator=(const BSPathingLocation& arRHS);
+
+private:
+    char storage[0x30];
+};
+
+class MovementMessage {
+public:
+    virtual ~MovementMessage();
+
+    void IncRef() { _InterlockedIncrement(&iRefCount); }
+    void DecRef()
+    {
+        if (_InterlockedDecrement(&iRefCount) == 0)
+            delete this;
+    }
+
+    volatile long iRefCount;
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer& operator=(const BSTSmartPointer& arRHS)
+    {
+        Assign(arRHS.pObject);
+        return *this;
+    }
+
+private:
+    void Assign(T* const& arpSource)
+    {
+        T* const pNew = arpSource;
+        T* const pOld = pObject;
+        if (arpSource != pOld) {
+            if (arpSource)
+                pNew->IncRef();
+            pObject = pNew;
+            if (pOld)
+                pOld->DecRef();
+        }
+    }
+
+    T* pObject;
+};
+
+class BSPathingNode {
+public:
+    BSPathingLocation Location;
+    BSTSmartPointer<MovementMessage> spMessage;
+    NiPoint3 Tangent;
+};
+
+// src: PC_PDB_2019 0x142557240
+template <class T, uint32_t N>
+template <class T2, class Allocator2>
+bool BSTArray<T, BSTSmallArrayHeapAllocator<N> >::CopyTo(BSTArray<T2, Allocator2>& arDestArray) const
+{
+    bool bResult = false;
+    if (arDestArray.size >= size) {
+        uint32_t uiIndex = 0;
+        for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it)
+            arDestArray[uiIndex++] = *it;
+        arDestArray.SetSize(size);
+        bResult = true;
+    } else {
+        const uint32_t uiCapacity = arDestArray.capacity;
+        if (uiCapacity >= size ||
+            arDestArray.SetAllocSize(BSTArrayAllocatorFunctor<Allocator2>(&arDestArray), uiCapacity, size, sizeof(T2))) {
+            const uint32_t uiDestSize = arDestArray.size;
+            uint32_t uiIndex = 0;
+            for (const_iterator it = begin(), itEnd = end(); it != itEnd; ++it) {
+                if (uiIndex < uiDestSize)
+                    arDestArray[uiIndex++] = *it;
+                else
+                    arDestArray.Add(*it);
+            }
+            bResult = true;
+        }
+    }
+    return bResult;
+}
+template bool BSTArray<BSPathingNode, BSTSmallArrayHeapAllocator<576> >::CopyTo<BSPathingNode, BSTArrayHeapAllocator>(
+    BSTArray<BSPathingNode, BSTArrayHeapAllocator>& arDestArray) const;
+}   // namespace ns_BSTArray_CopyTo_BSPathingSearchRayCast
+
+// @f4 0x142557480
+namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor {
+// src: reasoned name
+struct Member {
+    char unknown000[1];
+};
+
+// A count, then a member at +0x248.  src: reasoned name
+struct Holder {
+    uint32_t count;
+    char unknown004[0x244];
+    Member member;
+
+    Holder* BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor();
+};
+
+void BSTArrayBase_ctor(Member* member);
+
+// Starts the count at 2147483648 and constructs the member.
+Holder* Holder::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor()
+{
+    count = 2147483648;
+    BSTArrayBase_ctor(&member);
+    return this;
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_ctor
+
+// @f4 0x1425574d0
+namespace ns_BSTSmallArray_BSPathingNode_8_ctor {
+// src: reasoned name
+struct Member {
+    char unknown000[1];
+};
+
+// A count, then a member at +0x248.  src: reasoned name
+struct Holder {
+    uint32_t count;
+    char unknown004[0x244];
+    Member member;
+
+    Holder* BSTSmallArray_BSPathingNode_8_ctor();
+};
+
+void BSTArrayBase_ctor(Member* member);
+
+// Starts the count at 2147483648 and constructs the member.
+Holder* Holder::BSTSmallArray_BSPathingNode_8_ctor()
+{
+    count = 2147483648;
+    BSTArrayBase_ctor(&member);
+    return this;
+}
+}   // namespace ns_BSTSmallArray_BSPathingNode_8_ctor
+
+// @f4 0x142557510
+namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_dtor {
+extern "C" {
+void BSPathingNode_dtor(void* elem);
+void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);
+void BSTArrayBase_dtor(void* member);
+}
+
+struct _142557510_Elem {
+    uint8_t bytes[72];
+};
+
+struct _SmallArr_142557510 {
+    uint32_t cap : 31;
+    uint32_t local : 1;
+    uint32_t pad04;
+    union {
+        void* buf;
+        uint8_t inlineBuf[576];
+    };
+    uint32_t size;
+
+    void* Data() { return local ? (void*)inlineBuf : buf; }
+    void Clear();
+};
+
+// Destroys inline or heap elements in a small-buffer array, frees backing storage, and tears down the trailing member.
+// src: reasoned name
+void _SmallArr_142557510::Clear() {
+    if (Data()) {
+        uint32_t n = size;
+        _142557510_Elem* p = (_142557510_Elem*)Data();
+        for (uint32_t i = 0; i < n; ++i) {
+            BSPathingNode_dtor(&p[i]);
+        }
+        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+        size = 0;
+    }
+    BSTArrayBase_dtor(&size);
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_dtor
+
+// @f4 0x1425575c0
+namespace ns_bhkPickData_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void bhkPickData_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0xe0);
+    }
+}
+}   // namespace ns_bhkPickData_operator_delete
+
+// @f4 0x142557610
+namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSPathingSearchRayCast {
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+}
+
+void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSPathingSearchRayCast(void** self, uint32_t flags) {
+    *self = BSTArrayBase_IAllocatorFunctor_vftable;
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSPathingSearchRayCast
+
+// @f4 0x142557660
+namespace ns_BSPathingSearchRayCast_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned char m8; // +0x8
+    uint8_t pad9[0x2f];
+    unsigned char m38; // +0x38
+    uint8_t pad39[0x2f];
+    Object2* m68; // +0x68
+};
+
+struct Object2
+{
+    virtual void* vf0(int);
+    int m8; // +0x8
+};
+
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char BSPathingSearchRayCast_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* BSPathingLocation_dtor(void*);
+
+void* BSPathingSearchRayCast_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    apArg1->m0 = BSPathingSearchRayCast_vftable;
+    if (apArg1->m68 != 0)
+    {
+        Object2* value = apArg1->m68;
+        if (_InterlockedDecrement((long*)&apArg1->m68->m8) == 0)
+        {
+            value->vf0(1);
+        }
+    }
+    BSPathingLocation_dtor(&apArg1->m38);
+    BSPathingLocation_dtor(&apArg1->m8);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSPathingSearchRayCast_scalar_deleting_dtor
+
+// @f4 0x1425576f0
+namespace ns_bhkPickData_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void bhkPickData_dtor(void* p);
+
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+struct hkMemoryRouter {
+    uint64_t unk00[11];
+    hkMemoryAllocator* m_heap;
+};
+
+void* bhkPickData_scalar_deleting_dtor(void* p, uint32_t flags) {
+    bhkPickData_dtor(p);
+    if ((flags & 1) && p) {
+        hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        r->m_heap->blockFree(p, 0xe0);
+    }
+    return p;
+}
+}   // namespace ns_bhkPickData_scalar_deleting_dtor
+
+// @f4 0x142557750
+namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized {
+// The block of a BSTSmallArray: a few items inline, the top bit of the capacity says which storage is live.
+// src: RTTI (class key and template argument); layout: modding community
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacity;
+    uint32_t unknown004;
+    char storage[N];
+};
+
+// src: modding community (BSTSmallArray layout)
+class Array : public BSTSmallArrayHeapAllocator<0x240>, public BSTArrayBase {
+public:
+    uint32_t BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized();
+};
+
+// Makes room for one more item; returns its index.
+uint32_t Array::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized()
+{
+    uint32_t oldCapacity = capacity & 0x7fffffff;
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<0x240> > functor(this);
+    return AddUninitialized(functor, oldCapacity, 72);
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_AddUninitialized
+
+// @f4 0x142557790
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate {
+struct Obj {
+    char m_pad_0x0[0x8];
+    void* m_value;
+};
+
+extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
+void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate(Obj* self, int b, int c) { BSTSmallArrayHeapAllocatorCore_Allocate(self->m_value, b, c, 576); }
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Allocate
+
+// @f4 0x1425577a0
+namespace ns_BSTSmallArrayHeapAllocator_576_Allocate {
+void BSTSmallArrayHeapAllocatorCore_Allocate(void*, void*, void*, int);
+
+void BSTSmallArrayHeapAllocator_576_Allocate(void* apArg1, void* apArg2, void* apArg3)
+{
+    BSTSmallArrayHeapAllocatorCore_Allocate(apArg1, apArg2, apArg3, 0x240);
+}
+}   // namespace ns_BSTSmallArrayHeapAllocator_576_Allocate
+
+// @f4 0x1425577b0
+namespace ns_BSPathingSearchRayCast_CheckUpdateTime {
+int64_t BSPrecisionTimer_GetTimer();  // the current tick count
+
+// Answers whether the timer's limit (+0xB0) is set and has been exceeded since its start (+0xA8).
+bool BSPathingSearchRayCast_CheckUpdateTime(char* object)
+{
+    int64_t limit = *reinterpret_cast<int64_t*>(object + 0xB0);
+    if (limit && BSPrecisionTimer_GetTimer() - *reinterpret_cast<int64_t*>(object + 0xA8) > *reinterpret_cast<int64_t*>(object + 0xB0)) {
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_BSPathingSearchRayCast_CheckUpdateTime
+
+// @f4 0x1425577f0
+namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear {
+struct LargeItem {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+};
+
+void BSPathingNode_dtor(LargeItem* item);
+
+// A small array keeping up to 8 items inline; bit 31 of the first word marks inline storage.
+struct SmallItemArray {
+    bool IsLocal() const { return (capacityAndFlag >> 31) != 0; }
+    LargeItem* Data() {
+        return IsLocal() ? reinterpret_cast<LargeItem*>(&heapItems) : heapItems;
+    }
+    uint32_t& Size() { return *reinterpret_cast<uint32_t*>(reinterpret_cast<char*>(this) + 0x248); }
+
+    uint32_t capacityAndFlag;
+    uint32_t unk04;
+    LargeItem* heapItems;
+};
+
+void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallItemArray* array);
+
+// Destroys all items; frees the heap block too when release is set.
+void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear(SmallItemArray* array, bool release) {
+    if (array->Data()) {
+        uint32_t count = array->Size();
+        LargeItem* item = array->Data();
+        for (uint32_t i = 0; i < count; ++i) {
+            BSPathingNode_dtor(item);
+            ++item;
+        }
+        if (release) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(array);
+        }
+        array->Size() = 0;
+    }
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Clear
+
+// @f4 0x142557880
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate {
+class PinnedArrayAllocator;
+void BSTSmallArrayHeapAllocatorCore_Deallocate(PinnedArrayAllocator* allocator);
+
+class PinnedArrayAllocatorFunctor
+{
+public:
+    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate();
+
+private:
+    const void* vtable;
+    PinnedArrayAllocator* allocator;
+};
+
+void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate()
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate(allocator);
+}
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Deallocate
+
+// @f4 0x142557890
+namespace ns_BSTSmallArrayHeapAllocator_576_Deallocate {
+void BSTSmallArrayHeapAllocatorCore_Deallocate();
+
+void BSTSmallArrayHeapAllocator_576_Deallocate(void)
+{
+    BSTSmallArrayHeapAllocatorCore_Deallocate();
+    return;
+}
+}   // namespace ns_BSTSmallArrayHeapAllocator_576_Deallocate
+
+// @f4 0x1425578a0
+namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems {
+struct ArrayElement48
+{
+	void BSPathingNode_dtor();  // destroy in place
+
+	uint8_t storage[0x48];
+};
+
+// Small array: bit 31 of the header says the elements are stored inline.
+struct SmallElementArray
+{
+	ArrayElement48* GetData()
+	{
+		return (header & 0x80000000) ? reinterpret_cast<ArrayElement48*>(&heapData) : heapData;
+	}
+
+	void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems(uint32_t a_start, uint32_t a_count);
+
+	uint32_t        header;    // 00
+	uint32_t        unk04;     // 04
+	ArrayElement48* heapData;  // 08 (or the first inline element)
+};
+
+// src: reasoned - destroys a_count elements starting at a_start.
+void SmallElementArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems(uint32_t a_start, uint32_t a_count)
+{
+	ArrayElement48* element = GetData() + a_start;
+	for (uint32_t i = 0; i < a_count; ++i)
+		element[i].BSPathingNode_dtor();
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_DestructItems
+
+// @f4 0x142557910
+namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems {
+struct BSNavmeshEdgeLocation;  // BSNavmeshEdgeLocation
+
+// BSTArray<BSNavmeshEdgeLocation, BSTArrayHeapAllocator>
+struct BSNavmeshEdgeLocationArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSNavmeshEdgeLocationArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 40  /* sizeof(BSNavmeshEdgeLocation) */);
+}
+}   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_MoveItems
+
+// @f4 0x142557990
+namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate {
+struct Alloc { char pad[8]; void* heap; };
+void BSTSmallArrayHeapAllocatorCore_Reallocate(void* heap, void* a, void* b, void* c, uint32_t d, uint32_t e, uint32_t f) throw();
+
+struct Functor {
+    char pad[8];
+    void* heap;
+    void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* a, void* b, void* c, uint32_t d, uint32_t e);
+};
+
+void Functor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate(void* a, void* b, void* c, uint32_t d, uint32_t e) {
+    BSTSmallArrayHeapAllocatorCore_Reallocate(heap, a, b, c, d, e, 0x240);
+}
+}   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_576_Reallocate
+
+// @f4 0x1425579f0
+namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove {
+void BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+
+    if (count == array->elements.size) {
+        if (array->allocator.data)
+            array->elements.size = 0;
+    } else {
+        array->elements.MoveItems(array->allocator.data, first, first + count,
+                                  array->elements.size - first - count, 40);
+        array->elements.size -= count;
+    }
+}
+}   // namespace ns_BSTArray_BSNavmeshEdgeLocation_BSTArrayHeapAllocator_Remove
+
+// @f4 0x142557a50
+namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap {
+struct Entry
+{
+    uint8_t value[72];
+};
+
+void BSTArrayInternal_SwapElements(void* first, void* second, void* scratch, size_t size);
+
+struct InlineEntryArray
+{
+    uint32_t capacityAndFlags;
+    union
+    {
+        Entry* allocation;
+        Entry inlineEntries[1];
+    };
+
+    Entry* Data()
+    {
+        const uint32_t inlineFlag = capacityAndFlags >> 31;
+        return inlineFlag ? inlineEntries : allocation;
+    }
+
+    void BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap(uint32_t first, uint32_t second);
+};
+
+void InlineEntryArray::BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap(uint32_t first, uint32_t second)
+{
+    Entry scratch;
+    BSTArrayInternal_SwapElements(&Data()[first], &Data()[second], &scratch, sizeof(scratch));
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSTSmallArrayHeapAllocator_576_Swap
+
+// @f4 0x142557aa0
+namespace ns_BSTArrayInternal_SwapItems_BSPathingNode_72_Swap {
+void BSTArrayInternal_SwapElements(void* target, void* source, void* scratch, uint32_t itemSize);
+
+// Calls BSTArrayInternal_SwapElements for 0x48-byte items, giving it room for one item on the stack.
+void BSTArrayInternal_SwapItems_BSPathingNode_72_Swap(void* target, void* source)
+{
+    char scratch[0x48];
+    BSTArrayInternal_SwapElements(target, source, scratch, 0x48);
+}
+}   // namespace ns_BSTArrayInternal_SwapItems_BSPathingNode_72_Swap
+
+// @f4 0x142b3fc40
+namespace ns_init_BSPathingSearchRayCast_spRootDrawNode {
+void atexit_BSPathingSearchRayCast_spRootDrawNode();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSPathingSearchRayCast_spRootDrawNode()
+{
+    atexit_atonexit(atexit_BSPathingSearchRayCast_spRootDrawNode);
+}
+}   // namespace ns_init_BSPathingSearchRayCast_spRootDrawNode
+
+// @f4 0x142b3fc50
+namespace ns_init_DEG_15_BSPathingSearchRayCast {
+extern float DEG_1_BSPathingSearchRayCast;
+extern float real_41700000;
+extern float DEG_15_BSPathingSearchRayCast;
+
+void init_DEG_15_BSPathingSearchRayCast()
+{
+	DEG_15_BSPathingSearchRayCast = real_41700000 * DEG_1_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_DEG_15_BSPathingSearchRayCast
+
+// @f4 0x142b3fc70
+namespace ns_init_DEG_1_BSPathingSearchRayCast {
+extern float DEG_TO_RAD_BSPathingSearchRayCast;
+extern float DEG_1_BSPathingSearchRayCast;
+
+void init_DEG_1_BSPathingSearchRayCast()
+{
+    DEG_1_BSPathingSearchRayCast = DEG_TO_RAD_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_DEG_1_BSPathingSearchRayCast
+
+// @f4 0x142b3fc90
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast {
+extern float real_3f800000;
+extern float fHk2BSScaleSC_BSPathingSearchRayCast;
+extern float fBS2HkScaleSC_BSPathingSearchRayCast;
+
+void init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast()
+{
+	fBS2HkScaleSC_BSPathingSearchRayCast = real_3f800000 / fHk2BSScaleSC_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BSPathingSearchRayCast
+
+// @f4 0x142b3fcb0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSearchRayCast {
+extern float DEG_15_BSPathingSearchRayCast;
+extern float fMaxAngleToConsiderForwardC_BSPathingSearchRayCast;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSearchRayCast()
+{
+    fMaxAngleToConsiderForwardC_BSPathingSearchRayCast = DEG_15_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BSPathingSearchRayCast
+
+// @f4 0x142b3fcd0
+namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingSearchRayCast {
+extern float DEG_1_BSPathingSearchRayCast;
+extern float fSmallAngleS_BSPathingSearchRayCast;
+
+void init_Movement_Constants_fSmallAngleS_BSPathingSearchRayCast()
+{
+    fSmallAngleS_BSPathingSearchRayCast = DEG_1_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BSPathingSearchRayCast
+
+// @f4 0x142b3fcf0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingSearchRayCast {
+extern float DEG_1_BSPathingSearchRayCast;
+extern float fSmallAngleSpeedS_BSPathingSearchRayCast;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSearchRayCast()
+{
+    fSmallAngleSpeedS_BSPathingSearchRayCast = DEG_1_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BSPathingSearchRayCast
+
+// @f4 0x142b3fd10
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPathingSearchRayCast {
+extern float fBS2HkScaleSC_BSPathingSearchRayCast;
+extern float vBS2HkScaleSC_BSPathingSearchRayCast;
+extern float vBS2HkScaleSC_m128_f32_1_BSPathingSearchRayCast;
+extern float vBS2HkScaleSC_m128_f32_2_BSPathingSearchRayCast;
+
+void init_bhkConvert_vBS2HkScaleSC_BSPathingSearchRayCast()
+{
+	vBS2HkScaleSC_BSPathingSearchRayCast = fBS2HkScaleSC_BSPathingSearchRayCast;
+	vBS2HkScaleSC_m128_f32_1_BSPathingSearchRayCast = fBS2HkScaleSC_BSPathingSearchRayCast;
+	vBS2HkScaleSC_m128_f32_2_BSPathingSearchRayCast = fBS2HkScaleSC_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BSPathingSearchRayCast
+
+// @f4 0x142b3fd40
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BSPathingSearchRayCast {
+extern float fHk2BSScaleSC_BSPathingSearchRayCast;
+extern float vHk2BSScaleSC_BSPathingSearchRayCast;
+extern float vHk2BSScaleSC_m128_f32_1_BSPathingSearchRayCast;
+extern float vHk2BSScaleSC_m128_f32_2_BSPathingSearchRayCast;
+
+void init_bhkConvert_vHk2BSScaleSC_BSPathingSearchRayCast()
+{
+	vHk2BSScaleSC_BSPathingSearchRayCast = fHk2BSScaleSC_BSPathingSearchRayCast;
+	vHk2BSScaleSC_m128_f32_1_BSPathingSearchRayCast = fHk2BSScaleSC_BSPathingSearchRayCast;
+	vHk2BSScaleSC_m128_f32_2_BSPathingSearchRayCast = fHk2BSScaleSC_BSPathingSearchRayCast;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BSPathingSearchRayCast
+
+// @f4 0x142c03eb0
+namespace ns_atexit_BSPathingSearchRayCast_spRootDrawNode {
+struct RefObject
+{
+    virtual ~RefObject();
+    virtual void DeleteThis();
+    volatile long refs;
+};
+extern RefObject* BSPathingSearchRayCast_spRootDrawNode;
+
+void atexit_BSPathingSearchRayCast_spRootDrawNode()
+{
+    RefObject* object = BSPathingSearchRayCast_spRootDrawNode;
+    if (object && _InterlockedDecrement(&object->refs) == 0)
+        object->DeleteThis();
+}
+}   // namespace ns_atexit_BSPathingSearchRayCast_spRootDrawNode

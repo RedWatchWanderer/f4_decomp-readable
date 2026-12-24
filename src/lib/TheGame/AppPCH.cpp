@@ -1,0 +1,752 @@
+// Functions of lib/TheGame/AppPCH in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "MemoryManager.h"
+#include "BSTArray.h"
+
+// @f4 0x140d0c500
+namespace ns_lambda_3763db3e_ctor_AppPCH {
+struct TwoPointers {
+    void* first;
+    void* second;
+};
+
+TwoPointers* lambda_3763db3e_ctor_AppPCH(TwoPointers* ptr, void* first, void* second)
+{
+    ptr->first = first;
+    ptr->second = second;
+    return ptr;
+}
+}   // namespace ns_lambda_3763db3e_ctor_AppPCH
+
+// @f4 0x140d0c520
+namespace ns_lambda_3763db3e_operator_call_AppPCH {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool lambda_3763db3e_operator_call_AppPCH(void **item);
+};
+
+bool HolderStub::lambda_3763db3e_operator_call_AppPCH(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_AppPCH
+
+// @f4 0x140d0c560
+namespace ns_lambda_74cec5b6_ctor {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_74cec5b6_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_lambda_74cec5b6_ctor
+
+// @f4 0x140d0c570
+namespace ns_lambda_74cec5b6_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_74cec5b6_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_74cec5b6_operator_call
+
+// @f4 0x140d0c5f0
+namespace ns_lambda_3917b636_operator_call_AppPCH {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_AppPCH(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_AppPCH
+
+// @f4 0x140d0c670
+namespace ns_lambda_ac7c2f03_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+void BSResource_Streamer_RescheduleEntry_TES(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_ac7c2f03_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_ac7c2f03_operator_call
+
+// @f4 0x140d0c700
+namespace ns_lambda_1b9035d8_operator_call_AppPCH {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_1b9035d8_operator_call_AppPCH(void*, void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    return true;
+}
+}   // namespace ns_lambda_1b9035d8_operator_call_AppPCH
+
+// @f4 0x140d0c720
+namespace ns_lambda_1b9035d8_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_23;
+void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_1b9035d8_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	return true;
+}
+}   // namespace ns_lambda_1b9035d8_helper_func_cdecl
+
+// @f4 0x140d0c770
+namespace ns_lambda_4b841932_operator_call_AppPCH {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_AppPCH(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_AppPCH
+
+// @f4 0x140d0c7c0
+namespace ns_lambda_4b841932_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_helper_func_cdecl
+
+// @f4 0x140d0c840
+namespace ns_lambda_32d87dde_operator_call {
+// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_32d87dde_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    return true;
+}
+}   // namespace ns_lambda_32d87dde_operator_call
+
+// @f4 0x140d0c860
+namespace ns_lambda_32d87dde_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_16;
+void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_32d87dde_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, apArg);
+	return true;
+}
+}   // namespace ns_lambda_32d87dde_helper_func_cdecl
+
+// @f4 0x140d0c8b0
+namespace ns_lambda_b4f61d57_operator_call_AppPCH {
+struct MaskResponder14b5 {
+    virtual void open();
+    virtual void close();
+    virtual void sync();
+    virtual unsigned char consult(void* arg);   // 0x18
+};
+
+struct FlagHolder14b5 {
+    unsigned char* flags;            // 0x00
+    MaskResponder14b5* consulted;    // 0x08
+};
+
+int lambda_b4f61d57_operator_call_AppPCH(FlagHolder14b5* self, void* unused, void* arg)
+{
+    if (arg != NULL) {
+        void* a = arg;
+        MaskResponder14b5* responder = self->consulted;
+        unsigned char* flags = self->flags;
+        unsigned char answer = responder->consult(a);
+        *flags &= answer;
+    }
+    return true;
+}
+}   // namespace ns_lambda_b4f61d57_operator_call_AppPCH
+
+// @f4 0x140d0c910
+namespace ns_lambda_8070c6ed_operator_call_AppPCH {
+struct Item;
+struct Unused;
+// Tests items.  src: reasoned name
+struct Checker {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual bool Check(Item* item) = 0;  // vtable +0x20
+};
+
+// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
+struct CheckAll {
+    bool* result;
+    Checker* checker;
+};
+
+// Folds the checker's answer for the item into the result; always continues.
+int lambda_8070c6ed_operator_call_AppPCH(CheckAll* state, Unused* unused, Item* item)
+{
+    if (item)
+        *state->result &= state->checker->Check(item);
+    return 1;
+}
+}   // namespace ns_lambda_8070c6ed_operator_call_AppPCH
+
+// @f4 0x140d0c9a0
+namespace ns_NiPointer_NiNode_vector_deleting_dtor {
+// src: PC_PDB_2019 0x14282c700
+
+extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
+extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
+
+struct NiTexture
+{
+    void** vtbl;
+    volatile long m_uiRefCount;
+};
+
+struct NiPointer
+{
+    NiTexture* m_pObject;
+};
+
+class MemoryManager
+{
+protected:
+    static void UpdateInitState(char* buf, unsigned int* fence);
+
+public:
+    void Deallocate(void* p, bool b);
+
+    static void FreeBlock(void* block)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+    }
+};
+
+static inline void Release(NiTexture* o)
+{
+    if (o)
+    {
+        long r = _InterlockedDecrement(&o->m_uiRefCount);
+        if (!r)
+        {
+            void** vt = o->vtbl;
+            ((void (*)(NiTexture*))vt[1])(o);
+        }
+    }
+}
+
+void* NiPointer_NiNode_vector_deleting_dtor(NiPointer* self, unsigned int flags)
+{
+    if (flags & 2)
+    {
+        char* header = (char*)self - 8;
+        int count = *(int*)header;
+        NiPointer* p = self + count;
+        while (--count >= 0)
+            Release((--p)->m_pObject);
+        if (flags & 1)
+            MemoryManager::FreeBlock(header);
+        return header;
+    }
+    Release(self->m_pObject);
+    if (flags & 1)
+        MemoryManager::FreeBlock(self);
+    return self;
+}
+}   // namespace ns_NiPointer_NiNode_vector_deleting_dtor
+
+// @f4 0x140d0ca90
+namespace ns_std_System_error_category_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// src: RTTI (.?AVerror_category@std@@)
+namespace std {
+    class error_category {
+    public:
+        virtual ~error_category() {}
+    };
+}
+
+// src: RTTI (.?AV_Generic_error_category@std@@)
+namespace std {
+    class _Generic_error_category : public std::error_category {
+    public:
+        virtual ~_Generic_error_category() {}
+    };
+}
+
+// src: RTTI (.?AV_System_error_category@std@@)
+namespace std {
+    class _System_error_category : public std::_Generic_error_category {
+    public:
+        virtual ~_System_error_category() {}
+    };
+}
+
+// src: RTTI (slot 0 of std::_System_error_category's vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(std::_System_error_category* object, unsigned int flags)
+{
+    object->std::_System_error_category::~_System_error_category();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_std_System_error_category_scalar_deleting_dtor
+
+// @f4 0x140d0cae0
+namespace ns_std_System_error_category_default_error_condition {
+extern const char* (__cdecl *imp_Syserror_map_std_YAPEBDH_Z)(int);
+extern "C" const char std_Error_objects_int_Generic_object[];
+extern "C" const char std_Error_objects_int_System_object[];
+
+void* std_System_error_category_default_error_condition(void* apArg1, void* apArg2, int apArg3)
+{
+    if (imp_Syserror_map_std_YAPEBDH_Z(apArg3) != 0)
+    {
+        *(int*)apArg2 = apArg3;
+        *(const char**)((char*)apArg2 + 8) = std_Error_objects_int_Generic_object;
+    }
+    else
+    {
+        *(int*)apArg2 = apArg3;
+        *(const char**)((char*)apArg2 + 8) = std_Error_objects_int_System_object;
+    }
+    return apArg2;
+}
+}   // namespace ns_std_System_error_category_default_error_condition
+
+// @f4 0x140d0cb90
+namespace ns_std_System_error_category_name {
+// src: reasoned name
+
+extern unsigned char string_807[];
+
+void* std_System_error_category_name()
+{
+    return string_807;
+}
+}   // namespace ns_std_System_error_category_name
+
+// @f4 0x140d0cba0
+namespace ns_std_system_category {
+extern char std_Error_objects_int_System_object;
+
+class BGSProcedureRangeExecState
+{
+public:
+    const void* std_system_category() const;
+};
+
+const void* BGSProcedureRangeExecState::std_system_category() const
+{
+    return &std_Error_objects_int_System_object;
+}
+}   // namespace ns_std_system_category
+
+// @f4 0x142a9de00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_AppPCH()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH
+
+// @f4 0x142a9de10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2
+
+// @f4 0x142a9de20
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3
+
+// @f4 0x142a9de30
+namespace ns_init_std_Error_objects_int_Generic_object_AppPCH {
+void atexit_std_Error_objects_int_Generic_object_AppPCH();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
+// Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
+int RegisterExitDestructor_std_Generic_error_category()
+{
+    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_AppPCH);
+}
+}   // namespace ns_init_std_Error_objects_int_Generic_object_AppPCH
+
+// @f4 0x142a9de40
+namespace ns_init_std_Error_objects_int_Iostream_object_AppPCH {
+void atexit_std_Error_objects_int_Iostream_object_AppPCH();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
+// Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
+int RegisterExitDestructor_std_Iostream_error_category()
+{
+    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_AppPCH);
+}
+}   // namespace ns_init_std_Error_objects_int_Iostream_object_AppPCH
+
+// @f4 0x142a9de50
+namespace ns_init_std_Error_objects_int_System_object_AppPCH {
+void atexit_std_Error_objects_int_System_object_AppPCH();
+int atexit_atonexit(void (*fn)());
+
+// src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
+// Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
+int RegisterExitDestructor_std_System_error_category()
+{
+    return atexit_atonexit(atexit_std_Error_objects_int_System_object_AppPCH);
+}
+}   // namespace ns_init_std_Error_objects_int_System_object_AppPCH
+
+// @f4 0x142a9de60
+namespace ns_init_std_num_put_id_AppPCH {
+// Calls the function pointer at imp_0id_locale_std_QEAA_K_Z with the global object at std_num_put_id and a zero
+// second argument, then returns its result.
+// src: reasoned name
+
+extern "C" char std_num_put_id;
+extern "C" void (*imp_0id_locale_std_QEAA_K_Z)(void*, int);
+
+void init_std_num_put_id_AppPCH()
+{
+    imp_0id_locale_std_QEAA_K_Z(&std_num_put_id, 0);
+}
+}   // namespace ns_init_std_num_put_id_AppPCH
+
+// @f4 0x142a9de80
+namespace ns_init_DEG_10_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_41200000;
+extern float DEG_10_AppPCH;
+
+void init_DEG_10_AppPCH()
+{
+	DEG_10_AppPCH = real_41200000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_10_AppPCH
+
+// @f4 0x142a9dea0
+namespace ns_init_DEG_120_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_42f00000;
+extern float DEG_120_AppPCH;
+
+void init_DEG_120_AppPCH()
+{
+	DEG_120_AppPCH = real_42f00000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_120_AppPCH
+
+// @f4 0x142a9dec0
+namespace ns_init_DEG_135_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_43070000;
+extern float DEG_135_AppPCH;
+
+void init_DEG_135_AppPCH()
+{
+	DEG_135_AppPCH = real_43070000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_135_AppPCH
+
+// @f4 0x142a9dee0
+namespace ns_init_DEG_150_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_43160000;
+extern float DEG_150_AppPCH;
+
+void init_DEG_150_AppPCH()
+{
+	DEG_150_AppPCH = real_43160000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_150_AppPCH
+
+// @f4 0x142a9df00
+namespace ns_init_DEG_15_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_41700000;
+extern float DEG_15_AppPCH;
+
+void init_DEG_15_AppPCH()
+{
+	DEG_15_AppPCH = real_41700000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_15_AppPCH
+
+// @f4 0x142a9df20
+namespace ns_init_DEG_180_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_43340000;
+extern float DEG_180_AppPCH;
+
+void init_DEG_180_AppPCH()
+{
+	DEG_180_AppPCH = real_43340000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_180_AppPCH
+
+// @f4 0x142a9df40
+namespace ns_init_DEG_1_AppPCH {
+extern float DEG_TO_RAD_AppPCH;
+extern float DEG_1_AppPCH;
+
+void init_DEG_1_AppPCH()
+{
+    DEG_1_AppPCH = DEG_TO_RAD_AppPCH;
+}
+}   // namespace ns_init_DEG_1_AppPCH
+
+// @f4 0x142a9df60
+namespace ns_init_DEG_270_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_43870000;
+extern float DEG_270_AppPCH;
+
+void init_DEG_270_AppPCH()
+{
+	DEG_270_AppPCH = real_43870000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_270_AppPCH
+
+// @f4 0x142a9df80
+namespace ns_init_DEG_30_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_41f00000;
+extern float DEG_30_AppPCH;
+
+void init_DEG_30_AppPCH()
+{
+	DEG_30_AppPCH = real_41f00000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_30_AppPCH
+
+// @f4 0x142a9dfa0
+namespace ns_init_DEG_360_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_43b40000;
+extern float DEG_360_AppPCH;
+
+void init_DEG_360_AppPCH()
+{
+	DEG_360_AppPCH = real_43b40000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_360_AppPCH
+
+// @f4 0x142a9dfc0
+namespace ns_init_DEG_45_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_42340000;
+extern float DEG_45_AppPCH;
+
+void init_DEG_45_AppPCH()
+{
+	DEG_45_AppPCH = real_42340000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_45_AppPCH
+
+// @f4 0x142a9dfe0
+namespace ns_init_DEG_5_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_40a00000;
+extern float DEG_5_AppPCH;
+
+void init_DEG_5_AppPCH()
+{
+	DEG_5_AppPCH = real_40a00000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_5_AppPCH
+
+// @f4 0x142a9e000
+namespace ns_init_DEG_60_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_42700000;
+extern float DEG_60_AppPCH;
+
+void init_DEG_60_AppPCH()
+{
+	DEG_60_AppPCH = real_42700000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_60_AppPCH
+
+// @f4 0x142a9e020
+namespace ns_init_DEG_75_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_42960000;
+extern float DEG_75_AppPCH;
+
+void init_DEG_75_AppPCH()
+{
+	DEG_75_AppPCH = real_42960000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_75_AppPCH
+
+// @f4 0x142a9e040
+namespace ns_init_DEG_90_AppPCH {
+extern float DEG_1_AppPCH;
+extern float real_42b40000;
+extern float DEG_90_AppPCH;
+
+void init_DEG_90_AppPCH()
+{
+	DEG_90_AppPCH = real_42b40000 * DEG_1_AppPCH;
+}
+}   // namespace ns_init_DEG_90_AppPCH
+
+// @f4 0x142bd8be0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH
+
+// @f4 0x142bd8bf0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_2
+
+// @f4 0x142bd8c00
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AppPCH_3
+
+// @f4 0x142bd8c10
+namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_Generic_object;
+
+void atexit_std_Error_objects_int_Generic_object_AppPCH()
+{
+    std_Error_objects_int_Generic_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH
+
+// @f4 0x142bd8c20
+namespace ns_atexit_std_Error_objects_int_Iostream_object_AppPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_Iostream_object;
+
+void atexit_std_Error_objects_int_Iostream_object_AppPCH()
+{
+    std_Error_objects_int_Iostream_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_Iostream_object_AppPCH
+
+// @f4 0x142bd8c30
+namespace ns_atexit_std_Error_objects_int_System_object_AppPCH {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char std_error_category_vftable;
+extern void* std_Error_objects_int_System_object;
+
+void atexit_std_Error_objects_int_System_object_AppPCH()
+{
+    std_Error_objects_int_System_object = &std_error_category_vftable;
+}
+}   // namespace ns_atexit_std_Error_objects_int_System_object_AppPCH

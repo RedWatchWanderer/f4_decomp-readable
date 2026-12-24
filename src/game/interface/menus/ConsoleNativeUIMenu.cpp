@@ -1,0 +1,157 @@
+// Functions of game/interface/menus/ConsoleNativeUIMenu in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+
+// @f4 0x141263320
+namespace ns_ConsoleNativeUIMenu_ctor {
+struct Object;
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x8];
+	void** pVtable10;
+	char pad18[0x40];
+	unsigned int u58;
+	char pad5c[0x84];
+	unsigned char ue0;
+};
+
+extern void* ConsoleNativeUIMenu_vftable[];
+extern void* ConsoleNativeUIMenu_vftable_2[];
+void GameMenuBase_ctor();
+
+Object* ConsoleNativeUIMenu_ctor(Object* apThis)
+{
+	GameMenuBase_ctor();
+	apThis->u58 = apThis->u58 | 1;
+	apThis->ue0 = 0;
+	apThis->pVtable = ConsoleNativeUIMenu_vftable;
+	apThis->pVtable10 = ConsoleNativeUIMenu_vftable_2;
+	return apThis;
+}
+}   // namespace ns_ConsoleNativeUIMenu_ctor
+
+// @f4 0x141263360
+namespace ns_ConsoleNativeUIMenu_ProcessMessage {
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+uint32_t ConsoleNativeUIMenu_ProcessMessage(char* arg0, char* arg1)
+{
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg1 + 0x10));
+    if (value1 == 5) {
+        uint8_t value2 = *reinterpret_cast<uint8_t*>((arg0 + 0xE0));
+        if (value2 == 0) {
+            char* value3 = *reinterpret_cast<char**>(arg1);
+            char* result4 = (*reinterpret_cast<char* (***)(char*)>(arg1))[2](arg1);
+            char* value5 = *reinterpret_cast<char**>((result4 + 0x18));
+            uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
+            if (value6 == 6) {
+                uint32_t value7 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
+                if (value7 == 0x10) {
+                    *reinterpret_cast<uint8_t*>((arg0 + 0xE0)) = 1;
+                    return 2;
+                }
+                return 0;
+            }
+        }
+    }
+    return 0;
+}
+}   // namespace ns_ConsoleNativeUIMenu_ProcessMessage
+
+// @f4 0x1412633b0
+namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor {
+extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
+extern void* BSTSingletonSDMBase_pinstanceS_26;
+
+void* UI_ctor(void* arg);
+void UI_RegisterMenu(void* registry, const char* name, void* callback, void* userData);
+void TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu();
+
+struct Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor { void* pad; };
+
+Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor(Registrar_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor* self, void* userData)
+{
+    void* registry = BSTSingletonSDMBase_pinstanceS_26;
+    if (!registry)
+    {
+        registry = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+        BSTSingletonSDMBase_pinstanceS_26 = registry;
+    }
+    UI_RegisterMenu(registry, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, userData);
+    return self;
+}
+}   // namespace ns_TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_ctor
+
+// @f4 0x141263440
+namespace ns_ConsoleNativeUIMenu_scalar_deleting_dtor {
+// Scaleform memory heap: only its Free slot (vtable +0x60) is used here
+struct ScaleformMemoryHeapVtbl {
+    void* unk00[12];
+    void (*Free)(void* heap, void* memory);
+};
+struct ScaleformMemoryHeap {
+    ScaleformMemoryHeapVtbl* vtbl;
+};
+// Scaleform::Memory::pGlobalHeap
+extern ScaleformMemoryHeap* Scaleform_Memory_pGlobalHeap;
+
+// ConsoleNativeUIMenu: a GameMenuBase (vtable at +0) that is also a BSInputEventUser (vtable at +0x10).  src: RTTI
+struct ConsoleNativeUIMenu {
+    const void* const* vtable;
+    void* unk08;
+    const void* const* inputEventUserVtable;
+};
+
+// vtables of ConsoleNativeUIMenu and of its BSInputEventUser subobject (src: RTTI)
+extern const void* const ConsoleNativeUIMenu_vftable[];
+extern const void* const ConsoleNativeUIMenu_vftable_2[];
+// GameMenuBase destructor
+void GameMenuBase_dtor(ConsoleNativeUIMenu* menu);
+
+// src: RTTI: scalar deleting destructor of ConsoleNativeUIMenu (vtable slot 0)
+ConsoleNativeUIMenu* ConsoleNativeUIMenu_ScalarDeletingDestructor(ConsoleNativeUIMenu* menu, uint32_t flags)
+{
+    menu->vtable = ConsoleNativeUIMenu_vftable;
+    menu->inputEventUserVtable = ConsoleNativeUIMenu_vftable_2;
+    GameMenuBase_dtor(menu);
+    if (flags & 1) {
+        Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, menu);
+    }
+    return menu;
+}
+}   // namespace ns_ConsoleNativeUIMenu_scalar_deleting_dtor
+
+// @f4 0x142ac7760
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ConsoleNativeUIMenu {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_ConsoleNativeUIMenu
+
+// @f4 0x142ac77b0
+namespace ns_init_g_ConsoleNativeUIMenuFactory {
+extern void* BSTSingletonSDMBase_pinstanceS_26;
+extern char BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer;
+void* UI_ctor(const char* registry);
+uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
+void TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu();
+
+uint64_t init_g_ConsoleNativeUIMenuFactory()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_26)
+    {
+        BSTSingletonSDMBase_pinstanceS_26 = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
+    }
+
+    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_26, "ConsoleNativeUIMenu", (void*)&TMenuFactory_ConsoleNativeUIMenu_g_pConsoleNativeUIMenuNameA_CreateMenu, 0);
+}
+}   // namespace ns_init_g_ConsoleNativeUIMenuFactory

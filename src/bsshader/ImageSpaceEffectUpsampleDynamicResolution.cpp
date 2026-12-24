@@ -1,0 +1,98 @@
+// Functions of bsshader/ImageSpaceEffectUpsampleDynamicResolution in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <math.h>
+#include <xmmintrin.h>
+
+// @f4 0x1428d8da0
+namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor {
+struct Object
+{
+	void** pVtable;
+	unsigned char u8;
+	char pad09[0x9f];
+	unsigned char ua8;
+};
+extern void* ImageSpaceEffectUpsampleDynamicResolution_vftable[];
+void ImageSpaceEffect_ctor(Object* apThis);
+
+Object* ImageSpaceEffectUpsampleDynamicResolution_ctor(Object* apThis)
+{
+	ImageSpaceEffect_ctor(apThis);
+	apThis->pVtable = ImageSpaceEffectUpsampleDynamicResolution_vftable;
+	apThis->ua8 = 0;
+	apThis->u8 = 1;
+	return apThis;
+}
+}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_ctor
+
+// @f4 0x1428d8de0
+namespace ns_ImageSpaceEffectUpsampleDynamicResolution_dtor {
+// An object held in an image space effect's array, deleted through its virtual destructor.  src: reasoned
+class ImageSpaceEffectItem {
+public:
+    virtual ~ImageSpaceEffectItem();
+};
+
+// NiTArray<ImageSpaceEffectItem*> (Gamebryo array: base, max size, size, used size, grow-by).  src: reasoned (layout)
+struct ImageSpaceEffectItemArray {
+    void SetAt(uint16_t index, ImageSpaceEffectItem* element)
+    {
+        if (index >= m_usSize) {
+            m_usSize = index + 1;
+            if (element) ++m_usESize;
+        } else if (element) {
+            if (!m_pBase[index]) ++m_usESize;
+        } else if (m_pBase[index]) {
+            --m_usESize;
+        }
+        m_pBase[index] = element;
+    }
+
+    const void* const* vtable;
+    ImageSpaceEffectItem** m_pBase;
+    uint16_t m_usMaxSize;
+    uint16_t m_usSize;
+    uint16_t m_usESize;
+    uint16_t m_usGrowBy;
+};
+
+// ImageSpaceEffectUpsampleDynamicResolution over its ImageSpaceEffect base.  src: RTTI
+struct ImageSpaceEffectUpsampleDynamicResolution_Object {
+    const void* const* vtable;
+    uint8_t base[0x20];
+    ImageSpaceEffectItemArray items;
+};
+
+// vtable of ImageSpaceEffectUpsampleDynamicResolution (src: RTTI)
+extern const void* const ImageSpaceEffectUpsampleDynamicResolution_vftable[];
+// ImageSpaceEffect destructor
+void ImageSpaceEffect_dtor(void* effect);
+
+// src: RTTI (ImageSpaceEffectUpsampleDynamicResolution vtable): its destructor
+void DestroyImageSpaceEffectUpsampleDynamicResolution(ImageSpaceEffectUpsampleDynamicResolution_Object* effect)
+{
+    effect->vtable = ImageSpaceEffectUpsampleDynamicResolution_vftable;
+    if (ImageSpaceEffectItem* item = effect->items.m_pBase[0]) {
+        delete item;
+        effect->items.SetAt(0, nullptr);
+    }
+    ImageSpaceEffect_dtor(effect);
+}
+}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_dtor
+
+// @f4 0x1428d8fa0
+namespace ns_ImageSpaceEffectUpsampleDynamicResolution_UpdateParams {
+// src: PC_PDB_2019 0x1428d8fa0 (declaration types; members are read and written at byte offsets)
+
+extern float BSGraphics_gRenderTargetManager_fDynamicWidthRatio;
+extern float BSGraphics_gRenderTargetManager_fDynamicHeightRatio;
+extern uint32_t BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth;
+extern uint32_t BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight;
+void ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float(uint8_t*, int32_t, float, float, float, float);
+
+bool ImageSpaceEffectUpsampleDynamicResolution_UpdateParams(uint8_t* self, uint8_t* a1)
+{
+    ImageSpaceShaderParam_SetPixelConstant_int_float_float_float_float((uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x30)), 0, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth), ((float)(int64_t)((uint32_t)(int64_t)((float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio) - 1) / (float)(int64_t)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight));
+    return true;
+}
+}   // namespace ns_ImageSpaceEffectUpsampleDynamicResolution_UpdateParams

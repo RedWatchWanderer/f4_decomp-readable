@@ -1,0 +1,1250 @@
+// Functions of shared/water/BGSAutoWater in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSTArray.h"
+#include <new>
+#include <stdint.h>
+#include <cfloat>
+
+// @f4 0x1407d1020
+namespace ns_lambda_3763db3e_ctor_BGSAutoWater {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* lambda_3763db3e_ctor_BGSAutoWater(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_lambda_3763db3e_ctor_BGSAutoWater
+
+// @f4 0x1407d1040
+namespace ns_lambda_3763db3e_operator_call_BGSAutoWater {
+extern char BSTSmartPointerPrivate_IfHelperDummy;
+typedef char* BoolType;
+
+struct Handle_lambda_3763db3e_operator_call_BGSAutoWater
+{
+    void* ptr;
+    operator BoolType() const { return ptr == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy; }
+};
+
+struct Finder_lambda_3763db3e_operator_call_BGSAutoWater
+{
+    Handle_lambda_3763db3e_operator_call_BGSAutoWater* target;
+    Handle_lambda_3763db3e_operator_call_BGSAutoWater** found;
+};
+
+bool lambda_3763db3e_operator_call_BGSAutoWater(Finder_lambda_3763db3e_operator_call_BGSAutoWater* f, Handle_lambda_3763db3e_operator_call_BGSAutoWater* h)
+{
+    if ((BoolType)*h == (BoolType)*f->target)
+        *f->found = h;
+    return *f->found == 0;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_BGSAutoWater
+
+// @f4 0x1407d1250
+namespace ns_BGSAutoWater_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+    uint8_t pad9[0x17];
+    Object2* m20; // +0x20
+    Object3* m28; // +0x28
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+extern void* BSTSingletonSDMBase_pinstanceS_33;
+void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(void*);
+
+void BGSAutoWater_dtor(Object* apArg1)
+{
+    if (apArg1->m20 != 0)
+    {
+        Object2* value = apArg1->m20;
+        apArg1->m20 = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m8);
+        if (count0 == 0)
+        {
+            value->vf1();
+        }
+    }
+    if (apArg1->m28 != 0)
+    {
+        Object3* value2 = apArg1->m28;
+        apArg1->m28 = 0;
+        if (_InterlockedDecrement((long*)&value2->m8) == 0)
+        {
+            value2->vf1();
+        }
+    }
+    if (apArg1->m28 != 0)
+    {
+        Object3* value3 = apArg1->m28;
+        if (_InterlockedDecrement((long*)&apArg1->m28->m8) == 0)
+        {
+            value3->vf1();
+        }
+    }
+    if (apArg1->m20 != 0)
+    {
+        Object2* value4 = apArg1->m20;
+        if (_InterlockedDecrement((long*)&apArg1->m20->m8) == 0)
+        {
+            value4->vf1();
+        }
+    }
+    BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor(&apArg1->m8);
+    BSTSingletonSDMBase_pinstanceS_33 = 0;
+}
+}   // namespace ns_BGSAutoWater_dtor
+
+// @f4 0x1407d1400
+namespace ns_BGSAutoWater_CreateQuad {
+struct MeshPoint {
+    float x, y, z;
+    void set(float px, float py, float pz) {
+        x = px;
+        y = py;
+        z = pz;
+    }
+};
+struct MeshUV {
+    float u, v;
+    MeshUV() {}
+    MeshUV(float u, float v) : u(u), v(v) {}
+};
+struct MeshColor {
+    float r, g, b, a;
+    MeshColor() : r(0), g(0), b(0), a(0) {}
+    MeshColor(float r, float g, float b, float a) : r(r), g(g), b(b), a(a) {}
+};
+struct WaterMesh;
+extern WaterMesh *BSGraphics_Utility_CreateTriShape(unsigned triangleCount, const unsigned short *indices, unsigned vertexCount,
+                                const MeshPoint *positions, const MeshUV *uvs, const MeshUV *secondaryUVs,
+                                const MeshPoint *normals, const MeshPoint *tangents,
+                                const MeshPoint *bitangents, const MeshColor *colors, const void *weights,
+                                const void *boneIndices, const void *extraData, const void *customData,
+                                const void *skinData, bool dynamic);
+extern MeshPoint waterNormal;
+extern unsigned S22_BGSAutoWater;
+extern __declspec(thread) unsigned etMemContextS_2;
+struct MeshMemoryScope {
+    unsigned previous;
+    explicit MeshMemoryScope(unsigned mode) : previous(etMemContextS_2) { etMemContextS_2 = mode; }
+    void restore() const { etMemContextS_2 = previous; }
+};
+// src: reasoned from the water mesh fallback in the caller
+WaterMesh *CreateWaterQuad(float width, float height, unsigned repeats, bool useNormals, bool useColors) {
+    MeshMemoryScope scope(0x22);
+    MeshPoint positions[4];
+    positions[0].set(width * 0.5f, height * 0.5f, 0);
+    positions[1].set(width * -0.5f, height * 0.5f, 0);
+    positions[2].set(width * -0.5f, height * -0.5f, 0);
+    positions[3].set(width * 0.5f, height * -0.5f, 0);
+    unsigned short indices[6] = {0, 1, 2, 0, 2, 3};
+    if (!(S22_BGSAutoWater & 1)) {
+        S22_BGSAutoWater |= 1;
+        waterNormal.set(0, 0, 1);
+    }
+    MeshPoint normals[4];
+    if (useNormals) {
+        for (unsigned i = 0; i < 4; ++i)
+            normals[i] = waterNormal;
+    }
+    MeshColor colors[4];
+    if (useColors) {
+        for (unsigned i = 0; i < 4; ++i)
+            colors[i] = MeshColor(1, 1, 1, 1);
+    }
+    float scale = static_cast<float>(repeats);
+    MeshUV uvs[4];
+    uvs[0] = MeshUV(scale, 0);
+    uvs[1] = MeshUV(0, 0);
+    uvs[2] = MeshUV(0, scale);
+    uvs[3] = MeshUV(scale, scale);
+    WaterMesh *mesh = BSGraphics_Utility_CreateTriShape(2, indices, 4, positions, uvs, 0, useNormals ? normals : 0, 0, 0,
+                                    useColors ? colors : 0, 0, 0, 0, 0, 0, false);
+    scope.restore();
+    return mesh;
+}
+}   // namespace ns_BGSAutoWater_CreateQuad
+
+// @f4 0x1407d16f0
+namespace ns_BGSAutoWater_CloneWaterRipples {
+struct Part;
+int NiObject_Clone_void(Part* part);
+
+// An object with an optional part at +0x28.  src: reasoned name
+struct Owner {
+    char unknown000[0x28];
+    Part* part;
+
+    int BGSAutoWater_CloneWaterRipples();
+};
+
+// Hands the part on when there is one.
+int Owner::BGSAutoWater_CloneWaterRipples()
+{
+    if (part)
+        return NiObject_Clone_void(part);
+    return 0;
+}
+}   // namespace ns_BGSAutoWater_CloneWaterRipples
+
+// @f4 0x1407d1de0
+namespace ns_lambda_4f536c80_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_4f536c80_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_4f536c80_operator_call
+
+// @f4 0x1407d1e60
+namespace ns_lambda_6cce5e85_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_6cce5e85_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_6cce5e85_operator_call
+
+// @f4 0x1407d1ef0
+namespace ns_lambda_be002b9e_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_be002b9e_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_be002b9e_operator_call
+
+// @f4 0x1407d1f40
+namespace ns_lambda_be002b9e_helper_func_cdecl {
+struct RefTarget {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* owner, RefTarget* target);
+
+bool lambda_be002b9e_helper_func_cdecl(RefTarget** targetRef)
+{
+    char* owner = BSTSingletonSDMBase_pinstanceS;
+    RefTarget* target = *targetRef;
+    uint32_t kind = target->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(owner + 0x100, target);
+        target->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_be002b9e_helper_func_cdecl
+
+// @f4 0x1407d1fc0
+namespace ns_lambda_dc76ac0c_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_dc76ac0c_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_dc76ac0c_operator_call
+
+// @f4 0x1407d1fe0
+namespace ns_lambda_dc76ac0c_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_dc76ac0c_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_dc76ac0c_helper_func_cdecl
+
+// @f4 0x1407d2050
+namespace ns_BSTArray_Add_BSMultiBoundAABB {
+struct RefCounted {
+    void* field_00;
+    unsigned int refCount;
+};
+
+struct RefPointer {
+    RefPointer(RefCounted* source) : object(source)
+    {
+        if (object) {
+            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+        }
+    }
+    RefCounted* object;
+};
+
+struct RefArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends a reference-counted pointer to an array, taking a reference, and returns its index.
+unsigned int BSTArray_Add_BSMultiBoundAABB(RefArray* array, RefCounted* item)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&array->allocator);
+    unsigned int index = array->base.AddUninitialized(functor, array->allocator.capacity, 8);
+    if (index != 0xFFFFFFFF) {
+        new (&static_cast<RefPointer*>(array->allocator.data)[index]) RefPointer(item);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_BSMultiBoundAABB
+
+// @f4 0x1407d20f0
+namespace ns_ReverseRemoveAt_SubBound_BSTArrayHeapAllocator {
+// A 0x10-byte container element.  src: reasoned name
+struct Element
+{
+    uint8_t m_auData[0x10];
+};
+
+// The cursor/source container.  src: reasoned name
+struct Cursor
+{
+    Element* m_pAt0;      // 0x00
+};
+
+// The array container.  src: reasoned name
+struct ElementArray
+{
+    Element* m_pAt0;      // 0x00
+    uint8_t m_auUnk008[8];// 0x08
+    uint32_t m_uiAt10;    // 0x10
+};
+
+// Moves the cursor to the erased element.  src: reasoned name
+extern "C" void BSTArray_SubBound_BSTArrayHeapAllocator_RemoveAt(ElementArray* pArray, Cursor* pCursor, Element** ppElement);
+
+// Removes one element and fixes the cursor.  src: reasoned name
+Cursor* ReverseRemoveAt_SubBound_BSTArrayHeapAllocator(Cursor* pCursor, ElementArray* pArray, Element** ppElement)
+{
+    Element* pElement = *ppElement;
+    BSTArray_SubBound_BSTArrayHeapAllocator_RemoveAt(pArray, pCursor, &pElement);
+
+    Element* pLast;
+    if (pArray->m_uiAt10 == 0)
+        pLast = NULL;
+    else
+        pLast = pArray->m_pAt0 - 1;
+
+    if (pCursor->m_pAt0 != pLast)
+        pCursor->m_pAt0 = pCursor->m_pAt0 - 1;
+
+    return pCursor;
+}
+}   // namespace ns_ReverseRemoveAt_SubBound_BSTArrayHeapAllocator
+
+// @f4 0x1407d2160
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_ctor {
+void BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(void*, int, int);
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+
+void* BSTArray_SubBound_BSTArrayHeapAllocator_ctor(void* apArg1, int apArg2, int apArg3)
+{
+    BSTArrayHeapAllocator_ctor(apArg1);
+    BSTArrayBase_ctor((uint8_t*)apArg1 + 0x10);
+    BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(apArg1, apArg2, apArg3);
+    return apArg1;
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_ctor
+
+// @f4 0x1407d21b0
+namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_ctor
+
+// @f4 0x1407d2260
+namespace ns_BoundBuilder_ctor {
+uint64_t BSTArrayHeapAllocator_ctor();
+uint64_t BSTArrayBase_ctor(uint64_t);
+uint64_t BSTArrayBase_InitialReserve(uint64_t, uint64_t, uint32_t, uint32_t);
+
+extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+
+uint64_t BoundBuilder_ctor(uint64_t arg1)
+{
+    struct LocalHelperState1 {
+        uint64_t value1;
+        uint64_t value2;
+    };
+    LocalHelperState1 localState1;
+    BSTArrayHeapAllocator_ctor();
+    BSTArrayBase_ctor(arg1 + 0x10);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0;
+    localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
+    localState1.value2 = arg1;
+    BSTArrayBase_InitialReserve(arg1 + 0x10, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(16) - 0x8), 16);
+    return arg1;
+}
+}   // namespace ns_BoundBuilder_ctor
+
+// @f4 0x1407d2320
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_dtor {
+struct Anonymous_namespace_SubBound;  // `anonymous_namespace'::SubBound
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<`anonymous_namespace'::SubBound, BSTArrayHeapAllocator>
+struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_SubBound_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void Anonymous_namespace_SubBoundArray::BSTArray_SubBound_BSTArrayHeapAllocator_dtor()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_dtor
+
+// @f4 0x1407d2360
+namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor {
+struct RefBase {
+    virtual void Delete0();
+    virtual void Destroy();
+    volatile long refCount;
+
+    void DecRefCount() {
+        long count = _InterlockedDecrement(&refCount);
+        if (count == 0) {
+            Destroy();
+        }
+    }
+};
+
+struct Elem { RefBase* obj; };
+
+struct ScrapArr {
+    Elem* data;
+    uint64_t cap;
+    uint32_t size;
+
+    void BSTArrayHeapAllocator_Deallocate();
+    void BSTArrayHeapAllocator_dtor();
+    void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor();
+};
+
+void BSTArrayBase_dtor(uint32_t* pSize);
+
+// src: reasoned name (clear refcounted scrap array and release allocator)
+void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor() {
+    Elem* p = data;
+    if (p) {
+        if (size) {
+            size_t i = size;
+            do {
+                if (p->obj) {
+                    p->obj->DecRefCount();
+                }
+                ++p;
+                --i;
+            } while (i);
+        }
+        BSTArrayHeapAllocator_Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(&size);
+    BSTArrayHeapAllocator_dtor();
+}
+}   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_dtor
+
+// @f4 0x1407d2440
+namespace ns_BoundBuilder_dtor {
+struct Arr : BSTArrayHeapAllocator { BSTArrayBase base; };
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(Arr* self);
+// Frees the array's block, zeroes its size, and runs the base destructors.
+void BoundBuilder_dtor(Arr* self)
+{
+    if (self->data) {
+        self->Deallocate();
+        self->base.size = 0;
+    }
+    BSTArrayBase_dtor(&self->base);
+    BSTArrayHeapAllocator_dtor(self);
+}
+}   // namespace ns_BoundBuilder_dtor
+
+// @f4 0x1407d2500
+namespace ns_NiPointer_BSMultiBoundAABB_scalar_deleting_dtor {
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+}
+
+void* NiPointer_BSMultiBoundAABB_scalar_deleting_dtor(void** self, uint32_t flags) {
+    void** ref = static_cast<void**>(self[0]);
+    if (ref != nullptr && _InterlockedDecrement(reinterpret_cast<long*>(reinterpret_cast<uint8_t*>(ref) + 8)) == 0) {
+        typedef void (*ReleaseFn)(void*);
+        reinterpret_cast<ReleaseFn*>(ref[0])[1](ref);
+    }
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace ns_NiPointer_BSMultiBoundAABB_scalar_deleting_dtor
+
+// @f4 0x1407d2580
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add {
+struct Item16 {
+    uint32_t a;
+    uint32_t b;
+    uint32_t c;
+    uint32_t d;
+};
+
+struct Item16Array : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+uint32_t BSTArray_SubBound_BSTArrayHeapAllocator_Add(Item16Array* array, const Item16* item)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(array);
+    uint32_t index = array->AddUninitialized(functor, array->capacity, sizeof(Item16));
+    Item16* slot = &static_cast<Item16*>(array->data)[index];
+    if (slot)
+        *slot = *item;
+    return index;
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Add
+
+// @f4 0x1407d25f0
+namespace ns_BoundBuilder_AddPoint {
+// An area rectangle (16 bytes).
+struct AreaRect {
+    float minX;   // 00
+    float minY;   // 04
+    float maxX;   // 08
+    float maxY;   // 0C
+
+    AreaRect(float x0, float y0, float x1, float y1) : minX(x0), minY(y0), maxX(x1), maxY(y1) {}
+};
+
+// A list of area rectangles.
+struct AreaRectList {
+    BSTArrayHeapAllocator allocator;   // 00
+    BSTArrayBase base;                 // 10
+};
+
+extern float fInclusiveSpanC;  // the margin around a point
+
+void BoundBuilder_Coalesce(AreaRectList* list, AreaRect** grown);  // merges the rectangles overlapping a grown one
+
+// src: reasoned name (adds a point to a set of areas; the real name is not known yet).
+// When a rectangle contains the point, grows it to keep the margin around the point and, if it grew and there are
+// others, merges the ones it now overlaps. Otherwise adds a new rectangle of the margin around the point.
+void BoundBuilder_AddPoint(AreaRectList* list, const float* point)
+{
+    AreaRect* rect = !list->base.size ? NULL : static_cast<AreaRect*>(list->allocator.data);
+    for (; rect != (!list->base.size ? NULL : static_cast<AreaRect*>(list->allocator.data) + list->base.size); ++rect) {
+        if (point[0] > rect->maxX || !(point[0] >= rect->minX) || point[1] > rect->maxY || !(point[1] >= rect->minY)) {
+            continue;
+        }
+        const float margin = fInclusiveSpanC;
+        const float x = point[0];
+        const float y = point[1];
+        const float maxX = x + margin;
+        const float minX = x - margin;
+        const float maxY = y + margin;
+        const float minY = y - margin;
+        AreaRect* found = rect;
+        bool grown = false;
+        if (maxX > found->maxX) {
+            found->maxX = maxX;
+            grown = true;
+        } else if (!(minX >= found->minX)) {
+            found->minX = minX;
+            grown = true;
+        }
+        if (maxY > found->maxY) {
+            found->maxY = maxY;
+            grown = true;
+        } else if (!(minY >= found->minY)) {
+            found->minY = minY;
+            grown = true;
+        }
+        if (grown && list->base.size > 1) {
+            BoundBuilder_Coalesce(list, &rect);
+        }
+        return;
+    }
+    const AreaRect around(point[0] - fInclusiveSpanC, point[1] - fInclusiveSpanC, point[0] + fInclusiveSpanC,
+                          point[1] + fInclusiveSpanC);
+    const uint32_t index = list->base.AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&list->allocator),
+                                                       list->allocator.capacity, sizeof(AreaRect));
+    new (&static_cast<AreaRect*>(list->allocator.data)[index]) AreaRect(around);
+}
+}   // namespace ns_BoundBuilder_AddPoint
+
+// @f4 0x1407d27e0
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_AddUninitialized {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    uint32_t BSTArray_SubBound_BSTArrayHeapAllocator_AddUninitialized();
+};
+
+// Makes room for one more item; returns its index.
+uint32_t Array::BSTArray_SubBound_BSTArrayHeapAllocator_AddUninitialized()
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    return AddUninitialized(functor, oldCapacity, 16);
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_AddUninitialized
+
+// @f4 0x1407d2820
+namespace ns_BSTArray_AddUninitialized_BGSAutoWater {
+struct NiPointerBSMultiBoundAABB;  // NiPointer<BSMultiBoundAABB>
+
+// BSTArray<NiPointer<BSMultiBoundAABB>, BSTArrayHeapAllocator>
+struct NiPointerBSMultiBoundAABBArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t NiPointerBSMultiBoundAABBArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 8  /* sizeof(NiPointer<BSMultiBoundAABB>) */);
+}
+}   // namespace ns_BSTArray_AddUninitialized_BGSAutoWater
+
+// @f4 0x1407d2860
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Clear {
+struct Anonymous_namespace_SubBound;  // `anonymous_namespace'::SubBound
+
+// BSTArray<`anonymous_namespace'::SubBound, BSTArrayHeapAllocator>
+struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void Anonymous_namespace_SubBoundArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Clear
+
+// @f4 0x1407d2890
+namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear {
+struct RefBase {
+    virtual void Delete0();
+    virtual void Destroy();
+    volatile long refCount;
+
+    void DecRefCount() {
+        long count = _InterlockedDecrement(&refCount);
+        if (count == 0) {
+            Destroy();
+        }
+    }
+};
+
+struct Elem8 {
+    RefBase* obj;
+};
+struct Elem16 {
+    RefBase* obj;
+    uint64_t unk08;
+};
+
+struct ScrapArr {
+    Elem8* data;
+    uint64_t cap;
+    uint32_t size;
+
+    void BSTArrayHeapAllocator_Deallocate();
+    void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(bool freeMem);
+};
+
+// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
+void ScrapArr::BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear(bool freeMem) {
+    Elem8* p = data;
+    if (p) {
+        if (size) {
+            size_t i = size;
+            do {
+                if (p->obj) {
+                    p->obj->DecRefCount();
+                }
+                ++p;
+                --i;
+            } while (i);
+        }
+        if (freeMem) {
+            BSTArrayHeapAllocator_Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Clear
+
+// @f4 0x1407d2910
+namespace ns_BoundBuilder_Coalesce {
+template <class T>
+class BSTArrayConstIterator {
+public:
+    const T* pEntry;
+};
+
+template <class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T> {
+public:
+    T& operator*() const { return *const_cast<T*>(this->pEntry); }
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* Entries() { return static_cast<T*>(this->data); }
+    T* ReverseEnd() { return !size ? 0 : Entries() - 1; }
+    void Remove(uint32_t index)
+    {
+        if (size == 1) {
+            if (this->data)
+                size = 0;
+        } else {
+            MoveItems(this->data, index, index + 1, size - index - 1, sizeof(T));
+            --size;
+        }
+    }
+};
+
+namespace {
+inline float Min(float a, float b) { return !(a >= b) ? a : b; }
+inline float Max(float a, float b) { return a > b ? a : b; }
+
+struct SubBound {
+    float minX, minY, maxX, maxY; // inferred from the overlap test
+    bool Overlaps(const SubBound& other) const
+    {
+        return maxX >= other.minX && !(minX > other.maxX)
+                && maxY >= other.minY && !(minY > other.maxY);
+    }
+
+    void Expand(const SubBound& other)
+    {
+        minX = Min(minX, other.minX);
+        minY = Min(minY, other.minY);
+        maxX = Max(maxX, other.maxX);
+        maxY = Max(maxY, other.maxY);
+    }
+};
+
+class BoundBuilder {
+public:
+    void Coalesce(BSTArrayIterator<SubBound>& arItChanged);
+    BSTArray<SubBound> bounds;
+};
+
+// src: PC_PDB_2019 0x1407d2910
+void BoundBuilder::Coalesce(BSTArrayIterator<SubBound>& arItChanged)
+{
+    SubBound* it = !bounds.size ? 0 : bounds.Entries() + (bounds.size - 1);
+    while (it != bounds.ReverseEnd()) {
+        if (it != &*arItChanged && it->Overlaps(*arItChanged)) {
+            (*arItChanged).Expand(*it);
+            uint32_t index = static_cast<uint32_t>(it - bounds.Entries());
+            bounds.Remove(index);
+            it = !bounds.size ? 0 : bounds.Entries() + index;
+            if (it == bounds.ReverseEnd())
+                continue;
+        }
+        --it;
+    }
+}
+}
+}   // namespace ns_BoundBuilder_Coalesce
+
+// @f4 0x1407d2c30
+namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems {
+struct RefCounted
+{
+	virtual void* Dtor(unsigned int auiFlags);
+	virtual void DeleteThis();
+	long iRefCount;
+};
+
+void BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems(RefCounted*** apThis, unsigned int auiStart, unsigned int auiCount)
+{
+	RefCounted** ppEntry = *apThis + auiStart;
+	for (unsigned int i = 0; i < auiCount; ++i)
+	{
+		RefCounted* pObject = ppEntry[i];
+		if (pObject && !_InterlockedDecrement(&pObject->iRefCount))
+			pObject->DeleteThis();
+	}
+}
+}   // namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_DestructItems
+
+// @f4 0x1407d2c90
+namespace ns_BoundBuilder_GetMultiBounds {
+struct ShapeParameters
+{
+    float centerX;
+    float centerY;
+    float centerZ;
+    float radius;
+};
+
+struct Shape
+{
+    const void* vtable;
+    long referenceCount;
+};
+
+template <class Entry>
+struct Array
+{
+    Entry* entries;
+    uint32_t capacity;
+    uint32_t allocationFlags;
+    uint32_t count;
+
+    Entry* GetIterator(uint32_t index) const
+    {
+        Entry* iterator = 0;
+        if (count)
+        {
+            iterator = entries + index;
+        }
+        return iterator;
+    }
+};
+
+struct AllocatorDispatch;
+extern const AllocatorDispatch BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+extern const AllocatorDispatch BSTArrayBase_IAllocatorFunctor_vftable;
+
+struct ShapeAllocation
+{
+    const AllocatorDispatch* dispatch;
+    Array<Shape*>* array;
+};
+
+Shape* SubBound_CreateMultiBound(const ShapeParameters* parameters, float scale);
+uint32_t BSTArrayBase_AddUninitialized(uint32_t* count, ShapeAllocation* allocator, uint32_t capacity, uint32_t entrySize);
+
+void BoundBuilder_GetMultiBounds(const Array<ShapeParameters>* source, Array<Shape*>* shapes, float scale)
+{
+    const ShapeParameters* current = source->GetIterator(0);
+    const ShapeParameters* end = source->GetIterator(source->count);
+    for (; current != end; ++current)
+    {
+        Shape* shape = SubBound_CreateMultiBound(current, scale);
+        const uint32_t capacity = shapes->capacity;
+        ShapeAllocation allocator = {&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, shapes};
+        const uint32_t index = BSTArrayBase_AddUninitialized(&shapes->count, &allocator, capacity, sizeof(Shape*));
+        allocator.dispatch = &BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != uint32_t(-1))
+        {
+            Shape** slot = shapes->entries + index;
+            if (slot)
+            {
+                *slot = shape;
+                if (shape)
+                {
+                    _InterlockedIncrement(&shape->referenceCount);
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_BoundBuilder_GetMultiBounds
+
+// @f4 0x1407d2d70
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_InitialReserve {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    void BSTArray_SubBound_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+};
+
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
+
+// Reserves room for the count, growing through the allocator.
+void Array::BSTArray_SubBound_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
+    BSTArrayBase_InitialReserve(&base, functor, count, 16);
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_InitialReserve
+
+// @f4 0x1407d2db0
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup {
+// src: PC_PDB_2019 0x1407d2db0
+
+namespace {
+
+class SubBound {
+public:
+    float fMinX;
+    float fMinY;
+    float fMaxX;
+    float fMaxY;
+};
+
+}  // namespace
+
+class SubBoundArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+extern "C" bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor* allocator,
+                              uint32_t count, uint32_t itemSize);
+
+bool BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(SubBoundArray* pArray, uint32_t aiReserveSize, uint32_t aiInitialSize)
+{
+    pArray->size = 0;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(static_cast<BSTArrayHeapAllocator*>(pArray));
+    uint32_t uiCapacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
+    bool bReserved = BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(pArray), &allocator, uiCapacity, sizeof(SubBound));
+    if (bReserved)
+    {
+        if (aiInitialSize)
+        {
+            SubBound* pSubBound = static_cast<SubBound*>(pArray->data);
+            size_t uiCount = aiInitialSize;
+            do
+            {
+                if (pSubBound)
+                {
+                    pSubBound->fMinX = FLT_MAX;
+                    pSubBound->fMinY = FLT_MAX;
+                    pSubBound->fMaxX = FLT_MIN;
+                    pSubBound->fMaxY = FLT_MAX;
+                }
+                ++pSubBound;
+            } while (--uiCount);
+            pArray->size = aiInitialSize;
+        }
+    }
+    return bReserved;
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup
+
+// @f4 0x1407d2ed0
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_MoveItems {
+struct Anonymous_namespace_SubBound;  // `anonymous_namespace'::SubBound
+
+// BSTArray<`anonymous_namespace'::SubBound, BSTArrayHeapAllocator>
+struct Anonymous_namespace_SubBoundArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void Anonymous_namespace_SubBoundArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(`anonymous_namespace'::SubBound) */);
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_MoveItems
+
+// @f4 0x1407d2f70
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Remove {
+void BSTArray_SubBound_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+
+    if (count == array->elements.size) {
+        if (array->allocator.data)
+            array->elements.size = 0;
+    } else {
+        array->elements.MoveItems(array->allocator.data, first, first + count,
+                                  array->elements.size - first - count, 16);
+        array->elements.size -= count;
+    }
+}
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_Remove
+
+// @f4 0x1407d2fd0
+namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_RemoveAt {
+// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+
+// An element of the array; its fields are not identified yet.  src: PC_PDB_2019 (class name)
+struct FACTION_RANK
+{
+    uint64_t unk00;
+    uint64_t unk08;
+};
+
+// Points at one element of a BSTArray.  src: PC_PDB_2019 (class name)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* item) : ptr(item) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    ~BSTArrayIterator() {}
+
+    T* ptr;
+};
+
+// The engine's dynamic array.  src: PC_PDB_2019 (class name)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    // Destroys count elements from index and closes the gap.
+    void Remove(uint32_t index, uint32_t count)
+    {
+        T* items = static_cast<T*>(this->data);
+        if (count == size) {
+            if (items) {
+                for (uint32_t i = 0; i < size; ++i) {
+                    items[i].~T();
+                }
+                size = 0;
+            }
+        } else {
+            for (uint32_t i = 0; i < count; ++i) {
+                items[index + i].~T();
+            }
+            MoveItems(items, index, index + count, size - index - count, sizeof(T));
+            size -= count;
+        }
+    }
+
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+
+    BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
+};
+
+// Removes the element the iterator points at; returns an iterator to the element now at that index.
+// src: PC_PDB_2019 0x1407d2fd0
+template <class T, class Allocator>
+BSTArrayIterator<T> BSTArray<T, Allocator>::RemoveAt(BSTArrayIterator<T> it)
+{
+    uint32_t index = IndexOf(it);
+    Remove(index, 1);
+    return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->data) + index);
+}
+
+template BSTArrayIterator<FACTION_RANK> BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::RemoveAt(BSTArrayIterator<FACTION_RANK>);
+}   // namespace ns_BSTArray_SubBound_BSTArrayHeapAllocator_RemoveAt
+
+// @f4 0x142a67e40
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater
+
+// @f4 0x142a67e50
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2
+
+// @f4 0x142a67e60
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3
+
+// @f4 0x142a67e70
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4
+
+// @f4 0x142a67e80
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater {
+extern unsigned char EmptyIdentifierSC_BGSAutoWater[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSAutoWater, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSAutoWater
+
+// @f4 0x142a67e90
+namespace ns_init_fInclusiveSpanC {
+extern float fVertSpanC;
+extern float fInclusiveSpanC;
+
+// Derives one global setting from another at startup.
+void init_fInclusiveSpanC()
+{
+    fInclusiveSpanC = fVertSpanC * 1.5f;
+}
+}   // namespace ns_init_fInclusiveSpanC
+
+// @f4 0x142a67eb0
+namespace ns_init_fVertSpanC {
+extern float CELL_WIDTH_FLOAT;
+extern float real_3d000000;
+extern float fVertSpanC;
+
+void init_fVertSpanC()
+{
+	fVertSpanC = real_3d000000 * CELL_WIDTH_FLOAT;
+}
+}   // namespace ns_init_fVertSpanC
+
+// @f4 0x142bbf2a0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater
+
+// @f4 0x142bbf2b0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_2
+
+// @f4 0x142bbf2c0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_3
+
+// @f4 0x142bbf2d0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSAutoWater_4

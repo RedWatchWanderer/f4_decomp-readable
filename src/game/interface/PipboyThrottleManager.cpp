@@ -1,0 +1,1002 @@
+// Functions of game/interface/PipboyThrottleManager in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include "BSTEventSink.h"
+#include "BSTEventSource.h"
+#include <type_traits>
+#include <stdint.h>
+
+// @f4 0x140c46a80
+namespace ns_PipboyThrottleManager_ctor {
+extern char BSTScatterTableKernel_deadbeef_201;
+
+void* PipboyThrottleManager_ctor(void* rcx)
+{
+    *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
+    *(uint32_t*)((uint8_t*)rcx + 0x14) = 0;
+    *(void**)((uint8_t*)rcx + 0x18) = (void*)&BSTScatterTableKernel_deadbeef_201;
+    *(uint64_t*)((uint8_t*)rcx + 0x28) = 0;
+    return rcx;
+}
+}   // namespace ns_PipboyThrottleManager_ctor
+
+// @f4 0x140c46ab0
+namespace ns_PipboyThrottleManager_dtor {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_dtor_PipboyThrottleManager(void*);
+
+void PipboyThrottleManager_dtor(Object* apArg1)
+{
+    BSTScatterTableBase_dtor_PipboyThrottleManager(&apArg1->m8);
+}
+}   // namespace ns_PipboyThrottleManager_dtor
+
+// @f4 0x140c46ac0
+namespace ns_PipboyThrottleManager_Register {
+unsigned char BSTScatterTableKernel_SetAt_PipboyThrottleManager(__int64, __int64, int, __int64, __int64, __int64);
+void BSTScatterTableBase_Rehash_PipboyThrottleManager(__int64);
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(__int64, int, int);
+
+void PipboyThrottleManager_Register(__int64 a0, __int64 a1, int a2)
+{
+    __int64 v1003;
+    unsigned int v1004;
+    __int64 v1005;
+    unsigned int v1006;
+    unsigned int v1020;
+    int v_lh3;
+    __int64 v1021;
+    __int64 v1022;
+    __int64 v1023;
+    unsigned int v1024;
+    __int64 v1025;
+    __int64 v1026;
+    unsigned char v1031;
+    __int64 v1040;
+    __int64 v1054;
+    __int64 v1055;
+    __int64 v1056;
+    __int64 v1057;
+    unsigned int v1058;
+    __int64 v1059;
+    unsigned char v1064;
+    char v_lh0;
+    v1003 = (__int64)((__int64)(a0) + (__int64)8);
+    v1004 = (unsigned int)((unsigned int)(a2));
+    v1005 = (__int64)((__int64)&v_lh3);
+    v1006 = (unsigned int)((unsigned int)0);
+    BSCRC32_GenerateCRC_u_int_u_int_u_int((__int64)(v1005), (int)((int)(v1004)), (int)((int)(v1006)));
+    v1020 = (unsigned int)(v_lh3);
+    v1021 = (__int64)(*(__int64*)((char*)(v1003) + 32));
+    v1022 = (__int64)((__int64)&v_lh0);
+    v1023 = (__int64)((__int64)&a2);
+    v1024 = (unsigned int)(v1020);
+    v1025 = (__int64)((__int64)&a1);
+    v1026 = (__int64)(v1003);
+    v1031 = (unsigned char)BSTScatterTableKernel_SetAt_PipboyThrottleManager((__int64)(v1026), (__int64)(v1021), (int)((int)(v1024)), (__int64)(v1023), (__int64)(v1025), (__int64)(v1022));
+    if (v1031 == (unsigned char)0) {
+        do {
+            v1040 = (__int64)(v1003);
+            BSTScatterTableBase_Rehash_PipboyThrottleManager((__int64)(v1040));
+            v1054 = (__int64)(*(__int64*)((char*)(v1003) + 32));
+            v1055 = (__int64)((__int64)&v_lh0);
+            v1056 = (__int64)((__int64)&a1);
+            v1057 = (__int64)((__int64)&a2);
+            v1058 = (unsigned int)(v1020);
+            v1059 = (__int64)(v1003);
+            v1064 = (unsigned char)BSTScatterTableKernel_SetAt_PipboyThrottleManager((__int64)(v1059), (__int64)(v1054), (int)((int)(v1058)), (__int64)(v1057), (__int64)(v1056), (__int64)(v1055));
+        } while (v1064 == (unsigned char)0);
+    }
+    return;
+}
+}   // namespace ns_PipboyThrottleManager_Register
+
+// @f4 0x140c46b60
+namespace ns_PipboyThrottleManager_Unregister {
+// src: PC_PDB_2019 0x140c46b60 (declaration types; members are read and written at byte offsets)
+
+extern uint8_t* imp_memcpy_s;
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint8_t*, uint32_t, uint32_t);
+
+void PipboyThrottleManager_Unregister(uint8_t* self, uint8_t* a1, uint32_t a2)
+{
+    uint32_t h8;
+    uint64_t v0;
+    uint64_t v1;
+    uint64_t v2;
+    uint64_t t0;
+    uint64_t t1;
+    uint64_t t2;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int((uint8_t*)&h8, a2, 0);
+    if ((*(uint64_t*)(self + 0x28) != (uint64_t)0)) {
+        if ((*(uint64_t*)(((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x28) + (((uint64_t)(*(uint32_t*)(self + 0xc) - 1) & (uint64_t)h8) + (((uint64_t)(*(uint32_t*)(self + 0xc) - 1) & (uint64_t)h8) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0)) {
+            v0 = 0;
+            v1 = (*(uint64_t*)(self + 0x28) + ((((uint64_t)(*(uint32_t*)(self + 0xc) - 1) & (uint64_t)h8) + (((uint64_t)(*(uint32_t*)(self + 0xc) - 1) & (uint64_t)h8) * (uint64_t)2)) * (uint64_t)8));
+            do {
+                t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
+                if ((*(uint32_t*)((uint8_t*)(uint8_t*)v1) == a2)) {
+                    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
+                    if ((t1 == *(uint64_t*)(self + 0x18))) {
+                        if ((v0 != (uint64_t)0)) {
+                            *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = *(uint64_t*)(self + 0x18);
+                            v2 = v0;
+                        } else {
+                            v2 = (uint64_t)0;
+                        }
+                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        *(uint32_t*)(self + 0x10) = (*(uint32_t*)(self + 0x10) + 1);
+                        return;
+                    } else {
+                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        ((void (*)(uint64_t, uint32_t, uint64_t, uint32_t))imp_memcpy_s)(v1, 0x18, t1, 0x18);
+                        *(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x10) = (uint64_t)0;
+                        *(uint32_t*)(self + 0x10) = (*(uint32_t*)(self + 0x10) + 1);
+                        return;
+                    }
+                }
+                v0 = v1;
+                v1 = t0;
+            } while ((v1 != *(uint64_t*)(self + 0x18)));
+            t2 = *(uint64_t*)(self + 0x18);
+            return;
+        } else {
+            return;
+        }
+    } else {
+        return;
+    }
+}
+}   // namespace ns_PipboyThrottleManager_Unregister
+
+// @f4 0x140c46c30
+namespace ns_PipboyThrottleManager_Update {
+// addr: 0x140c46c30
+// src: reasoned from PC_PDB_2019 0x140c46c30
+
+struct IPipboyThrottledValue  // src: PDB 1.10.155
+{
+    virtual void Update() = 0;
+};
+
+struct BSTScatterTableEntry  // src: PDB 1.10.155
+{
+    unsigned int Key;                  // 0x00
+    IPipboyThrottledValue* Value;      // 0x08
+    BSTScatterTableEntry* pNext;       // 0x10
+};  // size 0x18
+
+struct BSTHashMap  // src: PDB 1.10.155
+{
+    char pad0[0x0c];                   // 0x00
+    unsigned int uiSize;               // 0x0c
+    char pad1[0x18];                   // 0x10
+    BSTScatterTableEntry* pTable;      // 0x28
+};  // size 0x30
+
+struct PipboyThrottleManager  // src: PC_PDB_2019 0x140c46c30
+{
+    BSTHashMap ValueMap;               // 0x00
+    void Update();
+};
+
+static inline bool IsSlotUnused(const BSTScatterTableEntry* cur, const BSTScatterTableEntry* end)
+{
+    return cur < end && cur->pNext == nullptr;
+}
+
+void PipboyThrottleManager::Update()  // src: PC_PDB_2019 0x140c46c30
+{
+    BSTScatterTableEntry* end = nullptr;
+    BSTScatterTableEntry* current = nullptr;
+    BSTScatterTableEntry* bound = nullptr;
+    if (ValueMap.pTable != nullptr)
+    {
+        bound = &ValueMap.pTable[ValueMap.uiSize];
+        current = ValueMap.pTable;
+        while (IsSlotUnused(current, bound))
+            ++current;
+    }
+    if (ValueMap.pTable != nullptr)
+        end = &ValueMap.pTable[ValueMap.uiSize];
+    while (current != end)
+    {
+        current->Value->Update();
+        do
+            ++current;
+        while (current < bound && current->pNext == nullptr);
+    }
+}
+}   // namespace ns_PipboyThrottleManager_Update
+
+// @f4 0x140c46cc0
+namespace ns_lambda_e0892cdc_operator_call {
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+uint32_t lambda_e0892cdc_operator_call(void* arg0, void* arg1, char* arg2)
+{
+    char* value1 = *reinterpret_cast<char**>(arg2);
+    (*reinterpret_cast<void (***)(char*)>(arg2))[0](arg2);
+    return 1;
+}
+}   // namespace ns_lambda_e0892cdc_operator_call
+
+// @f4 0x140c46ce0
+namespace ns_lambda_e0892cdc_helper_func_cdecl {
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+uint32_t lambda_e0892cdc_helper_func_cdecl(void* arg0, char* arg1)
+{
+    char* value1 = *reinterpret_cast<char**>(arg1);
+    (*reinterpret_cast<void (***)(char*)>(arg1))[0](arg1);
+    return 1;
+}
+}   // namespace ns_lambda_e0892cdc_helper_func_cdecl
+
+// @f4 0x140c46d10
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager {
+struct ScatterTableEntry
+{
+    uint32_t key;
+    uint64_t value;
+    ScatterTableEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t pad00;
+    uint32_t capacity;
+    uint32_t free;
+    uint32_t good;
+    ScatterTableEntry* sentinel;
+};
+
+// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
+bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key, uint64_t** value)
+{
+    bool removed = false;
+    if (entries) {
+        ScatterTableEntry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry->next) {
+            ScatterTableEntry* previous = 0;
+            do {
+                if (entry->key == *key) {
+                    removed = true;
+                    **value = entry->value;
+                    ScatterTableEntry* next = entry->next;
+                    if (next == table->sentinel) {
+                        if (previous)
+                            previous->next = table->sentinel;
+                        entry->next = 0;
+                    } else {
+                        entry->next = 0;
+                        memcpy_s(entry, sizeof(*entry), next, sizeof(*entry));
+                        next->next = 0;
+                    }
+                    ++table->free;
+                } else {
+                    previous = entry;
+                    entry = entry->next;
+                }
+            } while (!removed && entry != table->sentinel);
+        }
+    }
+    return removed;
+}
+}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager
+
+// @f4 0x140c46df0
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e0892cdc {
+struct _140c46df0_Obj {
+    void (**vtbl)(...);
+    void Call0() {
+        reinterpret_cast<void (*)(_140c46df0_Obj*)>(vtbl[0])(this);
+    }
+};
+struct _140c46df0_Entry {
+    uint64_t key;
+    _140c46df0_Obj* val;
+    _140c46df0_Entry* next;
+};
+
+struct _140c46df0_Iter {
+    _140c46df0_Entry* cur;
+    _140c46df0_Entry* end;
+
+    _140c46df0_Iter(_140c46df0_Entry* entries, uint32_t cap) : cur(0), end(0) {
+        if (entries) {
+            cur = entries;
+            end = entries + cap;
+            bool go = true;
+            while (go) {
+                if (cur >= end || cur->next) {
+                    go = false;
+                } else {
+                    ++cur;
+                }
+            }
+        }
+    }
+
+    void Advance() {
+        do {
+            ++cur;
+        } while (cur < end && !cur->next);
+    }
+};
+
+struct _140c46df0_Table {
+    uint32_t pad0;
+    uint32_t cap;
+    uint8_t pad1[0x18];
+    _140c46df0_Entry* entries;
+
+    _140c46df0_Iter Begin() const {
+        return _140c46df0_Iter(entries, cap);
+    }
+
+    _140c46df0_Entry* End() const {
+        return entries ? entries + cap : 0;
+    }
+};
+
+// Iterates occupied hash-table entries and invokes the entry visitor.
+// src: PC_PDB_2019 0x140c46df0
+void _140c46df0_TraverseEntries(_140c46df0_Table* table) {
+    _140c46df0_Iter it = table->Begin();
+    _140c46df0_Entry* end = table->End();
+    while (it.cur != end) {
+        it.cur->val->Call0();
+        it.Advance();
+    }
+}
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e0892cdc
+
+// @f4 0x140c46e80
+namespace ns_BSTScatterTableBase_KillTable_void_u_int_IPipboyThrottledValue_bool {
+struct PoolEntry {
+    char field_00[8];
+    char payload[8];
+    void* handle;
+};
+
+struct PoolOwner {
+    char field_00[4];
+    uint32_t count;
+    uint32_t field_08;
+    uint32_t field_0C;
+    char field_10[0x10];
+    PoolEntry* entries;
+};
+
+struct PoolAllocator;
+
+extern int MemoryManager_Instance_uiinitFence;
+extern PoolAllocator MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
+void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
+
+void BSTScatterTableBase_KillTable_void_u_int_IPipboyThrottledValue_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+{
+    PoolEntry* entry = owner->entries;
+    if (entry != 0) {
+        uint32_t remaining = owner->count;
+        while (remaining != 0) {
+            remaining--;
+            if (entry->handle != 0) {
+                release(entry, entry->payload);
+                entry->handle = 0;
+            }
+            entry++;
+        }
+        if (freeEntries) {
+            PoolEntry* block = owner->entries;
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            owner->count = 0;
+            owner->entries = 0;
+        }
+    } else {
+        owner->count = 0;
+    }
+    owner->field_08 = owner->count;
+    owner->field_0C = owner->count;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_void_u_int_IPipboyThrottledValue_bool
+
+// @f4 0x140c46f40
+namespace ns_BSTScatterTableKernel_SetAt_PipboyThrottleManager {
+struct HashEntry
+{
+    uint32_t key;
+    uintptr_t value;
+    HashEntry* next;
+};
+
+struct HashTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    HashEntry* chainEnd;
+};
+
+extern HashEntry* BSTScatterTableKernel_GetNewEntry_PipboyThrottleManager(HashTable* table, HashEntry* entries);
+extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+
+inline void Fill(HashEntry* entry, HashEntry* next, const uint32_t* key, const uintptr_t* value)
+{
+    entry->key = *key;
+    entry->value = *value;
+    entry->next = next;
+}
+
+inline HashEntry* Find(HashTable* table, HashEntry* start, const uint32_t* key)
+{
+    HashEntry* entry = start;
+    do {
+        if (entry->key == *key) {
+            return entry;
+        }
+        entry = entry->next;
+    } while (entry != table->chainEnd);
+    return 0;
+}
+
+// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
+bool BSTScatterTableKernel_SetAt_PipboyThrottleManager(HashTable* table, HashEntry* entries, uint32_t hash, const uint32_t* key, const uintptr_t* value)
+{
+    bool inserted = false;
+    if (entries) {
+        HashEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            Fill(bucket, table->chainEnd, key, value);
+            --table->freeCount;
+            inserted = true;
+        } else {
+            HashEntry* found = Find(table, bucket, key);
+            if (found) {
+                found->value = *value;
+                inserted = true;
+            } else {
+                HashEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PipboyThrottleManager(table, entries);
+                if (freeEntry) {
+                    uint32_t residentHash;
+                    BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+                    HashEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+                    if (bucket == home) {
+                        Fill(freeEntry, bucket->next, key, value);
+                        bucket->next = freeEntry;
+                    } else {
+                        while (home->next != bucket) {
+                            home = home->next;
+                        }
+                        memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                        home->next = freeEntry;
+                        Fill(bucket, table->chainEnd, key, value);
+                    }
+                    inserted = true;
+                }
+            }
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_PipboyThrottleManager
+
+// @f4 0x140c470b0
+namespace ns_BSTScatterTableBase_SetAtImpl_PipboyThrottleManager {
+struct Key {
+    uint32_t value;
+};
+
+struct Object {
+    char field_00[0x20];
+    void* field_20;
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(Key* key, uint32_t id, uint32_t flag);
+bool BSTScatterTableKernel_SetAt_PipboyThrottleManager(Object* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
+void BSTScatterTableBase_Rehash_PipboyThrottleManager(Object* object);
+
+// Retries an operation until it succeeds.
+void BSTScatterTableBase_SetAtImpl_PipboyThrottleManager(Object* object, uint32_t* id, void* arg, void* extra)
+{
+    Key key;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, *id, 0);
+    uint32_t value = key.value;
+    while (!BSTScatterTableKernel_SetAt_PipboyThrottleManager(object, object->field_20, value, id, arg, extra))
+        BSTScatterTableBase_Rehash_PipboyThrottleManager(object);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_PipboyThrottleManager
+
+// @f4 0x140c472a0
+namespace ns_BSTScatterTableBase_dtor_PipboyThrottleManager {
+struct Entry {
+    void* value;
+    void* owner;
+    void* data;
+};
+
+struct Collection {
+    uint32_t type;
+    uint32_t size;
+    uint32_t capacity;
+    uint32_t flags;
+    void* first;
+    void* second;
+    Entry* entries;
+};
+
+void BSTScatterTableKernel_NoOpFunctor_u_int_IPipboyThrottledValue(Entry* entry, void** owner);
+extern char MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
+
+// Releases every entry that still holds data, frees the entry storage and resets the collection.
+void BSTScatterTableBase_dtor_PipboyThrottleManager(Collection* object)
+{
+    Entry* entry = object->entries;
+    if (entry) {
+        uint32_t count = object->size;
+        while (count-- != 0) {
+            if (entry->data) {
+                BSTScatterTableKernel_NoOpFunctor_u_int_IPipboyThrottledValue(entry, &entry->owner);
+                entry->data = 0;
+            }
+            ++entry;
+        }
+        Entry* memory = object->entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        object->size = 0;
+        object->capacity = 0;
+        object->entries = 0;
+        object->flags = 0;
+        return;
+    }
+    object->size = 0;
+    object->capacity = 0;
+    object->flags = 0;
+}
+}   // namespace ns_BSTScatterTableBase_dtor_PipboyThrottleManager
+
+// @f4 0x140c473f0
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyThrottleManager {
+extern int MemoryManager_Instance_uiinitFence;
+extern uint64_t MemoryManager_Instance_cbuffer;
+
+struct OwnedObject
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* payload;             // 0x10
+};
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
+
+void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyThrottleManager(OwnedObject* object, uint32_t flags)
+{
+    object->payload = 0;
+
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyThrottleManager
+
+// @f4 0x140c47440
+namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyThrottleManager {
+class MemoryManager;
+class ArrayAllocator;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* BSTScatterTableHeapAllocator_Allocate_PipboyThrottleManager(ArrayAllocator*, uint32_t count)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    const size_t elementSize = 24;
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyThrottleManager
+
+// @f4 0x140c474f0
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyThrottleManager {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_PipboyThrottleManager(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PipboyThrottleManager
+
+// @f4 0x140c47570
+namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyThrottleManager {
+// BSTScatterTableEntry<uint, IPipboyThrottledValue*>: one slot of the hash table.
+struct UintIPipboyThrottledValueEntry {
+    uint32_t key;
+    void* value;
+    UintIPipboyThrottledValueEntry* next;
+};
+
+// BSTScatterTableKernel for keys uint and values IPipboyThrottledValue*: the counts of a hash table.
+struct UintIPipboyThrottledValueEntryKernel {
+    uint32_t pad00;
+    uint32_t capacity;   // a power of two
+    uint32_t freeCount;
+    uint32_t freeIndex;  // where the search for a free entry goes on
+
+    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
+    UintIPipboyThrottledValueEntry* GetNewEntry(UintIPipboyThrottledValueEntry* entries);
+};
+
+// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
+UintIPipboyThrottledValueEntry* UintIPipboyThrottledValueEntryKernel::GetNewEntry(UintIPipboyThrottledValueEntry* entries)
+{
+    UintIPipboyThrottledValueEntry* entry = nullptr;
+    if (freeCount) {
+        uint32_t mask = capacity - 1;
+        do {
+            freeIndex = (freeIndex - 1) & mask;
+            if (!entries[freeIndex].next) {
+                entry = &entries[freeIndex];
+            }
+        } while (!entry);
+        --freeCount;
+    }
+    return entry;
+}
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyThrottleManager
+
+// @f4 0x140c47640
+namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IPipboyThrottledValue {
+// Does nothing (an empty override or callback).
+void BSTScatterTableKernel_NoOpFunctor_u_int_IPipboyThrottledValue()
+{
+}
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_u_int_IPipboyThrottledValue
+
+// @f4 0x140c47650
+namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey {
+// Returns the object itself so callers can use the instance as the result.
+void *BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey(void *object)
+{
+    return object;
+}
+}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int_IPipboyThrottledValue_QKey
+
+// @f4 0x140c47660
+namespace ns_BSTScatterTableEntry_QKey_PipboyThrottleManager {
+// Returns its argument unchanged.
+void *BSTScatterTableEntry_QKey_PipboyThrottleManager(void *value)
+{
+    return value;
+}
+}   // namespace ns_BSTScatterTableEntry_QKey_PipboyThrottleManager
+
+// @f4 0x140c47670
+namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyThrottleManager {
+extern char BSTScatterTableKernel_deadbeef_201;
+
+class BGSProcedureRangeExecState
+{
+public:
+    const void* BSTScatterTableKernel_QTerminatorAddr_PipboyThrottleManager() const;
+};
+
+const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_PipboyThrottleManager() const
+{
+    return &BSTScatterTableKernel_deadbeef_201;
+}
+}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_PipboyThrottleManager
+
+// @f4 0x140c47680
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyThrottleManager {
+struct UnkObject {
+    uint64_t unk00;
+    uint8_t unk08;
+};
+
+void* BSTScatterTableDefaultKVStorage_QValue_PipboyThrottleManager(UnkObject* self) {
+    return &self->unk08;
+}
+}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_PipboyThrottleManager
+
+// @f4 0x140c47690
+namespace ns_BSTScatterTableEntry_QValue_PipboyThrottleManager {
+struct UnkObject {
+    uint64_t unk00;
+    uint8_t unk08;
+};
+
+void* BSTScatterTableEntry_QValue_PipboyThrottleManager(UnkObject* self) {
+    return &self->unk08;
+}
+}   // namespace ns_BSTScatterTableEntry_QValue_PipboyThrottleManager
+
+// @f4 0x140c476a0
+namespace ns_BSTScatterTableBase_Rehash_PipboyThrottleManager {
+// Hash table grow: doubles the slot count (8 when empty), makes a new slot
+// array, marks every slot empty, then re-inserts each used old slot and frees
+// the old array.
+
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
+void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+
+struct Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager
+{
+    unsigned int key;
+    unsigned int pad04;
+    void* value;
+    Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager* next;
+};
+
+struct Table_BSTScatterTableBase_Rehash_PipboyThrottleManager
+{
+    unsigned int pad00;
+    unsigned int capacity;
+    unsigned int freeCount;
+    unsigned int freeIndex;
+    void* pad10;
+    void* sentinel;
+    Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager* entries;
+};
+
+void BSTScatterTableKernel_SetAt_PipboyThrottleManager_2(Table_BSTScatterTableBase_Rehash_PipboyThrottleManager* table, Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager* entries, unsigned int hash, Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager* source);
+
+void BSTScatterTableBase_Rehash_PipboyThrottleManager(Table_BSTScatterTableBase_Rehash_PipboyThrottleManager* table)
+{
+    unsigned int oldCapacity = table->capacity;
+    Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager* oldEntries = table->entries;
+    unsigned int newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager* entries = (Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)newCapacity * sizeof(Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager), 0, false);
+    table->capacity = newCapacity;
+    table->freeCount = newCapacity;
+    table->entries = entries;
+    table->freeIndex = newCapacity;
+
+    if (entries)
+    {
+        for (unsigned int n = newCapacity; n; --n)
+        {
+            entries->next = 0;
+            ++entries;
+        }
+    }
+
+    if (oldEntries)
+    {
+        Entry_BSTScatterTableBase_Rehash_PipboyThrottleManager* e = oldEntries;
+        while (oldCapacity)
+        {
+            --oldCapacity;
+            if (e->next)
+            {
+                unsigned int hash;
+                BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, e->key, 0);
+                BSTScatterTableKernel_SetAt_PipboyThrottleManager_2(table, table->entries, hash, e);
+            }
+            ++e;
+        }
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+    }
+}
+}   // namespace ns_BSTScatterTableBase_Rehash_PipboyThrottleManager
+
+// @f4 0x140c477b0
+namespace ns_BSTHashMapBase_RemoveAt_u_int_IPipboyThrottledValue {
+// BSTHashMapBase_RemoveAt_u_int_IPipboyThrottledValue: hashes a 32-bit key and inserts (key, value) into the hash table at +0x08.
+// src: reasoned (shape of a BSTHashMap insert; name unknown)
+
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);
+
+struct Table
+{
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	void*    entries;  // 20
+
+	void BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+};
+
+struct Owner
+{
+	void*           vtbl;   // 00
+	Table table;  // 08
+
+	void BSTHashMapBase_RemoveAt_u_int_IPipboyThrottledValue(const uint32_t& a_key, void* a_value);
+};
+void Owner::BSTHashMapBase_RemoveAt_u_int_IPipboyThrottledValue(const uint32_t& a_key, void* a_value)
+{
+	Table* t = &table;
+	uint32_t hash;
+	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	void* value = a_value;
+	t->BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager(t->entries, hash, a_key, value);
+}
+}   // namespace ns_BSTHashMapBase_RemoveAt_u_int_IPipboyThrottledValue
+
+// @f4 0x140c47810
+namespace ns_BSTScatterTableKernel_RemoveAt_PipboyThrottleManager {
+struct Registry;
+struct RegistryEntry;
+struct RegistryValue;
+
+struct RemovedValue
+{
+    RegistryValue** output;
+};
+
+bool BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager(Registry* registry, RegistryEntry* entries, uint32_t hash,
+                   const uint32_t& key, const RemovedValue& callback);
+
+bool BSTScatterTableKernel_RemoveAt_PipboyThrottleManager(Registry* registry, RegistryEntry* entries, uint32_t hash,
+                   const uint32_t& key, RegistryValue** output)
+{
+    RemovedValue callback = {output};
+    return BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager(registry, entries, hash, key, callback);
+}
+}   // namespace ns_BSTScatterTableKernel_RemoveAt_PipboyThrottleManager
+
+// @f4 0x140c47840
+namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_IPipboyThrottledValue {
+// BSTScatterTableBase_RemoveAtImpl_u_int_IPipboyThrottledValue: hashes a 32-bit key and inserts (key, value) into this hash table.
+// src: reasoned (shape of a BSTHashMap insert; name unknown)
+
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* a_out, uint32_t a_data, uint32_t a_seed);  // hashes a 32-bit key
+
+struct Table
+{
+	uint64_t unk00;
+	uint64_t unk08;
+	uint64_t unk10;
+	uint64_t unk18;
+	void*    entries;  // 20
+
+	void BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager(void* a_entries, uint32_t a_hash, const uint32_t& a_key, void* const& a_value);
+	void BSTScatterTableBase_RemoveAtImpl_u_int_IPipboyThrottledValue(const uint32_t& a_key, void* a_value);
+};
+
+void Table::BSTScatterTableBase_RemoveAtImpl_u_int_IPipboyThrottledValue(const uint32_t& a_key, void* a_value)
+{
+	Table* t = this;
+	uint32_t hash;
+	BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, a_key, 0);
+	void* value = a_value;
+	t->BSTScatterTableKernel_ConditionalRemoveAt_PipboyThrottleManager(t->entries, hash, a_key, value);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_u_int_IPipboyThrottledValue
+
+// @f4 0x140c478b0
+namespace ns_BSTScatterTableKernel_SetAt_PipboyThrottleManager_2 {
+struct ScatterEntry
+{
+    uint32_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PipboyThrottleManager(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_PipboyThrottleManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_PipboyThrottleManager(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_u_int_u_int_u_int(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_PipboyThrottleManager_2
+
+// @f4 0x140c47a00
+namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IPipboyThrottledValue {
+uint32_t BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* out, uint32_t value, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_PipboyThrottleManager(void* table, void* nodes, uint32_t hash, uint32_t* key, void** value, void* slot);
+void BSTScatterTableBase_Rehash_PipboyThrottleManager(void* table);
+
+// Open-addressed class map owned by the pathing factory manager.  src: RTTI
+struct ClassMapTable
+{
+    uint32_t unk00;
+    uint32_t bucketCount;
+    uint32_t freeCount;
+    uint32_t unk0C;
+    void* unk10;
+    void* unk18;
+    void* nodes;
+};
+
+__forceinline void InsertWithGrow(ClassMapTable* table, uint32_t hash, uint32_t* key, void** value)
+{
+    bool slot;
+    while (!BSTScatterTableKernel_SetAt_PipboyThrottleManager(table, table->nodes, hash, key, value, &slot))
+    {
+        BSTScatterTableBase_Rehash_PipboyThrottleManager(table);
+    }
+}
+
+void BSTScatterTableBase_SetAtImpl_u_int_IPipboyThrottledValue(ClassMapTable* table, uint32_t* key, void** value)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, *key, 0);
+    InsertWithGrow(table, hash, key, value);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_u_int_IPipboyThrottledValue

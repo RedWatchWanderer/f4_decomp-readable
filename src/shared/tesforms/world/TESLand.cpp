@@ -1,0 +1,4294 @@
+// Functions of shared/tesforms/world/TESLand in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include <intrin.h>
+#include <stddef.h>
+#include <float.h>
+#include "BSTArray.h"
+#include <new>
+#include <emmintrin.h>
+#include "NiPoint3.h"
+#include "BSSimpleList.h"
+#include "Setting.h"
+#include <cstdint>
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include "BSSpinLock.h"
+
+// @f4 0x14039c3b0
+namespace ns_lambda_3917b636_operator_call_TESLand {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3917b636_operator_call_TESLand(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_TESLand
+
+// @f4 0x14039c400
+namespace ns_lambda_4b841932_operator_call_TESLand {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+
+bool lambda_4b841932_operator_call_TESLand(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_TESLand
+
+// @f4 0x14039c450
+namespace ns_TESObjectLAND_ctor {
+// src: PC_PDB_2019 0x14039c450
+// Shared/Forms/TESObjectLAND.cpp
+
+class TESFile;
+class TESObjectCELL;
+class QueuedFile;
+
+template <class T>
+class NiPointer_14039c450
+{
+public:
+    NiPointer_14039c450() : m_pObject(0) {}
+
+    T* m_pObject;
+};
+
+// TESForm, only what this constructor touches.  src: modding community (layout)
+class TESForm
+{
+public:
+    TESForm() throw();
+    virtual ~TESForm();
+
+    TESFile** pSourceFiles;
+    unsigned int uiFormFlags;
+    unsigned int uiFormID;
+    unsigned short usInGameFormFlags;
+    unsigned char cFormType;
+};
+
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();
+};
+
+// The land record's flags (4 bytes, cleared here).
+struct OBJ_LAND
+{
+    unsigned int uiFlags;
+};
+
+extern bool TESObjectLAND_bStaticsDefined;          // the LoadedLandData pool is initialised
+extern unsigned int TESObjectLAND_iLANDsinuse;  // the number of TESObjectLAND objects built
+
+class TESObjectLAND : public TESForm, public TESChildCell
+{
+public:
+    struct LoadedLandData
+    {
+        static void InitSDM() throw();
+    };
+
+    TESObjectLAND() throw();
+    virtual ~TESObjectLAND();
+
+    OBJ_LAND Data;
+    TESObjectCELL* pParentCell;
+    NiPointer_14039c450<QueuedFile> spQueuedTextures;
+    LoadedLandData* pLoadedData;
+};
+
+TESObjectLAND::TESObjectLAND() throw()
+{
+    if (!TESObjectLAND_bStaticsDefined)
+    {
+        LoadedLandData::InitSDM();
+        TESObjectLAND_bStaticsDefined = true;
+    }
+    Data = OBJ_LAND();
+    pParentCell = 0;
+    pLoadedData = 0;
+    unsigned char& type = cFormType;
+    type = 0x4b;  // FORM_TYPE LAND
+    ++TESObjectLAND_iLANDsinuse;
+}
+}   // namespace ns_TESObjectLAND_ctor
+
+// @f4 0x14039c4c0
+namespace ns_TESObjectLAND_dtor {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x18];
+    void* m20; // +0x20
+    uint8_t pad28[0x10];
+    Object2* m38; // +0x38
+};
+
+struct Object2
+{
+    virtual void vf0(int);
+    uint8_t pad8[0x28];
+    int m30; // +0x30
+};
+
+
+extern __declspec(thread) int etMemContextS_2;
+extern int TESObjectLAND_iLANDsinuse;
+extern unsigned char TESChildCell_vftable[];
+extern unsigned char TESObjectLAND_vftable[];
+extern unsigned char TESObjectLAND_vftable_2[];
+void TESForm_dtor(void*);
+void TESForm_ClearData(void*);
+void TESObjectLAND_UnLoadVertices(void*);
+
+void TESObjectLAND_dtor(Object* apArg1)
+{
+    apArg1->m0 = TESObjectLAND_vftable;
+    apArg1->m20 = TESObjectLAND_vftable_2;
+    int value = etMemContextS_2;
+    etMemContextS_2 = 0x69;
+    TESObjectLAND_UnLoadVertices(apArg1);
+    --TESObjectLAND_iLANDsinuse;
+    TESForm_ClearData(apArg1);
+    TESObjectLAND_UnLoadVertices(apArg1);
+    etMemContextS_2 = value;
+    if (apArg1->m38 != 0)
+    {
+        Object2* value5 = apArg1->m38;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m38->m30);
+        if (count0 == 0)
+        {
+            value5->vf0(1);
+        }
+    }
+    apArg1->m20 = TESChildCell_vftable;
+    TESForm_dtor(apArg1);
+}
+}   // namespace ns_TESObjectLAND_dtor
+
+// @f4 0x14039c570
+namespace ns_TESObjectLAND_CreateDuplicateForm {
+// Duplicates the land as any form does (never with an editor ID) and returns the copy as land.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+template <class Key, class Value> class BSTHashMap;
+
+// src: RTTI (TESForm)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    TESForm* TESForm_CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // TESForm's CreateDuplicateForm (src: CommonLibF4 TESForms.h, slot 0C)
+};
+
+// src: RTTI (TESObjectLAND)
+class TESObjectLAND : public TESForm
+{
+public:
+    TESForm* TESObjectLAND_CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // CreateDuplicateForm
+};
+
+TESForm* TESObjectLAND::TESObjectLAND_CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap)
+{
+    return dynamic_cast<TESObjectLAND*>(TESForm::TESForm_CreateDuplicateForm(false, copyMap));
+}
+}   // namespace ns_TESObjectLAND_CreateDuplicateForm
+
+// @f4 0x14039cf00
+namespace ns_TESObjectLAND_SetFormID {
+// src: PC_PDB_2019 0x14039cf00
+
+class NiAVObject;
+class NiNode;
+class TESObjectCELL;
+
+// The visibility callback the pre-culled object map keeps for a form.
+void UpdateGrassVisibility(void* data, bool visible);
+
+// A fixed-capacity object array of the scene graph: 16-bit capacity and count.
+struct NiObjectArray {
+public:
+    NiAVObject** data;      // 0x00
+    uint16_t capacity;      // 0x08
+    uint16_t size;          // 0x0A
+
+    NiAVObject* GetAt(uint16_t index) const
+    {
+        if (index >= size)
+            return nullptr;
+        return data[index];
+    }
+};
+
+// The scene-graph node a cell's 3D is built on.
+class NiNode {
+public:
+    uint8_t unk00[0x128];
+    NiObjectArray children;  // 0x128
+};
+
+template <class T1, class T2>
+struct BSTTuple {
+    T1 first;
+    T2 second;
+};
+
+namespace BSPreCulledObjects {
+    void UpdateIDto3DMap(uint32_t aiID, NiAVObject* apObject);
+    void AddVisibilityCallBackForID(uint32_t aiID, const BSTTuple<void (*)(void*, bool), void*>& callback);
+}
+
+// The land record's own data block.
+struct OBJ_LAND {
+    uint32_t flags;    // 0x00
+    uint32_t unk04;    // 0x04
+};
+
+class TESForm {
+public:
+    virtual void SetFormID(uint32_t aiID, bool abUpdateFile);
+    bool IsCreated() const;
+
+    uint32_t unk08;    // 0x08
+    uint32_t unk0c;    // 0x0C
+    uint32_t unk10;    // 0x10
+    uint32_t formID;   // 0x14
+    uint32_t unk18;    // 0x18
+    uint32_t unk1c;    // 0x1C
+};
+
+class TESChildCell {
+public:
+    virtual ~TESChildCell();
+};
+
+class TESObjectCELL {
+public:
+    NiNode* Get3D() const;
+
+    uint8_t unk00[0x30];
+};
+
+class TESObjectLAND : public TESForm, public TESChildCell {
+public:
+    virtual void SetFormID(uint32_t aiID, bool abUpdateFile);
+
+    OBJ_LAND Data;               // 0x28
+    TESObjectCELL* pParentCell;  // 0x30
+    void* spQueuedTextures;      // 0x38
+    void* pLoadedData;           // 0x40
+};
+
+void TESObjectLAND::SetFormID(uint32_t aiID, bool abUpdateFile)
+{
+    const bool loading = (Data.flags & 0x400) != 0;
+    if (pLoadedData && !loading && !IsCreated()) {
+        BSPreCulledObjects::UpdateIDto3DMap(formID, nullptr);
+
+        NiNode* pNode = pParentCell->Get3D();
+        NiAVObject* pObject = pNode ? pNode->children.GetAt(2) : nullptr;
+        BSPreCulledObjects::UpdateIDto3DMap(aiID, pObject);
+
+        if (pParentCell) {
+            BSTTuple<void (*)(void*, bool), void*> callback;
+            callback.first = &UpdateGrassVisibility;
+            callback.second = pParentCell;
+            BSPreCulledObjects::AddVisibilityCallBackForID(formID, callback);
+        }
+    }
+    TESForm::SetFormID(aiID, abUpdateFile);
+}
+}   // namespace ns_TESObjectLAND_SetFormID
+
+// @f4 0x14039cfc0
+namespace ns_TESObjectLAND_ClearData {
+void TESForm_ClearData(void*);
+void TESObjectLAND_UnLoadVertices(void*);
+
+void TESObjectLAND_ClearData(void* apArg1)
+{
+    TESForm_ClearData(apArg1);
+    TESObjectLAND_UnLoadVertices(apArg1);
+}
+}   // namespace ns_TESObjectLAND_ClearData
+
+// @f4 0x14039cff0
+namespace ns_TESObjectLAND_SetAltered {
+// Marks the land altered or not as any form does; when altered, its parent cell is marked altered too.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+class TESFile;
+class TESForm;
+class TESObjectREFR;
+class TESBoundObject;
+class TESWaterForm;
+class BGSSaveFormBuffer;
+class BGSLoadFormBuffer;
+class BGSPreviewTransform;
+class BGSSoundTagComponent;
+class BGSSoundDescriptorForm;
+class BGSVoiceType;
+class BSFixedString;
+class TBO_InstanceData;
+class NiAVObject;
+class Actor;
+struct FORM;
+struct FORM_GROUP;
+template <class Key, class Value> class BSTHashMap;
+template <class T> class NiPointer;
+template <class CharT> class BSStringT;
+
+namespace BGSMod
+{
+    namespace Template
+    {
+        class Items;
+    }
+}
+
+// src: CommonLibF4 FormComponents.h
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();                                                  // 00
+    virtual uint32_t GetFormComponentType() const;                                 // 01
+    virtual void InitializeDataComponent();                                        // 02
+    virtual void ClearDataComponent();                                             // 03
+    virtual void InitComponent();                                                  // 04
+    virtual void CopyComponent(BaseFormComponent* copy);                           // 06
+    virtual void CopyComponent(BaseFormComponent* copy, TESForm* owner);           // 05
+};
+
+// src: RTTI (TESForm); slots and members after CommonLibF4 TESForms.h.
+class TESForm : public BaseFormComponent
+{
+public:
+    void TESForm_SetAltered(bool altered);   // TESForm's SetAltered (slot 29)
+
+    virtual void InitializeData();                                                         // 07
+    virtual void ClearData();                                                              // 08
+    virtual bool Load(TESFile* file);                                                      // 09
+    virtual bool LoadPartial(TESFile* file);                                               // 0A
+    virtual bool LoadEdit(TESFile* file);                                                  // 0B
+    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*>* copyMap);   // 0C
+    virtual bool AddChange(uint32_t changeFlags);                                          // 0D
+    virtual void RemoveChange(uint32_t changeFlags);                                       // 0E
+    virtual bool FindInFileFast(TESFile* file);                                            // 0F
+    virtual bool CheckSaveGame(BGSSaveFormBuffer* buffer) const;                           // 10
+    virtual void SaveGame(BGSSaveFormBuffer* buffer);                                      // 11
+    virtual void LoadGame(BGSLoadFormBuffer* buffer);                                      // 12
+    virtual void InitLoadGame(BGSLoadFormBuffer* buffer);                                  // 13
+    virtual void FinishLoadGame(BGSLoadFormBuffer* buffer);                                // 14
+    virtual void Revert(BGSLoadFormBuffer* buffer);                                        // 15
+    virtual void InitItemImpl();                                                           // 16
+    virtual TESFile* GetRevertFile() const;                                                // 17
+    virtual TESFile* GetDescriptionOwnerFile() const;                                      // 18
+    virtual uint8_t GetSavedFormType() const;                                              // 19 (ENUM_FORM_ID)
+    virtual void GetFormDetailedString(char* buffer, uint32_t size) const;                 // 1A
+    virtual bool GetKnown() const;                                                         // 1B
+    virtual bool GetRandomAnim() const;                                                    // 1C
+    virtual bool GetPlayable(const TBO_InstanceData* data) const;                          // 1D
+    virtual bool IsHeadingMarker() const;                                                  // 1E
+    virtual bool IsHeadtrackMarker() const;                                                // 1F
+    virtual bool GetDangerous() const;                                                     // 20
+    virtual bool QHasCurrents() const;                                                     // 21
+    virtual bool GetObstacle() const;                                                      // 22
+    virtual bool QIsLODLandObject() const;                                                 // 23
+    virtual bool GetOnLocalMap() const;                                                    // 24
+    virtual bool GetMustUpdate() const;                                                    // 25
+    virtual void SetOnLocalMap(bool value);                                                // 26
+    virtual bool GetIgnoredBySandbox() const;                                              // 27
+    virtual void SetDelete(bool deleted);                                                  // 28
+    virtual void SetAltered(bool altered);                                                 // 29
+    virtual void SaveObjectBound();                                                        // 2A
+    virtual void LoadObjectBound(TESFile* file);                                           // 2B
+    virtual void SavePreviewTransform(uint32_t chunkID);                                   // 2C (CHUNK_ID)
+    virtual void LoadPreviewTransform(TESFile* file);                                      // 2D
+    virtual bool IsBoundObject() const;                                                    // 2E
+    virtual bool IsObject() const;                                                         // 2F
+    virtual bool IsMagicItem() const;                                                      // 30
+    virtual bool IsWater() const;                                                          // 31
+    virtual TESObjectREFR* IsReference();                                                  // 33
+    virtual const TESObjectREFR* IsReference() const;                                      // 32
+    virtual uint32_t GetRefCount() const;                                                  // 34
+    virtual const char* GetTextForParsedSubTag(const BSFixedString& subTag) const;         // 35
+    virtual void Copy(TESForm* copy);                                                      // 36
+    virtual bool BelongsInGroup(FORM* groupFORM, bool allowParentGroups, bool currentOnly);   // 37
+    virtual void CreateGroupData(FORM* outGroupFORM, FORM_GROUP* parentGroup);             // 38
+    virtual uint32_t GetFormEditorIDLength() const;                                        // 39
+    virtual const char* GetFormEditorID() const;                                           // 3A
+    virtual bool SetFormEditorID(const char* editorID);                                    // 3B
+    virtual bool IsParentForm();                                                           // 3C
+    virtual bool IsParentFormTree();                                                       // 3D
+    virtual bool IsFormTypeChild(uint8_t type);                                            // 3E
+    virtual bool LoopingActivate(TESObjectREFR* itemActivated, TESObjectREFR* actionRef);  // 3F
+    virtual bool Activate(TESObjectREFR* itemActivated, TESObjectREFR* actionRef, TESBoundObject* objectToGet,
+                          int32_t count);                                                  // 40
+    virtual void SetFormID(uint32_t id, bool updateFile);                                  // 41
+    virtual const char* GetObjectTypeName() const;                                         // 42
+    virtual bool QAvailableInGame() const;                                                 // 43
+    virtual BGSMod::Template::Items* GetObjectTemplate();                                  // 44
+    virtual BGSPreviewTransform* GetPreviewTransform();                                    // 45
+    virtual BGSSoundTagComponent* GetSoundTagComponent();                                  // 46
+    virtual uint32_t GetFilledSlots() const;                                               // 47
+    virtual uint32_t GetFilledSlotsImpl() const;                                           // 48
+    virtual float GetDesirability(TBO_InstanceData* instanceData, const TESForm* user) const;   // 49
+
+    void* sourceFiles;          // 08 (TESFileContainer)
+    uint32_t formFlags;         // 10
+    uint32_t formID;            // 14
+    uint16_t inGameFormFlags;   // 18
+    uint8_t formType;           // 1A (ENUM_FORM_ID)
+    unsigned char unknown01B[0x5];
+};
+
+// src: RTTI (TESObjectCELL)
+class TESObjectCELL : public TESForm
+{
+};
+
+// src: RTTI (TESChildCell)
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();
+};
+
+// src: RTTI (TESObjectLAND; TESChildCell at +0x20); parentCell after CommonLibF4 TESForms.h
+class TESObjectLAND : public TESForm, public TESChildCell
+{
+public:
+    void TESObjectLAND_SetAltered(bool altered);   // TESObjectLAND's SetAltered (slot 29)
+
+    unsigned char unknown028[0x8];   // data
+    TESObjectCELL* parentCell;       // 030
+};
+
+void TESObjectLAND::TESObjectLAND_SetAltered(bool altered)
+{
+    TESForm::TESForm_SetAltered(altered);
+    if (altered && parentCell)
+        parentCell->SetAltered(true);
+}
+}   // namespace ns_TESObjectLAND_SetAltered
+
+// @f4 0x14039d030
+namespace ns_TESObjectLAND_BelongsInGroup {
+extern uint32_t formEnumString_2_iFormString;
+
+struct Value {
+    uint32_t tag;
+    uint32_t field04;
+    uint32_t id;
+    uint32_t kind;
+};
+
+struct Handler {
+    void** vtable;
+};
+
+struct Holder {
+    void* field00;
+    void* field08;
+    void* field10;
+    void* field18;
+    void* field20;
+    void* field28;
+    Handler* handler;
+};
+
+bool TESForm_FormIDMatchesWithoutIndex(Handler* handler, uint32_t id);
+
+bool TESObjectLAND_BelongsInGroup(Holder* self, Value* value, bool flag)
+{
+    if (value && value->tag == formEnumString_2_iFormString) {
+        uint32_t kind = value->kind;
+        Handler* handler = self->handler;
+        switch (kind) {
+        case 6:
+            if (!flag)
+                return false;
+        case 8:
+        case 9:
+            if (TESForm_FormIDMatchesWithoutIndex(handler, value->id))
+                return (bool)(value->kind != 8);
+            return false;
+        default:
+            if (!flag)
+                return false;
+            return ((bool (*)(Handler*, Value*, bool))handler->vtable[0x1b8 / 8])(handler, value, flag);
+        }
+    }
+    return false;
+}
+}   // namespace ns_TESObjectLAND_BelongsInGroup
+
+// @f4 0x14039d0a0
+namespace ns_TESObjectLAND_CreateGroupData {
+struct FORM {
+    unsigned form, length, flags, iFormID, iVersionControl;
+    unsigned short sFormVersion, sVCVersion;
+};
+struct FORM_GROUP {
+    FORM GroupData;
+    unsigned __int64 iGroupOffset;
+};
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    void* SourceFiles;
+    unsigned iFormFlags, iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+class TESChildCell {
+public:
+    virtual ~TESChildCell();
+};
+class TESObjectCELL : public TESForm {
+public:
+    unsigned GetGroupSubBlockKey();
+};
+class TESObjectLAND : public TESForm, public TESChildCell {
+public:
+    virtual void CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup);
+    unsigned Data;
+    TESObjectCELL* pParentCell;
+};
+
+extern const unsigned formEnumString_2_iFormString;
+enum GroupType { InteriorSubBlock = 3, ExteriorSubBlock = 5, CellChildren = 6, TemporaryChildren = 9 };
+
+// src: PC_PDB_2019 0x14039d0a0
+void TESObjectLAND::CreateGroupData(FORM* apOutGroupFORM, FORM_GROUP* apParentGroup)
+{
+    if (!apOutGroupFORM)
+        return;
+    apOutGroupFORM->form = 0;
+    if (!apParentGroup)
+        return;
+
+    // Q14: The separate cell and ID reads and the group field store order affect code generation.
+    TESObjectCELL* cell = pParentCell;
+    const unsigned cellID = pParentCell->iFormID;
+    switch (apParentGroup->GroupData.iFormID) {
+    case InteriorSubBlock:
+    case ExteriorSubBlock:
+        if (apParentGroup->GroupData.flags == cell->GetGroupSubBlockKey()) {
+            apOutGroupFORM->form = formEnumString_2_iFormString;
+            apOutGroupFORM->iFormID = CellChildren;
+            apOutGroupFORM->iVersionControl = 0;
+            apOutGroupFORM->flags = cellID;
+            apOutGroupFORM->length = 0;
+        }
+        break;
+    case CellChildren:
+        if (apParentGroup->GroupData.flags == cellID) {
+            apOutGroupFORM->form = formEnumString_2_iFormString;
+            apOutGroupFORM->iFormID = TemporaryChildren;
+            apOutGroupFORM->flags = pParentCell->iFormID;
+            apOutGroupFORM->iVersionControl = 0;
+            apOutGroupFORM->length = 0;
+        }
+        break;
+    }
+}
+}   // namespace ns_TESObjectLAND_CreateGroupData
+
+// @f4 0x14039d150
+namespace ns_TESObjectLAND_FillLands8 {
+class TESDataHandler;
+class TESWorldSpace;
+class TESObjectLAND;
+
+struct LandLoadedData {
+    unsigned char pad[0x6560];
+    int cellX;
+    int cellY;
+};
+
+class TESObjectCELL {
+public:
+    unsigned char pad0[0x40];
+    unsigned char cellFlags;
+    unsigned char pad1[0x87];
+    TESWorldSpace *pWorld;
+    void GetDataXandY(int &arX, int &arY) const;
+    TESObjectLAND *GetLand();
+};
+
+class TESObjectLAND {
+public:
+    unsigned char pad0[0x30];
+    TESObjectCELL *pParentCell;
+    unsigned char pad1[0x8];
+    LandLoadedData *pLoadedData;
+
+    bool LoadVertices(bool abLoad3D, bool abCreateHavokData);
+    void FillLands8(TESObjectLAND **pL8, bool abForceLoad, bool *apLoaded);
+};
+
+class TESDataHandler {
+public:
+    TESObjectCELL *GetCellFromCellCoord(int aiX, int aiY, TESWorldSpace *apWorldSpace, bool abCreateCell);
+};
+
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_17;
+
+// src: PC_PDB_2019 0x14039d150
+void TESObjectLAND::FillLands8(TESObjectLAND **pL8, bool abForceLoad, bool *apLoaded)
+{
+    if (!pL8)
+        return;
+
+    int iy, ix;
+    (void)iy;
+    if (pLoadedData) {
+        ix = pLoadedData->cellX;
+        iy = pLoadedData->cellY;
+    } else if (pParentCell) {
+        pParentCell->GetDataXandY(ix, iy);
+    } else {
+        ix = 0;
+        iy = 0;
+    }
+
+    TESObjectCELL *pCell;
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix - 1), (short)(iy + 1), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[0] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[0] = pCell->GetLand();
+            pL8[0]->LoadVertices(false, true);
+            apLoaded[0] = true;
+        } else {
+            pL8[0] = 0;
+        }
+    }
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix), (short)(iy + 1), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[1] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[1] = pCell->GetLand();
+            pL8[1]->LoadVertices(false, true);
+            apLoaded[1] = true;
+        } else {
+            pL8[1] = 0;
+        }
+    }
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix + 1), (short)(iy + 1), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[2] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[2] = pCell->GetLand();
+            pL8[2]->LoadVertices(false, true);
+            apLoaded[2] = true;
+        } else {
+            pL8[2] = 0;
+        }
+    }
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix - 1), (short)(iy), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[3] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[3] = pCell->GetLand();
+            pL8[3]->LoadVertices(false, true);
+            apLoaded[3] = true;
+        } else {
+            pL8[3] = 0;
+        }
+    }
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix + 1), (short)(iy), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[4] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[4] = pCell->GetLand();
+            pL8[4]->LoadVertices(false, true);
+            apLoaded[4] = true;
+        } else {
+            pL8[4] = 0;
+        }
+    }
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix - 1), (short)(iy - 1), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[5] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[5] = pCell->GetLand();
+            pL8[5]->LoadVertices(false, true);
+            apLoaded[5] = true;
+        } else {
+            pL8[5] = 0;
+        }
+    }
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix), (short)(iy - 1), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[6] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[6] = pCell->GetLand();
+            pL8[6]->LoadVertices(false, true);
+            apLoaded[6] = true;
+        } else {
+            pL8[6] = 0;
+        }
+    }
+    {
+        TESDataHandler *pDH = BSTSingletonSDMBase_pinstanceS_17;
+        TESWorldSpace *pW = (pParentCell && !(pParentCell->cellFlags & 1)) ? pParentCell->pWorld : 0;
+        pCell = pDH->GetCellFromCellCoord((short)(ix + 1), (short)(iy - 1), pW, false);
+        if (pCell && pCell->GetLand()->pLoadedData) {
+            pL8[7] = pCell->GetLand();
+        } else if (pCell && !pCell->GetLand()->pLoadedData && abForceLoad && apLoaded) {
+            pL8[7] = pCell->GetLand();
+            pL8[7]->LoadVertices(false, true);
+            apLoaded[7] = true;
+        } else {
+            pL8[7] = 0;
+        }
+    }
+}
+}   // namespace ns_TESObjectLAND_FillLands8
+
+// @f4 0x14039d6c0
+namespace ns_TESObjectLAND_AssignTexture {
+// Reads the record into the local buffer.  src: reasoned name
+extern "C" bool TESObjectLAND_GetCoordData(void* aSelf, void* aOut, void* a2, int aSize);
+
+// The object being updated.  src: reasoned name
+struct Self
+{
+    char pad000[0x28];
+    unsigned int m_uFlags28;  // 0x28
+};
+
+// The record buffer.  src: reasoned name
+struct Record
+{
+    char m_auData[0x50];
+};
+
+// Reads the record and marks the object as updated.
+// src: reasoned name
+void TESObjectLAND_AssignTexture(Self* self, void* a2)
+{
+    Record record;
+    if (TESObjectLAND_GetCoordData(self, &record, a2, 8))
+        self->m_uFlags28 |= 4;
+}
+}   // namespace ns_TESObjectLAND_AssignTexture
+
+// @f4 0x14039d760
+namespace ns_TESObjectLAND_GetMainTexture_NiPoint3 {
+extern "C" bool TESObjectLAND_GetCoordData(void* self, void* out, void* arg, int count);
+extern "C" int TESObjectLAND_GetMainTexture_u_char_u_short(void* self, unsigned char b, unsigned short w);
+
+struct Local {
+    void* a; void* b; void* c;
+    char d;
+    int e; int f; int g; int h; int i; int j; int k; int l;
+    unsigned short n;
+    long long tail1; long long tail2;
+};
+
+struct Self { void* unused; };
+
+int TESObjectLAND_GetMainTexture_NiPoint3(Self* self, void* arg)
+{
+    Local local;
+    if (TESObjectLAND_GetCoordData(self, &local, arg, 6))
+        return TESObjectLAND_GetMainTexture_u_char_u_short(self, (unsigned char)local.d, (unsigned short)local.n);
+    return 0;
+}
+}   // namespace ns_TESObjectLAND_GetMainTexture_NiPoint3
+
+// @f4 0x14039d7b0
+namespace ns_TESObjectLAND_GetMainTexture_u_char_u_short {
+// Per-slot data: weights for 4 groups x 289 entries x 12 choices, then the chosen objects.
+struct WeightData
+{
+    char pad0[0x1230];
+    uint8_t weights[4][0x121][12];   // 0x1230
+    char pad4860[0x63c0 - 0x4860];
+    void* fallback[4];               // 0x63c0
+    void* choices[4][12];            // 0x63e0
+};
+
+class WeightTable
+{
+public:
+    float Weight(uint8_t group, uint16_t entry, uint16_t choice) const
+    {
+        float weight = 0.0f;
+        if (choice < 12 && data)
+            weight = data->weights[group][entry][choice] * (1.0f / 255.0f);
+        return weight;
+    }
+
+    void* Choice(uint8_t group, uint16_t choice) const
+    {
+        void* result = 0;
+        if (choice < 12 && data)
+            result = data->choices[group][choice];
+        return result;
+    }
+
+    void* Fallback(uint8_t group) const
+    {
+        void* result = 0;
+        if (data)
+            result = data->fallback[group];
+        return result;
+    }
+
+    void* TESObjectLAND_GetMainTexture_u_char_u_short(uint8_t group, uint16_t entry);
+
+    char pad0[0x40];
+    WeightData* data;   // 0x40
+};
+
+// Picks the heaviest of the 12 choices for an entry; when it does not outweigh the rest, the group's fallback.
+void* WeightTable::TESObjectLAND_GetMainTexture_u_char_u_short(uint8_t group, uint16_t entry)
+{
+    void* result = 0;
+    if (group < 4 && entry < 0x121)
+    {
+        float best = -FLT_MAX;
+        uint16_t bestChoice = 0;
+        float total = 0.0f;
+        for (uint16_t i = 0; i < 12; ++i)
+        {
+            float weight = Weight(group, entry, i);
+            if (weight > best)
+            {
+                best = weight;
+                bestChoice = i;
+            }
+            total += weight;
+        }
+        if (best > 1.0f - total)
+            result = Choice(group, bestChoice);
+        else
+            result = Fallback(group);
+    }
+    return result;
+}
+}   // namespace ns_TESObjectLAND_GetMainTexture_u_char_u_short
+
+// @f4 0x14039d910
+namespace ns_TESObjectLAND_GetTextureIndex {
+uint32_t TESObjectLAND_GetTextureIndex(int64_t argument1,uint8_t argument2,int64_t argument3)
+
+{
+
+  uint32_t value1;
+
+  int64_t *destination2;
+
+  if (((argument3 != 0) && (argument2 < 4)) && (*(int64_t *)(argument1 + 0x40) != 0)) {
+
+    value1 = 0;
+
+    destination2 = (int64_t *)(*(int64_t *)(argument1 + 0x40) + 0x63e0 + (uint64_t)argument2 * 0x60);
+
+    do {
+
+      if (*destination2 == argument3) {
+
+        return value1;
+
+      }
+
+      value1 = value1 + 1;
+
+      destination2 = destination2 + 1;
+
+    } while (value1 < 0xc);
+
+  }
+
+  return 0xffffffff;
+
+}
+}   // namespace ns_TESObjectLAND_GetTextureIndex
+
+// @f4 0x14039d960
+namespace ns_TESObjectLAND_GetFirstFreeIndex {
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// The allocator of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
+struct Unknown_Allocator {
+    void BSScrapArrayAllocator_Deallocate();
+
+    void* heap;
+    void* data;
+    uint32_t capacity;
+};
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    Unknown_Allocator* allocator;
+};
+
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();
+
+// A BSScrapArray of pointers.
+struct Unknown_Array {
+    Unknown_Array()
+    {
+        allocator.heap = nullptr;
+        allocator.data = nullptr;
+        allocator.capacity = 0;
+        BSTArrayBase_ctor(&base);
+    }
+    void Clear()
+    {
+        if (allocator.data) {
+            allocator.BSScrapArrayAllocator_Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+    }
+
+    void** Data() const { return static_cast<void**>(allocator.data); }
+
+    uint32_t Add(void* value)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = &allocator;
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 8);
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        new (Data() + index) void*(value);
+        return index;
+    }
+
+    void Push(void* value)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        functor.allocator = &allocator;
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity, 8);
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            new (Data() + index) void*(value);
+        }
+    }
+
+    uint32_t GetItemIndex(void* value) const
+    {
+        uint32_t result = 0xffffffff;
+        for (uint32_t i = 0; i < base.size && result == 0xffffffff; ++i) {
+            if (Data()[i] == value) {
+                result = i;
+            }
+        }
+        return result;
+    }
+
+    Unknown_Allocator allocator;
+    BSTArrayBase base;
+};
+
+// An entry whose identity is the pointer at +0x20.
+struct Unknown_Entry {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* unk20;
+};
+
+extern Unknown_Entry* pDefText;
+
+struct Unknown_Block100 {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    uint64_t unkb0;
+    uint64_t unkb8;
+    uint64_t unkc0;
+    uint64_t unkc8;
+    uint64_t unkd0;
+    uint64_t unkd8;
+    uint64_t unke0;
+    uint64_t unke8;
+    uint64_t unkf0;
+    uint64_t unkf8;
+};
+
+struct Unknown_Block1000 {
+    Unknown_Block100 unk000;
+    Unknown_Block100 unk100;
+    Unknown_Block100 unk200;
+    Unknown_Block100 unk300;
+    Unknown_Block100 unk400;
+    Unknown_Block100 unk500;
+    Unknown_Block100 unk600;
+    Unknown_Block100 unk700;
+    Unknown_Block100 unk800;
+    Unknown_Block100 unk900;
+    Unknown_Block100 unka00;
+    Unknown_Block100 unkb00;
+    Unknown_Block100 unkc00;
+    Unknown_Block100 unkd00;
+    Unknown_Block100 unke00;
+    Unknown_Block100 unkf00;
+};
+
+// The object holding four main entries and four rows of twelve entries.
+struct Unknown_Owner {
+    Unknown_Block1000 unk00000;
+    Unknown_Block1000 unk01000;
+    Unknown_Block1000 unk02000;
+    Unknown_Block1000 unk03000;
+    Unknown_Block1000 unk04000;
+    Unknown_Block1000 unk05000;
+    Unknown_Block100 unk06000;
+    Unknown_Block100 unk06100;
+    Unknown_Block100 unk06200;
+    uint64_t unk06300;
+    uint64_t unk06308;
+    uint64_t unk06310;
+    uint64_t unk06318;
+    uint64_t unk06320;
+    uint64_t unk06328;
+    uint64_t unk06330;
+    uint64_t unk06338;
+    uint64_t unk06340;
+    uint64_t unk06348;
+    uint64_t unk06350;
+    uint64_t unk06358;
+    uint64_t unk06360;
+    uint64_t unk06368;
+    uint64_t unk06370;
+    uint64_t unk06378;
+    uint64_t unk06380;
+    uint64_t unk06388;
+    uint64_t unk06390;
+    uint64_t unk06398;
+    uint64_t unk063a0;
+    uint64_t unk063a8;
+    uint64_t unk063b0;
+    uint64_t unk063b8;
+    Unknown_Entry* unk063c0[4];
+    Unknown_Entry* unk063e0[4][12];
+};
+
+class Unknown {
+public:
+    int32_t TESObjectLAND_GetFirstFreeIndex(uint8_t row, Unknown_Entry* entry);
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    Unknown_Owner* unk40;
+};
+
+// Collects the distinct entries of a row (its main entry first) and returns the first empty column of the row; -1
+// when the row is full, out of range, or when more than three distinct entries are found and entry is not among them.
+int32_t Unknown::TESObjectLAND_GetFirstFreeIndex(uint8_t row, Unknown_Entry* entry)
+{
+    int32_t result = -1;
+    if (row < 4 && unk40) {
+        Unknown_Array entries;
+        Unknown_Entry* main = unk40->unk063c0[row];
+        if (!main) {
+            main = pDefText;
+        }
+        entries.Add(main->unk20);
+        for (uint32_t i = 0; i < 12; ++i) {
+            Unknown_Entry* column = unk40->unk063e0[row][i];
+            if (!column) {
+                if (result == -1) {
+                    result = i;
+                }
+            } else {
+                void* value = column->unk20;
+                if (entries.GetItemIndex(value) == 0xffffffff) {
+                    entries.Push(value);
+                }
+            }
+        }
+        if (result != -1 && entries.base.size > 3) {
+            void* value = entry->unk20;
+            if (entries.GetItemIndex(value) == 0xffffffff) {
+                result = -1;
+            }
+        }
+        entries.Clear();
+    }
+    return result;
+}
+}   // namespace ns_TESObjectLAND_GetFirstFreeIndex
+
+// @f4 0x14039dbd0
+namespace ns_TESObjectLAND_GetDefaultTexturePercent {
+struct TerrainWeights
+{
+    char terrainData[0x1230];
+    uint8_t weights[4 * 289 * 12];
+};
+
+struct Terrain
+{
+    char terrainState[0x40];
+    TerrainWeights* layerWeights;
+
+    float TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t vertex) const;
+};
+
+float Terrain::TESObjectLAND_GetDefaultTexturePercent(int32_t quadrant, int32_t vertex) const
+{
+    float total = 0.0f;
+    if (quadrant < 4 && vertex < 289 && layerWeights)
+    {
+        const uint8_t* rows = layerWeights->weights + 2;
+        const ptrdiff_t index = static_cast<ptrdiff_t>(quadrant) * 289 + vertex;
+        // Each vertex stores twelve layer weights in two groups of six.
+        const uint8_t* group = rows + index * 12;
+        for (size_t remaining = 2; remaining; --remaining, group += 6)
+        {
+            total += group[-2] * (1.0f / 255.0f);
+            total += group[-1] * (1.0f / 255.0f);
+            total += group[0] * (1.0f / 255.0f);
+            total += group[1] * (1.0f / 255.0f);
+            total += group[2] * (1.0f / 255.0f);
+            total += group[3] * (1.0f / 255.0f);
+        }
+        return 1.0f - total;
+    }
+    return total;
+}
+}   // namespace ns_TESObjectLAND_GetDefaultTexturePercent
+
+// @f4 0x14039dcd0
+namespace ns_TESObjectLAND_GetTexturePercent {
+// addr: 0x14039dcd0
+// src: reasoned
+
+struct LandAlphaData {
+    uint8_t unk00[0x1230];
+    uint8_t alpha[4][0x121][12];
+};
+
+struct LandTexture {
+    float TESObjectLAND_GetTexturePercent(uint8_t quadrant, uint16_t vertex, uint16_t layer);
+
+    uint8_t unk00[0x40];
+    LandAlphaData* data;
+};
+
+float LandTexture::TESObjectLAND_GetTexturePercent(uint8_t quadrant, uint16_t vertex, uint16_t layer) {
+    float result = 0.0f;
+    if (quadrant < 4 && vertex < 0x121 && layer < 12 && data) {
+        result = static_cast<float>(data->alpha[quadrant][vertex][layer]) * (1.0f / 255.0f);
+    }
+    return result;
+}
+}   // namespace ns_TESObjectLAND_GetTexturePercent
+
+// @f4 0x14039dd40
+namespace ns_TESObjectLAND_SetTexturePercent {
+// addr: 0x14039dd40
+// src: reasoned
+
+struct WeightTable {
+    uint8_t unk0000[0x1230];
+    uint8_t weights[4][0x121][12];
+};
+
+struct WeightOwner {
+    void TESObjectLAND_SetTexturePercent(uint8_t group, uint16_t index, uint16_t slot, float weight);
+
+    uint8_t unk00[0x40];
+    WeightTable* table;
+};
+
+// Stores a scaled weight byte into the weight table when indices and pointer are valid.
+void WeightOwner::TESObjectLAND_SetTexturePercent(uint8_t group, uint16_t index, uint16_t slot, float weight) {
+    if (group < 4 && index < 0x121 && slot < 0xc && table) {
+        if (weight > 0.0f) {
+            table->weights[group][index][slot] = static_cast<uint8_t>(weight * 255.0f);
+        } else {
+            table->weights[group][index][slot] = 0;
+        }
+    }
+}
+}   // namespace ns_TESObjectLAND_SetTexturePercent
+
+// @f4 0x14039e3c0
+namespace ns_TESObjectLAND_AddTexturePercent {
+class TESLandTexture;
+
+class TESObjectLAND
+{
+public:
+    struct LoadedLandData {
+        uint8_t pad0[0x63c0];
+        TESLandTexture *defQuadTextures[4];
+        TESLandTexture *quadTextures[4][12];
+    };
+
+    int GetTextureIndex(uint8_t quad, TESLandTexture *texture);
+    int GetFirstFreeIndex(uint8_t quad, const TESLandTexture &texture);
+    float GetDefaultTexturePercent(int quad, int pos) const;
+    float GetTexturePercent(uint8_t quad, uint16_t pos, uint16_t layer);
+    void SetTexturePercent(uint8_t quad, uint16_t pos, uint16_t layer, float percent);
+    bool FreeLowUseTextures(uint8_t quad, float threshold);
+    bool LoadVertices(bool a, bool b);
+    void AddTexturePercent(uint8_t quad, uint16_t pos, TESLandTexture *texture, float percent);
+
+    uint8_t pad0[0x28];
+    uint8_t formFlags;
+    uint8_t pad29[0x40 - 0x29];
+    LoadedLandData *loadedData;
+};
+
+inline float ClampPercent(float value)
+{
+    if (value > 1.0f) {
+        return 1.0f;
+    }
+    if (!(0.001f <= value)) {
+        return 0.0f;
+    }
+    return value;
+}
+
+void TESObjectLAND::AddTexturePercent(uint8_t quad, uint16_t pos, TESLandTexture *texture, float percent)
+{
+    if ((formFlags & 8) == 0) {
+        LoadVertices(false, true);
+    }
+    if (0.0f < percent && quad < 4 && pos < 0x121 && texture != 0 && loadedData != 0) {
+        if (1.0f < percent) {
+            percent = 1.0f;
+        }
+        int layer = -1;
+        float current;
+        if (texture != loadedData->defQuadTextures[quad]) {
+            layer = GetTextureIndex(quad, texture);
+            if (layer == -1) {
+                layer = GetFirstFreeIndex(quad, *texture);
+                if (layer == -1) {
+                    if (!FreeLowUseTextures(quad, 1.0f)) {
+                        return;
+                    }
+                    layer = GetFirstFreeIndex(quad, *texture);
+                    if (layer == -1) {
+                        return;
+                    }
+                }
+                loadedData->quadTextures[quad][layer] = texture;
+            }
+            current = GetTexturePercent(quad, pos, (uint16_t)layer);
+        }
+        else {
+            current = GetDefaultTexturePercent(quad, pos);
+        }
+        float scale = ((1.0f - current) - percent) / (1.0f - current);
+        if (!(0.0f <= scale)) {
+            scale = 0.0f;
+        }
+        uint16_t i = 0;
+        do {
+            float value = GetTexturePercent(quad, pos, i);
+            if (i == layer) {
+                value = value + percent;
+            }
+            else {
+                value = value * scale;
+            }
+            SetTexturePercent(quad, pos, i, ClampPercent(value));
+            i = i + 1;
+        } while (i < 0xc);
+    }
+}
+}   // namespace ns_TESObjectLAND_AddTexturePercent
+
+// @f4 0x14039e600
+namespace ns_TESObjectLAND_AddTexturePercentAll {
+class TESLandTexture;
+class TESObjectLAND;
+class TESWorldSpace;
+
+struct LandLoadedData {
+    unsigned char pad[0x6560];
+    int cellX;
+    int cellY;
+};
+
+class TESObjectCELL {
+public:
+    unsigned char pad0[0x40];
+    unsigned char cellFlags;
+    unsigned char pad1[0x87];
+    TESWorldSpace *pWorld;
+    int GetDataX() const;
+    int GetDataY() const;
+    TESObjectLAND *GetLand();
+};
+
+class TESWorldSpace {
+public:
+    TESObjectCELL *GetCellFromKey(unsigned int auiKey) const;
+};
+
+class TESObjectLAND {
+public:
+    unsigned char pad0[0x30];
+    TESObjectCELL *pParentCell;
+    unsigned char pad1[0x8];
+    LandLoadedData *pLoadedData;
+
+    void AddTexturePercent(unsigned char acBlock, unsigned short asVertIndex, TESLandTexture *apTexture, float afPercent);
+    void AddTexturePercentAll(unsigned char acBlock, unsigned short asVertIndex, TESLandTexture *apTexture, float afPercent);
+};
+
+// src: PC_PDB_2019 0x14039e600
+void TESObjectLAND::AddTexturePercentAll(unsigned char acBlock, unsigned short asVertIndex, TESLandTexture *apTexture, float afPercent)
+{
+    AddTexturePercent(acBlock, asVertIndex, apTexture, afPercent);
+    unsigned short vi = asVertIndex;
+
+    bool bLeft = false;
+    bool bRight = false, bTop = false, bBottom = false;
+    bool bWest = false, bEast = false, bNorthBlock = false, bSouthBlock = false;
+    TESObjectCELL *pN = 0, *pS = 0;
+    TESObjectCELL *pW = 0, *pE = 0, *pNW = 0, *pNE = 0, *pSW = 0, *pSE = 0;
+
+    int cellX, cellY;
+    if (pLoadedData) {
+        cellX = pLoadedData->cellX;
+    } else if (pParentCell) {
+        cellX = pParentCell->GetDataX();
+    } else {
+        cellX = 0;
+    }
+    if (pLoadedData) {
+        cellY = pLoadedData->cellY;
+    } else if (pParentCell) {
+        cellY = pParentCell->GetDataY();
+    } else {
+        cellY = 0;
+    }
+
+    TESWorldSpace *pWorld = (pParentCell->cellFlags & 1) ? 0 : pParentCell->pWorld;
+
+    int y = vi / 17;
+    int x = vi % 17;
+
+    if (x == 0) {
+        bLeft = true;
+        if (acBlock % 2 == 0) {
+            bWest = true;
+            pW = pWorld->GetCellFromKey(((short)(cellX - 1) << 16) | (unsigned short)cellY);
+        }
+    } else if ((vi + 1) % 17 == 0) {
+        bRight = true;
+        if ((acBlock + 1) % 2 == 0) {
+            bEast = true;
+            pE = pWorld->GetCellFromKey(((short)(cellX + 1) << 16) | (unsigned short)cellY);
+        }
+    }
+
+    if (y == 0) {
+        bBottom = true;
+        if ((acBlock & 0xfe) == 0) {
+            bSouthBlock = true;
+            unsigned short sy = cellY - 1;
+            pS = pWorld->GetCellFromKey(((short)cellX << 16) | sy);
+            if (bWest) {
+                pSW = pWorld->GetCellFromKey(((short)(cellX - 1) << 16) | sy);
+            } else if (bEast) {
+                pSE = pWorld->GetCellFromKey(((short)(cellX + 1) << 16) | sy);
+            }
+        }
+    } else if (y == 16) {
+        bTop = true;
+        if ((acBlock & 0xfe) == 2) {
+            bNorthBlock = true;
+            unsigned short ny = cellY + 1;
+            pN = pWorld->GetCellFromKey(((short)cellX << 16) | ny);
+            if (bWest) {
+                pNW = pWorld->GetCellFromKey(((short)(cellX - 1) << 16) | ny);
+            } else if (bEast) {
+                pNE = pWorld->GetCellFromKey(((short)(cellX + 1) << 16) | ny);
+            }
+        }
+    }
+
+    if (bLeft) {
+        unsigned short i = vi + 16;
+        if (bWest) {
+            if (pW)
+                pW->GetLand()->AddTexturePercent(acBlock + 1, i, apTexture, afPercent);
+        } else {
+            AddTexturePercent(acBlock - 1, i, apTexture, afPercent);
+        }
+    } else if (bRight) {
+        unsigned short i = vi - 16;
+        if (bEast) {
+            if (pE)
+                pE->GetLand()->AddTexturePercent(acBlock - 1, i, apTexture, afPercent);
+        } else {
+            AddTexturePercent(acBlock + 1, i, apTexture, afPercent);
+        }
+    }
+
+    if (bTop) {
+        if (bNorthBlock) {
+            if (pN)
+                pN->GetLand()->AddTexturePercent(acBlock % 2, x, apTexture, afPercent);
+            if (bLeft) {
+                if (bWest) {
+                    if (pNW) pNW->GetLand()->AddTexturePercent(1, 16, apTexture, afPercent);
+                } else {
+                    if (pN) pN->GetLand()->AddTexturePercent(acBlock % 2 - 1, 16, apTexture, afPercent);
+                }
+            } else if (bRight) {
+                if (bEast) {
+                    if (pNE) pNE->GetLand()->AddTexturePercent(0, 0, apTexture, afPercent);
+                } else {
+                    if (pN) pN->GetLand()->AddTexturePercent(acBlock % 2 + 1, 0, apTexture, afPercent);
+                }
+            }
+        } else {
+            AddTexturePercent(acBlock + 2, x, apTexture, afPercent);
+            if (bLeft) {
+                if (bWest) {
+                    if (pW) pW->GetLand()->AddTexturePercent(acBlock + 3, 16, apTexture, afPercent);
+                } else {
+                    AddTexturePercent(acBlock + 1, 16, apTexture, afPercent);
+                }
+            } else if (bRight) {
+                if (bEast) {
+                    if (pE) pE->GetLand()->AddTexturePercent(acBlock + 1, 0, apTexture, afPercent);
+                } else {
+                    AddTexturePercent(acBlock + 3, 0, apTexture, afPercent);
+                }
+            }
+        }
+    } else if (bBottom) {
+        vi += 272;
+        if (bSouthBlock) {
+            if (pS)
+                pS->GetLand()->AddTexturePercent(acBlock + 2, vi, apTexture, afPercent);
+            if (bLeft) {
+                if (bWest) {
+                    if (pSW) pSW->GetLand()->AddTexturePercent(3, 288, apTexture, afPercent);
+                } else {
+                    if (pS) pS->GetLand()->AddTexturePercent(acBlock + 1, 288, apTexture, afPercent);
+                }
+            } else if (bRight) {
+                if (bEast) {
+                    if (pSE) pSE->GetLand()->AddTexturePercent(2, 272, apTexture, afPercent);
+                } else {
+                    if (pS) pS->GetLand()->AddTexturePercent(acBlock + 3, 272, apTexture, afPercent);
+                }
+            }
+        } else {
+            AddTexturePercent(acBlock - 2, vi, apTexture, afPercent);
+            if (bLeft) {
+                if (bWest) {
+                    if (pW) pW->GetLand()->AddTexturePercent(acBlock - 1, 288, apTexture, afPercent);
+                } else {
+                    AddTexturePercent(acBlock - 3, 288, apTexture, afPercent);
+                }
+            } else if (bRight) {
+                if (bEast) {
+                    if (pE) pE->GetLand()->AddTexturePercent(acBlock - 3, 272, apTexture, afPercent);
+                } else {
+                    AddTexturePercent(acBlock - 1, 272, apTexture, afPercent);
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_TESObjectLAND_AddTexturePercentAll
+
+// @f4 0x14039ed80
+namespace ns_TESObjectLAND_FreeLowUseTextures {
+// src: PC_PDB_2019 0x14039ed80
+// Reciprocal of 255, used to normalise an 8-bit usage sample.
+extern float real_3b808081;
+
+class TESObjectLAND {
+public:
+    struct LoadedLandData {
+        uint8_t usage[0x63e0];
+        void* textures[48];
+    };
+
+    static void RemoveTextureFromArrays(unsigned char, uint16_t, LoadedLandData*, bool);
+
+    bool FreeLowUseTextures(unsigned char acBlock, float afMinUsage);
+
+private:
+    char reserved[64];
+    LoadedLandData* pLoadedData;
+};
+
+bool TESObjectLAND::FreeLowUseTextures(unsigned char acBlock, float afMinUsage)
+{
+    bool removed = false;
+    if (acBlock < 4) {
+        const float inv255 = real_3b808081;
+        uint16_t sampleCount = 289;
+        for (uint16_t texture = 0; texture < 12; ++texture) {
+            float totalUsage = 0.0f;
+            if (texture < 12 && pLoadedData && pLoadedData->textures[acBlock * 12 + texture]) {
+                for (uint16_t sample = 0; sample < sampleCount; ++sample) {
+                    float sampleUsage = 0.0f;
+                    if (sample < sampleCount)
+                        sampleUsage = float(pLoadedData->usage[(acBlock * 289 + 388 + sample) * 12 + texture]) * inv255;
+                    totalUsage += sampleUsage;
+                }
+            }
+            if (!(totalUsage >= afMinUsage)) {
+                RemoveTextureFromArrays(acBlock, texture, pLoadedData, true);
+                removed = true;
+            }
+        }
+    }
+    return removed;
+}
+}   // namespace ns_TESObjectLAND_FreeLowUseTextures
+
+// @f4 0x1403a06b0
+namespace ns_TESObjectLAND_GetWorldCellXY {
+extern "C" void TESObjectCELL_GetDataXandY(void* a, void* b, void* c);
+
+struct Cls {
+    uint8_t unk00[0x30];
+    void* unk30;
+    uint8_t unk38[8];
+    void* unk40;
+};
+
+extern "C" void TESObjectLAND_GetWorldCellXY(Cls* self, float* outX, float* outY)
+{
+    void* r9 = self->unk40;
+    int eax;
+    int ecx;
+    int local30;
+    int local38;
+    if (r9 != nullptr) {
+        eax = *reinterpret_cast<int*>(static_cast<uint8_t*>(r9) + 0x6560);
+        local30 = eax;
+        ecx = *reinterpret_cast<int*>(static_cast<uint8_t*>(r9) + 0x6564);
+    } else {
+        void* rcx = self->unk30;
+        if (rcx != nullptr) {
+            TESObjectCELL_GetDataXandY(rcx, &local30, &local38);
+            ecx = local38;
+            eax = local30;
+        } else {
+            eax = 0;
+            ecx = eax;
+        }
+    }
+    *outX = static_cast<float>(eax << 12);
+    *outY = static_cast<float>(ecx << 12);
+}
+}   // namespace ns_TESObjectLAND_GetWorldCellXY
+
+// @f4 0x1403a0730
+namespace ns_TESObjectLAND_GetWorldCellX {
+extern "C" uint32_t TESObjectCELL_GetDataX(void* self);
+
+struct Cls {
+    uint8_t unk00[0x30];
+    void* ptr30;
+    uint8_t unk38[0x8];
+    void* ptr40;
+};
+
+extern "C" float TESObjectLAND_GetWorldCellX(Cls* self)
+{
+    uint32_t value;
+    if (self->ptr40 != nullptr) {
+        value = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self->ptr40) + 0x6560);
+    } else if (self->ptr30 != nullptr) {
+        value = TESObjectCELL_GetDataX(self->ptr30);
+    } else {
+        value = 0;
+    }
+    value <<= 12;
+    __m128i iv = _mm_cvtsi32_si128(static_cast<int>(value));
+    __m128 fv = _mm_cvtepi32_ps(iv);
+    return _mm_cvtss_f32(fv);
+}
+}   // namespace ns_TESObjectLAND_GetWorldCellX
+
+// @f4 0x1403a0790
+namespace ns_TESObjectLAND_GetWorldCellY {
+extern "C" int TESObjectCELL_GetDataY(void* self);
+
+struct Cls {
+    uint8_t unk00[0x30];
+    void* field30;
+    uint8_t unk38[8];
+    void* field40;
+};
+
+extern "C" float TESObjectLAND_GetWorldCellY(Cls* self)
+{
+    void* p = self->field40;
+    if (p != nullptr) {
+        int v = *reinterpret_cast<int*>(static_cast<uint8_t*>(p) + 0x6564);
+        v <<= 12;
+        __m128i iv = _mm_cvtsi32_si128(v);
+        return _mm_cvtepi32_ps(iv).m128_f32[0];
+    }
+    void* q = self->field30;
+    int v;
+    if (q != nullptr) {
+        v = TESObjectCELL_GetDataY(q);
+    } else {
+        v = 0;
+    }
+    v <<= 12;
+    __m128i iv = _mm_cvtsi32_si128(v);
+    return _mm_cvtepi32_ps(iv).m128_f32[0];
+}
+}   // namespace ns_TESObjectLAND_GetWorldCellY
+
+// @f4 0x1403a0810
+namespace ns_TESObjectLAND_SetCell {
+extern void TESObjectCELL_GetDataXandY(uint64_t, uint64_t, uint64_t);
+extern uint64_t TESWorldSpace_GetParentWorld(uint64_t, uint64_t);
+
+void TESObjectLAND_SetCell(int64_t argument1,int64_t argument2)
+{
+  int64_t value1;
+
+  *(int64_t *)(argument1 + 0x30) = argument2;
+  if (argument2 == 0) {
+    return;
+  }
+  if ((((*(uint8_t *)(argument2 + 0x40) & 1) == 0) && (*(int64_t *)(argument2 + 200) != 0)) &&
+     (value1 = TESWorldSpace_GetParentWorld((uint64_t)(*(int64_t *)(argument2 + 200)), (uint64_t)(0)), value1 != 0)) {
+    *(uint32_t *)(argument1 + 0x28) = *(uint32_t *)(argument1 + 0x28) | 0x400;
+  }
+  else {
+    *(uint32_t *)(argument1 + 0x28) = *(uint32_t *)(argument1 + 0x28) & 0xfffffbff;
+  }
+  value1 = *(int64_t *)(argument1 + 0x40);
+  if (value1 == 0) {
+    return;
+  }
+  TESObjectCELL_GetDataXandY((uint64_t)(*(uint64_t *)(argument1 + 0x30)), (uint64_t)(value1 + 0x6560), (uint64_t)(value1 + 0x6564));
+  return;
+}
+}   // namespace ns_TESObjectLAND_SetCell
+
+// @f4 0x1403a1880
+namespace ns_TESObjectLAND_UnLoadVertices {
+struct Object;
+
+struct Object
+{
+	char pad00[0x28];
+	unsigned int u28;
+	char pad2c[0x14];
+	unsigned __int64 u40;
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void TESObjectLAND_Detach3D(Object*);
+void TESObjectLAND_LoadedLandData_Release(unsigned __int64);
+
+unsigned char TESObjectLAND_UnLoadVertices(Object* apThis)
+{
+	unsigned int v0 = etMemContextS_2;
+	etMemContextS_2 = 0x69;
+	apThis->u28 = apThis->u28 & 0xfffffff7;
+	TESObjectLAND_Detach3D(apThis);
+	TESObjectLAND_LoadedLandData_Release(apThis->u40);
+	apThis->u40 = 0;
+	etMemContextS_2 = v0;
+	return 1;
+}
+}   // namespace ns_TESObjectLAND_UnLoadVertices
+
+// @f4 0x1403a2230
+namespace ns_TESObjectLAND_ShouldQuadBeCulled {
+// Bit 2 of this global setting asks for land quads to be culled.
+extern const uint32_t TESObjectCELL_iNodeCullFlags;
+
+class TESObjectCELL
+{
+public:
+    enum QUAD_HIDE_STATE
+    {
+        QUAD_HIDE_NONE = 0,
+        QUAD_HIDE_HIDDEN = 1,
+        QUAD_HIDE_ALL_POSITIONS = 2
+    };
+
+    QUAD_HIDE_STATE GetHideLand(uint32_t auiQuad) const;
+
+    char Reserved00[0x44];
+    uint8_t ucCellState;     // 0x44
+    char Reserved45[0x3b];
+    uint32_t uiCellFlags;    // 0x80
+};
+
+// The land object's own data, OBJ_LAND.
+struct OBJ_LAND
+{
+    uint32_t uiLowFlags : 10;   // bits 0 to 9
+    uint32_t bBlocked : 1;      // bit 10
+    uint32_t uiRest : 21;
+    uint32_t uiFormType;        // 0x04
+};
+
+class TESObjectLAND
+{
+public:
+    char Reserved00[0x28];        // TESForm and TESChildCell
+    OBJ_LAND Data;                // 0x28
+    TESObjectCELL* pParentCell;   // 0x30
+
+    bool ShouldQuadBeCulled(uint32_t auiQuad, bool abAllowAttaching) const;
+};
+
+bool TESObjectLAND::ShouldQuadBeCulled(uint32_t auiQuad, bool abAllowAttaching) const   // src: PC_PDB_2019 0x1403a2230
+{
+    bool bCulled = (TESObjectCELL_iNodeCullFlags >> 2) & 1;
+
+    if (pParentCell)
+    {
+        uint8_t ucState = pParentCell->ucCellState;
+
+        bCulled |= !(ucState == 8 || (abAllowAttaching && ucState == 7)) ||
+                   pParentCell->GetHideLand(auiQuad) >= TESObjectCELL::QUAD_HIDE_HIDDEN;
+
+        bool bBlocked = Data.bBlocked;
+        bCulled |= bBlocked && pParentCell->uiCellFlags == 0;
+    }
+
+    return bCulled;
+}
+}   // namespace ns_TESObjectLAND_ShouldQuadBeCulled
+
+// @f4 0x1403a22c0
+namespace ns_TESObjectLAND_UpdateCullState {
+extern uint32_t TESObjectCELL_iNodeCullFlags;      // land/terrain settings flags
+
+class TESObjectCELL {
+public:
+    enum QUAD_HIDE_STATE { kNone = 0 };
+    QUAD_HIDE_STATE GetHideLand(unsigned int auiQuad) const;
+
+    char pad00[0x44];
+    unsigned char cCellState;           // 0x44
+    char pad45[0x80 - 0x45];
+    int iHideLandCount;                 // 0x80
+};
+
+class LandNode {
+public:
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void SetCulled(bool abCull);
+};
+
+class TESObjectLAND {
+public:
+    struct LoadedLandData {
+        LandNode* pNodes[4];
+    };
+
+    void UpdateCullState();
+    bool IsNoHide() const { return (Data >> 10) & 1; }
+
+    char pad00[0x28];
+    uint32_t Data;                      // 0x28
+    char pad2c[0x30 - 0x2c];
+    TESObjectCELL* pParentCell;         // 0x30
+    char pad38[0x40 - 0x38];
+    LoadedLandData* pLoadedData;        // 0x40
+};
+
+// src: PC_PDB_2019 0x1403a22c0
+void TESObjectLAND::UpdateCullState()
+{
+    if (pLoadedData) {
+        for (unsigned int i = 0; i < 4; ++i) {
+            LandNode* node = pLoadedData->pNodes[i];
+            if (node) {
+                bool bCull = (TESObjectCELL_iNodeCullFlags >> 2) & 1;
+                TESObjectCELL* cell = pParentCell;
+                if (cell) {
+                    bCull |= (cell->cCellState != 8 || cell->GetHideLand(i) >= 1);
+                    bCull |= (IsNoHide() && pParentCell->iHideLandCount == 0);
+                }
+                node->SetCulled(bCull);
+            }
+        }
+    }
+}
+}   // namespace ns_TESObjectLAND_UpdateCullState
+
+// @f4 0x1403a28e0
+namespace ns_TESObjectLAND_GetCoordData_COORD_DATA_int_int_int_int {
+class NiPoint3 {
+public:
+    NiPoint3& operator=(const NiPoint3& rhs) {
+        x = rhs.x;
+        y = rhs.y;
+        z = rhs.z;
+        return *this;
+    }
+
+    float x, y, z;
+};
+
+struct COORD_DATA {
+    float cellX, cellY;
+    float quadrantX, quadrantY;
+    int quadrantColumn, quadrantRow;
+    int quadrant;
+    float squareX, squareY;
+    int squareColumn, squareRow;
+    int vertexQuadrant;
+    NiPoint3 vertexLocation;
+    int vertexIndex;
+};
+
+class TESObjectCELL {
+public:
+    void GetDataXandY(int& x, int& y) const;
+};
+
+struct LAND_LOADED_DATA {
+    char geometryData[0x6560];
+    int cellX, cellY;
+};
+
+class TESObjectLAND {
+    char formData[0x30];
+    TESObjectCELL* parentCell;
+    void* landData;
+    LAND_LOADED_DATA* loadedData;
+
+    void GetCellCoordinates(int& x, int& y) const {
+        if (loadedData) {
+            x = loadedData->cellX;
+            y = loadedData->cellY;
+        } else if (parentCell) {
+            parentCell->GetDataXandY(x, y);
+        } else {
+            y = 0;
+            x = 0;
+        }
+    }
+
+public:
+    void GetVertexLocation(unsigned int quadrant, unsigned int vertex, int* cellX, int* cellY,
+                           NiPoint3& location) const;
+    bool GetCoordData(COORD_DATA* coords, int quadrant, int vertex, int* cellX, int* cellY) const;
+};
+
+// src: PC_PDB_2019 0x1403a28e0
+bool TESObjectLAND::GetCoordData(COORD_DATA* coords, int quadrant, int vertex, int* cellX, int* cellY) const {
+    const float cellSize = 4096.0f;
+    const int quadrantSize = 2048;
+
+    NiPoint3 location;
+    GetVertexLocation(quadrant, vertex, cellX, cellY, location);
+
+    int x, y;
+    GetCellCoordinates(x, y);
+
+    const float originX = static_cast<float>(cellX ? *cellX : x) * cellSize;
+    const float originY = static_cast<float>(cellY ? *cellY : y) * cellSize;
+
+    coords->quadrant = quadrant;
+    coords->vertexIndex = vertex;
+    coords->vertexQuadrant = quadrant;
+    coords->vertexLocation = location;
+
+    const float landX = location.x - originX;
+    const float landY = location.y - originY;
+    coords->cellX = landX;
+    coords->cellY = landY;
+
+    coords->quadrantColumn = static_cast<int>(landX / static_cast<float>(quadrantSize));
+    const int localX = static_cast<int>(landX);
+    if (localX % quadrantSize == 0 && localX != 0) {
+        --coords->quadrantColumn;
+    }
+
+    coords->quadrantRow = static_cast<int>(landY / static_cast<float>(quadrantSize));
+    const int localY = static_cast<int>(landY);
+    if (localY % quadrantSize == 0 && localY != 0) {
+        --coords->quadrantRow;
+    }
+
+    const int row = coords->quadrantRow;
+    const int column = coords->quadrantColumn;
+    const float quadrantOriginX = static_cast<float>(column * quadrantSize) + originX;
+    const float quadrantOriginY = static_cast<float>(row * quadrantSize) + originY;
+    coords->quadrant = column + 2 * row;
+    coords->quadrantX = location.x - quadrantOriginX;
+    coords->quadrantY = location.y - quadrantOriginY;
+    return true;
+}
+}   // namespace ns_TESObjectLAND_GetCoordData_COORD_DATA_int_int_int_int
+
+// @f4 0x1403a2ac0
+namespace ns_TESObjectLAND_GetVertexLocation {
+// src: PC_PDB_2019 0x1403a2ac0
+
+class TESObjectCELL {
+public:
+    int GetDataX() const;
+    int GetDataY() const;
+};
+
+struct LoadedLandData {
+    uint64_t f00[0x6560 / 8];
+    int iX; // +0x6560
+    int iY; // +0x6564
+};
+
+class TESObjectLAND {
+public:
+    uint64_t f00[0x30 / 8];
+    TESObjectCELL* pParentCell; // +0x30
+    uint64_t f38;
+    LoadedLandData* pLoadedData; // +0x40
+
+    void GetVertexLocation(
+        int iQuadrant,
+        unsigned int uiVertex,
+        const int* apiX,
+        const int* apiY,
+        NiPoint3* apOut) const;
+};
+
+// src: PC_PDB_2019 0x1403a2ac0
+void TESObjectLAND::GetVertexLocation(
+    int iQuadrant,
+    unsigned int uiVertex,
+    const int* apiX,
+    const int* apiY,
+    NiPoint3* apOut) const
+{
+    int iX = apiX ? *apiX : (pLoadedData ? pLoadedData->iX : (pParentCell ? pParentCell->GetDataX() : 0));
+    apOut->x = static_cast<float>(iX << 12);
+
+    int iY = apiY ? *apiY : (pLoadedData ? pLoadedData->iY : (pParentCell ? pParentCell->GetDataY() : 0));
+
+    apOut->z = 0.0f;
+    unsigned int uiRow = uiVertex / 17;
+    unsigned int uiCol = uiVertex % 17;
+    apOut->x = static_cast<float>(uiCol << 7) +
+        (static_cast<float>((iQuadrant & 1) << 11) + apOut->x);
+    apOut->y = static_cast<float>((iQuadrant & 2) << 10) +
+        static_cast<float>(iY << 12) +
+        static_cast<float>(uiRow << 7);
+}
+}   // namespace ns_TESObjectLAND_GetVertexLocation
+
+// @f4 0x1403a2f70
+#pragma push_macro("FORM_SLOTS")
+namespace ns_TESObjectLAND_GetGrassParameters {
+extern SettingT<INISettingCollection> fTexturePctThreshold;
+extern SettingT<INISettingCollection> iMaxGrassTypesPerTexture;
+extern float TESGrass_fWaveOffsetRange_uValue_str;  // TESGrass::fWaveOffsetRange.uValue.f
+
+class TESModel {
+public:
+    virtual void Initialize();
+    virtual void Clear();
+    virtual void Copy();
+    virtual void InitializeComponent();
+    virtual void Reserved04();
+    virtual void Reserved05();
+    virtual void Reserved06();
+    virtual const char* GetModel() const;
+};
+
+class TESGrass {
+public:
+#define FORM_SLOTS(prefix) virtual void FormSlot##prefix##0(); virtual void FormSlot##prefix##1(); virtual void FormSlot##prefix##2(); virtual void FormSlot##prefix##3(); virtual void FormSlot##prefix##4(); virtual void FormSlot##prefix##5(); virtual void FormSlot##prefix##6(); virtual void FormSlot##prefix##7();
+    FORM_SLOTS(0) FORM_SLOTS(1) FORM_SLOTS(2) FORM_SLOTS(3)
+    FORM_SLOTS(4) FORM_SLOTS(5) FORM_SLOTS(6) FORM_SLOTS(7)
+    FORM_SLOTS(8) FORM_SLOTS(9) FORM_SLOTS(A) FORM_SLOTS(B)
+#undef FORM_SLOTS
+    virtual void FormSlotC0();
+    virtual void FormSlotC1();
+    virtual void FormSlotC2();
+    virtual void FormSlotC3();
+    virtual void FormSlotC4();
+    virtual void FormSlotC5();
+    virtual void FormSlotC6();
+    virtual unsigned char GetDensity() const;
+    virtual void SetDensity(unsigned char);
+    virtual void GrassSlot105();
+    virtual void GrassSlot106();
+    virtual void GrassSlot107();
+    virtual void GrassSlot108();
+    virtual void GrassSlot109();
+    virtual void GrassSlot110();
+    virtual void GrassSlot111();
+    virtual void GrassSlot112();
+    virtual void GrassSlot113();
+    virtual void GrassSlot114();
+    virtual float GetPositionRange() const;
+    virtual void SetPositionRange(float);
+    virtual float GetHeightRange() const;
+    virtual void SetHeightRange(float);
+    virtual float GetColorRange() const;
+    virtual void SetColorRange(float);
+    virtual float GetWavePeriod() const;
+    virtual void SetWavePeriod(float);
+    virtual bool UsesVertexLighting() const;
+    virtual void SetVertexLighting(bool);
+    virtual bool UsesUniformScaling() const;
+    virtual void SetUniformScaling(bool);
+    virtual bool FitsToSlope() const;
+
+    unsigned char formState[0xc];
+    unsigned int formID;
+    unsigned char boundObjectState[0x50];
+    TESModel model;
+};
+
+class TESGrassAreaParam {
+public:
+    const char* modelPath;
+    unsigned int formID;
+    float positionRange;
+    float heightRange;
+    float colorRange;
+    float waveOffsetRange;
+    float wavePeriod;
+    bool vertexLighting;
+    bool uniformScaling;
+    bool fitToSlope;
+    unsigned int reserved;
+    float density[9];
+
+    static float AverageDensity(const TESGrassAreaParam* parameters, unsigned int index)
+    {
+        float total = 0.0f;
+        for (unsigned int sample = 0; sample < SampleCount; ++sample) {
+            const float sampleDensity = parameters[index].density[sample];
+            total = sample == 0 ? sampleDensity : total + sampleDensity;
+        }
+        return total * (1.0f / 9.0f);
+    }
+
+    void ClearDensity()
+    {
+        for (int sample = 0; sample < SampleCount; ++sample) {
+            density[sample] = 0.0f;
+        }
+    }
+
+    enum { SampleCount = 9 };
+};
+static_assert(sizeof(TESGrassAreaParam) == 0x50, "Grass parameter stride");
+
+class TESLandTexture {
+public:
+    BSSimpleList<TESGrass*>* GetGrassList();
+};
+
+class TESObjectLAND {
+public:
+    int GetGrassParameters(int quadrant, int vertex, TESGrassAreaParam* parameters, unsigned int capacity) const;
+    float GetDefaultTexturePercent(int quadrant, int vertex) const;
+
+private:
+    enum { VerticesPerSide = 17, VerticesPerQuadrant = 289, TextureLayerCount = 12 };
+    struct LoadedLand {
+        unsigned char vertexData[0x1230];
+        unsigned char textureAlpha[4][VerticesPerQuadrant][TextureLayerCount];
+        unsigned char geometryData[0x1b60];
+        TESLandTexture* defaultTexture[4];
+        TESLandTexture* textures[4][TextureLayerCount];
+    };
+    static_assert(offsetof(LoadedLand, defaultTexture) == 0x63c0, "Land texture offset");
+
+    static unsigned char BlendAlpha(const LoadedLand* land, int64_t quadrant, int64_t vertex,
+                                    unsigned int layer)
+    {
+        // One byte per layer, with one row for each vertex.
+        static_assert(offsetof(LoadedLand, textureAlpha) % TextureLayerCount == 0,
+                      "Land alpha rows start on a row boundary");
+        const int64_t row = vertex + offsetof(LoadedLand, textureAlpha) / TextureLayerCount
+            + quadrant * VerticesPerQuadrant;
+        return (reinterpret_cast<const unsigned char*>(land) + row * TextureLayerCount)[layer];
+    }
+
+    unsigned char formState[0x40];
+    LoadedLand* loadedLand;
+};
+
+// src: PC_PDB_2019 0x1403a2f70
+int TESObjectLAND::GetGrassParameters(int quadrant, int vertex, TESGrassAreaParam* parameters,
+                                     unsigned int capacity) const
+{
+    float threshold = fTexturePctThreshold.uValue.f;
+    if (!(threshold >= 0.0f)) {
+        threshold = 0.0f;
+    } else if (threshold > 1.0f) {
+        threshold = 0.9f;
+    }
+    const int maxGrassTypes = iMaxGrassTypesPerTexture.uValue.i;
+    unsigned int count = 0;
+
+    // A quadrant's base texture gets the coverage left over by the blend textures.
+    if (loadedLand->defaultTexture[quadrant]) {
+        BSSimpleList<TESGrass*>* node = loadedLand->defaultTexture[quadrant]->GetGrassList();
+        int grassTypes = 0;
+        for (; node; node = node->m_pkNext) {
+            if (count >= capacity || grassTypes > maxGrassTypes) {
+                break;
+            }
+            TESGrass* grass = node->m_item;
+            if (grass) {
+                ++grassTypes;
+                TESGrassAreaParam& area = parameters[count];
+                memset(&area, 0, sizeof(area));
+                area.modelPath = grass->model.GetModel();
+                area.formID = grass->formID;
+                area.waveOffsetRange = TESGrass_fWaveOffsetRange_uValue_str;
+                area.wavePeriod = grass->GetWavePeriod();
+                area.colorRange = grass->GetColorRange();
+                area.positionRange = grass->GetPositionRange();
+                area.heightRange = grass->GetHeightRange();
+                area.vertexLighting = grass->UsesVertexLighting();
+                area.fitToSlope = grass->FitsToSlope();
+                area.uniformScaling = grass->UsesUniformScaling();
+                const float density = grass->GetDensity() * 0.01f;
+                area.density[0] = GetDefaultTexturePercent(quadrant, vertex - VerticesPerSide - 1) > threshold ? density : 0.0f;
+                area.density[1] = GetDefaultTexturePercent(quadrant, vertex - VerticesPerSide) > threshold ? density : 0.0f;
+                area.density[2] = GetDefaultTexturePercent(quadrant, vertex - VerticesPerSide + 1) > threshold ? density : 0.0f;
+                area.density[3] = GetDefaultTexturePercent(quadrant, vertex - 1) > threshold ? density : 0.0f;
+                area.density[4] = GetDefaultTexturePercent(quadrant, vertex) > threshold ? density : 0.0f;
+                area.density[5] = GetDefaultTexturePercent(quadrant, vertex + 1) > threshold ? density : 0.0f;
+                area.density[6] = GetDefaultTexturePercent(quadrant, vertex + VerticesPerSide - 1) > threshold ? density : 0.0f;
+                area.density[7] = GetDefaultTexturePercent(quadrant, vertex + VerticesPerSide) > threshold ? density : 0.0f;
+                area.density[8] = GetDefaultTexturePercent(quadrant, vertex + VerticesPerSide + 1) > threshold ? density : 0.0f;
+                if (!(TESGrassAreaParam::AverageDensity(parameters, count) >= threshold)) {
+                    area.ClearDensity();
+                }
+                ++count;
+            }
+        }
+    }
+
+    // A blend texture must cover at least one vertex of the 3-by-3 neighborhood.
+    ptrdiff_t textureSlot = 0;
+    for (unsigned short layer = 0; layer < TextureLayerCount; ++layer, ++textureSlot) {
+        const unsigned int layerIndex = layer;
+        if (loadedLand->textures[quadrant][textureSlot] &&
+            (BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - VerticesPerSide - 1, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - VerticesPerSide, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - VerticesPerSide + 1, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - 1, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, vertex, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + 1, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + VerticesPerSide - 1, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + VerticesPerSide, layerIndex) > 25 ||
+             BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + VerticesPerSide + 1, layerIndex) > 25)) {
+            int grassTypes = 0;
+            BSSimpleList<TESGrass*>* node = loadedLand->textures[quadrant][textureSlot]->GetGrassList();
+            for (; node; node = node->m_pkNext) {
+                if (count >= capacity || grassTypes > maxGrassTypes) {
+                    break;
+                }
+                TESGrass* grass = node->m_item;
+                if (grass) {
+                    ++grassTypes;
+                    TESGrassAreaParam& area = parameters[count];
+                    memset(&area, 0, sizeof(area));
+                    area.modelPath = grass->model.GetModel();
+                    area.formID = grass->formID;
+                    area.waveOffsetRange = TESGrass_fWaveOffsetRange_uValue_str;
+                    area.wavePeriod = grass->GetWavePeriod();
+                    area.colorRange = grass->GetColorRange();
+                    area.positionRange = grass->GetPositionRange();
+                    area.heightRange = grass->GetHeightRange();
+                    area.vertexLighting = grass->UsesVertexLighting();
+                    area.fitToSlope = grass->FitsToSlope();
+                    area.uniformScaling = grass->UsesUniformScaling();
+                    const float density = grass->GetDensity() * 0.01f;
+                    const unsigned int alphaThreshold = static_cast<unsigned int>(threshold * 255.0f);
+                    area.density[2] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - VerticesPerSide + 1, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    area.density[1] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - VerticesPerSide, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    area.density[0] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - VerticesPerSide - 1, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    area.density[5] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + 1, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    area.density[4] =
+                        BlendAlpha(loadedLand, quadrant, vertex, layerIndex) > alphaThreshold ? density : 0.0f;
+                    area.density[3] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) - 1, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    area.density[8] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + VerticesPerSide + 1, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    area.density[7] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + VerticesPerSide, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    area.density[6] =
+                        BlendAlpha(loadedLand, quadrant, static_cast<int64_t>(vertex) + VerticesPerSide - 1, layerIndex)
+                            > alphaThreshold ? density : 0.0f;
+                    if (!(TESGrassAreaParam::AverageDensity(parameters, count) >= threshold)) {
+                        area.ClearDensity();
+                    }
+                    ++count;
+                }
+            }
+        }
+    }
+    return count;
+}
+}   // namespace ns_TESObjectLAND_GetGrassParameters
+#pragma pop_macro("FORM_SLOTS")
+
+// @f4 0x1403a37e0
+namespace ns_TESObjectLAND_GetLandHeight_COORD_DATA_float {
+class NiNode;
+class QueuedFile;
+class TESObjectCELL;
+
+struct COORD_DATA
+{
+    float cellX, cellY;
+    unsigned char cellCoordinates[0x8];
+    int quadrantX, quadrantY, quadrant;
+    float x, y;
+    unsigned char gridCoordinates[0x1c];
+    int corner, edgeStart, edgeEnd;
+    bool oppositeDiagonal, secondTriangle;
+};
+
+class TESObjectLAND
+{
+public:
+    bool GetLandHeight(const COORD_DATA& coords, float& height);
+
+private:
+    struct LoadedLandData
+    {
+        NiNode* blocks[4];
+        float heights[4 * 17 * 17];
+        unsigned char surfaceData[0x5330];
+        int cellX, cellY;
+        float baseHeight;
+    };
+
+    unsigned char formState[0x28];
+    unsigned int flags;
+    TESObjectCELL* pParentCell;
+    QueuedFile* pQueuedTextures;
+    LoadedLandData* pLoadedData;
+};
+
+extern "C" const float fTILESIZEREC;
+extern "C" const float real_43000000;
+
+// src: PC_PDB_2019 0x1403a37e0
+bool TESObjectLAND::GetLandHeight(const COORD_DATA& coords, float& height)
+{
+    const ptrdiff_t tile = static_cast<ptrdiff_t>(coords.quadrant) * (17 * 17);
+    const float base = pLoadedData->baseHeight;
+    const float corner = base + pLoadedData->heights[tile + coords.corner];
+    const float edgeStart = base + pLoadedData->heights[tile + coords.edgeStart];
+    const float edgeEnd = base + pLoadedData->heights[tile + coords.edgeEnd];
+
+    if (!coords.oppositeDiagonal) {
+        const float adjacentSlope = (corner - edgeStart) * fTILESIZEREC;
+        const float oppositeSlope = (edgeEnd - corner) * fTILESIZEREC;
+        if (!coords.secondTriangle)
+            height = adjacentSlope * coords.x + edgeStart + oppositeSlope * coords.y;
+        else
+            height = adjacentSlope * coords.y + edgeStart + oppositeSlope * coords.x;
+    } else if (coords.secondTriangle) {
+        const float x = real_43000000 - coords.x;
+        const float y = real_43000000 - coords.y;
+        const float xSlope = (corner - edgeEnd) * fTILESIZEREC;
+        const float ySlope = (corner - edgeStart) * fTILESIZEREC;
+        height = corner - (x * xSlope + y * ySlope);
+    } else {
+        const float xSlope = (edgeStart - corner) * fTILESIZEREC;
+        const float ySlope = (edgeEnd - corner) * fTILESIZEREC;
+        height = xSlope * coords.x + corner + ySlope * coords.y;
+    }
+    return true;
+}
+}   // namespace ns_TESObjectLAND_GetLandHeight_COORD_DATA_float
+
+// @f4 0x1403a3930
+namespace ns_TESObjectLAND_GetLandHeight_NiPoint3_float {
+extern float real_c5000000;
+
+struct PathState {
+    void* field00;
+    void* field08;
+    void* field10;
+    void* field18;
+    void* field20;
+    void* field28;
+    void* field30;
+    void* field38;
+    void* field40;
+    void* field48;
+};
+
+struct TargetDetail {
+    void* field00;
+    void* field08;
+    void* field10;
+    void* field18;
+    void* field20;
+    void* field28;
+    void* field30;
+    void* field38;
+    uint32_t flags;
+    uint32_t field44;
+    void* field48;
+    void* field50;
+    void* field58;
+    void* field60;
+    void* field68;
+    void* field70;
+    void* field78;
+    void* field80;
+    void* field88;
+    void* field90;
+    void* field98;
+    void* fieldA0;
+    void* fieldA8;
+    void* fieldB0;
+    void* fieldB8;
+    void* fieldC0;
+    void* detail;
+};
+
+struct PathQuery {
+    void* field00;
+    void* field08;
+    void* field10;
+    void* field18;
+    void* field20;
+    void* field28;
+    TargetDetail* target;
+};
+
+bool TESObjectLAND_GetCoordData(PathQuery* self, PathState* state, void* arg, int32_t mode);
+bool TESObjectLAND_GetLandHeight_COORD_DATA_float(PathQuery* self, PathState* state, float* out);
+float TESWorldSpace_GetDefaultLandHeight(void* detail);
+
+// TESObjectLAND_GetLandHeight_NiPoint3_float: evaluates the query and, when it fails, writes the default value for the target.
+bool TESObjectLAND_GetLandHeight_NiPoint3_float(PathQuery* self, void* arg, float* out)
+{
+    PathState state;
+    if (!TESObjectLAND_GetCoordData(self, &state, arg, 0)) {
+        float value = real_c5000000;
+        TargetDetail* target = self->target;
+        if (target && !(target->flags & 1)) {
+            void* detail = target->detail;
+            if (detail)
+                value = TESWorldSpace_GetDefaultLandHeight(detail);
+        }
+        *out = value;
+        return false;
+    }
+    return TESObjectLAND_GetLandHeight_COORD_DATA_float(self, &state, out);
+}
+}   // namespace ns_TESObjectLAND_GetLandHeight_NiPoint3_float
+
+// @f4 0x1403a39c0
+namespace ns_TESObjectLAND_GetLandHeight_int_int_float {
+struct TESObjectLAND_GetLandHeight_int_int_float_Result
+{
+    uint64_t unk00;
+    float    value; // 0x08
+    uint32_t unk0c;
+};
+
+void TESObjectLAND_GetVertex(void* a, void* b, void* c, TESObjectLAND_GetLandHeight_int_int_float_Result* result);
+
+// Reasoned: condition-style getter: the value of the computed result.
+bool TESObjectLAND_GetLandHeight_int_int_float(void* a, void* b, void* c, float* value)
+{
+    TESObjectLAND_GetLandHeight_int_int_float_Result result;
+    TESObjectLAND_GetVertex(a, b, c, &result);
+    *value = result.value;
+    return true;
+}
+}   // namespace ns_TESObjectLAND_GetLandHeight_int_int_float
+
+// @f4 0x1403a39f0
+namespace ns_TESObjectLAND_GetMinBlockHeight {
+extern "C" float real_7f7fffff;
+extern "C" float real_c5000000;
+extern "C" float TESWorldSpace_GetDefaultLandHeight(void* worldSpace);
+
+struct Cell
+{
+    char gap[0x40];
+    unsigned char flags;
+    char gap2[0x87];
+    void* worldSpace;
+};
+
+struct LoadedLandData
+{
+    char gap[0x20];
+    float heights[1];
+    char gap2[0x6544];
+    float offset;
+};
+
+struct TESObjectLAND
+{
+    char gap[0x30];
+    Cell* parentCell;
+    char gap2[8];
+    LoadedLandData* loadedData;
+    float GetMinBlockHeight(int iblock);
+};
+
+// src: PC_PDB_2019 0x1403a39f0
+float TESObjectLAND::GetMinBlockHeight(int iblock)
+{
+    __int64 block = iblock;
+    if ((int)block > 15)
+        return real_7f7fffff;
+    float minimum = real_7f7fffff;
+    for (int i = 0; i < 0x121; ++i)
+    {
+        float height;
+        LoadedLandData* data = loadedData;
+        if (!data)
+        {
+            height = real_c5000000;
+            Cell* cell = parentCell;
+            if (cell && !(cell->flags & 1) && cell->worldSpace)
+                height = TESWorldSpace_GetDefaultLandHeight(cell->worldSpace);
+        }
+        else
+        {
+            height = data->heights[block * 0x121 + i] + data->offset;
+        }
+        if (!(height >= minimum))
+            minimum = height;
+    }
+    return minimum;
+}
+}   // namespace ns_TESObjectLAND_GetMinBlockHeight
+
+// @f4 0x1403a3ce0
+namespace ns_TESObjectLAND_GetLandColor_COORD_DATA_NiColorA {
+struct Target;
+struct Arg;
+
+// src: reasoned name
+struct Source {
+    char unknown000[0x18];
+    uint32_t first;
+    char unknown01c[0x20];
+    uint32_t second;
+};
+
+void TESObjectLAND_GetColorA(Target* target, uint32_t first, uint32_t second, Arg* arg);
+
+// Passes the source's two values on; always succeeds.
+bool TESObjectLAND_GetLandColor_COORD_DATA_NiColorA(Target* target, const Source* source, Arg* arg)
+{
+    TESObjectLAND_GetColorA(target, source->first, source->second, arg);
+    return true;
+}
+}   // namespace ns_TESObjectLAND_GetLandColor_COORD_DATA_NiColorA
+
+// @f4 0x1403a3d00
+namespace ns_TESObjectLAND_GetLandColor_NiPoint3_NiColorA {
+extern "C" float fmodf(float dividend, float divisor);
+
+class NiColorA {
+public:
+    NiColorA() : r(0.0f), g(0.0f), b(0.0f), a(0.0f) {}
+
+    NiColorA& operator*=(float scale)
+    {
+        r *= scale;
+        g *= scale;
+        b *= scale;
+        a *= scale;
+        return *this;
+    }
+
+    NiColorA& operator+=(const NiColorA& color)
+    {
+        r += color.r;
+        g += color.g;
+        b += color.b;
+        a += color.a;
+        return *this;
+    }
+
+    NiColorA operator*(float scale) const
+    {
+        return NiColorA(*this) *= scale;
+    }
+
+    NiColorA operator+(const NiColorA& color) const
+    {
+        return NiColorA(*this) += color;
+    }
+
+    float r, g, b, a;
+};
+
+struct COORD_DATA {
+    float cellX, cellY;
+    float quadrantOffsetX, quadrantOffsetY;
+    int quadrantX, quadrantY, quadrant;
+    float x, y;
+    int quadX, quadY, vertexQuadrant;
+    NiPoint3 nearestVertexPosition;
+    int nearestVertex;
+    int corner, edgeStart, edgeEnd;
+    bool oppositeDiagonal, secondTriangle;
+};
+
+class TESObjectLAND {
+public:
+    bool GetLandColor(const NiPoint3& point, NiColorA& color);
+    bool GetCoordData(COORD_DATA* coords, const NiPoint3& point, unsigned int flags) const;
+    void GetColorA(int quadrant, int vertex, NiColorA& color) const;
+};
+
+// src: PC_PDB_2019 0x1403a3d00
+bool TESObjectLAND::GetLandColor(const NiPoint3& point, NiColorA& color)
+{
+    COORD_DATA coords;
+    if (!GetCoordData(&coords, point, 5))
+        return false;
+
+    NiColorA corner, edgeStart, edgeEnd;
+    const float x = fmodf(point.x, 128.0f) * (1.0f / 128.0f);
+    const float y = fmodf(point.y, 128.0f) * (1.0f / 128.0f);
+    const int quadrant = coords.quadrant;
+    GetColorA(quadrant, coords.corner, corner);
+    GetColorA(quadrant, coords.edgeStart, edgeStart);
+    GetColorA(quadrant, coords.edgeEnd, edgeEnd);
+
+    if (!coords.oppositeDiagonal && !coords.secondTriangle)
+        color = (edgeStart * (1.0f - x) + corner * x) * (1.0f - y) + edgeEnd * y;
+    if (!coords.oppositeDiagonal && coords.secondTriangle)
+        color = (corner * (1.0f - x) + edgeEnd * x) * y + edgeStart * (1.0f - y);
+    if (coords.oppositeDiagonal && !coords.secondTriangle)
+        color = (corner * (1.0f - x) + edgeStart * x) * (1.0f - y) + edgeEnd * y;
+    if (coords.oppositeDiagonal && coords.secondTriangle)
+        color = (edgeEnd * (1.0f - x) + corner * x) * y + edgeStart * (1.0f - y);
+    return true;
+}
+}   // namespace ns_TESObjectLAND_GetLandColor_NiPoint3_NiColorA
+
+// @f4 0x1403a4560
+namespace ns_TESObjectLAND_GetColorA {
+struct Color4 {
+    float r, g, b, a;
+};
+
+extern Color4 NiColorA_WHITE;
+
+struct RGB {
+    uint8_t r, g, b;
+};
+
+struct GridData {
+    uint8_t pad00[0x4860];
+    RGB colors[289][289];
+};
+
+struct TerrainObj {
+    uint8_t pad00[0x40];
+    GridData* grid;
+};
+
+void TESObjectLAND_GetColorA(TerrainObj* self, int32_t y, int32_t x, Color4* out) {
+    if (!self->grid) {
+        *out = NiColorA_WHITE;
+        return;
+    }
+    const float inv255 = 1.0f / 255.0f;
+    out->r = static_cast<float>(self->grid->colors[y][x].r) * inv255;
+    out->g = static_cast<float>(self->grid->colors[y][x].g) * inv255;
+    out->b = static_cast<float>(self->grid->colors[y][x].b) * inv255;
+    out->a = 1.0f;
+}
+}   // namespace ns_TESObjectLAND_GetColorA
+
+// @f4 0x1403a4620
+namespace ns_TESObjectLAND_SetColorA {
+// src: PC_PDB_2019 (NiColorA)
+class NiColorA
+{
+public:
+    float r;    // 00
+    float g;    // 04
+    float b;    // 08
+    float a;    // 0c
+};
+
+// src: PC_PDB_2019 (TESObjectLAND, reduced)
+class TESObjectLAND
+{
+public:
+    enum
+    {
+        QUAD_COUNT = 4,
+        QUAD_VERTEX_COUNT = 289     // 17 x 17 vertices per quadrant
+    };
+
+    struct LoadedLandData
+    {
+        char cUnknown0000[0x4860];
+        unsigned char ucVertexColors[QUAD_COUNT][QUAD_VERTEX_COUNT][3];    // 4860 rgb per vertex
+    };
+
+    void SetColorA(int aiBlock, int index, const NiColorA& arColor);
+
+private:
+    char cUnknown00[0x40];
+    LoadedLandData* pLoadedData;    // 40
+};
+
+// src: PC_PDB_2019 0x1403a4620
+// Stores a vertex colour of one quadrant as bytes (alpha is not kept).
+void TESObjectLAND::SetColorA(int aiBlock, int index, const NiColorA& arColor)
+{
+    pLoadedData->ucVertexColors[aiBlock][index][0] = (unsigned char)(arColor.r * 255.0f);
+    pLoadedData->ucVertexColors[aiBlock][index][1] = (unsigned char)(arColor.g * 255.0f);
+    pLoadedData->ucVertexColors[aiBlock][index][2] = (unsigned char)(arColor.b * 255.0f);
+}
+}   // namespace ns_TESObjectLAND_SetColorA
+
+// @f4 0x1403a46b0
+namespace ns_TESObjectLAND_GetGeometry_NiPoint3 {
+extern "C" bool TESObjectLAND_GetCoordData(void* self, void* out, void* a3, uint32_t a4);
+
+struct Cls {
+    uint8_t unk00[0x40];
+    void** table;
+};
+
+struct Cls_sub {
+    uint8_t unk00[0x128];
+    void** ptr128;
+    uint8_t unk130[2];
+    uint16_t count132;
+};
+
+extern "C" void* TESObjectLAND_GetGeometry_NiPoint3(Cls* self, void* a2)
+{
+    uint8_t buf[0x50];
+    if (TESObjectLAND_GetCoordData(self, buf, a2, 8)) {
+        void** table = self->table;
+        if (table != nullptr) {
+            uint32_t idx = *reinterpret_cast<uint32_t*>(buf + 0x18);
+            Cls_sub* sub = static_cast<Cls_sub*>(table[idx]);
+            if (sub != nullptr) {
+                if (sub->count132 > 0) {
+                    return *sub->ptr128;
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+}   // namespace ns_TESObjectLAND_GetGeometry_NiPoint3
+
+// @f4 0x1403a4710
+namespace ns_TESObjectLAND_GetGeometry_u_int {
+uint64_t TESObjectLAND_GetGeometry_u_int(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    if (!(value1 == 0)) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (static_cast<uint64_t>(static_cast<uint32_t>(arg2)) * 8));
+        if (!(value2 == 0)) {
+            const uint16_t value3 = *reinterpret_cast<const uint16_t*>(value2 + 0x132);
+            if (!(value3 <= 0)) {
+                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x128);
+                const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
+                return value5;
+            }
+            return static_cast<uint64_t>(0);
+        }
+        return static_cast<uint64_t>(0);
+    }
+    return static_cast<uint64_t>(0);
+}
+}   // namespace ns_TESObjectLAND_GetGeometry_u_int
+
+// @f4 0x1403a5350
+namespace ns_TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3 {
+// Reads a record of kind 5 from the source into a stack record (TESObjectLAND_GetCoordData) and, when that works, applies it with
+// the two extra arguments (TESObjectLAND_GetLandNormal_COORD_DATA_NiPoint3_NiPoint3). Real names unknown.
+
+struct Record
+{
+    char data[0x50];
+};
+
+struct Reader
+{
+    bool TESObjectLAND_GetCoordData(Record* record, void* source, uint32_t kind);
+    bool TESObjectLAND_GetLandNormal_COORD_DATA_NiPoint3_NiPoint3(Record* record, void* a, void* b);
+    bool TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3(void* source, void* a, void* b);
+};
+
+bool Reader::TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3(void* source, void* a, void* b)
+{
+    Record record;
+    if (!TESObjectLAND_GetCoordData(&record, source, 5))
+        return false;
+    return TESObjectLAND_GetLandNormal_COORD_DATA_NiPoint3_NiPoint3(&record, a, b);
+}
+}   // namespace ns_TESObjectLAND_GetLandNormal_NiPoint3_NiPoint3_NiPoint3
+
+// @f4 0x1403a5e10
+namespace ns_TESObjectLAND_VertexInRect {
+// addr: 0x1403a5e10
+// src: reasoned, PC_PDB_2019 0x1403a5e10
+// TESObjectLAND VertexInRect, tests a cell relative vertex against a world rectangle
+
+
+struct tagRECT {
+    long left;
+    long top;
+    long right;
+    long bottom;
+};
+
+class NiPoint3_1403a5e10 {
+public:
+    float x, y, z;
+};
+
+class TESObjectCELL {
+public:
+    int TESObjectCELL_GetDataX() const;   // GetDataX
+    int TESObjectCELL_GetDataY() const;   // GetDataY
+};
+
+class LoadedLandData {
+public:
+    char pad[0x6560];
+    int iX;
+    int iY;
+};
+
+class TESObjectLAND_1403a5e10 {
+public:
+    bool TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3_1403a5e10& aPoint);
+    char pad0[0x30];
+    TESObjectCELL* pParentCell;
+    void* spQueuedTextures;
+    LoadedLandData* pLoadedData;
+};
+
+bool TESObjectLAND_1403a5e10::TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3_1403a5e10& aPoint)
+{
+    if (apRect) {
+        int cellX, cellY;
+        if (pLoadedData) cellY = pLoadedData->iY;
+        else if (pParentCell) cellY = pParentCell->TESObjectCELL_GetDataY();
+        else cellY = 0;
+        cellX = 0;
+        if (pLoadedData) cellX = pLoadedData->iX;
+        else if (pParentCell) cellX = pParentCell->TESObjectCELL_GetDataX();
+        float fX = (float)(cellX << 12) + 2048.0f + aPoint.x;
+        float fY = (float)(cellY << 12) + 2048.0f + aPoint.y;
+        if (fX > (float)apRect->right || fY > (float)apRect->top || !(fX >= (float)apRect->left) || !(fY >= (float)apRect->bottom)) return false;
+    }
+    return true;
+}
+}   // namespace ns_TESObjectLAND_VertexInRect
+
+// @f4 0x1403a5f20
+namespace ns_TESObjectLAND_IsLandAltered {
+// src: REASONED tests whether any selected bits of the field are set.
+bool ByteAt28HasMaskBitsWith27(const uint8_t* fields) {
+    return (fields[40] & 0x27) != 0;
+}
+}   // namespace ns_TESObjectLAND_IsLandAltered
+
+// @f4 0x1403a5f30
+namespace ns_TESObjectLAND_IsLoaded {
+struct Flags
+{
+	char pad00[0x28];
+	unsigned char ucLow : 3;
+	unsigned char ucField : 1;
+};
+
+bool TESObjectLAND_IsLoaded(const Flags* apThis)
+{
+	return apThis->ucField;
+}
+}   // namespace ns_TESObjectLAND_IsLoaded
+
+// @f4 0x1403a5f40
+namespace ns_TESObjectLAND_MarkLoaded {
+// src: REASONED sets or clears one field bit according to the requested state.
+void SetDwordBitAt28Mask8(uint32_t* fields, bool enabled) {
+    if (enabled) {
+        fields[10] |= 0x8;
+    } else {
+        fields[10] &= ~0x8;
+    }
+}
+}   // namespace ns_TESObjectLAND_MarkLoaded
+
+// @f4 0x1403a5f60
+namespace ns_TESObjectLAND_GetDefaultTexture {
+extern void* pDefText;
+
+void* TESObjectLAND_GetDefaultTexture()
+{
+    return pDefText;
+}
+}   // namespace ns_TESObjectLAND_GetDefaultTexture
+
+// @f4 0x1403a5f70
+namespace ns_TESObjectLAND_GetDefTriListBLOCK {
+extern void* pDefTriListBLOCK;
+
+void* TESObjectLAND_GetDefTriListBLOCK()
+{
+    return pDefTriListBLOCK;
+}
+}   // namespace ns_TESObjectLAND_GetDefTriListBLOCK
+
+// @f4 0x1403a5f80
+namespace ns_TESObjectLAND_RunGeometryEnum_NiPoint3_float_void_BSGeometry_void_void {
+struct Object;
+struct Arg1;
+struct Localm18;
+
+struct Object
+{
+	char pad00[0x28];
+	unsigned char u28;
+};
+
+struct Arg1
+{
+	float f0;
+	float f4;
+	float f8;
+};
+
+struct Localm18
+{
+	float f0;
+	float f4;
+	float f8;
+	float fc;
+};
+
+void TESObjectLAND_RunGeometryEnum_NiBound_void_BSGeometry_void_void(float, void*, unsigned __int64, unsigned __int64);
+
+void TESObjectLAND_RunGeometryEnum_NiPoint3_float_void_BSGeometry_void_void(Object* apThis, Arg1* apArg1, float afArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4)
+{
+	Localm18 kLocalm18;
+	if ((apThis->u28 & 8))
+	{
+	float v0 = apArg1->f4;
+	kLocalm18.f0 = apArg1->f0;
+	float v1 = apArg1->f8;
+	kLocalm18.f4 = v0;
+	kLocalm18.f8 = v1;
+	kLocalm18.fc = afArg2;
+	TESObjectLAND_RunGeometryEnum_NiBound_void_BSGeometry_void_void(v1, &kLocalm18, auiArg3, auiArg4);
+	}
+}
+}   // namespace ns_TESObjectLAND_RunGeometryEnum_NiPoint3_float_void_BSGeometry_void_void
+
+// @f4 0x1403a5fd0
+namespace ns_TESObjectLAND_RunGeometryEnum_NiBound_void_BSGeometry_void_void {
+extern float NiPoint3_ZERO_2;
+
+struct NiBound
+{
+    NiPoint3 center;
+    union
+    {
+        volatile float radius;
+        volatile uint32_t radiusBits;
+    };
+};
+
+struct GeometryBound
+{
+    float x;
+    float y;
+    float z;
+    union
+    {
+        float radius;
+        volatile uint32_t radiusBits;
+    };
+};
+
+struct LoadedLandData
+{
+    void* blockGeometry[4];
+};
+
+class BSGeometry;
+
+typedef void (__cdecl *GeometryEnumFunc)(BSGeometry*, void*);
+
+bool NiBound_TestIntersect(float, const NiBound&, const NiPoint3&, const NiBound&, const NiPoint3&);
+void TESObjectLAND_RunGeometryEnumBlock(void*, int, const NiBound&, GeometryEnumFunc, void*);
+
+class TESObjectLAND
+{
+public:
+    void RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc EnumFunc, void* param);
+};
+
+void TESObjectLAND::RunGeometryEnum(const NiBound& affectbound, GeometryEnumFunc EnumFunc, void* param)
+{
+    if ((*(uint8_t*)((uint8_t*)this + 0x28) & 8) != 0)
+    {
+        int blockIndex = 0;
+        do
+        {
+            LoadedLandData* pLoadedData = *(LoadedLandData**)((uint8_t*)this + 0x40);
+            void* geometry = pLoadedData->blockGeometry[blockIndex];
+            GeometryBound* geometryBound = (GeometryBound*)((uint8_t*)geometry + 0xb0);
+
+            NiBound blockbound;
+            blockbound.center.x = geometryBound->x;
+            blockbound.center.y = geometryBound->y;
+            blockbound.center.z = geometryBound->z;
+            blockbound.radius = geometryBound->radius;
+            blockbound.radiusBits = geometryBound->radiusBits;
+
+            const NiPoint3& offset = *(const NiPoint3*)&NiPoint3_ZERO_2;
+            if (NiBound_TestIntersect(0.0f, affectbound, offset, blockbound, offset))
+            {
+                TESObjectLAND_RunGeometryEnumBlock(this, blockIndex, affectbound, EnumFunc, param);
+            }
+
+            ++blockIndex;
+        } while (blockIndex < 4);
+    }
+}
+}   // namespace ns_TESObjectLAND_RunGeometryEnum_NiBound_void_BSGeometry_void_void
+
+// @f4 0x1403a60e0
+namespace ns_TESObjectLAND_GetWorldOffsetForBlock {
+extern "C" int TESObjectCELL_GetDataX(void* self);
+extern "C" int TESObjectCELL_GetDataY(void* self);
+extern "C" float real_45000000;
+
+struct Cls {
+    uint8_t unk00[0x30];
+    void* unk30;
+    uint8_t unk38[8];
+    void* unk40;
+};
+
+extern "C" float* TESObjectLAND_GetWorldOffsetForBlock(Cls* self, float* out)
+{
+    int x;
+    void* p = self->unk40;
+    if (p != nullptr) {
+        x = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p) + 0x6560);
+    } else {
+        void* q = self->unk30;
+        if (q != nullptr) {
+            x = TESObjectCELL_GetDataX(q);
+        } else {
+            x = 0;
+        }
+    }
+    out[0] = static_cast<float>(x << 12) + real_45000000;
+
+    void* p2 = self->unk40;
+    int y;
+    if (p2 != nullptr) {
+        y = *reinterpret_cast<int*>(reinterpret_cast<uint8_t*>(p2) + 0x6564);
+    } else {
+        void* q2 = self->unk30;
+        if (q2 != nullptr) {
+            y = TESObjectCELL_GetDataY(q2);
+        } else {
+            y = 0;
+        }
+    }
+    out[1] = static_cast<float>(y << 12) + real_45000000;
+
+    void* p3 = self->unk40;
+    float z;
+    if (p3 != nullptr) {
+        z = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(p3) + 0x6568);
+    } else {
+        z = 0.0f;
+    }
+    out[2] = z;
+    return out;
+}
+}   // namespace ns_TESObjectLAND_GetWorldOffsetForBlock
+
+// @f4 0x1403a61a0
+namespace ns_TESObjectLAND_InitializeStatics {
+extern unsigned char TESObjectLAND_bStaticsDefined;
+void TESObjectLAND_LoadedLandData_InitSDM();
+
+void TESObjectLAND_InitializeStatics()
+{
+    TESObjectLAND_LoadedLandData_InitSDM();
+    TESObjectLAND_bStaticsDefined = 1;
+}
+}   // namespace ns_TESObjectLAND_InitializeStatics
+
+// @f4 0x1403a61c0
+namespace ns_TESObjectLAND_KillStatics {
+extern unsigned char TESObjectLAND_bStaticsDefined;
+void TESObjectLAND_LoadedLandData_KillSDM();
+
+void TESObjectLAND_KillStatics()
+{
+    if (TESObjectLAND_bStaticsDefined != 0)
+    {
+        TESObjectLAND_LoadedLandData_KillSDM();
+    }
+    TESObjectLAND_bStaticsDefined = 0;
+}
+}   // namespace ns_TESObjectLAND_KillStatics
+
+// @f4 0x1403a67a0
+namespace ns_TESObjectLAND_MergeMatchingTextures {
+struct TextureSet;
+
+struct LandTexture {
+  void *formData[4];
+  TextureSet *textureSet;
+  TextureSet *getSet() const { return textureSet; }
+};
+
+enum { layerCount = 12, verticesPerLayer = 17 * 17 };
+typedef unsigned char LandWeights[verticesPerLayer];
+
+// src: reasoned from merging terrain textures by set and assigning the base weight
+void MergeLandTextureLayers(const LandTexture *base, LandTexture **layers, LandWeights *weights) {
+  TextureSet *baseSet = base ? base->getSet() : 0;
+  for (short layer = 0; layer < layerCount; ++layer) {
+    TextureSet *set = layers[layer] ? layers[layer]->getSet() : 0;
+    if (!set)
+      continue;
+    for (short other = layer + 1; other < layerCount; ++other) {
+      TextureSet *otherSet = layers[other] ? layers[other]->getSet() : 0;
+      if (otherSet && set == otherSet) {
+        for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
+          weights[layer][vertex] += weights[other][vertex];
+          for (unsigned src = other + 1; src < layerCount; ++src)
+            weights[src - 1][vertex] = weights[src][vertex];
+          weights[layerCount - 1][vertex] = 0;
+        }
+        for (unsigned src = other + 1; src < layerCount; ++src)
+          layers[src - 1] = layers[src];
+        layers[layerCount - 1] = 0;
+        --other;
+      }
+    }
+    if (baseSet && set == baseSet) {
+      for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
+        for (unsigned src = layer + 1; src < layerCount; ++src)
+          weights[src - 1][vertex] = weights[src][vertex];
+        weights[layerCount - 1][vertex] = 0;
+      }
+      for (unsigned src = layer + 1; src < layerCount; ++src)
+        layers[src - 1] = layers[src];
+      layers[layerCount - 1] = 0;
+      --layer;
+    }
+  }
+
+  for (int vertex = 0; vertex < verticesPerLayer; ++vertex) {
+    int sum = 0;
+    for (unsigned layer = layerCount; layer > 0; --layer) {
+      sum += weights[layer - 1][vertex];
+      weights[layer][vertex] = weights[layer - 1][vertex];
+    }
+    int remainder = 255 - sum;
+    remainder = remainder < 0 ? 0 : remainder;
+    weights[0][vertex] = static_cast<unsigned char>(remainder > 255 ? 255 : remainder);
+  }
+}
+}   // namespace ns_TESObjectLAND_MergeMatchingTextures
+
+// @f4 0x1403a6a60
+namespace ns_TESObjectLAND_CreateCellHfCollision {
+class BSGeometry;
+class NiNode;
+class NiSwitchNode;
+class BSFadeNode;
+class BSMultiBoundNode;
+class NiRTTI;
+class NiAVObject : public NiRefObject {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+    virtual const NiNode* IsNode() const;
+    virtual NiNode* IsNode();
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+};
+class NiNode {
+public:
+    char sceneObject[0x128];
+    NiAVObject** m_ppkData;
+    unsigned short m_usMaxSize, m_usSize;
+};
+struct NiPoint2 { float x, y; };
+struct CFilter { unsigned uiFilter; };
+struct hknpBSMaterialProperties;
+class CellHfCollision {
+public:
+    struct CreateData {
+        NiPoint3 Scale, Translation;
+        NiPoint2 Width;
+        const float* pfHeightData;
+        const unsigned short* pShapeTagData;
+        BSGeometry** ppGeometry;
+        unsigned iGeometryCount;
+        float fOffset;
+        int iBlockSize;
+        float fFriction;
+        CFilter CollisionFilter;
+    };
+    void Kill();
+    bool Create(const CreateData&, hknpBSMaterialProperties*);
+};
+class ExtraDataList { public: CellHfCollision* GetCellHfCollision() const; };
+class TESObjectCELL {
+public:
+    char cellComponents[0x48];
+    ExtraDataList* spExtraList;
+    void GetDataXandY(int&, int&) const;
+};
+struct ShapeArray : BSTArrayHeapAllocator, BSTArrayBase {};
+extern void CellHfCollision_AddCollisionObjForShape(CellHfCollision*, ShapeArray&, const CellHfCollision::CreateData&);
+extern void BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(ShapeArray*, bool);
+extern int TESObjectCELL_GetHideLand_u_int(const TESObjectCELL*, unsigned);
+namespace HeightField { unsigned QHighResEdgeSize(); }
+extern float fLandFriction_uValue_str;
+extern const float real_45000000, real_3f800000;
+extern NiPoint2 width_TESLand;
+extern unsigned S19_TESLand;
+struct TESChildCell { virtual ~TESChildCell(); };
+class TESObjectLAND : public TESForm, public TESChildCell {
+public:
+    struct LoadedLandData {
+        NiNode* ppMesh[4];
+        float pfHeights[1156];
+        unsigned char pPercentArrays[13872];
+        unsigned char pColors[3468];
+        unsigned char pNormals[3468];
+        ShapeArray SaveLoadHfDataA;
+        char texturesAndBounds[0x6568 - 0x6390];
+        float fBaseHeight;
+    };
+    struct { unsigned iFlags; } Data;
+    TESObjectCELL* pParentCell;
+    void* spQueuedTextures;
+    LoadedLandData* pLoadedData;
+    void CreateCellHfCollision(float*, unsigned short*, hknpBSMaterialProperties*, unsigned, bool);
+};
+// src: PC_PDB_2019 0x1403a6a60
+void TESObjectLAND::CreateCellHfCollision(float* apHeights, unsigned short* apShapeTags, hknpBSMaterialProperties* apMaterialProperties, unsigned auiSize, bool abForce)
+{
+    if (!pParentCell) return;
+    CellHfCollision* collision = pParentCell->spExtraList->GetCellHfCollision();
+    if (!collision || !pLoadedData) return;
+    if (!apHeights) apHeights = pLoadedData->pfHeights;
+    collision->Kill();
+    BSGeometry* pquadstrips[4];
+    for (unsigned char quad = 0; quad < 4; ++quad) {
+        pquadstrips[quad] = 0;
+        NiNode* node = pLoadedData->ppMesh[quad];
+        if (node && (TESObjectCELL_GetHideLand_u_int(pParentCell, quad) != 2 || abForce)) {
+            pquadstrips[quad] = node->m_usSize > 0 && node->m_ppkData[0] ? node->m_ppkData[0]->IsGeometry() : 0;
+        }
+    }
+    CellHfCollision::CreateData cdata;
+    cdata.pfHeightData = apHeights;
+    cdata.pShapeTagData = apShapeTags;
+    cdata.ppGeometry = pquadstrips;
+    cdata.iGeometryCount = 4;
+    cdata.fFriction = fLandFriction_uValue_str;
+    cdata.CollisionFilter.uiFilter = 0x10011;
+    cdata.fOffset = pLoadedData->fBaseHeight;
+    unsigned edge = (Data.iFlags & 0x20) ? HeightField::QHighResEdgeSize() : 17;
+    float scale = real_45000000 / float(edge - 1);
+    cdata.Scale.x = scale;
+    cdata.Scale.y = real_3f800000;
+    cdata.Scale.z = scale;
+    cdata.iBlockSize = edge;
+    int ix, iy;
+    pParentCell->GetDataXandY(ix, iy);
+    if (!(S19_TESLand & 1)) {
+        S19_TESLand |= 1;
+        width_TESLand.x = real_45000000;
+        width_TESLand.y = real_45000000;
+    }
+    const NiPoint2& halfCell = width_TESLand;
+    const NiPoint2 center = {float(ix * 4096) + halfCell.x, float(iy * 4096) + halfCell.y};
+    cdata.Translation.x = center.x;
+    cdata.Translation.y = center.y;
+    cdata.Translation.z = 0.0f;
+    cdata.Width = halfCell;
+    if (!pLoadedData->SaveLoadHfDataA.size)
+        collision->Create(cdata, apMaterialProperties);
+    else
+        CellHfCollision_AddCollisionObjForShape(collision, pLoadedData->SaveLoadHfDataA, cdata);
+    BSTArray_hkRefPtr_hknpShape_BSTArrayHeapAllocator_Clear(&pLoadedData->SaveLoadHfDataA, true);
+}
+}   // namespace ns_TESObjectLAND_CreateCellHfCollision
+
+// @f4 0x1403a6d30
+namespace ns_TESObjectLAND_IsLandMarkedHiRes {
+struct Object
+{
+    uint32_t TESObjectLAND_IsLandMarkedHiRes() const;
+
+    uint8_t unk00[0x28];
+    uint32_t unkBits : 5; // 0x28
+    uint32_t flag : 1;    // bit 5
+};
+
+// Returns flag bit 5.
+uint32_t Object::TESObjectLAND_IsLandMarkedHiRes() const
+{
+    return flag;
+}
+}   // namespace ns_TESObjectLAND_IsLandMarkedHiRes
+
+// @f4 0x1403a6e40
+namespace ns_TESObjectLAND_GetVertex {
+extern float real_c5000000;
+extern float lambda_1472f570_operator_call_helper[];
+
+extern "C" float TESWorldSpace_GetDefaultLandHeight(void* p);
+
+struct TESForm_1403a6e40
+{
+    char pad00[0x40];
+    uint8_t flags40;
+    char pad41[0xc8 - 0x41];
+    void* world;
+};
+
+struct LoadedLandData
+{
+    char pad00[0x20];
+    float heights[1];
+};
+
+class TESObjectLAND
+{
+public:
+    char pad00[0x30];
+    TESForm_1403a6e40* parentCell;
+    char pad38[8];
+    LoadedLandData* loadedData;
+
+    // src: PC_PDB_2019 0x1403a6e40
+    void GetVertex(int aiblock, int index, NiPoint3& vert) const;
+};
+
+void TESObjectLAND::GetVertex(int aiblock, int index, NiPoint3& vert) const
+{
+    if (!loadedData)
+    {
+        TESForm_1403a6e40* cell = parentCell;
+        float height = real_c5000000;
+        if (cell && !(cell->flags40 & 1) && cell->world)
+            height = TESWorldSpace_GetDefaultLandHeight(cell->world);
+        vert.z = height;
+        vert.x = 0.0f;
+        vert.y = 0.0f;
+        return;
+    }
+    int row = index / 17;
+    int col = index - row * 17;
+    vert.x = (float)(col * 128) + lambda_1472f570_operator_call_helper[aiblock + 0x59d6b38 / 4];
+    vert.y = (float)(row * 128) + lambda_1472f570_operator_call_helper[aiblock + 0x59d6b48 / 4];
+    float z = loadedData->heights[aiblock * 0x121 + index];
+    vert.z = z;
+    vert.z = vert.z + *(float*)((char*)loadedData + 0x6568);
+}
+}   // namespace ns_TESObjectLAND_GetVertex
+
+// @f4 0x1403a6f20
+namespace ns_TESObjectLAND_GetNormal {
+class NiPoint3 {
+public:
+    float x, y, z;
+    void Unitize();
+};
+
+struct NormalTriplet {
+    int8_t x, y, z;
+};
+
+struct LandData {
+    uint8_t pad00[0x55EC];
+    NormalTriplet normals[289][289];
+};
+
+struct TESObjectLAND {
+    uint8_t pad00[0x40];
+    LandData* data;
+};
+
+void TESObjectLAND_GetNormal(const TESObjectLAND* land, int32_t row, int32_t col, NiPoint3* out) {
+    if (!land->data) {
+        out->x = 0.0f;
+        out->y = 0.0f;
+        out->z = 1.0f;
+        return;
+    }
+    out->x = static_cast<float>(land->data->normals[row][col].x) * (1.0f / 127.0f);
+    out->y = static_cast<float>(land->data->normals[row][col].y) * (1.0f / 127.0f);
+    out->z = static_cast<float>(land->data->normals[row][col].z) * (1.0f / 127.0f);
+    out->Unitize();
+}
+}   // namespace ns_TESObjectLAND_GetNormal
+
+// @f4 0x1403a6fc0
+namespace ns_TESObjectLAND_SetVertex {
+extern "C" void TESObjectLAND_SetVertex(void* self, int32_t x, int32_t y, void* r9)
+{
+    uint8_t* base = reinterpret_cast<uint8_t*>(self);
+    uint8_t* field = *reinterpret_cast<uint8_t**>(base + 0x40);
+    if (field != nullptr) {
+        float value = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r9) + 8);
+        value -= *reinterpret_cast<float*>(field + 0x6568);
+        int64_t ix = static_cast<int64_t>(x);
+        int64_t iy = static_cast<int64_t>(y);
+        int64_t index = ix * 0x121 + iy;
+        *reinterpret_cast<float*>(field + index * 4 + 0x20) = value;
+    }
+}
+}   // namespace ns_TESObjectLAND_SetVertex
+
+// @f4 0x1403a7000
+namespace ns_TESObjectLAND_SetNormal_int_int_CHAR_NORM {
+void TESObjectLAND_SetNormal_int_int_CHAR_NORM(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+    if (!(value1 == 0)) {
+        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(arg4);
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) + value1 + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) * 2) + 0x55ec) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+        const uint8_t value5 = *reinterpret_cast<const uint8_t*>(arg4 + 0x1);
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) * 2) + value4 + 0x55ed) = static_cast<uint8_t>(static_cast<uint32_t>(value5));
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1 + 0x40);
+        const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arg4 + 0x2);
+        *reinterpret_cast<uint8_t*>((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg3)))) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(arg2)))) * 0x121)) * 2) + value7 + 0x55ee) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
+    }
+}
+}   // namespace ns_TESObjectLAND_SetNormal_int_int_CHAR_NORM
+
+// @f4 0x1403a7060
+namespace ns_TESObjectLAND_SetNormal_int_int_NiPoint3 {
+// addr: 0x1403a7060
+// src: reasoned
+
+struct NiColor {
+    float r;
+    float g;
+    float b;
+};
+
+struct LandData {
+    uint8_t unk00[0x55ec];
+    int8_t normals[0x121][0x121][3];
+};
+
+struct LandNormals {
+    void TESObjectLAND_SetNormal_int_int_NiPoint3(int32_t row, int32_t column, const NiColor& normal);
+
+    uint8_t unk00[0x40];
+    LandData* data;
+};
+
+// Stores a terrain vertex normal as signed bytes scaled by 127.
+void LandNormals::TESObjectLAND_SetNormal_int_int_NiPoint3(int32_t row, int32_t column, const NiColor& normal) {
+    if (data) {
+        data->normals[row][column][0] = static_cast<int8_t>(static_cast<int32_t>(normal.r * 127.0f));
+        data->normals[row][column][1] = static_cast<int8_t>(static_cast<int32_t>(normal.g * 127.0f));
+        data->normals[row][column][2] = static_cast<int8_t>(static_cast<int32_t>(normal.b * 127.0f));
+    }
+}
+}   // namespace ns_TESObjectLAND_SetNormal_int_int_NiPoint3
+
+// @f4 0x1403a70e0
+namespace ns_TESObjectLAND_RunGeometryEnumBlock {
+class NiBound {
+public:
+    NiBound(const NiBound& bound) : m_kCenter(bound.m_kCenter), m_fRadius(bound.m_fRadius) {}
+
+    void CopyRadius(const NiBound& bound) { memcpy(&m_fRadius, &bound.m_fRadius, sizeof(m_fRadius)); }
+
+    static bool TestIntersect(float time, const NiBound& first, const NiPoint3& firstVelocity,
+                              const NiBound& second, const NiPoint3& secondVelocity);
+
+private:
+    NiPoint3 m_kCenter;
+    float m_fRadius;
+};
+
+class NiAVObject {
+public:
+    const NiBound& GetWorldBound() const { return m_kWorldBound; }
+
+private:
+    unsigned char m_objectAndTransformState[0xb0];
+    NiBound m_kWorldBound;
+    unsigned char m_previousTransformAndCollisionState[0x60];
+};
+
+class BSGeometry : public NiAVObject {};
+
+class NiNode : public NiAVObject {
+public:
+    BSGeometry* GetLandGeometry() const { return static_cast<BSGeometry*>(m_kChildren.data[0]); }
+
+private:
+    struct ChildArray {
+        void* dispatch;
+        NiAVObject** data;
+        unsigned short capacity, size, count, growBy;
+    } m_kChildren;
+};
+
+class TESObjectLAND {
+protected:
+    void RunGeometryEnumBlock(int block, const NiBound& bound, void (*visit)(BSGeometry*, void*), void* context);
+
+private:
+    enum { kGeometryLoaded = 8 };
+    unsigned char m_formState[0x28];
+    unsigned int m_landFlags;
+    unsigned char m_textureAndCellState[0x14];
+    NiNode** m_landBlocks;
+};
+
+extern const NiPoint3 NiPoint3_ZERO_2;
+
+// src: PC_PDB_2019 0x1403a70e0
+void TESObjectLAND::RunGeometryEnumBlock(int block, const NiBound& bound,
+                                        void (*visit)(BSGeometry*, void*), void* context) {
+    if (m_landFlags & kGeometryLoaded) {
+        BSGeometry* geometry = m_landBlocks[block]->GetLandGeometry();
+        const NiBound& worldBound = geometry->GetWorldBound();
+        NiBound geometryBound(worldBound);
+        geometryBound.CopyRadius(worldBound);
+        if (NiBound::TestIntersect(0.0f, bound, NiPoint3_ZERO_2, geometryBound, NiPoint3_ZERO_2))
+            visit(geometry, context);
+    }
+}
+}   // namespace ns_TESObjectLAND_RunGeometryEnumBlock
+
+// @f4 0x1403a7850
+namespace ns_TESObjectLAND_LoadedLandData_KillSDM {
+extern __declspec(thread) unsigned etMemContextS_2;
+struct MemoryManager {
+  void MemoryManager_UpdateInitState(unsigned *state);
+  void MemoryManager_Deallocate(void *memory, bool aligned);
+};
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned MemoryManager_Instance_uiinitFence;
+static inline void freeMemory(void *memory) {
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
+  MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(memory, false);
+}
+struct MemoryContext {
+  unsigned previous;
+  MemoryContext(unsigned category) : previous(etMemContextS_2) {
+    etMemContextS_2 = category;
+  }
+  void restore() const { etMemContextS_2 = previous; }
+};
+struct GrassPage {
+  char pageData[0x6570];
+  GrassPage *next;
+  void TESObjectLAND_LoadedLandData_dtor();
+  ~GrassPage() { TESObjectLAND_LoadedLandData_dtor(); }
+  static void operator delete(void *p) { freeMemory(p); }
+};
+struct GrassResource {
+  virtual ~GrassResource();
+};
+extern GrassPage *pLoadedLandDataFreeHead;
+extern unsigned uiCurrentOutstanding, uiCurrentCacheSize_2;
+extern GrassResource *pDefText, *pDefTextTexSet;
+extern void *pDefTriListBLOCK, *pDefColorBLOCK, *pDefNormalBLOCK, *pDefTextureBLOCK,
+    *pDefNormalSetBLOCK;
+extern void *ppDefVertexBLOCK[4];
+
+void TESObjectLAND_LoadedLandData_KillSDM() {
+  MemoryContext context(105);
+  GrassPage *page = pLoadedLandDataFreeHead;
+  while (page) {
+    GrassPage *old = page;
+    page = page->next;
+    delete old;
+  }
+  uiCurrentOutstanding = 0;
+  uiCurrentCacheSize_2 = 0;
+  pLoadedLandDataFreeHead = 0;
+  delete pDefText;
+  pDefText = 0;
+  delete pDefTextTexSet;
+  pDefTextTexSet = 0;
+  freeMemory(pDefTriListBLOCK);
+  freeMemory(pDefColorBLOCK);
+  freeMemory(pDefNormalBLOCK);
+  freeMemory(pDefTextureBLOCK);
+  freeMemory(pDefNormalSetBLOCK);
+  pDefTriListBLOCK = 0;
+  pDefColorBLOCK = 0;
+  pDefNormalBLOCK = 0;
+  pDefTextureBLOCK = 0;
+  pDefNormalSetBLOCK = 0;
+  for (int i = 0; i < 4; ++i) {
+    freeMemory(ppDefVertexBLOCK[i]);
+    ppDefVertexBLOCK[i] = 0;
+  }
+  context.restore();
+}
+}   // namespace ns_TESObjectLAND_LoadedLandData_KillSDM
+
+// @f4 0x1403a7be0
+namespace ns_TESObjectLAND_LoadedLandData_Release {
+class MemoryManager;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
+extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
+extern __declspec(thread) unsigned etMemContextS_2;
+struct AutoMemContext {
+  unsigned previous;
+  AutoMemContext(unsigned context) throw() : previous(etMemContextS_2) {
+    etMemContextS_2 = context;
+  }
+  ~AutoMemContext() throw() { etMemContextS_2 = previous; }
+};
+static inline MemoryManager *GetMemoryManager() throw() {
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
+}
+
+class NiNode;
+class TESLandTexture;
+class hknpShape;
+class NiRefObject {
+public:
+  virtual ~NiRefObject();
+  virtual void DeleteThis();
+  volatile long uiRefCount;
+};
+class BSTriShape : public NiRefObject {};
+template <class T> class NiPointer {
+public:
+  T *m_pObject;
+  NiPointer &operator=(T *p) throw() {
+    if (m_pObject != p) {
+      T *old = m_pObject;
+      m_pObject = p;
+      if (p)
+        _InterlockedIncrement(&p->uiRefCount);
+      if (old && _InterlockedDecrement(&old->uiRefCount) == 0)
+        old->DeleteThis();
+    }
+    return *this;
+  }
+};
+struct NiPoint2 {
+  float x, y;
+  NiPoint2() {}
+  NiPoint2(float a, float b) : x(a), y(b) {}
+};
+struct CHAR_NORM {
+  char x, y, z;
+};
+struct SaveLoadArray {
+  void *data;
+  unsigned capacity;
+  unsigned pad;
+  unsigned size;
+  unsigned pad2;
+};
+
+extern TESLandTexture *pDefText;
+extern BSSpinLock LoadedLandDataCacheLock;
+extern unsigned uiCurrentCacheSize_2;
+extern unsigned uiCurrentOutstanding;
+
+class TESObjectLAND {
+public:
+  struct LoadedLandData {
+    NiNode *ppMesh[4];
+    float pfHeights[1156];
+    unsigned char pPercentArrays[4][289][12];
+    unsigned char pColors[4][289][3];
+    CHAR_NORM pNormals[4][289];
+    SaveLoadArray SaveLoadHfDataA;
+    NiPointer<BSTriShape> spGeom[4];
+    NiPointer<BSTriShape> spBorder;
+    NiPoint2 HeightExtents;
+    TESLandTexture *pDefQuadTexture[4];
+    TESLandTexture *pQuadTextureArray[4][12];
+    int iCellX;
+    int iCellY;
+    float fBaseHeight;
+    LoadedLandData *pNext;
+
+    static void Release(LoadedLandData *apLoadedLandData) throw();
+    static void operator delete(void *p) throw() {
+      MemoryManager_Deallocate(GetMemoryManager(), p, false);
+    }
+
+  private:
+    ~LoadedLandData() throw();
+  };
+};
+extern TESObjectLAND::LoadedLandData *pLoadedLandDataFreeHead;
+
+// src: PC_PDB_2019 0x1403a7be0
+void TESObjectLAND::LoadedLandData::Release(LoadedLandData *apLoadedLandData) throw() {
+  AutoMemContext context(0x69);
+  if (apLoadedLandData) {
+    LoadedLandDataCacheLock.Lock();
+    if (uiCurrentCacheSize_2 + uiCurrentOutstanding < 37) {
+      ++uiCurrentCacheSize_2;
+      for (int i = 0; i < 4; ++i)
+        apLoadedLandData->pDefQuadTexture[i] = pDefText;
+      apLoadedLandData->HeightExtents = NiPoint2(FLT_MAX, -FLT_MAX);
+      apLoadedLandData->spBorder = 0;
+      apLoadedLandData->fBaseHeight = 0.0f;
+      apLoadedLandData->pNext = pLoadedLandDataFreeHead;
+      pLoadedLandDataFreeHead = apLoadedLandData;
+    } else {
+      delete apLoadedLandData;
+    }
+    --uiCurrentOutstanding;
+    LoadedLandDataCacheLock.Unlock();
+  }
+}
+}   // namespace ns_TESObjectLAND_LoadedLandData_Release
+
+// @f4 0x1403a7d70
+namespace ns_TESObjectLAND_LoadedLandData_ctor {
+extern "C" void BSTArrayHeapAllocator_ctor(void* self);
+extern "C" void BSTArrayBase_ctor(void* self);
+extern uint64_t pDefText;
+
+struct RefObject
+{
+    virtual ~RefObject();
+    virtual void DeleteThis();
+    volatile long refCount;
+};
+
+struct Ptr
+{
+    RefObject* ptr;
+
+    Ptr() : ptr(0) {}
+
+    void Reset()
+    {
+        RefObject* old = ptr;
+        if (old) {
+            ptr = 0;
+            long count0 = _InterlockedDecrement(&old->refCount);
+            if (count0 == 0)
+                old->DeleteThis();
+        }
+    }
+};
+
+struct Member6378
+{
+    void* unk0;
+    void* unk8;
+    Member6378() { BSTArrayHeapAllocator_ctor(this); }
+};
+
+struct Member6388
+{
+    void* unk0;
+    Member6388() { BSTArrayBase_ctor(this); }
+};
+
+struct Range
+{
+    void* unk0;
+    float unk8;
+    float unkc;
+    Range()
+    {
+        unk8 = 3.402823466e+38f;
+        unkc = -3.402823466e+38f;
+        unk0 = 0;
+    }
+};
+
+class TESObjectLAND
+{
+public:
+    struct LoadedLandData
+    {
+        void* unk0[4];
+        uint8_t unk20[0x6378 - 0x20];
+        Member6378 unk6378;
+        Member6388 unk6388;
+        Ptr unk6390[4];
+        Range unk63b0;
+        uint64_t unk63c0[4];
+        uint8_t unk63e0[0x6560 - 0x63e0];
+        void* unk6560;
+        uint32_t unk6568;
+
+        LoadedLandData();
+    };
+};
+
+// src: PC_PDB_2019 0x1403a7d70
+TESObjectLAND::LoadedLandData::LoadedLandData() : unk6560(0), unk6568(0)
+{
+    for (uint32_t i = 0; i < 4; ++i) {
+        unk0[i] = 0;
+        unk6390[i].Reset();
+        unk63c0[i] = pDefText;
+    }
+}
+}   // namespace ns_TESObjectLAND_LoadedLandData_ctor
+
+// @f4 0x1403a7ff0
+namespace ns_TESObjectLAND_RemoveFromLandShaderBuffers {
+// Does nothing (an empty override or callback).
+void TESObjectLAND_RemoveFromLandShaderBuffers()
+{
+}
+}   // namespace ns_TESObjectLAND_RemoveFromLandShaderBuffers
+
+// @f4 0x1403a8000
+namespace ns_TESObjectLAND_UpdateGPUShaderBuffers {
+// Does nothing (an empty override or callback).
+void TESObjectLAND_UpdateGPUShaderBuffers()
+{
+}
+}   // namespace ns_TESObjectLAND_UpdateGPUShaderBuffers
+
+// @f4 0x1403a8010
+namespace ns_TESObjectLAND_ClearLandShaderBuffers {
+// Does nothing (an empty override or callback).
+void TESObjectLAND_ClearLandShaderBuffers()
+{
+}
+}   // namespace ns_TESObjectLAND_ClearLandShaderBuffers
+
+// @f4 0x1403a8020
+namespace ns_TESObjectLAND_CullLandShaderBuffers {
+// Does nothing (an empty override or callback).
+void TESObjectLAND_CullLandShaderBuffers()
+{
+}
+}   // namespace ns_TESObjectLAND_CullLandShaderBuffers
+
+// @f4 0x1403a8030
+namespace ns_TESObjectLAND_DebugOutputLandShaderData {
+// Does nothing (an empty override or callback).
+void TESObjectLAND_DebugOutputLandShaderData()
+{
+}
+}   // namespace ns_TESObjectLAND_DebugOutputLandShaderData
+
+// @f4 0x1429cb5b0
+namespace ns_init_TESObjectLAND_sDefaultLandDiffuseTexture {
+// dynamic initializer for 'TESObjectLAND::sDefaultLandDiffuseTexture'  // src: PDB 1.10.155
+
+extern unsigned tls_index;                        // _tls_index
+extern unsigned __int64 SettingT_INISettingCollection_pCollection;                // INISettingCollection instance
+extern unsigned char TESObjectLAND_sDefaultLandDiffuseTexture[];                 // sDefaultLandDiffuseTexture setting
+extern "C" __declspec(thread) int etMemContextS_2;      // dynamic-initialization guard
+
+void SettingT_INISettingCollection_InitCollection();                    // initialize the INI settings collection
+__int64 atexit_atonexit(__int64);          // register an atexit callback
+void atexit_TESObjectLAND_sDefaultLandDiffuseTexture();                    // atexit destructor for the setting
+
+typedef void (*AddSettingFn)(void* collection, void* setting);
+
+__int64 init_TESObjectLAND_sDefaultLandDiffuseTexture()
+{
+    int savedGuard = etMemContextS_2;
+    etMemContextS_2 = 99;
+
+    SettingT_INISettingCollection_InitCollection();
+
+    void* collection = (void*)SettingT_INISettingCollection_pCollection;
+    AddSettingFn* vtable = *(AddSettingFn**)collection;
+    vtable[1](collection, TESObjectLAND_sDefaultLandDiffuseTexture);
+
+    etMemContextS_2 = savedGuard;
+
+    return atexit_atonexit((__int64)atexit_TESObjectLAND_sDefaultLandDiffuseTexture);
+}
+}   // namespace ns_init_TESObjectLAND_sDefaultLandDiffuseTexture
+
+// @f4 0x1429cb610
+namespace ns_init_TESObjectLAND_sDefaultLandNormalTexture {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting TESObjectLAND_sDefaultLandNormalTexture;   // INISetting "sDefaultLandNormalTexture:Landscape"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_TESObjectLAND_sDefaultLandNormalTexture();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "sDefaultLandNormalTexture:Landscape": registers it with the INISettingCollection.
+// src: STRING "sDefaultLandNormalTexture:Landscape" (the key of the setting at TESObjectLAND_sDefaultLandNormalTexture)
+void InitINISetting_sDefaultLandNormalTexture_Landscape()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&TESObjectLAND_sDefaultLandNormalTexture);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_TESObjectLAND_sDefaultLandNormalTexture);
+}
+}   // namespace ns_init_TESObjectLAND_sDefaultLandNormalTexture
+
+// @f4 0x1429cb670
+namespace ns_init_TESObjectLAND_sDefaultLandSpecularTexture {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting TESObjectLAND_sDefaultLandSpecularTexture;   // INISetting "sDefaultLandSpecularTexture:Landscape"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_TESObjectLAND_sDefaultLandSpecularTexture();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "sDefaultLandSpecularTexture:Landscape": registers it with the INISettingCollection.
+// src: STRING "sDefaultLandSpecularTexture:Landscape" (the key of the setting at TESObjectLAND_sDefaultLandSpecularTexture)
+void InitINISetting_sDefaultLandSpecularTexture_Landscape()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&TESObjectLAND_sDefaultLandSpecularTexture);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_TESObjectLAND_sDefaultLandSpecularTexture);
+}
+}   // namespace ns_init_TESObjectLAND_sDefaultLandSpecularTexture
+
+// @f4 0x1429cb6d0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLand {
+extern unsigned char EmptyIdentifierSC_TESLand[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_TESLand()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESLand, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESLand
+
+// @f4 0x1429cb6e0
+namespace ns_init_LoadedLandDataCacheLock {
+extern int LoadedLandDataCacheLock_uiLockCount;
+
+void init_LoadedLandDataCacheLock()
+{
+    LoadedLandDataCacheLock_uiLockCount = 0;
+}
+}   // namespace ns_init_LoadedLandDataCacheLock
+
+// @f4 0x1429cb810
+namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand {
+extern float fHk2BSScaleSC_TESLand;
+extern float fBS2HkScaleSC_TESLand;
+
+float init_bhkConvert_fBS2HkScaleSC_TESLand()
+{
+    fBS2HkScaleSC_TESLand = 1.0f / fHk2BSScaleSC_TESLand;
+    return 1.0f / fHk2BSScaleSC_TESLand;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLand
+
+// @f4 0x1429cbe20
+namespace ns_init_sLandFactory {
+extern unsigned char sLandFactory[];
+void IFormFactory_RegisterFormFactory(unsigned char, void*);
+void atexit_atonexit(void (*)());
+void atexit_sLandFactory();
+
+void init_sLandFactory()
+{
+    IFormFactory_RegisterFormFactory(0x4b, sLandFactory);
+    atexit_atonexit(atexit_sLandFactory);
+}
+}   // namespace ns_init_sLandFactory
+
+// @f4 0x1429cbe50
+namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLand {
+extern "C" float fBS2HkScaleSC_TESLand;
+extern "C" float vBS2HkScaleSC_TESLand;
+extern "C" float vBS2HkScaleSC_m128_f32_1_TESLand;
+extern "C" float vBS2HkScaleSC_m128_f32_2_TESLand;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vBS2HkScaleSC_TESLand()
+{
+    float v = fBS2HkScaleSC_TESLand;
+    vBS2HkScaleSC_TESLand = v;
+    vBS2HkScaleSC_m128_f32_1_TESLand = v;
+    vBS2HkScaleSC_m128_f32_2_TESLand = v;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESLand
+
+// @f4 0x1429cbe80
+namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLand {
+extern "C" float fHk2BSScaleSC_TESLand;
+extern "C" float vHk2BSScaleSC_TESLand;
+extern "C" float vHk2BSScaleSC_m128_f32_1_TESLand;
+extern "C" float vHk2BSScaleSC_m128_f32_2_TESLand;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_TESLand()
+{
+    float v = fHk2BSScaleSC_TESLand;
+    vHk2BSScaleSC_TESLand = v;
+    vHk2BSScaleSC_m128_f32_1_TESLand = v;
+    vHk2BSScaleSC_m128_f32_2_TESLand = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESLand
+
+// @f4 0x142b689e0
+namespace ns_atexit_TESObjectLAND_sDefaultLandDiffuseTexture {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "sDefaultLandDiffuseTexture:Landscape".
+extern SettingT<INISettingCollection> TESObjectLAND_sDefaultLandDiffuseTexture;
+
+// Exit-time destructor of the INI setting "sDefaultLandDiffuseTexture:Landscape".  src: STRING "sDefaultLandDiffuseTexture:Landscape" (the setting's key)
+void DestroyINISetting_sDefaultLandDiffuseTexture_Landscape()
+{
+    TESObjectLAND_sDefaultLandDiffuseTexture.~SettingT();
+}
+}   // namespace ns_atexit_TESObjectLAND_sDefaultLandDiffuseTexture
+
+// @f4 0x142b68a20
+namespace ns_atexit_TESObjectLAND_sDefaultLandNormalTexture {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "sDefaultLandNormalTexture:Landscape".
+extern SettingT<INISettingCollection> TESObjectLAND_sDefaultLandNormalTexture;
+
+// Exit-time destructor of the INI setting "sDefaultLandNormalTexture:Landscape".  src: STRING "sDefaultLandNormalTexture:Landscape" (the setting's key)
+void DestroyINISetting_sDefaultLandNormalTexture_Landscape()
+{
+    TESObjectLAND_sDefaultLandNormalTexture.~SettingT();
+}
+}   // namespace ns_atexit_TESObjectLAND_sDefaultLandNormalTexture
+
+// @f4 0x142b68a60
+namespace ns_atexit_TESObjectLAND_sDefaultLandSpecularTexture {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "sDefaultLandSpecularTexture:Landscape".
+extern SettingT<INISettingCollection> TESObjectLAND_sDefaultLandSpecularTexture;
+
+// Exit-time destructor of the INI setting "sDefaultLandSpecularTexture:Landscape".  src: STRING "sDefaultLandSpecularTexture:Landscape" (the setting's key)
+void DestroyINISetting_sDefaultLandSpecularTexture_Landscape()
+{
+    TESObjectLAND_sDefaultLandSpecularTexture.~SettingT();
+}
+}   // namespace ns_atexit_TESObjectLAND_sDefaultLandSpecularTexture

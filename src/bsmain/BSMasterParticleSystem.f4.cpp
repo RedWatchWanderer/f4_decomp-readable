@@ -1,0 +1,193 @@
+// Functions of bsmain/BSMasterParticleSystem in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "NiObject.h"
+#include <new>
+
+// @f4 0x141cf9fe0
+namespace ns_BSMasterParticleSystem_CreateObject {
+// The game's heap.  src: modding community (Buffout 4 PDB)
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
+    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
+    void* Allocate(size_t size, uint32_t alignment, bool aligned);
+};
+
+// The MemoryManager singleton.  src: reasoned
+extern MemoryManager MemoryManager_Instance_cbuffer;
+// Its init state (2 when ready).  src: reasoned
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+// Sets the thread's memory context for its lifetime.  src: reasoned
+struct MemoryContextScope {
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    uint32_t saved;
+};
+
+// The base of Gamebryo's streamable objects.  src: RTTI
+// src: RTTI
+class BSMasterParticleSystem : public NiObject {
+public:
+    // BSMasterParticleSystem::BSMasterParticleSystem  // src: modding community (Buffout 4 PDB)
+    BSMasterParticleSystem* BSMasterParticleSystem_ctor();
+
+    static NiObject* CreateObject();
+};
+
+// Makes an empty object for the stream loader.  src: modding community (Buffout 4 PDB)
+NiObject* BSMasterParticleSystem::CreateObject()
+{
+    MemoryContextScope context(59);
+    void* memory = GetMemoryManager().Allocate(0x180, 0x10, true);  // sizeof(BSMasterParticleSystem)
+    if (memory) {
+        return static_cast<BSMasterParticleSystem*>(memory)->BSMasterParticleSystem_ctor();
+    }
+    return 0;
+}
+}   // namespace ns_BSMasterParticleSystem_CreateObject
+
+// @f4 0x141cfa180
+namespace ns_BSMasterParticleSystem_UpdateDownwardPass {
+class NiCamera;
+class NiAVObject;
+class NiParticles;
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    uint32_t GetSize() const { return size; }
+};
+
+class NiUpdateData {
+public:
+    float fTime;
+    NiCamera* pCamera;
+    unsigned int Flags;
+    unsigned int RenderObjects;
+    unsigned int FadeNodeDepth;
+};
+
+class NiNode {
+public:
+    virtual ~NiNode();
+    virtual void UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
+
+    void* pUnknown008;
+    void* pUnknown010;
+    void* pUnknown018;
+    void* pUnknown020;
+    void* pUnknown028;
+    void* pUnknown030;
+    void* pUnknown038;
+    void* pUnknown040;
+    void* pUnknown048;
+    void* pUnknown050;
+    void* pUnknown058;
+    void* pUnknown060;
+    void* pUnknown068;
+    void* pUnknown070;
+    void* pUnknown078;
+    void* pUnknown080;
+    void* pUnknown088;
+    void* pUnknown090;
+    void* pUnknown098;
+    void* pUnknown0A0;
+    void* pUnknown0A8;
+    void* pUnknown0B0;
+    void* pUnknown0B8;
+    void* pUnknown0C0;
+    void* pUnknown0C8;
+    void* pUnknown0D0;
+    void* pUnknown0D8;
+    void* pUnknown0E0;
+    void* pUnknown0E8;
+    void* pUnknown0F0;
+    void* pUnknown0F8;
+    void* pUnknown100;
+    void* pUnknown108;
+    void* pUnknown110;
+    void* pUnknown118;
+    void* pUnknown120;
+    void* pUnknown128;
+    void* pUnknown130;
+    void* pUnknown138;
+};
+
+// The memory context of the current thread; scopes set it while they run.
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+class MemoryContextScope {
+public:
+    explicit MemoryContextScope(uint32_t auiContext) : uiPreviousContext(etMemContextS_2) { etMemContextS_2 = auiContext; }
+    ~MemoryContextScope() { etMemContextS_2 = uiPreviousContext; }
+
+private:
+    uint32_t uiPreviousContext;
+};
+
+// The condition the emitter list is pruned with.
+struct EmitterObjectExpired {
+};
+
+void BSTArray_ConditionalRemove_lambda_48f64aaa_bool(BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>* apArray, const EmitterObjectExpired& arCondition,
+                   bool abPreserveOrder);
+
+template <class T>
+inline T NiMin(T a, T b) {
+    return a < b ? a : b;
+}
+
+class BSMasterParticleSystem : public NiNode {
+public:
+    virtual void UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags);
+
+protected:
+    bool ChildHasActiveParticles() const;
+
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator> lEmitterObjList;
+    BSTArray<NiParticles*, BSTArrayHeapAllocator> ChildParticles;
+    unsigned int uiIndex;
+    float fMasterPSysTime;
+    unsigned short usActiveEmitterObjCount;
+    unsigned short usMaxEmitterObj;
+    unsigned short usMaxParticlesPerFrame;
+    bool bDestroyWhenNotInUse;
+};
+
+// src: PC_PDB_2019 0x141cfa180
+void BSMasterParticleSystem::UpdateDownwardPass(NiUpdateData& UpdateData, unsigned int uFlags) {
+    MemoryContextScope kContext(62);
+    EmitterObjectExpired kCondition;
+    BSTArray_ConditionalRemove_lambda_48f64aaa_bool(&lEmitterObjList, kCondition, true);
+
+    usActiveEmitterObjCount = NiMin<unsigned short>(static_cast<unsigned short>(lEmitterObjList.GetSize()), usMaxEmitterObj);
+
+    if (usActiveEmitterObjCount || ChildHasActiveParticles()) {
+        fMasterPSysTime += UpdateData.fTime;
+        float fSavedTime = UpdateData.fTime;
+        UpdateData.fTime = fMasterPSysTime;
+        NiNode::UpdateDownwardPass(UpdateData, uFlags);
+        UpdateData.fTime = fSavedTime;
+    }
+}
+}   // namespace ns_BSMasterParticleSystem_UpdateDownwardPass

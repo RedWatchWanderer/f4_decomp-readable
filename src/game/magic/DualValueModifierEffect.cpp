@@ -1,0 +1,927 @@
+// Functions of game/magic/DualValueModifierEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "MemoryManager.h"
+#include <intrin.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <type_traits>
+
+// @f4 0x140c5c9a0
+namespace ns_lambda_3917b636_operator_call_DualValueModifierEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_DualValueModifierEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_DualValueModifierEffect
+
+// @f4 0x140c5c9f0
+namespace ns_lambda_4b841932_operator_call_DualValueModifierEffect {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_4b841932_operator_call_DualValueModifierEffect(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_DualValueModifierEffect
+
+// @f4 0x140c5ca40
+namespace ns_DualValueModifierEffect_ctor {
+// src: PDB 1.10.155
+struct Actor;
+struct MagicItem;
+struct EffectItem;
+struct ActorValueInfo;
+
+// src: PDB 1.10.155
+struct EffectSetting {
+    char pad0[0xcc];
+    float fSecondaryAVWeight;                 // 0xcc
+    char pad1[0x28];                          // 0xd0..
+    const ActorValueInfo* pSecondaryAV;       // 0xf8
+};
+
+// ValueModifierEffect ctor.  src: PDB 1.10.155
+extern void ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(void* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
+// ActiveEffect::QEffectSetting.  src: PDB 1.10.155
+extern EffectSetting* ActiveEffect_QEffectSetting(void* self);
+
+// DualValueModifierEffect_vtbl.  src: PDB 1.10.155
+extern const unsigned char DualValueModifierEffect_vftable[];
+
+// src: PDB 1.10.155
+struct ValueModifierEffect {
+    const void* __vftable;                    // 0x00
+    char pad[0xa0];                           // 0x08..
+};
+
+// src: PDB 1.10.155
+struct DualValueModifierEffect : ValueModifierEffect {
+    const ActorValueInfo* pSecondaryActorValue; // 0xa8
+    float fSecondaryAVWeight;                   // 0xb0
+};
+
+// DualValueModifierEffect::DualValueModifierEffect  src: PDB 1.10.155
+DualValueModifierEffect* DualValueModifierEffect_ctor(DualValueModifierEffect* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
+{
+    ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(self, apCaster, apSpell, apEffect);
+    self->__vftable = DualValueModifierEffect_vftable;
+    self->pSecondaryActorValue = ActiveEffect_QEffectSetting(self)->pSecondaryAV;
+    EffectSetting* setting = ActiveEffect_QEffectSetting(self);
+    if (setting->pSecondaryAV != nullptr) {
+        self->fSecondaryAVWeight = _mm_cvtss_f32(_mm_load_ss(&setting->fSecondaryAVWeight));
+        return self;
+    }
+    self->fSecondaryAVWeight = _mm_cvtss_f32(_mm_setzero_ps());
+    return self;
+}
+}   // namespace ns_DualValueModifierEffect_ctor
+
+// @f4 0x140c5cac0
+namespace ns_DualValueModifierEffect_AdjustForPerks {
+struct Object;
+struct Localm18;
+struct Localm28;
+class Type3_8;
+class Type4_8;
+
+struct Memberb0_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x48];
+	unsigned __int64 u48;
+	char pad50[0x60];
+	Memberb0_Object kb0;
+};
+
+struct Localm18
+{
+	char pad00[0x8];
+	Type4_8* p8;
+};
+
+struct Localm28
+{
+	char pad00[0x8];
+	Type3_8* p8;
+};
+
+class Type3_8
+{
+
+public:
+	virtual void V0(unsigned int);
+	volatile long u8;
+};
+
+class Type4_8
+{
+
+public:
+	virtual void V0(unsigned int);
+	volatile long u8;
+};
+
+unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
+void ActiveEffect_AdjustForPerks(Object*, unsigned __int64, unsigned __int64);
+void BGSObjectInstance_ctor_TESForm_TBO_InstanceData(void*, unsigned __int64, unsigned int);
+void BGSEntryPoint_HandleEntryPoint(unsigned int, unsigned __int64, void*, void*, void*);
+
+void DualValueModifierEffect_AdjustForPerks(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2)
+{
+	Localm28 kLocalm28;
+	Localm18 kLocalm18;
+	unsigned __int64 v0;
+	if (auiArg2)
+	{
+	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(auiArg2);
+	v0 = r0;
+	}
+	else
+	{
+	v0 = 0;
+	}
+	ActiveEffect_AdjustForPerks(apThis, auiArg1, auiArg2);
+	if (auiArg1)
+	{
+	BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&kLocalm18, apThis->u48, 0);
+	BGSObjectInstance_ctor_TESForm_TBO_InstanceData(&kLocalm28, v0, 0);
+	BGSEntryPoint_HandleEntryPoint(0x1f, auiArg1, &kLocalm18, &kLocalm28, &apThis->kb0);
+	Type3_8* v1 = kLocalm28.p8;
+	if (v1)
+	{
+	if (!_InterlockedDecrement(&v1->u8))
+	{
+	v1->V0(1);
+	}
+	}
+	Type4_8* v2 = kLocalm18.p8;
+	if (v2)
+	{
+	if (!_InterlockedDecrement(&v2->u8))
+	{
+	v2->V0(1);
+	}
+	}
+	}
+}
+}   // namespace ns_DualValueModifierEffect_AdjustForPerks
+
+// @f4 0x140c5cba0
+namespace ns_DualValueModifierEffect_SaveGame {
+// Saves the effect as any active effect, then the value at +0xB0.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+// src: RTTI (BGSSaveFormBuffer); its data, capacity and position fields are named in our own words
+class BGSSaveFormBuffer
+{
+public:
+    void BGSSaveGameBuffer_ExpandBuffer(uint32_t size);   // grows the buffer to hold a size
+
+    // Appends a value to the buffer.
+    template <class T>
+    void Write(T value)
+    {
+        uint32_t end = position + sizeof(T);
+        if (end > capacity)
+            BGSSaveGameBuffer_ExpandBuffer(end);
+        *reinterpret_cast<T*>(data + position) = value;
+        position = end;
+    }
+
+    unsigned char unknown000[0x8];
+    char* data;          // 008
+    uint32_t capacity;   // 010
+    uint32_t position;   // 014
+};
+
+// src: RTTI (ActiveEffect)
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+    void SaveGame(BGSSaveFormBuffer* buffer) const;   // the active effect's own SaveGame
+};
+
+// src: RTTI (DualValueModifierEffect; base ValueModifierEffect); the value is named by its offset
+class DualValueModifierEffect : public ActiveEffect
+{
+public:
+    void SaveGame(BGSSaveFormBuffer* buffer) const;   // SaveGame
+
+    unsigned char unknown008[0xA8];
+    float unknown0B0;   // 0B0
+};
+
+void DualValueModifierEffect::SaveGame(BGSSaveFormBuffer* buffer) const
+{
+    ActiveEffect::SaveGame(buffer);
+    buffer->Write(unknown0B0);
+}
+}   // namespace ns_DualValueModifierEffect_SaveGame
+
+// @f4 0x140c5cc00
+namespace ns_DualValueModifierEffect_LoadGame {
+struct Object;
+
+struct Memberb0_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0xb0];
+	Memberb0_Object kb0;
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void ActiveEffect_LoadGame(Object*);
+void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
+
+void DualValueModifierEffect_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+{
+	unsigned int v0 = etMemContextS_2;
+	etMemContextS_2 = 0x5c;
+	ActiveEffect_LoadGame(apThis);
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->kb0, 4, 4);
+	etMemContextS_2 = v0;
+}
+}   // namespace ns_DualValueModifierEffect_LoadGame
+
+// @f4 0x140c5cd40
+namespace ns_DualValueModifierEffect_GetAdditionalActorValue {
+struct Obj {
+    char m_pad_0x0[0xa8];
+    void* m_value;
+};
+
+void* DualValueModifierEffect_GetAdditionalActorValue(Obj* self) { return self->m_value; }
+}   // namespace ns_DualValueModifierEffect_GetAdditionalActorValue
+
+// @f4 0x140c5cd50
+namespace ns_DualValueModifierEffect_GetSecondaryMagnitude {
+extern float real_3f800000;
+
+class EffectSetting
+{
+public:
+    uint8_t pad70[0x70];
+    uint32_t flags;
+};
+
+class ActiveEffect
+{
+public:
+    virtual ~ActiveEffect();
+    virtual void* Slot1();
+    virtual void* Slot2();
+    virtual void* Slot3();
+    virtual void* Slot4();
+    virtual void* Slot5();
+    virtual void* Slot6();
+    virtual void* Slot7();
+    virtual void* Slot8();
+    virtual void* Slot9();
+    virtual void* Slot10();
+    virtual void* Slot11();
+    virtual void* Slot12();
+    virtual void* Slot13();
+    virtual void* Slot14();
+    virtual void* Slot15();
+    virtual void* Slot16();
+    virtual void* Slot17();
+    virtual void* Slot18();
+    virtual void* Slot19();
+    virtual void* Slot20();
+    virtual void* Slot21();
+    virtual void* Slot22();
+    virtual void* Slot23();
+    virtual void* Slot24();
+    virtual void* Slot25();
+    virtual void* Slot26();
+    virtual void* Slot27();
+    virtual void* Slot28();
+    virtual void* Slot29();
+    virtual void* Slot30();
+    virtual void* Slot31();
+    virtual void* Slot32();
+    virtual void* Slot33();
+    virtual void* Slot34();
+    virtual float GetPrimaryMagnitude() const;
+    EffectSetting* QEffectSetting() const;
+    float GetMagnitude() const;
+};
+
+// src: PC_PDB_2019 0x140c5cd50
+class DualValueModifierEffect : public ActiveEffect
+{
+public:
+    float GetSecondaryMagnitude() const;
+};
+
+float DualValueModifierEffect::GetSecondaryMagnitude() const
+{
+    const EffectSetting* setting = QEffectSetting();
+    uint32_t flags = setting->flags;
+    uint32_t shifted = flags >> 10;
+    uint8_t bit = static_cast<uint8_t>(shifted);
+    if (bit & 1)
+        return real_3f800000;
+    return GetPrimaryMagnitude() * GetMagnitude();
+}
+}   // namespace ns_DualValueModifierEffect_GetSecondaryMagnitude
+
+// @f4 0x140c5cdb0
+namespace ns_DualValueModifierEffect_GetSecondaryAVWeight {
+// DualValueModifierEffect_GetSecondaryAVWeight: returns the float at +0xB0.
+// src: reasoned (name unknown)
+struct Object {
+    uint64_t unk00;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+    uint64_t unk18;  // 18
+    uint64_t unk20;  // 20
+    uint64_t unk28;  // 28
+    uint64_t unk30;  // 30
+    uint64_t unk38;  // 38
+    uint64_t unk40;  // 40
+    uint64_t unk48;  // 48
+    uint64_t unk50;  // 50
+    uint64_t unk58;  // 58
+    uint64_t unk60;  // 60
+    uint64_t unk68;  // 68
+    uint64_t unk70;  // 70
+    uint64_t unk78;  // 78
+    uint64_t unk80;  // 80
+    uint64_t unk88;  // 88
+    uint64_t unk90;  // 90
+    uint64_t unk98;  // 98
+    uint64_t unkA0;  // A0
+    uint64_t unkA8;  // A8
+    float    value;  // B0
+
+    float DualValueModifierEffect_GetSecondaryAVWeight();
+};
+
+float Object::DualValueModifierEffect_GetSecondaryAVWeight()
+{
+    return value;
+}
+}   // namespace ns_DualValueModifierEffect_GetSecondaryAVWeight
+
+// @f4 0x140c5cf60
+namespace ns_DualValueModifierEffect_ModifyActorValue {
+struct DualValueModifierEffect;
+
+struct DualValueModifierEffect
+{
+    void ModifyActorValue(void*, float, void*);
+
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual void unknown038();
+    virtual void unknown040();
+    virtual void unknown048();
+    virtual void unknown050();
+    virtual void unknown058();
+    virtual void unknown060();
+    virtual void unknown068();
+    virtual void unknown070();
+    virtual void unknown078();
+    virtual void unknown080();
+    virtual void unknown088();
+    virtual void unknown090();
+    virtual void unknown098();
+    virtual void unknown0a0();
+    virtual void unknown0a8();
+    virtual void unknown0b0();
+    virtual void unknown0b8();
+    virtual void unknown0c0();
+    virtual void unknown0c8();
+    virtual void unknown0d0();
+    virtual void unknown0d8();
+    virtual void unknown0e0();
+    virtual void unknown0e8();
+    virtual void unknown0f0();
+    virtual void unknown0f8();
+    virtual void unknown100();
+    virtual void unknown108();
+    virtual void* unknown110();
+    virtual float unknown118();
+
+};
+
+void ValueModifierEffect_ModifyActorValue(DualValueModifierEffect*, void*, float, void*);  // ValueModifierEffect::ModifyActorValue (src: PDB 1.10.155)
+
+// src: PDB 1.10.155 (function name, parameter names, class names)
+void DualValueModifierEffect::ModifyActorValue(void* actor, float modifier, void* overrideActorValue)
+{
+    void* object;
+    float amount;
+
+    if (actor != NULL)
+    {
+        ValueModifierEffect_ModifyActorValue(this, actor, modifier, overrideActorValue);
+        object = this->unknown110();
+        if (object != NULL)
+        {
+            amount = this->unknown118();
+            ValueModifierEffect_ModifyActorValue(this, actor, amount * modifier, object);
+        }
+    }
+}
+}   // namespace ns_DualValueModifierEffect_ModifyActorValue
+
+// @f4 0x140c5cff0
+namespace ns_lambda_518bb6ba_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_518bb6ba_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_518bb6ba_operator_call
+
+// @f4 0x140c5d070
+namespace ns_lambda_c412043a_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_c412043a_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_c412043a_operator_call
+
+// @f4 0x140c5d0f0
+namespace ns_lambda_378dad36_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_378dad36_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_378dad36_operator_call
+
+// @f4 0x140c5d180
+namespace ns_lambda_09486991_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_09486991_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_09486991_operator_call
+
+// @f4 0x140c5d1a0
+namespace ns_lambda_09486991_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_09486991_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_09486991_helper_func_cdecl
+
+// @f4 0x140c5d1f0
+namespace ns_lambda_ffbf0ad4_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_ffbf0ad4_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_ffbf0ad4_operator_call
+
+// @f4 0x140c5d240
+namespace ns_lambda_ffbf0ad4_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_ffbf0ad4_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_ffbf0ad4_helper_func_cdecl
+
+// @f4 0x140c5d2a0
+namespace ns_lambda_84b7e148_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_84b7e148_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_84b7e148_operator_call
+
+// @f4 0x140c5d2f0
+namespace ns_lambda_84b7e148_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_84b7e148_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_84b7e148_helper_func_cdecl
+
+// @f4 0x140c5d360
+namespace ns_DualValueModifierEffect_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class DualValueModifierEffect;
+
+void ActiveEffect_dtor(DualValueModifierEffect* object);  // DualValueModifierEffect's destructor
+
+// src: RTTI (slot 0 of DualValueModifierEffect's vtable, .?AVDualValueModifierEffect@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(DualValueModifierEffect* object, unsigned int flags)
+{
+    ActiveEffect_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_DualValueModifierEffect_scalar_deleting_dtor
+
+// @f4 0x142a95bd0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect
+
+// @f4 0x142a95c00
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DualValueModifierEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DualValueModifierEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DualValueModifierEffect
+
+// @f4 0x142a95c10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect
+
+// @f4 0x142a95c20
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2
+
+// @f4 0x142a95c30
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3
+
+// @f4 0x142a95c40
+namespace ns_init_DEG_15_DualValueModifierEffect {
+extern float DEG_1_DualValueModifierEffect;
+extern float real_41700000;
+extern float DEG_15_DualValueModifierEffect;
+
+void init_DEG_15_DualValueModifierEffect()
+{
+	DEG_15_DualValueModifierEffect = real_41700000 * DEG_1_DualValueModifierEffect;
+}
+}   // namespace ns_init_DEG_15_DualValueModifierEffect
+
+// @f4 0x142a95c60
+namespace ns_init_DEG_1_DualValueModifierEffect {
+extern float DEG_TO_RAD_DualValueModifierEffect;
+extern float DEG_1_DualValueModifierEffect;
+
+void init_DEG_1_DualValueModifierEffect()
+{
+    DEG_1_DualValueModifierEffect = DEG_TO_RAD_DualValueModifierEffect;
+}
+}   // namespace ns_init_DEG_1_DualValueModifierEffect
+
+// @f4 0x142a95c80
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DualValueModifierEffect {
+extern unsigned char EmptyIdentifierSC_DualValueModifierEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_DualValueModifierEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DualValueModifierEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DualValueModifierEffect
+
+// @f4 0x142a95c90
+namespace ns_init_dualValueRegistrar {
+extern unsigned char dualValueRegistrar[];
+
+void DualValueModifierEffect_Instantiate();
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
+void ValueModifierEffect_CheckTarget();
+
+void init_dualValueRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(dualValueRegistrar, 5, DualValueModifierEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
+}
+}   // namespace ns_init_dualValueRegistrar
+
+// @f4 0x142a95cc0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect {
+extern float fHk2BSScaleSC_DualValueModifierEffect;
+extern float fBS2HkScaleSC_DualValueModifierEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect()
+{
+    fBS2HkScaleSC_DualValueModifierEffect = 1.0f / fHk2BSScaleSC_DualValueModifierEffect;
+    return 1.0f / fHk2BSScaleSC_DualValueModifierEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DualValueModifierEffect
+
+// @f4 0x142a95ce0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DualValueModifierEffect {
+extern float DEG_15_DualValueModifierEffect;
+extern float fMaxAngleToConsiderForwardC_DualValueModifierEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_DualValueModifierEffect()
+{
+    fMaxAngleToConsiderForwardC_DualValueModifierEffect = DEG_15_DualValueModifierEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DualValueModifierEffect
+
+// @f4 0x142a95d00
+namespace ns_init_Movement_Constants_fSmallAngleS_DualValueModifierEffect {
+extern float DEG_1_DualValueModifierEffect;
+extern float fSmallAngleS_DualValueModifierEffect;
+
+void init_Movement_Constants_fSmallAngleS_DualValueModifierEffect()
+{
+    fSmallAngleS_DualValueModifierEffect = DEG_1_DualValueModifierEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_DualValueModifierEffect
+
+// @f4 0x142a95d20
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DualValueModifierEffect {
+extern float DEG_1_DualValueModifierEffect;
+extern float fSmallAngleSpeedS_DualValueModifierEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_DualValueModifierEffect()
+{
+    fSmallAngleSpeedS_DualValueModifierEffect = DEG_1_DualValueModifierEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DualValueModifierEffect
+
+// @f4 0x142a95d40
+namespace ns_init_bhkConvert_vBS2HkScaleSC_DualValueModifierEffect {
+extern float fBS2HkScaleSC_DualValueModifierEffect;
+extern float vBS2HkScaleSC_DualValueModifierEffect;
+extern float vBS2HkScaleSC_m128_f32_1_DualValueModifierEffect;
+extern float vBS2HkScaleSC_m128_f32_2_DualValueModifierEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_DualValueModifierEffect()
+{
+	vBS2HkScaleSC_DualValueModifierEffect = fBS2HkScaleSC_DualValueModifierEffect;
+	vBS2HkScaleSC_m128_f32_1_DualValueModifierEffect = fBS2HkScaleSC_DualValueModifierEffect;
+	vBS2HkScaleSC_m128_f32_2_DualValueModifierEffect = fBS2HkScaleSC_DualValueModifierEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DualValueModifierEffect
+
+// @f4 0x142a95d70
+namespace ns_init_bhkConvert_vHk2BSScaleSC_DualValueModifierEffect {
+extern float fHk2BSScaleSC_DualValueModifierEffect;
+extern float vHk2BSScaleSC_DualValueModifierEffect;
+extern float vHk2BSScaleSC_m128_f32_1_DualValueModifierEffect;
+extern float vHk2BSScaleSC_m128_f32_2_DualValueModifierEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_DualValueModifierEffect()
+{
+	vHk2BSScaleSC_DualValueModifierEffect = fHk2BSScaleSC_DualValueModifierEffect;
+	vHk2BSScaleSC_m128_f32_1_DualValueModifierEffect = fHk2BSScaleSC_DualValueModifierEffect;
+	vHk2BSScaleSC_m128_f32_2_DualValueModifierEffect = fHk2BSScaleSC_DualValueModifierEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DualValueModifierEffect
+
+// @f4 0x142bd4ff0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DualValueModifierEffect
+
+// @f4 0x142bd5050
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect
+
+// @f4 0x142bd5060
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_2
+
+// @f4 0x142bd5070
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DualValueModifierEffect_3

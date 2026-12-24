@@ -1,0 +1,7444 @@
+// Functions of game/ai/Actor in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include <string.h>
+#include <intrin.h>
+#include <math.h>
+#include "Actor.h"
+#include <float.h>
+#include "BSTArray.h"
+#include "IMovementState.h"
+#include "TESForm.h"
+#include "BSSpinLock.h"
+#include <new>
+#include <emmintrin.h>
+#include "BSScrapArray.h"
+#include "Setting.h"
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include "AIProcess.h"
+#include "BSFixedString.h"
+#include "BSSimpleList.h"
+#include <cfloat>
+#include <cmath>
+#include "ActorValueOwner.h"
+#include "TESObjectREFR.h"
+#include "NiAVObject.h"
+
+// @f4 0x140d6e4c0
+namespace ns_ActorSounds_FadeAwakeSound {
+class BSSoundHandle {
+public:
+    unsigned int iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+    BSSoundHandle():iSoundID(~0u),bAssumeSuccess(false),eState(0){}
+    bool FadeVolume(float,unsigned short,unsigned short,unsigned short);
+};
+struct BGSAwakeSoundData {
+    enum State { NORMAL=0 };
+    BSSoundHandle hSound;
+    unsigned int uiSoundFormID;
+    float fVolume;
+    State eState;
+
+};
+class ExtraDataList { public: bool GetCreatureAwakeSound(BGSAwakeSoundData&) const; void SetCreatureAwakeSound(const BGSAwakeSoundData*); };
+class TESObjectREFR {
+public:
+    virtual void UnknownVirtual0();
+    virtual void UnknownVirtual1();
+    virtual void UnknownVirtual2();
+    virtual void UnknownVirtual3();
+    virtual void UnknownVirtual4();
+    virtual void UnknownVirtual5();
+    virtual void UnknownVirtual6();
+    virtual void UnknownVirtual7();
+    virtual void UnknownVirtual8();
+    virtual void UnknownVirtual9();
+    virtual void UnknownVirtual10();
+    virtual void UnknownVirtual11();
+    virtual void UnknownVirtual12();
+    virtual void AddChange(unsigned int flags);
+    unsigned char unknown08[248];
+    ExtraDataList* spExtraList;
+};
+class Actor : public TESObjectREFR {};
+namespace ActorSounds { void FadeAwakeSound(Actor&,float,unsigned short); }
+// src: PC_PDB_2019 0x140d6e4c0
+void ActorSounds::FadeAwakeSound(Actor& arActor,float afVolume,unsigned short auiFadeMS) {
+    BGSAwakeSoundData data={BSSoundHandle(),0,1.0f,BGSAwakeSoundData::NORMAL};
+    if(arActor.spExtraList->GetCreatureAwakeSound(data) || afVolume<1.0f) {
+        data.fVolume=afVolume;
+        if(afVolume<1.0f) arActor.AddChange(0x80000000u);
+        if(data.eState==BGSAwakeSoundData::NORMAL) data.hSound.FadeVolume(afVolume,auiFadeMS,0,0);
+        arActor.spExtraList->SetCreatureAwakeSound(&data);
+    }
+}
+
+
+}   // namespace ns_ActorSounds_FadeAwakeSound
+
+// @f4 0x140d704e0
+namespace ns_Actor_GetLocationOnActor {
+uint64_t ActorState_DoGetMoveModeBits(uint64_t, uint32_t);
+float TESObjectREFR_GetRelevantWaterHeight(uint64_t);
+uint64_t AIProcess_GetLocationOffsetByWaterLevel(uint64_t, uint64_t);
+
+extern float real_ff7fffff;
+
+uint64_t Actor_GetLocationOnActor(uint64_t arg1)
+{
+    const uint64_t callResult211 = ActorState_DoGetMoveModeBits((arg1 + 0x128), 0x400);
+    if (!(static_cast<uint8_t>(callResult211) == 0)) {
+        const float callResult331 = TESObjectREFR_GetRelevantWaterHeight(arg1);
+        const float value381 = real_ff7fffff;
+        if (!(callResult331 == value381)) {
+            const uint64_t value471 = *reinterpret_cast<const uint64_t*>(arg1 + 0x300);
+            if (!(value471 == 0)) {
+                return AIProcess_GetLocationOffsetByWaterLevel(value471, arg1);
+            } else {
+                return arg1 + 0xd0;
+            }
+        } else {
+            return arg1 + 0xd0;
+        }
+    } else {
+        return arg1 + 0xd0;
+    }
+}
+}   // namespace ns_Actor_GetLocationOnActor
+
+// @f4 0x140d70870
+namespace ns_Actor_InitLightingPropertyPtr {
+class NiNode;
+class BSLightingShaderProperty;
+
+class BSFixedString {
+public:
+    const char* QString() const;
+
+private:
+    const char* entry;
+};
+
+class NiAVObject {
+public:
+    virtual ~NiAVObject();
+    virtual void DeleteThis();
+    virtual const void* GetRTTI() const;
+    virtual const void* GetViewerStrings();
+    virtual NiNode* IsNode();
+
+    unsigned char unmodeledObjectState[8];
+    BSFixedString name;
+    unsigned char unmodeledSceneState[0xa4];
+    float worldBoundRadius;
+    unsigned char unmodeledRenderState[0x60];
+};
+
+class NiNode : public NiAVObject {
+public:
+    struct ChildArray {
+        const void* vtable;
+        NiAVObject** entries;
+        uint16_t capacity;
+        uint16_t endIndex;
+        uint16_t count;
+        uint16_t growBy;
+    } children;
+};
+
+class BSLightingShaderProperty {
+public:
+    static BSLightingShaderProperty* FindPerPixelLighting(NiNode*);
+};
+
+class AIProcess {
+public:
+    void SetLightingShaderProperty(BSLightingShaderProperty*);
+};
+
+class Actor {
+public:
+    void InitLightingPropertyPtr(NiAVObject* object);
+
+private:
+    unsigned char unmodeledReferenceState[0x300];
+    AIProcess* currentProcess;
+};
+
+// src: PC_PDB_2019 0x140d70870
+void Actor::InitLightingPropertyPtr(NiAVObject* object) {
+    if (currentProcess && object) {
+        NiNode* root = object->IsNode();
+        BSLightingShaderProperty* lighting = nullptr;
+        if (root) {
+            NiNode* lightingRoot = nullptr;
+            for (unsigned index = 0; index < root->children.endIndex && !lightingRoot; ++index) {
+                NiAVObject* child = root->children.entries[index];
+                if (child) {
+                    const char* name = child->name.QString();
+                    if (name && _strnicmp(name, "BIP", 3) != 0) {
+                        NiNode* node = child->IsNode();
+                        if (node && node->children.endIndex && 0.0f != node->worldBoundRadius) {
+                            lighting = BSLightingShaderProperty::FindPerPixelLighting(node);
+                            if (lighting) {
+                                lightingRoot = node;
+                            }
+                        }
+                    }
+                }
+            }
+            if (!lightingRoot) {
+                lightingRoot = root;
+            }
+            if (!lighting) {
+                lighting = BSLightingShaderProperty::FindPerPixelLighting(lightingRoot);
+            }
+            currentProcess->SetLightingShaderProperty(lighting);
+        }
+    }
+}
+}   // namespace ns_Actor_InitLightingPropertyPtr
+
+// @f4 0x140d71850
+namespace ns_Actor_BreathesUnderwater {
+extern "C" void* BSTSingletonImplicit_ActorValue_QInstance(void* self);
+
+struct Cls {
+    uint8_t unk00[0x58];
+    void* vtable58;
+};
+
+extern "C" bool Actor_BreathesUnderwater(Cls* self)
+{
+    void* obj = BSTSingletonImplicit_ActorValue_QInstance(self);
+    void* vtable = self->vtable58;
+    void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x280);
+    float result = reinterpret_cast<float(*)(void*, void*)>(reinterpret_cast<void**>(vtable)[1])(&self->vtable58, arg);
+    return result != 0.0f;
+}
+}   // namespace ns_Actor_BreathesUnderwater
+
+// @f4 0x140d75b80
+namespace ns_Actor_SetParentCell {
+typedef uint64_t vfunc_t(...);
+
+class AIProcess;
+class Actor;
+class NiPoint3;
+class TES;
+class TESObjectCELL;
+class TESObjectREFR;
+class bhkCharacterController;
+class hknpCharacterContext;
+namespace hknpCharacterState {
+enum hknpCharacterStateType {};
+}
+namespace Workshop { bool IsMovingItem(TESObjectREFR &); }
+class AIProcess {
+public:
+    bhkCharacterController * GetCharController();
+};
+class Actor {
+public:
+    virtual void SetParentCell(TESObjectCELL * apCell);
+};
+class TES {
+public:
+    float GetWaterHeight(NiPoint3 const &);
+};
+class TESObjectCELL {
+public:
+    bool IsLastLockListActorLeaving(Actor &);
+    void SetWarnToLeave(bool);
+};
+class TESObjectREFR {
+public:
+    virtual void SetParentCell(TESObjectCELL *);
+    float GetRelevantWaterHeight() const;
+};
+class hknpCharacterContext {
+public:
+    hknpCharacterState::hknpCharacterStateType getState() const;
+};
+
+extern int64_t pSaveLoadGame_2;
+extern uint8_t * tes_2;
+extern float fBS2HkScaleSC_Actor;
+extern uint8_t NiPoint3_ZERO_2;
+extern __declspec(thread) char TESDataHandler_bSaveLoad;
+
+bool TESObjectCELL_GetWaterHeight(uint8_t *, uint8_t *, float *, uint8_t *);
+
+bool TESObjectCELL_EnumReferencesCloseToPoint(uint8_t *, uint8_t *, float, uint8_t *, float, vfunc_t *, int64_t);
+
+bool AIProcessUtils_LockDoorsatLocation(uint8_t *, int64_t);
+
+inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
+inline bool HasFlag0(int64_t p) { return p != 0 && (*(uint8_t *)(p + 0x20) & 1) != 0; }
+inline bool bit_7(uint32_t f) { return (f >> 7) & 1; }
+
+// src: PC_PDB_2019 0x140d75b80
+void Actor::SetParentCell(TESObjectCELL * apCell)
+{
+    uint8_t *self = (uint8_t *)this;
+    uint8_t * a1 = (uint8_t *)apCell;
+    uint8_t *this_00;
+    bool v1;
+    uint32_t v2;
+    uint8_t *v3;
+    int64_t v4;
+    float v5;
+
+    this_00 = *(uint8_t **)(self + 0xb8);
+    if (a1 != this_00) {
+        if ((!bit_1(*(uint32_t *)(pSaveLoadGame_2 + 0x360))) && (TESDataHandler_bSaveLoad == '\0')) {
+            if ((this_00 != (uint8_t *)0x0) && ((((uint8_t)this_00[0x40] & 1) != 0 && (v1 = ((TESObjectCELL *)(this_00))->IsLastLockListActorLeaving(*(Actor *)(self)), v1)))) {
+                TESObjectCELL_EnumReferencesCloseToPoint (this_00,(uint8_t *)&NiPoint3_ZERO_2,3.402823466e+38f,(uint8_t *)&NiPoint3_ZERO_2, 3.402823466e+38f,(vfunc_t (__cdecl *))(AIProcessUtils_LockDoorsatLocation),(int64_t)self);
+                ((TESObjectCELL *)(this_00))->SetWarnToLeave(false);
+            }
+            *(uint64_t *)(self + 0x330) = 0;
+        }
+        ((TESObjectREFR *)((uint8_t *)self))->TESObjectREFR::SetParentCell((TESObjectCELL *)(a1));
+        if (a1 != (uint8_t *)0x0) {
+            if (!((*(uint8_t **)(self + 0x300) == (uint8_t *)0x0) || (v3 = ((uint8_t *)(((AIProcess *)(*(uint8_t **)(self + 0x300)))->GetCharController())), v3 == (uint8_t *)0x0))) {
+                v5 = ((TESObjectREFR *)((uint8_t *)self))->GetRelevantWaterHeight();
+                *(float *)(v3 + 800) = fBS2HkScaleSC_Actor * v5;
+                if (((bit_7(*(uint32_t *)(*(int64_t *)(self + 0x418) + 0x1a0))) && (v2 = ((uint32_t)(((hknpCharacterContext *)((uint8_t *)(v3 + 0x2a0)))->getState())), v2 == 5)) && ((v5 = ((TESObjectREFR *)((uint8_t *)self))->GetRelevantWaterHeight(), v5 == -3.402823466e+38f && (*(int64_t *)(self + 0xf0) != 0)))) {
+                    if (*(uint8_t **)(self + 0xb8) != (uint8_t *)0x0) {
+                        TESObjectCELL_GetWaterHeight(*(uint8_t **)(self + 0xb8),(uint8_t *)(self + 0xd0), (float *)(*(int64_t *)(self + 0xf0) + 0x18), (uint8_t *)0x0);
+                    }
+                    else {
+                        v5 = ((TES *)(tes_2))->GetWaterHeight(*(NiPoint3 const *)((uint8_t *)(self + 0xd0)));
+                        *(float *)(*(int64_t *)(self + 0xf0) + 0x18) = v5;
+                    }
+                }
+            }
+            else {
+                if (((!(*(int64_t *)(self + 0xf0) != 0 ? (bool)(*(uint8_t *)(*(int64_t *)(self + 0xf0) + 0x20) & 1) : false)) && (v4 = (*(int64_t (**)(uint8_t *))(*(int64_t *)self + 0x460))(self), v4 != 0)) && ((((this_00 == (uint8_t *)0x0 || (1 < (uint8_t)((char)this_00[0x44] - 7U))) && ((uint8_t)((char)a1[0x44] - 7U) <= 1)) && (v1 = Workshop::IsMovingItem(*(TESObjectREFR *)((uint8_t *)self)), !v1)))) {
+                    (*(void (**)(uint8_t *))(*(int64_t *)self + 0x428))(self);
+                }
+            }
+        }
+    }
+    return;
+}
+}   // namespace ns_Actor_SetParentCell
+
+// @f4 0x140d7a100
+namespace ns_Actor_GetActorValuePercentage_ActorValueInfo {
+// The element type whose share of the total weight is being computed.
+struct ShareKey;
+
+// Embedded weight table: reports a per-key weight and the total weight.
+struct WeightTable
+{
+    virtual void Unused();                        // vtable slot 0
+    virtual float WeightOf(const ShareKey *key);   // vtable slot 1
+    virtual float TotalWeight();                  // vtable slot 2
+};
+
+// Holder whose weight table lives at offset 0x58.
+struct WeightHolder
+{
+    char pad_0000[0x58];
+    WeightTable table;  // at 0x58
+};
+
+// Returns key's share of the total weight, or 1.0 when the total is zero.
+float Actor_GetActorValuePercentage_ActorValueInfo(WeightHolder *holder, const ShareKey *key)
+{
+    float total = holder->table.TotalWeight();
+    if (total != 0.0f)
+        return holder->table.WeightOf(key) / total;
+    return 1.0f;
+}
+}   // namespace ns_Actor_GetActorValuePercentage_ActorValueInfo
+
+// @f4 0x140d7a170
+namespace ns_Actor_GetActorValuePercentage_ActorValueInfo_float {
+extern const float real_3f800000; // 1.0
+
+// An embedded scale source: slot 2 returns the divisor.
+struct Scale
+{
+    virtual void  unk00();
+    virtual void  unk01();
+    virtual float Get(); // slot 2
+};
+
+struct Object
+{
+    float Actor_GetActorValuePercentage_ActorValueInfo_float(void* unused, float value);
+
+    uint8_t         unk00[0x58];
+    Scale scale; // 0x58
+};
+
+// The value divided by the scale, or 1 when the scale is zero.
+float Object::Actor_GetActorValuePercentage_ActorValueInfo_float(void* unused, float value)
+{
+    float d = scale.Get();
+    if (d != 0.0f)
+    {
+        return value / d;
+    }
+    return real_3f800000;
+}
+}   // namespace ns_Actor_GetActorValuePercentage_ActorValueInfo_float
+
+// @f4 0x140d7a1c0
+namespace ns_Actor_GetStaminaPercentage {
+// src: PC_PDB_2019 0x140d7a1c0
+
+class ActorValueInfo;
+
+class ActorValue {
+public:
+    char pad[0x240];
+    const ActorValueInfo* Stamina;
+};
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance() throw();
+};
+
+struct BSHandleRefObject {
+    void** m_vtable;
+    volatile long m_refCount;
+};
+
+class TESObjectREFRBase {
+public:
+    virtual void vfn0() throw();
+    char pad08[0x18];
+    BSHandleRefObject m_refObject;
+    char pad30[0x28];
+};
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner() throw();
+    virtual float GetActorValue(const ActorValueInfo& av) const throw();
+    virtual float GetPermanentActorValue(const ActorValueInfo& av) const throw();
+};
+
+class Actor;
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+    NiPointer() throw() : m_pObject(0) {}
+    ~NiPointer() throw() {
+        if (m_pObject) {
+            BSHandleRefObject* rc = &m_pObject->m_refObject;
+            if (((_InterlockedExchangeAdd(&rc->m_refCount, -1) - 1) & 0x3ff) == 0) {
+                ((void (*)(BSHandleRefObject*))rc->m_vtable[1])(rc);
+            }
+        }
+    }
+    operator T*() const throw() { return m_pObject; }
+};
+
+class Actor : public TESObjectREFRBase, public ActorValueOwner {
+public:
+    bool GetControllingActor(NiPointer<Actor>& aOut) throw();
+    float GetStaminaPercentage() throw();
+};
+
+// src: PC_PDB_2019 0x140d7a1c0
+float Actor::GetStaminaPercentage() throw()
+{
+    int ret = 0;
+    NiPointer<Actor> spactor;
+    if (GetControllingActor(spactor)) {
+        const ActorValueInfo* stamina = BSTSingletonImplicit<ActorValue>::QInstance().Stamina;
+        Actor* actor = spactor;
+        float max = actor->GetPermanentActorValue(*stamina);
+        if (max == 0.0f || (actor->GetActorValue(*stamina) / max) != 0.0f) {
+            ret = 1;
+        }
+    }
+    return (float)ret;
+}
+}   // namespace ns_Actor_GetStaminaPercentage
+
+// @f4 0x140d7a290
+namespace ns_Actor_GetHealthPercentage_void {
+extern const float real_3f800000;
+
+class ActorValueInfo;
+
+class ActorValue
+{
+public:
+    char pad00[0xd8];
+    ActorValueInfo* health;     // 0xd8
+};
+
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    static T& QInstance();
+};
+
+class ActorValueOwner
+{
+public:
+    virtual void Slot00();
+    virtual float GetValue(ActorValueInfo* apInfo);         // +0x08
+    virtual float GetPermanentValue(ActorValueInfo* apInfo); // +0x10
+};
+
+class Actor
+{
+public:
+    float GetHealthPercentage() const;
+
+    char pad00[0x58];
+    ActorValueOwner avOwner;    // 0x58
+};
+
+// src: PC_PDB_2019 0x140d7a290
+float Actor::GetHealthPercentage() const
+{
+    ActorValueInfo* health = BSTSingletonImplicit<ActorValue>::QInstance().health;
+    ActorValueOwner* owner = const_cast<ActorValueOwner*>(&avOwner);
+    float max = owner->GetPermanentValue(health);
+    if (max != 0.0f)
+        return owner->GetValue(health) / max;
+    return real_3f800000;
+}
+}   // namespace ns_Actor_GetHealthPercentage_void
+
+// @f4 0x140d7a310
+namespace ns_Actor_GetHealthPercentage_float {
+// src: PC_PDB_2019 0x140d7a310
+
+struct Actor {
+    float GetHealthPercentage(float afValue) const;
+};
+
+struct ActorValueOwner {
+    virtual void Slot0() {}
+    virtual void Slot1() {}
+    virtual float GetValue(const void* actorValue) const;
+};
+
+extern float real_3f800000;
+void* BSTSingletonImplicit_ActorValue_QInstance(void);
+
+float Actor::GetHealthPercentage(float afValue) const
+{
+    char* singleton = static_cast<char*>(BSTSingletonImplicit_ActorValue_QInstance());
+    const ActorValueOwner* owner =
+        reinterpret_cast<const ActorValueOwner*>(reinterpret_cast<const char*>(this) + 0x58);
+    const void* healthAV = *reinterpret_cast<void* const*>(singleton + 0xd8);
+    float value = owner->GetValue(healthAV);
+    if (value != 0.0f) {
+        return afValue / value;
+    }
+    return real_3f800000;
+}
+}   // namespace ns_Actor_GetHealthPercentage_float
+
+// @f4 0x140d7a4e0
+namespace ns_Actor_GetPercentVoiceDone {
+extern "C" float real_42c80000;
+
+extern "C" float Actor_GetPercentVoiceDone(void* self)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    float a = *reinterpret_cast<float*>(p + 0x390);
+    float zero = 0.0f;
+    if (a > zero) {
+        float b = *reinterpret_cast<float*>(p + 0x38C);
+        if (b > zero && b < a) {
+            return ((a - b) / a) * real_42c80000;
+        }
+    }
+    return zero;
+}
+}   // namespace ns_Actor_GetPercentVoiceDone
+
+// @f4 0x140d7a5d0
+namespace ns_Actor_GetSpeedMult {
+extern const float real_3c23d70a; // scale
+extern const float real_3f800000; // 1.0
+
+struct Data
+{
+    uint8_t unk000[0x238];
+    void*   key; // 0x238
+};
+
+// An embedded evaluator: slot 1 returns a value for a key.
+struct Evaluator
+{
+    virtual void  unk00();
+    virtual float Evaluate(void* key); // slot 1
+};
+
+struct Object;
+Data* BSTSingletonImplicit_ActorValue_QInstance(Object* object);
+
+struct Object
+{
+    float Actor_GetSpeedMult();
+
+    uint8_t             unk00[0x58];
+    Evaluator evaluator; // 0x58
+};
+
+// The scaled magnitude of the evaluated value, or 1 when it is zero.
+float Object::Actor_GetSpeedMult()
+{
+    Data* data = BSTSingletonImplicit_ActorValue_QInstance(this);
+    float v = fabsf(evaluator.Evaluate(data->key)) * real_3c23d70a;
+    if (v != 0.0f)
+    {
+        return v;
+    }
+    return real_3f800000;
+}
+}   // namespace ns_Actor_GetSpeedMult
+
+// @f4 0x140d7a620
+namespace ns_Actor_GetAnimationMult {
+class SingletonData {
+public:
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    void* key;
+};
+
+SingletonData* BSTSingletonImplicit_ActorValue_QInstance();
+
+class ValueProvider {
+public:
+    virtual void v000();
+    virtual float GetValue(void* key);
+};
+
+class PercentOwner {
+public:
+    float Actor_GetAnimationMult();
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    ValueProvider provider;
+};
+
+// Returns the provider's value for the singleton's key as a fraction (percent / 100), or 1 when it is zero.
+float PercentOwner::Actor_GetAnimationMult()
+{
+    void* key = BSTSingletonImplicit_ActorValue_QInstance()->key;
+    float result = fabsf(provider.GetValue(key)) * 0.01f;
+    return result != 0.0f ? result : 1.0f;
+}
+}   // namespace ns_Actor_GetAnimationMult
+
+// @f4 0x140d7a6c0
+namespace ns_Actor_Process {
+class Actor;
+class ActorMover;
+class ActorValueInfo;
+class BGSScene;
+class HandleManager;
+class NiAVObject;
+class TESObjectCELL;
+class TESTopic;
+class TESTopicInfo;
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo&) const;
+};
+
+class ActorValue {
+public:
+    const ActorValueInfo& GetHealth() const { return *health; }
+
+private:
+    char beforeHealth[0xd8];
+    const ActorValueInfo* health;
+};
+
+template <class T> class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+    uint32_t GetNativeHandle() const { return value; }
+
+private:
+    uint32_t value;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+};
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+    static BSPointerHandle<T> CreateHandle(T*);
+};
+
+extern "C" const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
+
+class MenuTopicManager {
+public:
+    char beforeActivationActor[0x18];
+    BSPointerHandle<Actor> activationActor;
+};
+
+class TESFaction {
+public:
+    void RemoveResistArrestTimeStamp();
+};
+
+class ExtraDataList {
+public:
+    bool HasExtra(unsigned char) const;
+    void RemovePlayerCrimeListExtra(Actor*);
+    void CheckRemoveRunOnceDayPackage(char);
+};
+
+enum ACTOR_LIFE_STATE {
+    kAlive = 0,
+    kDead = 2,
+    kUnconscious = 3,
+    kRecycle = 5,
+    kEssentialDown = 7
+};
+
+class TESObjectREFR {
+public:
+    bool GetRefRespawns() const;
+    bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
+    bool IsInitiallyDisabled() const { return ((formFlags >> 11) & 1) != 0; }
+
+protected:
+    struct VTable {
+        void (*beforeSoundCallback[0x288 / 8])();
+        void (*UpdateSoundCallBack)(Actor*, bool);
+        void (*beforeCurrentScene[(0x2e0 - 0x290) / 8])();
+        BGSScene* (*GetCurrentScene)(Actor*);
+        void (*before3D[(0x460 - 0x2e8) / 8])();
+        NiAVObject* (*Get3D)(const Actor*);
+        void (*beforeDead[(0x600 - 0x468) / 8])();
+        bool (*IsDead)(const Actor*, bool);
+        void (*beforeActiveCombat[(0x7f0 - 0x608) / 8])();
+        bool (*IsInActiveCombat)(const Actor*);
+        void (*beforeLifeState[(0x828 - 0x7f8) / 8])();
+        void (*SetLifeState)(Actor*, ACTOR_LIFE_STATE);
+    };
+    const VTable* vtable;
+    char beforeFormFlags[0x10 - sizeof(void*)];
+    uint32_t formFlags;
+    char beforeRefCount[0x28 - 0x14];
+    uint32_t refCount;
+    char beforeActorValueOwner[0x58 - 0x2c];
+    ActorValueOwner actorValueOwner;
+    char beforeParentCell[0xb8 - 0x60];
+    TESObjectCELL* parentCell;
+    char beforeLoadedData[0xe0 - 0xc0];
+    void* loadedData;
+    char beforeExtraList[0x100 - 0xe8];
+    ExtraDataList* extraList;
+};
+
+enum PACKAGE_TYPE {
+    kNoPackage = -1,
+    kDoNothing = 0x1b,
+    kInGameDialogue = 0x1c,
+    kClearMountPosition = 0x2b
+};
+
+class TESPackage {
+public:
+    bool IsInterruptPackage();
+    PACKAGE_TYPE GetType() const { return static_cast<PACKAGE_TYPE>(type); }
+
+private:
+    char beforeType[0x24];
+    signed char type;
+};
+
+class TESRace {
+public:
+    bool UsesMountPackages() const { return ((raceFlags >> 3) & 1) != 0; }
+
+private:
+    char beforeFlags[0x1d8];
+    uint32_t raceFlags;
+};
+
+extern "C" bool BGSScene_QPlayerDialogueScene(const BGSScene*); // src: reasoned scene flag lookup
+
+class BGSScene {
+public:
+    bool AllowsPackageOverride() const { return overridePackages != 0; }
+    bool GetLocalPlayerPackageFlag() const { return ((sceneDataFlags >> 5) & 1) != 0; }
+
+    char beforeFlags[0x28];
+    unsigned int precedingOverrideFlags : 2;
+    unsigned int overridePackages : 1;
+    char beforeBaseScene[0xb0 - 0x2c];
+    BGSScene* baseScene;
+    uint32_t sceneDataFlags;
+};
+
+enum PROCESS_TYPE { kInvalidProcess = -1, kHighProcess = 0, kMiddleHighProcess = 1, kLowProcess = 3 };
+
+class AIProcess;
+extern "C" TESPackage* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(AIProcess*); // src: reasoned middle-low package getter
+extern "C" float AIProcess_GetEssentialDownTimer(const AIProcess*); // src: reasoned essential-down timer getter
+bool HasOptionalByteAt10Offset570(const unsigned char* const*);
+bool HasOptionalByteAt10Offset579(const unsigned char* const*);
+bool HasOptionalDwordAt10Offset318(const unsigned int* const*);
+
+class AIProcess {
+public:
+    bool HasGreeting() const
+    {
+        return HasOptionalByteAt10Offset570(reinterpret_cast<const unsigned char* const*>(this));
+    }
+    bool ShouldForceGreeting() const
+    {
+        return HasOptionalByteAt10Offset579(reinterpret_cast<const unsigned char* const*>(this));
+    }
+    bool HasQueuedGreeting() const
+    {
+        return HasOptionalDwordAt10Offset318(reinterpret_cast<const unsigned int* const*>(this));
+    }
+    float GetLastTimeProcessed() const { return lastTimeProcessed; }
+    float GetAdjustedLastTimeProcessed() const { return lastTimeProcessed - timeProcessedAdjustment; }
+    TESPackage* GetCurrentPackage() const { return currentPackage; }
+    PROCESS_TYPE GetProcessType() const { return static_cast<PROCESS_TYPE>(processLevel); }
+
+    bool GetLipQueued() const;
+    bool ProcessGreet(Actor*, TESTopic*, TESTopicInfo*, bool, bool, bool, bool);
+    void PlayQueuedGreeting(Actor*);
+    bool PerformInstantInteractionAnimationIfQueued(Actor&, bool);
+    void UpdateSleepTimer(Actor*);
+    bool IsRunningRunOnce() const;
+    bool GetEndAlarm() const;
+    bool QPlayerActivationQueued() const;
+    void Update(Actor*, float);
+    void Update(Actor*);
+    void MoveRider(Actor*);
+    void ComputeLastTimeProcessed();
+    void CloseEyesInstantly(Actor&);
+    void ModEssentialDownTimer();
+    void ClearDeathDialogue();
+
+private:
+    char beforeCurrentPackage[0x20];
+    TESPackage* currentPackage;
+    char beforeLastTimeProcessed[0x48 - 0x28];
+    float lastTimeProcessed;
+    float timeProcessedAdjustment;
+    char beforeProcessLevel[0xdf - 0x50];
+    unsigned char processLevel;
+};
+
+extern "C" const float real_bf800000;
+
+class Actor : public TESObjectREFR {
+public:
+    void Process(float elapsed);
+    bool IsFollowing(Actor*);
+    void UpdateVoiceTimer(bool);
+    void UpdateCommandState();
+    bool ShouldRotateToTrack();
+    void InitiateMovementBlockedPackage();
+    void CalculateEssentialProtected();
+    void UpdateLowMovement(float);
+    void UpdateMagic(float);
+    bool GetMoving() const;
+    TESPackage* GetPackage();
+    void StopMoving(float);
+    void EvaluatePackage(bool, bool);
+    ActorMover* GetCurrentActorMover() const;
+    void RemoveEnemyFlagFromAllFactions();
+    TESFaction* GetCrimeTrackingFaction() const;
+    void EndInterruptPackage(bool);
+    bool IsBeingRidden() const;
+    void InitiateDoNothingPackage();
+    void InitiateClearMountPosition();
+    bool IsInCombatWithActor(Actor*) const;
+    void SetEssentialDown(bool);
+    void Kill(Actor*, float, bool, bool);
+    bool ShouldReset(unsigned int, bool) const;
+    void CheckForCellChange();
+
+protected:
+    void CanSpeak();
+    AIProcess* GetCurrentProcess() const { return currentProcess; }
+    BGSScene* GetCurrentScene() { return vtable->GetCurrentScene(this); }
+
+    enum KNOCK_STATE { kKnockNormal = 0, kKnockRecovery = 7 };
+    bool HasAI() const { return ((actorFlags >> 1) & 1) != 0; }
+    bool PreventsSchedules() const { return ((actorFlags >> 11) & 1) != 0; }
+    bool IsEssential() const { return ((actorFlags >> 26) & 1) != 0; }
+    bool NeedsPackageEvaluation() const { return ((actorFlags >> 16) & 1) != 0; }
+    bool NeedsImmediateEvaluation() const { return ((actorFlags >> 17) & 1) != 0; }
+    bool IsMovementBlocked() const { return ((runtimeFlags >> 27) & 1) != 0; }
+    bool ForcesPackageUpdate() const { return (runtimeFlags & 1) != 0; }
+    bool HoldsMountPosition() const { return ((runtimeFlags >> 2) & 1) != 0; }
+    bool UsesMountPackages() const { return ((runtimeFlags >> 3) & 1) != 0; }
+    bool RaceUsesMountPackages() const { return race ? race->UsesMountPackages() : false; }
+    bool PreventsRecovery() const { return ((runtimeFlags >> 5) & 1) != 0; }
+    bool PreventsRespawn() const { return static_cast<uint8_t>(runtimeFlags >> 18) & 1; }
+    bool PreventsReset() const { return static_cast<uint8_t>(runtimeFlags >> 19) & 1; }
+    bool IsResetBlocked() const
+    {
+        bool blocked = PreventsRespawn();
+        if (!blocked)
+            blocked = PreventsReset();
+        return blocked;
+    }
+    bool RunsPackageInScene() const { return ((scheduleFlags >> 3) & 1) != 0; }
+    bool StopsWithoutPackage() const { return ((scheduleFlags >> 9) & 1) != 0; }
+
+private:
+    PROCESS_TYPE GetCurrentProcessType() const
+    {
+        return currentProcess ? currentProcess->GetProcessType() : kInvalidProcess;
+    }
+    float GetLastTimeProcessed() const
+    {
+        return currentProcess ? currentProcess->GetLastTimeProcessed() : real_bf800000;
+    }
+    float GetAdjustedLastTimeProcessed() const
+    {
+        return currentProcess ? currentProcess->GetAdjustedLastTimeProcessed() : real_bf800000;
+    }
+    BSPointerHandle<Actor> GetHandle()
+    {
+        if (!(refCount & 0x3ff))
+            return BSUntypedPointerHandle_21_5_hNull;
+        return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(this);
+    }
+
+    char beforeActorState[0x130 - 0x108];
+    unsigned int movementState : 17;
+    unsigned int lifeState : 4;
+    unsigned int knockState : 4;
+    char beforeActorFlags[0x2d0 - 0x134];
+    uint32_t actorFlags;
+    char beforeCurrentProcess[0x300 - 0x2d4];
+    AIProcess* currentProcess;
+    char beforeDeathTimer[0x388 - 0x308];
+    float deathTimer;
+    char beforeDialogueState[0x39c - 0x38c];
+    uint32_t dialogueState;
+    float dialogueStateTimer;
+    char beforeRace[0x418 - 0x3a4];
+    TESRace* race;
+    char beforeRuntimeFlags[0x43c - 0x420];
+    uint32_t runtimeFlags;
+    uint32_t scheduleFlags;
+};
+
+class PlayerCharacter : public Actor {
+public:
+    const BGSScene* QHoloTapeScene() const;
+    bool IsSleepingorResting();
+    bool GetUnderAIControl();
+    AIProcess* GetPlayerProcess() const { return GetCurrentProcess(); }
+
+    char beforeScheduleFlags[0xe02 - sizeof(Actor)];
+    unsigned char scheduleFlags;
+};
+
+class Calendar {
+public:
+    float GetTimeScale() const;
+    unsigned int GetHoursPassed() const;
+};
+extern "C" char Calendar_GetDay(const Calendar*); // src: reasoned calendar day getter
+
+class VATS {
+public:
+    float GetUpdateMult(const TESObjectREFR*) const;
+
+    char beforeMode[0x40];
+    int mode;
+    char beforeActor[0x90 - 0x44];
+    Actor* actor;
+};
+
+class ProcessLists {
+public:
+    void AddActorToTempChangeList(Actor*);
+
+    char beforeEnablePackageUpdates[0x36];
+    bool enablePackageUpdates;
+    char beforeRunSchedules[0x214 - 0x37];
+    bool bRunSchedules;
+};
+
+class TaskQueueInterface {
+public:
+    void QueueActorStopCombat(Actor&);
+};
+
+class TES {
+public:
+    bool IsCellLoaded(TESObjectCELL*, bool);
+};
+
+namespace PowerArmor {
+void Update(Actor&, float);
+}
+
+extern "C" {
+extern PlayerCharacter* pPlayer_2;
+extern Actor* TESObjectREFR_pPlayerRefr;
+extern Calendar* BSTSingletonSDMBase_pinstanceS_34;
+extern VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;
+extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_7;
+extern TaskQueueInterface* TaskQueueInterface_pInstance;
+extern TES* tes_2;
+extern float appTimer_fDelta;
+extern float AIProcess_fCurrentGameHour;
+extern const float real_3f800000;
+extern bool bUseMovementBlockedPackage_uValue_str;
+}
+
+// src: offline symbol metadata
+void Actor::Process(float elapsed)
+{
+    if (IsInitiallyDisabled() || !HasAI() ||
+        (IsFollowing(pPlayer_2) && (pPlayer_2->scheduleFlags & 0x10)))
+        return StopMoving(real_3f800000);
+
+    CanSpeak();
+    if (this != TESObjectREFR_pPlayerRefr || !pPlayer_2->QHoloTapeScene()) {
+        UpdateVoiceTimer(false);
+        vtable->UpdateSoundCallBack(this, true);
+    }
+    UpdateCommandState();
+    if (ShouldRotateToTrack())
+        actorFlags |= 1u << 22;
+    else
+        actorFlags &= ~(1u << 22);
+
+    if (currentProcess) {
+        if (currentProcess->HasGreeting()) {
+            const bool forceGreeting = currentProcess->ShouldForceGreeting();
+            const bool lipQueued = currentProcess->GetLipQueued();
+            currentProcess->ProcessGreet(this, 0, 0, false, forceGreeting, lipQueued, false);
+        } else if (currentProcess->HasQueuedGreeting()) {
+            currentProcess->PlayQueuedGreeting(this);
+        } else {
+            actorFlags &= ~(1u << 24);
+        }
+    }
+
+    if (currentProcess) {
+        currentProcess->PerformInstantInteractionAnimationIfQueued(*this, false);
+        currentProcess->UpdateSleepTimer(this);
+    }
+    if (IsMovementBlocked()) {
+        InitiateMovementBlockedPackage();
+        runtimeFlags &= ~(1u << 27);
+    }
+    if (GetCurrentProcessType() == kHighProcess)
+        CalculateEssentialProtected();
+
+    float updateTime = appTimer_fDelta;
+    if ((GetCurrentProcessType() != kHighProcess || pPlayer_2->IsSleepingorResting()) &&
+        lifeState != kUnconscious) {
+        if (!pPlayer_2->IsSleepingorResting()) {
+            if (AIProcess_fCurrentGameHour != GetLastTimeProcessed()) {
+                if (AIProcess_fCurrentGameHour > GetLastTimeProcessed())
+                    updateTime = AIProcess_fCurrentGameHour - GetAdjustedLastTimeProcessed();
+                else
+                    updateTime = 24.0f - (GetAdjustedLastTimeProcessed() - AIProcess_fCurrentGameHour);
+                updateTime = updateTime * 3600.0f / BSTSingletonSDMBase_pinstanceS_34->GetTimeScale();
+            } else if (updateTime == 0.0f) {
+                updateTime = elapsed;
+            }
+        } else {
+            updateTime = elapsed;
+        }
+        if (updateTime < 0.0f)
+            updateTime = elapsed;
+        UpdateLowMovement(updateTime);
+        if (!IsDeleted())
+            UpdateMagic(0.0f);
+    } else if (BSTSingletonSDMBase_pinstanceS_57->mode == 1 && this == BSTSingletonSDMBase_pinstanceS_57->actor) {
+        updateTime *= BSTSingletonSDMBase_pinstanceS_57->GetUpdateMult(this);
+    }
+
+    if (dialogueStateTimer > 0.0f)
+        dialogueStateTimer -= updateTime;
+    else
+        dialogueState = 0;
+
+    if (!IsDeleted()) {
+        if (StopsWithoutPackage() && !ForcesPackageUpdate() && GetMoving() && !vtable->IsInActiveCombat(this) &&
+            (!GetPackage() || GetPackage()->GetType() == kInGameDialogue)) {
+            StopMoving(real_3f800000);
+        }
+        if (NeedsPackageEvaluation())
+            EvaluatePackage(true, NeedsImmediateEvaluation());
+
+        if ((!vtable->IsDead(this, false) || lifeState == kRecycle) && !PreventsSchedules() &&
+            BSTSingletonSDMBase_pinstanceS_15->bRunSchedules && lifeState != kEssentialDown) {
+            GetCurrentActorMover();
+            if (bUseMovementBlockedPackage_uValue_str)
+                currentProcess->IsRunningRunOnce();
+
+            if (pPlayer_2->GetPlayerProcess()->GetEndAlarm()) {
+                RemoveEnemyFlagFromAllFactions();
+                if (TESFaction* faction = GetCrimeTrackingFaction())
+                    faction->RemoveResistArrestTimeStamp();
+                extraList->RemovePlayerCrimeListExtra(this);
+            }
+
+            if ((knockState == kKnockNormal || knockState == kKnockRecovery) &&
+                (BSTSingletonSDMBase_pinstanceS_15->enablePackageUpdates ||
+                 (currentProcess->GetCurrentPackage() && currentProcess->GetCurrentPackage()->IsInterruptPackage()))) {
+                const TESPackage* package = currentProcess->GetCurrentPackage();
+                const PACKAGE_TYPE packageType = package ? package->GetType() : kNoPackage;
+                if (packageType == kDoNothing) {
+                    if (currentProcess->QPlayerActivationQueued()) {
+                        const uint32_t actorHandle = GetHandle().GetNativeHandle();
+                        if (BSTSingletonSDMBase_pinstanceS_7->activationActor.GetNativeHandle() != actorHandle)
+                            EndInterruptPackage(false);
+                    }
+                } else {
+                    if (GetCurrentScene() &&
+                        (!AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(currentProcess) || RunsPackageInScene()) && !ForcesPackageUpdate() &&
+                        StopsWithoutPackage() && !GetCurrentScene()->AllowsPackageOverride() &&
+                        !currentProcess->IsRunningRunOnce()) {
+                        if (this != TESObjectREFR_pPlayerRefr || !pPlayer_2->GetUnderAIControl())
+                            goto updateRider;
+                        const BGSScene* scene = pPlayer_2->GetCurrentScene();
+                        if (!(scene->baseScene ? BGSScene_QPlayerDialogueScene(scene->baseScene) : scene->GetLocalPlayerPackageFlag()))
+                            goto updateRider;
+                    }
+                    if (IsBeingRidden() && (RaceUsesMountPackages() || UsesMountPackages()) &&
+                        currentProcess->GetProcessType() <= kMiddleHighProcess) {
+                        if (packageType != kClearMountPosition) {
+                            if (HoldsMountPosition())
+                                InitiateDoNothingPackage();
+                            else
+                                InitiateClearMountPosition();
+                        }
+                    } else if (elapsed > 0.0f && this != pPlayer_2) {
+                        currentProcess->Update(this, elapsed);
+                    } else {
+                        currentProcess->Update(this);
+                    }
+                }
+            }
+
+        updateRider:
+            ExtraDataList* runOnceData = extraList;
+            runOnceData->CheckRemoveRunOnceDayPackage(Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+            currentProcess->MoveRider(this);
+            if (this != TESObjectREFR_pPlayerRefr && extraList->HasExtra(0xbb) &&
+                GetCurrentProcessType() <= kMiddleHighProcess) {
+                PowerArmor::Update(*this, elapsed);
+            }
+        } else if (vtable->IsDead(this, false)) {
+            if (lifeState == kDead) {
+                currentProcess->ComputeLastTimeProcessed();
+                deathTimer -= updateTime;
+                if (currentProcess->GetProcessType() == kLowProcess && vtable->Get3D(this))
+                    currentProcess->CloseEyesInstantly(*this);
+            } else {
+                if (!PreventsRecovery() && (!IsEssential() || !vtable->IsInActiveCombat(this) ||
+                                         IsInCombatWithActor(pPlayer_2)) && lifeState == kEssentialDown) {
+                    currentProcess->ModEssentialDownTimer();
+                    if (!(AIProcess_GetEssentialDownTimer(currentProcess) > 0.0f)) {
+                        TaskQueueInterface_pInstance->QueueActorStopCombat(*this);
+                        SetEssentialDown(false);
+                        currentProcess->ClearDeathDialogue();
+                    }
+                }
+                currentProcess->Update(this);
+            }
+            if (!IsResetBlocked()) {
+                if (lifeState == kEssentialDown) {
+                    vtable->SetLifeState(this, kAlive);
+                    if (!(actorValueOwner.GetActorValue(BSTSingletonImplicit<ActorValue>::QInstance().GetHealth()) >
+                          0.0f)) {
+                        Kill(0, 0.0f, true, false);
+                    }
+                } else if (GetRefRespawns() && !tes_2->IsCellLoaded(parentCell, false) &&
+                           ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), false)) {
+                    BSTSingletonSDMBase_pinstanceS_15->AddActorToTempChangeList(this);
+                }
+            }
+        }
+
+        if (this != pPlayer_2 && loadedData && GetCurrentProcessType() != kHighProcess)
+            CheckForCellChange();
+    }
+}
+}   // namespace ns_Actor_Process
+
+// @f4 0x140d7c740
+namespace ns_Actor_UpdateMovement {
+class AIProcess;
+class Actor;
+class MovementControllerNPC;
+class TESObjectREFR;
+class bhkCharacterController;
+
+class VATS {
+public:
+    char vatsData[0x40];
+    int eMode;
+    char modeData[0x90 - 0x44];
+    Actor *pTarget;
+};
+
+extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+extern float appTimer_fDelta;
+extern __declspec(thread) unsigned etMemContextS_2;
+
+struct MemoryContext {
+    unsigned previous;
+    MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
+    ~MemoryContext() { etMemContextS_2 = previous; }
+};
+
+enum PROCESS_TYPE { NONE = -1, HIGH = 0 };
+
+class AIProcess {
+public:
+    char processData[0xdf];
+    unsigned char processLevel;
+    PROCESS_TYPE GetProcessLevel() const { return static_cast<PROCESS_TYPE>(processLevel); }
+};
+
+extern void AIProcess_SetBumped(AIProcess *self, int aeFlag);
+extern float VATS_GetUpdateMult(VATS const *self, TESObjectREFR const *apUpdatingRef);
+extern void MovementControllerNPC_ProcessMessages(MovementControllerNPC *self) throw();
+extern bool AIProcess_ShouldPerformQueuedMovmentTypeCache(AIProcess const *self);
+extern void Actor_ForceUpdateCachedMovementType(Actor *self);
+extern void Actor_UpdateMovement_Primary(Actor *self, float afTimeDelta);
+extern void Actor_CalculateMountPointClear(Actor *self);
+extern bhkCharacterController *AIProcess_GetCharController(AIProcess *self);
+extern void AIProcess_UpdatePassByCameraEffects(AIProcess *self, Actor *apActor);
+extern int AIProcess_GetBumped(AIProcess const *self);
+extern void AIProcess_EndBumpTimer(AIProcess *self);
+
+struct ActorMethods {
+    void *before[209];
+    void (*slot209)(Actor *);
+    void (*slot210)(Actor *, bhkCharacterController *);
+    void (*slot211)(Actor *);
+    void *mid[294 - 212];
+    void (*slot294)(Actor *);
+    void (*slot295)(Actor *, bhkCharacterController *);
+};
+
+class Actor {
+public:
+    ActorMethods *methods;
+    char refrData[0x300 - 8];
+    AIProcess *currentProcess;
+    char actorData[0x318 - 0x308];
+    MovementControllerNPC *movementController;
+    char moreData[0x43c - 0x320];
+    unsigned boolBits;
+    PROCESS_TYPE GetProcessLevel() const { return currentProcess ? currentProcess->GetProcessLevel() : NONE; }
+    bool GetBoolBit(unsigned bit) const { return ((boolBits >> bit) & 1) != 0; }
+    void UpdateMovement(float afTimeDelta);
+};
+
+// src: PC_PDB_2019 0x140d7c740
+void Actor::UpdateMovement(float afTimeDelta) {
+    if (currentProcess)
+        AIProcess_SetBumped(currentProcess, -1);
+    if (afTimeDelta == 0 && GetProcessLevel() == HIGH) {
+        if (BSTSingletonSDMBase_pinstanceS_57->eMode == 1 && this == BSTSingletonSDMBase_pinstanceS_57->pTarget) {
+            float fDelta = appTimer_fDelta;
+            afTimeDelta = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_57, reinterpret_cast<TESObjectREFR *>(this)) * fDelta;
+        } else
+            afTimeDelta = appTimer_fDelta;
+    }
+    if (movementController) {
+        MemoryContext context(0x4c);
+        MovementControllerNPC_ProcessMessages(movementController);
+    }
+    if (afTimeDelta > 0) {
+        methods->slot209(this);
+        if (currentProcess && AIProcess_ShouldPerformQueuedMovmentTypeCache(currentProcess))
+            Actor_ForceUpdateCachedMovementType(this);
+        Actor_UpdateMovement_Primary(this, afTimeDelta);
+        methods->slot294(this);
+        if (!GetBoolBit(2))
+            Actor_CalculateMountPointClear(this);
+        bhkCharacterController *pController = currentProcess ? AIProcess_GetCharController(currentProcess) : 0;
+        methods->slot295(this, pController);
+        if (pController)
+            methods->slot210(this, pController);
+        methods->slot211(this);
+        if (currentProcess)
+            AIProcess_UpdatePassByCameraEffects(currentProcess, this);
+    }
+    if (AIProcess_GetBumped(currentProcess) == -1)
+        AIProcess_EndBumpTimer(currentProcess);
+}
+}   // namespace ns_Actor_UpdateMovement
+
+// @f4 0x140d7d980
+namespace ns_Actor_SettleActorAtLocation {
+class bhkCharacterController
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
+    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
+    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
+    virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b();
+    virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
+    virtual void v38(); virtual void v39(); virtual void v3a(); virtual void v3b();
+    virtual void v3c(); virtual void v3d(); virtual void v3e(); virtual void v3f();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
+    virtual void v44(); virtual void v45();
+    virtual bool RemoveFromCurrentWorld();
+
+    bool TestFlag(unsigned int aiBit) const { return (iFlags >> aiBit) & 1; }
+
+    char pad_008[0x300 - 0x8];
+    unsigned int iFlags;
+    char pad_304[0x328 - 0x304];
+    float fFallStartHeight;
+    float fFallTime;
+};
+
+extern bhkCharacterController* AIProcess_GetCharController(AIProcess* self);
+extern bhkCharacterController* Actor_Move(Actor* self, float afDeltaTime, const NiPoint3& arDeltaMove, bool abDefer);
+extern float Actor_IsPointDeepUnderWater(const Actor* self, const NiPoint3& arPoint, TESObjectCELL* apCell,
+                           BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* aphOutWaterHandle);
+extern void SubscribeControllerToWorld(bhkCharacterController& arCon);
+extern const NiPoint3 NiPoint3_ZERO_2;
+extern const float real_3c888889;
+extern const float real_3c23d70a;
+
+// src: PC_PDB_2019 0x140d7d980
+// Actor::SettleActorAtLocation
+bool Actor_SettleActorAtLocation(Actor* self)
+{
+    TESObjectCELL* pCell = self->pParentCell;
+    bhkCharacterController* pController = self->pCurrentProcess ? AIProcess_GetCharController(self->pCurrentProcess) : 0;
+    bool bSettled = false;
+    if (pController)
+    {
+        bool bWasInWorld = pController->RemoveFromCurrentWorld();
+        for (int i = 0; i < 100 && !bSettled; ++i)
+        {
+            Actor_Move(self, real_3c888889, NiPoint3_ZERO_2, false);
+            pController->fFallStartHeight = 0.0f;
+            pController->fFallTime = 0.0f;
+            const NiPoint3& rLocation = self->data.Location;
+            bSettled = Actor_IsPointDeepUnderWater(self, rLocation, pCell, 0) >= 0.7f ||
+                       (pController->TestFlag(8) && fabsf(rLocation.z - self->data.Location.z) < real_3c23d70a);
+        }
+        if (bWasInWorld)
+            SubscribeControllerToWorld(*pController);
+    }
+    return bSettled;
+}
+}   // namespace ns_Actor_SettleActorAtLocation
+
+// @f4 0x140d7dba0
+namespace ns_Actor_UpdateAnimation {
+class Actor;
+class BGSSoundOutput;
+class DialogueResponse;
+
+class TESTopicInfo {
+public:
+    bool QHasCustomOutputModel() const;
+    BGSSoundOutput* GetSoundOutputModel() const;
+};
+class DialogueItem {
+public:
+    char itemData[0x18];
+    TESTopicInfo* pInfo;
+    DialogueResponse* GetCurrentResponse() const;
+};
+struct ReplayDelayArray {
+    char arrayData[0x18];
+    unsigned size;
+};
+class AIProcess {
+public:
+    void UpdateKnockState(Actor& arActor);
+    bool IsPCapLineFired() const;
+    void SetPCapVoiceFailsafeTimer(float afTime);
+    DialogueItem* GetGreetingInfo();
+    void PlayVoiceFile(DialogueResponse* apResponse, Actor* apActor, BGSSoundOutput* apOutputModel, bool abPCapcall);
+    void SetPlayingPCap(bool abPlaying);
+};
+struct UpdateReplayDelay {};
+extern void BSTArray_ConditionalRemove_lambda_3a187f85_bool(ReplayDelayArray* self, UpdateReplayDelay* apFunctor, void* apArg);
+extern float appTimer_fDelta;
+extern ReplayDelayArray* AIProcess_GetReplayDelayArray(AIProcess* self);
+extern float AIProcess_GetPCapVoiceFailsafeTimer(const AIProcess* self);
+
+struct NiAVObject {
+    char objectData[0x28];
+    void* pParent;
+};
+
+class TESObjectREFR {
+public:
+    virtual void UpdateAnimation(float afDelta);
+    NiAVObject* Get3D() const {
+        typedef NiAVObject* (*Fn)(const TESObjectREFR*);
+        return reinterpret_cast<Fn>((*reinterpret_cast<void* const* const*>(this))[0x460 / 8])(this);
+    }
+    bool IsPlayingScene() const {
+        typedef bool (*Fn)(const TESObjectREFR*);
+        return reinterpret_cast<Fn>((*reinterpret_cast<void* const* const*>(this))[0x270 / 8])(this);
+    }
+    char refrData[0x2f8];
+};
+class Actor : public TESObjectREFR {
+public:
+    AIProcess* currentProcess;
+    virtual void UpdateAnimation(float afDelta);
+    void UpdateAnimationMovement(float afDelta);
+    bool UpdateSkyCellSkin();
+};
+
+// src: PC_PDB_2019 0x140d7dba0
+void Actor::UpdateAnimation(float afDelta)
+{
+    if (Get3D() && Get3D()->pParent && currentProcess) {
+        TESObjectREFR::UpdateAnimation(afDelta);
+        if (currentProcess) {
+            ReplayDelayArray* pDelays = AIProcess_GetReplayDelayArray(currentProcess);
+            if (pDelays && pDelays->size > 0) {
+                UpdateReplayDelay functor;
+                BSTArray_ConditionalRemove_lambda_3a187f85_bool(pDelays, &functor, 0);
+            }
+        }
+        currentProcess->UpdateKnockState(*this);
+        UpdateAnimationMovement(afDelta);
+        UpdateSkyCellSkin();
+    }
+    if (currentProcess && !currentProcess->IsPCapLineFired()) {
+        if (AIProcess_GetPCapVoiceFailsafeTimer(currentProcess) == FLT_MAX)
+            currentProcess->SetPCapVoiceFailsafeTimer(0.0f);
+        float fTimeDelta = appTimer_fDelta;
+        currentProcess->SetPCapVoiceFailsafeTimer(AIProcess_GetPCapVoiceFailsafeTimer(currentProcess) + fTimeDelta);
+        if (AIProcess_GetPCapVoiceFailsafeTimer(currentProcess) >= 2.0f && !IsPlayingScene()) {
+            DialogueItem* pItem = currentProcess->GetGreetingInfo();
+            if (pItem) {
+                DialogueResponse* pResponse = pItem->GetCurrentResponse();
+                if (pResponse) {
+                    BGSSoundOutput* pOutputModel = 0;
+                    TESTopicInfo* pInfo = pItem->pInfo;
+                    if (pInfo->QHasCustomOutputModel())
+                        pOutputModel = pInfo->GetSoundOutputModel();
+                    currentProcess->PlayVoiceFile(pResponse, this, pOutputModel, true);
+                }
+            }
+            currentProcess->SetPlayingPCap(true);
+            currentProcess->SetPCapVoiceFailsafeTimer(FLT_MAX);
+        }
+    }
+}
+}   // namespace ns_Actor_UpdateAnimation
+
+// @f4 0x140d7ef90
+namespace ns_Actor_CalculateCurrentVendorFaction {
+class TESFaction;
+struct FACTION_RANK;
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+typedef BSTArray<FACTION_RANK, BSTArrayHeapAllocator> FactionRanks;
+class ExtraDataList;
+class BSExtraData {
+  char linksAndFlags[24];
+};
+class ExtraFactionChanges : public BSExtraData {
+public:
+  bool bRemoveCrimeFaction;
+  FactionRanks FactionChangesA;
+};
+BSExtraData *GetFactionChangesExtraData(const ExtraDataList *) throw();
+struct ActorBase {
+  char formAndActorData[0xb8];
+  FactionRanks FactionsA;
+};
+template <class T, unsigned N> class BSTSmallArrayHeapAllocator {
+  unsigned capacity : 31;
+  unsigned local : 1;
+  union {
+    T storage[N];
+    T *heap;
+  };
+
+public:
+  BSTSmallArrayHeapAllocator() {
+    capacity = 0;
+    local = 1;
+  }
+  T *data() { return local ? storage : heap; }
+  void BSTSmallArrayHeapAllocatorCore_Deallocate() throw();
+};
+void BSTArrayBase_ctor(BSTArrayBase *) throw();
+void BSTArrayBase_dtor(BSTArrayBase *) throw();
+template <class T, unsigned N>
+class BSTSmallArray : public BSTSmallArrayHeapAllocator<T, N>,
+                      public BSTArrayBase {
+public:
+  BSTSmallArray() { BSTArrayBase_ctor(this); }
+  ~BSTSmallArray() {
+    if (this->data()) {
+      this->BSTSmallArrayHeapAllocatorCore_Deallocate();
+      size = 0;
+    }
+    BSTArrayBase_dtor(this);
+  }
+  class iterator {
+    T *item;
+
+  public:
+    iterator(T *p) : item(p) {}
+    bool operator!=(const iterator &other) const { return item != other.item; }
+    iterator &operator++() {
+      ++item;
+      return *this;
+    }
+    T &operator*() const { return *item; }
+  };
+  iterator begin() { return size == 0 ? 0 : this->data(); }
+  iterator end() { return size == 0 ? 0 : this->data() + size; }
+};
+typedef BSTSmallArray<TESFaction *, 128> FactionArray;
+void FactionUtil_IntegrateFactionArrays(FactionArray &, const FactionRanks &, const FactionRanks &) throw();
+void FactionUtil_CopyFactionArray(FactionArray &, const FactionRanks &) throw();
+class Actor;
+extern bool ValidateVendorFaction_Actor_TESFaction(Actor &arActor, TESFaction *apFaction) throw();
+
+extern float AITimer_fTimer;
+struct AITimeStamp {
+  float fTime;
+  bool IsSet() const { return fTime != -FLT_MAX; }
+  float GetElapsedTime() const { return AITimer_fTimer - fTime; }
+  void SetNow() { fTime = AITimer_fTimer; }
+};
+
+class Actor {
+  char formAndComponents[0xe0];
+  ActorBase *objectReference;
+  char referenceState[0x18];
+  ExtraDataList *spExtraList;
+  void GetFactions(FactionArray &out) {
+    ActorBase *base = objectReference;
+    ExtraFactionChanges *changes = static_cast<ExtraFactionChanges *>(
+        GetFactionChangesExtraData(spExtraList));
+    if (changes)
+      FactionUtil_IntegrateFactionArrays(out, base->FactionsA, changes->FactionChangesA);
+    else
+      FactionUtil_CopyFactionArray(out, base->FactionsA);
+  }
+  char actorState[0x330 - 0x108];
+  TESFaction *pVendorFaction;
+  char actorState2[0x3a4 - 0x338];
+  AITimeStamp fCalculateVendorFactionTimer;
+
+public:
+  void CalculateCurrentVendorFaction();
+};
+
+// src: PC_PDB_2019 0x140d7ef90
+void Actor::CalculateCurrentVendorFaction() {
+  if (fCalculateVendorFactionTimer.IsSet() &&
+      fCalculateVendorFactionTimer.GetElapsedTime() < 20.0f)
+    return;
+  if (pVendorFaction && ValidateVendorFaction_Actor_TESFaction(*this, pVendorFaction))
+    return;
+  fCalculateVendorFactionTimer.SetNow();
+  pVendorFaction = 0;
+  FactionArray myfactionsA;
+  GetFactions(myfactionsA);
+  for (TESFaction *f : myfactionsA) {
+    if (ValidateVendorFaction_Actor_TESFaction(*this, f)) {
+      pVendorFaction = f;
+      if (pVendorFaction)
+        break;
+    }
+  }
+}
+}   // namespace ns_Actor_CalculateCurrentVendorFaction
+
+// @f4 0x140d86930
+namespace ns_Actor_GetSneakHeight {
+struct ResponseKey
+{
+    uint8_t a;
+    uint8_t b;
+    uint8_t c;
+};
+
+struct Process
+{
+    Process* QChild() const { return *(Process* const*)((const char*)this + 0x58); }
+};
+
+extern "C" float Actor_GetHeight(void*);
+float Actor_CalculateCachedEyeLevel(__int64);
+float AIProcess_GetStanceHeight(__int64, __int64);
+
+float Actor_GetSneakHeight(__int64 self, bool abEyeLevel)
+{
+    if (abEyeLevel)
+    {
+        ResponseKey key;
+        key.a = 1;
+        key.b = 0;
+        key.c = 0;
+        float eye;
+        Process* proc = *(Process**)((uint8_t*)self + 0x300);
+        Process* child = proc ? proc->QChild() : NULL;
+        if (child != 0)
+        {
+            uint32_t flags = *(uint32_t*)((uint8_t*)child + 0x2c);
+            uint32_t shifted = flags >> 9;
+            uint8_t inv = (uint8_t)(~(uint8_t)shifted);
+            if ((uint8_t)(inv & 1) == 0)
+            {
+                eye = *(float*)((uint8_t*)child + 0x14);
+                goto haveEye;
+            }
+        }
+        eye = Actor_CalculateCachedEyeLevel(self);
+    haveEye:
+        float height = Actor_GetHeight((void*)self);
+        __int64 combat = *(__int64*)((uint8_t*)self + 0x300);
+        float diff = height - eye;
+        float value = 0.0f;
+        if (combat != 0)
+            value = AIProcess_GetStanceHeight(combat, (__int64)&key);
+        if (value == 0.0f)
+            value = Actor_GetHeight((void*)self);
+        return value - diff;
+    }
+    ResponseKey key2;
+    key2.a = 1;
+    key2.b = 0;
+    key2.c = 0;
+    float value = 0.0f;
+    __int64 sneak = *(__int64*)((uint8_t*)self + 0x300);
+    if (sneak != 0)
+        value = AIProcess_GetStanceHeight(sneak, (__int64)&key2);
+    if (value == 0.0f)
+        value = Actor_GetHeight((void*)self);
+    return value;
+}
+}   // namespace ns_Actor_GetSneakHeight
+
+// @f4 0x140d86a10
+namespace ns_Actor_GetCurrentHeight {
+// addr: 0x140d86a10
+// src: PC_PDB_2019 0x140d86a10
+// src: public symbol name, PC_PDB_2019 0x140d86a10
+
+// The key the response table is searched with.
+struct ResponseKey
+{
+    unsigned char m_stance;  // 0x00
+    unsigned char m_field1;  // 0x01
+    unsigned char m_field2;  // 0x02
+};
+
+struct ResponseTableHolder;
+
+// A scene node of the actor's skeleton; only the world height at 0xa8 is read here.
+class NiNode
+{
+public:
+    unsigned char Reserved[0xa8]; // 0x00
+    float m_unkA8;                // 0xa8
+};
+
+NiNode* AIProcess_GetHeadNode(void* pProcess);
+float ReadOptionalFloatAt8Offset3A0(const float* const* pProcess);
+float AIProcess_GetStanceHeight(ResponseTableHolder* pHolder, const ResponseKey* pKey);
+
+// The animation state object embedded at 0x48 in the actor. It answers identifier queries and
+// hands the answer back through a flag.
+class ActorAnimationState
+{
+public:
+    virtual void Reserved00();
+    virtual void Reserved01();
+    virtual void Reserved02();
+    virtual void Reserved03();
+    virtual void Reserved04();
+    virtual void Reserved05();
+    virtual void Reserved06();
+    virtual void Reserved07();
+    virtual void Reserved08();
+    virtual void Reserved09();
+    virtual void Reserved10();
+    virtual void Reserved11();
+    virtual void Reserved12();
+    virtual void Reserved13();
+    virtual void Reserved14();
+    virtual void Reserved15();
+    virtual void Reserved16();
+    virtual void QueryFlag(int id, bool& result) const; // 0x88
+};
+
+// Asks the animation state one identifier query and returns its flag.
+inline bool QueryAnimationFlag(const ActorAnimationState& animation, int id)
+{
+    bool result = false;
+    animation.QueryFlag(id, result);
+    return result;
+}
+
+// The reference part of the actor, up to the state sub-object.
+class ActorBase
+{
+public:
+    virtual ~ActorBase();
+    unsigned char Reserved08[0x40];   // 0x08
+    ActorAnimationState m_animation;  // 0x48
+    unsigned char Reserved50[0x88];   // 0x50
+    float m_unkD8;                    // 0xd8
+    unsigned char ReservedDC[0x4c];   // 0xdc
+};
+
+// The actor's state sub-object (at 0x128 in the actor) with its packed state word.
+class ActorState
+{
+public:
+    virtual ~ActorState();
+    unsigned int m_moveFlags;   // 0x08
+    unsigned int m_stateFlags;  // 0x0c
+
+    int GetSitSleepState() const { return (int)((m_stateFlags >> 14) & 0xf); }
+    int GetKnockState() const { return (int)((m_stateFlags >> 11) & 7); }
+    bool IsSitSleep() const { return GetSitSleepState() == 6 || GetSitSleepState() == 8; }
+};
+
+class Actor : public ActorBase, public ActorState
+{
+public:
+    unsigned char Reserved138[0x1c8];   // 0x138
+    ResponseTableHolder* pCurrentProcess; // 0x300
+
+    float GetHeight() const; // 0x140d866a0
+    float GetCurrentHeight() const;
+};
+
+// The height the actor currently occupies: the response table's value for the current stance,
+// or the plain height when the table has none, raised to the node height when that is larger.
+float Actor::GetCurrentHeight() const
+{
+    NiNode* pTorso = pCurrentProcess ? AIProcess_GetHeadNode(pCurrentProcess) : NULL;
+    float height = pTorso ? ReadOptionalFloatAt8Offset3A0((const float* const*)pCurrentProcess) + (pTorso->m_unkA8 - m_unkD8) : 0.0f;
+
+    int stance = GetKnockState();
+    int bState = IsSitSleep();
+    bool bQuery = (stance >= 2 && stance <= 5) ? QueryAnimationFlag(m_animation, 0x22) : false;
+
+    ResponseKey key;
+    key.m_stance = (unsigned char)stance;
+    key.m_field1 = (unsigned char)bState;
+    key.m_field2 = bQuery;
+    float value = pCurrentProcess ? AIProcess_GetStanceHeight(pCurrentProcess, &key) : 0.0f;
+    if (value == 0.0f)
+        value = GetHeight();
+
+    if (value > height)
+        return value;
+    return height;
+}
+}   // namespace ns_Actor_GetCurrentHeight
+
+// @f4 0x140d86b20
+namespace ns_Actor_GetCurrentEyeLevel {
+class CachedValues {
+public:
+    char pad00[0x14];
+    float fCachedEyeLevel;
+    char pad18[0x2c - 0x18];
+    unsigned int iFlags;
+    bool QEyeLevelStale() const { return !((iFlags >> 9) & 1); }
+};
+
+class AIProcess {
+public:
+    CachedValues* QCachedValues() const { return pCachedValues; }
+    char pad00[0x58];
+    CachedValues* pCachedValues;
+};
+
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    // vtable slot 17 (+0x88): called on IAnimationGraphManagerHolder subobject (+0x48) with (0x22, bool&)
+    virtual bool GetGraphVariableImpl(unsigned int auiAnimGraphVarID, bool& arOut) const;
+};
+
+class ActorStance {
+public:
+    unsigned char eStance;
+    unsigned char eSubStance;
+    bool bMirrored;
+    ActorStance(unsigned int aStance, unsigned int aSubStance, bool abMirrored)
+        : eStance(static_cast<unsigned char>(aStance)),
+          eSubStance(static_cast<unsigned char>(aSubStance)),
+          bMirrored(abMirrored)
+    {
+    }
+};
+
+class ActorState : public IMovementState {
+public:
+    unsigned int nMoveBits;
+    unsigned int bReanimating : 1;
+    unsigned int nWeaponState : 3;
+    unsigned int bWantBlocking : 1;
+    unsigned int bFlightBlocked : 1;
+    unsigned int nRecoil : 2;
+    unsigned int bAllowFlying : 1;
+    unsigned int bStaggered : 1;
+    unsigned int bInWrongProcessLevel : 1;
+    unsigned int nStance : 3;
+    unsigned int nGunState : 4;
+
+    bool IsAiming() const { return nGunState == 6 || nGunState == 8; }
+    unsigned int GetStance() const { return nStance; }
+};
+
+class TESObjectREFRBases : public TESForm {
+public:
+    char pad20[0x48 - sizeof(TESForm)];
+};
+
+class TESObjectREFR : public TESObjectREFRBases, public IAnimationGraphManagerHolder {
+public:
+    char pad50[0x128 - 0x50];
+};
+
+extern float AIProcess_GetStanceHeight(const AIProcess* apProcess, const ActorStance& arStance);
+
+class Actor : public TESObjectREFR, public ActorState {
+public:
+    char pad138[0x300 - 0x138];
+    AIProcess* pCurrentProcess;
+
+    virtual float GetCurrentEyeLevel() const;
+    float CalculateCachedEyeLevel() const;
+    float GetHeight() const;
+
+    bool GetGraphBool(unsigned int auiAnimGraphVarID) const
+    {
+        bool bValue = false;
+        GetGraphVariableImpl(auiAnimGraphVarID, bValue);
+        return bValue;
+    }
+
+    ActorStance GetFullStance() const
+    {
+        unsigned int uiStance = GetStance();
+        unsigned int uiAim = IsAiming();
+        bool bMirrored = (uiStance - 2 <= 3u) ? GetGraphBool(0x22) : false;
+        return ActorStance(uiStance, uiAim, bMirrored);
+    }
+
+    float GetStanceHeight(const ActorStance& arStance) const
+    {
+        if (pCurrentProcess) {
+            float fHeight = AIProcess_GetStanceHeight(pCurrentProcess, arStance);
+            if (fHeight != 0.0f)
+                return fHeight;
+        }
+        return GetHeight();
+    }
+
+    float GetCachedEyeLevel() const
+    {
+        CachedValues* pCachedValues = pCurrentProcess ? pCurrentProcess->QCachedValues() : 0;
+        if (pCachedValues && !pCachedValues->QEyeLevelStale())
+            return pCachedValues->fCachedEyeLevel;
+        return CalculateCachedEyeLevel();
+    }
+
+    float GetStanceEyeLevel(const ActorStance& arStance) const
+    {
+        float fEyeLevel = GetCachedEyeLevel();
+        float fDelta = GetHeight() - fEyeLevel;
+        return GetStanceHeight(arStance) - fDelta;
+    }
+};
+
+// src: PC_PDB_2019 0x140d86b20
+float Actor::GetCurrentEyeLevel() const
+{
+    return GetStanceEyeLevel(GetFullStance());
+}
+}   // namespace ns_Actor_GetCurrentEyeLevel
+
+// @f4 0x140d86c30
+namespace ns_Actor_GetStanceHeight {
+struct ResponseTableHolder;
+
+float AIProcess_GetStanceHeight(ResponseTableHolder* holder);
+void Actor_GetHeight(void* actor);
+
+struct CombatActor
+{
+    uint8_t unk000[0x300];
+    ResponseTableHolder* responseTable;
+};
+
+void Actor_GetStanceHeight(CombatActor* actor)
+{
+    if (actor->responseTable != 0)
+    {
+        if (AIProcess_GetStanceHeight(actor->responseTable) != 0.0f)
+            return;
+    }
+    Actor_GetHeight(actor);
+}
+}   // namespace ns_Actor_GetStanceHeight
+
+// @f4 0x140d86c70
+namespace ns_Actor_GetStanceHeights {
+// BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// The allocator of a BSTSmallArray with 24 bytes of local storage: the top bit of the capacity says the items sit in
+// the local storage.  src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
+struct BSTSmallArrayHeapAllocatorCore {
+    void Deallocate();
+
+    uint32_t capacity;
+    union {
+        void* data;
+        float local[6];
+    };
+};
+
+// A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<24> >, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTSmallArrayHeapAllocatorCore* allocator;
+};
+
+// A BSTSmallArray<float, 6>.  src: PC_PDB_2019 0x140d86c70 (parameter type)
+struct Unknown_Heights {
+    float* Data()
+    {
+        float* items;
+        if (allocator.capacity & 0x80000000) {
+            items = allocator.local;
+        } else {
+            items = static_cast<float*>(allocator.data);
+        }
+        return items;
+    }
+
+    void Clear()
+    {
+        if (Data()) {
+            allocator.Deallocate();
+            base.size = 0;
+        }
+    }
+
+    void Add(float value)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_24_vftable;
+        functor.allocator = &allocator;
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacity & 0x7fffffff, sizeof(float));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        new (&Data()[index]) float(value);
+    }
+
+    BSTSmallArrayHeapAllocatorCore allocator;
+    BSTArrayBase base;
+};
+
+struct ResponseTableHolder;
+
+// The key of a combat response: its type split in two bytes and a third byte.
+struct ResponseKey {
+    explicit ResponseKey(uint32_t type) : typeLow(static_cast<uint8_t>(type)), typeHigh(static_cast<uint8_t>(type >> 8)), unk02(0) {}
+
+    uint8_t typeLow;
+    uint8_t typeHigh;
+    uint8_t unk02;
+};
+
+float GetCombatResponseValue(ResponseTableHolder* apHolder, const ResponseKey* apKey);
+
+// A BSTArray of event sinks.
+struct Unknown_SinkArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
+struct Unknown_EventSource {
+    BSSpinLock lock;
+    Unknown_SinkArray sinks;
+    Unknown_SinkArray pendingRegisters;
+    Unknown_SinkArray pendingUnregisters;
+    int8_t notifying;
+};
+
+// The reference part of an actor (272 bytes).  src: PC_PDB_2019 (TESObjectREFR size)
+struct Unknown_Reference {
+    void* vtable;
+    uint64_t unk008;
+    uint64_t unk010;
+    uint64_t unk018;
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0a0;
+    uint64_t unk0a8;
+    uint64_t unk0b0;
+    uint64_t unk0b8;
+    uint64_t unk0c0;
+    uint64_t unk0c8;
+    uint64_t unk0d0;
+    uint64_t unk0d8;
+    uint64_t unk0e0;
+    uint64_t unk0e8;
+    uint64_t unk0f0;
+    uint64_t unk0f8;
+    uint64_t unk100;
+    uint64_t unk108;
+};
+
+// The magic target part of an actor.  src: PC_PDB_2019 (MagicTarget, 24 bytes)
+struct Unknown_MagicTarget {
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+// The actor state part of an actor.  src: PC_PDB_2019 (ActorState, 16 bytes)
+struct Unknown_ActorState {
+    void* vtable;
+    uint32_t uiFlags1;
+    uint32_t uiFlags2;
+};
+
+class AIProcess;
+
+// A character.  src: PC_PDB_2019 (Actor layout)
+class Actor {
+public:
+    float GetHeight() const;
+    void GetStanceHeights(Unknown_Heights& arHeightArray) const;
+
+    Unknown_Reference reference;
+    Unknown_MagicTarget magicTarget;
+    Unknown_ActorState actorState;
+    void* movementDataChangedSink;
+    void* transformDeltaSink;
+    void* subGraphActivationSink;
+    void* characterMoveFinishSink;
+    void* nonSupportContactSink;
+    void* characterStateChangeSink;
+    void* postAnimationChannelUpdateFunctor;
+    Unknown_EventSource movementMessageUpdateRequests;
+    Unknown_EventSource perkValueChanged;
+    Unknown_EventSource perkEntryUpdated;
+    Unknown_EventSource actorCPM;
+    uint32_t m_uFlags;
+    float fUpdateTargetTimer;
+    float EditorLocCoord[3];
+    float EditorLocRot[3];
+    void* pEditorLocForm;
+    void* pEditorLocation;
+    AIProcess* pCurrentProcess;
+};
+
+// Fills the array with the actor's height in each of the six stances: the combat response value of the stance, or
+// the actor's height when there is none.  src: PC_PDB_2019 0x140d86c70
+void Actor::GetStanceHeights(Unknown_Heights& arHeightArray) const
+{
+    arHeightArray.Clear();
+    for (uint32_t i = 0; i < 6; ++i) {
+        ResponseKey key(i);
+        float height = 0.0f;
+        if (pCurrentProcess) {
+            height = GetCombatResponseValue(reinterpret_cast<ResponseTableHolder*>(pCurrentProcess), &key);
+        }
+        if (height == 0.0f) {
+            height = GetHeight();
+        }
+        arHeightArray.Add(height);
+    }
+}
+}   // namespace ns_Actor_GetStanceHeights
+
+// @f4 0x140d86da0
+namespace ns_Actor_GetStanceEyeLevel {
+struct Process {
+    Process* QInner() const { return *(Process* const*)((const char*)this + 0x58); }
+};
+
+float Actor_GetHeight(__int64);
+float Actor_CalculateCachedEyeLevel(__int64, __int64, __int64);
+float AIProcess_GetStanceHeight(__int64, __int64);
+
+float Actor_GetStanceEyeLevel(__int64 a0, __int64 a1)
+{
+    __int64 v1005;
+    __int64 v1006;
+    __int64 v1007;
+    unsigned int v1008;
+    unsigned int v1009;
+    unsigned char v1010;
+    float v1011;
+    float v1019;
+    __int64 v1025;
+    float v1033;
+    __int64 v1039;
+    float v1040;
+    float v1041;
+    __int64 v1042;
+    float v1050;
+    float v1056;
+    __int64 v1057;
+    float v1072;
+    unsigned char t3;
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 768));
+    v1006 = (__int64)((__int64)(a1));
+    v1007 = (__int64)((__int64)(a0));
+    v1005 = (__int64)(v1005 != (__int64)0 ? ((Process*)v1005)->QInner() : NULL);
+    if (v1005 != (__int64)0) {
+        v1008 = (unsigned int)(*(int*)((char*)(v1005) + 44));
+        v1009 = (unsigned int)(v1008 >> (unsigned char)9);
+        v1010 = (unsigned char)(~(unsigned char)(v1009));
+        t3 = (unsigned char)(v1010 & (unsigned char)1);
+        if (t3 == (unsigned char)0) {
+            v1011 = (float)(*(float*)((char*)(v1005) + 20));
+            goto L140d86dec;
+        }
+    }
+    v1019 = (float)Actor_CalculateCachedEyeLevel((__int64)((__int64)(a0)), (__int64)((__int64)(a1)), (__int64)(v1005));
+    v1011 = (float)(v1019);
+    L140d86dec:;
+    v1025 = (__int64)(v1007);
+    v1033 = (float)Actor_GetHeight((__int64)(v1025));
+    v1039 = (__int64)(*(__int64*)((char*)(v1007) + 768));
+    v1040 = (float)(v1033);
+    v1041 = (float)(v1040 - v1011);
+    if (v1039 != (__int64)0) {
+        v1042 = (__int64)(v1006);
+        v1050 = (float)AIProcess_GetStanceHeight((__int64)(v1039), (__int64)(v1042));
+        v1056 = (float)((float)0);
+        if (v1050 != v1056) goto L140d86e1f;
+    }
+    v1057 = (__int64)(v1007);
+    v1050 = (float)Actor_GetHeight((__int64)(v1057));
+    L140d86e1f:;
+    v1072 = (float)(v1050 - v1041);
+    return (float)(v1072);
+}
+}   // namespace ns_Actor_GetStanceEyeLevel
+
+// @f4 0x140d86e40
+namespace ns_Actor_GetStanceLookingHeight {
+extern "C" float Actor_GetStanceLocationHeight(void* self, int a, void* key);
+extern "C" float AIProcess_GetStanceHeight(void* holder, void* key);
+extern "C" float Actor_GetHeight(void* self);
+extern "C" float fActorLookingHeightMult_uValue_str;
+
+struct Cls {
+    uint8_t unk00[0x300];
+    void* unk300;
+};
+
+extern "C" float Actor_GetStanceLookingHeight(Cls* self, void* key)
+{
+    float result = Actor_GetStanceLocationHeight(self, 2, key);
+    if (!(result > 0.0f)) {
+        void* holder = self->unk300;
+        if (holder != nullptr) {
+            result = AIProcess_GetStanceHeight(holder, key);
+            if (result == 0.0f) {
+                result = Actor_GetHeight(self);
+            }
+        } else {
+            result = Actor_GetHeight(self);
+        }
+        result = result * fActorLookingHeightMult_uValue_str;
+    }
+    return result;
+}
+}   // namespace ns_Actor_GetStanceLookingHeight
+
+// @f4 0x140d86f30
+namespace ns_Actor_IsPointDeepUnderWater {
+struct Range {
+    uint8_t pad0[0x8];
+    float threshold;
+};
+
+extern "C" float TESObjectREFR_GetRelevantWaterHeight();
+extern "C" void TESObjectCELL_GetWaterHeight(void*, void*, float*);
+extern "C" float Actor_GetHeight(void*);
+
+extern "C" float Actor_IsPointDeepUnderWater(void* self, Range* range, void* actor)
+{
+    float value = 0.0f;
+    if (actor != nullptr)
+    {
+        TESObjectCELL_GetWaterHeight(actor, range, &value);
+    }
+    else
+    {
+        value = TESObjectREFR_GetRelevantWaterHeight();
+    }
+    if (value > range->threshold)
+    {
+        float span = Actor_GetHeight(self);
+        if (span == 0.0f)
+        {
+            return 0.0f;
+        }
+        return (value - range->threshold) / span;
+    }
+    return 0.0f;
+}
+}   // namespace ns_Actor_IsPointDeepUnderWater
+
+// @f4 0x140d872f0
+namespace ns_Actor_GetNormalizedSpeedFromMoveMode {
+void BSTArrayBase_ctor(BSTArrayBase* apArray);
+void BSTArrayBase_dtor(BSTArrayBase* apArray);
+
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
+{
+public:
+    BSScrapArray(uint32_t auiCount)
+    {
+        heap = 0;
+        data = 0;
+        capacity = 0;
+        BSTArrayBase_ctor(this);
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        InitialReserve(functor, auiCount, sizeof(T));
+    }
+    void Free()
+    {
+        if (data)
+        {
+            BSScrapArrayAllocator::Deallocate();
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+    void Reserve(uint32_t auiCount)
+    {
+        BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+        InitialReserve(functor, auiCount, sizeof(T));
+    }
+    uint32_t QSize() const { return size; }
+    T& operator[](uint32_t auiIndex) { return ((T*)data)[auiIndex]; }
+};
+
+struct BSTSmartPointerIntrusiveRefCount {};
+
+template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pObject(0) {}
+    void Release()
+    {
+        T* pOld = pObject;
+        if (pOld && _InterlockedDecrement((long*)&pOld->uiRefCount) == 0)
+            delete pOld;
+    }
+    T* operator->() const { return pObject; }
+
+    T* pObject;
+};
+
+class AnimationSpeedContour
+{
+public:
+    virtual ~AnimationSpeedContour();
+    virtual void Unk01();
+    virtual bool GetOptimalSpeeds(float afDefault, BSScrapArray<float>& arSpeeds) const;
+
+    uint32_t uiRefCount;
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+namespace AnimationSystemUtils
+{
+    bool GetActiveContourFromHolder(const IAnimationGraphManagerHolder& arHolder, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>& arContour);
+}
+
+class IMovementState
+{
+public:
+    virtual ~IMovementState();
+    float NormalizeSpeed(float afSpeed) const;
+};
+
+class ActorState : public IMovementState
+{
+protected:
+    bool DoGetMoveModeBits(unsigned short ausBits) const;
+
+public:
+    bool IsRunning() const { return DoGetMoveModeBits(0x2000); }
+    bool IsWalking() const { return DoGetMoveModeBits(0x1000); }
+    bool IsSprinting() const { return DoGetMoveModeBits(0x80); }
+
+    uint64_t unk08;
+};
+
+class TESRace
+{
+public:
+    bool UseSpeedContours() const { return (uiFlags >> 17) & 1; }
+
+    uint8_t unk000[0x1d8];
+    uint32_t uiFlags;
+};
+
+class TESObjectREFR
+{
+public:
+    virtual ~TESObjectREFR();
+
+    uint8_t unk008[0x40];
+    IAnimationGraphManagerHolder AnimGraphHolder;
+    uint8_t unk050[0xd8];
+};
+
+class Actor;
+
+namespace BGSAnimationSystemUtils
+{
+    bool UseSpeedContoursForMovementCalculations(const Actor& arActor);
+}
+
+class Actor : public TESObjectREFR, public ActorState
+{
+public:
+    float GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) const;
+
+    uint8_t unk138[0x2e0];
+    TESRace* pRace;
+};
+
+extern SettingT<GameSettingCollection> fJogInterpolationBetweenWalkAndRun;
+extern SettingT<GameSettingCollection> fFastWalkInterpolationBetweenWalkAndRun;
+extern uint32_t uiMaxExpectedOptimalSpeedsSC;
+
+// src: PC_PDB_2019 0x140d872f0
+float Actor::GetNormalizedSpeedFromMoveMode(bool abForceFast, bool abForceSlow) const
+{
+    float fresult = 0.0f;
+    if (abForceFast)
+        return 2.0f;
+    if (abForceSlow)
+        return 1.0f;
+
+    if (pRace && pRace->UseSpeedContours() && (IsRunning() || IsWalking()))
+    {
+        BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount> spcontour;
+        if (BGSAnimationSystemUtils::UseSpeedContoursForMovementCalculations(*this) && AnimationSystemUtils::GetActiveContourFromHolder(AnimGraphHolder, spcontour))
+        {
+            BSScrapArray<float> optimalSpeedA(uiMaxExpectedOptimalSpeedsSC);
+            if (spcontour->GetOptimalSpeeds(0.0f, optimalSpeedA) && optimalSpeedA.QSize() == 4)
+            {
+                if (IsRunning())
+                    fresult = NormalizeSpeed(optimalSpeedA[1]);
+                else if (IsWalking())
+                    fresult = NormalizeSpeed(optimalSpeedA[2]);
+            }
+            optimalSpeedA.Free();
+        }
+        spcontour.Release();
+        if (fresult != 0.0f)
+            return fresult;
+    }
+
+    if (IsSprinting())
+        return 2.0f;
+    if (IsWalking())
+        return fJogInterpolationBetweenWalkAndRun.uValue.f + 1.0f;
+    if (IsRunning())
+        return fFastWalkInterpolationBetweenWalkAndRun.uValue.f + 1.0f;
+    return 1.0f;
+}
+}   // namespace ns_Actor_GetNormalizedSpeedFromMoveMode
+
+// @f4 0x140d87570
+namespace ns_Actor_GetNormalizedAcceleration {
+extern float real_3f800000;
+
+struct Target
+{
+    uint8_t unknown000[0x1a4];
+    float unknown1a4;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x418];
+    Target* unknown418;
+};
+
+float Actor_GetNormalizedAcceleration(Object* object)
+{
+    float result = real_3f800000;
+    Target* target = object->unknown418;
+    if (target != nullptr)
+    {
+        if (target->unknown1a4 != 0.0f)
+        {
+            result = result / target->unknown1a4;
+        }
+    }
+    return result;
+}
+}   // namespace ns_Actor_GetNormalizedAcceleration
+
+// @f4 0x140d875a0
+namespace ns_Actor_GetNormalizedDeceleration {
+struct Child
+{
+    uint8_t unknown000[0x1a8];
+    float unknown1a8;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x418];
+    Child* unknown418;
+};
+
+extern float real_3f800000;
+
+float Actor_GetNormalizedDeceleration(Object* object)
+{
+    float result = real_3f800000;
+    Child* child = object->unknown418;
+    if (child != nullptr && child->unknown1a8 != 0.0f)
+    {
+        result /= child->unknown1a8;
+    }
+    return result;
+}
+}   // namespace ns_Actor_GetNormalizedDeceleration
+
+// @f4 0x140d875d0
+namespace ns_Actor_GetNormalizedAngleAcceleration {
+struct Value
+{
+    uint8_t unknown000[0x1d0];
+    float unknown1d0;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x418];
+    Value* unknown418;
+};
+
+extern float real_3f800000;
+
+float Actor_GetNormalizedAngleAcceleration(Object* object)
+{
+    float result = real_3f800000;
+    Value* value = object->unknown418;
+    if (value != NULL)
+    {
+        float divisor = value->unknown1d0;
+        if (divisor != 0.0f)
+        {
+            result = result / divisor;
+        }
+    }
+    return result;
+}
+}   // namespace ns_Actor_GetNormalizedAngleAcceleration
+
+// @f4 0x140d888c0
+namespace ns_Actor_ShouldTalkTo {
+enum FALLOUT_BEHAVIORS { kTalk = 1 };
+enum SIT_SLEEP_STATE { kNormal = 0, kSitting = 3 };
+
+class ActorState
+{
+public:
+    SIT_SLEEP_STATE GetSitSleepState() const { return vtable->getSitSleepState(this); }
+
+private:
+    struct VTable
+    {
+        void* precedingMethods[0x120 / sizeof(void*)];
+        SIT_SLEEP_STATE (*getSitSleepState)(const ActorState*);
+    };
+    const VTable* vtable;
+    uint32_t stateFlags[2];
+};
+
+class TESObjectCELL
+{
+public:
+    bool IsInterior() const { return (cellFlags & kInterior) != 0; }
+
+private:
+    enum { kInterior = 1 };
+    char precedingFlags[0x40];
+    uint8_t cellFlags;
+};
+
+class TESObjectREFR
+{
+public:
+    TESObjectCELL* GetParentCell() const { return parentCell; }
+    float GetPositionZ() const { return position.z; }
+
+private:
+    char precedingParentCell[0xb8];
+    TESObjectCELL* parentCell;
+    char precedingPosition[0xd0 - 0xc0];
+    NiPoint3 position;
+    char followingPosition[0x110 - 0xdc];
+};
+
+class TESPackage
+{
+public:
+    bool IsInterruptPackage();
+    bool IsDialoguePackage() const { return packageType == kDialogue; }
+
+private:
+    enum { kDialogue = 0x1c };
+    char precedingPackageType[0x24];
+    uint8_t packageType;
+};
+
+class AIProcess
+{
+public:
+    bool GetGreetingFlag() const;
+    float GetAwarePlayerTimer() const;
+
+    TESPackage* GetProcessPackage() const { return currentPackage; }
+
+private:
+    char precedingCurrentPackage[0x20];
+    TESPackage* currentPackage;
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    bool ShouldTalkTo(TESObjectREFR* target);
+    bool ShouldSkipFallOutBehavior(FALLOUT_BEHAVIORS behavior);
+
+private:
+    bool AllowsConversation() const { return (uiFlags >> 13 & 1) != 0; }
+
+    char precedingActorState[0x128 - 0x110];
+    ActorState actorState;
+    char precedingCurrentProcess[0x300 - 0x138];
+    AIProcess* pCurrentProcess;
+    char precedingFlags[0x43c - 0x308];
+    uint32_t uiFlags;
+};
+
+// src: PC_PDB_2019 0x140d888c0
+bool Actor::ShouldTalkTo(TESObjectREFR* target)
+{
+    bool shouldTalk = false;
+    if (pCurrentProcess && AllowsConversation() && !pCurrentProcess->GetGreetingFlag()) {
+        TESObjectCELL* cell = GetParentCell();
+        if (cell && !(cell->IsInterior() && fabsf(GetPositionZ() - target->GetPositionZ()) >= 90.0f)) {
+            TESPackage* package = pCurrentProcess->GetProcessPackage();
+            if (package && !ShouldSkipFallOutBehavior(kTalk)) {
+                const SIT_SLEEP_STATE state = actorState.GetSitSleepState();
+                if ((state == kSitting || state == kNormal) &&
+                    (package->IsDialoguePackage() || !package->IsInterruptPackage()) &&
+                    !(pCurrentProcess->GetAwarePlayerTimer() > 0.0f))
+                    shouldTalk = true;
+            }
+        }
+    }
+    return shouldTalk;
+}
+}   // namespace ns_Actor_ShouldTalkTo
+
+// @f4 0x140d97b90
+namespace ns_Actor_GetFlyWalkSpeed {
+extern "C" bool Actor_IsOnMount(void* self);
+extern "C" float Actor_CalcEquippedWeight(void* self);
+extern "C" float GamePlayFormulas_GetActorFlyWalkSpeed(void* self, float a, int b);
+extern "C" float TESObjectREFR_GetScale(void* self);
+
+struct Cls {
+    uint8_t unk00[0x58];
+    uint8_t unk58[0x354];
+    float unk3ac;
+};
+
+extern "C" float Actor_GetFlyWalkSpeed(Cls* self)
+{
+    float xmm1;
+    if (Actor_IsOnMount(self)) {
+        xmm1 = 0.0f;
+    } else {
+        xmm1 = self->unk3ac;
+        if (xmm1 < 0.0f) {
+            xmm1 = Actor_CalcEquippedWeight(self);
+        }
+    }
+    void* rcx;
+    if (self != nullptr) {
+        rcx = &self->unk58;
+    } else {
+        rcx = nullptr;
+    }
+    float xmm6 = GamePlayFormulas_GetActorFlyWalkSpeed(rcx, xmm1, 0);
+    float xmm0 = TESObjectREFR_GetScale(self);
+    return xmm0 * xmm6;
+}
+}   // namespace ns_Actor_GetFlyWalkSpeed
+
+// @f4 0x140d97c00
+namespace ns_Actor_GetFlyRunSpeed {
+extern "C" bool Actor_IsOnMount(void* self);
+extern "C" float Actor_CalcEquippedWeight(void* self);
+extern "C" float GamePlayFormulas_GetActorFlyRunSpeed(void* self, float a, uint32_t b, uint8_t c);
+extern "C" float TESObjectREFR_GetScale(void* self);
+
+struct Cls {
+    uint8_t unk00[0x58];
+    uint8_t unk58[0x354];
+    float unk_3ac;
+    uint8_t unk_3b0[0x128];
+};
+
+extern "C" float Actor_GetFlyRunSpeed(Cls* self)
+{
+    float xmm6;
+    if (Actor_IsOnMount(self)) {
+        xmm6 = 0.0f;
+    } else {
+        xmm6 = self->unk_3ac;
+        if (xmm6 < 0.0f) {
+            xmm6 = Actor_CalcEquippedWeight(self);
+        }
+    }
+    void* rdi;
+    if (self != nullptr) {
+        rdi = reinterpret_cast<uint8_t*>(self) + 0x58;
+    } else {
+        rdi = nullptr;
+    }
+    void** vtbl = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(self) + 0x128);
+    uint8_t al = reinterpret_cast<uint8_t(*)(void*)>(vtbl[0x1f])(reinterpret_cast<uint8_t*>(self) + 0x128);
+    float r = GamePlayFormulas_GetActorFlyRunSpeed(rdi, xmm6, 0, al);
+    float s = TESObjectREFR_GetScale(self);
+    return s * r;
+}
+}   // namespace ns_Actor_GetFlyRunSpeed
+
+// @f4 0x140d97f00
+namespace ns_Actor_ModifyMoveModeForFollow {
+extern "C" float AiFormulas_GetFollowRadiusWalk(float x);
+extern "C" float AiFormulas_GetFollowRadiusMatchSpeed(float x);
+extern "C" uint16_t ActorState_DoGetMoveMode_void(void* self);
+extern "C" bool Actor_CanRun(void* self);
+extern "C" bool Actor_IsSneaking(void* self);
+extern "C" void* TESObjectREFR_pPlayerRefr;
+
+struct Cls {
+    uint8_t unk00[0x128];
+};
+
+extern "C" uint32_t Actor_ModifyMoveModeForFollow(Cls* self, Cls* other, uint32_t flags, float a, float b)
+{
+    float s = AiFormulas_GetFollowRadiusWalk(a);
+    float c = AiFormulas_GetFollowRadiusMatchSpeed(a);
+    uint16_t mask = ActorState_DoGetMoveMode_void(&other->unk00[0x128]);
+    float sq = s * s;
+    if (b < sq) {
+        flags = (flags & ~0x80U) | 0x40U;
+    } else if (Actor_CanRun(self)) {
+        if (Actor_IsSneaking(other)) {
+            if ((mask & 0x40) == 0) {
+                flags = (flags & ~0x40U) | 0x80U;
+                return flags;
+            }
+        }
+        float csq = c * c;
+        if (b > csq) {
+            flags = (flags & ~0x40U) | 0x80U;
+        } else if (other == TESObjectREFR_pPlayerRefr && (flags & 0x400U) != 0) {
+            flags = (flags & ~0x40U) | 0x80U;
+        }
+    }
+    return flags;
+}
+}   // namespace ns_Actor_ModifyMoveModeForFollow
+
+// @f4 0x140d984d0
+namespace ns_Actor_SetBanking {
+// The default value.  src: reasoned name
+extern "C" float real_42b40000;
+
+// The scale.  src: reasoned name
+extern "C" float DEG_TO_RAD_Actor;
+
+// The sign mask used to negate.  src: reasoned name
+extern "C" unsigned int xmm_80000000800000008000000080000000[4];
+
+// The sub-object.  src: reasoned name
+struct Sub
+{
+    char pad000[0x274];
+    float m_f274;   // 0x274
+};
+
+// The owner.  src: reasoned name
+struct Self
+{
+    char pad000[0x418];
+    Sub* m_p418;   // 0x418
+};
+
+// Applies the value.  src: reasoned name
+extern "C" float TESObjectREFR_SetAngleOnReferenceY(Self* self, float a2);
+
+// Clamps the input to the scaled range and applies it.
+// src: reasoned name
+float Actor_SetBanking(Self* self, float x)
+{
+    float v;
+    if (self->m_p418 != NULL)
+        v = self->m_p418->m_f274;
+    else
+        v = real_42b40000;
+    v *= DEG_TO_RAD_Actor;
+
+    float lo = -v;
+    if (x > v)
+        x = v;
+    else if (x < lo)
+        x = lo;
+
+    return TESObjectREFR_SetAngleOnReferenceY(self, x);
+}
+}   // namespace ns_Actor_SetBanking
+
+// @f4 0x140d98520
+namespace ns_Actor_ModBanking {
+// src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
+
+extern float real_42b40000;
+extern float DEG_TO_RAD_Actor;
+
+class TESObjectREFR
+{
+public:
+    void SetAngleOnReferenceY(float angle);
+};
+
+struct Object
+{
+    uint8_t unknown000[0x274];
+    float unknown274;
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    void ModBanking(float angle);
+
+    uint8_t unknown000[0xc4];
+    float unknown0c4;
+    uint8_t unknown0c8[0x350];
+    Object* unknown418;
+};
+
+void Actor::ModBanking(float angle)
+{
+    Object* object = unknown418;
+    angle += unknown0c4;
+    float limit;
+    if (object)
+        limit = object->unknown274;
+    else
+        limit = real_42b40000;
+    limit *= DEG_TO_RAD_Actor;
+    float negLimit = -limit;
+    if (angle > limit)
+        angle = limit;
+    else if (angle < negLimit)
+        angle = negLimit;
+    SetAngleOnReferenceY(angle);
+}
+}   // namespace ns_Actor_ModBanking
+
+// @f4 0x140d9cc00
+namespace ns_Actor_IsSkinnedToLimb {
+class NiRTTI;
+class NiNode;
+class NiSwitchNode;
+class BSFadeNode;
+class BSMultiBoundNode;
+class BSGeometry;
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
+
+class NiObject : public NiRefObject {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiNode* AsNode();
+    virtual const NiNode* AsNode() const;
+    virtual NiSwitchNode* AsSwitchNode();
+    virtual BSFadeNode* AsFadeNode();
+    virtual BSMultiBoundNode* AsMultiBoundNode();
+    virtual BSGeometry* AsGeometry();
+};
+
+class NiObjectNET : public NiObject {
+    const char* name;
+    NiTimeController* controllers;
+    NiExtraDataContainer* extraData;
+};
+
+struct NiBound {
+    NiPoint3 center;
+    float radius;
+};
+
+struct __declspec(align(16)) NiTransform {
+    float rotation[3][4];
+    NiPoint3 translation;
+    float scale;
+};
+
+class NiAVObject : public NiObjectNET {
+    NiNode* parent;
+    NiTransform local, world;
+    NiBound worldBound;
+    NiTransform previousWorld;
+    NiCollisionObject* collisionObject;
+    uint64_t flags;
+    uint64_t userData;
+    float fadeAmount;
+    unsigned char lodState[4];
+
+public:
+    bool HasWorldBound() const
+    {
+        return 0.0f != worldBound.radius;
+    }
+    bool IsFadeNode() const { return (flags >> 14) & 1; }
+};
+
+template <class T> class NiPointer {
+    T* object;
+
+public:
+    T* get() const { return object; }
+};
+
+template <class T> class NiTNewInterface;
+
+template <class T, class Allocator> class NiTArray {
+    T* data;
+    uint16_t capacity, size, count, growBy;
+
+public:
+    virtual ~NiTArray();
+    unsigned int GetSize() const { return size; }
+    const T& GetAt(unsigned int index) const { return data[index]; }
+};
+
+template <class T> class NiTObjectArray : public NiTArray<T, NiTNewInterface<T> > {};
+
+class NiNode : public NiAVObject {
+    NiTObjectArray<NiPointer<NiAVObject> > children;
+
+public:
+    unsigned int GetArrayCount() const { return children.GetSize(); }
+    NiAVObject* GetAt(unsigned int index) const { return children.GetAt(index).get(); }
+};
+
+class BSGeometrySegmentData {
+public:
+    unsigned int GetNumPrimitives(unsigned int segment, unsigned int subsegment) const;
+};
+
+class BSGeometry : public NiAVObject {
+    struct SegmentDispatch {
+        uintptr_t inheritedEntries[59];
+        BSGeometrySegmentData* (*GetSegments)(BSGeometry*);
+    };
+
+public:
+    BSGeometrySegmentData* GetSegments()
+    {
+        // The segment accessor follows the inherited scene and geometry virtuals.
+        const SegmentDispatch* dispatch;
+        memcpy(&dispatch, this, sizeof(dispatch));
+        return dispatch->GetSegments(this);
+    }
+};
+
+class Actor {
+public:
+    bool IsSkinnedToLimb(NiAVObject* object, unsigned char limb);
+};
+
+// src: PC_PDB_2019 0x140d9cc00
+bool Actor::IsSkinnedToLimb(NiAVObject* object, unsigned char limb)
+{
+    if (!object)
+        return false;
+
+    if (BSGeometry* geometry = object->AsGeometry()) {
+        if (BSGeometrySegmentData* segments = geometry->GetSegments()) {
+            bool skinned = false;
+            if (segments->GetNumPrimitives(limb, 0xff))
+                skinned = true;
+            return skinned;
+        }
+    } else if (NiNode* node = object->AsNode()) {
+        if (node->HasWorldBound() && !(node->IsFadeNode() && node->AsFadeNode())) {
+            for (unsigned int index = 0; index < node->GetArrayCount(); ++index) {
+                if (IsSkinnedToLimb(node->GetAt(index), limb))
+                    return true;
+            }
+        }
+    }
+    return false;
+}
+}   // namespace ns_Actor_IsSkinnedToLimb
+
+// @f4 0x140da2650
+namespace ns_Actor_IsAtPoint {
+namespace hknpCharacterState
+{
+    enum hknpCharacterStateType
+    {
+        HK_CHARACTER_ON_GROUND = 0
+    };
+}
+
+struct hknpCharacterContext
+{
+    hknpCharacterState::hknpCharacterStateType getState() const;
+    char padding[0x60];
+};
+
+struct bhkCharacterController
+{
+    float GetRadius() const;
+    char padding0[0x2a0];
+    hknpCharacterContext context;
+    unsigned char iFlags;
+};
+
+bhkCharacterController* AIProcess_GetCharController(AIProcess* pProcess);
+float Actor_GetHeight(Actor* pActor);
+
+extern float fHk2BSScaleSC_Actor;
+
+// src: PC_PDB_2019 0x140da2650
+bool Actor_IsAtPoint(Actor* pActor, const NiPoint3& aPoint, float afRadius, bool abExpandRadius, bool abAlwaysTestHeight)
+{
+    bhkCharacterController* pCharController;
+    AIProcess* pCurrentProcess = pActor->pCurrentProcess;
+    if (pCurrentProcess != nullptr)
+        pCharController = AIProcess_GetCharController(pCurrentProcess);
+    else
+        pCharController = nullptr;
+
+    float fDeltaX;
+    float fDeltaY;
+    float fDeltaZ;
+    NiPoint3A& kLocation = pActor->data.Location;
+    fDeltaX = kLocation.x - aPoint.x;
+    fDeltaY = kLocation.y - aPoint.y;
+    fDeltaZ = kLocation.z - aPoint.z;
+
+    if (!abAlwaysTestHeight && pCharController != nullptr && pCharController->context.getState() != hknpCharacterState::HK_CHARACTER_ON_GROUND)
+    {
+        fDeltaZ = 0.0f;
+    }
+    else
+    {
+        float fHeight = Actor_GetHeight(pActor);
+        if (fHeight == 0.0f)
+            fHeight = 128.0f;
+        float fPointZ = aPoint.z;
+        if (fPointZ > kLocation.z - 30.0f && fPointZ < kLocation.z + fHeight + 30.0f)
+            fDeltaZ = 0.0f;
+    }
+
+    if (abExpandRadius)
+    {
+        float fExpandRadius = 32.0f;
+        if (pCharController != nullptr)
+        {
+            float fCharRadius = pCharController->GetRadius();
+            fExpandRadius = fHk2BSScaleSC_Actor * fCharRadius;
+            if ((pCharController->iFlags & 1) != 0)
+                fExpandRadius *= 2.0f;
+            if (fExpandRadius < 32.0f)
+                fExpandRadius = 32.0f;
+        }
+        afRadius += fExpandRadius;
+    }
+
+    float fDistanceSqr = fDeltaY * fDeltaY + fDeltaX * fDeltaX + fDeltaZ * fDeltaZ;
+    float fRadiusSqr = afRadius * afRadius;
+    int iCompare = 0;
+    if (fDistanceSqr < fRadiusSqr)
+        iCompare = -1;
+    else
+        iCompare = fDistanceSqr > fRadiusSqr;
+    return iCompare <= 0;
+}
+}   // namespace ns_Actor_IsAtPoint
+
+// @f4 0x140da4150
+namespace ns_Actor_CalculateCrimeGold {
+class TESNPC;
+class BGSListForm;
+class BGSOutfit;
+struct GROUP_REACTION;
+
+namespace PackageNS {
+    enum CRIME_TYPE {
+        CRIME_NONE = -1,
+        CRIME_STEAL = 0,
+        CRIME_PICKPOCKET = 1,
+        CRIME_TRESPASS = 2,
+        CRIME_ATTACK = 3,
+        CRIME_MURDER = 4,
+        CRIME_ESCAPE = 5
+    };
+}
+
+class TESFullName : public BaseFormComponent
+{
+public:
+    BSFixedString strFullName;   // 0x8
+};
+
+class TESReactionForm : public BaseFormComponent
+{
+public:
+    BSSimpleList<GROUP_REACTION *> listReactions;   // 0x8
+    unsigned char cGroupFormType;                   // 0x18
+};
+
+struct FACTION_DATA
+{
+    unsigned int iFactionFlags;   // 0x0
+};
+
+struct FACTION_CRIME_DATA_VALUES
+{
+    bool bArrest;                          // 0x0
+    bool bAttackOnSight;                   // 0x1
+    unsigned short usMurderCrimeGold;      // 0x2
+    unsigned short usAssaultCrimeGold;     // 0x4
+    unsigned short usTrespassCrimeGold;    // 0x6
+    unsigned short usPickpocketCrimeGold;  // 0x8
+    unsigned short usUnused;               // 0xa
+    float fStealCrimeGoldMult;             // 0xc
+    unsigned short usEscapeCrimeGold;      // 0x10
+};
+
+struct FACTION_CRIME_DATA
+{
+    TESObjectREFR * pFactionJailMarker;               // 0x0
+    TESObjectREFR * pFactionWaitMarker;               // 0x8
+    TESObjectREFR * pFactionStolenContainer;          // 0x10
+    TESObjectREFR * pFactionPlayerInventoryContainer; // 0x18
+    BGSListForm * pCrimeGroup;                        // 0x20
+    BGSOutfit * pJailOutfit;                          // 0x28
+    FACTION_CRIME_DATA_VALUES CrimeValues;            // 0x30
+};
+
+class TESFaction : public TESForm, public TESFullName, public TESReactionForm
+{
+public:
+    BSTHashMap<TESNPC const *, unsigned int, BSTDefaultScatterTable> * pCrimeGoldMap;   // 0x50
+    FACTION_DATA Data;                                                                 // 0x58
+    FACTION_CRIME_DATA CrimeData;                                                      // 0x60
+};
+
+class Actor
+{
+public:
+    TESFaction * GetCrimeTrackingFaction() const;
+    unsigned short CalculateCrimeGold(PackageNS::CRIME_TYPE eCrimeType, TESFaction * pFaction, unsigned int uiValue);
+};
+
+// src: PC_PDB_2019 0x140da4150
+unsigned short Actor::CalculateCrimeGold(PackageNS::CRIME_TYPE eCrimeType, TESFaction * pFaction, unsigned int uiValue)
+{
+    TESFaction * pCrimeFaction = pFaction;
+    if (!pCrimeFaction) {
+        pCrimeFaction = GetCrimeTrackingFaction();
+    }
+    unsigned short usGold = 0;
+    if (pCrimeFaction) {
+        const FACTION_CRIME_DATA_VALUES & values = pCrimeFaction->CrimeData.CrimeValues;
+        switch (eCrimeType) {
+        case PackageNS::CRIME_STEAL: {
+            float fMult = values.fStealCrimeGoldMult;
+            float fGold = (float)uiValue * fMult;
+            if (fGold < 1.0f && fMult != 0.0f) {
+                usGold = 1;
+            } else {
+                usGold = (unsigned short)(unsigned int)fGold;
+            }
+            break;
+        }
+        case PackageNS::CRIME_PICKPOCKET:
+            usGold = values.usPickpocketCrimeGold;
+            break;
+        case PackageNS::CRIME_ATTACK:
+            usGold = values.usAssaultCrimeGold;
+            break;
+        case PackageNS::CRIME_MURDER:
+            usGold = values.usMurderCrimeGold;
+            break;
+        case PackageNS::CRIME_TRESPASS:
+            usGold = values.usTrespassCrimeGold;
+            break;
+        case PackageNS::CRIME_ESCAPE:
+            usGold = values.usEscapeCrimeGold;
+            break;
+        }
+    }
+    return usGold;
+}
+}   // namespace ns_Actor_CalculateCrimeGold
+
+// @f4 0x140da9af0
+namespace ns_Actor_UpdateVoiceTimer {
+// src: PC_PDB_2019 0x140da9af0
+class Actor;
+class PlayerCharacter;
+class AIProcess;
+class ExtraDataList;
+class BSSoundHandle;
+class TESIdleForm;
+class TESObjectREFR;
+class TESObjectWEAP;
+class BSFixedStringCS;
+enum ACTOR_SOUND_HANDLE { Voice };
+enum TOPIC_INFO_RESULT_SCRIPT { EndResult = 1 };
+struct Scene { char formData[0x28]; unsigned flags; };
+struct Topic { char formData[0x32]; unsigned short subtype; };
+class TESTopicInfo {
+public:
+    char formData[0x42]; unsigned char subtitleType, reserved; unsigned short flags;
+    unsigned GetChallengeLevel() const;
+    unsigned GetSuccessLevel() const;
+};
+struct Response { char data[0x10]; unsigned short flags; };
+class DialogueItem {
+public:
+    char context[0x18]; TESTopicInfo* info; Topic* topic;
+    char responseState[0x15]; bool finished, subtitleShown;
+    bool HasNextResponse() const;
+    void RunStartSceneOnEndResult();
+    void RunResult(TOPIC_INFO_RESULT_SCRIPT, bool);
+};
+class BSSoundHandle {public: bool IsPlaying() const;};
+class AIProcess {
+public:
+    bool GetPickNewIdle() const;
+    const BSSoundHandle& GetSoundHandle(ACTOR_SOUND_HANDLE) const;
+    void SetSoundHandle(ACTOR_SOUND_HANDLE,const BSSoundHandle&);
+    DialogueItem* GetGreetingInfo();
+    const BSFixedStringCS& GetSubtitleItem() const;
+    bool IsPlayingPCap() const;
+    float GetTryTalkTimer();
+    void SetTryTalkTimer(float);
+    unsigned short GetTryTalkAmount();
+    void SetTryTalkAmount(unsigned short);
+    void ModHelloTimer(float);
+};
+class ExtraDataList {public: TESTopicInfo* GetExtraSayToTopicInfo();};
+struct ActorTable { void* entries[0x2e0/8]; Scene* (*getScene)(Actor*); };
+struct AnimGraph { struct Table {void* slots[17]; bool (*query)(AnimGraph*,unsigned,bool*);}; Table* table; };
+struct ActorFlags {
+    unsigned bits;
+    bool test(unsigned bit) const { return ((unsigned char)(bits >> bit) & 1) != 0; }
+    void set(unsigned bit) { bits |= 1u << bit; }
+};
+class Actor {
+public:
+    ActorTable* methods; char formData[12]; unsigned formID;
+    char formFlags[2]; unsigned char formType; char refData[0x48-0x1b]; AnimGraph graph;
+    char refComponents[0x100-0x50]; ExtraDataList* extra;
+    char actorData[0x2d0-0x108]; ActorFlags voiceFlags;
+    char runtimeState[0x300-0x2d4]; AIProcess* process;
+    char timerData[0x38c-0x308]; float fVoiceTimer, fVoiceLengthTotal;
+    char dialogueData[0x440-0x394]; unsigned dialogueFlags;
+    char idleState[0x489-0x444]; unsigned char cSoundCallBackSet;
+    void SetSoundCallback(char state);
+    void UpdateVoiceTimer(bool force);
+    bool PlayTalkIdle(TESIdleForm*, const char*);
+    void RewardExperience(float,bool,TESObjectREFR*,TESObjectWEAP*);
+};
+class PlayerCharacter : public Actor {
+public:
+    char playerData[0xb1c-0x490]; unsigned dialogueHandle;
+    char challengeData[0xe01-0xb20]; unsigned char challengeFlags;
+    TESTopicInfo* GetChallengeTestInfo() const;
+};
+struct SpeakerRef { char formData[0x20]; struct Ref {struct Table {void* destructor;void (*release)(Ref*);}; Table* table; volatile long count; void Drop() { if (!(_InterlockedDecrement(&count) & 1023)) table->release(this); }} handleRef; };
+struct HandleEntry { unsigned flags, next; SpeakerRef::Ref* ref; };
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+struct SmartPtr {
+    SpeakerRef* ptr;
+    void assign(SpeakerRef* value) {
+        SpeakerRef* old = ptr;
+        if (old != value) {
+            if (value) _InterlockedIncrement(&value->handleRef.count);
+            ptr = value;
+            if (old) old->handleRef.Drop();
+        }
+    }
+};
+inline bool ResolveHandle(const unsigned* handle, SmartPtr& out) {
+    unsigned raw = *handle;
+    if (raw) {
+        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[raw & 0x1fffff];
+        out.assign(entry.ref ? reinterpret_cast<SpeakerRef*>(reinterpret_cast<char*>(entry.ref)-0x20) : 0);
+        if ((raw & 0x3e00000) == (entry.flags & 0x3e00000) && (entry.flags & 0x4000000)) return out.ptr != 0;
+    }
+    out.assign(0);
+    return false;
+}
+struct Conversation {char data[0x14]; unsigned speaker;};
+class SubtitleManager;
+extern Conversation* BSTSingletonSDMBase_pinstanceS_7;
+extern Actor* TESObjectREFR_pPlayerRefr;
+extern PlayerCharacter* pPlayer_2;
+extern SubtitleManager* BSTSingletonSDMBase_pinstanceS_38;
+extern float appTimer_fDelta, fDialoguePaddedAudioSubtitlePercent_uValue_str, fAIPercentSpokenRunStartSceneEnd_uValue_str, fAIPercentSpokenRunEndResult_uValue_str, fAIPercentPCapSpokenRunEndResult_uValue_str, fAISpeechChallengeRewardDelay_uValue_str;
+extern const char string_2[];
+extern unsigned BSUntypedPointerHandle_21_5_hNull;
+extern BSSoundHandle BSSoundHandle_NullHandle;
+
+extern bool BSSoundHandle_IsValid(const BSSoundHandle*);
+extern void SubtitleManager_ShowSubtitle(SubtitleManager*,Actor*,const BSFixedStringCS&,TESTopicInfo*,bool);
+extern void SubtitleManager_HideSubtitle(SubtitleManager*,Actor*);
+extern unsigned* TESObjectREFR_GetHandle(Actor*,unsigned*);
+extern Scene* TESTopicInfo_StartSceneOnEnd(TESTopicInfo*,unsigned*);
+extern Scene* TESTopicInfo_RunResult(TESTopicInfo*,TOPIC_INFO_RESULT_SCRIPT,unsigned*,bool);
+extern Scene* TESTopicInfo_GetScene(TESTopicInfo*);
+extern void TESObjectREFR_SetSceneDialogueActionsComplete(Actor*);
+extern Response* DialogueItem_GetCurrentResponse(DialogueItem*);
+
+extern float AiFormulas_GetSpeechChallangeXP(unsigned,SpeakerRef*);
+extern void DialogueMenuUtils_ShowSpeechChallengeAnim();
+extern void SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded();
+extern Actor* TESForm_GetFormByNumericID(unsigned);
+
+inline void Actor::SetSoundCallback(char state)
+{
+    Actor* form = TESForm_GetFormByNumericID(formID);
+    if (form) {
+        Actor* actor = form->formType == 65 ? form : 0;
+        if (actor) {
+            actor->cSoundCallBackSet = state;
+            actor->voiceFlags.set(28);
+        }
+    }
+}
+
+void Actor::UpdateVoiceTimer(bool force)
+{
+    if (!voiceFlags.test(8) && fVoiceTimer == -1.0f && cSoundCallBackSet != 3) {
+        voiceFlags.set(8);
+        return;
+    }
+    if ((!voiceFlags.test(7) && process->GetPickNewIdle()) ||
+        (fVoiceTimer != -1.0f && fVoiceTimer != 0.0f &&
+         (!BSSoundHandle_IsValid(&process->GetSoundHandle(Voice)) || process->GetSoundHandle(Voice).IsPlaying())) || force) {
+        fVoiceTimer -= appTimer_fDelta;
+        DialogueItem* greeting = process->GetGreetingInfo();
+        if (greeting && !greeting->subtitleShown && fVoiceTimer <= fDialoguePaddedAudioSubtitlePercent_uValue_str * fVoiceLengthTotal) {
+            TESTopicInfo* info = greeting->info;
+            unsigned subtype = greeting->topic ? greeting->topic->subtype : 125;
+            if (info && subtype - 113 > 3) {
+                bool emphasis = info->subtitleType == 3;
+                SubtitleManager* subtitles = BSTSingletonSDMBase_pinstanceS_38;
+                SubtitleManager_ShowSubtitle(subtitles,this,process->GetSubtitleItem(),info,emphasis);
+            }
+            greeting->subtitleShown = true;
+        }
+        if (this != TESObjectREFR_pPlayerRefr && greeting && greeting->info && ((unsigned char)~(greeting->info->flags >> 11) & 1) && process->GetTryTalkTimer() != -1.0f) {
+            bool talking = false;
+            graph.table->query(&graph,28,&talking);
+            float elapsed = appTimer_fDelta;
+            process->SetTryTalkTimer(process->GetTryTalkTimer() - elapsed);
+            if (!process->IsPlayingPCap() && process->GetPickNewIdle() && !talking && process->GetTryTalkTimer() <= 0) {
+                PlayTalkIdle(0,string_2);
+                process->SetTryTalkAmount(process->GetTryTalkAmount()+1);
+            }
+        }
+        if (!((unsigned char)(dialogueFlags >> 6) & 1) && fVoiceTimer < fAIPercentSpokenRunStartSceneEnd_uValue_str) {
+            DialogueItem* item = process->GetGreetingInfo();
+            if (item) {
+                if (!item->HasNextResponse()) {
+                    item->RunStartSceneOnEndResult();
+                    dialogueFlags |= 64;
+                }
+            } else if (TESTopicInfo* info = extra->GetExtraSayToTopicInfo()) {
+                unsigned handle;
+                TESTopicInfo_StartSceneOnEnd(info,TESObjectREFR_GetHandle(this,&handle));
+                dialogueFlags |= 64;
+            }
+        }
+        float threshold = fAIPercentSpokenRunEndResult_uValue_str;
+        if (process->IsPlayingPCap()) threshold = fAIPercentPCapSpokenRunEndResult_uValue_str;
+        Scene* scene = methods->getScene(this);
+        if (!((unsigned char)(dialogueFlags >> 1) & 1) && fVoiceTimer < threshold) {
+            DialogueItem* item = process->GetGreetingInfo();
+            if (item) {
+                if (!item->HasNextResponse()) {
+                    item->RunResult(EndResult,false);
+                    dialogueFlags |= 2;
+                }
+            } else if (TESTopicInfo* info = extra->GetExtraSayToTopicInfo()) {
+                unsigned handle;
+                TESTopicInfo_RunResult(info,EndResult,TESObjectREFR_GetHandle(this,&handle),false);
+                dialogueFlags |= 2;
+            }
+            if ((unsigned char)(dialogueFlags >> 1) & 1) {
+                item = process->GetGreetingInfo();
+                if (item && scene && item->info && !item->HasNextResponse() && ((unsigned char)(item->info->flags >> 6) & 1) && TESTopicInfo_GetScene(item->info) != scene) {
+                    scene->flags |= 0x100000;
+                    item->finished = true;
+                }
+                TESObjectREFR_SetSceneDialogueActionsComplete(this);
+            }
+        }
+        if (fVoiceTimer <= 0 || force) {
+            SubtitleManager_HideSubtitle(BSTSingletonSDMBase_pinstanceS_38,this);
+            dialogueFlags &= ~128u;
+            TESTopicInfo* challenge = pPlayer_2->GetChallengeTestInfo();
+            if (!(pPlayer_2->challengeFlags & 16) && this == TESObjectREFR_pPlayerRefr && challenge && challenge->GetSuccessLevel() == 1) {
+                SmartPtr resolved = {0};
+                unsigned handle = BSTSingletonSDMBase_pinstanceS_7->speaker;
+                ResolveHandle(&handle,resolved);
+                PlayerCharacter* player = pPlayer_2;
+                unsigned level = challenge->GetChallengeLevel();
+                SpeakerRef* speaker = resolved.ptr;
+                player->RewardExperience(AiFormulas_GetSpeechChallangeXP(level,speaker),false,0,0);
+                fVoiceTimer = fAISpeechChallengeRewardDelay_uValue_str;
+                pPlayer_2->challengeFlags |= 16;
+                DialogueMenuUtils_ShowSpeechChallengeAnim();
+                SpeechChallengeSucceeded_NotifyOfSpeechChallengeSucceeded();
+                if (speaker) speaker->handleRef.Drop();
+            } else {
+                DialogueItem* item = process->GetGreetingInfo();
+                if (item && DialogueItem_GetCurrentResponse(item) && DialogueItem_GetCurrentResponse(item)->flags)
+                    item->finished = true;
+                process->SetSoundHandle(Voice,BSSoundHandle_NullHandle);
+                fVoiceTimer = fVoiceLengthTotal = 0;
+                if (((unsigned char)(dialogueFlags >> 3) & 1) && (this != TESObjectREFR_pPlayerRefr || pPlayer_2->dialogueHandle == BSUntypedPointerHandle_21_5_hNull)) {
+                    SetSoundCallback(2);
+                } else {
+                    SetSoundCallback(1);
+                }
+                dialogueFlags &= ~2u;
+                voiceFlags.set(7);
+                dialogueFlags &= ~64u;
+            }
+        }
+    }
+    if (process)
+        process->ModHelloTimer(-1.0f * appTimer_fDelta);
+}
+}   // namespace ns_Actor_UpdateVoiceTimer
+
+// @f4 0x140dab4d0
+namespace ns_Actor_CalculateViewDelta_NiPoint3 {
+// src: reasoned name; three coordinates passed to the direction calculation.
+struct DirectionVector {
+    float x;
+    float y;
+    float z;
+};
+
+struct PositionedObject;
+
+// src: reasoned name; the object's table of virtual operations.
+struct PositionedObjectVTable {
+    float (*operations[230])(PositionedObject*);
+};
+
+// src: reasoned name; only the position and virtual orientation are understood.
+struct PositionedObject {
+    PositionedObjectVTable* vtable;
+    uint64_t unknown08;
+    uint64_t unknown10;
+    uint64_t unknown18;
+    uint64_t unknown20;
+    uint64_t unknown28;
+    uint64_t unknown30;
+    uint64_t unknown38;
+    uint64_t unknown40;
+    uint64_t unknown48;
+    uint64_t unknown50;
+    uint64_t unknown58;
+    uint64_t unknown60;
+    uint64_t unknown68;
+    uint64_t unknown70;
+    uint64_t unknown78;
+    uint64_t unknown80;
+    uint64_t unknown88;
+    uint64_t unknown90;
+    uint64_t unknown98;
+    uint64_t unknownA0;
+    uint64_t unknownA8;
+    uint64_t unknownB0;
+    uint64_t unknownB8;
+    uint64_t unknownC0;
+    uint64_t unknownC8;
+    DirectionVector position;
+};
+
+extern float NiPoint3_GetZAngleFromVector(const DirectionVector* direction);
+extern float GetAngleDelta_float_float(float orientation, float direction);
+
+// src: reasoned name; absolute horizontal heading difference to a position.
+float Actor_CalculateViewDelta_NiPoint3(PositionedObject* object, const DirectionVector* target)
+{
+    DirectionVector direction;
+    direction.x = target->x - object->position.x;
+    direction.y = target->y - object->position.y;
+    direction.z = target->z - object->position.z;
+    if (direction.x == 0.0f && direction.y == 0.0f)
+        return 0.0f;
+    float heading = NiPoint3_GetZAngleFromVector(&direction);
+    float orientation = object->vtable->operations[229](object);
+    return fabsf(GetAngleDelta_float_float(orientation, heading));
+}
+}   // namespace ns_Actor_CalculateViewDelta_NiPoint3
+
+// @f4 0x140dab560
+namespace ns_Actor_CalculateViewDelta_NiPoint3_float_float_float {
+class NiPoint3 {
+public:
+    float x, y, z;
+    NiPoint3() throw() {}
+    NiPoint3(float afX, float afY, float afZ) throw() : x(afX), y(afY), z(afZ) {}
+    NiPoint3 operator-(const NiPoint3 &arPt) const throw() { return NiPoint3(x - arPt.x, y - arPt.y, z - arPt.z); }
+};
+extern const NiPoint3 NiPoint3_ZERO_2;
+
+class CombatUtilities {
+public:
+    static void GetAimAnglesFromVector(const NiPoint3 &arVector, float &arfHorizontalAngle, float &arfVerticalAngle) throw();
+};
+float GetAngleDelta(float afStartAngle, float afTargetAngle) throw();
+
+enum ACTOR_LOS_LOCATION { kLOS_Eye = 1 };
+
+class Actor {
+public:
+    virtual void Vfunc000() throw();
+    virtual void Vfunc001() throw();
+    virtual void Vfunc002() throw();
+    virtual void Vfunc003() throw();
+    virtual void Vfunc004() throw();
+    virtual void Vfunc005() throw();
+    virtual void Vfunc006() throw();
+    virtual void Vfunc007() throw();
+    virtual void Vfunc008() throw();
+    virtual void Vfunc009() throw();
+    virtual void Vfunc00A() throw();
+    virtual void Vfunc00B() throw();
+    virtual void Vfunc00C() throw();
+    virtual void Vfunc00D() throw();
+    virtual void Vfunc00E() throw();
+    virtual void Vfunc00F() throw();
+    virtual void Vfunc010() throw();
+    virtual void Vfunc011() throw();
+    virtual void Vfunc012() throw();
+    virtual void Vfunc013() throw();
+    virtual void Vfunc014() throw();
+    virtual void Vfunc015() throw();
+    virtual void Vfunc016() throw();
+    virtual void Vfunc017() throw();
+    virtual void Vfunc018() throw();
+    virtual void Vfunc019() throw();
+    virtual void Vfunc01A() throw();
+    virtual void Vfunc01B() throw();
+    virtual void Vfunc01C() throw();
+    virtual void Vfunc01D() throw();
+    virtual void Vfunc01E() throw();
+    virtual void Vfunc01F() throw();
+    virtual void Vfunc020() throw();
+    virtual void Vfunc021() throw();
+    virtual void Vfunc022() throw();
+    virtual void Vfunc023() throw();
+    virtual void Vfunc024() throw();
+    virtual void Vfunc025() throw();
+    virtual void Vfunc026() throw();
+    virtual void Vfunc027() throw();
+    virtual void Vfunc028() throw();
+    virtual void Vfunc029() throw();
+    virtual void Vfunc02A() throw();
+    virtual void Vfunc02B() throw();
+    virtual void Vfunc02C() throw();
+    virtual void Vfunc02D() throw();
+    virtual void Vfunc02E() throw();
+    virtual void Vfunc02F() throw();
+    virtual void Vfunc030() throw();
+    virtual void Vfunc031() throw();
+    virtual void Vfunc032() throw();
+    virtual void Vfunc033() throw();
+    virtual void Vfunc034() throw();
+    virtual void Vfunc035() throw();
+    virtual void Vfunc036() throw();
+    virtual void Vfunc037() throw();
+    virtual void Vfunc038() throw();
+    virtual void Vfunc039() throw();
+    virtual void Vfunc03A() throw();
+    virtual void Vfunc03B() throw();
+    virtual void Vfunc03C() throw();
+    virtual void Vfunc03D() throw();
+    virtual void Vfunc03E() throw();
+    virtual void Vfunc03F() throw();
+    virtual void Vfunc040() throw();
+    virtual void Vfunc041() throw();
+    virtual void Vfunc042() throw();
+    virtual void Vfunc043() throw();
+    virtual void Vfunc044() throw();
+    virtual void Vfunc045() throw();
+    virtual void Vfunc046() throw();
+    virtual void Vfunc047() throw();
+    virtual void Vfunc048() throw();
+    virtual void Vfunc049() throw();
+    virtual void Vfunc04A() throw();
+    virtual void Vfunc04B() throw();
+    virtual void Vfunc04C() throw();
+    virtual void Vfunc04D() throw();
+    virtual void Vfunc04E() throw();
+    virtual void Vfunc04F() throw();
+    virtual void Vfunc050() throw();
+    virtual void Vfunc051() throw();
+    virtual void Vfunc052() throw();
+    virtual void Vfunc053() throw();
+    virtual void Vfunc054() throw();
+    virtual void Vfunc055() throw();
+    virtual void Vfunc056() throw();
+    virtual void Vfunc057() throw();
+    virtual void Vfunc058() throw();
+    virtual void Vfunc059() throw();
+    virtual void Vfunc05A() throw();
+    virtual void Vfunc05B() throw();
+    virtual void Vfunc05C() throw();
+    virtual void Vfunc05D() throw();
+    virtual void Vfunc05E() throw();
+    virtual void Vfunc05F() throw();
+    virtual void Vfunc060() throw();
+    virtual void Vfunc061() throw();
+    virtual void Vfunc062() throw();
+    virtual void Vfunc063() throw();
+    virtual void Vfunc064() throw();
+    virtual void Vfunc065() throw();
+    virtual void Vfunc066() throw();
+    virtual void Vfunc067() throw();
+    virtual void Vfunc068() throw();
+    virtual void Vfunc069() throw();
+    virtual void Vfunc06A() throw();
+    virtual void Vfunc06B() throw();
+    virtual void Vfunc06C() throw();
+    virtual void Vfunc06D() throw();
+    virtual void Vfunc06E() throw();
+    virtual void Vfunc06F() throw();
+    virtual void Vfunc070() throw();
+    virtual void Vfunc071() throw();
+    virtual void Vfunc072() throw();
+    virtual void Vfunc073() throw();
+    virtual void Vfunc074() throw();
+    virtual void Vfunc075() throw();
+    virtual void Vfunc076() throw();
+    virtual void Vfunc077() throw();
+    virtual void Vfunc078() throw();
+    virtual void Vfunc079() throw();
+    virtual void Vfunc07A() throw();
+    virtual void Vfunc07B() throw();
+    virtual void Vfunc07C() throw();
+    virtual void Vfunc07D() throw();
+    virtual void Vfunc07E() throw();
+    virtual void Vfunc07F() throw();
+    virtual void Vfunc080() throw();
+    virtual void Vfunc081() throw();
+    virtual void Vfunc082() throw();
+    virtual void Vfunc083() throw();
+    virtual void Vfunc084() throw();
+    virtual void Vfunc085() throw();
+    virtual void Vfunc086() throw();
+    virtual void Vfunc087() throw();
+    virtual void Vfunc088() throw();
+    virtual void Vfunc089() throw();
+    virtual void Vfunc08A() throw();
+    virtual void Vfunc08B() throw();
+    virtual void Vfunc08C() throw();
+    virtual void Vfunc08D() throw();
+    virtual void Vfunc08E() throw();
+    virtual void Vfunc08F() throw();
+    virtual void Vfunc090() throw();
+    virtual void Vfunc091() throw();
+    virtual void Vfunc092() throw();
+    virtual void Vfunc093() throw();
+    virtual void Vfunc094() throw();
+    virtual void Vfunc095() throw();
+    virtual void Vfunc096() throw();
+    virtual void Vfunc097() throw();
+    virtual void Vfunc098() throw();
+    virtual void Vfunc099() throw();
+    virtual void Vfunc09A() throw();
+    virtual void Vfunc09B() throw();
+    virtual void Vfunc09C() throw();
+    virtual void Vfunc09D() throw();
+    virtual void Vfunc09E() throw();
+    virtual void Vfunc09F() throw();
+    virtual void Vfunc0A0() throw();
+    virtual void Vfunc0A1() throw();
+    virtual void Vfunc0A2() throw();
+    virtual void Vfunc0A3() throw();
+    virtual void Vfunc0A4() throw();
+    virtual void Vfunc0A5() throw();
+    virtual void Vfunc0A6() throw();
+    virtual void Vfunc0A7() throw();
+    virtual void Vfunc0A8() throw();
+    virtual void Vfunc0A9() throw();
+    virtual void Vfunc0AA() throw();
+    virtual void Vfunc0AB() throw();
+    virtual void Vfunc0AC() throw();
+    virtual void Vfunc0AD() throw();
+    virtual void Vfunc0AE() throw();
+    virtual void Vfunc0AF() throw();
+    virtual void Vfunc0B0() throw();
+    virtual void Vfunc0B1() throw();
+    virtual void Vfunc0B2() throw();
+    virtual void Vfunc0B3() throw();
+    virtual void Vfunc0B4() throw();
+    virtual void Vfunc0B5() throw();
+    virtual void Vfunc0B6() throw();
+    virtual void Vfunc0B7() throw();
+    virtual void Vfunc0B8() throw();
+    virtual void Vfunc0B9() throw();
+    virtual void Vfunc0BA() throw();
+    virtual void Vfunc0BB() throw();
+    virtual void Vfunc0BC() throw();
+    virtual void Vfunc0BD() throw();
+    virtual void Vfunc0BE() throw();
+    virtual void Vfunc0BF() throw();
+    virtual void Vfunc0C0() throw();
+    virtual void Vfunc0C1() throw();
+    virtual void Vfunc0C2() throw();
+    virtual void Vfunc0C3() throw();
+    virtual void Vfunc0C4() throw();
+    virtual void Vfunc0C5() throw();
+    virtual void Vfunc0C6() throw();
+    virtual void Vfunc0C7() throw();
+    virtual void Vfunc0C8() throw();
+    virtual void Vfunc0C9() throw();
+    virtual void Vfunc0CA() throw();
+    virtual void Vfunc0CB() throw();
+    virtual void Vfunc0CC() throw();
+    virtual void Vfunc0CD() throw();
+    virtual void Vfunc0CE() throw();
+    virtual void Vfunc0CF() throw();
+    virtual void Vfunc0D0() throw();
+    virtual void Vfunc0D1() throw();
+    virtual void Vfunc0D2() throw();
+    virtual void Vfunc0D3() throw();
+    virtual void Vfunc0D4() throw();
+    virtual void Vfunc0D5() throw();
+    virtual void Vfunc0D6() throw();
+    virtual void Vfunc0D7() throw();
+    virtual void Vfunc0D8() throw();
+    virtual void Vfunc0D9() throw();
+    virtual void Vfunc0DA() throw();
+    virtual void Vfunc0DB() throw();
+    virtual void Vfunc0DC() throw();
+    virtual void Vfunc0DD() throw();
+    virtual void Vfunc0DE() throw();
+    virtual void Vfunc0DF() throw();
+    virtual void Vfunc0E0() throw();
+    virtual void Vfunc0E1() throw();
+    virtual void Vfunc0E2() throw();
+    virtual void Vfunc0E3() throw();
+    virtual void Vfunc0E4() throw();
+    virtual void Vfunc0E5() throw();
+    virtual void GetEyeAngles(float &arfEyeHeading, float &arfEyeLooking) const throw();
+    virtual void Vfunc0E7() throw();
+    virtual void Vfunc0E8() throw();
+    virtual void Vfunc0E9() throw();
+    virtual void Vfunc0EA() throw();
+    virtual void Vfunc0EB() throw();
+    virtual void Vfunc0EC() throw();
+    virtual void Vfunc0ED() throw();
+    virtual void Vfunc0EE() throw();
+    virtual void Vfunc0EF() throw();
+    virtual void Vfunc0F0() throw();
+    virtual void Vfunc0F1() throw();
+    virtual void Vfunc0F2() throw();
+    virtual void Vfunc0F3() throw();
+    virtual void Vfunc0F4() throw();
+    virtual void Vfunc0F5() throw();
+    virtual void Vfunc0F6() throw();
+    virtual void Vfunc0F7() throw();
+    virtual void Vfunc0F8() throw();
+    virtual void Vfunc0F9() throw();
+    virtual void Vfunc0FA() throw();
+    virtual void Vfunc0FB() throw();
+    virtual void Vfunc0FC() throw();
+    virtual void Vfunc0FD() throw();
+    virtual void Vfunc0FE() throw();
+    virtual void Vfunc0FF() throw();
+    virtual void Vfunc100() throw();
+    virtual void Vfunc101() throw();
+    virtual void Vfunc102() throw();
+    virtual void Vfunc103() throw();
+    virtual void Vfunc104() throw();
+    virtual void Vfunc105() throw();
+    virtual void Vfunc106() throw();
+    virtual void Vfunc107() throw();
+    virtual void Vfunc108() throw();
+    virtual void Vfunc109() throw();
+    virtual void Vfunc10A() throw();
+    virtual void Vfunc10B() throw();
+    virtual void Vfunc10C() throw();
+    virtual void Vfunc10D() throw();
+    virtual void Vfunc10E() throw();
+    virtual void Vfunc10F() throw();
+    virtual void Vfunc110() throw();
+    virtual void Vfunc111() throw();
+    virtual void Vfunc112() throw();
+    virtual NiPoint3 CalculateLOSLocation(ACTOR_LOS_LOCATION aeLocation) const throw();
+
+    void CalculateViewDelta(const NiPoint3 &arPoint, float afHeight, float &arfHeadingDelta, float &arfLookingDelta) const;
+};
+
+// src: PC_PDB_2019 0x140dab560
+void Actor::CalculateViewDelta(const NiPoint3 &arPoint, float afHeight, float &arfHeadingDelta, float &arfLookingDelta) const {
+    NiPoint3 eyeAngle = NiPoint3_ZERO_2;
+    GetEyeAngles(eyeAngle.z, eyeAngle.x);
+    NiPoint3 targetAngle = NiPoint3_ZERO_2;
+    NiPoint3 targetVec = arPoint - CalculateLOSLocation(kLOS_Eye);
+    CombatUtilities::GetAimAnglesFromVector(targetVec, targetAngle.z, targetAngle.x);
+    arfHeadingDelta = GetAngleDelta(eyeAngle.z, targetAngle.z);
+    arfLookingDelta = -GetAngleDelta(eyeAngle.x, targetAngle.x);
+    if (arfLookingDelta < 0.0f && afHeight > 0.0f) {
+        CombatUtilities::GetAimAnglesFromVector(NiPoint3(targetVec.x, targetVec.y, targetVec.z + afHeight), targetAngle.z, targetAngle.x);
+        float fdelta = -GetAngleDelta(eyeAngle.x, targetAngle.x);
+        arfLookingDelta = fdelta < 0.0f ? fdelta : 0.0f;
+    }
+}
+}   // namespace ns_Actor_CalculateViewDelta_NiPoint3_float_float_float
+
+// @f4 0x140dab730
+namespace ns_Actor_IsPointInCurrentAimCone {
+class NiPoint3 {
+public:
+    float x, y, z;
+
+    NiPoint3 operator-(const NiPoint3& rhs) const
+    {
+        NiPoint3 difference = {x - rhs.x, y - rhs.y, z - rhs.z};
+        return difference;
+    }
+    float GetZAngleFromVector() const;
+};
+
+float GetAngleDelta(float first, float second);
+
+class IAnimationGraphManagerHolder {
+public:
+    enum Variable { kAimLimitLeft = 29, kAimLimitRight, kAimActive, kAimLimitsEnabled };
+
+    bool GetGraphVariable(Variable key, float& value) const { return vtable->GetFloat(this, key, value); }
+    bool GetGraphVariable(Variable key, bool& value) const { return vtable->GetBool(this, key, value); }
+
+private:
+    struct VTable {
+        void (*precedingMethods[0x80 / sizeof(void*)])();
+        bool (*GetFloat)(const IAnimationGraphManagerHolder*, Variable, float&);
+        bool (*GetBool)(const IAnimationGraphManagerHolder*, Variable, bool&);
+    };
+    const VTable* vtable;
+};
+
+class Actor {
+public:
+    bool IsPointInCurrentAimCone(const NiPoint3& point) const;
+
+private:
+    float GetHeading() const { return vtable->GetHeading(this); }
+
+    struct VTable {
+        void (*precedingMethods[0x638 / sizeof(void*)])();
+        float (*GetHeading)(const Actor*);
+    };
+    const VTable* vtable;
+    char beforeGraphHolder[0x48 - sizeof(void*)];
+    IAnimationGraphManagerHolder graphHolder;
+    char beforeLocation[0xd0 - 0x50];
+    NiPoint3 location;
+};
+
+// src: PC_PDB_2019 0x140dab730
+bool Actor::IsPointInCurrentAimCone(const NiPoint3& point) const
+{
+    const NiPoint3 direction = point - location;
+    float delta;
+    if (direction.x == 0.0f && direction.y == 0.0f) {
+        delta = 0.0f;
+    } else {
+        const float targetHeading = direction.GetZAngleFromVector();
+        delta = GetAngleDelta(GetHeading(), targetHeading);
+    }
+
+    float leftDegrees = 0.0f, rightDegrees = 0.0f;
+    bool aimActive = false, limitsEnabled = true;
+    graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimActive, aimActive);
+    graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitsEnabled, limitsEnabled);
+
+    float leftRadians, rightRadians;
+    if (aimActive && limitsEnabled &&
+        graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitLeft, leftDegrees) &&
+        graphHolder.GetGraphVariable(IAnimationGraphManagerHolder::kAimLimitRight, rightDegrees)) {
+        const float radiansPerDegree = 0.01745329238474369f;
+        leftRadians = leftDegrees * radiansPerDegree;
+        rightRadians = rightDegrees * radiansPerDegree;
+    } else {
+        rightRadians = 0.0f;
+        leftRadians = 0.0f;
+    }
+    if (!(delta >= 0.0f))
+        return leftRadians >= -delta;
+    return rightRadians >= delta;
+}
+}   // namespace ns_Actor_IsPointInCurrentAimCone
+
+// @f4 0x140dab8b0
+namespace ns_Actor_CalculateAimDelta {
+class NiPoint3 {
+public:
+    NiPoint3() {}
+    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+    NiPoint3 operator-(const NiPoint3& kPt) const { return NiPoint3(x - kPt.x, y - kPt.y, z - kPt.z); }
+    float GetZAngleFromVector() const;
+
+    float x, y, z;
+};
+
+float GetAngleDelta(float afAngle1, float afAngle2);
+
+class Actor {
+public:
+    const NiPoint3& GetPosition() const { return kLocation; }
+    float GetAimHeading() const;
+    float CalculateAimDelta(const NiPoint3& arPoint) const;
+
+    char pad_0[0xd0];
+    NiPoint3 kLocation;
+};
+
+// src: PC_PDB_2019 0x140dab8b0
+float Actor::CalculateAimDelta(const NiPoint3& arPoint) const
+{
+    NiPoint3 vec = arPoint - GetPosition();
+    if (vec.x == 0.0f && vec.y == 0.0f) {
+        return 0.0f;
+    }
+    float fAngle = vec.GetZAngleFromVector();
+    float fHeading = GetAimHeading();
+    return fabs(GetAngleDelta(fHeading, fAngle));
+}
+}   // namespace ns_Actor_CalculateAimDelta
+
+// @f4 0x140dab940
+namespace ns_Actor_CanAimAtPoint {
+class Actor
+{
+public:
+    bool GetHeadingFixed() const;
+    bool IsPointInCurrentAimCone(const NiPoint3& arPoint) const;
+    float CalculateAimDelta(const NiPoint3& arPoint) const;
+    bool CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const;
+};
+
+// src: PC_PDB_2019 0x140dab940
+bool Actor::CanAimAtPoint(const NiPoint3& arPoint, float afMaxRotation) const
+{
+    if (CalculateAimDelta(arPoint) < afMaxRotation * 2.0f * 0.5f)
+    {
+        if (!GetHeadingFixed() || IsPointInCurrentAimCone(arPoint))
+            return true;
+    }
+    return false;
+}
+}   // namespace ns_Actor_CanAimAtPoint
+
+// @f4 0x140dab9f0
+namespace ns_Actor_IsPointInHeadingCone_NiPoint3_float_float {
+struct Vec3
+{
+    float x, y, z;
+};
+
+float NiPoint3_GetZAngleFromVector(Vec3* v);
+float GetAngleDelta_float_float(float a, float b);
+
+class Actor
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65();
+    virtual void v66();
+    virtual void v67();
+    virtual void v68();
+    virtual void v69();
+    virtual void v70();
+    virtual void v71();
+    virtual void v72();
+    virtual void v73();
+    virtual void v74();
+    virtual void v75();
+    virtual void v76();
+    virtual void v77();
+    virtual void v78();
+    virtual void v79();
+    virtual void v80();
+    virtual void v81();
+    virtual void v82();
+    virtual void v83();
+    virtual void v84();
+    virtual void v85();
+    virtual void v86();
+    virtual void v87();
+    virtual void v88();
+    virtual void v89();
+    virtual void v90();
+    virtual void v91();
+    virtual void v92();
+    virtual void v93();
+    virtual void v94();
+    virtual void v95();
+    virtual void v96();
+    virtual void v97();
+    virtual void v98();
+    virtual void v99();
+    virtual void v100();
+    virtual void v101();
+    virtual void v102();
+    virtual void v103();
+    virtual void v104();
+    virtual void v105();
+    virtual void v106();
+    virtual void v107();
+    virtual void v108();
+    virtual void v109();
+    virtual void v110();
+    virtual void v111();
+    virtual void v112();
+    virtual void v113();
+    virtual void v114();
+    virtual void v115();
+    virtual void v116();
+    virtual void v117();
+    virtual void v118();
+    virtual void v119();
+    virtual void v120();
+    virtual void v121();
+    virtual void v122();
+    virtual void v123();
+    virtual void v124();
+    virtual void v125();
+    virtual void v126();
+    virtual void v127();
+    virtual void v128();
+    virtual void v129();
+    virtual void v130();
+    virtual void v131();
+    virtual void v132();
+    virtual void v133();
+    virtual void v134();
+    virtual void v135();
+    virtual void v136();
+    virtual void v137();
+    virtual void v138();
+    virtual void v139();
+    virtual void v140();
+    virtual void v141();
+    virtual void v142();
+    virtual void v143();
+    virtual void v144();
+    virtual void v145();
+    virtual void v146();
+    virtual void v147();
+    virtual void v148();
+    virtual void v149();
+    virtual void v150();
+    virtual void v151();
+    virtual void v152();
+    virtual void v153();
+    virtual void v154();
+    virtual void v155();
+    virtual void v156();
+    virtual void v157();
+    virtual void v158();
+    virtual void v159();
+    virtual void v160();
+    virtual void v161();
+    virtual void v162();
+    virtual void v163();
+    virtual void v164();
+    virtual void v165();
+    virtual void v166();
+    virtual void v167();
+    virtual void v168();
+    virtual void v169();
+    virtual void v170();
+    virtual void v171();
+    virtual void v172();
+    virtual void v173();
+    virtual void v174();
+    virtual void v175();
+    virtual void v176();
+    virtual void v177();
+    virtual void v178();
+    virtual void v179();
+    virtual void v180();
+    virtual void v181();
+    virtual void v182();
+    virtual void v183();
+    virtual void v184();
+    virtual void v185();
+    virtual void v186();
+    virtual void v187();
+    virtual void v188();
+    virtual void v189();
+    virtual void v190();
+    virtual void v191();
+    virtual void v192();
+    virtual void v193();
+    virtual void v194();
+    virtual void v195();
+    virtual void v196();
+    virtual void v197();
+    virtual void v198();
+    virtual float V199();
+
+    bool Actor_IsPointInHeadingCone_NiPoint3_float_float(const Vec3* target, float minAngle, float maxAngle);
+
+    char pad08[0xd0 - 8];
+    float x;                           // 0xd0
+    float y;                           // 0xd4
+    float z;                           // 0xd8
+};
+
+bool Actor::Actor_IsPointInHeadingCone_NiPoint3_float_float(const Vec3* target, float minAngle, float maxAngle)
+{
+    Vec3 delta;
+    delta.x = target->x - x;
+    delta.y = target->y - y;
+    delta.z = target->z - z;
+    float result = 0.0f;
+    if (delta.x != 0.0f || delta.y != 0.0f)
+    {
+        float angle = NiPoint3_GetZAngleFromVector(&delta);
+        result = GetAngleDelta_float_float(V199(), angle);
+    }
+    return result > -minAngle && result < maxAngle;
+}
+}   // namespace ns_Actor_IsPointInHeadingCone_NiPoint3_float_float
+
+// @f4 0x140dabac0
+namespace ns_Actor_CalculateHeadingDelta {
+struct Vec3
+{
+    float x, y, z;
+};
+
+float NiPoint3_GetZAngleFromVector(Vec3* v);
+float GetAngleDelta_float_float(float a, float b);
+
+class Actor
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void v49();
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void v60();
+    virtual void v61();
+    virtual void v62();
+    virtual void v63();
+    virtual void v64();
+    virtual void v65();
+    virtual void v66();
+    virtual void v67();
+    virtual void v68();
+    virtual void v69();
+    virtual void v70();
+    virtual void v71();
+    virtual void v72();
+    virtual void v73();
+    virtual void v74();
+    virtual void v75();
+    virtual void v76();
+    virtual void v77();
+    virtual void v78();
+    virtual void v79();
+    virtual void v80();
+    virtual void v81();
+    virtual void v82();
+    virtual void v83();
+    virtual void v84();
+    virtual void v85();
+    virtual void v86();
+    virtual void v87();
+    virtual void v88();
+    virtual void v89();
+    virtual void v90();
+    virtual void v91();
+    virtual void v92();
+    virtual void v93();
+    virtual void v94();
+    virtual void v95();
+    virtual void v96();
+    virtual void v97();
+    virtual void v98();
+    virtual void v99();
+    virtual void v100();
+    virtual void v101();
+    virtual void v102();
+    virtual void v103();
+    virtual void v104();
+    virtual void v105();
+    virtual void v106();
+    virtual void v107();
+    virtual void v108();
+    virtual void v109();
+    virtual void v110();
+    virtual void v111();
+    virtual void v112();
+    virtual void v113();
+    virtual void v114();
+    virtual void v115();
+    virtual void v116();
+    virtual void v117();
+    virtual void v118();
+    virtual void v119();
+    virtual void v120();
+    virtual void v121();
+    virtual void v122();
+    virtual void v123();
+    virtual void v124();
+    virtual void v125();
+    virtual void v126();
+    virtual void v127();
+    virtual void v128();
+    virtual void v129();
+    virtual void v130();
+    virtual void v131();
+    virtual void v132();
+    virtual void v133();
+    virtual void v134();
+    virtual void v135();
+    virtual void v136();
+    virtual void v137();
+    virtual void v138();
+    virtual void v139();
+    virtual void v140();
+    virtual void v141();
+    virtual void v142();
+    virtual void v143();
+    virtual void v144();
+    virtual void v145();
+    virtual void v146();
+    virtual void v147();
+    virtual void v148();
+    virtual void v149();
+    virtual void v150();
+    virtual void v151();
+    virtual void v152();
+    virtual void v153();
+    virtual void v154();
+    virtual void v155();
+    virtual void v156();
+    virtual void v157();
+    virtual void v158();
+    virtual void v159();
+    virtual void v160();
+    virtual void v161();
+    virtual void v162();
+    virtual void v163();
+    virtual void v164();
+    virtual void v165();
+    virtual void v166();
+    virtual void v167();
+    virtual void v168();
+    virtual void v169();
+    virtual void v170();
+    virtual void v171();
+    virtual void v172();
+    virtual void v173();
+    virtual void v174();
+    virtual void v175();
+    virtual void v176();
+    virtual void v177();
+    virtual void v178();
+    virtual void v179();
+    virtual void v180();
+    virtual void v181();
+    virtual void v182();
+    virtual void v183();
+    virtual void v184();
+    virtual void v185();
+    virtual void v186();
+    virtual void v187();
+    virtual void v188();
+    virtual void v189();
+    virtual void v190();
+    virtual void v191();
+    virtual void v192();
+    virtual void v193();
+    virtual void v194();
+    virtual void v195();
+    virtual void v196();
+    virtual void v197();
+    virtual void v198();
+    virtual float V199();
+
+    float Actor_CalculateHeadingDelta(const Vec3* target);
+
+    char pad08[0xd0 - 8];
+    float x;                           // 0xd0
+    float y;                           // 0xd4
+    float z;                           // 0xd8
+};
+
+float Actor::Actor_CalculateHeadingDelta(const Vec3* target)
+{
+    Vec3 delta;
+    delta.x = target->x - x;
+    delta.y = target->y - y;
+    delta.z = target->z - z;
+    float result = 0.0f;
+    if (delta.x != 0.0f || delta.y != 0.0f)
+    {
+        float angle = NiPoint3_GetZAngleFromVector(&delta);
+        result = GetAngleDelta_float_float(V199(), angle);
+        result = result < 0.0f ? -result : result;
+    }
+    return result;
+}
+}   // namespace ns_Actor_CalculateHeadingDelta
+
+// @f4 0x140dafdc0
+namespace ns_Actor_GetLookAtHeading {
+// src: PC_PDB_2019 0x140dafdc0
+
+extern uint8_t IMovementQueryState_TypeString[];
+
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+
+    float GetZAngleFromVector() const;
+};
+
+struct FaceTargetSourceData
+{
+    int32_t type;        // 0x00
+    NiPoint3 position;   // 0x04
+    float heading;       // 0x10
+};
+
+class FaceTargetSourceObject
+{
+public:
+    virtual void Unused0();
+    virtual FaceTargetSourceData* GetSourceData();
+};
+
+class MovementControllerNPC
+{
+public:
+    virtual void Unused0();
+    virtual void Unused1();
+    virtual void Unused2();
+    virtual FaceTargetSourceObject* GetFaceTargetSource(const void* type);
+};
+
+class ActorState
+{
+public:
+    virtual void Unused0();
+    virtual void Unused1();
+    virtual void Unused2();
+    virtual void Unused3();
+    virtual void Unused4();
+    virtual void Unused5();
+    virtual void Unused6();
+    virtual void Unused7();
+    virtual void Unused8();
+    virtual void Unused9();
+    virtual void Unused10();
+    virtual void Unused11();
+    virtual void Unused12();
+    virtual void Unused13();
+    virtual void Unused14();
+    virtual void Unused15();
+    virtual void Unused16();
+    virtual void Unused17();
+    virtual void Unused18();
+    virtual void Unused19();
+    virtual void Unused20();
+    virtual void Unused21();
+    virtual void Unused22();
+    virtual void Unused23();
+    virtual void Unused24();
+    virtual void Unused25();
+    virtual void DoGetFaceTargetSource(NiPoint3& source, NiPoint3& orientation) const;
+};
+
+class Actor
+{
+public:
+    uint8_t pad_0x000[0x128];
+    ActorState state;                              // 0x128
+    uint8_t pad_0x130[0x1e8];
+    MovementControllerNPC* spMovementController;   // 0x318
+
+    float GetAimHeading() const;
+    float GetLookAtHeading() const;
+};
+
+float Actor::GetLookAtHeading() const
+{
+    MovementControllerNPC* controller = this->spMovementController;
+    FaceTargetSourceObject* source = nullptr;
+
+    if (!controller || (source = controller->GetFaceTargetSource(IMovementQueryState_TypeString)) == nullptr)
+        return FLT_MAX;
+
+    FaceTargetSourceData* data = source->GetSourceData();
+    if (data->type == 1)
+        return data->heading;
+
+    if ((uint32_t)(data->type - 2) <= 1)
+    {
+        NiPoint3 faceTargetSource;
+        NiPoint3 faceTargetOrientation;
+
+        this->state.DoGetFaceTargetSource(faceTargetSource, faceTargetOrientation);
+
+        NiPoint3 lookAtVector(data->position.x - faceTargetSource.x,
+                              data->position.y - faceTargetSource.y,
+                              data->position.z - faceTargetSource.z);
+
+        if (lookAtVector.x == 0.0f && lookAtVector.y == 0.0f)
+            return this->GetAimHeading();
+
+        return lookAtVector.GetZAngleFromVector();
+    }
+
+    return FLT_MAX;
+}
+}   // namespace ns_Actor_GetLookAtHeading
+
+// @f4 0x140db4cf0
+namespace ns_Actor_DoTriggerPain {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    virtual void vf88();
+    virtual void vf89();
+    virtual void vf90();
+    virtual void vf91();
+    virtual void vf92();
+    virtual void vf93();
+    virtual void vf94();
+    virtual void vf95();
+    virtual void vf96();
+    virtual void vf97();
+    virtual void vf98();
+    virtual void vf99();
+    virtual void vf100();
+    virtual void vf101();
+    virtual void vf102();
+    virtual void vf103();
+    virtual void vf104();
+    virtual void vf105();
+    virtual void vf106();
+    virtual void vf107();
+    virtual void vf108();
+    virtual void vf109();
+    virtual void vf110();
+    virtual void vf111();
+    virtual void vf112();
+    virtual void vf113();
+    virtual void vf114();
+    virtual void vf115();
+    virtual void vf116();
+    virtual void vf117();
+    virtual void vf118();
+    virtual void vf119();
+    virtual void vf120();
+    virtual void vf121();
+    virtual void vf122();
+    virtual void vf123();
+    virtual void vf124();
+    virtual void vf125();
+    virtual void vf126();
+    virtual void vf127();
+    virtual void vf128();
+    virtual void vf129();
+    virtual void vf130();
+    virtual void vf131();
+    virtual void vf132();
+    virtual void vf133();
+    virtual void vf134();
+    virtual void vf135();
+    virtual void vf136();
+    virtual void vf137();
+    virtual void vf138();
+    virtual void vf139();
+    virtual void vf140();
+    virtual void vf141();
+    virtual void vf142();
+    virtual void vf143();
+    virtual void vf144();
+    virtual void vf145();
+    virtual void vf146();
+    virtual void vf147();
+    virtual void vf148();
+    virtual void vf149();
+    virtual void vf150();
+    virtual void vf151();
+    virtual void vf152();
+    virtual void vf153();
+    virtual void vf154();
+    virtual void vf155();
+    virtual void vf156();
+    virtual void vf157();
+    virtual void vf158();
+    virtual void vf159();
+    virtual void vf160();
+    virtual void vf161();
+    virtual void vf162();
+    virtual void vf163();
+    virtual void vf164();
+    virtual void vf165();
+    virtual void vf166();
+    virtual void vf167();
+    virtual void vf168();
+    virtual void vf169();
+    virtual void vf170();
+    virtual void vf171();
+    virtual void vf172();
+    virtual void vf173();
+    virtual void vf174();
+    virtual void vf175();
+    virtual void vf176();
+    virtual void vf177();
+    virtual void vf178();
+    virtual void vf179();
+    virtual void vf180();
+    virtual void vf181();
+    virtual void vf182();
+    virtual void vf183();
+    virtual void vf184();
+    virtual void vf185();
+    virtual void vf186();
+    virtual void vf187();
+    virtual void vf188();
+    virtual void vf189();
+    virtual void vf190();
+    virtual void vf191();
+    virtual unsigned char vf192(int, unsigned char);
+    uint8_t pad8[0x128];
+    int m130; // +0x130
+    uint8_t pad134[0x1cc];
+    Object2* m300; // +0x300
+    uint8_t pad308[0x16c];
+    float m474; // +0x474
+};
+
+struct Object2
+{
+    uint8_t pad0[0xdf];
+    unsigned char mdf; // +0xdf
+};
+
+struct Object3
+{
+    uint8_t pad0[0x40];
+    int m40; // +0x40
+};
+
+struct Object4
+{
+    uint8_t pad0[0x1e0];
+    unsigned int m1e0; // +0x1e0
+};
+
+extern Object3* BSTSingletonSDMBase_pinstanceS_57;
+extern Object4* BSTSingletonSDMBase_pinstanceS_26;
+extern float fGetHitPainMult_uValue_str;
+extern float fPainDelay_uValue_str;
+extern float fRumblePainTime_uValue_str;
+extern float fRumblePainStrength_uValue_str;
+extern void* TESObjectREFR_pPlayerRefr;
+extern void* BSTSingletonSDMBase_pinstanceS_113;
+void* ImageSpaceModifierInstanceForm_Trigger(void*, float, int);
+void* TESImageSpaceModifier_GetGetHit();
+void* AIProcess_SetVoiceTimer(void*, float, float);
+float AIProcess_GetVoiceTimer(void*);
+void* CombatDialogueManager_StartDialogue_Actor_TESObjectREFR_int_int_bool_float(void*, Object*, int, int, int, unsigned char, float);
+void* Rumble_AddDiscreteRumble(int, float, float);
+
+void Actor_DoTriggerPain(Object* apArg1, unsigned char apArg2, unsigned char apArg3)
+{
+    unsigned char result = apArg1->vf192(0, apArg3);
+    if (result == 0)
+    {
+        if ((((unsigned int)apArg1->m130 >> 0x15) & 0xf) == 0 || (((unsigned int)apArg1->m130 >> 0x15) & 0xf) == 7)
+        {
+            if (((apArg1->m130 & 0x1e0000) != 0x80000 && apArg1->m300 != 0) && apArg1->m300->mdf == 0)
+            {
+                float result2 = AIProcess_GetVoiceTimer(apArg1->m300);
+                if (apArg1->m474 < result2)
+                {
+                    if (apArg1->m474 > (result2 - fPainDelay_uValue_str))
+                    {
+                        return;
+                    }
+                }
+                AIProcess_SetVoiceTimer(apArg1->m300, apArg1->m474 + fPainDelay_uValue_str, fPainDelay_uValue_str);
+                if ((void*)apArg1 == (void*)TESObjectREFR_pPlayerRefr)
+                {
+                    if (apArg3 != 0 && BSTSingletonSDMBase_pinstanceS_57->m40 == 0)
+                    {
+                        void* result4 = TESImageSpaceModifier_GetGetHit();
+                        ImageSpaceModifierInstanceForm_Trigger(result4, fGetHitPainMult_uValue_str, 0);
+                    }
+                    if (BSTSingletonSDMBase_pinstanceS_26->m1e0 <= 0)
+                    {
+                        Rumble_AddDiscreteRumble(1, fRumblePainStrength_uValue_str, fRumblePainTime_uValue_str);
+                    }
+                }
+                if (apArg2 != 0)
+                {
+                    CombatDialogueManager_StartDialogue_Actor_TESObjectREFR_int_int_bool_float(BSTSingletonSDMBase_pinstanceS_113, apArg1, 0, 3, 0x1c, 0, -1.0f);
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_Actor_DoTriggerPain
+
+// @f4 0x140db62f0
+namespace ns_Actor_CanHeadTrack {
+inline bool HasBit(unsigned int flags, unsigned int bit)
+{
+    return ((flags >> bit) & 1) != 0;
+}
+class Actor;
+class TESObjectREFR;
+class AIProcess;
+class RefrInteraction;
+class bhkCharacterController;
+class NiPoint3;
+extern bhkCharacterController* AIProcess_GetCharController(AIProcess*) throw();
+extern bool TESObjectREFR_HasInteraction(const TESObjectREFR*) throw();
+extern bool TESObjectREFR_GetInteraction(const TESObjectREFR*, void*) throw();
+extern bool RefrInteraction_IsInteractionTarget_TESObjectREFR(const RefrInteraction*, const TESObjectREFR*) throw();
+extern float TESObjectREFR_GetDistanceSqFromReference(const TESObjectREFR*, const TESObjectREFR*, bool, bool, bool) throw();
+extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const void*, void*) throw();
+extern float Actor_GetMaxHeadTrackDistance(const Actor*) throw();
+extern bool Actor_GetMoving(const Actor*) throw();
+extern float NiPoint3_GetZAngleFromVector(const NiPoint3*) throw();
+extern bool Actor_RequestLOS(Actor*, Actor*, int) throw();
+extern bool Actor_Request360LOS(Actor*, Actor*, int) throw();
+extern int Actor_RequestDetectionLevel(Actor*, Actor*, int) throw();
+extern Actor *pPlayer_2, *TESObjectREFR_pPlayerRefr;
+extern float fAIMaxLargeCreatureHeadTrackDistance_uValue_str, fAIMaxHeadTrackDistanceFromPC_uValue_str, fAIMaxHeadTrackDistanceWhileMoving_uValue_str, DEG_1_Actor, TWOPI_Actor;
+
+class bhkCharacterController {
+public:
+    char motion[0x37c];
+    float fallTime;
+};
+class TESRace {
+public:
+    char form[0x1ac];
+    int size;
+};
+class RefrInteraction {
+public:
+    virtual ~RefrInteraction() throw();
+    long refCount;
+};
+struct InteractionPtr {
+    RefrInteraction* ptr;
+    InteractionPtr() : ptr(0) {}
+    ~InteractionPtr() throw() {
+        RefrInteraction* interaction = ptr;
+        if (interaction && !_InterlockedDecrement(&interaction->refCount))
+            delete interaction;
+    }
+};
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject() throw();
+    virtual void DeleteThis() throw();
+    long refCount;
+    void DecRefCount() throw() {
+        long count = _InterlockedDecrement(&refCount);
+        if (!(count & 0x3ff)) DeleteThis();
+    }
+};
+class NiPoint3 {
+public:
+    float x, y, z;
+    explicit NiPoint3(__m128 v) : x(v.m128_f32[0]), y(v.m128_f32[1]), z(v.m128_f32[2]) {}
+};
+struct RefrVTable {
+    void* formMethods[140];
+    void* (*Get3D)(const TESObjectREFR*) throw();
+};
+class TESObjectREFR {
+public:
+    RefrVTable* methods;
+    void* Get3D() const throw() { return methods->Get3D(this); }
+    char formHeader[8];
+    unsigned int formFlags;
+    char formInfo[6];
+    unsigned char formType;
+    char formTail[5];
+    BSHandleRefObject handleRef;
+    char referenceData[0xc8-0x30];
+    float angleZ;
+    __m128 position;
+};
+struct NiPointer {
+    TESObjectREFR* ptr;
+    template<class H> explicit NiPointer(const H& handle) : ptr(0) { BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &ptr); }
+    ~NiPointer() throw() { if (ptr) ptr->handleRef.DecRefCount(); }
+};
+template<int Index, int Age> class BSUntypedPointerHandle {
+public:
+    unsigned int bits;
+};
+template<class T, class H = BSUntypedPointerHandle<21,5> > class BSPointerHandle : public H {
+public:
+    BSPointerHandle(const BSPointerHandle& other) : H(other) {}
+
+};
+class AIProcess {
+public:
+    BSPointerHandle<TESObjectREFR> GetCurrentHeadTrackTarget() const throw();
+    BSPointerHandle<TESObjectREFR> GetLastHeadTrackTarget() const throw();
+};
+struct ActorState;
+struct ActorStateVTable { void* methods[36]; int (*GetState)(ActorState*); };
+struct ActorState { ActorStateVTable* methods; };
+class Actor : public TESObjectREFR {
+public:
+    char referenceComponents[0x128-0xe0];
+    ActorState state;
+    char actorData[0x300-0x130];
+    AIProcess* pCurrentProcess;
+    char processData[0x418-0x308];
+    TESRace* pRace;
+    char raceData[0x440-0x420];
+    unsigned int uiMoreFlags;
+    bool CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) throw();
+};
+
+// src: PC_PDB_2019 0x140db62f0
+bool Actor::CanHeadTrack(const TESObjectREFR& arRef, bool abCheckLineOfSight) throw()
+{
+    bhkCharacterController* controller = pCurrentProcess ? AIProcess_GetCharController(pCurrentProcess) : 0;
+    Actor* target = arRef.formType == 65 ? static_cast<Actor*>(const_cast<TESObjectREFR*>(&arRef)) : 0;
+    if (this != TESObjectREFR_pPlayerRefr && controller &&
+        (controller->fallTime < 0.0f || controller->fallTime > (pRace->size == 3 ? fAIMaxLargeCreatureHeadTrackDistance_uValue_str : fAIMaxHeadTrackDistanceFromPC_uValue_str)))
+        return false;
+    {
+        InteractionPtr spinteraction;
+        if (this == &arRef || HasBit(arRef.formFlags, 11) || !arRef.Get3D() ||
+            (TESObjectREFR_HasInteraction(this) && TESObjectREFR_GetInteraction(this, &spinteraction) && RefrInteraction_IsInteractionTarget_TESObjectREFR(spinteraction.ptr, &arRef)))
+            return false;
+    }
+    NiPoint3 delta(_mm_sub_ps(arRef.position, position));
+    float distance = TESObjectREFR_GetDistanceSqFromReference(&arRef, this, false, true, true);
+    bool tracking = false;
+    if (HasBit(uiMoreFlags, 3) || &arRef == NiPointer(pCurrentProcess->GetCurrentHeadTrackTarget()).ptr)
+        tracking = true;
+    float maxDistance = Actor_GetMaxHeadTrackDistance(this);
+    float angle;
+    if (Actor_GetMoving(this)) {
+        angle = DEG_1_Actor * 90.0f;
+        maxDistance = fAIMaxHeadTrackDistanceWhileMoving_uValue_str;
+    } else {
+        angle = tracking ? DEG_1_Actor * 180.0f : DEG_1_Actor * 120.0f;
+    }
+    if (distance > maxDistance * maxDistance) return false;
+    if (distance < 10000.0f && &arRef != pPlayer_2 && &arRef != NiPointer(pCurrentProcess->GetLastHeadTrackTarget()).ptr)
+        return false;
+    if (delta.x == 0 && delta.y == 0)
+        return false;
+    float heading = NiPoint3_GetZAngleFromVector(&delta) - angleZ;
+    if (heading > 3.14159274f) heading -= TWOPI_Actor;
+    if (heading < -3.14159274f) heading += TWOPI_Actor;
+    if (fabsf(heading) > angle) return false;
+    if (target) {
+        if (this != TESObjectREFR_pPlayerRefr && target != TESObjectREFR_pPlayerRefr &&
+            state.methods->GetState(&state) && target->state.methods->GetState(&target->state))
+            return false;
+        if (abCheckLineOfSight) {
+            bool los = Actor_RequestLOS(this, target, 3);
+            bool los360 = Actor_Request360LOS(this, target, 3);
+            int level = Actor_RequestDetectionLevel(this, target, 3);
+            if ((this != TESObjectREFR_pPlayerRefr && level <= 0) || (target == pPlayer_2 && tracking && !los360) ||
+                (Actor_GetMoving(this) && !los))
+                return false;
+        }
+    }
+    return true;
+}
+}   // namespace ns_Actor_CanHeadTrack
+
+// @f4 0x140db6ec0
+namespace ns_Actor_GetAimHeading {
+class NiPoint3 {
+public:
+    float GetZAngleFromVector() const;
+
+    float x;
+    float y;
+    float z;
+};
+
+class CombatUtilities {
+public:
+    static NiPoint3& CalculateHeadingVector(float heading, float pitch, const NiPoint3& rotation,
+                                            NiPoint3& headingVector);
+};
+
+// Unmodeled virtual methods before the slots used here.
+template <unsigned Index>
+class AnimationSlot;
+
+template <unsigned Count>
+class AnimationSlots : public AnimationSlots<Count - 1> {
+    virtual void Unmodeled(AnimationSlot<Count>*);
+};
+
+template <>
+class AnimationSlots<0> {
+    virtual void Unmodeled(AnimationSlot<0>*);
+};
+
+class IAnimationGraphManagerHolder : public AnimationSlots<15> {
+public:
+    virtual bool GetGraphVariable(unsigned id, float& value) const;
+};
+
+class TESObjectREFR : public AnimationSlots<141> {
+public:
+    virtual bool IsThirdPerson() const;
+
+private:
+    unsigned char unmodeledReferenceState[0x40];
+};
+
+class Actor : public TESObjectREFR, public IAnimationGraphManagerHolder {
+public:
+    NiPoint3& GetActorRotation(NiPoint3& rotation) const;
+    float GetLooking() const;
+    float GetAimHeading() const;
+};
+
+extern Actor* TESObjectREFR_pPlayerRefr;
+extern Actor* pPlayer_2;
+
+enum AimGraphVariable {
+    kAimHeading = 0x16,
+    kAimPitch = 0x17
+};
+
+// src: PC_PDB_2019 0x140db6ec0
+float Actor::GetAimHeading() const {
+    float headingOffset = 0.0f;
+    NiPoint3 rotation;
+    GetActorRotation(rotation);
+    if (rotation.x == 0.0f && rotation.y == 0.0f) {
+        GetGraphVariable(kAimHeading, headingOffset);
+        return rotation.z - headingOffset;
+    }
+
+    float heading = 0.0f;
+    float pitch = 0.0f;
+    if (this == TESObjectREFR_pPlayerRefr && !pPlayer_2->IsThirdPerson()) {
+        heading = 0.0f;
+        pitch = GetLooking();
+    } else if (GetGraphVariable(kAimHeading, heading) && GetGraphVariable(kAimPitch, pitch)) {
+        heading = -heading;
+        pitch = -pitch;
+    } else {
+        return rotation.z;
+    }
+
+    NiPoint3 headingVector;
+    CombatUtilities::CalculateHeadingVector(heading, pitch, rotation, headingVector);
+    return headingVector.GetZAngleFromVector();
+}
+}   // namespace ns_Actor_GetAimHeading
+
+// @f4 0x140db7010
+#pragma push_macro("VF")
+namespace ns_Actor_GetAimLooking {
+class TESForm {
+public:
+  virtual ~TESForm();
+  char formData[0x48 - 8];
+};
+
+class IAnimationGraphManagerHolder {
+public:
+  virtual ~IAnimationGraphManagerHolder();
+#define VF(n) virtual void Unk##n();
+  VF(1) VF(2) VF(3) VF(4) VF(5) VF(6) VF(7) VF(8) VF(9) VF(10) VF(11) VF(12) VF(13) VF(14) VF(15)
+#undef VF
+  virtual bool GetGraphVariableImpl(unsigned int auiGraphVarID, float &arOut) const;
+};
+
+class TESObjectREFR;
+struct ReferenceVTable {
+  void *methods0[0x470 / 8];
+  bool (*Is3rdPersonVisible)(const TESObjectREFR *);
+};
+
+class TESObjectREFR : public TESForm, public IAnimationGraphManagerHolder {
+public:
+  char refData[0x110 - 0x50];
+};
+
+class Actor : public TESObjectREFR {
+public:
+  float GetLooking() const;
+  NiPoint3 &GetActorRotation(NiPoint3 &arRotation) const;
+  float GetAimLooking() const;
+};
+
+class CombatUtilities {
+public:
+  static NiPoint3 &CalculateHeadingVector(float afAimHeadingAngle, float afAimLookingAngle,
+                                          const NiPoint3 &arActorRotation, NiPoint3 &arHeadingVector);
+};
+
+extern Actor *TESObjectREFR_pPlayerRefr;
+extern ReferenceVTable **pPlayer_2;
+
+extern const float NI_HALF_PI_Actor;
+
+static inline float NiASin(float fValue) {
+  if (fValue > -1.0f) {
+    if (fValue < 1.0f)
+      return asinf(fValue);
+    return NI_HALF_PI_Actor;
+  }
+  return -NI_HALF_PI_Actor;
+}
+
+// src: PC_PDB_2019 0x140db7010
+float Actor::GetAimLooking() const {
+  float fresult = 0.0f;
+  if (this == TESObjectREFR_pPlayerRefr && !(*pPlayer_2)->Is3rdPersonVisible((const TESObjectREFR *)pPlayer_2))
+    return GetLooking();
+  NiPoint3 actorRotation;
+  GetActorRotation(actorRotation);
+  if (actorRotation.x == 0.0f && actorRotation.y == 0.0f) {
+    GetGraphVariableImpl(0x17, fresult);
+    return actorRotation.x - fresult;
+  }
+  float faimHeading = 0.0f;
+  float faimLooking = 0.0f;
+  if (this == TESObjectREFR_pPlayerRefr && !(*pPlayer_2)->Is3rdPersonVisible((const TESObjectREFR *)pPlayer_2)) {
+    faimHeading = 0.0f;
+    faimLooking = GetLooking();
+  } else {
+    if (!GetGraphVariableImpl(0x16, faimHeading) || !GetGraphVariableImpl(0x17, faimLooking))
+      return actorRotation.x;
+    faimHeading = -faimHeading;
+    faimLooking = -faimLooking;
+  }
+  NiPoint3 aimVector;
+  CombatUtilities::CalculateHeadingVector(faimHeading, faimLooking, actorRotation, aimVector);
+  return -NiASin(aimVector.z);
+}
+}   // namespace ns_Actor_GetAimLooking
+#pragma pop_macro("VF")
+
+// @f4 0x140db7380
+namespace ns_Actor_GetDesiredAimHeading {
+// src: PC_PDB_2019 0x140db7380
+
+class NiPoint3 {
+public:
+    NiPoint3() {}
+    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+
+    NiPoint3 operator-(const NiPoint3& pt) const { return NiPoint3(x - pt.x, y - pt.y, z - pt.z); }
+    float GetZAngleFromVector() const;
+
+    float x;
+    float y;
+    float z;
+};
+
+// What the movement interface's slot 1 returns: a kind code and a world point.
+struct MovementTarget {
+    int iKind;       // 0x00
+    NiPoint3 Point;  // 0x04
+};
+
+// The interface found below (type not identified).
+class UnknownMovementInterface {
+public:
+    virtual ~UnknownMovementInterface();
+    virtual const MovementTarget* VirtualSlot01() const;
+};
+
+// Interface ID object (runtime-initialized, bss).
+extern void* IMovementQueryState_TypeString;
+
+// MovementControllerAI slot 3 looks up an interface by the ID object passed in (compares its first qword
+// against the controller's interface table under a read lock).
+class MovementControllerNPC {
+public:
+    virtual ~MovementControllerNPC();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual UnknownMovementInterface* VirtualSlot03(void* const* apInterfaceID);
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    T* operator->() const { return pPtr; }
+    operator T*() const { return pPtr; }
+
+    T* pPtr;
+};
+
+class Actor {
+public:
+    virtual ~Actor();
+
+    float GetAimHeading() const;
+    float GetDesiredAimHeading() const;
+
+    void* pUnknown008[25];                                // 0x008 .. 0x0CF
+    NiPoint3 Location;                                    // 0x0D0 (TESObjectREFR data)
+    void* pUnknown0E0[71];                                // 0x0E0 .. 0x317
+    BSTSmartPointer<MovementControllerNPC> spMovementController;  // 0x318
+};
+
+float Actor::GetDesiredAimHeading() const {
+    float fHeading = FLT_MAX;
+    if (spMovementController) {
+        UnknownMovementInterface* pInterface = spMovementController->VirtualSlot03(&IMovementQueryState_TypeString);
+        if (pInterface) {
+            const MovementTarget* pTarget = pInterface->VirtualSlot01();
+            if (pTarget->iKind == 2 || pTarget->iKind == 3) {
+                NiPoint3 vec = pTarget->Point - Location;
+                if (vec.x == 0.0f && vec.y == 0.0f) {
+                    fHeading = GetAimHeading();
+                } else {
+                    fHeading = vec.GetZAngleFromVector();
+                }
+            }
+        }
+    }
+    if (fHeading < FLT_MAX) {
+        return fHeading;
+    }
+    return GetAimHeading();
+}
+}   // namespace ns_Actor_GetDesiredAimHeading
+
+// @f4 0x140db7440
+namespace ns_Actor_GetDesiredAimLooking {
+class BSFixedString;
+
+extern "C" BSFixedString IMovementQueryState_TypeString;
+extern "C" const float NI_HALF_PI_Actor;
+
+struct MovementTarget
+{
+    unsigned int eType;
+    NiPoint3 kPos;
+};
+
+// Interface and slot names below are reasoned guesses.
+class MovementTargetSource
+{
+public:
+    virtual void UnknownVirtual0();
+    virtual MovementTarget* GetTarget();
+};
+
+class MovementControllerNPC
+{
+public:
+    virtual void UnknownVirtual0();
+    virtual void UnknownVirtual8();
+    virtual void UnknownVirtual10();
+    virtual MovementTargetSource* GetInterface(const BSFixedString& kName);
+};
+
+class Actor
+{
+public:
+    uint64_t uiUnknown00;           // meaning unknown
+    uint64_t uiUnknown08;           // meaning unknown
+    uint64_t uiUnknown10;           // meaning unknown
+    uint64_t uiUnknown18;           // meaning unknown
+    uint64_t uiUnknown20;           // meaning unknown
+    uint64_t uiUnknown28;           // meaning unknown
+    uint64_t uiUnknown30;           // meaning unknown
+    uint64_t uiUnknown38;           // meaning unknown
+    uint64_t uiUnknown40;           // meaning unknown
+    uint64_t uiUnknown48;           // meaning unknown
+    uint64_t uiUnknown50;           // meaning unknown
+    uint64_t uiUnknown58;           // meaning unknown
+    uint64_t uiUnknown60;           // meaning unknown
+    uint64_t uiUnknown68;           // meaning unknown
+    uint64_t uiUnknown70;           // meaning unknown
+    uint64_t uiUnknown78;           // meaning unknown
+    uint64_t uiUnknown80;           // meaning unknown
+    uint64_t uiUnknown88;           // meaning unknown
+    uint64_t uiUnknown90;           // meaning unknown
+    uint64_t uiUnknown98;           // meaning unknown
+    uint64_t uiUnknownA0;           // meaning unknown
+    uint64_t uiUnknownA8;           // meaning unknown
+    uint64_t uiUnknownB0;           // meaning unknown
+    void* pParentCell;
+    NiPoint3 kAngle;
+    float fUnknownCC;                 // meaning unknown
+    NiPoint3 kLocation;
+    float fUnknownDC;                 // meaning unknown
+    uint64_t uiUnknownE0;           // meaning unknown
+    uint64_t uiUnknownE8;           // meaning unknown
+    uint64_t uiUnknownF0;           // meaning unknown
+    uint64_t uiUnknownF8;           // meaning unknown
+    uint64_t uiUnknown100;           // meaning unknown
+    uint64_t uiUnknown108;           // meaning unknown
+    uint64_t uiUnknown110;           // meaning unknown
+    uint64_t uiUnknown118;           // meaning unknown
+    uint64_t uiUnknown120;           // meaning unknown
+    uint64_t uiUnknown128;           // meaning unknown
+    uint64_t uiUnknown130;           // meaning unknown
+    uint64_t uiUnknown138;           // meaning unknown
+    uint64_t uiUnknown140;           // meaning unknown
+    uint64_t uiUnknown148;           // meaning unknown
+    uint64_t uiUnknown150;           // meaning unknown
+    uint64_t uiUnknown158;           // meaning unknown
+    uint64_t uiUnknown160;           // meaning unknown
+    uint64_t uiUnknown168;           // meaning unknown
+    uint64_t uiUnknown170;           // meaning unknown
+    uint64_t uiUnknown178;           // meaning unknown
+    uint64_t uiUnknown180;           // meaning unknown
+    uint64_t uiUnknown188;           // meaning unknown
+    uint64_t uiUnknown190;           // meaning unknown
+    uint64_t uiUnknown198;           // meaning unknown
+    uint64_t uiUnknown1A0;           // meaning unknown
+    uint64_t uiUnknown1A8;           // meaning unknown
+    uint64_t uiUnknown1B0;           // meaning unknown
+    uint64_t uiUnknown1B8;           // meaning unknown
+    uint64_t uiUnknown1C0;           // meaning unknown
+    uint64_t uiUnknown1C8;           // meaning unknown
+    uint64_t uiUnknown1D0;           // meaning unknown
+    uint64_t uiUnknown1D8;           // meaning unknown
+    uint64_t uiUnknown1E0;           // meaning unknown
+    uint64_t uiUnknown1E8;           // meaning unknown
+    uint64_t uiUnknown1F0;           // meaning unknown
+    uint64_t uiUnknown1F8;           // meaning unknown
+    uint64_t uiUnknown200;           // meaning unknown
+    uint64_t uiUnknown208;           // meaning unknown
+    uint64_t uiUnknown210;           // meaning unknown
+    uint64_t uiUnknown218;           // meaning unknown
+    uint64_t uiUnknown220;           // meaning unknown
+    uint64_t uiUnknown228;           // meaning unknown
+    uint64_t uiUnknown230;           // meaning unknown
+    uint64_t uiUnknown238;           // meaning unknown
+    uint64_t uiUnknown240;           // meaning unknown
+    uint64_t uiUnknown248;           // meaning unknown
+    uint64_t uiUnknown250;           // meaning unknown
+    uint64_t uiUnknown258;           // meaning unknown
+    uint64_t uiUnknown260;           // meaning unknown
+    uint64_t uiUnknown268;           // meaning unknown
+    uint64_t uiUnknown270;           // meaning unknown
+    uint64_t uiUnknown278;           // meaning unknown
+    uint64_t uiUnknown280;           // meaning unknown
+    uint64_t uiUnknown288;           // meaning unknown
+    uint64_t uiUnknown290;           // meaning unknown
+    uint64_t uiUnknown298;           // meaning unknown
+    uint64_t uiUnknown2A0;           // meaning unknown
+    uint64_t uiUnknown2A8;           // meaning unknown
+    uint64_t uiUnknown2B0;           // meaning unknown
+    uint64_t uiUnknown2B8;           // meaning unknown
+    uint64_t uiUnknown2C0;           // meaning unknown
+    uint64_t uiUnknown2C8;           // meaning unknown
+    uint64_t uiUnknown2D0;           // meaning unknown
+    uint64_t uiUnknown2D8;           // meaning unknown
+    uint64_t uiUnknown2E0;           // meaning unknown
+    uint64_t uiUnknown2E8;           // meaning unknown
+    uint64_t uiUnknown2F0;           // meaning unknown
+    uint64_t uiUnknown2F8;           // meaning unknown
+    uint64_t uiUnknown300;           // meaning unknown
+    uint64_t uiUnknown308;           // meaning unknown
+    uint64_t uiUnknown310;           // meaning unknown
+    MovementControllerNPC* spMovementController;
+
+    float GetAimLooking() const;
+    float GetDesiredAimLooking() const;
+};
+
+// Gamebryo NiMath inline; the target inlines it.
+inline float NiASin(float fValue)
+{
+    if (fValue > -1.0f) {
+        if (fValue < 1.0f)
+            return float(asin(fValue));
+        return NI_HALF_PI_Actor;
+    }
+    return -NI_HALF_PI_Actor;
+}
+
+// src: PC_PDB_2019 0x140db7440
+float Actor::GetDesiredAimLooking() const
+{
+    if (spMovementController) {
+        MovementTargetSource* pSource = spMovementController->GetInterface(IMovementQueryState_TypeString);
+        if (pSource) {
+            MovementTarget* pTarget = pSource->GetTarget();
+            if (pTarget->eType - 2 <= 1) {
+                float fX = pTarget->kPos.x - kLocation.x;
+                float fY = pTarget->kPos.y - kLocation.y;
+                float fZ = pTarget->kPos.z - kLocation.z;
+                float fLength = sqrtf(fX * fX + fY * fY + fZ * fZ);
+                float fPitch = -NiASin(fZ / fLength);
+                if (fPitch < FLT_MAX)
+                    return fPitch;
+            }
+        }
+    }
+    return GetAimLooking();
+}
+}   // namespace ns_Actor_GetDesiredAimLooking
+
+// @f4 0x140dbb570
+namespace ns_Actor_InitializeAnimationGraphVariables {
+class BShkbAnimationGraph;
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy> class BSTSmartPointer {
+public:
+  T *ptr;
+  T *operator->() const { return ptr; }
+};
+typedef BSTSmartPointer<BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>
+    GraphPtr;
+class IAnimationGraphManagerHolder {
+public:
+  virtual ~IAnimationGraphManagerHolder();
+
+protected:
+  virtual bool InitializeAnimationGraphVariables(const GraphPtr &) const;
+};
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  long refCount;
+};
+class BSActiveGraphIfInactiveEvent;
+class BSAnimationGraphEvent;
+namespace BGSInventoryListEvent {
+class Event;
+}
+template <class T> class BSTEventSink {
+public:
+  virtual ~BSTEventSink();
+};
+class TESNPC;
+struct OBJ_REFR {
+  char orientationAndLocation[0x20];
+  TESNPC *pObjectReference;
+};
+class TESObjectREFR : public TESForm,
+                      public BSHandleRefObject,
+                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>,
+                      public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder {
+public:
+  char referenceState[0xc0 - 0x50];
+  OBJ_REFR data;
+  char loadedState[0x110 - 0xe8];
+  float GetScale() const;
+};
+class MagicTarget {
+public:
+  virtual ~MagicTarget();
+  struct SpellDispelData;
+  SpellDispelData *pPostUpdateDispelList;
+  unsigned char ucFlags;
+};
+struct BSPathingLocation;
+class IMovementState {
+public:
+  virtual ~IMovementState();
+  virtual unsigned DoGetNumericID() const;
+  virtual void DoGetPathingLocation(BSPathingLocation &) const;
+  virtual void DoGetLocation(NiPoint3 &) const;
+  virtual void DoGetEulerAngles(NiPoint3 &) const;
+  virtual float DoGetMovementSpeed() const;
+  virtual float DoGetAnimationSpeed() const;
+  virtual float DoGetCurrentSpeed() const;
+  virtual void DoGetRotationSpeed(NiPoint3 &) const;
+};
+class ActorState : public IMovementState {
+public:
+  unsigned nMoveMode : 14, nFlyState : 3, nLifeState : 4, nKnockState : 4,
+      nMeleeAttackState : 3, bTalkingToPlayer : 1, bForceRun : 1,
+      bForceSneak : 1, bHeadTracking : 1;
+  unsigned bReanimating : 1, nWeaponState : 3, bWantBlocking : 1,
+      bFlightBlocked : 1, nRecoil : 2, bAllowFlying : 1, bStaggered : 1,
+      bInWrongProcessLevel : 1, nStance : 3, nGunState : 4;
+};
+class AIProcess {
+public:
+  float GetPitch() const;
+};
+extern float AIProcess_GetDesiredSpeed(const AIProcess *);
+enum SEX { kMale, kFemale };
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
+  char processState[0x300 - 0x138];
+
+public:
+  AIProcess *pCurrentProcess;
+  SEX GetAnimationSex() const;
+  bool IsOnMount() const;
+  const TESNPC *GetActorBase() const { return data.pObjectReference; }
+  unsigned GetKnockState() const { return nKnockState; }
+  unsigned GetGunState() const { return nGunState; }
+  unsigned GetStance() const { return nStance; }
+  void GetRotationSpeed(NiPoint3 &speed) const { DoGetRotationSpeed(speed); }
+  void GetWeight(NiPoint3 &result) const;
+
+  float GetAnimationSpeed() const {
+    return pCurrentProcess && !IsOnMount() ? AIProcess_GetDesiredSpeed(pCurrentProcess)
+                                           : 0.0f;
+  }
+  float GetPitch() const {
+    return pCurrentProcess ? pCurrentProcess->GetPitch() : 0.0f;
+  }
+
+protected:
+  virtual bool
+  InitializeAnimationGraphVariables(const GraphPtr &aspAnimGraph) const;
+};
+class NiPoint2 {
+public:
+  float x, y;
+};
+class TESNPC {
+public:
+  const NiPoint3 &GetWeight(const TESObjectREFR &, NiPoint3 &) const;
+};
+inline void Actor::GetWeight(NiPoint3 &result) const {
+  GetActorBase()->GetWeight(*this, result);
+}
+extern bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(BShkbAnimationGraph *, const BSFixedString &, float);
+extern bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(BShkbAnimationGraph *, const BSFixedString &, bool);
+extern bool BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(BShkbAnimationGraph *, const BSFixedString &, int);
+class BGSChargenUtils {
+public:
+  static bool ConvertWeightToTriangleCoord(NiPoint2 &, const NiPoint3 &);
+  static float GetBodyMorphOffsetFromTriangleCoord(NiPoint2 &);
+};
+extern bool BGSEntryPoint_HandleEntryPoint(int, const Actor *, ...);
+extern BSFixedString FixedStrings_strAnimVariableScaleName, FixedStrings_strIsPlayer, FixedStrings_strIsNPC, FixedStrings_striIsPlayer,
+    FixedStrings_strIsFirstPerson, FixedStrings_strHumanoidFootIKEnable, FixedStrings_ActorMobilityNotFullyCrippled, FixedStrings_strIsFemale, FixedStrings_strSyncLocomotionState,
+    FixedStrings_strBodyMorphOffset, FixedStrings_strSyncTurnState, FixedStrings_strSyncForwardState, FixedStrings_strSyncStrafeState, FixedStrings_strSyncSightedState,
+    FixedStrings_strWeaponDrawnSyncState, FixedStrings_strIsInSneak, FixedStrings_strAnimationDriven, FixedStrings_strAllowRotation, FixedStrings_strSyncJumpState,
+    FixedStrings_strFemaleOffset;
+extern bool bHumanoidFootIKEnableS_uValue_str;
+extern const float RAD_TO_DEG_Actor, DEG_TO_RAD_Actor;
+extern float fSmallAngleSpeedS_Actor;
+
+// src: PC_PDB_2019 0x140dbb570
+bool Actor::InitializeAnimationGraphVariables(
+    const GraphPtr &aspAnimGraph) const {
+  if (aspAnimGraph.ptr) {
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(aspAnimGraph.ptr, FixedStrings_strAnimVariableScaleName, GetScale());
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_strIsPlayer, false);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_strIsNPC, true);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_striIsPlayer, 0);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_strIsFirstPerson, false);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_strHumanoidFootIKEnable, bHumanoidFootIKEnableS_uValue_str);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_ActorMobilityNotFullyCrippled, GetKnockState() != 7);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_strIsFemale,
+                  GetAnimationSex() == kFemale);
+    float speed = GetAnimationSpeed();
+    int moving = speed >= 5.0f;
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strSyncLocomotionState, moving);
+    NiPoint2 triWeight;
+    NiPoint3 morphWeights;
+    GetWeight(morphWeights);
+    BGSChargenUtils::ConvertWeightToTriangleCoord(triWeight, morphWeights);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(
+        aspAnimGraph.ptr, FixedStrings_strBodyMorphOffset,
+        BGSChargenUtils::GetBodyMorphOffsetFromTriangleCoord(triWeight));
+    int direction = 1;
+    NiPoint3 currentRotationSpeed;
+    GetRotationSpeed(currentRotationSpeed);
+    float turn = -(currentRotationSpeed.z * RAD_TO_DEG_Actor);
+    if (fabsf(turn) * DEG_TO_RAD_Actor >= fSmallAngleSpeedS_Actor)
+      direction = turn > 0 ? 2 : 0;
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strSyncTurnState, direction);
+    int steep = 0, downward = 0;
+    if (moving) {
+      float pitch = GetPitch();
+      const float pi = 3.14159265358979323846f;
+      if (pitch > pi)
+        pitch = fmodf(pitch - -pi, 2 * pi) - pi;
+      else if (pitch < -pi)
+        pitch = fmodf(pitch - -pi, 2 * pi) + pi;
+      downward = pitch <= 0;
+      steep = fabsf(pitch) > pi / 2;
+    }
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strSyncForwardState, steep);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strSyncStrafeState, downward);
+    unsigned posture = GetGunState();
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strSyncSightedState, ((posture - 6) & ~2u) == 0);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strWeaponDrawnSyncState, 1);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strIsInSneak, GetStance() == 1);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_strAnimationDriven, false);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_bool(aspAnimGraph.ptr, FixedStrings_strAllowRotation, false);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_int(aspAnimGraph.ptr, FixedStrings_strSyncJumpState, 0);
+    BShkbAnimationGraph_SetVariableImpl_BSFixedString_float(aspAnimGraph.ptr, FixedStrings_strFemaleOffset,
+                  GetAnimationSex() == kFemale ? 1.0f : 0.0f);
+    BGSEntryPoint_HandleEntryPoint(0x36, this, aspAnimGraph.ptr);
+    return true;
+  }
+  return false;
+}
+}   // namespace ns_Actor_InitializeAnimationGraphVariables
+
+// @f4 0x140dbcfc0
+namespace ns_Actor_ModifyMovementData {
+// src: PC_PDB_2019 0x140dbcfc0
+
+extern "C" {
+extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+extern bool bAllowGraphDrivenS_uValue_str;
+extern float real_3c23d70a;
+extern float real_3f800000;
+}
+
+namespace {
+struct ActionState { uint8_t unk00[0x434]; uint32_t unk434; uint8_t unk438[0x5]; uint8_t unk43d; };
+struct SubObject { void** vtable; };
+struct Entity
+{
+    void** vtable;
+    uint8_t unk08[0x50];
+    SubObject unk58;
+    uint8_t unk60[0x2a0];
+    void* unk300;
+};
+struct GlobalData { uint8_t unk00[0x30]; void* unk30; };
+typedef bool (__fastcall *CheckFn)(Entity* obj);
+typedef __m128 (__fastcall *ScaleFn)(SubObject* self, void* arg);
+extern "C" {
+ActionState* AIProcess_GetCharController(void* context);
+bool Actor_IsGraphSetGraphDriven(Entity* obj);
+bool Actor_IsAnimationDriven(Entity* obj);
+GlobalData* BSTSingletonImplicit_ActorValue_QInstance();
+}
+struct VecOut { float x; float y; float z; };
+} // namespace
+
+void Actor_ModifyMovementData(Entity* obj, void* unused, VecOut* out)
+{
+    if (obj->unk300)
+    {
+        ActionState* state = AIProcess_GetCharController(obj->unk300);
+        if (state && state->unk43d && state->unk434 > 0)
+        {
+            out->x = NiPoint3_ZERO_2;
+            out->y = NiPoint3_ZERO_y;
+            out->z = NiPoint3_ZERO_z;
+            return;
+        }
+    }
+    if (Actor_IsGraphSetGraphDriven(obj))
+    {
+        bool first = ((CheckFn)obj->vtable[0x115])(obj);
+        if (!first)
+        {
+            bool second = ((CheckFn)obj->vtable[0x123])(obj);
+            if (!second && bAllowGraphDrivenS_uValue_str != second)
+                return;
+        }
+    }
+    if (Actor_IsAnimationDriven(obj))
+        return;
+    GlobalData* global = BSTSingletonImplicit_ActorValue_QInstance();
+    void** vtable = obj->unk58.vtable;
+    SubObject* sub = &obj->unk58;
+    __m128 raw = ((ScaleFn)vtable[1])(sub, global->unk30);
+    float scale = fabsf(_mm_cvtss_f32(raw)) * real_3c23d70a;
+    if (scale == 0.0f)
+        scale = real_3f800000;
+    (&out->x)[0] = (&out->x)[0] * scale;
+    (&out->y)[0] = (&out->y)[0] * scale;
+    (&out->z)[0] = (&out->z)[0] * scale;
+}
+}   // namespace ns_Actor_ModifyMovementData
+
+// @f4 0x140dc25b0
+namespace ns_Actor_AdjustSpeedToSyncToFurnitureEntry {
+class BSIntrusiveRefCounted {
+public:
+  unsigned uiRefCount;
+};
+struct BSTSmartPointerIntrusiveRefCount {};
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+  T *pObject;
+  BSTSmartPointer() : pObject(0) {}
+  ~BSTSmartPointer() {
+    T *old = pObject;
+    if (old &&
+        !_InterlockedDecrement(reinterpret_cast<long *>(&old->uiRefCount)))
+      delete old;
+  }
+  explicit BSTSmartPointer(T *ptr) : pObject(ptr) {
+    if (ptr)
+      _InterlockedIncrement(reinterpret_cast<long *>(&ptr->uiRefCount));
+  }
+  T *operator->() const { return pObject; }
+  operator T *() const { return pObject; }
+};
+class IMovementInterface {
+public:
+  virtual ~IMovementInterface();
+};
+class IMovementPathManager : public IMovementInterface {
+public:
+  struct Methods {
+    void *preceding[9];
+    bool (*GetDistanceToGoal)(const IMovementPathManager *, float &);
+  };
+  bool GetDistanceToGoal(float &distance) const {
+    return (*reinterpret_cast<Methods *const *>(this))
+        ->GetDistanceToGoal(this, distance);
+  }
+};
+extern const BSFixedString IMovementQueryPathFollowing_TypeString;
+class IMovementControllerRegisterInterface {
+public:
+  virtual ~IMovementControllerRegisterInterface();
+  virtual bool RegisterInterface(const BSFixedString &, IMovementInterface &);
+  virtual IMovementInterface *GetInterface(const BSFixedString &);
+  virtual const IMovementInterface *GetInterface(const BSFixedString &) const;
+};
+class MovementControllerAI : public IMovementControllerRegisterInterface,
+                             public BSIntrusiveRefCounted {};
+class MovementControllerNPC : public MovementControllerAI {};
+class IMovementParameters : public BSIntrusiveRefCounted {
+public:
+  virtual ~IMovementParameters();
+  virtual float GetSpeed() const;
+};
+class BSPathingRequest : public BSIntrusiveRefCounted {
+public:
+  virtual ~BSPathingRequest();
+  char requestState[0x100 - 0xc];
+  BSTSmartPointer<IMovementParameters> spDefaultParameters;
+};
+class ActorMover {
+public:
+  bool GetCurrentRequest(BSTSmartPointer<BSPathingRequest> &) const;
+};
+class IMovementState {
+public:
+  struct Methods {
+    void *preceding[5];
+    float (*DoGetMovementSpeed)(const IMovementState *);
+  };
+  Methods *methods;
+  float GetMovementSpeed() const { return methods->DoGetMovementSpeed(this); }
+  float DenormalizeSpeed(float) const;
+};
+class IAnimationGraphManagerHolder {
+public:
+  virtual ~IAnimationGraphManagerHolder();
+};
+class TESObjectREFR : public TESForm {
+public:
+  char referenceState[0x48 - 0x20];
+  IAnimationGraphManagerHolder animationGraph;
+};
+template <unsigned IndexBits, unsigned AgeBits> struct BSUntypedPointerHandle {
+  unsigned iBits;
+};
+template <class T, class Handle = BSUntypedPointerHandle<21, 5>>
+struct BSPointerHandle : Handle {
+  BSPointerHandle(const BSPointerHandle &other) { iBits = other.iBits; }
+};
+extern unsigned BSUntypedPointerHandle_21_5_hNull;
+class AIProcess {
+public:
+  float GetFurnitureEntryFootstepDeltaTarget() const;
+  BSPointerHandle<TESObjectREFR> GetCurrentFurniture() const;
+  bool GetFurnitureEntryLeftFootFirst() const;
+};
+class BSTObjectArenaScrapAllocBase {
+public:
+  void *pScrapHeap;
+  BSTObjectArenaScrapAllocBase();
+};
+struct SyncPointArena;
+extern void BSTObjectArena_dtor_Actor(SyncPointArena *);
+struct SyncPointArena : BSTObjectArenaScrapAllocBase {
+  struct Page;
+  Page *pHead, **ppTail, *pCurr, *pAvail;
+  char *pCurrAddPos, *pCurrHeadPos;
+  unsigned Size;
+  SyncPointArena()
+      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0),
+        pCurrHeadPos(0), Size(0) {}
+  ~SyncPointArena() { BSTObjectArena_dtor_Actor(this); }
+};
+enum SyncPointTypes { LeftFoot, RightFoot };
+namespace AnimationSystemUtils {
+struct ActiveSyncInfo {
+  SyncPointArena SyncPointA;
+  float fCurrentTime, fTimeMultiplier, fDuration;
+  ActiveSyncInfo() : fCurrentTime(0), fTimeMultiplier(1), fDuration(-1) {}
+};
+bool GetActiveSyncInfo(const IAnimationGraphManagerHolder &, ActiveSyncInfo &);
+bool CalculateSpeedAdjustToSyncAnimationCycles(float, float,
+                                               const ActiveSyncInfo &, float,
+                                               const SyncPointTypes &, float &);
+} // namespace AnimationSystemUtils
+extern float fMaxSpeedPercentageDifferenceToAttemptFootSyncS_uValue_str;
+class Actor : public TESObjectREFR {
+public:
+  char otherBases[0x128 - 0x50];
+  IMovementState movementState;
+  char actorState[0x300 - 0x130];
+  AIProcess *pCurrentProcess;
+  char AIState[0x10];
+  BSTSmartPointer<MovementControllerNPC> spMovementController;
+  ActorMover *GetCurrentActorMover() const;
+
+protected:
+  void AdjustSpeedToSyncToFurnitureEntry(float &) throw();
+};
+// src: PC_PDB_2019 0x140dc25b0
+void Actor::AdjustSpeedToSyncToFurnitureEntry(float &arfSpeedToAdjust) throw() {
+  BSTSmartPointer<MovementControllerNPC> controller(
+      spMovementController.pObject);
+  float footstepTime =
+      pCurrentProcess ? pCurrentProcess->GetFurnitureEntryFootstepDeltaTarget()
+                      : -1.0f;
+  BSTSmartPointer<BSPathingRequest> sprequest;
+  IMovementPathManager *path =
+      controller ? static_cast<IMovementPathManager *>(
+                       controller->GetInterface(IMovementQueryPathFollowing_TypeString))
+                 : 0;
+  if (pCurrentProcess && path &&
+      pCurrentProcess->GetCurrentFurniture().iBits != BSUntypedPointerHandle_21_5_hNull &&
+      footstepTime >= 0 &&
+      GetCurrentActorMover()->GetCurrentRequest(sprequest) &&
+      sprequest->spDefaultParameters) {
+    float requested = movementState.DenormalizeSpeed(
+        sprequest->spDefaultParameters->GetSpeed());
+    float current = movementState.GetMovementSpeed();
+    float fdistanceToGoal = 0;
+    AnimationSystemUtils::ActiveSyncInfo syncInfo;
+    if (fabsf(requested - current) < fMaxSpeedPercentageDifferenceToAttemptFootSyncS_uValue_str * requested &&
+        path->GetDistanceToGoal(fdistanceToGoal) &&
+        AnimationSystemUtils::GetActiveSyncInfo(animationGraph, syncInfo)) {
+      float fadjustAmount = 0;
+      AnimationSystemUtils::CalculateSpeedAdjustToSyncAnimationCycles(
+          requested, fdistanceToGoal, syncInfo, footstepTime,
+          pCurrentProcess->GetFurnitureEntryLeftFootFirst() ? LeftFoot
+                                                            : RightFoot,
+          fadjustAmount);
+      arfSpeedToAdjust += fadjustAmount;
+    }
+  }
+}
+}   // namespace ns_Actor_AdjustSpeedToSyncToFurnitureEntry
+
+// @f4 0x140dc2c40
+namespace ns_Actor_UpdateSprinting {
+extern void BSFixedString_ctor_void(BSFixedString *) throw();
+extern void BSFixedString_dtor(BSFixedString *) throw();
+struct ActionEventName : BSFixedString {
+  ActionEventName() throw() { BSFixedString_ctor_void(this); }
+  ~ActionEventName() throw() { BSFixedString_dtor(this); }
+};
+class TESIdleForm;
+class BGSAction;
+class TESObjectREFR;
+
+class ActionInput {
+public:
+  enum ACTIONPRIORITY { Immediate = 0, Normal = 2 };
+  struct Data {
+    union {
+      float f;
+      unsigned u;
+    };
+    Data(float value) : f(value) {}
+  };
+
+protected:
+  ActionInput(ACTIONPRIORITY, TESObjectREFR *, BGSAction *, TESObjectREFR *,
+              Data) throw();
+
+public:
+  virtual ~ActionInput() throw();
+  virtual void *GetSourceContext() const;
+  virtual void *GetTargetContext() const;
+  virtual void *GetSourceObject() const;
+  TESObjectREFR *spRef;
+  TESObjectREFR *spTargetRef;
+  BGSAction *pAction;
+  unsigned ePriority;
+  Data ActionData;
+};
+class ActionOutput {
+public:
+  ActionEventName AnimEvent, TargetAnimEvent;
+  unsigned iResult;
+  TESIdleForm *pSequence;
+  const TESIdleForm *pAnimObjIdle;
+  unsigned uiSequenceIndex;
+  ActionOutput() throw()
+      : iResult(0), pSequence(0), pAnimObjIdle(0), uiSequenceIndex(0) {}
+};
+class BGSActionData : public ActionInput, public ActionOutput {
+public:
+  virtual ~BGSActionData() throw() {}
+  virtual BGSActionData *CreateCopy() const;
+  virtual bool DoIt() throw();
+  unsigned uiFlags;
+  BGSActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
+                BGSAction *action, TESObjectREFR *target, Data data) throw()
+      : ActionInput(priority, source, action, target, data), uiFlags(0) {}
+};
+class TESActionData : public BGSActionData {
+public:
+  virtual void *GetSourceContext() const;
+  virtual void *GetTargetContext() const;
+  virtual void *GetSourceObject() const;
+  virtual BGSActionData *CreateCopy() const;
+  virtual bool DoIt() throw();
+  TESActionData(ACTIONPRIORITY priority, TESObjectREFR *source,
+                BGSAction *action, TESObjectREFR *target, Data data) throw()
+      : BGSActionData(priority, source, action, target, data) {}
+};
+
+class BGSDefaultObjectManager {
+public:
+  char formData[32];
+  BGSAction *objects[394];
+};
+extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance() throw();
+
+template <int Bits, int Age> class BSUntypedPointerHandle {
+public:
+  unsigned uiHandle;
+  BSUntypedPointerHandle(const BSUntypedPointerHandle &h)
+      : uiHandle(h.uiHandle) {}
+};
+template <class T, class H = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public H {};
+class ActorValueInfo;
+class ActorValueOwner {
+public:
+  virtual ~ActorValueOwner();
+  virtual float GetActorValue(const ActorValueInfo &) const;
+  virtual void ValueSlot2();
+  virtual void ValueSlot3();
+  virtual void ValueSlot4();
+  virtual void ValueSlot5();
+  virtual void ModActorValue(int, const ActorValueInfo &, float);
+};
+class IAnimationGraphManagerHolder {
+public:
+  virtual void GraphSlot0();
+  virtual void GraphSlot1();
+  virtual void GraphSlot2();
+  virtual void GraphSlot3();
+  virtual void GraphSlot4();
+  virtual void GraphSlot5();
+  virtual void GraphSlot6();
+  virtual void GraphSlot7();
+  virtual void GraphSlot8();
+  virtual void GraphSlot9();
+  virtual void GraphSlot10();
+  virtual void GraphSlot11();
+  virtual void GraphSlot12();
+  virtual void GraphSlot13();
+  virtual void GraphSlot14();
+  virtual void GraphSlot15();
+  virtual void GraphSlot16();
+  bool GraphBool(unsigned id) const {
+    bool value = false;
+    GetGraphVariableImpl(id, value);
+    return value;
+  }
+  virtual bool GetGraphVariableImpl(unsigned, bool &) const;
+};
+class TESObjectREFR : public TESForm {
+public:
+  char referenceBases[0x48 - 0x20];
+  IAnimationGraphManagerHolder animation;
+  void *keywordBase;
+  ActorValueOwner values;
+  char refData[0x110 - 0x60];
+  BSPointerHandle<TESObjectREFR> GetHandle();
+};
+class MagicTarget {
+public:
+  virtual ~MagicTarget();
+  virtual void MagicSlot1();
+  virtual void MagicSlot2();
+  virtual void MagicSlot3();
+  virtual bool IsInvulnerable() const;
+  char magicState[16];
+};
+class IMovementState {
+public:
+  virtual void MovementSlot0();
+  virtual void MovementSlot1();
+  virtual void MovementSlot2();
+  virtual void MovementSlot3();
+  virtual void MovementSlot4();
+  virtual float GetSpeed() const;
+  virtual void MovementSlot6();
+  virtual void MovementSlot7();
+  virtual void MovementSlot8();
+  virtual void MovementSlot9();
+  virtual void MovementSlot10();
+  virtual void MovementSlot11();
+  virtual void MovementSlot12();
+  virtual void MovementSlot13();
+  virtual void MovementSlot14();
+  virtual void MovementSlot15();
+  virtual void MovementSlot16();
+  virtual void MovementSlot17();
+  virtual void MovementSlot18();
+  virtual void MovementSlot19();
+  virtual void MovementSlot20();
+  virtual void MovementSlot21();
+  virtual void MovementSlot22();
+  virtual void MovementSlot23();
+  virtual void MovementSlot24();
+  virtual void MovementSlot25();
+  virtual void MovementSlot26();
+  virtual void MovementSlot27();
+  virtual void MovementSlot28();
+  virtual void MovementSlot29();
+  virtual void MovementSlot30();
+  virtual bool DoGetSprinting() const;
+  float NormalizeSpeed(float) const;
+};
+class ActorState : public IMovementState {
+  unsigned moveMode, flags;
+
+protected:
+  bool DoSetMoveModeBits(unsigned short);
+  bool DoClearMoveModeBits(unsigned short);
+};
+class ActorValue {
+public:
+  ActorValueInfo *pHEALTH, *pACTION_POINTS;
+  char attributes[0xc0 - 0x10];
+  ActorValueInfo *pENDURANCE;
+  char skills[0x190 - 0xc8];
+  ActorValueInfo *pPOWER_ARMOR_BATTERY;
+};
+extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
+class Actor;
+extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer_2;
+extern float appTimer_fDelta, fSprintBatteryDrainRate_uValue_str, fOutOfBreathActionPointsRegenDelay_uValue_str;
+extern bool BGSEntryPoint_HandleEntryPoint(int, Actor *, ...);
+namespace GamePlayFormulas {
+float CalcSprintingActionPoints(float, float, float);
+}
+class AIProcess {
+public:
+  void SetRegenDelay(const ActorValueInfo &, float);
+};
+enum DIALOGUE_SUBTYPE { BreathLoop = 105, BreathOut = 110 };
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState {
+public:
+  char movementData[0x300 - 0x138];
+  AIProcess *pCurrentProcess;
+  char equipData[0x3ac - 0x308];
+  float fEquippedWeight;
+  char actorStateData[0x43c - 0x3b0];
+  unsigned uiFlags;
+  bool IsOverEncumbered() const;
+  bool IsOnMount() const;
+  BSPointerHandle<Actor> GetMountHandle() const;
+  const ActorValueInfo &GetActionCostActorValue() const;
+  void HeavyBreath(DIALOGUE_SUBTYPE, bool);
+  void ForceUpdateCachedMovementType() throw(); // Q14: Nonthrowing while
+                                                // actionData is live.
+protected:
+  float CalcEquippedWeight();
+  void UpdateSprinting();
+};
+static inline bool TestBit(unsigned flags, unsigned bit) {
+  return ((flags >> bit) & 1) != 0;
+}
+// src: PC_PDB_2019 0x140dc2c40
+void Actor::UpdateSprinting() {
+  bool allowRun = false;
+  if (IsOverEncumbered() && NormalizeSpeed(GetSpeed()) > 1.0f) {
+    float foverEncumberedRunAllowed = 0;
+    const ActorValueInfo &points = *BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS;
+    if (values.GetActorValue(points) != 0)
+      BGSEntryPoint_HandleEntryPoint(131, this, &foverEncumberedRunAllowed);
+    allowRun = foverEncumberedRunAllowed != 0;
+  }
+  if (allowRun ||
+      (DoGetSprinting() && !IsOnMount() && !IsInvulnerable() &&
+       (this == TESObjectREFR_pPlayerRefr ||
+        (TestBit(uiFlags, 1) &&
+         GetHandle().uiHandle == pPlayer_2->GetMountHandle().uiHandle)))) {
+    const ActorValueInfo &cost = GetActionCostActorValue();
+    float before = values.GetActorValue(cost);
+    float fdamage = 1;
+    if (&cost == BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS) {
+      const ActorValueInfo &endurance = *BSTSingletonImplicit_ActorValue_QInstance().pENDURANCE;
+      float elapsed = appTimer_fDelta;
+      float weight = IsOnMount() ? 0.0f
+                                 : (fEquippedWeight < 0 ? CalcEquippedWeight()
+                                                        : fEquippedWeight);
+      fdamage = GamePlayFormulas::CalcSprintingActionPoints(
+          weight, elapsed, values.GetActorValue(endurance));
+    } else if (&cost == BSTSingletonImplicit_ActorValue_QInstance().pPOWER_ARMOR_BATTERY)
+      fdamage = fSprintBatteryDrainRate_uValue_str * appTimer_fDelta;
+    BGSEntryPoint_HandleEntryPoint(96, this, &fdamage);
+    values.ModActorValue(2, cost, -fdamage);
+    if (values.GetActorValue(cost) <= 0) {
+      if (before > 0) {
+        if (&cost == BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS)
+          HeavyBreath(BreathOut, true);
+        if (pCurrentProcess)
+          pCurrentProcess->SetRegenDelay(cost, fOutOfBreathActionPointsRegenDelay_uValue_str);
+        BGSDefaultObjectManager &defaults = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+        TESActionData actionData(ActionInput::Normal, this,
+                                 defaults.objects[55], 0, ActionInput::Data(0));
+        actionData.DoIt();
+        ForceUpdateCachedMovementType();
+      }
+    } else if (&cost == BSTSingletonImplicit_ActorValue_QInstance().pACTION_POINTS)
+      HeavyBreath(BreathLoop, false);
+  }
+  bool sprinting = animation.GraphBool(11);
+  if (sprinting != DoGetSprinting()) {
+    if (sprinting)
+      DoSetMoveModeBits(0x100);
+    else
+      DoClearMoveModeBits(0x100);
+  }
+}
+}   // namespace ns_Actor_UpdateSprinting
+
+// @f4 0x140dc30e0
+namespace ns_Actor_DoGetEulerAngles {
+extern float real_7f7fffff;
+
+uint32_t Actor_DoGetEulerAngles(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 - 0x68);
+    const float value31 = real_7f7fffff;
+    *reinterpret_cast<uint32_t*>(arg2) = value1;
+    const uint32_t value131 = *reinterpret_cast<const uint32_t*>(arg1 - 0x64);
+    const float value161 = *reinterpret_cast<const float*>(arg2);
+    *reinterpret_cast<uint32_t*>(arg2 + 0x4) = value131;
+    const uint32_t value221 = *reinterpret_cast<const uint32_t*>(arg1 - 0x60);
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value221;
+    if (!(value31 != value161)) {
+        *reinterpret_cast<uint32_t*>(arg2) = 0;
+    }
+    return value221;
+}
+}   // namespace ns_Actor_DoGetEulerAngles
+
+// @f4 0x140dc31d0
+namespace ns_Actor_DoGetCurrentSpeed {
+struct NiPoint3 {
+    NiPoint3(float x, float y, float z) : x(x), y(y), z(z) {}
+
+    float x;
+    float y;
+    float z;
+};
+
+extern NiPoint3 NiPoint3_ZERO_2;
+
+class MovementController {
+public:
+    virtual void Unk00();
+};
+
+class VehicleBody {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0a();
+    virtual void Unk0b();
+    virtual void Unk0c();
+    virtual void Unk0d();
+    virtual void Unk0e();
+    virtual void Unk0f();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1a();
+    virtual void Unk1b();
+    virtual void Unk1c();
+    virtual void Unk1d();
+    virtual void Unk1e();
+    virtual void Unk1f();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2a();
+    virtual void Unk2b();
+    virtual void Unk2c();
+    virtual void Unk2d();
+    virtual void Unk2e();
+    virtual void Unk2f();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3a();
+    virtual void Unk3b();
+    virtual void Unk3c();
+    virtual void Unk3d();
+    virtual void Unk3e();
+    virtual void Unk3f();
+    virtual void* GetPhysics();
+
+    uint8_t unk008[0x248];
+    NiPoint3 velocity;
+};
+
+class Actor {
+public:
+    virtual void Unk000();
+    virtual void Unk001();
+    virtual void Unk002();
+    virtual void Unk003();
+    virtual void Unk004();
+    virtual void Unk005();
+    virtual void Unk006();
+    virtual void Unk007();
+    virtual void Unk008();
+    virtual void Unk009();
+    virtual void Unk00a();
+    virtual void Unk00b();
+    virtual void Unk00c();
+    virtual void Unk00d();
+    virtual void Unk00e();
+    virtual void Unk00f();
+    virtual void Unk010();
+    virtual void Unk011();
+    virtual void Unk012();
+    virtual void Unk013();
+    virtual void Unk014();
+    virtual void Unk015();
+    virtual void Unk016();
+    virtual void Unk017();
+    virtual void Unk018();
+    virtual void Unk019();
+    virtual void Unk01a();
+    virtual void Unk01b();
+    virtual void Unk01c();
+    virtual void Unk01d();
+    virtual void Unk01e();
+    virtual void Unk01f();
+    virtual void Unk020();
+    virtual void Unk021();
+    virtual void Unk022();
+    virtual void Unk023();
+    virtual void Unk024();
+    virtual void Unk025();
+    virtual void Unk026();
+    virtual void Unk027();
+    virtual void Unk028();
+    virtual void Unk029();
+    virtual void Unk02a();
+    virtual void Unk02b();
+    virtual void Unk02c();
+    virtual void Unk02d();
+    virtual void Unk02e();
+    virtual void Unk02f();
+    virtual void Unk030();
+    virtual void Unk031();
+    virtual void Unk032();
+    virtual void Unk033();
+    virtual void Unk034();
+    virtual void Unk035();
+    virtual void Unk036();
+    virtual void Unk037();
+    virtual void Unk038();
+    virtual void Unk039();
+    virtual void Unk03a();
+    virtual void Unk03b();
+    virtual void Unk03c();
+    virtual void Unk03d();
+    virtual void Unk03e();
+    virtual void Unk03f();
+    virtual void Unk040();
+    virtual void Unk041();
+    virtual void Unk042();
+    virtual void Unk043();
+    virtual void Unk044();
+    virtual void Unk045();
+    virtual void Unk046();
+    virtual void Unk047();
+    virtual void Unk048();
+    virtual void Unk049();
+    virtual void Unk04a();
+    virtual void Unk04b();
+    virtual void Unk04c();
+    virtual void Unk04d();
+    virtual void Unk04e();
+    virtual void Unk04f();
+    virtual void Unk050();
+    virtual void Unk051();
+    virtual void Unk052();
+    virtual void Unk053();
+    virtual void Unk054();
+    virtual void Unk055();
+    virtual void Unk056();
+    virtual void Unk057();
+    virtual void Unk058();
+    virtual void Unk059();
+    virtual void Unk05a();
+    virtual void Unk05b();
+    virtual void Unk05c();
+    virtual void Unk05d();
+    virtual void Unk05e();
+    virtual void Unk05f();
+    virtual void Unk060();
+    virtual void Unk061();
+    virtual void Unk062();
+    virtual void Unk063();
+    virtual void Unk064();
+    virtual void Unk065();
+    virtual void Unk066();
+    virtual void Unk067();
+    virtual void Unk068();
+    virtual void Unk069();
+    virtual void Unk06a();
+    virtual void Unk06b();
+    virtual void Unk06c();
+    virtual void Unk06d();
+    virtual void Unk06e();
+    virtual void Unk06f();
+    virtual void Unk070();
+    virtual void Unk071();
+    virtual void Unk072();
+    virtual void Unk073();
+    virtual void Unk074();
+    virtual void Unk075();
+    virtual void Unk076();
+    virtual void Unk077();
+    virtual void Unk078();
+    virtual void Unk079();
+    virtual void Unk07a();
+    virtual void Unk07b();
+    virtual void Unk07c();
+    virtual void Unk07d();
+    virtual void Unk07e();
+    virtual void Unk07f();
+    virtual void Unk080();
+    virtual void Unk081();
+    virtual void Unk082();
+    virtual void Unk083();
+    virtual void Unk084();
+    virtual void Unk085();
+    virtual void Unk086();
+    virtual void Unk087();
+    virtual void Unk088();
+    virtual void Unk089();
+    virtual void Unk08a();
+    virtual void Unk08b();
+    virtual void Unk08c();
+    virtual void Unk08d();
+    virtual void Unk08e();
+    virtual void Unk08f();
+    virtual void Unk090();
+    virtual void Unk091();
+    virtual void Unk092();
+    virtual void Unk093();
+    virtual void Unk094();
+    virtual void Unk095();
+    virtual void Unk096();
+    virtual void Unk097();
+    virtual void Unk098();
+    virtual void Unk099();
+    virtual void Unk09a();
+    virtual void Unk09b();
+    virtual void Unk09c();
+    virtual void Unk09d();
+    virtual void Unk09e();
+    virtual void Unk09f();
+    virtual void Unk0a0();
+    virtual void Unk0a1();
+    virtual void Unk0a2();
+    virtual void Unk0a3();
+    virtual void Unk0a4();
+    virtual void Unk0a5();
+    virtual void Unk0a6();
+    virtual void Unk0a7();
+    virtual void Unk0a8();
+    virtual void Unk0a9();
+    virtual void Unk0aa();
+    virtual void Unk0ab();
+    virtual void Unk0ac();
+    virtual void Unk0ad();
+    virtual void Unk0ae();
+    virtual void Unk0af();
+    virtual void Unk0b0();
+    virtual void Unk0b1();
+    virtual void Unk0b2();
+    virtual void Unk0b3();
+    virtual void Unk0b4();
+    virtual void Unk0b5();
+    virtual void Unk0b6();
+    virtual void Unk0b7();
+    virtual void Unk0b8();
+    virtual void Unk0b9();
+    virtual void Unk0ba();
+    virtual void Unk0bb();
+    virtual void Unk0bc();
+    virtual void Unk0bd();
+    virtual void Unk0be();
+    virtual void Unk0bf();
+    virtual bool IsMovementBlocked(bool checkMount);
+
+    uint8_t unk008[0x2f8];
+    void* vehicle;
+};
+
+struct ActorHost;
+Actor* Actor_GetControllingActor_void(ActorHost* host);
+VehicleBody* AIProcess_GetCharController(void* vehicle);
+void TESObjectREFR_GetLinearVelocity(Actor* actor, NiPoint3* velocity);
+
+struct SpeedSource {
+    float Actor_DoGetCurrentSpeed();
+};
+
+// The current speed of the owning actor (its vehicle's speed when riding).
+float SpeedSource::Actor_DoGetCurrentSpeed() {
+    NiPoint3 velocity(NiPoint3_ZERO_2.x, NiPoint3_ZERO_2.y, NiPoint3_ZERO_2.z);
+    Actor* actor = Actor_GetControllingActor_void(reinterpret_cast<ActorHost*>(reinterpret_cast<char*>(this) - 0x128));
+    VehicleBody* body;
+    if (actor->vehicle && (body = AIProcess_GetCharController(actor->vehicle)) != 0 && body->GetPhysics() && !actor->IsMovementBlocked(true)) {
+        velocity = body->velocity;
+    } else {
+        TESObjectREFR_GetLinearVelocity(actor, &velocity);
+    }
+    return sqrtf(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
+}
+}   // namespace ns_Actor_DoGetCurrentSpeed
+
+// @f4 0x140dc3cd0
+namespace ns_Actor_ModifyMovementTypeBasedOnCurrentState {
+namespace Movement
+{
+    // src: PDB 1.10.155
+    struct MaxSpeeds
+    {
+        float Speeds[7][4];
+    };
+
+    // src: PDB 1.10.155
+    struct TypeData
+    {
+        BSFixedString TypeName;
+        MaxSpeeds DefaultData;
+        float fFloatHeight;
+        float fFlightAngleGain;
+    };
+}
+
+enum RaceFlag2
+{
+    RaceFlag2_AllowRun = 10
+};
+
+template <class E, class U>
+struct BSTEnumSet
+{
+    U bits;
+
+    bool IsSet(E flag) const
+    {
+        return (bits >> flag) & 1;
+    }
+};
+
+// src: PDB 1.10.155
+struct ActorValue
+{
+    unsigned char pad_0000[0x210];
+    ActorValueInfo* pROTATION_SPEED_CONDITION;
+    unsigned char pad_0218[0x20];
+    ActorValueInfo* pSPEED_MULT;
+};
+
+// src: PDB 1.10.155
+class TESRace
+{
+public:
+    unsigned char pad_0000[0x180];
+    struct RaceData
+    {
+        unsigned char pad_0000[0x58];
+        BSTEnumSet<RaceFlag2, unsigned int> uiFlags2;
+    } Data;
+};
+
+class ActorMovementView : public TESObjectREFR
+{
+public:
+    unsigned char pad_0110[0x308];
+    TESRace* pRace;
+
+    void Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arInOutMovementTypeData) const;
+};
+
+extern "C"
+{
+    extern const float real_3f800000;
+    extern const float real_3c23d70a;
+    extern const float real_42c80000;
+    extern unsigned uiNumLegsToConsiderFullyCrippledSC_2;
+    extern float fRotSpeedCondScaleMinSC_uValue_str;
+    extern ActorMovementView* TESObjectREFR_pPlayerRefr;
+}
+
+extern "C"
+{
+    ActorValue* BSTSingletonImplicit_ActorValue_QInstance();
+    float TESObjectREFR_GetScale(ActorMovementView const* actor);
+    void BGSEntryPoint_HandleEntryPoint(int entryPoint, ActorMovementView* actor, float* value);
+    float GamePlayFormulas_GetHavokMovementMult(float drawnWeaponWeight);
+    float ActorUtils_GetDrawnWeaponWeight(ActorMovementView const* actor);
+    bool Actor_CanRun(ActorMovementView const* actor);
+    void Actor_ModifyMovementTypeBasedOnAnimationState(ActorMovementView const* actor, Movement::TypeData& movementTypeData);
+    void Movement_MaxSpeeds_ModifyRotationSpeeds(Movement::MaxSpeeds* speeds, float factor);
+    void Movement_MaxSpeeds_ModifyRunTranslationSpeeds(Movement::MaxSpeeds* speeds, float factor);
+    void Movement_MaxSpeeds_ModifyTranslationSpeeds(Movement::MaxSpeeds* speeds, float factor);
+    unsigned char Actor_GetMobilityCrippled(ActorMovementView const* actor);
+}
+
+// src: PC_PDB_2019 0x140dc3cd0
+void ActorMovementView::Actor_ModifyMovementTypeBasedOnCurrentState(Movement::TypeData& arInOutMovementTypeData) const
+{
+    Actor_ModifyMovementTypeBasedOnAnimationState(this, arInOutMovementTypeData);
+
+    float fweightFactor = real_42c80000;
+    BGSEntryPoint_HandleEntryPoint(97, const_cast<ActorMovementView*>(this), &fweightFactor);
+    fweightFactor = fweightFactor * real_3c23d70a;
+
+    const float drawnWeaponWeight = ActorUtils_GetDrawnWeaponWeight(this);
+    const float havokMovementMultiplier = GamePlayFormulas_GetHavokMovementMult(drawnWeaponWeight);
+    float v6 = real_3f800000;
+    const float runSpeedFactor = (v6 - havokMovementMultiplier) * (v6 - fweightFactor) + havokMovementMultiplier;
+    Movement_MaxSpeeds_ModifyRunTranslationSpeeds(&arInOutMovementTypeData.DefaultData, runSpeedFactor);
+
+    const float scale = TESObjectREFR_GetScale(this);
+    Movement_MaxSpeeds_ModifyTranslationSpeeds(&arInOutMovementTypeData.DefaultData, scale);
+
+    ActorValue* actorValues = BSTSingletonImplicit_ActorValue_QInstance();
+    const float speedValue = GetActorValue(*actorValues->pSPEED_MULT);
+    const float speedValueFactor = fabsf(speedValue) * real_3c23d70a;
+    if (speedValueFactor != 0.0f)
+        v6 = speedValueFactor;
+    Movement_MaxSpeeds_ModifyTranslationSpeeds(&arInOutMovementTypeData.DefaultData, v6);
+
+    if (this == TESObjectREFR_pPlayerRefr || Actor_GetMobilityCrippled(this) != uiNumLegsToConsiderFullyCrippledSC_2 || pRace->Data.uiFlags2.IsSet(RaceFlag2_AllowRun))
+    {
+        if (!Actor_CanRun(this))
+        {
+            unsigned int* speed = reinterpret_cast<unsigned int*>(&arInOutMovementTypeData.DefaultData.Speeds[0][2]);
+            for (__int64 index = 7; index != 0; --index)
+            {
+                speed[0] = speed[-1];
+                speed += 4;
+            }
+        }
+    }
+    else
+    {
+        Movement_MaxSpeeds_ModifyTranslationSpeeds(&arInOutMovementTypeData.DefaultData, 0.0f);
+    }
+
+    actorValues = BSTSingletonImplicit_ActorValue_QInstance();
+    float rotationSpeedFactor = fRotSpeedCondScaleMinSC_uValue_str;
+    const float rotationSpeedValue = GetActorValue(*actorValues->pROTATION_SPEED_CONDITION) * real_3c23d70a;
+    if (rotationSpeedFactor <= rotationSpeedValue)
+        rotationSpeedFactor = rotationSpeedValue;
+    Movement_MaxSpeeds_ModifyRotationSpeeds(&arInOutMovementTypeData.DefaultData, rotationSpeedFactor);
+    arInOutMovementTypeData.fFlightAngleGain = rotationSpeedFactor * arInOutMovementTypeData.fFlightAngleGain;
+}
+}   // namespace ns_Actor_ModifyMovementTypeBasedOnCurrentState
+
+// @f4 0x140dc4520
+namespace ns_Actor_ModifyAnimationUpdateData {
+struct BSAnimationUpdateData {
+  float fDeltaTime;
+  const NiPoint3 *pOptionalEyePosition;
+  void *pUpdateFunctor;
+  unsigned short usMinUpdateBones;
+  bool bForceUpdate, bCanInterpolate, bVisible, bEnableFootIK;
+};
+class NiCamera {
+public:
+  char object[0xa0];
+  NiPoint3 worldTranslate;
+};
+class BSLightingShaderProperty {
+public:
+  char shaderData[0x60];
+  unsigned lastRenderPass;
+};
+class bhkNPCollisionObject {
+public:
+  bool IsBodyStatic() const;
+  bool IsBodyStaticOrKeyframed() const;
+};
+class bhkCharacterController {
+public:
+  bhkNPCollisionObject *GetSupportBody() const;
+};
+class AIProcess {
+public:
+  float QMaxAlpha() const;
+  BSLightingShaderProperty *GetLightingShaderProperty();
+  bhkCharacterController *GetCharController();
+};
+class PlayerCamera {
+public:
+  bool QCameraEquals(unsigned) const;
+};
+class ActorValueInfo;
+class ActorValue {
+public:
+  char actorValues[0x30];
+  ActorValueInfo *pANIMATION_MULT;
+};
+extern ActorValue &BSTSingletonImplicit_ActorValue_QInstance();
+class ActorValueOwner {
+public:
+  virtual ~ActorValueOwner();
+  virtual float GetActorValue(const ActorValueInfo &);
+};
+class TESRace {
+public:
+  char raceData[0x1a0];
+  unsigned flags;
+};
+class Actor;
+struct ProcessLists {
+  char processes[0x90];
+  Actor *detectedActor;
+};
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_57;
+extern unsigned S38_Actor;
+extern float fMaxFrameCounterDifferenceToConsiderVisibleS_uValue_str, fmaxFrameDifferenceINIS_Actor, BSShaderManager_St_fTimerValues_4;
+extern bool bUseAnimationBoneLOD_uValue_str;
+extern unsigned short iMinBonesToGenerateWhileSittingS_uValue_str, iMinBonesForForceMinimalBoneUpdateS_uValue_str;
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern NiCamera *Main_WorldRootCamera();
+class Actor {
+public:
+  struct Methods {
+    void *beforeGet3D[140];
+    NiAVObject *(*Get3D)(Actor *);
+    void *betweenQueries[150];
+    bool (*CanInterpolate)(Actor *);
+  } *methods;
+  char referenceData[0x50];
+  ActorValueOwner actorValues;
+  char movementData[0x130 - 0x60];
+  unsigned state, actionState;
+  char eventSinks[0x168 - 0x138];
+  void *postAnimationFunctor;
+  char actorData[0x300 - 0x170];
+  AIProcess *pCurrentProcess;
+  char processData[0x418 - 0x308];
+  TESRace *pRace;
+  char animationData[0x43c - 0x420];
+  unsigned uiFlags;
+  bool ShouldBeRagdolled() const;
+
+protected:
+  void ModifyAnimationUpdateData(BSAnimationUpdateData &);
+};
+template <class T> inline bool HasBit(T flags, unsigned bit) {
+  return ((flags >> bit) & 1) != 0;
+}
+// src: PC_PDB_2019 0x140dc4520
+void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData &arUpdateData) {
+  if (!(S38_Actor & 1)) {
+    S38_Actor |= 1;
+    fmaxFrameDifferenceINIS_Actor = fMaxFrameCounterDifferenceToConsiderVisibleS_uValue_str;
+  }
+  NiAVObject *root = methods->Get3D(this);
+  arUpdateData.bVisible =
+      root && (!pCurrentProcess || pCurrentProcess->QMaxAlpha() != 0.0f) &&
+      (HasBit(pRace->flags, 7) || !HasBit(root->m_uFlags, 39) ||
+       BSTSingletonSDMBase_pinstanceS_57->detectedActor == this);
+  if (!arUpdateData.bVisible) {
+    BSLightingShaderProperty *property =
+        pCurrentProcess ? pCurrentProcess->GetLightingShaderProperty() : 0;
+    arUpdateData.bVisible =
+        property ? BSShaderManager_St_fTimerValues_4 - property->lastRenderPass < fmaxFrameDifferenceINIS_Actor
+                 : false;
+  }
+  arUpdateData.pOptionalEyePosition =
+      Main_WorldRootCamera() ? &Main_WorldRootCamera()->worldTranslate : 0;
+  arUpdateData.pUpdateFunctor = &postAnimationFunctor;
+  arUpdateData.bForceUpdate =
+      arUpdateData.bForceUpdate || HasBit(uiFlags, 17) || HasBit(uiFlags, 29);
+  arUpdateData.usMinUpdateBones = 0;
+  if (!bUseAnimationBoneLOD_uValue_str || BSTSingletonSDMBase_pinstanceS_6->QCameraEquals(12) ||
+      ShouldBeRagdolled() || (state & 0x1e00000) == 0xc00000)
+    arUpdateData.usMinUpdateBones = 0xffff;
+  else if (actionState & 0xc0000)
+    arUpdateData.usMinUpdateBones = iMinBonesToGenerateWhileSittingS_uValue_str;
+  else if (HasBit(uiFlags, 23))
+    arUpdateData.usMinUpdateBones = iMinBonesForForceMinimalBoneUpdateS_uValue_str;
+  uiFlags &= ~(1u << 17);
+  arUpdateData.bCanInterpolate = methods->CanInterpolate(this);
+  bool onMovingBody = false;
+  if (pCurrentProcess) {
+    bhkCharacterController *controller = pCurrentProcess->GetCharController();
+    if (controller) {
+      bhkNPCollisionObject *support = controller->GetSupportBody();
+      if (support)
+        onMovingBody =
+            !support->IsBodyStatic() && support->IsBodyStaticOrKeyframed();
+    }
+  }
+  arUpdateData.bEnableFootIK =
+      !(actionState & 0xc0000) && !HasBit(actionState, 21) && !onMovingBody;
+  ActorValueInfo *info = BSTSingletonImplicit_ActorValue_QInstance().pANIMATION_MULT;
+  float value = actorValues.GetActorValue(*info);
+  float speed = (value < 0.0f ? -value : value) * 0.01f;
+  if (speed == 0.0f)
+    speed = 1.0f;
+  arUpdateData.fDeltaTime *= speed;
+}
+}   // namespace ns_Actor_ModifyAnimationUpdateData
+
+// @f4 0x140dc8150
+namespace ns_lambda_e91425d5_operator_call {
+extern float real_3f800000;
+
+class Calculator
+{
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010();
+    virtual void unknown018();
+    virtual void unknown020();
+    virtual void unknown028();
+    virtual void unknown030();
+    virtual float unknown038(int mode, void* context);
+    virtual void unknown040(void* context, float value);
+};
+
+struct Context
+{
+    uint8_t unknown000[0x58];
+    Calculator calculator;
+};
+
+struct Result
+{
+    float value;
+};
+
+struct Object
+{
+    Result* result;
+    Context* context;
+};
+
+int lambda_e91425d5_operator_call(Object* object, void* context)
+{
+    float value = object->context->calculator.unknown038(2, context);
+    object->result->value = value;
+    if (0.0f > value)
+    {
+        float remainder = real_3f800000 - value;
+        object->context->calculator.unknown040(context, remainder);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_e91425d5_operator_call
+
+// @f4 0x140dc94a0
+namespace ns_lambda_8485bb64_operator_call {
+// src: PC_PDB_2019 0x140dc94a0
+// A lambda in Game/AI/Actor.cpp: does the direction toward the requested speed, wrapped into the range of the
+// direction it is compared with, lie within the tolerance of that direction?
+
+extern float DEG_180_Actor;   // direction value whose range is [0, TWOPI_Actor] instead of [-pi, pi]
+extern float TWOPI_Actor;   // 2 pi
+extern float fSmallAngleS_Actor;   // tolerance
+
+// Wraps a value into [afMin, afMax].
+inline float WrapToRange(float afValue, float afMin, float afMax)
+{
+    if (afMax >= afMin)
+    {
+        if (afValue > afMax)
+            afValue = fmodf(afValue - afMin, afMax - afMin) + afMin;
+        else if (afValue < afMin)
+            afValue = fmodf(afValue - afMin, afMax - afMin) + afMax;
+    }
+    return afValue;
+}
+
+struct DirectionMatchesFunctor
+{
+    bool operator()(const float& arDirectionToRequestedSpeed, float afDirectionC) const;
+};
+
+bool DirectionMatchesFunctor::operator()(const float& arDirectionToRequestedSpeed, float afDirectionC) const
+{
+    float fDirection;
+    if (afDirectionC == DEG_180_Actor)
+        fDirection = WrapToRange(arDirectionToRequestedSpeed, 0.0f, TWOPI_Actor);
+    else
+        fDirection = WrapToRange(arDirectionToRequestedSpeed, -3.1415927f, 3.1415927f);
+    return fabsf(fDirection - afDirectionC) < fSmallAngleS_Actor;
+}
+}   // namespace ns_lambda_8485bb64_operator_call
+
+// @f4 0x140dccfe0
+namespace ns_CalcFallingDamage {
+extern unsigned char fShouldersUnderwaterThreshold_uValue_str[];
+extern unsigned char fJumpFallHeightMin_uValue_str[];
+extern unsigned char fJumpFallHeightExponent_uValue_str[];
+extern unsigned char fJumpFallHeightMult_uValue_str[];
+extern unsigned char fJumpFallHeightMinNPC_uValue_str[];
+extern unsigned char fJumpFallHeightExponentNPC_uValue_str[];
+extern unsigned char fJumpFallHeightMultNPC_uValue_str[];
+extern unsigned char TESObjectREFR_pPlayerRefr[];
+void BGSEntryPoint_HandleEntryPoint(int, __int64, __int64);
+float Actor_IsPointDeepUnderWater(float, __int64, __int64, int);
+float powf_2(float, float);
+
+float CalcFallingDamage(__int64 a0, float a1, float a2)
+{
+    float v1005;
+    float v1006;
+    __int64 v1007;
+    float v1008;
+    float v_lh1;
+    __int64 v1009;
+    __int64 v1010;
+    unsigned int v1011;
+    float v1012;
+    float v1020;
+    float v1027;
+    float v1028;
+    float v1029;
+    float v1030;
+    float v1031;
+    float v1032;
+    float v1033;
+    float v1034;
+    float v1042;
+    __int64 v1048;
+    __int64 v1049;
+    unsigned int v1050;
+    v1005 = (float)((float)0);
+    v1006 = (float)((float)(a1));
+    v1007 = (__int64)((__int64)(a0));
+    v1008 = (float)((float)(a2));
+    v_lh1 = (float)(v1005);
+    if (!(v1006 <= v1005)) {
+        v1009 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 184));
+        v1010 = (__int64)((__int64)(a0) + (__int64)208);
+        v1011 = (unsigned int)((unsigned int)0);
+        v1012 = (float)((float)(*(float*)fShouldersUnderwaterThreshold_uValue_str));
+        v1020 = (float)Actor_IsPointDeepUnderWater((float)(v1005), (__int64)(v1010), (__int64)(v1009), (int)((int)(v1011)));
+        if (!(v1020 >= v1012)) {
+            if (v1007 == (__int64)(*(__int64*)TESObjectREFR_pPlayerRefr)) {
+                v1027 = (float)((float)(*(float*)fJumpFallHeightMin_uValue_str));
+                v1028 = (float)((float)(*(float*)fJumpFallHeightMult_uValue_str));
+                v1029 = (float)((float)(*(float*)fJumpFallHeightExponent_uValue_str));
+            } else {
+                v1027 = (float)((float)(*(float*)fJumpFallHeightMinNPC_uValue_str));
+                v1028 = (float)((float)(*(float*)fJumpFallHeightMultNPC_uValue_str));
+                v1029 = (float)((float)(*(float*)fJumpFallHeightExponentNPC_uValue_str));
+            }
+            v1030 = (float)(v1027 * v1008);
+            if (!(v1006 <= v1030)) {
+                v1031 = (float)(v1006 - v1030);
+                v1032 = (float)(v1031 * v1028);
+                v1033 = (float)(v1029);
+                v1034 = (float)(v1032);
+                v1042 = (float)powf_2((float)(v1034), (float)(v1033));
+                v1048 = (__int64)((__int64)&v_lh1);
+                v1049 = (__int64)(v1007);
+                v1050 = (unsigned int)((int)58);
+                v_lh1 = (float)(v1042);
+                BGSEntryPoint_HandleEntryPoint((int)((int)(v1050)), (__int64)(v1049), (__int64)(v1048));
+            }
+        }
+    }
+    v1005 = (float)(v_lh1);
+    return (float)(v1005);
+}
+}   // namespace ns_CalcFallingDamage
+
+// @f4 0x140dcd290
+namespace ns_ValidateVendorFaction {
+class TESCondition
+{
+public:
+	bool IsTrue(TESObjectREFR* apActionRef, TESObjectREFR* apTargetRef) const;
+};
+
+class PackageLocation
+{
+public:
+	bool IsAtLocation(Actor* apActor, unsigned int auiRadius);
+};
+
+struct VENDOR_DATA
+{
+	unsigned short usStartHour;
+	unsigned short usEndHour;
+	unsigned int uiLocationRadius;
+	unsigned char pad08[8];
+	PackageLocation* pVendorLocation;
+};
+
+class TESFaction
+{
+public:
+	bool IsVendor() const { return (uiFlags >> 14) & 1; }
+
+	unsigned char pad00[0x58];
+	unsigned int uiFlags;
+	unsigned char pad5c[0xa8 - 0x5c];
+	VENDOR_DATA VendorData;
+	TESCondition* pVendorConditions;
+};
+
+// The current game hour (0-24).
+extern float AIProcess_fCurrentGameHour;
+
+namespace
+{
+	// src: PC_PDB_2019 0x140dcd290
+	bool ValidateVendorFaction(Actor& arActor, TESFaction* apFaction)
+	{
+		if (!apFaction || !apFaction->IsVendor())
+		{
+			return false;
+		}
+		const VENDOR_DATA* vendorData = &apFaction->VendorData;
+		if (!vendorData || AIProcess_fCurrentGameHour <= vendorData->usStartHour || AIProcess_fCurrentGameHour >= apFaction->VendorData.usEndHour)
+		{
+			return false;
+		}
+		if (apFaction->pVendorConditions && !apFaction->pVendorConditions->IsTrue(&arActor, &arActor))
+		{
+			return false;
+		}
+		PackageLocation* location = vendorData->pVendorLocation;
+		if (location)
+		{
+			return location->IsAtLocation(&arActor, apFaction->VendorData.uiLocationRadius);
+		}
+		return true;
+	}
+}
+}   // namespace ns_ValidateVendorFaction
+
+// @f4 0x140dd1830
+namespace ns_Find_Actor_29 {
+extern const float TWOPI_Actor;
+extern const float real_40490fdb;
+extern const float real_c0490fdb;
+extern const float real_40c90fdb;
+extern const float DEG_180_Actor;
+extern const float fSmallAngleS_Actor;
+
+extern "C" float fmodf(float value, float divisor);
+
+struct Entry
+{
+    float angle;
+    uint32_t unk04;
+};
+
+struct Array
+{
+    Entry* entries;
+    uint64_t unk08;
+    uint32_t count;
+};
+
+
+uint32_t Find_Actor_28(Array* array, const float* target, uint32_t first)
+{
+    uint32_t best = (uint32_t)-1;
+    uint32_t count = array->count;
+
+    if (first < count)
+    {
+        const float period = TWOPI_Actor;
+        const float pi = real_40490fdb;
+        const float negPi = real_c0490fdb;
+        const float twoPi = real_40c90fdb;
+        const float zero = 0.0f;
+        const float sentinel = DEG_180_Actor;
+        const float tolerance = fSmallAngleS_Actor;
+
+        for (uint32_t index = first; index < count; ++index)
+        {
+            if (best != (uint32_t)-1)
+                break;
+
+            float reference = *target;
+            float value = array->entries[index].angle;
+            float wrapped;
+
+            wrapped = value;
+
+            if (reference == sentinel)
+            {
+                if (period >= zero)
+                {
+                    if (value > period)
+                        wrapped = fmodf(value, period);
+                    else if (value >= zero)
+                        wrapped = value;
+                    else
+                        wrapped = fmodf(value, period) + period;
+                }
+            }
+            else
+            {
+                if (value > pi)
+                    wrapped = fmodf(value - negPi, twoPi) - pi;
+                else if (value >= negPi)
+                    wrapped = value;
+                else
+                    wrapped = fmodf(value - negPi, twoPi) + pi;
+            }
+
+            float difference = wrapped - reference;
+            float magnitude = fabs(difference);
+            if (tolerance > magnitude)
+                best = index;
+        }
+    }
+
+    return best;
+}
+}   // namespace ns_Find_Actor_29
+
+// @f4 0x140dda3f0
+namespace ns_ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor {
+// src: PC_PDB_2019 0x140dda3f0
+namespace {
+
+extern float fAIHorseSearchDistance_uValue_str;
+
+struct HandleRefObject {
+    void** vtable;
+    long refCount;
+};
+struct SubObject { void** vtable; };
+struct Actor {
+    unsigned char pad00[0x20];
+    HandleRefObject refObject;   // vtable +0x20, refCount +0x28
+    unsigned char pad30[0x20];
+    SubObject factions;          // +0x50
+    unsigned char pad58[0x3e4];
+    unsigned int flags43c;
+};
+struct NiPointerActor { Actor* ptr; };
+struct BGSDefaultObjectManager { unsigned char pad00[0x660]; void* horseForm; };
+struct Visitor { Actor* pActor; Actor* pHorse; bool bSteal; };
+struct ProcessLists {
+    unsigned char pad00[0x40];
+    unsigned int* handles;
+    unsigned char pad48[8];
+    unsigned int count;
+};
+
+extern "C" {
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(unsigned int* handle, NiPointerActor* out);
+BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+float TESObjectREFR_GetDistanceSqFromReference(const void* self, const void* other, bool a, bool b, bool c);
+bool TESObjectREFR_IsAnOwner(const void* self, const void* other, bool a, bool b);
+bool Actor_IsBeingRidden(const void* self);
+}
+
+inline bool IsInFaction(SubObject* self, void* form, bool check)
+{
+    return ((bool (__fastcall *)(SubObject*, void*, bool))self->vtable[1])(self, form, check);
+}
+
+} // namespace
+
+// src: PC_PDB_2019 0x140dda3f0
+void ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor(ProcessLists* self, Visitor* visitor)
+{
+    bool bResult = true;
+    unsigned int index = 0;
+    if (index >= self->count)
+        return;
+    do
+    {
+        if (!bResult)
+            break;
+        bResult = true;
+        unsigned int raw = self->handles[index];
+        unsigned int handle = raw;
+        NiPointerActor candidate;
+        candidate.ptr = nullptr;
+        BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &candidate);
+        Actor* pCandidate = candidate.ptr;
+        if (pCandidate)
+        {
+            Actor* pActor = pCandidate;
+            BGSDefaultObjectManager* manager = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+            if (IsInFaction(&pActor->factions, manager->horseForm, false))
+            {
+                if (!Actor_IsBeingRidden(pActor))
+                {
+                    float fLimit = fAIHorseSearchDistance_uValue_str;
+                    float fDistanceSq = TESObjectREFR_GetDistanceSqFromReference(pActor, visitor->pActor, false, false, bResult);
+                    if (fDistanceSq <= fLimit * fLimit)
+                    {
+                        if (!((unsigned char)(pActor->flags43c >> 3) & (unsigned char)bResult))
+                        {
+                            if (visitor->bSteal || TESObjectREFR_IsAnOwner(pActor, visitor->pActor, bResult, bResult))
+                            {
+                                visitor->pHorse = pCandidate;
+                                bResult = false;
+                            }
+                        }
+                    }
+                }
+            }
+            HandleRefObject* ref = &pActor->refObject;
+            long remaining = _InterlockedExchangeAdd(&ref->refCount, -1) - 1;
+            if ((remaining & 0x3ff) == 0)
+                ((void (__fastcall *)(HandleRefObject*))ref->vtable[1])(ref);
+        }
+        ++index;
+    } while (index < self->count);
+}
+}   // namespace ns_ProcessLists_ForHighProcessArray_FindHorsetoRideFunctor
+
+// @f4 0x140de60a0
+namespace ns_FindHorsetoRideFunctor_operator_call {
+struct Actor;
+struct BGSKeyword;
+
+// A reference-counted handle object; the virtual slot after the destructor frees the owner.
+class BSHandleRefObject
+{
+public:
+	virtual ~BSHandleRefObject();
+	virtual void DeleteThis();
+
+	volatile long	m_uiRefCount;	// 0x08
+	long			unk0C;
+};
+
+// The keyword interface a form exposes; HasKeyword is its second virtual slot.
+struct IKeywordFormBase
+{
+	virtual ~IKeywordFormBase();
+	virtual bool HasKeyword(const BGSKeyword *keyword, void *unk);
+};
+
+struct Actor
+{
+	char				unk00[0x20];		// 0x000
+	BSHandleRefObject	handleRefObject;	// 0x020
+	char				unk30[0x20];		// 0x030
+	IKeywordFormBase	keywordForm;		// 0x050
+	char				unk58[0x3E4];		// 0x058
+	uint32_t			uiFlags;			// 0x43C
+};
+
+// The collection of default objects (keyword 200 is the horse keyword).
+struct BGSDefaultObjectManager
+{
+	char			unk00[0x20];		// 0x000
+	BGSKeyword *	pObjectArray[256];	// 0x020
+};
+
+struct BSUntypedPointerHandle_21_5
+{
+	uint32_t	value;
+};
+
+struct BSPointerHandle
+{
+	BSUntypedPointerHandle_21_5	handle;
+};
+
+struct ActorSmartPointer
+{
+	Actor *	m_pObject;
+};
+
+struct FindHorsetoRideFunctor
+{
+	Actor *	pActor;		// 0x00
+	Actor *	pHorse;		// 0x08
+	bool	bSteal;		// 0x10
+
+	// src: PC_PDB_2019 0x140de60a0
+	bool operator()(BSPointerHandle *ahActor);
+};
+
+extern float fAIHorseSearchDistance_uValue_str;
+
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(BSPointerHandle *ahActor, ActorSmartPointer *out);
+BGSDefaultObjectManager *BSTSingletonImplicit_BGSDefaultObjectManager_QInstance(void);
+float TESObjectREFR_GetDistanceSqFromReference(Actor *reference, Actor *other, bool arg2, bool arg3, bool arg4);
+bool TESObjectREFR_IsAnOwner(Actor *reference, Actor *other, bool arg2, bool arg3);
+bool Actor_IsBeingRidden(Actor *actor);
+
+bool FindHorsetoRideFunctor::operator()(BSPointerHandle *ahActor)
+{
+	bool	result = true;
+	ActorSmartPointer spactor;
+
+	spactor.m_pObject = nullptr;
+	BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(ahActor, &spactor);
+
+	Actor *m_pObject = spactor.m_pObject;
+	if (m_pObject != nullptr)
+	{
+		BGSDefaultObjectManager *v5 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+		if (m_pObject->keywordForm.HasKeyword(v5->pObjectArray[200], nullptr)
+			&& !Actor_IsBeingRidden(m_pObject))
+		{
+			float f = fAIHorseSearchDistance_uValue_str;
+			if (TESObjectREFR_GetDistanceSqFromReference(m_pObject, this->pActor, false, false, true) <= (float)(f * f)
+				&& (((unsigned char)(m_pObject->uiFlags >> 3)) & 1) == 0
+				&& (this->bSteal || TESObjectREFR_IsAnOwner(m_pObject, this->pActor, true, true)))
+			{
+				this->pHorse = m_pObject;
+				result = false;
+			}
+		}
+
+		BSHandleRefObject *pHandleRef = &m_pObject->handleRefObject;
+		if ((_InterlockedDecrement(&pHandleRef->m_uiRefCount) & 0x3FF) == 0)
+			pHandleRef->DeleteThis();
+	}
+
+	return result;
+}
+}   // namespace ns_FindHorsetoRideFunctor_operator_call
+
+// @f4 0x140de6400
+namespace ns_GetClothingValueVisitor_operator_call {
+struct ExtraDataList;
+
+struct BGSInventoryItem
+{
+    TESForm* pObject;
+    void* pInstanceData;
+};
+
+struct GetClothingValueVisitor
+{
+    float fBaseValue;
+    float fScale;
+    float fAddition;
+};
+
+extern float real_3f800000;
+float ExtraDataList_GetHealthPerc(ExtraDataList*);
+void* BGSInventoryItem_GetInstanceData(void*, int);
+int32_t TESValueForm_GetFormValue(void*, const void*);
+float GamePlayFormulas_CalculateItemValue(float, float);
+
+int GetClothingValueVisitor_operator_call(GetClothingValueVisitor* self, const BGSInventoryItem* arItem)
+{
+    if (arItem->pObject && arItem->pObject->cFormType == 0x1d)
+    {
+        void* pInstanceData = arItem->pInstanceData;
+        ExtraDataList* pExtraData = *(ExtraDataList**)((uint8_t*)pInstanceData + 0x18);
+        float healthPerc = ExtraDataList_GetHealthPerc(pExtraData);
+        float maxHealthPerc = real_3f800000;
+        if (healthPerc <= maxHealthPerc)
+            healthPerc = maxHealthPerc;
+
+        TESForm* form = arItem->pObject;
+        void* instanceData = BGSInventoryItem_GetInstanceData((void*)arItem, 0);
+        int32_t formValue = TESValueForm_GetFormValue(form, instanceData);
+        float itemValue = GamePlayFormulas_CalculateItemValue((float)formValue, healthPerc);
+
+        float scaledValue = itemValue * 10.0f;
+        int32_t value = (int32_t)scaledValue;
+        float fraction = scaledValue - (float)value;
+        value += fraction >= 0.5f ? 1 : 0;
+
+        self->fBaseValue = (float)value * 0.1f * self->fScale + self->fAddition + self->fBaseValue;
+    }
+    return 1;
+}
+}   // namespace ns_GetClothingValueVisitor_operator_call
+
+// @f4 0x140dec130
+namespace ns_Movement_MaxSpeeds_ModifyRunTranslationSpeeds {
+struct ScaledRange {
+    float unk00;
+    float unk04;
+    float unk08;
+    float unk0c;
+    float unk10;
+    float unk14;
+    float unk18;
+    float unk1c;
+    float unk20;
+    float unk24;
+    float unk28;
+    float unk2c;
+    float unk30;
+    float unk34;
+    float unk38;
+};
+
+void Movement_MaxSpeeds_ModifyRunTranslationSpeeds(ScaledRange* range, float scale)
+{
+    if (scale < 0.0f)
+        return;
+
+    float value = scale * range->unk08;
+    if (value > range->unk04)
+        range->unk08 = value;
+    else
+        range->unk08 = range->unk04;
+
+    value = scale * range->unk18;
+    if (value > range->unk14)
+        range->unk18 = value;
+    else
+        range->unk18 = range->unk14;
+
+    value = scale * range->unk28;
+    if (value > range->unk24)
+        range->unk28 = value;
+    else
+        range->unk28 = range->unk24;
+
+    value = scale * range->unk38;
+    if (value > range->unk34)
+        range->unk38 = value;
+    else
+        range->unk38 = range->unk34;
+}
+}   // namespace ns_Movement_MaxSpeeds_ModifyRunTranslationSpeeds

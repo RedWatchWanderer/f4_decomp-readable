@@ -1,0 +1,626 @@
+// Functions of gamebryo/corelibs/nimain/NiTriStrips in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include "MemoryManager.h"
+#include <new>
+#include <intrin.h>
+
+// @f4 0x141bd7420
+namespace ns_NiTriStrips_CreateClone {
+class MemoryManager
+{
+public:
+    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
+
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+struct ScopedContext
+{
+    explicit ScopedContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    ~ScopedContext() throw() { etMemContextS_2 = saved; }
+    uint32_t saved;
+};
+
+class NiTriShape_Base_NiTriBasedGeom_ctor_void
+{
+public:
+    NiTriShape_Base_NiTriBasedGeom_ctor_void() throw();
+    virtual void Slot0() throw();
+    char pad08[0x150 - 8];
+};
+
+class NiTriStrips;
+void NiTriBasedGeom_CopyMembers(NiTriStrips* self, NiTriStrips* clone, void* process) throw();
+
+class NiTriStrips : public NiTriShape_Base_NiTriBasedGeom_ctor_void
+{
+public:
+    NiTriStrips() throw() {}
+    virtual void Slot1() throw();
+    virtual void Slot2() throw();
+    virtual void Slot3() throw();
+    virtual void Slot4() throw();
+    virtual void Slot5() throw();
+    virtual void Slot6() throw();
+    virtual void Slot7() throw();
+    virtual void Slot8() throw();
+    virtual void Slot9() throw();
+    virtual void Slot10() throw();
+    virtual void Slot11() throw();
+    virtual void Slot12() throw();
+    virtual void Slot13() throw();
+    virtual void Slot14() throw();
+    virtual void Slot15() throw();
+    virtual void Slot16() throw();
+    virtual void Slot17() throw();
+    virtual void Slot18() throw();
+    virtual void Slot19() throw();
+    virtual void Slot20() throw();
+    virtual void Slot21() throw();
+    virtual void Slot22() throw();
+    virtual void Slot23() throw();
+    virtual void Slot24() throw();
+    virtual void Slot25() throw();
+
+    NiTriStrips* CreateClone(void* process);
+
+    static void* operator new(size_t size) throw()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Instance_cbuffer.Allocate(size, 0x10, true);
+    }
+};
+
+NiTriStrips* NiTriStrips::CreateClone(void* process)
+{
+    ScopedContext scope(0x3b);
+    NiTriStrips* clone = new NiTriStrips();
+    NiTriBasedGeom_CopyMembers(this, clone, process);
+    return clone;
+}
+}   // namespace ns_NiTriStrips_CreateClone
+
+// @f4 0x141bd7500
+namespace ns_NiTriStrips_LoadBinary {
+// src: PC_PDB_2019 0x141bd7500
+class NiStream;
+
+class NiTriStrips
+{
+public:
+    virtual bool RegisterStreamables(NiStream& kStream);
+};
+
+extern bool NiTriBasedGeom_LoadBinary(NiTriStrips* geometry, NiStream& kStream);
+
+// src: PC_PDB_2019 0x141bd7500
+bool NiTriStrips::RegisterStreamables(NiStream& kStream)
+{
+    return NiTriBasedGeom_LoadBinary(this, kStream);
+}
+}   // namespace ns_NiTriStrips_LoadBinary
+
+// @f4 0x141bd7510
+namespace ns_NiTriStrips_LinkObject {
+void NiTriBasedGeom_LinkObject();
+
+void NiTriStrips_LinkObject(void)
+{
+    NiTriBasedGeom_LinkObject();
+    return;
+}
+}   // namespace ns_NiTriStrips_LinkObject
+
+// @f4 0x141bd7520
+namespace ns_NiTriStrips_RegisterStreamables {
+void NiTriBasedGeom_RegisterStreamables();
+
+void NiTriStrips_RegisterStreamables(void)
+{
+    NiTriBasedGeom_RegisterStreamables();
+    return;
+}
+}   // namespace ns_NiTriStrips_RegisterStreamables
+
+// @f4 0x141bd7530
+namespace ns_NiTriStrips_SaveBinary {
+void NiTriBasedGeom_SaveBinary();
+
+void NiTriStrips_SaveBinary(void)
+{
+    NiTriBasedGeom_SaveBinary();
+    return;
+}
+}   // namespace ns_NiTriStrips_SaveBinary
+
+// @f4 0x141bd7540
+namespace ns_NiTriStrips_IsEqual {
+void NiTriBasedGeom_IsEqual();
+
+void NiTriStrips_IsEqual(void)
+{
+    NiTriBasedGeom_IsEqual();
+    return;
+}
+}   // namespace ns_NiTriStrips_IsEqual
+
+// @f4 0x141bd7550
+namespace ns_NiTriStrips_CreateObject {
+// The per-thread allocation context id.  src: reasoned name
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+// The engine's heap.  src: reasoned name
+struct MemoryManager {
+    char unknown000[1];
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
+
+// The object's base part; its constructor is the shared one.  src: reasoned name
+struct ObjectBase {
+    void** vtable;
+    char unknown008[0x148];
+};
+
+void NiTriBasedGeom_ctor_void(ObjectBase* base) throw();
+
+// src: RTTI NiTriStrips
+extern void* NiTriStrips_vftable[];
+
+// src: RTTI NiTriStrips
+struct NiTriStrips : ObjectBase {
+    NiTriStrips()
+    {
+        NiTriBasedGeom_ctor_void(this);
+        vtable = NiTriStrips_vftable;
+    }
+};
+
+// Sets the thread's allocation context for a scope.  src: reasoned name
+struct ContextScope {
+    uint32_t saved;
+    explicit ContextScope(uint32_t id) : saved(etMemContextS_2) { etMemContextS_2 = id; }
+    ~ContextScope() { etMemContextS_2 = saved; }
+};
+
+// Creates a NiTriStrips (16-byte aligned) with the thread context set to 0x3b.
+NiTriStrips* NiTriStrips_CreateObject()
+{
+    ContextScope scope(0x3b);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiTriStrips), 0x10, true);
+    if (memory)
+        return new (memory) NiTriStrips();
+    return nullptr;
+}
+}   // namespace ns_NiTriStrips_CreateObject
+
+// @f4 0x141bd7600
+namespace ns_NiTriStrips_ctor_NiTriStrips {
+struct Ptr {
+    void* p;
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern char NiTriStrips_vftable[];
+
+void MemoryManager_UpdateInitState(void*, void*) throw();
+void* Allocate(void*, int, int, int);
+void* NiTriStripsData_ctor_NiTriStripsData(void*, uint16_t, Ptr, Ptr, Ptr, Ptr, uint32_t, uint16_t, uint16_t, void*, void*);
+void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
+
+void* NiTriStrips_ctor_NiTriStrips(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkNormal, Ptr pkColor, Ptr pkTexture, uint32_t eNBTMethod, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* data = MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
+    NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data ? NiTriStripsData_ctor_NiTriStripsData(data, usVertices, pkVertex, pkNormal, pkColor, pkTexture, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists) : data);
+    ((void**)self)[0] = NiTriStrips_vftable;
+    return self;
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStrips
+
+// @f4 0x141bd7700
+namespace ns_NiTriStrips_ctor_NiTriStrips_2 {
+struct Ptr {
+    void* p;
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern char NiTriStrips_vftable[];
+
+void MemoryManager_UpdateInitState(void*, void*) throw();
+void* NiTriStripsData_ctor_NiTriStripsData_2(void*, uint16_t, Ptr, Ptr, Ptr, uint16_t, uint16_t, void*, void*);
+void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
+
+void* NiTriStrips_ctor_NiTriStrips_2(void* self, uint16_t usVertices, Ptr pkVertex, Ptr pkColor, Ptr pkTexture, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* data = MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
+    if (data)
+    {
+        data = NiTriStripsData_ctor_NiTriStripsData_2(data, usVertices, pkVertex, pkColor, pkTexture, usTriangles, usStrips, pusStripLengths, pusStripLists);
+    }
+    NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data);
+    ((void**)self)[0] = NiTriStrips_vftable;
+    return self;
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStrips_2
+
+// @f4 0x141bd77e0
+namespace ns_NiTriStrips_ctor_NiTriStrips_3 {
+struct ConstructedObject;
+
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern const char NiTriStrips_vftable;  // vtable of NiTriStrips (src: RTTI)
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // src: symbol map (MemoryManager::Allocate)
+
+struct StripData;
+
+struct Handle {
+    uint64_t value;
+};
+StripData* NiTriStripsData_ctor_NiTriStripsData_3(StripData* data, uint16_t count, Handle arg2, Handle arg3,
+                                   uint64_t arg4, uint32_t arg5, uint16_t arg6, uint16_t arg7,
+                                   uint64_t arg8, uint64_t arg9);
+
+struct ConstructedObject_141bd77e0 {
+    const void* vtable;
+};
+void NiTriBasedGeom_ctor_NiTriBasedGeomData(ConstructedObject*);
+
+ConstructedObject_141bd77e0* NiTriStrips_ctor_NiTriStrips_3(ConstructedObject_141bd77e0* self, uint16_t count, Handle arg2, Handle arg3,
+                                      uint64_t arg4, uint32_t arg5, uint16_t arg6, uint16_t arg7,
+                                      uint64_t arg8, uint64_t arg9)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    StripData* data = (StripData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);
+    if (data)
+        data = NiTriStripsData_ctor_NiTriStripsData_3(data, count, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9);
+    ((void (*)(ConstructedObject_141bd77e0*, StripData*))NiTriBasedGeom_ctor_NiTriBasedGeomData)(self, data);
+    self->vtable = (decltype(self->vtable))&NiTriStrips_vftable;
+    return self;
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStrips_3
+
+// @f4 0x141bd78c0
+namespace ns_NiTriStrips_ctor_NiTriStrips_4 {
+struct NiGeometryData_TptrAllocation_NiPoint3 { // src: reasoned
+    void* ptr;
+};
+
+struct NiGeometryData_TptrAllocation_NiPoint2 { // src: reasoned
+    void* ptr;
+};
+
+extern const unsigned char NiTriStrips_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+void* MemoryManager_UpdateInitState(void* cbuffer, void* pInitFence); // MemoryManager::UpdateInitState // src: PDB 1.10.155
+void* MemoryManager_Allocate(void* cbuffer, unsigned int size, unsigned __int64 alignment, int unknown); // MemoryManager::Allocate // src: PDB 1.10.155
+void* NiTriStripsData_ctor_NiTriStripsData_4( // NiTriStripsData::NiTriStripsData // src: PDB 1.10.155
+    void* pData,
+    unsigned short usVertices,
+    NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
+    NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
+    unsigned short usTriangles,
+    unsigned short usStrips,
+    unsigned short* pusStripLengths,
+    unsigned short* pusStripLists);
+void* NiTriBasedGeom_ctor_NiTriBasedGeomData(void* pThis, void* pData); // NiTriBasedGeom::NiTriBasedGeom // src: PDB 1.10.155
+
+// NiTriBasedGeom // src: PDB 1.10.155
+struct NiTriBasedGeom {
+    void** __vftable; // 0x00
+};
+
+// NiTriStrips // src: PDB 1.10.155
+struct NiTriStrips : NiTriBasedGeom {
+    NiTriStrips* NiTriStrips_ctor_NiTriStrips_4(
+        unsigned short usVertices,
+        NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
+        NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
+        unsigned short usTriangles,
+        unsigned short usStrips,
+        unsigned short* pusStripLengths,
+        unsigned short* pusStripLists);
+};
+
+// NiTriStrips constructor // src: PDB 1.10.155
+NiTriStrips* NiTriStrips::NiTriStrips_ctor_NiTriStrips_4(
+    unsigned short usVertices,
+    NiGeometryData_TptrAllocation_NiPoint3 pkVertex,
+    NiGeometryData_TptrAllocation_NiPoint2 pkTexture,
+    unsigned short usTriangles,
+    unsigned short usStrips,
+    unsigned short* pusStripLengths,
+    unsigned short* pusStripLists)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, (void*)&MemoryManager_Instance_uiinitFence);
+    }
+    void* pData = MemoryManager_Allocate((void*)&MemoryManager_Instance_cbuffer, 0xa0, 0, 0);
+    if (pData != nullptr) {
+        pData = NiTriStripsData_ctor_NiTriStripsData_4(
+            pData,
+            usVertices,
+            pkVertex,
+            pkTexture,
+            usTriangles,
+            usStrips,
+            pusStripLengths,
+            pusStripLists);
+    }
+    NiTriBasedGeom_ctor_NiTriBasedGeomData(this, pData);
+    this->__vftable = (void**)&NiTriStrips_vftable;
+    return this;
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStrips_4
+
+// @f4 0x141bd7980
+namespace ns_NiTriStrips_ctor_NiTriStrips_5 {
+extern char MemoryManager_Instance_cbuffer;      // the memory manager
+extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+
+struct Handle { void* p; };
+
+class NiTriStripsData_ctor_NiTriStripsData_5_
+{
+public:
+    NiTriStripsData_ctor_NiTriStripsData_5_(uint16_t verts, Handle a, Handle b, void* c, uint32_t e,
+                                  uint16_t f, uint16_t g, void* h, void* i) throw();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    }
+    static void operator delete(void* memory);
+
+    char pad[0xa0];
+};
+
+class NiTriBasedGeom_ctor_NiTriBasedGeomData_
+{
+public:
+    NiTriBasedGeom_ctor_NiTriBasedGeomData_(NiTriStripsData_ctor_NiTriStripsData_5_* data) throw();
+    virtual ~NiTriBasedGeom_ctor_NiTriBasedGeomData_();
+};
+
+// src: RTTI (class name)
+class NiTriStrips : public NiTriBasedGeom_ctor_NiTriBasedGeomData_
+{
+public:
+    NiTriStrips(uint16_t verts, Handle a, Handle b, void* c, uint32_t e,
+                uint16_t f, uint16_t g, void* h, void* i);
+    virtual ~NiTriStrips();
+};
+
+NiTriStrips::NiTriStrips(uint16_t verts, Handle a, Handle b, void* c, uint32_t e,
+                         uint16_t f, uint16_t g, void* h, void* i)
+    : NiTriBasedGeom_ctor_NiTriBasedGeomData_(new NiTriStripsData_ctor_NiTriStripsData_5_(verts, a, b, c, e, f, g, h, i))
+{
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStrips_5
+
+// @f4 0x141bd7b20
+namespace ns_NiTriStrips_ctor_NiTriStrips_7 {
+extern const unsigned char NiTriStrips_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+
+// MemoryManager::UpdateInitState(&buffer, &initFence)
+void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* initFence);
+// MemoryManager::Allocate(&buffer, size, alignment, zeroFill)
+void* MemoryManager_Allocate(unsigned char* buffer, unsigned size, unsigned alignment, unsigned zeroFill);
+
+// src: PDB 1.10.155
+struct NiPoint3;
+
+// src: PDB 1.10.155
+struct NiGeometryData
+{
+    template <class T>
+    struct TPtrAllocation
+    {
+        T* Ptr;
+    };
+};
+
+// NiTriStripsData::NiTriStripsData
+void* NiTriStripsData_ctor_NiTriStripsData_6(void* data, unsigned short usVertices,
+                    NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+                    NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, int eNBTMethod,
+                    unsigned short usTriangles, unsigned short usStrips,
+                    unsigned short* pusStripLengths, unsigned short* pusStripLists);
+// NiTriBasedGeom::NiTriBasedGeom
+void NiTriBasedGeom_ctor_NiTriBasedGeomData(void* geom, void* data);
+
+// src: PDB 1.10.155
+class NiTriStrips
+{
+public:
+    // src: PDB 1.10.155
+    NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+                NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, int eNBTMethod,
+                unsigned short usTriangles, unsigned short usStrips,
+                unsigned short* pusStripLengths, unsigned short* pusStripLists);
+
+    const void* vftable; // 0x00
+};
+
+NiTriStrips::NiTriStrips(unsigned short usVertices, NiGeometryData::TPtrAllocation<NiPoint3> pkVertex,
+                         NiGeometryData::TPtrAllocation<NiPoint3> pkNormal, int eNBTMethod,
+                         unsigned short usTriangles, unsigned short usStrips,
+                         unsigned short* pusStripLengths, unsigned short* pusStripLists)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    void* data = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xA0, 0, 0);
+    if (data != nullptr)
+        data = NiTriStripsData_ctor_NiTriStripsData_6(data, usVertices, pkVertex, pkNormal, eNBTMethod, usTriangles, usStrips,
+                             pusStripLengths, pusStripLists);
+
+    NiTriBasedGeom_ctor_NiTriBasedGeomData(this, data);
+    vftable = NiTriStrips_vftable;
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStrips_7
+
+// @f4 0x141bd7bf0
+namespace ns_NiTriStrips_ctor_NiTriStrips_8 {
+struct Ptr {
+    void* p;
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern char NiTriStrips_vftable[];
+
+void MemoryManager_UpdateInitState(void*, void*) throw();
+void* NiTriStripsData_ctor_NiTriStripsData_7(void*, uint16_t, Ptr, uint16_t, uint16_t, void*, void*);
+void NiTriBasedGeom_ctor_NiTriBasedGeomData(void*, void*) throw();
+
+void* NiTriStrips_ctor_NiTriStrips_5(void* self, uint16_t usVertices, Ptr pkVertex, uint16_t usTriangles, uint16_t usStrips, void* pusStripLengths, void* pusStripLists)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* data = MemoryManager_Instance_cbuffer.Allocate(0xa0, 0, false);
+    if (data)
+    {
+        data = NiTriStripsData_ctor_NiTriStripsData_7(data, usVertices, pkVertex, usTriangles, usStrips, pusStripLengths, pusStripLists);
+    }
+    NiTriBasedGeom_ctor_NiTriBasedGeomData(self, data);
+    ((void**)self)[0] = NiTriStrips_vftable;
+    return self;
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStrips_8
+
+// @f4 0x141bd7cb0
+namespace ns_NiTriStrips_ctor_NiTriStripsData {
+// The object under construction: its vtable pointer comes first.
+struct ConstructedObject
+{
+    const void* vtable;  // 0x00
+};
+
+// Base constructor of the object.
+void NiTriBasedGeom_ctor_NiTriBasedGeomData(ConstructedObject* object);
+
+extern const char NiTriStrips_vftable;
+
+// Constructor: builds the base part, then installs this class's vtable.
+ConstructedObject* NiTriStrips_ctor_NiTriStripsData(ConstructedObject* object)
+{
+    NiTriBasedGeom_ctor_NiTriBasedGeomData(object);
+    object->vtable = &NiTriStrips_vftable;
+    return object;
+}
+}   // namespace ns_NiTriStrips_ctor_NiTriStripsData
+
+// @f4 0x141bd7ce0
+namespace ns_NiTriStrips_ctor_void {
+struct DispatchObject { const void* dispatch; };
+extern const char NiTriStrips_vftable[];
+void NiTriBasedGeom_ctor_void(DispatchObject* self);
+
+DispatchObject* NiTriStrips_ctor_void(DispatchObject* self)
+{
+    NiTriBasedGeom_ctor_void(self);
+    self->dispatch = NiTriStrips_vftable;
+    return self;
+}
+}   // namespace ns_NiTriStrips_ctor_void
+
+// @f4 0x141bd7d30
+namespace ns_NiTriStrips_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, unsigned char);
+void MemoryManager_UpdateInitState(void*, void*);
+void NiTriBasedGeom_dtor(void*, int);
+
+void* NiTriStrips_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    NiTriBasedGeom_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+    }
+    return apArg1;
+}
+}   // namespace ns_NiTriStrips_scalar_deleting_dtor
+
+// @f4 0x141bd7d90
+namespace ns_NiTriStrips_GetRTTI {
+struct NiRTTI;
+extern const NiRTTI NiTriStrips_ms_RTTI;
+
+class NiTriStrips {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* NiTriStrips::GetRTTI() const
+{
+    return &NiTriStrips_ms_RTTI;
+}
+}   // namespace ns_NiTriStrips_GetRTTI
+
+// @f4 0x141bd7da0
+namespace ns_NiTriStrips_IsTriStrips {
+class NiTriStrips;
+
+NiTriStrips* NiTriStrips_IsTriStrips(NiTriStrips* self)
+{
+    return self;
+}
+}   // namespace ns_NiTriStrips_IsTriStrips
+
+// @f4 0x142af01b0
+namespace ns_init_NiTriStrips_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration NiTriStrips_ms_RTTI;
+extern TypeInfo NiTriBasedGeom_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the NiTriStrips type by name.  src: STRING "NiTriStrips"
+void init_NiTriStrips_ms_RTTI()
+{
+    NiRTTI_ctor(&NiTriStrips_ms_RTTI, "NiTriStrips", &NiTriBasedGeom_ms_RTTI);
+}
+}   // namespace ns_init_NiTriStrips_ms_RTTI

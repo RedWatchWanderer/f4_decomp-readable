@@ -1,0 +1,1416 @@
+// Functions of Havok/animation/animation/classes/reflections/hkaAnimationContainerReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <cstdint>
+#include <stdint.h>
+
+// @f4 0x1418b9090
+namespace ns_hkArray_hkRefPtr_hkaAnimation_hkContainerHeapAllocator_dtor {
+class hkMemoryAllocator {
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    virtual void v1();
+    virtual void v2();
+    virtual void deleteThisReferencedObject() const;   // 18
+    void removeReference() const {
+        if (m_memSizeAndFlags != 0) {
+            long lOld, lNew;
+            do {
+                lOld = m_refCountWord;
+                lNew = (((lOld - 1) ^ lOld) & 0xffff) ^ lOld;
+            } while (_InterlockedCompareExchange(&m_refCountWord, lNew, lOld) != lOld);
+            if (static_cast<uint16_t>(lNew) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+    union {
+        mutable volatile long m_refCountWord;
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+    };
+};
+
+template <class T>
+class hkRefPtr {
+public:
+    ~hkRefPtr() {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+    T* m_pntr;
+};
+
+template <typename T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3fffffff, DONT_DEALLOCATE_FLAG = 0x80000000 };
+    static __forceinline void destruct(T* p, int n) {
+        for (int64_t i = n - 1; i >= 0; --i)
+            p[i].~T();
+    }
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };
+template <typename T, typename Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    ~hkArray();
+    void releaseMemory() {
+        if ((this->m_capacityAndFlags & hkArrayBase<T>::DONT_DEALLOCATE_FLAG) == 0)
+            Allocator::get().bufFree(this->m_data, (this->m_capacityAndFlags & hkArrayBase<T>::CAPACITY_MASK) * sizeof(T));
+        this->m_data = 0;
+        this->m_capacityAndFlags = hkArrayBase<T>::DONT_DEALLOCATE_FLAG;
+    }
+};
+class hkaAnimation : public hkReferencedObject {};
+
+// src: PC_PDB_2019 0x1418b9090
+template <>
+hkArray<hkRefPtr<hkaAnimation>, hkContainerHeapAllocator>::~hkArray() {
+    destruct(m_data, m_size);
+    m_size = 0;
+    releaseMemory();
+}
+}   // namespace ns_hkArray_hkRefPtr_hkaAnimation_hkContainerHeapAllocator_dtor
+
+// @f4 0x1418b9160
+namespace ns_hkArray_hkRefPtr_hkaAnimationBinding_hkContainerHeapAllocator_dtor {
+// Havok array of reference-counted pointers: releases every element, newest first, then frees the
+// buffer unless the array does not own it.
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void deleteThisReferencedObject() const;
+
+    void removeReference() const
+    {
+        if ((m_memSizeAndRefCount >> 16) & 0xffff)
+        {
+            long expected;
+            long desired;
+            do
+            {
+                expected = m_memSizeAndRefCount;
+                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
+            if ((desired & 0xffff) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    mutable long m_memSizeAndRefCount;
+};
+
+template <class T>
+class hkRefPtr
+{
+public:
+    ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+// A reference to any referenced object (it also keeps its class, not used here).
+class hkRefVariant : public hkRefPtr<hkReferencedObject>
+{
+};
+
+namespace hkArrayUtil
+{
+// Destroys n elements, last first.
+template <class T>
+__forceinline void destruct(T* ptr, int numElements)
+{
+    for (int i = numElements - 1; i >= 0; --i)
+        ptr[i].~T();
+}
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray();
+
+    __forceinline void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    void clearAndDeallocate();
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T, class Allocator>
+__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
+{
+    clear();
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+    m_data = 0;
+    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+}
+
+class hkaAnimationBinding : public hkReferencedObject
+{
+};
+
+// src: PC_PDB_2019 0x1418b9160
+template <>
+hkArray<hkRefPtr<hkaAnimationBinding>, hkContainerHeapAllocator>::~hkArray()
+{
+    clearAndDeallocate();
+}
+}   // namespace ns_hkArray_hkRefPtr_hkaAnimationBinding_hkContainerHeapAllocator_dtor
+
+// @f4 0x1418b9230
+namespace ns_hkArray_hkRefPtr_hkaBoneAttachment_hkContainerHeapAllocator_dtor {
+// Havok array of reference-counted pointers: releases every element, newest first, then frees the
+// buffer unless the array does not own it.
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void deleteThisReferencedObject() const;
+
+    void removeReference() const
+    {
+        if ((m_memSizeAndRefCount >> 16) & 0xffff)
+        {
+            long expected;
+            long desired;
+            do
+            {
+                expected = m_memSizeAndRefCount;
+                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
+            if ((desired & 0xffff) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    mutable long m_memSizeAndRefCount;
+};
+
+template <class T>
+class hkRefPtr
+{
+public:
+    ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+// A reference to any referenced object (it also keeps its class, not used here).
+class hkRefVariant : public hkRefPtr<hkReferencedObject>
+{
+};
+
+namespace hkArrayUtil
+{
+// Destroys n elements, last first.
+template <class T>
+__forceinline void destruct(T* ptr, int numElements)
+{
+    for (int i = numElements - 1; i >= 0; --i)
+        ptr[i].~T();
+}
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray();
+
+    __forceinline void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    void clearAndDeallocate();
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T, class Allocator>
+__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
+{
+    clear();
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+    m_data = 0;
+    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+}
+
+class hkaBoneAttachment : public hkReferencedObject
+{
+};
+
+// src: PC_PDB_2019 0x1418b9230
+template <>
+hkArray<hkRefPtr<hkaBoneAttachment>, hkContainerHeapAllocator>::~hkArray()
+{
+    clearAndDeallocate();
+}
+}   // namespace ns_hkArray_hkRefPtr_hkaBoneAttachment_hkContainerHeapAllocator_dtor
+
+// @f4 0x1418b9300
+namespace ns_hkArray_hkRefPtr_hkaMeshBinding_hkContainerHeapAllocator_dtor {
+// Havok array of reference-counted pointers: releases every element, newest first, then frees the
+// buffer unless the array does not own it.
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void deleteThisReferencedObject() const;
+
+    void removeReference() const
+    {
+        if ((m_memSizeAndRefCount >> 16) & 0xffff)
+        {
+            long expected;
+            long desired;
+            do
+            {
+                expected = m_memSizeAndRefCount;
+                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
+            if ((desired & 0xffff) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    mutable long m_memSizeAndRefCount;
+};
+
+template <class T>
+class hkRefPtr
+{
+public:
+    ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+// A reference to any referenced object (it also keeps its class, not used here).
+class hkRefVariant : public hkRefPtr<hkReferencedObject>
+{
+};
+
+namespace hkArrayUtil
+{
+// Destroys n elements, last first.
+template <class T>
+__forceinline void destruct(T* ptr, int numElements)
+{
+    for (int i = numElements - 1; i >= 0; --i)
+        ptr[i].~T();
+}
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray();
+
+    __forceinline void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    void clearAndDeallocate();
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T, class Allocator>
+__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
+{
+    clear();
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+    m_data = 0;
+    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+}
+
+class hkaMeshBinding : public hkReferencedObject
+{
+};
+
+// src: PC_PDB_2019 0x1418b9300
+template <>
+hkArray<hkRefPtr<hkaMeshBinding>, hkContainerHeapAllocator>::~hkArray()
+{
+    clearAndDeallocate();
+}
+}   // namespace ns_hkArray_hkRefPtr_hkaMeshBinding_hkContainerHeapAllocator_dtor
+
+// @f4 0x1418b93d0
+namespace ns_hkArray_hkRefPtr_hkaSkeleton_hkContainerHeapAllocator_dtor {
+// Havok array of reference-counted pointers: releases every element, newest first, then frees the
+// buffer unless the array does not own it.
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator's shared instance.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+struct hkContainerHeapAllocator
+{
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+class hkReferencedObject
+{
+public:
+    virtual ~hkReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void deleteThisReferencedObject() const;
+
+    void removeReference() const
+    {
+        if ((m_memSizeAndRefCount >> 16) & 0xffff)
+        {
+            long expected;
+            long desired;
+            do
+            {
+                expected = m_memSizeAndRefCount;
+                desired = (expected & ~0xffff) | ((expected - 1) & 0xffff);
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount, desired, expected) != expected);
+            if ((desired & 0xffff) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    mutable long m_memSizeAndRefCount;
+};
+
+template <class T>
+class hkRefPtr
+{
+public:
+    ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+
+    T* m_pntr;
+};
+
+// A reference to any referenced object (it also keeps its class, not used here).
+class hkRefVariant : public hkRefPtr<hkReferencedObject>
+{
+};
+
+namespace hkArrayUtil
+{
+// Destroys n elements, last first.
+template <class T>
+__forceinline void destruct(T* ptr, int numElements)
+{
+    for (int i = numElements - 1; i >= 0; --i)
+        ptr[i].~T();
+}
+}
+
+template <class T, class Allocator>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff,
+        DONT_DEALLOCATE_FLAG = 0x80000000
+    };
+
+    ~hkArray();
+
+    __forceinline void clear()
+    {
+        hkArrayUtil::destruct(m_data, m_size);
+        m_size = 0;
+    }
+
+    void clearAndDeallocate();
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+template <class T, class Allocator>
+__forceinline void hkArray<T, Allocator>::clearAndDeallocate()
+{
+    clear();
+    if ((m_capacityAndFlags & DONT_DEALLOCATE_FLAG) == 0)
+        Allocator::get().bufFree(m_data, (m_capacityAndFlags & CAPACITY_MASK) * sizeof(T));
+    m_data = 0;
+    m_capacityAndFlags = DONT_DEALLOCATE_FLAG;
+}
+
+class hkaSkeleton : public hkReferencedObject
+{
+};
+
+// src: PC_PDB_2019 0x1418b93d0
+template <>
+hkArray<hkRefPtr<hkaSkeleton>, hkContainerHeapAllocator>::~hkArray()
+{
+    clearAndDeallocate();
+}
+}   // namespace ns_hkArray_hkRefPtr_hkaSkeleton_hkContainerHeapAllocator_dtor
+
+// @f4 0x1418b94f0
+namespace ns_hkRefPtr_hkaBoneAttachment_dtor {
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
+    virtual void calcContentStatistics();
+    virtual void getClassType();
+    virtual void deleteObj();
+    union {
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+        long m_memSizeAndRefCount;
+    };
+};
+
+struct hkRefPtr {
+    hkReferencedObject* m_pntr;
+    ~hkRefPtr();
+};
+
+hkRefPtr::~hkRefPtr() {
+    hkReferencedObject* ptr = m_pntr;
+    if (ptr && ptr->m_memSizeAndFlags != 0) {
+        long oldVal;
+        long newVal;
+        do {
+            oldVal = ptr->m_memSizeAndRefCount;
+            newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
+        } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
+        if ((uint16_t)newVal == 0) {
+            ptr->deleteObj();
+        }
+    }
+    m_pntr = nullptr;
+}
+}   // namespace ns_hkRefPtr_hkaBoneAttachment_dtor
+
+// @f4 0x1418b9550
+namespace ns_hkRefPtr_hkaMeshBinding_dtor {
+// src: reasoned - Havok-style reference counted object (count in the low half of +8,
+// memory size in the high half; size 0 = not heap owned, never released).
+class hkReferencedObject
+{
+public:
+	virtual void v00();
+	virtual void v01();
+	virtual void v02();
+	virtual void deleteThisReferencedObject();  // 18
+
+	union
+	{
+		uint32_t memSizeAndRefCount;  // 08
+		struct
+		{
+			uint16_t referenceCount;  // 08
+			uint16_t memSize;         // 0A
+		};
+	};
+
+	void removeReference()
+	{
+		if (memSize != 0) {
+			uint32_t oldValue;
+			uint32_t newValue;
+			do {
+				oldValue = memSizeAndRefCount;
+				newValue = (((oldValue - 1) ^ oldValue) & 0xFFFF) ^ oldValue;
+			} while ((uint32_t)_InterlockedCompareExchange((long*)&memSizeAndRefCount, newValue, oldValue) != oldValue);
+			if ((uint16_t)newValue == 0)
+				deleteThisReferencedObject();
+		}
+	}
+};
+
+class hkaMeshBinding : public hkReferencedObject
+{
+};
+
+template <class T> class hkRefPtr
+{
+public:
+	~hkRefPtr();
+	T* m_pntr;
+};
+
+// src: PC_PDB_2019 0x1418b9550
+template <>
+hkRefPtr<hkaMeshBinding>::~hkRefPtr()
+{
+	if (m_pntr)
+		m_pntr->removeReference();
+	m_pntr = 0;
+}
+}   // namespace ns_hkRefPtr_hkaMeshBinding_dtor
+
+// @f4 0x1418b95b0
+namespace ns_hkRefPtr_hkaSkeleton_dtor_hkaAnimationContainerReflection {
+struct hkReferencedObject {
+    virtual ~hkReferencedObject();
+    virtual void calcContentStatistics();
+    virtual void getClassType();
+    virtual void deleteObj();
+    union {
+        struct {
+            uint16_t m_referenceCount;
+            uint16_t m_memSizeAndFlags;
+        };
+        long m_memSizeAndRefCount;
+    };
+};
+
+struct hkRefPtr {
+    hkReferencedObject* m_pntr;
+    ~hkRefPtr();
+};
+
+hkRefPtr::~hkRefPtr() {
+    hkReferencedObject* ptr = m_pntr;
+    if (ptr && ptr->m_memSizeAndFlags != 0) {
+        long oldVal;
+        long newVal;
+        do {
+            oldVal = ptr->m_memSizeAndRefCount;
+            newVal = oldVal ^ ((oldVal ^ (oldVal - 1)) & 0xFFFF);
+        } while (_InterlockedCompareExchange(&ptr->m_memSizeAndRefCount, newVal, oldVal) != oldVal);
+        if ((uint16_t)newVal == 0) {
+            ptr->deleteObj();
+        }
+    }
+    m_pntr = nullptr;
+}
+}   // namespace ns_hkRefPtr_hkaSkeleton_dtor_hkaAnimationContainerReflection
+
+// @f4 0x1418b99d0
+namespace ns_hkaAnimationContainer_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkaAnimationContainer_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkaAnimationContainer_operator_delete
+
+// @f4 0x1418b9a20
+namespace ns_hkRefPtr_hkaAnimation_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x1418b9a20
+
+struct hkRefObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void destroy();
+    union {
+        struct {
+            uint16_t refCount;
+            uint16_t memSizeAndFlags;
+        };
+        long combined;
+    };
+
+    void removeReference() {
+        if (memSizeAndFlags != 0) {
+            for (;;) {
+                long oldVal = combined;
+                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
+                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
+                    if (static_cast<uint16_t>(newVal) == 0) {
+                        destroy();
+                    }
+                    break;
+                }
+            }
+        }
+    }
+};
+
+struct hkRefPtr {
+    hkRefObj* m_pntr;
+};
+
+hkRefPtr* target(hkRefPtr* self) {
+    if (self->m_pntr) {
+        self->m_pntr->removeReference();
+    }
+    self->m_pntr = nullptr;
+    return self;
+}
+}   // namespace ns_hkRefPtr_hkaAnimation_scalar_deleting_dtor
+
+// @f4 0x1418b9a90
+namespace ns_hkRefPtr_hkaAnimationBinding_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x1418b9a90
+
+struct hkRefObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void destroy();
+    union {
+        struct {
+            uint16_t refCount;
+            uint16_t memSizeAndFlags;
+        };
+        long combined;
+    };
+
+    void removeReference() {
+        if (memSizeAndFlags != 0) {
+            for (;;) {
+                long oldVal = combined;
+                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
+                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
+                    if (static_cast<uint16_t>(newVal) == 0) {
+                        destroy();
+                    }
+                    break;
+                }
+            }
+        }
+    }
+};
+
+struct hkRefPtr {
+    hkRefObj* m_pntr;
+};
+
+hkRefPtr* target(hkRefPtr* self) {
+    if (self->m_pntr) {
+        self->m_pntr->removeReference();
+    }
+    self->m_pntr = nullptr;
+    return self;
+}
+}   // namespace ns_hkRefPtr_hkaAnimationBinding_scalar_deleting_dtor
+
+// @f4 0x1418b9b00
+namespace ns_hkRefPtr_hkaBoneAttachment_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x1418b9b00
+
+struct hkRefObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void destroy();
+    union {
+        struct {
+            uint16_t refCount;
+            uint16_t memSizeAndFlags;
+        };
+        long combined;
+    };
+
+    void removeReference() {
+        if (memSizeAndFlags != 0) {
+            for (;;) {
+                long oldVal = combined;
+                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
+                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
+                    if (static_cast<uint16_t>(newVal) == 0) {
+                        destroy();
+                    }
+                    break;
+                }
+            }
+        }
+    }
+};
+
+struct hkRefPtr {
+    hkRefObj* m_pntr;
+};
+
+hkRefPtr* target(hkRefPtr* self) {
+    if (self->m_pntr) {
+        self->m_pntr->removeReference();
+    }
+    self->m_pntr = nullptr;
+    return self;
+}
+}   // namespace ns_hkRefPtr_hkaBoneAttachment_scalar_deleting_dtor
+
+// @f4 0x1418b9b70
+namespace ns_hkRefPtr_hkaMeshBinding_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x1418b9b70
+
+struct hkRefObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void destroy();
+    union {
+        struct {
+            uint16_t refCount;
+            uint16_t memSizeAndFlags;
+        };
+        long combined;
+    };
+
+    void removeReference() {
+        if (memSizeAndFlags != 0) {
+            for (;;) {
+                long oldVal = combined;
+                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
+                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
+                    if (static_cast<uint16_t>(newVal) == 0) {
+                        destroy();
+                    }
+                    break;
+                }
+            }
+        }
+    }
+};
+
+struct hkRefPtr {
+    hkRefObj* m_pntr;
+};
+
+hkRefPtr* target(hkRefPtr* self) {
+    if (self->m_pntr) {
+        self->m_pntr->removeReference();
+    }
+    self->m_pntr = nullptr;
+    return self;
+}
+}   // namespace ns_hkRefPtr_hkaMeshBinding_scalar_deleting_dtor
+
+// @f4 0x1418b9be0
+namespace ns_hkRefPtr_hkaSkeleton_scalar_deleting_dtor {
+// src: PC_PDB_2019 0x1418b9be0
+
+struct hkRefObj {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void destroy();
+    union {
+        struct {
+            uint16_t refCount;
+            uint16_t memSizeAndFlags;
+        };
+        long combined;
+    };
+
+    void removeReference() {
+        if (memSizeAndFlags != 0) {
+            for (;;) {
+                long oldVal = combined;
+                long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
+                if (_InterlockedCompareExchange(&combined, newVal, oldVal) == oldVal) {
+                    if (static_cast<uint16_t>(newVal) == 0) {
+                        destroy();
+                    }
+                    break;
+                }
+            }
+        }
+    }
+};
+
+struct hkRefPtr {
+    hkRefObj* m_pntr;
+};
+
+hkRefPtr* target(hkRefPtr* self) {
+    if (self->m_pntr) {
+        self->m_pntr->removeReference();
+    }
+    self->m_pntr = nullptr;
+    return self;
+}
+}   // namespace ns_hkRefPtr_hkaSkeleton_scalar_deleting_dtor
+
+// @f4 0x1418b9c50
+namespace ns_hkaAnimationContainer_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkaAnimationContainer_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    hkaAnimationContainer_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x60 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hkaAnimationContainer_scalar_deleting_dtor
+
+// @f4 0x1418b9cb0
+namespace ns_hkArrayBase_hkRefPtr_hkaAnimation_clearAndDeallocate {
+struct hkReferencedObject {
+    virtual void dtor() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void deleteThis() const = 0;
+    union {
+        long m_refCountAndSize;
+        struct {
+            unsigned short m_referenceCount;
+            unsigned short m_memSizeAndFlags;
+        };
+    };
+};
+
+struct hkRefPtr {
+    const hkReferencedObject* m_pntr;
+    ~hkRefPtr() {
+        const hkReferencedObject* p = m_pntr;
+        if (p && p->m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = p->m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
+            if ((short)nextVal == 0) {
+                p->deleteThis();
+            }
+        }
+        m_pntr = 0;
+    }
+};
+
+struct hkMemoryAllocator {
+    virtual void f00() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void f18() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+struct hkArrayBase {
+    hkRefPtr* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void _clearAndDeallocate(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1418b9cb0
+void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    hkRefPtr* p = m_data;
+    for (int i = m_size - 1; i >= 0; --i) {
+        p[i].~hkRefPtr();
+    }
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkRefPtr));
+    }
+    m_data = 0;
+    m_capacityAndFlags = (int)0x80000000;
+}
+}   // namespace ns_hkArrayBase_hkRefPtr_hkaAnimation_clearAndDeallocate
+
+// @f4 0x1418b9d80
+namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clearAndDeallocate {
+struct hkReferencedObject {
+    virtual void dtor() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void deleteThis() const = 0;
+    union {
+        long m_refCountAndSize;
+        struct {
+            unsigned short m_referenceCount;
+            unsigned short m_memSizeAndFlags;
+        };
+    };
+};
+
+struct hkRefPtr {
+    const hkReferencedObject* m_pntr;
+    ~hkRefPtr() {
+        const hkReferencedObject* p = m_pntr;
+        if (p && p->m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = p->m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
+            if ((short)nextVal == 0) {
+                p->deleteThis();
+            }
+        }
+        m_pntr = 0;
+    }
+};
+
+struct hkMemoryAllocator {
+    virtual void f00() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void f18() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+struct hkArrayBase {
+    hkRefPtr* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void _clearAndDeallocate(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1418b9d80
+void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    hkRefPtr* p = m_data;
+    for (int i = m_size - 1; i >= 0; --i) {
+        p[i].~hkRefPtr();
+    }
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkRefPtr));
+    }
+    m_data = 0;
+    m_capacityAndFlags = (int)0x80000000;
+}
+}   // namespace ns_hkArrayBase_hkRefPtr_hkaAnimationBinding_clearAndDeallocate
+
+// @f4 0x1418b9e50
+namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clearAndDeallocate {
+struct hkReferencedObject {
+    virtual void dtor() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void deleteThis() const = 0;
+    union {
+        long m_refCountAndSize;
+        struct {
+            unsigned short m_referenceCount;
+            unsigned short m_memSizeAndFlags;
+        };
+    };
+};
+
+struct hkRefPtr {
+    const hkReferencedObject* m_pntr;
+    ~hkRefPtr() {
+        const hkReferencedObject* p = m_pntr;
+        if (p && p->m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = p->m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
+            if ((short)nextVal == 0) {
+                p->deleteThis();
+            }
+        }
+        m_pntr = 0;
+    }
+};
+
+struct hkMemoryAllocator {
+    virtual void f00() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void f18() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+struct hkArrayBase {
+    hkRefPtr* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void _clearAndDeallocate(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1418b9e50
+void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    hkRefPtr* p = m_data;
+    for (int i = m_size - 1; i >= 0; --i) {
+        p[i].~hkRefPtr();
+    }
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkRefPtr));
+    }
+    m_data = 0;
+    m_capacityAndFlags = (int)0x80000000;
+}
+}   // namespace ns_hkArrayBase_hkRefPtr_hkaBoneAttachment_clearAndDeallocate
+
+// @f4 0x1418b9f20
+namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clearAndDeallocate {
+struct hkReferencedObject {
+    virtual void dtor() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void deleteThis() const = 0;
+    union {
+        long m_refCountAndSize;
+        struct {
+            unsigned short m_referenceCount;
+            unsigned short m_memSizeAndFlags;
+        };
+    };
+};
+
+struct hkRefPtr {
+    const hkReferencedObject* m_pntr;
+    ~hkRefPtr() {
+        const hkReferencedObject* p = m_pntr;
+        if (p && p->m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = p->m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
+            if ((short)nextVal == 0) {
+                p->deleteThis();
+            }
+        }
+        m_pntr = 0;
+    }
+};
+
+struct hkMemoryAllocator {
+    virtual void f00() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void f18() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+struct hkArrayBase {
+    hkRefPtr* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void _clearAndDeallocate(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1418b9f20
+void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    hkRefPtr* p = m_data;
+    for (int i = m_size - 1; i >= 0; --i) {
+        p[i].~hkRefPtr();
+    }
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkRefPtr));
+    }
+    m_data = 0;
+    m_capacityAndFlags = (int)0x80000000;
+}
+}   // namespace ns_hkArrayBase_hkRefPtr_hkaMeshBinding_clearAndDeallocate
+
+// @f4 0x1418b9ff0
+namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clearAndDeallocate {
+struct hkReferencedObject {
+    virtual void dtor() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void deleteThis() const = 0;
+    union {
+        long m_refCountAndSize;
+        struct {
+            unsigned short m_referenceCount;
+            unsigned short m_memSizeAndFlags;
+        };
+    };
+};
+
+struct hkRefPtr {
+    const hkReferencedObject* m_pntr;
+    ~hkRefPtr() {
+        const hkReferencedObject* p = m_pntr;
+        if (p && p->m_memSizeAndFlags != 0) {
+            long oldVal;
+            long nextVal;
+            do {
+                oldVal = p->m_refCountAndSize;
+                nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
+            } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
+            if ((short)nextVal == 0) {
+                p->deleteThis();
+            }
+        }
+        m_pntr = 0;
+    }
+};
+
+struct hkMemoryAllocator {
+    virtual void f00() = 0;
+    virtual void f08() = 0;
+    virtual void f10() = 0;
+    virtual void f18() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+struct hkArrayBase {
+    hkRefPtr* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    void _clearAndDeallocate(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x1418b9ff0
+void hkArrayBase::_clearAndDeallocate(hkMemoryAllocator& alloc) {
+    hkRefPtr* p = m_data;
+    for (int i = m_size - 1; i >= 0; --i) {
+        p[i].~hkRefPtr();
+    }
+    m_size = 0;
+    if (m_capacityAndFlags >= 0) {
+        alloc.bufFree(m_data, (m_capacityAndFlags & 0x3fffffff) * (int)sizeof(hkRefPtr));
+    }
+    m_data = 0;
+    m_capacityAndFlags = (int)0x80000000;
+}
+}   // namespace ns_hkArrayBase_hkRefPtr_hkaSkeleton_clearAndDeallocate
+
+// @f4 0x142ae2340
+namespace ns_init_hkaAnimationContainerClass {
+class hkClass;
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+
+extern hkClass hkaAnimationContainerClass_2;
+extern const hkClass hkReferencedObjectClass_2;
+extern hkClassMember const hkaAnimationContainerClass_Members[];
+
+// Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
+// attributes, flags, version).
+void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClass, int objectSizeInBytes,
+                   const hkClass* const* implementedInterfaces, int numImplementedInterfaces,
+                   const hkClassEnum* declaredEnums, int numDeclaredEnums,
+                   const hkClassMember* declaredMembers, int numDeclaredMembers,
+                   const void* defaults, const hkCustomAttributes* attributes, uint32_t flags, uint32_t version);
+
+// src: string in the exe ("hkaAnimationContainer"); named like the bound hkClassInit_ siblings
+void hkClassInit_hkaAnimationContainer()
+{
+    hkClass_ctor(&hkaAnimationContainerClass_2, "hkaAnimationContainer", &hkReferencedObjectClass_2, 0x60, 0, 0,
+                  0, 0, hkaAnimationContainerClass_Members, 5, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkaAnimationContainerClass
+
+// @f4 0x142ae23b0
+namespace ns_init_hkaAnimationContainerTypeInfo {
+extern const char* hkaAnimationContainerTypeInfo;
+extern const char* hkaAnimationContainerTypeInfo_m_scopedName;
+extern void* hkaAnimationContainerTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkaAnimationContainerTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkaAnimationContainerTypeInfo_m_vtable;
+extern unsigned __int64 hkaAnimationContainerTypeInfo_m_size;
+void* getVtablehkaAnimationContainer();
+void finishLoadedObjecthkaAnimationContainer(void* apObject);
+void cleanupLoadedObjecthkaAnimationContainer(void* apObject);
+
+void init_hkaAnimationContainerTypeInfo()
+{
+	void* pType = getVtablehkaAnimationContainer();
+	hkaAnimationContainerTypeInfo = "hkaAnimationContainer";
+	hkaAnimationContainerTypeInfo_m_scopedName = "!hkaAnimationContainer";
+	hkaAnimationContainerTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkaAnimationContainer;
+	hkaAnimationContainerTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkaAnimationContainer;
+	hkaAnimationContainerTypeInfo_m_vtable = pType;
+	hkaAnimationContainerTypeInfo_m_size = 0x60;
+}
+}   // namespace ns_init_hkaAnimationContainerTypeInfo

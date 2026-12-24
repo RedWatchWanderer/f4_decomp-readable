@@ -1,0 +1,882 @@
+// Functions of Havok/common/visualize/process/hkStatisticsProcess in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+#include "hkPlanarPrelude.h"
+#include <new>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+
+// @f4 0x141a903b0
+namespace ns_hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess {
+struct Allocator {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void* allocate(uint32_t* size);
+};
+
+void* hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess(Allocator* allocator, uint32_t* size)
+{
+    uint32_t bytes = *size << 3;
+    void* result = allocator->allocate(&bytes);
+    *size = (int)bytes / 8;
+    return result;
+}
+}   // namespace ns_hkMemoryAllocator_bufAlloc_char_hkStatisticsProcess
+
+// @f4 0x141a90400
+namespace ns_hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap {
+struct Item16
+{
+    uint8_t unk00[0x10];
+};
+
+void hkMonitorStreamStringMap_StringMap_ctor_void(Item16* item);
+
+void hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap(Item16* items, int count)
+{
+    if (count <= 0)
+        return;
+
+    uint64_t remaining = (uint32_t)count;
+    Item16* current = items;
+    do
+    {
+        if (current != 0)
+            hkMonitorStreamStringMap_StringMap_ctor_void(current);
+        current = (Item16*)((uint8_t*)current + 0x10);
+        --remaining;
+    } while (remaining != 0);
+}
+}   // namespace ns_hkArrayUtil_construct_hkMonitorStreamStringMap_StringMap
+
+// @f4 0x141a90450
+namespace ns_hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap {
+void hkStringPtr_dtor(void* entry);
+
+struct Entry {
+    char unk00[0x10];
+};
+
+struct Table {
+    uint64_t unk00;
+    Entry entries[1];
+};
+
+void hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap(Table* table, int count)
+{
+    for (int index = count - 1; index >= 0; --index)
+    {
+        hkStringPtr_dtor(&table->entries[index]);
+    }
+}
+}   // namespace ns_hkArrayUtil_destruct_hkMonitorStreamStringMap_StringMap
+
+// @f4 0x141a904d0
+namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_dtor {
+// src: PC_PDB_2019 0x1400653a0 (twin 0x141a904d0)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f[3];
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    ~hkArray() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_hkObjectSerialize_GlobalFixup_hkContainerHeapAllocator_dtor
+
+// @f4 0x141a90530
+namespace ns_hkArray_hkMonitorStreamStringMap_StringMap_hkContainerHeapAllocator_dtor {
+// src: PC_PDB_2019 0x141a90530
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkSignal
+{
+public:
+	void* m_pThis;
+
+	void destroy();
+};
+
+namespace hkMonitorStreamStringMap
+{
+	struct StringMap
+	{
+	public:
+		char m_head[8];
+		hkStringPtr m_member;
+
+		~StringMap() {}
+	};
+}
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x141a90530
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+
+template hkArray<hkMonitorStreamStringMap::StringMap, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkArray_hkMonitorStreamStringMap_StringMap_hkContainerHeapAllocator_dtor
+
+// @f4 0x141a90600
+namespace ns_hkMonitorStreamStringMap_dtor {
+// src: PC_PDB_2019 0x141a90600
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkSignal
+{
+public:
+	void* m_pThis;
+
+	void destroy();
+};
+
+struct Elem
+{
+public:
+	char m_head[8];
+	hkStringPtr m_member;
+
+	~Elem() {}
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x141a90600
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+
+template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkMonitorStreamStringMap_dtor
+
+// @f4 0x141a90690
+namespace ns_hkStatisticsProcess_operator_new {
+// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+
+typedef unsigned int uint32_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
+
+class Handler
+{
+public:
+    virtual void FirstFunction();  // slot 0, not used here
+    virtual void Handle(uint32_t value);
+};
+
+struct ThreadData
+{
+    unsigned char unknown000[0x58];
+    Handler* handler;
+};
+
+void hkStatisticsProcess_operator_new(unsigned long long value)
+{
+    ThreadData* data = static_cast<ThreadData*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    data->handler->Handle(static_cast<uint32_t>(value));
+}
+}   // namespace ns_hkStatisticsProcess_operator_new
+
+// @f4 0x141a906c0
+namespace ns_hkMonitorStreamStringMap_StringMap_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(uintptr_t)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator() {}
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];
+    Allocator* m_temp;
+    Allocator* m_heap;
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    uint32_t m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, uint64_t __formal)
+    {
+        if (p)
+        {
+            hkMemoryRouter& memoryRouter = hkMemoryRouter::getInstance();
+            memoryRouter.heap().blockFree(p, 0x10);
+        }
+    }
+    virtual ~hkReferencedObject() {}
+};
+
+void hkMonitorStreamStringMap_StringMap_operator_delete(void* p, uint64_t __formal)
+{
+    hkReferencedObject::operator delete(p, __formal);
+}
+}   // namespace ns_hkMonitorStreamStringMap_StringMap_operator_delete
+
+// @f4 0x141a90700
+namespace ns_hkStatisticsProcess_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkStatisticsProcess_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkStatisticsProcess_operator_delete
+
+// @f4 0x141a90750
+namespace ns_hkArray_char_hkContainerHeapAllocator_operator_assign {
+struct hkMemoryAllocator {
+    virtual void f00();
+    virtual void f08();
+    virtual void f10();
+    virtual void* bufAlloc(int& reqNumBytesInOut);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+extern "C" {
+    extern char hkContainerHeapAllocator_s_alloc[];
+}
+
+struct hkArray {
+    void** m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    hkArray& operator=(const hkArray& a);
+};
+
+// src: PC_PDB_2019 0x141a90750
+hkArray& hkArray::operator=(const hkArray& a) {
+    int cap = m_capacityAndFlags & 0x3fffffff;
+    if (cap < a.m_size) {
+        if (m_capacityAndFlags >= 0) {
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(m_data, cap * (int)sizeof(void*));
+        }
+        int req = a.m_size * (int)sizeof(void*);
+        m_data = (void**)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(req);
+        m_capacityAndFlags = req / (int)sizeof(void*);
+    }
+    int n = a.m_size;
+    m_size = n;
+    void** dst = m_data;
+    void** src = a.m_data;
+    for (int i = 0; i < n; ++i) {
+        dst[i] = src[i];
+    }
+    return *this;
+}
+}   // namespace ns_hkArray_char_hkContainerHeapAllocator_operator_assign
+
+// @f4 0x141a90810
+namespace ns_hkMonitorStreamStringMap_StringMap_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+struct Object2
+{
+    uint8_t pad0[0x58];
+    Object3* m58; // +0x58
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2(void*, int);
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+void hkStringPtr_dtor(void*, int);
+extern "C" __declspec(dllimport) Object2* __stdcall TlsGetValue(int);
+
+void* hkMonitorStreamStringMap_StringMap_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    hkStringPtr_dtor(&apArg1->m8, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (apArg1 != 0)
+        {
+            TlsGetValue(hkMemoryRouter_s_memoryRouter)->m58->vf2(apArg1, 0x10);
+        }
+    }
+    return apArg1;
+}
+}   // namespace ns_hkMonitorStreamStringMap_StringMap_scalar_deleting_dtor
+
+// @f4 0x141a90860
+namespace ns_hkStatisticsProcess_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkStatisticsProcess_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    hkStatisticsProcess_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x70 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hkStatisticsProcess_scalar_deleting_dtor
+
+// @f4 0x141a908c0
+namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate {
+// src: PC_PDB_2019 0x141a908c0
+
+struct hkMemoryAllocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void blockFree(void* p, int32_t numBytes);
+};
+
+struct hkArrayBase {
+    void* m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+};
+
+void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
+    self->m_size = 0;
+    if ((self->m_capacityAndFlags & 0x80000000u) == 0) {
+        alloc->blockFree(self->m_data, static_cast<int32_t>((self->m_capacityAndFlags & 0x3FFFFFFFu) * 24u));
+    }
+    self->m_data = nullptr;
+    self->m_capacityAndFlags = 0x80000000u;
+}
+}   // namespace ns_hkArrayBase_hkObjectSerialize_GlobalFixup_clearAndDeallocate
+
+// @f4 0x141a90910
+namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate {
+// src: PC_PDB_2019 0x141a90910
+class hkMemoryAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkSignal
+{
+public:
+	void destroy();
+};
+
+namespace hkMonitorStreamStringMap
+{
+	struct StringMap
+	{
+	public:
+		char m_head[8];
+		hkStringPtr m_name;
+		};
+}
+
+template <typename T>
+class hkArrayBase
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	void _clearAndDeallocate(hkMemoryAllocator& alloc);
+};
+
+// src: PC_PDB_2019 0x141a90910
+template <typename T>
+void hkArrayBase<T>::_clearAndDeallocate(hkMemoryAllocator& alloc)
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+
+template class hkArrayBase<hkMonitorStreamStringMap::StringMap>;
+}   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clearAndDeallocate
+
+// @f4 0x141a909a0
+namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne {
+struct Item16;
+
+struct Object
+{
+    uint64_t unk00;
+    uint64_t unk08;
+};
+
+struct EntryArray_141a909a0
+{
+    Object* data;
+    int32_t size;
+    uint32_t flags;
+};
+
+void hkArrayUtil_reserveMore(void* lock, EntryArray_141a909a0* array, uint32_t count);
+void hkMonitorStreamStringMap_StringMap_ctor_void(Item16*);
+
+Object* hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne(EntryArray_141a909a0* array, void* lock)
+{
+    uint32_t limit = array->flags & 0x3fffffff;
+    if (array->size == (int32_t)limit)
+        hkArrayUtil_reserveMore(lock, array, 0x10);
+
+    Object* entry = array->data + array->size;
+    if (entry != 0)
+        hkMonitorStreamStringMap_StringMap_ctor_void((Item16*)entry);
+
+    return array->data + array->size++;
+}
+}   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_expandOne
+
+// @f4 0x141a90a10
+namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear {
+// Reference-counted string used by the Havok visualization code.
+class hkStringPtr
+{
+public:
+    ~hkStringPtr();
+
+    const char* m_string;
+};
+
+// One entry of the monitor stream string map: a key and its display string.
+struct hkMonitorStreamStringMap
+{
+    struct StringMap
+    {
+        const char* m_name;
+        hkStringPtr m_value;
+    };
+};
+
+// Fixed-capacity array: element pointer, live count and capacity/flags word.
+template <typename T>
+class hkArrayBase
+{
+public:
+    void clear();
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// Destroys the live elements from the last one down to the first, then marks the array empty.
+// src: PC_PDB_2019 0x141a90a10
+template <typename T>
+void hkArrayBase<T>::clear()
+{
+    T* elements = m_data;
+    for (int i = m_size - 1; i >= 0; --i)
+    {
+        elements[i].~T();
+    }
+    m_size = 0;
+}
+
+template void hkArrayBase<hkMonitorStreamStringMap::StringMap>::clear();
+}   // namespace ns_hkArrayBase_hkMonitorStreamStringMap_StringMap_clear
+
+// @f4 0x141a90a70
+namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess {
+// src: PC_PDB_2019 0x1400653a0 (twin 0x141a90a70)
+
+struct hkMemoryAllocator {
+    virtual void V0() = 0;
+    virtual void* bufAlloc(int numBytes) = 0;
+    virtual void V2() = 0;
+    virtual void V3() = 0;
+    virtual void bufFree(void* p, int numBytes) = 0;
+};
+
+extern "C" void* hkContainerHeapAllocator_s_alloc;
+
+struct Elem {
+    uint64_t f[3];
+};
+
+template <typename T>
+struct hkArray {
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    ~hkArray() {
+        m_size = 0;
+        if ((m_capacityAndFlags & 0x80000000) == 0) {
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
+                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
+        }
+        m_data = nullptr;
+        m_capacityAndFlags = 0x80000000;
+    }
+};
+
+template struct hkArray<Elem>;
+}   // namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess
+
+// @f4 0x141a90ad0
+namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess_2 {
+// src: PC_PDB_2019 0x141a90ad0
+class hkContainerHeapAllocator
+{
+public:
+	virtual void Unknown00();
+	virtual void Unknown01();
+	virtual void Unknown02();
+	virtual void Unknown03();
+	virtual void Free(void* p, int numBytes);
+};
+
+extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
+
+class hkStringPtr
+{
+public:
+	void* m_ptr;
+
+	~hkStringPtr();
+};
+
+class hkSignal
+{
+public:
+	void* m_pThis;
+
+	void destroy();
+};
+
+class Elem
+{
+public:
+	char m_head[8];
+	hkStringPtr m_member;
+
+	~Elem() {}
+};
+
+template <typename T, typename A>
+class hkArray
+{
+public:
+	T* m_data;
+	int m_size;
+	int m_capacityAndFlags;
+
+	~hkArray();
+};
+
+// src: PC_PDB_2019 0x141a90ad0
+template <typename T, typename A>
+hkArray<T, A>::~hkArray()
+{
+	T* pData = m_data;
+	for (int i = m_size - 1; i >= 0; --i)
+		pData[i].~T();
+	m_size = 0;
+	if (m_capacityAndFlags >= 0)
+	{
+		hkContainerHeapAllocator& alloc = hkContainerHeapAllocator_s_alloc;
+		alloc.Free(m_data, (m_capacityAndFlags & 0x3FFFFFFF) * sizeof(T));
+	}
+	m_data = 0;
+	m_capacityAndFlags = 0x80000000;
+}
+
+template hkArray<Elem, hkContainerHeapAllocator>::~hkArray();
+}   // namespace ns_hkArray_clearAndDeallocate_hkStatisticsProcess_2
+
+// @f4 0x141a90b90
+namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess {
+// src: PC_PDB_2019 0x141a90b90
+
+struct hkMemoryAllocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void* bufAlloc(int32_t& reqNumBytesInOut);
+    virtual void blockFree(void* p, int32_t numBytes);
+};
+
+struct hkArrayBase {
+    void** m_data;
+    int32_t m_size;
+    uint32_t m_capacityAndFlags;
+};
+
+hkArrayBase* target(hkArrayBase* self, hkMemoryAllocator& alloc, const hkArrayBase& other) {
+    uint32_t capFlags = self->m_capacityAndFlags;
+    int32_t cap = static_cast<int32_t>(capFlags & 0x3FFFFFFFu);
+    if (cap < other.m_size) {
+        if (static_cast<int32_t>(capFlags) >= 0) {
+            alloc.blockFree(self->m_data, cap * 8);
+        }
+        int32_t req = other.m_size * 8;
+        self->m_data = static_cast<void**>(alloc.bufAlloc(req));
+        self->m_capacityAndFlags = static_cast<uint32_t>(req / 8);
+    }
+    int32_t n = other.m_size;
+    self->m_size = n;
+    void** dst = self->m_data;
+    void* const* src = other.m_data;
+    for (int32_t i = 0; i < n; ++i) {
+        dst[i] = src[i];
+    }
+    return self;
+}
+}   // namespace ns_hkArrayBase_char_copyFromArray_hkStatisticsProcess
+
+// @f4 0x141a90c50
+namespace ns_hkArray_expandOne_hkStatisticsProcess {
+struct EntryArray_141a909a0;
+struct Item16;
+
+struct Object
+{
+    uint64_t unk00;
+    uint64_t unk08;
+};
+
+struct EntryArray_141a90c50
+{
+    Object* data;
+    int32_t size;
+    uint32_t flags;
+};
+
+extern uint8_t hkContainerHeapAllocator_s_alloc;
+void hkArrayUtil_reserveMore(void*,EntryArray_141a909a0*,uint32_t);
+void hkMonitorStreamStringMap_StringMap_ctor_void(Item16*);
+
+Object* hkArray_expandOne_hkStatisticsProcess(EntryArray_141a90c50* array)
+{
+    if (array->size == (int32_t)(array->flags & 0x3fffffff))
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (EntryArray_141a909a0*)array, 0x10);
+
+    Object* entry = array->data + array->size;
+    if (entry != 0)
+        hkMonitorStreamStringMap_StringMap_ctor_void((Item16*)entry);
+
+    return array->data + array->size++;
+}
+}   // namespace ns_hkArray_expandOne_hkStatisticsProcess
+
+// @f4 0x141a90ce0
+namespace ns_hkStatisticsProcess_getProcessTag {
+extern unsigned int hkStatisticsProcess_m_tag;
+unsigned int hkStatisticsProcess_getProcessTag()
+{
+    return hkStatisticsProcess_m_tag;
+}
+}   // namespace ns_hkStatisticsProcess_getProcessTag

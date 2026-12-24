@@ -1,0 +1,720 @@
+// Functions of game/ai/HighActorCuller in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include "MemoryManager.h"
+
+// @f4 0x140e92af0
+namespace ns_lambda_3917b636_operator_call_HighActorCuller {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_HighActorCuller(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_HighActorCuller
+
+// @f4 0x140e92b40
+namespace ns_lambda_4b841932_operator_call_HighActorCuller {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_4b841932_operator_call_HighActorCuller(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_HighActorCuller
+
+// @f4 0x140e92b90
+namespace ns_HighActorCuller_ctor {
+extern "C" void* HighActorCuller_vftable;
+extern "C" void* BSFadeNodeCuller_vftable;
+extern "C" void NiCullingProcess_ctor(void* self, uint32_t value);
+
+struct HighActorCuller {
+    void* vtable;
+    uint32_t unk08;
+    uint32_t pad0c;
+    void* vtable10;
+    uint8_t unk18[0x118];
+    void* unk130;
+    void* unk138;
+    void* unk140;
+};
+
+extern "C" HighActorCuller* HighActorCuller_ctor(HighActorCuller* self)
+{
+    self->vtable = &HighActorCuller_vftable;
+    self->unk08 = 0;
+    NiCullingProcess_ctor(&self->vtable10, 0);
+    self->vtable10 = &BSFadeNodeCuller_vftable;
+    self->unk130 = nullptr;
+    self->unk138 = nullptr;
+    self->unk140 = nullptr;
+    return self;
+}
+}   // namespace ns_HighActorCuller_ctor
+
+// @f4 0x140e92f70
+namespace ns_HighActorCuller_Operate {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+};
+struct NiBound {
+  NiPoint3 center;
+  union {
+    float radius;
+    int iRadius;
+  };
+};
+class BSFadeNode;
+class NiAVObject {
+public:
+  struct Methods {
+    void *objectMethods[6];
+    BSFadeNode *(*IsFadeNode)(NiAVObject *);
+  } *methods;
+  char sceneState[168];
+  NiBound m_kWorldBound;
+  char objectState[72];
+  unsigned __int64 m_uFlags;
+  bool HasFlag(unsigned bit) const { return (m_uFlags >> bit) & 1; }
+};
+class BSFadeNode : public NiAVObject {
+public:
+  char nodeState[144];
+  float fCurrentFade;
+};
+class BSMultiBoundSphere {
+public:
+  struct Methods {
+    void *multiboundMethods[48];
+    void (*SetCenter)(BSMultiBoundSphere *, const NiPoint3 &);
+  } *methods;
+  char shapeState[16];
+  NiPoint3 Center;
+  float Radius;
+};
+class NiCamera {
+public:
+  char cameraState[160];
+  NiPoint3 worldTranslate;
+};
+class NiCullingProcess {
+public:
+  struct Methods {
+    void *cullMethods[25];
+    void (*Process)(NiCullingProcess *, NiAVObject *);
+  } *methods;
+  char processState[16];
+  const NiCamera *m_pkCamera;
+};
+class BSFadeNodeCuller : public NiCullingProcess {
+  char cullerState[256];
+};
+class BSMultiBound;
+class TESObjectREFR {};
+class Actor : public TESObjectREFR {
+public:
+  char actorState[0x484];
+  unsigned nVisFlags : 4;
+};
+extern NiAVObject *TESObjectREFR_Get3D_void(const TESObjectREFR *);
+extern bool BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_NiPoint3_NiCullingProcess_BSMultiBound(const NiPoint3 &, NiCullingProcess &, BSMultiBound *);
+class HighActorCuller {
+  char operatorState[8];
+  BSFadeNodeCuller Culler;
+  class BSMultiBoundNode *spMBNode;
+  BSMultiBound *spMB;
+  BSMultiBoundSphere *spMBSphere;
+
+public:
+  virtual void Operate(Actor *apMob);
+};
+
+// src: PC_PDB_2019 0x140e92f70
+void HighActorCuller::Operate(Actor *apMob) {
+  NiAVObject *obj = TESObjectREFR_Get3D_void(apMob);
+  unsigned flags = 0;
+  if (obj) {
+    BSFadeNode *fade;
+    if (obj->HasFlag(14) && (fade = obj->methods->IsFadeNode(obj)) != 0) {
+      flags = 2;
+      Culler.methods->Process(&Culler, obj);
+      if (!(fade->fCurrentFade < 0.00001f))
+        flags |= 4;
+      if (!fade->HasFlag(39) && (flags & 4)) {
+        flags |= 1;
+        NiBound kbound = fade->m_kWorldBound;
+        spMBSphere->methods->SetCenter(spMBSphere, kbound.center);
+        const NiCamera *camera = Culler.m_pkCamera;
+        BSMultiBound *bound = spMB;
+        spMBSphere->Radius = kbound.radius;
+        if (!BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_NiPoint3_NiCullingProcess_BSMultiBound(camera->worldTranslate, Culler, bound)) {
+          if (!fade->HasFlag(11))
+            fade->m_uFlags |= 1ULL << 39;
+          flags &= ~2u;
+        }
+      }
+    } else
+      obj->m_uFlags |= 1ULL << 39;
+  }
+  apMob->nVisFlags = flags;
+}
+}   // namespace ns_HighActorCuller_Operate
+
+// @f4 0x140e93100
+namespace ns_HighActorCuller_Run {
+extern "C" void HighActorCuller_Init(void* self);
+extern "C" void NiCullingProcess_SetFrustum(void* self, void* other);
+extern "C" void ProcessLists_IterateMobs(void* self, void* obj);
+extern "C" void BSReadWriteLock_LockForRead(void* self);
+extern "C" void BSTScatterTableBase_ForEachImpl_lambda_264b3742(void* self, void** out);
+extern "C" void BSReadWriteLock_UnlockRead(void* self);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_15;
+extern "C" void* pLoadedReferenceCollection;
+
+struct Cls {
+    uint8_t unk00[0x10];
+    uint8_t unk10[0x18];
+    void* unk28;
+    uint8_t unk30[0x110];
+    void* unk140;
+};
+
+extern "C" void HighActorCuller_Run(Cls* self, uint8_t* arg)
+{
+    if (self->unk140 == nullptr) {
+        HighActorCuller_Init(self);
+    } else {
+        self->unk28 = arg;
+        NiCullingProcess_SetFrustum(&self->unk10, arg + 0x160);
+    }
+    ProcessLists_IterateMobs(BSTSingletonSDMBase_pinstanceS_15, self);
+    void* obj = self;
+    uint8_t* rbx = reinterpret_cast<uint8_t*>(pLoadedReferenceCollection) + 0xe0;
+    BSReadWriteLock_LockForRead(rbx);
+    void* out = &obj;
+    BSTScatterTableBase_ForEachImpl_lambda_264b3742(rbx + 0x10, &out);
+    if (rbx != nullptr) {
+        BSReadWriteLock_UnlockRead(rbx);
+    }
+}
+}   // namespace ns_HighActorCuller_Run
+
+// @f4 0x140e931a0
+namespace ns_lambda_524687b9_operator_call {
+extern "C" bool TESObjectREFR_GetEditorDead(void* self);
+
+struct Cls {
+    void* unk00;
+};
+
+extern "C" int lambda_524687b9_operator_call(Cls* self, void* obj)
+{
+    void* target = nullptr;
+    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(obj) + 0x1a) == 0x41) {
+        target = obj;
+    }
+    if (TESObjectREFR_GetEditorDead(target)) {
+        void* v = self->unk00;
+        void** vtbl = *reinterpret_cast<void***>(v);
+        reinterpret_cast<void(*)(void*, void*)>(vtbl[1])(v, target);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_524687b9_operator_call
+
+// @f4 0x140e93200
+namespace ns_lambda_0cd467fd_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_0cd467fd_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_0cd467fd_operator_call
+
+// @f4 0x140e93280
+namespace ns_lambda_c3833a5c_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_c3833a5c_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_c3833a5c_operator_call
+
+// @f4 0x140e93310
+namespace ns_lambda_70cb4b05_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_70cb4b05_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_70cb4b05_operator_call
+
+// @f4 0x140e93330
+namespace ns_lambda_70cb4b05_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_70cb4b05_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_70cb4b05_helper_func_cdecl
+
+// @f4 0x140e93380
+namespace ns_lambda_c8332158_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_c8332158_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_c8332158_operator_call
+
+// @f4 0x140e933d0
+namespace ns_lambda_c8332158_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_c8332158_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_c8332158_helper_func_cdecl
+
+// @f4 0x140e93630
+namespace ns_LoadedReferenceMap_ForEachRef_lambda_524687b9 {
+class LockedKeyCollection;
+class KeyTable;
+
+void BSReadWriteLock_LockForRead(BSSpinLock* lock);
+void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
+void BSTScatterTableBase_ForEachImpl_lambda_264b3742(KeyTable* table, const uintptr_t* key);
+
+// src: reasoned name from protecting the key-table operation with a read lock.
+void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t key)
+{
+    BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
+    BSReadWriteLock_LockForRead(lock);
+
+    const uintptr_t requestedKey = key;
+    KeyTable* table = reinterpret_cast<KeyTable*>(reinterpret_cast<unsigned char*>(collection) + 0x10);
+    BSTScatterTableBase_ForEachImpl_lambda_264b3742(table, &requestedKey);
+
+    if (lock) {
+        BSReadWriteLock_UnlockRead(lock);
+    }
+}
+}   // namespace ns_LoadedReferenceMap_ForEachRef_lambda_524687b9
+
+// @f4 0x140e936a0
+namespace ns_NiPointer_BSMultiBoundSphere_operator_assign {
+// Private stand-ins (Q5 debt): reference-counted objects with the count at
+// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
+// with 1 in edx to free).
+struct RefCounted42a {
+    virtual void reset();
+    virtual void deleteSelf(unsigned long flags);
+    long count;                       // 0x08
+};
+
+struct RefCell42a {
+    RefCounted42a* held;              // 0x00
+};
+
+// Replaces the held pointer: raises the newcomer's count, stores it, then
+// drops the predecessor, freeing it when the count reaches zero.
+RefCell42a* NiPointer_BSMultiBoundSphere_operator_assign(RefCell42a* self, RefCounted42a* next)
+{
+    RefCounted42a* prev = self->held;
+
+    if (prev != next) {
+        if (next != NULL) {
+            _InterlockedIncrement(&next->count);
+        }
+        self->held = next;
+        if (prev != NULL) {
+            if (_InterlockedDecrement(&prev->count) == 0) {
+                prev->deleteSelf(reinterpret_cast<unsigned long>(next));
+            }
+        }
+    }
+
+    return self;
+}
+}   // namespace ns_NiPointer_BSMultiBoundSphere_operator_assign
+
+// @f4 0x140e93710
+namespace ns_HighActorCuller_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class HighActorCuller;
+
+void HighActorCuller_dtor(HighActorCuller* object);  // HighActorCuller's destructor
+
+// src: RTTI (slot 0 of HighActorCuller's vtable, .?AVHighActorCuller@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(HighActorCuller* object, unsigned int flags)
+{
+    HighActorCuller_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_HighActorCuller_scalar_deleting_dtor
+
+// @f4 0x142aa9680
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller
+
+// @f4 0x142aa96b0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HighActorCuller {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HighActorCuller()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HighActorCuller
+
+// @f4 0x142aa96c0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller
+
+// @f4 0x142aa96d0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2
+
+// @f4 0x142aa96e0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3
+
+// @f4 0x142aa96f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4
+
+// @f4 0x142aa9700
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5
+
+// @f4 0x142aa9710
+namespace ns_init_DEG_15_HighActorCuller {
+extern float DEG_1_HighActorCuller;
+extern float real_41700000;
+extern float DEG_15_HighActorCuller;
+
+void init_DEG_15_HighActorCuller()
+{
+	DEG_15_HighActorCuller = real_41700000 * DEG_1_HighActorCuller;
+}
+}   // namespace ns_init_DEG_15_HighActorCuller
+
+// @f4 0x142aa9730
+namespace ns_init_DEG_1_HighActorCuller {
+extern float DEG_TO_RAD_HighActorCuller;
+extern float DEG_1_HighActorCuller;
+
+void init_DEG_1_HighActorCuller()
+{
+    DEG_1_HighActorCuller = DEG_TO_RAD_HighActorCuller;
+}
+}   // namespace ns_init_DEG_1_HighActorCuller
+
+// @f4 0x142aa9750
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller {
+extern unsigned char EmptyIdentifierSC_HighActorCuller[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HighActorCuller, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HighActorCuller
+
+// @f4 0x142aa9760
+namespace ns_init_bhkConvert_fBS2HkScaleSC_HighActorCuller {
+extern float fHk2BSScaleSC_HighActorCuller;
+extern float fBS2HkScaleSC_HighActorCuller;
+
+float init_bhkConvert_fBS2HkScaleSC_HighActorCuller()
+{
+    fBS2HkScaleSC_HighActorCuller = 1.0f / fHk2BSScaleSC_HighActorCuller;
+    return 1.0f / fHk2BSScaleSC_HighActorCuller;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HighActorCuller
+
+// @f4 0x142aa9780
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller {
+extern float DEG_15_HighActorCuller;
+extern float fMaxAngleToConsiderForwardC_HighActorCuller;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller()
+{
+    fMaxAngleToConsiderForwardC_HighActorCuller = DEG_15_HighActorCuller;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HighActorCuller
+
+// @f4 0x142aa97a0
+namespace ns_init_Movement_Constants_fSmallAngleS_HighActorCuller {
+extern float DEG_1_HighActorCuller;
+extern float fSmallAngleS_HighActorCuller;
+
+void init_Movement_Constants_fSmallAngleS_HighActorCuller()
+{
+    fSmallAngleS_HighActorCuller = DEG_1_HighActorCuller;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_HighActorCuller
+
+// @f4 0x142aa97c0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HighActorCuller {
+extern float DEG_1_HighActorCuller;
+extern float fSmallAngleSpeedS_HighActorCuller;
+
+void init_Movement_Constants_fSmallAngleSpeedS_HighActorCuller()
+{
+    fSmallAngleSpeedS_HighActorCuller = DEG_1_HighActorCuller;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HighActorCuller
+
+// @f4 0x142aa97e0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_HighActorCuller {
+extern float fBS2HkScaleSC_HighActorCuller;
+extern float vBS2HkScaleSC_HighActorCuller;
+extern float vBS2HkScaleSC_m128_f32_1_HighActorCuller;
+extern float vBS2HkScaleSC_m128_f32_2_HighActorCuller;
+
+void init_bhkConvert_vBS2HkScaleSC_HighActorCuller()
+{
+	vBS2HkScaleSC_HighActorCuller = fBS2HkScaleSC_HighActorCuller;
+	vBS2HkScaleSC_m128_f32_1_HighActorCuller = fBS2HkScaleSC_HighActorCuller;
+	vBS2HkScaleSC_m128_f32_2_HighActorCuller = fBS2HkScaleSC_HighActorCuller;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HighActorCuller
+
+// @f4 0x142aa9810
+namespace ns_init_bhkConvert_vHk2BSScaleSC_HighActorCuller {
+extern float fHk2BSScaleSC_HighActorCuller;
+extern float vHk2BSScaleSC_HighActorCuller;
+extern float vHk2BSScaleSC_m128_f32_1_HighActorCuller;
+extern float vHk2BSScaleSC_m128_f32_2_HighActorCuller;
+
+void init_bhkConvert_vHk2BSScaleSC_HighActorCuller()
+{
+	vHk2BSScaleSC_HighActorCuller = fHk2BSScaleSC_HighActorCuller;
+	vHk2BSScaleSC_m128_f32_1_HighActorCuller = fHk2BSScaleSC_HighActorCuller;
+	vHk2BSScaleSC_m128_f32_2_HighActorCuller = fHk2BSScaleSC_HighActorCuller;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HighActorCuller
+
+// @f4 0x142be0070
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HighActorCuller
+
+// @f4 0x142be00d0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller
+
+// @f4 0x142be00e0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_2
+
+// @f4 0x142be00f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_3
+
+// @f4 0x142be0100
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_4
+
+// @f4 0x142be0110
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HighActorCuller_5

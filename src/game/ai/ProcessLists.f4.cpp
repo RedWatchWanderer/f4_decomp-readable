@@ -1,0 +1,13519 @@
+// Functions of game/ai/ProcessLists in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include "BSSimpleList.h"
+#include "BSTEventSink.h"
+#include <intrin.h>
+#include <float.h>
+#include "BSTArray_inst.h"
+#include "BSPointerHandle.h"
+#include "BSHandleRefObject.h"
+#include "TESForm.h"
+#include "NiRefObject.h"
+#include "MemoryManager.h"
+#include <new>
+#include "Actor.h"
+#include "AIProcess.h"
+#include "NiPoint3.h"
+#include "Setting.h"
+#include <type_traits>
+#include <stddef.h>
+#include "TESObjectREFR.h"
+#include <utility>
+#include "NiPointer.h"
+#include "NiObject.h"
+#include <string.h>
+
+// @f4 0x140f03ba0
+namespace ns_ProcessLists_ProcessActorsAnimationPose {
+class TESObjectREFR;
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+namespace BSContainer {
+    enum ForEachResult {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+class TESObjectCELL {
+public:
+    // src: PC_PDB_2019 0x1404996a0 (one instantiation of this template)
+    template <class Func>
+    BSContainer::ForEachResult ForEachReference(const Func& func)
+    {
+        BSAutoLock<BSSpinLock> guard(spinLock);
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (int32_t i = static_cast<int32_t>(referenceCount.size) - 1; i >= 0 && result == BSContainer::kContinue; --i) {
+            NiPointer<TESObjectREFR>* refs = static_cast<NiPointer<TESObjectREFR>*>(references.data);
+            result = func(refs[static_cast<uint32_t>(i)]);
+        }
+        return result;
+    }
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    BSTArrayHeapAllocator references;     // src: reasoned name
+    BSTArrayBase referenceCount;          // src: reasoned name
+    uint32_t unk84;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    BSSpinLock spinLock;                  // src: reasoned name
+};
+
+// Resets the animation pose of each actor of a cell.  src: reasoned name
+struct ActorAnimationPose_ProcessActorsAnimationPoseFunctor_operator_call {
+    BSContainer::ForEachResult operator()(NiPointer<TESObjectREFR>& ref) const;  // 0x140f19450
+};
+
+class ProcessLists {
+public:
+    void ProcessActorsAnimationPose(TESObjectCELL* cell);
+
+    uint64_t unk000;
+    uint64_t unk008;
+    uint64_t unk010;
+    uint64_t unk018;
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0A0;
+    uint64_t unk0A8;
+    uint64_t unk0B0;
+    uint64_t unk0B8;
+    uint64_t unk0C0;
+    uint64_t unk0C8;
+    uint64_t unk0D0;
+    uint64_t unk0D8;
+    uint64_t unk0E0;
+    uint64_t unk0E8;
+    uint64_t unk0F0;
+    uint64_t unk0F8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1A0;
+    uint64_t unk1A8;
+    uint64_t unk1B0;
+    uint64_t unk1B8;
+    uint64_t unk1C0;
+    uint64_t unk1C8;
+    uint64_t unk1D0;
+    uint64_t unk1D8;
+    uint64_t unk1E0;
+    uint64_t unk1E8;
+    uint64_t unk1F0;
+    uint64_t unk1F8;
+    uint64_t unk200;
+    uint64_t unk208;
+    uint32_t unk210;
+    uint16_t unk214;
+    uint8_t unk216;
+    bool processingAnimationPose;         // src: reasoned name
+};
+
+// src: PC_PDB_2019 0x140f03ba0
+void ProcessLists::ProcessActorsAnimationPose(TESObjectCELL* cell)
+{
+    ActorAnimationPose_ProcessActorsAnimationPoseFunctor_operator_call functor;
+    cell->ForEachReference(functor);
+    processingAnimationPose = false;
+}
+}   // namespace ns_ProcessLists_ProcessActorsAnimationPose
+
+// @f4 0x140f03c70
+namespace ns_ProcessLists_ChangeProcessLevelTempList {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+template <unsigned int INDEX_BITS, unsigned int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << INDEX_BITS) - 1,
+        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
+        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
+    };
+
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long m_uiRefCount;  // +08
+};
+
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        T* pObject = m_pObject;
+        if (pObject)
+            pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* const& apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (TESForm); only what this function uses
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    void SetNeedToChangeProcess(bool abNeed);
+
+    void* pSourceFiles;         // +08
+    unsigned int uiFormFlags;   // +10
+    unsigned int uiFormID;      // +14
+    unsigned short usInGameFormFlags;   // +18
+    unsigned char cFormType;    // +1A
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+class PlayerCharacter
+{
+public:
+    bool IsSleepingorResting();
+};
+
+// One slot of the global reference handle table (names are guesses).
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type. This form clears a stale handle.
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+            {
+                aspObject = 0;
+                ahHandle.uiHandle = 0;
+            }
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+namespace DeferredDeleter
+{
+    void Add(const BSPointerHandle<TESObjectREFR>& ahRef);
+}
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    class iterator
+    {
+    public:
+        iterator(T* apEntry) : pEntry(apEntry) {}
+        iterator(BSTArray& arArray, unsigned int auiIndex)
+            : pEntry(arArray.size == 0 ? 0 : static_cast<T*>(arArray.data) + auiIndex) {}
+        ~iterator() {}
+
+        iterator& operator=(const iterator& arOther)
+        {
+            if (this != &arOther)
+                pEntry = arOther.pEntry;
+            return *this;
+        }
+        T& operator*() const { return *pEntry; }
+        iterator& operator++() { ++pEntry; return *this; }
+        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
+
+        T* pEntry;
+    };
+
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+
+    void Remove(uint32_t auiIndex, uint32_t auiCount)
+    {
+        if (size == auiCount)
+        {
+            if (this->data)
+                size = 0;
+        }
+        else
+        {
+            MoveItems(this->data, auiIndex, auiIndex + auiCount, size - auiIndex - auiCount, sizeof(T));
+            size -= auiCount;
+        }
+    }
+
+    iterator RemoveAt(const iterator& aIter)
+    {
+        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - static_cast<T*>(this->data));
+        Remove(uiIndex, 1);
+        return iterator(*this, uiIndex);
+    }
+
+    // Removes every item the functor marks, until it says stop.
+    template <class F>
+    __forceinline void ConditionalRemove(const F& aFunctor, bool abRemoveFast)
+    {
+        iterator it = begin();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (it != end() && eResult == BSContainer::kContinue)
+        {
+            bool bshouldDelete = false;
+            eResult = aFunctor(*it, bshouldDelete);
+            if (bshouldDelete)
+                it = RemoveAt(it);
+            else
+                ++it;
+        }
+    }
+};
+
+class BSTObjectArenaScrapAllocBase
+{
+public:
+    BSTObjectArenaScrapAllocBase();
+
+    void* pScrapHeap;   // name is a guess
+};
+
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
+{
+};
+
+// A list of items kept in fixed-size pages.  src: PC_PDB_2019 (class name); field names are guesses
+template <class T, class Allocator, unsigned int PageCount>
+class BSTObjectArena : public Allocator
+{
+public:
+    struct Page
+    {
+        T Items[PageCount];
+        Page* pNext;
+    };
+
+    class iterator
+    {
+    public:
+        iterator(T* apEntry, Page* apPage) : pEntry(apEntry), pPage(apPage) {}
+
+        T& operator*() const { return *pEntry; }
+        iterator& operator++()
+        {
+            ++pEntry;
+            if (pEntry >= pPage->Items + PageCount)
+            {
+                pPage = pPage->pNext;
+                if (pPage)
+                    pEntry = pPage->Items;
+            }
+            return *this;
+        }
+        bool operator!=(const iterator& arOther) const { return pEntry != arOther.pEntry; }
+
+        T* pEntry;
+        Page* pPage;
+    };
+
+    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pAddPos(0), pHeadPos(0), uiSize(0) {}
+    ~BSTObjectArena();
+
+    iterator end()
+    {
+        T* pPos = pAddPos;
+        if (pCurr && pPos >= pCurr->Items + PageCount && pCurr->pNext)
+            pPos = pCurr->pNext->Items;
+        return iterator(pPos, 0);
+    }
+    iterator begin()
+    {
+        return pHeadPos == pAddPos ? end() : iterator(pHead ? pHeadPos : 0, pHead);
+    }
+
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    T* pAddPos;
+    T* pHeadPos;
+    unsigned int uiSize;
+};
+
+// The thread's memory context.
+extern __declspec(thread) unsigned int etMemContextS_2;
+
+// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
+enum MEM_CONTEXT
+{
+};
+
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+    {
+        etMemContextS_2 = eContext;
+    }
+    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+
+    MEM_CONTEXT eOldContext;
+};
+
+extern BSSpinLock TempChangeListLock_2;          // TempChangeListLock
+extern PlayerCharacter* pPlayer_2;    // the player
+
+class ProcessLists;
+typedef BSTObjectArena<BSPointerHandle<TESObjectREFR>, BSTObjectArenaScrapAlloc, 32> RefHandleArena;
+
+struct lambda_af77669a1150b59012f88097e8934466;
+
+// The lambda's operator(), compiled by the game as its own function; called with the closure first.
+BSContainer::ForEachResult lambda_af77669a_operator_call(const lambda_af77669a1150b59012f88097e8934466* apClosure, BSPointerHandle<TESObjectREFR>& ahItem, bool& abShouldDelete);
+
+// The test run on each queued reference.  src: PC_PDB_2019 (lambda in ChangeProcessLevelTempList)
+struct lambda_af77669a1150b59012f88097e8934466
+{
+    ProcessLists* pThis;
+    RefHandleArena* pRefsToDeferDeleteA;
+
+    BSContainer::ForEachResult operator()(BSPointerHandle<TESObjectREFR>& ahItem, bool& abShouldDelete) const
+    {
+        return lambda_af77669a_operator_call(this, ahItem, abShouldDelete);
+    }
+};
+
+class Actor;
+class Crime;
+class BSTempEffect;
+class MuzzleFlash;
+struct PositionPlayerEvent;
+struct BSTSingletonSDMOpStaticBuffer;
+
+// src: PC_PDB_2019 (BSSemaphore, 8 bytes); its members are not used here
+struct BSSemaphore
+{
+    unsigned __int64 uiUnknown00;   // meaning unknown
+};
+
+// src: PC_PDB_2019 (BSTSingletonSDM base at +008); its contents are not used here
+template <class T, class Policy>
+struct BSTSingletonSDM
+{
+    unsigned char ucUnknown00;   // meaning unknown
+};
+
+// src: PC_PDB_2019 (ProcessLists, 536 bytes); members past TempShouldMoveArray are left out
+class ProcessLists : public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    void ChangeProcessLevelTempList();
+
+    BSSemaphore MovementSyncSema;                                       // +010
+    float fCrimeUpdateTimer;                                            // +018
+    float fRemoveExcessDeadTimer;                                       // +01C
+    int iNumberHighActors;                                              // +020
+    int iNumberFullyEnabledHighActors;                                  // +024
+    int iCrimeNumber;                                                   // +028
+    BSPointerHandle<Actor> hStatdetect;                                 // +02C
+    bool bRunDetection;                                                 // +030
+    bool bShowDetectionStats;                                           // +031
+    bool bProcessHigh;                                                  // +032
+    bool bProcessLow;                                                   // +033
+    bool bProcessMHigh;                                                 // +034
+    bool bProcessMLow;                                                  // +035
+    bool bProcessSche;                                                  // +036
+    bool bShowSubtitle;                                                 // +037
+    bool bUpdatingLowList;                                              // +038
+    float fSecondsPassedNoProcess;                                      // +03C
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;             // +040
+    BSTArray<BSPointerHandle<Actor> > LowActorHandleArray;              // +058
+    BSTArray<BSPointerHandle<Actor> > MiddleHighActorHandleArray;       // +070
+    BSTArray<BSPointerHandle<Actor> > MiddleLowActorHandleArray;        // +088
+    BSTArray<BSPointerHandle<Actor> >* AllProcessArrays[4];             // +0A0
+    BSSimpleList<Crime*>* GlobalCrimeListArray[7];                      // +0C0
+    BSTArray<NiPointer<BSTempEffect> > GlobalTempEffectA;               // +0F8
+    BSSpinLock GlobalEffectsLock;                                       // +110
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;                    // +118
+    BSSpinLock MagicEffectsLock;                                        // +130
+    BSTArray<NiPointer<BSTempEffect> > InterfaceEffectA;                // +138
+    BSSpinLock InterfaceEffectsLock;                                    // +150
+    BSSimpleList<MuzzleFlash*> ReferenceMuzzleFlashList;                // +158
+    BSTArray<BSPointerHandle<TESObjectREFR> > TempShouldMoveArray;      // +168
+};
+
+// src: PC_PDB_2019 0x140f03c70
+void ProcessLists::ChangeProcessLevelTempList()
+{
+    BSAutoLock<BSSpinLock> kLock(TempChangeListLock_2);
+    AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x70), false, 0, 0);
+    if (!pPlayer_2->IsSleepingorResting())
+    {
+        RefHandleArena refsToDeferDeleteA;
+        lambda_af77669a1150b59012f88097e8934466 kTest = { this, &refsToDeferDeleteA };
+        TempShouldMoveArray.ConditionalRemove(kTest, false);
+
+        for (RefHandleArena::iterator it = refsToDeferDeleteA.begin(), e = refsToDeferDeleteA.end(); it != e; ++it)
+        {
+            BSPointerHandle<TESObjectREFR> href = *it;
+            DeferredDeleter::Add(href);
+        }
+
+        BSTArray<BSPointerHandle<TESObjectREFR> >& kArray = TempShouldMoveArray;
+        BSTArray<BSPointerHandle<TESObjectREFR> >::iterator it(0);
+        it = kArray.begin();
+        for (BSTArray<BSPointerHandle<TESObjectREFR> >::iterator e = kArray.end(); it != e; ++it)
+        {
+            BSPointerHandle<TESObjectREFR> hitem = *it;
+            NiPointer<TESObjectREFR> spref;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hitem, spref);
+            if (spref)
+                spref->SetNeedToChangeProcess(true);
+        }
+    }
+}
+}   // namespace ns_ProcessLists_ChangeProcessLevelTempList
+
+// @f4 0x140f04000
+namespace ns_ProcessLists_UpdateFollowerTempList {
+class Actor;
+class AIProcess;
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long refCount;
+  void Release() {
+    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+class TESForm {
+public:
+  virtual ~TESForm();
+  void *sourceFiles;
+  unsigned flags;
+  unsigned formID;
+  unsigned short formInfo;
+  unsigned char formType;
+  char formState[5];
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  Actor *AsActor();
+};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    if (ptr)
+      ptr->Release();
+  }
+  void Set(T *value) {
+    T *old = ptr;
+    if (old != value) {
+      if (value)
+        _InterlockedIncrement(&value->refCount);
+      ptr = value;
+      if (old)
+        old->Release();
+    }
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle() { value = 0; }
+
+  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> RefHandle;
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+                  NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        handle.value = 0;
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> const &handle,
+                  NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+};
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
+
+class BSTArrayIteratorBase {
+public:
+    ~BSTArrayIteratorBase() {}
+};
+
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+    T* current;
+    explicit BSTArrayIterator(T* p) : current(p) {}
+    T& operator*() const { return *current; }
+    BSTArrayIterator& operator++() { ++current; return *this; }
+    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
+};
+
+template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+    typedef BSTArrayIterator<T> Iterator;
+    Iterator begin() {
+        T* first = 0;
+        if (size) first = static_cast<T*>(data);
+        return Iterator(first);
+    }
+    Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
+};
+
+class TESPackage {
+public:
+    char packageData[0x24];
+    unsigned char packType;
+};
+
+class Actor : public TESObjectREFR {
+public:
+    char referenceData[0x2d0 - 0x30];
+    unsigned actorFlags;
+    char actorData[0x300 - 0x2d4];
+    AIProcess *currentProcess;
+    RefHandle GetCurrentPackageTarget();
+};
+inline Actor *TESObjectREFR::AsActor() {
+    return formType == 0x41 ? static_cast<Actor *>(this) : 0;
+}
+class ProcessLists {
+public:
+    char processLists[0x168];
+    BSTArray<RefHandle> TempShouldMoveArray;
+    void UpdateFollowerTempList();
+};
+extern TESObjectREFR *pPlayer_2;
+extern TESPackage *AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess *self);
+extern void AIProcess_CreateFollowforEscort(AIProcess *self, Actor *apActor, TESPackage *apEscort);
+extern float TESPackage_GetPackageRadiusActorToRefTarget(TESPackage *self, Actor *apMobileObject, bool);
+extern void Actor_AddFollower(Actor *self, Actor *apFollower, float afIntendedDistance);
+
+inline bool IsBitSet(unsigned flags, unsigned bit) {
+    return ((flags >> bit) & 1) != 0;
+}
+
+struct ResolvedRef : NiPointer<TESObjectREFR> {
+    explicit ResolvedRef(const RefHandle &h) { RefManager::GetSmartPointer(h, *this); }
+};
+// src: PC_PDB_2019 0x140f04000
+void ProcessLists::UpdateFollowerTempList() {
+    for (RefHandle hactor : TempShouldMoveArray) {
+        NiPointer<TESObjectREFR> spactor;
+        RefManager::GetSmartPointer(hactor, spactor);
+        if (!spactor.ptr)
+            continue;
+        Actor *actor = spactor.ptr->AsActor();
+        if (!actor || IsBitSet(actor->actorFlags, 9) || IsBitSet(actor->flags, 21) ||
+            !IsBitSet(actor->actorFlags, 1) || !actor->currentProcess ||
+            !AIProcess_GetPackageThatIsRunning_AIProcess_2(actor->currentProcess))
+            continue;
+        ResolvedRef sptarget(actor->GetCurrentPackageTarget());
+        TESPackage *package = AIProcess_GetPackageThatIsRunning_AIProcess_2(actor->currentProcess);
+        if (sptarget.ptr && package) {
+            if (package->packType == 2) {
+                if (sptarget.ptr->AsActor())
+                    AIProcess_CreateFollowforEscort(actor->currentProcess, actor, package);
+            } else if (sptarget.ptr != pPlayer_2) {
+                if (Actor *follower = sptarget.ptr->AsActor())
+                    Actor_AddFollower(actor, follower, TESPackage_GetPackageRadiusActorToRefTarget(package, follower, false));
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_UpdateFollowerTempList
+
+// @f4 0x140f041e0
+namespace ns_ProcessLists_UpdateProcessLists {
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long refCount;
+  void Release() {
+    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+class TESForm {
+public:
+  virtual ~TESForm();
+  void *sourceFiles;
+  unsigned flags;
+  unsigned formID;
+  char formState[8];
+};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+  NiPointer(const NiPointer &other) : ptr(other.ptr) {
+    if (ptr)
+      _InterlockedIncrement(&ptr->refCount);
+  }
+  ~NiPointer() {
+    if (ptr)
+      ptr->Release();
+  }
+  void Set(T *value) {
+    T *old = ptr;
+    if (old != value) {
+      if (value)
+        _InterlockedIncrement(&value->refCount);
+      ptr = value;
+      if (old)
+        old->Release();
+    }
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle() {}
+  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+};
+struct BSTArrayIteratorBase {
+  ~BSTArrayIteratorBase() {}
+};
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+  T *current;
+  explicit BSTArrayIterator(T *p) : current(p) {}
+  T &operator*() const { return *current; }
+  BSTArrayIterator &operator++() {
+    ++current;
+    return *this;
+  }
+  bool operator!=(const BSTArrayIterator &other) const {
+    return current != other.current;
+  }
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  typedef BSTArrayIterator<T> Iterator;
+  Iterator begin() const {
+    T *first;
+    if (!size)
+      first = 0;
+    else
+      first = static_cast<T *>(data);
+    return Iterator(first);
+  }
+  Iterator end() const {
+    T *last;
+    if (!size)
+      last = nullptr;
+    else
+      last = static_cast<T *>(data) + size;
+    return Iterator(last);
+  }
+};
+class Actor;
+class TESObjectREFR;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
+    RefrHandle;
+class BSReadWriteLock {
+public:
+  void LockForWrite();
+  void UnlockWrite();
+};
+class WriteGuard {
+  BSReadWriteLock *lock;
+
+public:
+  WriteGuard(BSReadWriteLock *p) : lock(p) { lock->LockForWrite(); }
+  WriteGuard(WriteGuard &&other) : lock(other.lock) { other.lock = 0; }
+  ~WriteGuard() {
+    if (lock)
+      lock->UnlockWrite();
+  }
+};
+class ExtraFollower {
+public:
+  struct FollowerInfo {
+    ActorHandle hActor;
+    float fIntendedFollowDistance;
+  };
+  char extraHeader[0x18];
+  BSTArray<FollowerInfo> ActorFollowerArray;
+};
+class ExtraDataList {
+public:
+  char extraData[0x20];
+  BSReadWriteLock lock;
+  ExtraFollower *GetFollowerExtra();
+  void RemoveFollowerExtra();
+  WriteGuard LockForWrite() { return WriteGuard(&lock); }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  char referenceData[0xd0];
+  ExtraDataList *extraList;
+  ExtraDataList *GetExtraDataList() const { return extraList; }
+};
+class AIProcess;
+class Actor : public TESObjectREFR {
+public:
+    char actorData[0x300 - 0x108];
+    AIProcess *currentProcess;
+};
+class PlayerCharacter : public Actor {
+public:
+    RefrHandle GetRecentActionObject() const;
+};
+class Calendar;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern PlayerCharacter *pPlayer_2;
+extern int Main_iSceneIsComplex;
+extern unsigned hPlayer_2;
+extern float appTimer_fDelta, fSystemTimeClock, AIProcess_fCurrentGameHour;
+extern unsigned AIProcess_iCurrentGameYear;
+extern int AIProcess_eCurrentGameMonth;
+extern unsigned char AIProcess_cCurrentGameDay;
+extern float fProcessListsUpdateHighFrameRate_uValue_str, fProcessListsUpdateTimeMax_uValue_str, fProcessListsUpdateLowFrameRate_uValue_str, fProcessListsUpdateTimeMin_uValue_str;
+extern long LowListIndex_Active;
+extern void *LowListIndex_EndEvent;
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
+extern __declspec(thread) unsigned etMemContextS_2;
+struct MemoryContext {
+    unsigned previous;
+    MemoryContext(unsigned id) : previous(etMemContextS_2) { etMemContextS_2 = id; }
+    ~MemoryContext() { etMemContextS_2 = previous; }
+};
+class LowListIndex {
+public:
+    LowListIndex(float, float, bool, float, unsigned);
+    ~LowListIndex() {
+        _InterlockedDecrement(&LowListIndex_Active);
+        SetEvent(LowListIndex_EndEvent);
+    }
+};
+class ProcessLists {
+    char listState[0x18];
+    float fCrimeUpdateTimer;
+    char highProcessData[0x58 - 0x1c];
+    BSTArray<ActorHandle> LowActorHandleArray;
+    char processQueues[0x200 - 0x70];
+    float fPlayerActionCommentTimer, fPlayerKnockObjectCommentTimer;
+    unsigned iCurrentLowActor, iCurrentMiddleHighActor, iCurrentMiddleLowActor;
+    bool bRunSchedules;
+public:
+    void UpdateProcessLists();
+};
+extern float Calendar_GetHour(Calendar const *self);
+extern unsigned int Calendar_GetYear(Calendar const *self);
+extern int Calendar_GetMonth(Calendar const *self);
+extern int Calendar_GetDay(Calendar const *self);
+extern int PlayerCharacter_GetRecentAction(PlayerCharacter const *self);
+extern void CommentOnPlayerAction_PLAYER_ACTION_TESObjectREFR_float_float(int eAction, class TESObjectREFR * apObject, float & fPlayerActionCommentTimer, float fPlayerKnockObjectCommentTimer);
+extern void BSDoorHavokController_ReenableDoors();
+extern void ExtraFollower_RemoveNonFollowers(ExtraFollower *self, class Actor & arLeader);
+
+extern int Actor_GetCurrentProcessType(Actor const *self);
+extern void AIProcess_SetLastTimeProcessed(AIProcess *self, float afTime, bool aAffectMovement);
+extern void ProcessLists_UpdateMiddleHighList(ProcessLists *self, bool abCheckTime);
+extern void ProcessLists_DoUpdateLowList(ProcessLists *self, bool abCheckTime);
+extern void ProcessLists_UpdateTheCrimeList(ProcessLists *self);
+
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(
+      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+      NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+};
+struct RecentReference : NiPointer<TESObjectREFR> {
+    explicit RecentReference(const RefrHandle &handle) {
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, *this);
+    }
+};
+
+// src: PC_PDB_2019 0x140f041e0
+void ProcessLists::UpdateProcessLists() {
+    MemoryContext context(0x70);
+    if (!bRunSchedules) return;
+    AIProcess_fCurrentGameHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+    AIProcess_iCurrentGameYear = Calendar_GetYear(BSTSingletonSDMBase_pinstanceS_34);
+    AIProcess_eCurrentGameMonth = Calendar_GetMonth(BSTSingletonSDMBase_pinstanceS_34);
+    AIProcess_cCurrentGameDay = static_cast<unsigned char>(Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34));
+    if (fPlayerActionCommentTimer >= 0) fPlayerActionCommentTimer -= appTimer_fDelta;
+    if (fPlayerKnockObjectCommentTimer >= 0) fPlayerKnockObjectCommentTimer -= appTimer_fDelta;
+    if (!Main_iSceneIsComplex) {
+        RecentReference sprecent(pPlayer_2->GetRecentActionObject());
+        if (sprecent.ptr)
+            CommentOnPlayerAction_PLAYER_ACTION_TESObjectREFR_float_float(PlayerCharacter_GetRecentAction(pPlayer_2), sprecent.ptr, fPlayerActionCommentTimer, fPlayerKnockObjectCommentTimer);
+    }
+    BSDoorHavokController_ReenableDoors();
+    const float delta = appTimer_fDelta;
+    fSystemTimeClock += delta;
+    if (fSystemTimeClock > 100000.0f) fSystemTimeClock = 0;
+    if (_isnan(fSystemTimeClock) || !_finite(fSystemTimeClock)) fSystemTimeClock = 0;
+    {
+        WriteGuard guard = pPlayer_2->extraList->LockForWrite();
+        ExtraFollower *followers = pPlayer_2->GetExtraDataList()->GetFollowerExtra();
+        if (followers) {
+            ExtraFollower_RemoveNonFollowers(followers, *pPlayer_2);
+            if (!followers->ActorFollowerArray.size) pPlayer_2->extraList->RemoveFollowerExtra();
+            else {
+                for (const auto &info : followers->ActorFollowerArray) {
+                    if (info.hActor.value == hPlayer_2) continue;
+                    NiPointer<Actor> sptarget;
+                    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(info.hActor, sptarget);
+                    if (sptarget.ptr && sptarget.ptr->currentProcess && Actor_GetCurrentProcessType(sptarget.ptr) != 0) {
+                        AIProcess *process = sptarget.ptr->currentProcess;
+                        AIProcess_SetLastTimeProcessed(process, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34) - 1.0f, true);
+                    }
+                }
+            }
+        }
+    }
+    if (!Main_iSceneIsComplex) {
+        float fps = delta > 0 ? 1.0f / delta : 0;
+        float time = fProcessListsUpdateTimeMax_uValue_str;
+        if (!(fps >= fProcessListsUpdateHighFrameRate_uValue_str)) {
+            if (!(fps >= fProcessListsUpdateLowFrameRate_uValue_str)) time = fProcessListsUpdateTimeMin_uValue_str;
+            else time = (fps / (fProcessListsUpdateLowFrameRate_uValue_str + fProcessListsUpdateHighFrameRate_uValue_str)) * (fProcessListsUpdateTimeMin_uValue_str + time);
+        }
+        unsigned actorCount = LowActorHandleArray.size;
+        LowListIndex Indexer(time, Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34), false, 0, actorCount);
+        ProcessLists_UpdateMiddleHighList(this, true);
+        ProcessLists_DoUpdateLowList(this, true);
+        fCrimeUpdateTimer -= delta;
+        if (!(fCrimeUpdateTimer > 0)) ProcessLists_UpdateTheCrimeList(this);
+    }
+}
+}   // namespace ns_ProcessLists_UpdateProcessLists
+
+// @f4 0x140f04650
+namespace ns_ProcessLists_RemoveStaleHandles {
+struct HandleEntry {
+  unsigned iHandleEntryBits;
+  BSHandleRefObject *pObject;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+class Actor;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+
+inline bool IsHandleValid(ActorHandle aHandle) {
+  const unsigned iIndex = aHandle.iBits & 0x1fffff;
+  const HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+  if (!(rEntry.iHandleEntryBits & 0x4000000) ||
+      (rEntry.iHandleEntryBits & 0x3e00000) != (aHandle.iBits & 0x3e00000))
+    return false;
+  return (rEntry.pObject->m_uiRefCount >> 11) == iIndex;
+}
+
+enum VisitAction { Stop, Continue };
+
+struct RemoveStaleHandle {
+  VisitAction operator()(const ActorHandle &handle, bool &remove) const {
+    remove = !IsHandleValid(handle);
+    return Continue;
+  }
+};
+
+struct BSTArrayIteratorBase {
+  ~BSTArrayIteratorBase() {}
+};
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+  T *current;
+  explicit BSTArrayIterator(T *p) : current(p) {}
+  T &operator*() const { return *current; }
+  BSTArrayIterator &operator++() {
+    ++current;
+    return *this;
+  }
+  bool operator!=(const BSTArrayIterator &other) const {
+    return current != other.current;
+  }
+};
+
+// The process lists erase a stale handle by moving the last handle into its slot.
+template <class T> class ProcessArray : public BSTArray<T, BSTArrayHeapAllocator> {
+public:
+  typedef BSTArrayIterator<T> iterator;
+  iterator begin() {
+    T *first;
+    if (!size)
+      first = 0;
+    else
+      first = static_cast<T *>(data);
+    return iterator(first);
+  }
+
+  iterator end() {
+    T *last;
+    if (!size)
+      last = 0;
+    else
+      last = static_cast<T *>(data) + size;
+    return iterator(last);
+  }
+
+  void RemoveFast(uint32_t auiIndex, uint32_t auiCount = 1) {
+    uint32_t uiRemain = size - auiIndex - auiCount;
+    uint32_t uiMove = uiRemain < auiCount ? uiRemain : auiCount;
+    MoveItems(data, auiIndex, size - uiMove, uiMove, sizeof(T));
+    size -= auiCount;
+  }
+
+  iterator erase(const iterator &aIter) {
+    uint32_t uiIndex = static_cast<uint32_t>(aIter.current - static_cast<T *>(data));
+    RemoveFast(uiIndex);
+    if (!size)
+      return iterator(0);
+    return iterator(static_cast<T *>(data) + uiIndex);
+  }
+
+  template <class Visitor> __forceinline void ConditionalRemove(const Visitor &visit) {
+    iterator it = begin();
+    VisitAction action = Continue;
+    while (it != end() && action == Continue) {
+      bool remove = false;
+      action = visit(*it, remove);
+      if (remove)
+        it = erase(it);
+      else
+        ++it;
+    }
+  }
+};
+
+extern BSSpinLock ProcessArraysLock;
+
+class ProcessLists {
+public:
+  unsigned char processState[0x40];
+  ProcessArray<ActorHandle> HighActorHandleArray;
+  ProcessArray<ActorHandle> LowActorHandleArray;
+  ProcessArray<ActorHandle> MiddleHighActorHandleArray;
+  ProcessArray<ActorHandle> MiddleLowActorHandleArray;
+  ProcessArray<ActorHandle> *AllProcessArrays[4];
+  void RemoveStaleHandles();
+};
+
+// src: PC_PDB_2019 0x140f04650
+void ProcessLists::RemoveStaleHandles() {
+  BSAutoLock<BSSpinLock> locker(ProcessArraysLock);
+  for (ProcessArray<ActorHandle> *pArray : AllProcessArrays) {
+    if (pArray)
+      pArray->ConditionalRemove(RemoveStaleHandle());
+  }
+}
+}   // namespace ns_ProcessLists_RemoveStaleHandles
+
+// @f4 0x140f04810
+namespace ns_ProcessLists_LowMovementMessages {
+class Actor;
+class TESObjectREFR;
+class HandleManager;
+class MovementControllerNPC
+{
+public:
+    void ProcessMessages();
+};
+
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << INDEX_BITS) - 1,
+        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
+        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
+    };
+
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+typedef BSPointerHandle<Actor> ActorHandle;
+
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    T* pPtr;
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    long m_uiRefCount;
+};
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
+class TESFile;
+class TESFileContainer
+{
+public:
+    TESFile** pFiles;  // name is a guess
+};
+class TESForm : public BaseFormComponent
+{
+public:
+    TESFileContainer SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+class Actor : public TESObjectREFR
+{
+public:
+    const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* const& apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// A handle table entry. The type and member names are guesses.
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type.
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+            {
+                ahHandle.uiHandle = 0;
+                aspObject = 0;
+            }
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+namespace BSTLocklessQueue
+{
+    template <class T, int Count, int Tag> class PtrMultiProdCons
+    {
+    public:
+        T* Next();
+        void Add(T*);
+    };
+}
+extern BSTLocklessQueue::PtrMultiProdCons<ActorHandle, 2048, 0> MovementMessageQueue_Queued_QueueA_0;
+extern BSTLocklessQueue::PtrMultiProdCons<ActorHandle, 2048, 0> MovementMessageQueue_Free_QueueA_0;
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+template <class T> class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+class BSSemaphore
+{
+public:
+    void* hSemaphore;  // name is a guess
+};
+class PositionPlayerEvent;
+class Crime;
+class BSTempEffect;
+class MuzzleFlash;
+class SyncQueueObj;
+class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
+                     public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    void LowMovementMessages();
+    BSSemaphore MovementSyncSema;
+    float fCrimeUpdateTimer;
+    float fRemoveExcessDeadTimer;
+    int iNumberHighActors;
+    int iNumberFullyEnabledHighActors;
+    int iCrimeNumber;
+    ActorHandle hStatdetect;
+    bool bRunDetection;
+    bool bShowDetectionStats;
+    bool bProcessHigh;
+    bool bProcessLow;
+    bool bProcessMHigh;
+    bool bProcessMLow;
+    bool bProcessSche;
+    bool bShowSubtitle;
+    bool bUpdatingLowList;
+    float fSecondsPassedNoProcess;
+    BSTArray<ActorHandle> HighActorHandleArray;
+    BSTArray<ActorHandle> LowActorHandleArray;
+    BSTArray<ActorHandle> MiddleHighActorHandleArray;
+    BSTArray<ActorHandle> MiddleLowActorHandleArray;
+    BSTArray<ActorHandle>* AllProcessArrays[4];  // One entry per process level.
+    BSSimpleList<Crime*>* GlobalCrimeListArray[7];  // Seven list pointers in the original layout.
+    BSTArray<NiPointer<BSTempEffect> > GlobalTempEffectA;
+    BSSpinLock GlobalEffectsLock;
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;
+    BSSpinLock MagicEffectsLock;
+    BSTArray<NiPointer<BSTempEffect> > InterfaceEffectA;
+    BSSpinLock InterfaceEffectsLock;
+    BSSimpleList<MuzzleFlash*> ReferenceMuzzleFlashList;
+    BSTArray<BSPointerHandle<TESObjectREFR> > TempShouldMoveArray;
+    BSSimpleList<ActorHandle> AliveActorList;
+    BSSimpleList<ActorHandle> IdleChatterActorList;
+    BSSimpleList<ActorHandle> RandomDialogueActorList;
+    BSTArray<ActorHandle> InitPackageLocationsQueue;
+    BSSpinLock PackageLocationsQueueLock;
+    BSTArray<ActorHandle> InitAnimPositionQueue;
+    BSTArray<BSTSmartPointer<SyncQueueObj> > SyncPositionQueue;
+    float fPlayerActionCommentTimer;
+    float fPlayerKnockObjectCommentTimer;
+    unsigned int iCurrentLowActor;
+    unsigned int iCurrentMiddleHighActor;
+    unsigned int iCurrentMiddleLowActor;
+    bool bRunSchedules;
+};
+
+static_assert(offsetof(ProcessLists, bRunSchedules) == 0x214, "schedule flag offset");
+
+// src: PC_PDB_2019 0x140f04810
+void ProcessLists::LowMovementMessages()
+{
+    if (bRunSchedules)
+    {
+        while (ActorHandle* handle = MovementMessageQueue_Queued_QueueA_0.Next())
+        {
+            NiPointer<Actor> spactor;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(*handle, spactor);
+            if (spactor && spactor->QMovementControllerNPC().pPtr)
+                spactor->QMovementControllerNPC().pPtr->ProcessMessages();
+            *handle = BSUntypedPointerHandle_21_5_hNull;
+            MovementMessageQueue_Free_QueueA_0.Add(handle);
+        }
+    }
+}
+}   // namespace ns_ProcessLists_LowMovementMessages
+
+// @f4 0x140f05460
+namespace ns_ProcessLists_SkipHighListFadeIn {
+// src: PC_PDB_2019 0x140f05460
+// Walks HighActorHandleArray and skips fade-in on each actor's AI process.
+
+class HandleManager;
+
+class TESForm {
+public:
+	virtual ~TESForm();
+};
+
+class BSHandleRefObject {
+public:
+	virtual ~BSHandleRefObject();
+	virtual void DeleteThis();
+
+	unsigned int m_uiRefCount;
+};
+
+class TESObjectREFR : public TESForm {
+public:
+	char _pad[0x18];
+	BSHandleRefObject handleRef;
+};
+
+class Actor;
+
+class AIProcess {
+public:
+	void SkipFadeIn(Actor* apActor);
+};
+
+class Actor : public TESObjectREFR {
+public:
+	char _pad_actor[0x300 - 0x30];
+	AIProcess* pCurrentProcess;
+};
+
+static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
+static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "pCurrentProcess");
+
+template <class T>
+class NiPointer {
+public:
+	T* m_pObject;
+};
+
+template <unsigned int FREE, unsigned int AGE>
+class BSUntypedPointerHandle {
+public:
+	BSUntypedPointerHandle() {}
+	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
+
+	unsigned int m_bits;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+public:
+	BSPointerHandle() {}
+	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+};
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+	static bool GetSmartPointer(
+		BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle,
+		NiPointer<T>& aspPointer);
+};
+
+class BSTArrayIteratorBase {
+public:
+	~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+class BSTArrayIterator : public BSTArrayIteratorBase {
+public:
+	BSTArrayIterator() : p(0) {}
+	explicit BSTArrayIterator(T* ap) : p(ap) {}
+
+	bool operator!=(const BSTArrayIterator& aRhs) const { return p != aRhs.p; }
+	BSTArrayIterator& operator++()
+	{
+		++p;
+		return *this;
+	}
+	T& operator*() const { return *p; }
+
+	T* p;
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+	BSTArrayIterator<T> begin()
+	{
+		T* first = 0;
+		if (size) {
+			first = static_cast<T*>(data);
+		}
+		return BSTArrayIterator<T>(first);
+	}
+
+	BSTArrayIterator<T> end()
+	{
+		T* last;
+		if (!size) {
+			last = 0;
+		} else {
+			last = static_cast<T*>(data) + size;
+		}
+		return BSTArrayIterator<T>(last);
+	}
+};
+
+class ProcessLists {
+public:
+	char _pad[0x40];
+	BSTArray<unsigned int> HighActorHandleArray;
+
+	void SkipHighListFadeIn();
+};
+
+static_assert(offsetof(ProcessLists, HighActorHandleArray) == 0x40, "HighActorHandleArray");
+
+void ProcessLists::SkipHighListFadeIn()
+{
+	for (unsigned int& bits : HighActorHandleArray) {
+		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
+		hactor.m_bits = bits;
+		NiPointer<Actor> spactor;
+		spactor.m_pObject = 0;
+		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+		Actor* pActor = spactor.m_pObject;
+		if (pActor) {
+			pActor->pCurrentProcess->SkipFadeIn(pActor);
+
+			BSHandleRefObject* pRef = &pActor->handleRef;
+			unsigned int uiNewRefCount = static_cast<unsigned int>(
+				_InterlockedDecrement(reinterpret_cast<long*>(&pRef->m_uiRefCount)));
+			if ((uiNewRefCount & 0x3FF) == 0) {
+				pRef->DeleteThis();
+			}
+		}
+	}
+}
+}   // namespace ns_ProcessLists_SkipHighListFadeIn
+
+// @f4 0x140f05580
+namespace ns_ProcessLists_InitPackageLocations {
+class Actor;
+class AIProcess;
+class TESObjectREFR;
+class HandleManager;
+
+inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
+{
+    return ((auiFlags >> auiBit) & 1) != 0;
+}
+
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount() {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+    void reset() {
+        if (m_pObject) {
+            NiPointer previous;
+            previous.m_pObject = m_pObject;
+            m_pObject = nullptr;
+        }
+    }
+    NiPointer& operator=(const NiPointer& arOther) { return *this = arOther.m_pObject; }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+    unsigned int iBits;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut.reset();
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
+
+class BSTArrayIteratorBase {
+public:
+    ~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+struct BSTArrayIterator : BSTArrayIteratorBase {
+    T* pCurrent;
+    explicit BSTArrayIterator(T* p) : pCurrent(p) {}
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+};
+
+template <class T>
+struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+    typedef BSTArrayIterator<T> Iterator;
+    Iterator begin()
+    {
+        return Iterator(!size ? 0 : static_cast<T*>(data));
+    }
+    Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
+    T& operator[](unsigned i) { return static_cast<T*>(data)[i]; }
+    int Find(const T& item) {
+        int index = -1;
+        const unsigned numItems = size;
+        for (unsigned i = 0; i < numItems && index == -1; ++i) {
+            if ((*this)[i].iBits == item.iBits) index = i;
+        }
+        return index;
+    }
+    void RemoveFast(unsigned index) {
+        unsigned remaining = size - index - 1;
+        unsigned count = remaining < 1 ? remaining : 1;
+        MoveItems(data, index, size - count, count, sizeof(T));
+        --size;
+    }
+};
+class ActorValueInfo;
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo&);
+};
+class ActorValue {
+public:
+    char attributes[0xd8];
+    ActorValueInfo* pHEALTH;
+};
+template<class T> class BSTSingletonImplicit { public: static T& QInstance(); };
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    char eventSinks[0x58-0x30];
+    ActorValueOwner actorValues;
+    char referenceState[0xe0-0x60];
+    TESBoundObject* pObjectReference;
+};
+class Actor : public TESObjectREFR {
+public:
+    char actorState[0x300-0xe8];
+    AIProcess* pCurrentProcess;
+    ActorHandle GetActorHandle();
+    void InitPackageLocations(bool);
+    void SetLifeState(int state) {
+        struct Dispatch {
+            void (*preceding[261])();
+            void (*SetLifeState)(Actor*, int);
+        };
+        (*reinterpret_cast<Dispatch* const*>(this))->SetLifeState(this, state);
+    }
+    bool HasUsableBase() const { return !IsBitSet(iFormFlags,5) && pObjectReference; }
+    float Health() {
+        const ActorValueInfo& health = *BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH;
+        return actorValues.GetActorValue(health);
+    }
+};
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+extern BSSpinLock ProcessArraysLock;
+static __forceinline void LockProcessList(BSSpinLock& lock) {
+    unsigned thread = GetCurrentThreadId();
+    if (lock.owningThread == thread)
+        _InterlockedIncrement(reinterpret_cast<long*>(const_cast<unsigned*>(&lock.lockCount)));
+    else {
+        unsigned attempts = 0;
+        while (_InterlockedCompareExchange(reinterpret_cast<long*>(const_cast<unsigned*>(&lock.lockCount)),1,0) != 0) {
+            if (attempts < 10000) { ++attempts; Sleep(0); }
+            else Sleep(1);
+        }
+        lock.owningThread = thread;
+        _mm_mfence();
+    }
+}
+class ProcessLists {
+public:
+    char actorListState[0xa0];
+    BSTArray<ActorHandle>* AllProcessArrays[4];
+    void InitPackageLocations();
+    __forceinline void RemoveLowActor(const ActorHandle& handle) {
+        LockProcessList(ProcessArraysLock);
+        BSTArray<ActorHandle>* list = AllProcessArrays[3];
+        int index = list->Find(handle);
+        if (index != -1) AllProcessArrays[3]->RemoveFast(index);
+        ProcessArraysLock.Unlock();
+    }
+};
+enum CALENDAR_MONTH {};
+class Calendar { public: unsigned GetYear() const; CALENDAR_MONTH GetMonth() const; };
+extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern float AIProcess_fCurrentGameHour;
+extern unsigned AIProcess_iCurrentGameYear;
+extern int AIProcess_eCurrentGameMonth;
+extern unsigned char AIProcess_cCurrentGameDay;
+extern float Calendar_GetHour(const Calendar *);
+extern unsigned char Calendar_GetDay(const Calendar *);
+
+// src: PC_PDB_2019 0x140f05580
+void ProcessLists::InitPackageLocations() {
+    AIProcess_fCurrentGameHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+    AIProcess_iCurrentGameYear = BSTSingletonSDMBase_pinstanceS_34->GetYear();
+    AIProcess_eCurrentGameMonth = BSTSingletonSDMBase_pinstanceS_34->GetMonth();
+    AIProcess_cCurrentGameDay = Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_34);
+    for (BSTArray<ActorHandle>* list : AllProcessArrays) {
+        if (!list) continue;
+        for (ActorHandle hactor : *list) {
+            NiPointer<Actor> spactor;
+            ActorManager::GetSmartPointer(hactor, spactor);
+            if (spactor) {
+                if (spactor->HasUsableBase() && spactor->Health() > 0.0f)
+                    spactor->InitPackageLocations(false);
+                else {
+                    if (spactor->HasUsableBase() && !(spactor->Health() > 0.0f))
+                        spactor->SetLifeState(2);
+                    if (spactor->pCurrentProcess)
+                        RemoveLowActor(spactor->GetActorHandle());
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_InitPackageLocations
+
+// @f4 0x140f06020
+namespace ns_ProcessLists_ProcessInitAnimPositionQueue {
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
+
+inline void UnlockSpinLock(BSSpinLock* lock) {
+    uint32_t count = lock->lockCount;
+    uint32_t newCount = count - 1;
+    if (newCount == 0) {
+        lock->owningThread = 0;
+        _mm_mfence();
+        _InterlockedCompareExchange((long*)&lock->lockCount, newCount, count);
+    } else {
+        _InterlockedDecrement((long*)&lock->lockCount);
+    }
+}
+
+// Holds a spin lock for a scope.  src: modding community (BSAutoLock)
+struct BSAutoLock {
+    explicit BSAutoLock(BSSpinLock* lock) : lock(lock) {
+        if (lock) {
+            BSSpinLock_Lock(lock, 0);
+        }
+    }
+    ~BSAutoLock() {
+        if (lock) {
+            UnlockSpinLock(lock);
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct LockGuard {
+    __forceinline explicit LockGuard(BSSpinLock* lock) : lock(lock) {
+        BSSpinLock_Lock(lock, 0);
+    }
+    __forceinline ~LockGuard() {
+        if (lock) {
+            UnlockSpinLock(lock);
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct PendingQueue {
+    void BSTArray_ConditionalRemove_lambda_2cd66446_bool(void** item, bool clear);
+};
+
+struct QueueOwner {
+    void ProcessLists_ProcessInitAnimPositionQueue();
+
+    uint8_t unk00[0x1c8];
+    BSSpinLock lock;
+    PendingQueue queue;
+};
+
+// Clears the pending queue under the lock.
+void QueueOwner::ProcessLists_ProcessInitAnimPositionQueue() {
+    LockGuard guard(&lock);
+    void* item;
+    queue.BSTArray_ConditionalRemove_lambda_2cd66446_bool(&item, true);
+}
+}   // namespace ns_ProcessLists_ProcessInitAnimPositionQueue
+
+// @f4 0x140f06120
+namespace ns_ProcessLists_RebuildActorsCloseToPlayer {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its own members are not used here)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
+class Actor : public TESObjectREFR
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023740
+    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator GetFirst()
+    {
+        T* p = 0;
+        if (size != 0)
+            p = static_cast<T*>(this->data);
+        return iterator(p);
+    }
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+// src: reasoned name (the actors near the player, kept in two buffers: the front one is read while the other is
+// rebuilt)
+namespace ActorRelativeToPlayer
+{
+    // src: PC_PDB_2019 0x140f12080
+    void Add(Actor* apActor);
+}
+
+extern "C" uint32_t ActorRelativeToPlayer_uiFront;      // index of the front buffer of the actors near the player
+extern "C" uint32_t ActorRelativeToPlayer_uiCount[2];   // number of actors in each buffer
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the one used here)
+class ProcessLists
+{
+public:
+    void RebuildActorsCloseToPlayer();
+
+    void* pEventSinkVtbl;                               // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                            // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                             // 10
+    float fCrimeUpdateTimer;                            // 18
+    float fRemoveExcessDeadTimer;                       // 1c
+    int iNumberHighActors;                              // 20
+    int iNumberFullyEnabledHighActors;                  // 24
+    int iCrimeNumber;                                   // 28
+    BSPointerHandle<Actor> hStatdetect;                 // 2c
+    bool bRunDetection;                                 // 30
+    bool bShowDetectionStats;                           // 31
+    bool bProcessHigh;                                  // 32
+    bool bProcessLow;                                   // 33
+    bool bProcessMHigh;                                 // 34
+    bool bProcessMLow;                                  // 35
+    bool bProcessSche;                                  // 36
+    bool bShowSubtitle;                                 // 37
+    bool bUpdatingLowList;                              // 38
+    float fSecondsPassedNoProcess;                      // 3c
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;   // 40
+};
+
+// src: PC_PDB_2019 0x140f06120
+// Fills the back buffer of the actors near the player from the high process actors, then makes it the front one.
+void ProcessLists::RebuildActorsCloseToPlayer()
+{
+    // Empty the back buffer.
+    ActorRelativeToPlayer_uiCount[1 - ActorRelativeToPlayer_uiFront] = 0;
+
+    // Walk the handles of the high process actors.
+    for (auto it = HighActorHandleArray.GetFirst(), itEnd = HighActorHandleArray.GetPastLast(); it != itEnd; ++it)
+    {
+        // Q14: the element is read through a const reference to the iterator; dereferencing the iterator directly
+        // keeps it in a register, where the game keeps it on the stack and reloads it after the release.
+        const BSTArray<BSPointerHandle<Actor> >::iterator& itCurrent = it;
+        BSPointerHandle<Actor> hactor = *itCurrent;
+
+        // Look the actor up by its handle and add it, even when it no longer exists.
+        // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+        // handed straight to GetSmartPointer keeps other stack slots and gives other registers their roles.
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hactor));
+        ActorRelativeToPlayer::Add(spactor);
+    }
+
+    // Swap the buffers.
+    _InterlockedExchange((long*)&ActorRelativeToPlayer_uiFront, 1 - ActorRelativeToPlayer_uiFront);
+}
+}   // namespace ns_ProcessLists_RebuildActorsCloseToPlayer
+
+// @f4 0x140f06330
+namespace ns_ProcessLists_CalculateAliveActorList {
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long refCount;
+  void Release() {
+    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+class TESForm {
+public:
+  virtual ~TESForm();
+  void *sourceFiles;
+  unsigned flags;
+  unsigned formID;
+  char formState[8];
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+class Actor : public TESObjectREFR {
+public:
+    bool IsDead(bool abNotEssential) {
+        typedef bool (*IsDeadFn)(Actor*, bool);
+        return (*reinterpret_cast<IsDeadFn**>(this))[192](this, abNotEssential);
+    }
+};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    if (ptr)
+      ptr->Release();
+  }
+  void Set(T *value) {
+    T *old = ptr;
+    if (old != value) {
+      if (value)
+        _InterlockedIncrement(&value->refCount);
+      ptr = value;
+      if (old)
+        old->Release();
+    }
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle() { value = 0; }
+
+  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+                  NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        handle.value = 0;
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+};
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> RefManager;
+
+class BSTArrayIteratorBase {
+public:
+    ~BSTArrayIteratorBase() {}
+};
+
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+    T* current;
+    explicit BSTArrayIterator(T* p) : current(p) {}
+    T& operator*() const { return *current; }
+    BSTArrayIterator& operator++() { ++current; return *this; }
+    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
+};
+
+template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+    typedef BSTArrayIterator<T> Iterator;
+    Iterator begin() {
+        T* first = 0;
+        if (size) first = static_cast<T*>(data);
+        return Iterator(first);
+    }
+    Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
+};
+
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
+extern void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(void* self, void* apDeallocateFn, void* apArg);
+
+static inline MemoryManager* GetMemoryManager() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+}
+
+typedef BSSimpleList<ActorHandle> ActorList;
+
+struct ActorListNode : ActorList {
+    ActorListNode(ActorHandle item) { m_item = item; m_pkNext = 0; }
+};
+
+class ProcessLists {
+    char processState[0x40];
+    BSTArray<ActorHandle> HighActorHandleArray;
+    char otherProcessLists[0x128];
+    ActorList AliveActorList;
+public:
+    void CalculateAliveActorList();
+};
+
+// src: PC_PDB_2019 0x140f06330
+void ProcessLists::CalculateAliveActorList() {
+    while (AliveActorList.m_pkNext) {
+        ActorList* next = AliveActorList.m_pkNext->m_pkNext;
+        AliveActorList.m_pkNext->m_pkNext = 0;
+        ActorList* node = AliveActorList.m_pkNext;
+        if (node) {
+            BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(node, 0, 0);
+            GetMemoryManager()->Deallocate(node, false);
+        }
+        AliveActorList.m_pkNext = next;
+    }
+    AliveActorList.m_item.value = 0;
+    for (ActorHandle hactor : HighActorHandleArray) {
+        NiPointer<Actor> spactor;
+        RefManager::GetSmartPointer(hactor, spactor);
+        Actor* actor = spactor.ptr;
+        if (actor && !actor->IsDead(false) && hactor.value) {
+            ActorHandle item = hactor;
+            if (AliveActorList.m_item.value) {
+                ActorList* node = new (GetMemoryManager()->Allocate(sizeof(ActorList), 0, false))
+                    ActorListNode(AliveActorList.m_item);
+                node->m_pkNext = AliveActorList.m_pkNext;
+                AliveActorList.m_pkNext = node;
+            }
+            AliveActorList.m_item = item;
+        }
+    }
+}
+}   // namespace ns_ProcessLists_CalculateAliveActorList
+
+// @f4 0x140f067b0
+namespace ns_ProcessLists_PopRandomDialogueActorList {
+class HandleManager;
+class TESObjectCELL;
+class BGSLocation;
+class Actor;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: PC_PDB_2019 (NiPoint3)
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
+    TESObjectCELL* parentCell;              // b8
+    NiPoint3 angle;                         // c0
+    float unkcc;                            // cc
+    NiPoint3 location;                      // d0
+    float unkdc;                            // dc
+    // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
+    uint64_t unke0;                         // e0
+    uint64_t unke8;                         // e8
+    uint64_t unkf0;                         // f0
+    uint64_t unkf8;                         // f8
+    uint64_t unk100;                        // 100
+    uint64_t unk108;                        // 108
+};
+
+// src: PC_PDB_2019 (AIProcess)
+class AIProcess
+{
+public:
+    // src: PC_PDB_2019 0x140e39f20
+    void SendRandomDialogue(Actor* apActor);
+};
+
+// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
+class Actor : public TESObjectREFR
+{
+public:
+    // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
+    // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
+    void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
+    uint64_t unk118;                        // 118
+    uint64_t unk120;                        // 120
+    void* actorState;                       // 128  ActorState (its virtual table pointer)
+    uint64_t unk130;                        // 130
+    void* movementDataChangedEventSink;     // 138  BSTEventSink<BSMovementDataChangedEvent>
+    void* transformDeltaEventSink;          // 140  BSTEventSink<BSTransformDeltaEvent>
+    void* subGraphActivationUpdateSink;     // 148  BSTEventSink<BSSubGraphActivationUpdate>
+    void* characterMoveFinishEventSink;     // 150  BSTEventSink<bhkCharacterMoveFinishEvent>
+    void* nonSupportContactEventSink;       // 158  BSTEventSink<bhkNonSupportContactEvent>
+    void* characterStateChangeEventSink;    // 160  BSTEventSink<bhkCharacterStateChangeEvent>
+    void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
+    // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
+    uint64_t unk170;                        // 170
+    uint64_t unk178;                        // 178
+    uint64_t unk180;                        // 180
+    uint64_t unk188;                        // 188
+    uint64_t unk190;                        // 190
+    uint64_t unk198;                        // 198
+    uint64_t unk1a0;                        // 1a0
+    uint64_t unk1a8;                        // 1a8
+    uint64_t unk1b0;                        // 1b0
+    uint64_t unk1b8;                        // 1b8
+    uint64_t unk1c0;                        // 1c0
+    // BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, 1c8 to 220
+    uint64_t unk1c8;                        // 1c8
+    uint64_t unk1d0;                        // 1d0
+    uint64_t unk1d8;                        // 1d8
+    uint64_t unk1e0;                        // 1e0
+    uint64_t unk1e8;                        // 1e8
+    uint64_t unk1f0;                        // 1f0
+    uint64_t unk1f8;                        // 1f8
+    uint64_t unk200;                        // 200
+    uint64_t unk208;                        // 208
+    uint64_t unk210;                        // 210
+    uint64_t unk218;                        // 218
+    // BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, 220 to 278
+    uint64_t unk220;                        // 220
+    uint64_t unk228;                        // 228
+    uint64_t unk230;                        // 230
+    uint64_t unk238;                        // 238
+    uint64_t unk240;                        // 240
+    uint64_t unk248;                        // 248
+    uint64_t unk250;                        // 250
+    uint64_t unk258;                        // 258
+    uint64_t unk260;                        // 260
+    uint64_t unk268;                        // 268
+    uint64_t unk270;                        // 270
+    // BSTEventSource<ActorCPMEvent>, 278 to 2d0
+    uint64_t unk278;                        // 278
+    uint64_t unk280;                        // 280
+    uint64_t unk288;                        // 288
+    uint64_t unk290;                        // 290
+    uint64_t unk298;                        // 298
+    uint64_t unk2a0;                        // 2a0
+    uint64_t unk2a8;                        // 2a8
+    uint64_t unk2b0;                        // 2b0
+    uint64_t unk2b8;                        // 2b8
+    uint64_t unk2c0;                        // 2c0
+    uint64_t unk2c8;                        // 2c8
+    // src: PC_PDB_2019 (the members)
+    uint32_t m_uFlags;                      // 2d0  NiTFlags<unsigned int,Actor>
+    float fUpdateTargetTimer;               // 2d4
+    NiPoint3 EditorLocCoord;                // 2d8
+    NiPoint3 EditorLocRot;                  // 2e4
+    TESForm* pEditorLocForm;                // 2f0
+    BGSLocation* pEditorLocation;           // 2f8
+    AIProcess* pCurrentProcess;             // 300
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023870
+    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(const BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (MemoryManager)
+class MemoryManager
+{
+public:
+    // src: PC_PDB_2019 0x141b0f2e0
+    void Deallocate(void* apMemory, bool abAligned);
+
+protected:
+    // src: PC_PDB_2019 0x141b0f450
+    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
+
+public:
+    // src: reasoned name (the heap, set up on first use)
+    static MemoryManager& GetHeap();
+};
+
+extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
+extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
+
+inline MemoryManager& MemoryManager::GetHeap()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+}
+
+typedef BSSimpleList<BSPointerHandle<Actor> > ActorHandleList;
+
+// src: PC_PDB_2019 0x140f1b910 (BSSimpleList<BSPointerHandle<Actor> >::RemoveAll)
+void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(ActorHandleList* apList, void (*apFunc)(ActorHandleList*, void*), void* apData);
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+class Crime;
+class MuzzleFlash;
+class BSTempEffect;
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the one used here)
+class ProcessLists
+{
+public:
+    void PopRandomDialogueActorList();
+
+    void* pEventSinkVtbl;                                           // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                                        // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                                         // 10
+    float fCrimeUpdateTimer;                                        // 18
+    float fRemoveExcessDeadTimer;                                   // 1c
+    int iNumberHighActors;                                          // 20
+    int iNumberFullyEnabledHighActors;                              // 24
+    int iCrimeNumber;                                               // 28
+    BSPointerHandle<Actor> hStatdetect;                             // 2c
+    bool bRunDetection;                                             // 30
+    bool bShowDetectionStats;                                       // 31
+    bool bProcessHigh;                                              // 32
+    bool bProcessLow;                                               // 33
+    bool bProcessMHigh;                                             // 34
+    bool bProcessMLow;                                              // 35
+    bool bProcessSche;                                              // 36
+    bool bShowSubtitle;                                             // 37
+    bool bUpdatingLowList;                                          // 38
+    float fSecondsPassedNoProcess;                                  // 3c
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;         // 40
+    BSTArray<BSPointerHandle<Actor> > LowActorHandleArray;          // 58
+    BSTArray<BSPointerHandle<Actor> > MiddleHighActorHandleArray;   // 70
+    BSTArray<BSPointerHandle<Actor> > MiddleLowActorHandleArray;    // 88
+    BSTArray<BSPointerHandle<Actor> >* AllProcessArrays[4];         // a0
+    BSSimpleList<Crime*>* GlobalCrimeListArray[7];                  // c0
+    BSTArray<BSTempEffect*> GlobalTempEffectA;                      // f8  NiPointer<BSTempEffect> elements
+    BSSpinLock GlobalEffectsLock;                                   // 110
+    BSTArray<BSTempEffect*> MagicEffectA;                           // 118
+    BSSpinLock MagicEffectsLock;                                    // 130
+    BSTArray<BSTempEffect*> InterfaceEffectA;                       // 138
+    BSSpinLock InterfaceEffectsLock;                                // 150
+    BSSimpleList<MuzzleFlash*> ReferenceMuzzleFlashList;            // 158
+    BSTArray<BSPointerHandle<TESObjectREFR> > TempShouldMoveArray;  // 168
+    ActorHandleList AliveActorList;                                 // 180
+    ActorHandleList IdleChatterActorList;                           // 190
+    ActorHandleList RandomDialogueActorList;                        // 1a0
+};
+
+// src: PC_PDB_2019 0x140f067b0
+// Lets the actor at the head of the random dialogue list speak and takes it off the list.
+void ProcessLists::PopRandomDialogueActorList()
+{
+    // Q14: the list is reached through a local pointer; naming the member directly in each statement makes the
+    // compiler recompute its address and gives 266 bytes instead of 235.
+    ActorHandleList* pList = &RandomDialogueActorList;
+    if (pList->m_pkNext || pList->m_item.m_handle.m_handle)
+    {
+        // Look the actor up and let it say its random dialogue when it has a process.
+        // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+        // handed straight to GetSmartPointer reloads the pointer from the stack and gives other registers their roles.
+        BSScopedHandleRef<Actor> spmember(LookupActorByHandle(pList->m_item));
+        if (spmember && spmember->pCurrentProcess)
+            spmember->pCurrentProcess->SendRandomDialogue(spmember);
+
+        // Remove the head: the second node moves into the head and is freed.
+        ActorHandleList* pNext = pList->m_pkNext;
+        if (pNext)
+        {
+            pList->m_pkNext = pNext->m_pkNext;
+            pList->m_item = pNext->m_item;
+            pNext->m_pkNext = 0;
+            BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(pNext, 0, 0);
+            MemoryManager::GetHeap().Deallocate(pNext, false);
+        }
+        else
+        {
+            pList->m_item.m_handle.m_handle = 0;
+        }
+    }
+}
+}   // namespace ns_ProcessLists_PopRandomDialogueActorList
+
+// @f4 0x140f069f0
+namespace ns_ProcessLists_GetActorTargetinganObject {
+class Actor;
+class TESObjectREFR;
+class HandleManager;
+
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+
+    uint32_t iBits;
+};
+
+template <class T>
+class NiPointer;
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle() {}
+
+    NiPointer<T> get() const;
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0) {
+            DeleteThis();
+        }
+    }
+
+    long uiRefCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : pObject(0) {}
+    ~NiPointer()
+    {
+        if (pObject) {
+            pObject->DecRefCount();
+        }
+    }
+
+    operator T*() const { return pObject; }
+    T* operator->() const { return pObject; }
+
+    T* pObject;
+};
+
+// GetSmartPointer only reads the handle and writes the smart pointer it is given.
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& arSmartPointer);
+    __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arSmartPointer);
+};
+
+// Resolves the handle into a smart pointer (null when the handle is stale).
+template <class T, class Handle>
+inline NiPointer<T> BSPointerHandle<T, Handle>::get() const
+{
+    NiPointer<T> spObject;
+    BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(*this, spObject);
+    return spObject;
+}
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    static TESForm* GetFormByNumericID(uint32_t auiFormID);
+
+    void* pSourceFiles;        // 08
+    uint32_t uiFormFlags;      // 10
+    uint32_t uiFormID;         // 14
+    uint16_t usInGameFlags;    // 18
+    uint8_t ucFormType;        // 1A
+    uint8_t pad1B[5];
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+class AIProcess
+{
+public:
+    void ClearObjectFromAcquireList(uint32_t auiFormID);
+    void RemoveHeadTrackTarget(Actor* apActor, TESObjectREFR* apTarget);
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    BSPointerHandle<TESObjectREFR> GetCurrentTarget();
+
+    char pad30[0x300 - 0x30];
+    AIProcess* pCurrentProcess;  // 300
+};
+
+class BSScrapArrayAllocator
+{
+public:
+    void* pScrapHeap;   // 00
+    void* data;         // 08
+    uint32_t capacity;  // 10
+};
+
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct ScrapArrayAllocatorFunctor
+{
+    const void* const* vtable;
+    BSScrapArrayAllocator* pAllocator;
+};
+
+class BSTArrayIteratorBase
+{
+public:
+    ~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+class BSTArrayIterator : public BSTArrayIteratorBase
+{
+public:
+    BSTArrayIterator(T* apItem) : pItem(apItem) {}
+
+    T& operator*() const { return *pItem; }
+    BSTArrayIterator& operator++()
+    {
+        ++pItem;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
+
+    T* pItem;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    iterator begin()
+    {
+        return iterator(!this->size ? 0 : static_cast<T*>(this->data));
+    }
+    iterator end()
+    {
+        return iterator(!this->size ? 0 : static_cast<T*>(this->data) + this->size);
+    }
+};
+
+template <class T>
+class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator>
+{
+public:
+    uint32_t Add(const T& aItem)
+    {
+        ScrapArrayAllocatorFunctor kFunctor;
+        kFunctor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        kFunctor.pAllocator = this;
+        const uint32_t uiIndex = this->AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(kFunctor), this->capacity, sizeof(T));
+        kFunctor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (uiIndex != 0xFFFFFFFF) {
+            new (&static_cast<T*>(this->data)[uiIndex]) T(aItem);
+        }
+        return uiIndex;
+    }
+};
+
+typedef BSTArray<BSPointerHandle<Actor>, BSTArrayHeapAllocator> ActorHandleArray;
+
+class ProcessLists
+{
+public:
+    void GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarget, BSScrapArray<BSPointerHandle<Actor> >& arOutArray);
+
+    char pad00[0xA0];
+    ActorHandleArray* allProcesses[4];  // A0
+};
+
+// src: PC_PDB_2019 0x140f069f0
+void ProcessLists::GetActorTargetinganObject(uint32_t aId, TESObjectREFR* apTarget, BSScrapArray<BSPointerHandle<Actor> >& arOutArray)
+{
+    TESObjectREFR* pTarget = static_cast<TESObjectREFR*>(TESForm::GetFormByNumericID(aId));
+    for (ActorHandleArray* pList : allProcesses) {
+        if (pList) {
+            for (BSPointerHandle<Actor> hactor : *pList) {
+                NiPointer<Actor> spactor;
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+                if (spactor) {
+                    AIProcess* pProcess = spactor->pCurrentProcess;
+                    if (pProcess) {
+                        pProcess->ClearObjectFromAcquireList(aId);
+                        if (pTarget) {
+                            pProcess->RemoveHeadTrackTarget(spactor, pTarget);
+                        }
+                    }
+                    NiPointer<TESObjectREFR> sptarget = spactor->GetCurrentTarget().get();
+                    if (sptarget) {
+                        if (sptarget->uiFormID == aId && apTarget != spactor) {
+                            arOutArray.Add(hactor);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_GetActorTargetinganObject
+
+// @f4 0x140f06c10
+namespace ns_ProcessLists_IsActorTargetingREFinPackage {
+
+// src: PC_PDB_2019 0x140f06c10 (function name, parameters and the locals hactor and spactor; ProcessLists::AllProcessArrays at 0xa0)
+// src: PDB 1.10.155 (PTYPE; TESPackage's type byte at 0x24)
+
+enum PTYPE
+{
+};
+
+// src: PDB 1.10.155 (TESPackage: TESForm then the package data, whose type byte sits at 0x24)
+class TESPackage : public TESForm
+{
+public:
+    unsigned int iPackFlags;   // 20
+    char cPackType;            // 24
+};
+
+class HandleManager;
+
+// src: PDB 1.10.155 (class template, member, the constructor, the destructor and the conversions)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject) m_pObject->DecRefCount();
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (class template, GetSmartPointer with its parameters, both overloads)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);   // Q14: noalias
+    __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);   // Q14: noalias
+};
+
+// the process's package target handle, returned through the caller's slot (an AIProcess member, unnamed in the map)
+extern "C" __declspec(noalias) const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* AIProcess_GetTarget(
+    AIProcess* apProcess, BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* ahOut);   // Q14: noalias
+
+// src: PDB 1.10.155 (ProcessLists: AllProcessArrays at 0xa0; the size, 0x218)
+class ProcessLists
+{
+public:
+    bool IsActorTargetingREFinPackage(const TESObjectREFR* apActor, PTYPE apType, bool bOnlyHigh);
+
+    uint8_t unknown000[0xa0];
+    BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator>* AllProcessArrays[4];   // a0
+    uint8_t unknown0c0[0x158];
+};
+
+typedef BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> ActorHandleArray;
+
+// src: reasoned (array iterator lifetime).
+class BSTArrayIteratorBase
+{
+public:
+    ~BSTArrayIteratorBase() {}
+};
+
+class ActorHandleIterator : public BSTArrayIteratorBase
+{
+public:
+    ActorHandleIterator(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* value) : current(value) {}
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& operator*() const { return *current; }
+    ActorHandleIterator& operator++() { ++current; return *this; }
+    bool operator!=(const ActorHandleIterator& other) const { return current != other.current; }
+
+private:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* current;
+};
+
+// BSTArray begin and end, inline in the game: a null pointer for an empty array
+__forceinline ActorHandleIterator QBegin(ActorHandleArray& arArray)
+{
+    return ActorHandleIterator(!arArray.size ? 0 : static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(arArray.data));
+}
+
+__forceinline ActorHandleIterator QEnd(ActorHandleArray& arArray)
+{
+    return ActorHandleIterator(!arArray.size ? 0 : static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(arArray.data) + arArray.size);
+}
+
+// Actor::GetCurrentPackage (the kit's Actor has data members only)
+extern "C" __declspec(noalias) TESPackage* Actor_GetCurrentPackage(const Actor* apActor);   // Q14: noalias
+
+// the actor flag at bit 30 of the actor's flags (0x2d0)
+static inline bool QActorFlag30(const Actor* apActor)
+{
+    return (*reinterpret_cast<const unsigned int*>(apActor->m_uFlags) >> 30) & 1;
+}
+
+static inline NiPointer<TESObjectREFR> QPackageTargetRef(AIProcess* apProcess)
+{
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hTarget;
+    const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >& rhTarget = *AIProcess_GetTarget(apProcess, &hTarget);
+    NiPointer<TESObjectREFR> spTarget;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(rhTarget, spTarget);
+    return spTarget;
+}
+
+bool ProcessLists::IsActorTargetingREFinPackage(const TESObjectREFR* apActor, PTYPE apType, bool bOnlyHigh)
+{
+    bool bResult = false;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
+    hactor.iBits = 0;
+    for (BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator>* pArray : AllProcessArrays)
+    {
+        if (pArray)
+        {
+            ActorHandleIterator pIter = QBegin(*pArray);
+            const ActorHandleIterator pEnd = QEnd(*pArray);
+            for (; pIter != pEnd; ++pIter)
+            {
+                {
+                    NiPointer<Actor> spactor;
+                    hactor = *pIter;
+                    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+                    if (!spactor)
+                        continue;
+                    TESPackage* pPackage = Actor_GetCurrentPackage(spactor);
+                    bResult = pPackage && (QActorFlag30(spactor) || apType != 0x15) &&
+                              QPackageTargetRef(spactor->pCurrentProcess) == apActor && pPackage->cPackType == apType;
+                    if (bResult)
+                        break;
+                }
+            }
+        }
+        if (bOnlyHigh)
+            break;
+    }
+    return bResult;
+}
+}   // namespace ns_ProcessLists_IsActorTargetingREFinPackage
+
+// @f4 0x140f06e10
+namespace ns_ProcessLists_NullOutActorsPackage {
+class Actor;
+class AIProcess;
+class ActorPackage;
+class CombatController;
+class ExtraDataList;
+class PackageLocation;
+class PackageTarget;
+class TESPackage;
+class TESObjectREFR;
+class HandleManager;
+
+inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
+{
+    return ((auiFlags >> auiBit) & 1) != 0;
+}
+
+// src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+    uint32_t uiRefCount;
+};
+
+// src: PC_PDB_2019 (NiPointer)
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+    NiPointer& operator=(const NiPointer& arOther) { return *this = arOther.m_pObject; }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+    unsigned int iBits;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle)
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+// src: PC_PDB_2019 (BSPointerHandleManager)
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+extern ObjectRefHandle BSUntypedPointerHandle_21_5_hNull;
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
+
+// src: PC_PDB_2019 (BSPointerHandleSmartPointer)
+template <class T>
+class BSPointerHandleSmartPointer : public NiPointer<T> {
+public:
+    BSPointerHandleSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle)
+    {
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aHandle, *this);
+    }
+};
+
+// src: PC_PDB_2019 (BSTArray iterators)
+class BSTArrayIteratorBase {
+public:
+    ~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+struct BSTArrayIterator : BSTArrayIteratorBase {
+    T* pCurrent;
+    explicit BSTArrayIterator(T* p) : pCurrent(p) {}
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+};
+
+template <class T>
+struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+    typedef BSTArrayIterator<T> Iterator;
+    Iterator begin()
+    {
+        return Iterator(!size ? 0 : static_cast<T*>(data));
+    }
+    Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+};
+
+class TESPackage;
+
+class ExtraDataList {
+public:
+    TESPackage* GetPackageExtra() const;
+    void SetPackageExtra(TESPackage* apPack, int aiIndex, ObjectRefHandle ahRef, bool abcomplete, bool abactivated, bool abDoneOnce);
+};
+
+class AIProcess {
+public:
+    void ClearRunOncePackage(Actor& arActor);
+    void ClearCurrentPackage(Actor& arActor);
+    bool CheckforNewPackage(Actor* apActor, bool abFlag);
+
+    char data00[0x20];
+    TESPackage* pCurrentPackage;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+};
+
+class Actor : public TESObjectREFR {
+public:
+
+    char data30[0x100 - 0x30];
+    ExtraDataList* pExtraList;
+    char data108[0x300 - 0x108];
+    AIProcess* pCurrentProcess;
+};
+
+extern TESPackage* AIProcess_GetPackageThatIsRunning_AIProcess_2(AIProcess* self);
+extern int Actor_GetProcessLevel(const Actor* self);
+
+struct GlobalFlags {
+    char data00[0x360];
+    uint32_t uiFlags;
+};
+extern GlobalFlags* pSaveLoadGame_2;
+
+class ProcessLists {
+public:
+    void NullOutActorsPackage(TESPackage* apPackage);
+
+    char data00[0xa0];
+    BSTArray<ActorHandle>* AllProcessArrays[4];
+};
+
+// src: PC_PDB_2019 0x140f06e10
+void ProcessLists::NullOutActorsPackage(TESPackage* apPackage)
+{
+    for (BSTArray<ActorHandle>* pArray : AllProcessArrays) {
+        if (pArray) {
+            for (ActorHandle hactor : *pArray) {
+                NiPointer<Actor> spactor;
+                ActorManager::GetSmartPointer(hactor, spactor);
+                if (spactor && !IsBitSet(spactor->iFormFlags, 21)) {
+                    AIProcess* pProcess = spactor->pCurrentProcess;
+                    if (pProcess) {
+                        TESPackage* pRunning = AIProcess_GetPackageThatIsRunning_AIProcess_2(pProcess);
+                        TESPackage* pCurrent = pProcess->pCurrentPackage;
+                        if (pRunning != pCurrent) {
+                            int iLevel = Actor_GetProcessLevel(spactor);
+                            if ((iLevel == 0 || iLevel == 1) && pRunning == apPackage)
+                                pProcess->ClearRunOncePackage(*spactor);
+                        }
+                        if (pCurrent == apPackage) {
+                            pProcess->ClearCurrentPackage(*spactor);
+                            if (!IsBitSet(pSaveLoadGame_2->uiFlags, 1))
+                                pProcess->CheckforNewPackage(spactor, true);
+                        }
+                    }
+                    if (spactor->pExtraList->GetPackageExtra() == apPackage)
+                        spactor->pExtraList->SetPackageExtra(0, 0, BSUntypedPointerHandle_21_5_hNull, false, false, false);
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_NullOutActorsPackage
+
+// @f4 0x140f07000
+namespace ns_ProcessLists_IterateMobs {
+// src: PC_PDB_2019 0x140f07000
+// Walks one process-level actor-handle array and runs the operator on each loaded actor.
+
+class HandleManager;
+
+class TESForm {
+public:
+	virtual ~TESForm();
+	char _pad8[8];
+	unsigned int formFlags;
+	char _pad14[0xc];
+};
+
+class BSHandleRefObject {
+public:
+	virtual ~BSHandleRefObject();
+	virtual void DeleteThis();
+
+	unsigned int m_uiRefCount;
+};
+
+class TESObjectREFR : public TESForm {
+public:
+	BSHandleRefObject handleRef;
+};
+
+class Actor : public TESObjectREFR {
+};
+
+static_assert(offsetof(TESForm, formFlags) == 0x10, "formFlags");
+static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
+
+template <class T>
+class NiPointer {
+public:
+	T* m_pObject;
+};
+
+template <unsigned int FREE, unsigned int AGE>
+class BSUntypedPointerHandle {
+public:
+	BSUntypedPointerHandle() {}
+	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
+
+	unsigned int m_bits;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+public:
+	BSPointerHandle() {}
+	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+};
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+	static bool GetSmartPointer(
+		BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle,
+		NiPointer<T>& aspPointer);
+};
+
+class BSTArrayIteratorBase {
+public:
+	~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+class BSTArrayIterator : public BSTArrayIteratorBase {
+public:
+	BSTArrayIterator() : p(0) {}
+	explicit BSTArrayIterator(T* ap) : p(ap) {}
+
+	bool operator!=(const BSTArrayIterator& aRhs) const { return p != aRhs.p; }
+	BSTArrayIterator& operator++()
+	{
+		++p;
+		return *this;
+	}
+	T& operator*() const { return *p; }
+
+	T* p;
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+	__forceinline BSTArrayIterator<T> begin()
+	{
+		T* first = 0;
+		if (size) {
+			first = static_cast<T*>(data);
+		}
+		return BSTArrayIterator<T>(first);
+	}
+
+	__forceinline BSTArrayIterator<T> end()
+	{
+		T* last;
+		if (!size) {
+			last = 0;
+		} else {
+			last = static_cast<T*>(data) + size;
+		}
+		return BSTArrayIterator<T>(last);
+	}
+};
+
+class MobIterOperator {
+public:
+	virtual ~MobIterOperator();
+	virtual void Operate(Actor* apActor);
+
+	int iProcessLevel;
+};
+
+class ProcessLists {
+public:
+	char _pad[0xa0];
+	BSTArray<unsigned int>* AllProcessArrays[4];
+
+	void IterateMobs(MobIterOperator& arIterOp);
+};
+
+static_assert(offsetof(ProcessLists, AllProcessArrays) == 0xa0, "AllProcessArrays");
+static_assert(offsetof(MobIterOperator, iProcessLevel) == 0x8, "iProcessLevel");
+
+void ProcessLists::IterateMobs(MobIterOperator& arIterOp)
+{
+	BSTArray<unsigned int>& arr = *AllProcessArrays[arIterOp.iProcessLevel];
+	for (unsigned int& bits : arr) {
+		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
+		hactor.m_bits = bits;
+		NiPointer<Actor> spactor;
+		spactor.m_pObject = 0;
+		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+		Actor* pActor = spactor.m_pObject;
+		if (pActor) {
+			unsigned char stillLoading = static_cast<unsigned char>(pActor->formFlags >> 21);
+			if ((stillLoading & 1) == 0) {
+				arIterOp.Operate(pActor);
+			}
+
+			BSHandleRefObject* pRef = &pActor->handleRef;
+			unsigned int uiNewRefCount = static_cast<unsigned int>(
+				_InterlockedDecrement(reinterpret_cast<long*>(&pRef->m_uiRefCount)));
+			if ((uiNewRefCount & 0x3FF) == 0) {
+				pRef->DeleteThis();
+			}
+		}
+	}
+}
+}   // namespace ns_ProcessLists_IterateMobs
+
+// @f4 0x140f07bb0
+namespace ns_ProcessLists_NullOutActorInCrimeList {
+// src: PC_PDB_2019 0x140f07bb0
+
+// Walks the seven global crime lists. A crime whose criminal or victim is the
+// given reference is unlinked and deleted; otherwise the reference, when it is
+// an actor, is dropped from the crime's know list and its pending reaction.
+
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(MemoryManager* apHeap, int* apInitState) throw();
+
+static inline void HeapFree(void* apMemory)
+{
+    MemoryManager* pheap = &MemoryManager_Instance_cbuffer;
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(pheap, &MemoryManager_Instance_uiinitFence);
+    pheap->Deallocate(apMemory, false);
+}
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject() throw();
+    virtual void DeleteThis() throw();
+
+    void IncRefCount() { _InterlockedIncrement((long*)&uiRefCount); }
+    void DecRefCount()
+    {
+        if (((_InterlockedExchangeAdd((long*)&uiRefCount, -1) - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    uint32_t uiRefCount;
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm() throw();
+
+    uint8_t GetFormType() const { return cFormType; }
+
+    uint64_t unk08;
+    uint64_t unk10;
+    uint16_t unk18;
+    uint8_t cFormType;                // +0x1a
+    uint8_t unk1b;
+    uint32_t unk1c;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+class Crime;
+
+class AIProcess
+{
+public:
+    Crime* GetCrimeReaction() throw();
+    void SetCrimeReaction(Crime* apCrime) throw();
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    uint8_t unk030[0x2d0];
+    AIProcess* currentProcess;        // +0x300
+};
+
+template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
+
+    uint32_t uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle(const BSPointerHandle& aRhs) : Handle(aRhs) {}
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject) {
+            if (apObject)
+                apObject->IncRefCount();
+            T* pold = m_pObject;
+            m_pObject = apObject;
+            if (pold)
+                pold->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+struct HandleTableEntry
+{
+    uint32_t uiState;
+    BSHandleRefObject* pObject;
+};
+
+extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+extern BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static BSPointerHandle<T> CreateHandle(T* apObject) throw();
+
+    static __forceinline bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        uint32_t uihandle = ahHandle.uiHandle;
+        if (uihandle) {
+            uint32_t uiindex = uihandle & 0x1fffff;
+            uint32_t uiage = uihandle & 0x3e00000;
+            HandleTableEntry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
+            aspObject = static_cast<T*>(rentry.pObject);
+            if (!(rentry.uiState & 0x4000000) || (rentry.uiState & 0x3e00000) != uiage
+                || (aspObject->uiRefCount >> 11) != uiindex)
+                aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+inline BSPointerHandle<Actor> GetActorHandle(Actor* apActor)
+{
+    if (!(apActor->uiRefCount & 0x3ff))
+        return BSUntypedPointerHandle_21_5_hNull;
+    return BSPointerHandleManagerInterface<Actor, HandleManager>::CreateHandle(apActor);
+}
+
+class Crime
+{
+public:
+    ~Crime() throw();
+    static void operator delete(void* apMemory) { HeapFree(apMemory); }
+
+    void RemoveActorKnowList(BSPointerHandle<Actor> ahActor) throw();
+
+    uint64_t unk00;
+    BSPointerHandle<Actor> hVictim;   // +0x08
+    BSPointerHandle<Actor> hCriminal; // +0x0c
+};
+
+void BSSimpleList_Crime_dtor(BSSimpleList<Crime*>* apNode) throw();
+
+static inline void DeleteNode(BSSimpleList<Crime*>* apNode)
+{
+    BSSimpleList_Crime_dtor(apNode);
+    HeapFree(apNode);
+}
+
+static inline bool IsEmpty(const BSSimpleList<Crime*>* apList)
+{
+    return !apList->m_pkNext && !apList->m_item;
+}
+
+// Drops the first node of the list by pulling the second one into it.
+static __forceinline void RemoveHead(BSSimpleList<Crime*>* apList)
+{
+    BSSimpleList<Crime*>* pnext = apList->m_pkNext;
+    if (pnext) {
+        apList->m_pkNext = pnext->m_pkNext;
+        apList->m_item = pnext->m_item;
+        pnext->m_pkNext = 0;
+        DeleteNode(pnext);
+    } else {
+        apList->m_item = 0;
+    }
+}
+
+static __forceinline void Remove(BSSimpleList<Crime*>* apList, Crime* apItem)
+{
+    if (IsEmpty(apList))
+        return;
+    BSSimpleList<Crime*>* pnode = apList;
+    BSSimpleList<Crime*>* pprev = apList;
+    do {
+        if (pnode->m_item == apItem) {
+            if (pnode == apList) {
+                RemoveHead(apList);
+            } else {
+                pprev->m_pkNext = pnode->m_pkNext;
+                pnode->m_pkNext = 0;
+                DeleteNode(pnode);
+            }
+            return;
+        }
+        pprev = pnode;
+        pnode = pnode->m_pkNext;
+    } while (pnode);
+}
+
+struct PositionPlayerEvent;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink() throw() {}
+};
+
+class ProcessLists : public BSTEventSink<PositionPlayerEvent>
+{
+public:
+    void NullOutActorInCrimeList(TESObjectREFR* apRef);
+
+    uint8_t unk08[0xb8];
+    BSSimpleList<Crime*>* GlobalCrimeListArray[7]; // +0xc0
+};
+
+void ProcessLists::NullOutActorInCrimeList(TESObjectREFR* apRef)
+{
+    BSSimpleList<Crime*>** pit = GlobalCrimeListArray;
+    BSSimpleList<Crime*>** pend = pit + 7;
+    for (; pit != pend; ++pit) {
+        BSSimpleList<Crime*>* pprev = 0;
+        BSSimpleList<Crime*>* pnode = *pit;
+        while (pnode) {
+            if (IsEmpty(pnode))
+                break;
+            Crime* pcrime = pnode->m_item;
+            if (pcrime) {
+                NiPointer<Actor> spcriminal;
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pcrime->hCriminal, spcriminal);
+                NiPointer<Actor> spvictim;
+                BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(pcrime->hVictim, spvictim);
+                if (spcriminal == apRef || spvictim == apRef) {
+                    if (pprev) {
+                        Remove(pprev, pcrime);
+                        pnode = pprev->m_pkNext;
+                    } else {
+                        RemoveHead(pnode);
+                    }
+                    delete pcrime;
+                } else {
+                    if (apRef) {
+                        Actor* pactor = apRef->GetFormType() == 0x41 ? static_cast<Actor*>(apRef) : 0;
+                        if (pactor) {
+                            if (pactor->currentProcess && pactor->currentProcess->GetCrimeReaction() == pcrime)
+                                pactor->currentProcess->SetCrimeReaction(0);
+                            pcrime->RemoveActorKnowList(GetActorHandle(pactor));
+                        }
+                    }
+                    pprev = pnode;
+                    pnode = pnode->m_pkNext;
+                }
+            } else if (pprev) {
+                pnode = pprev->m_pkNext;
+            } else {
+                RemoveHead(pnode);
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_NullOutActorInCrimeList
+
+// @f4 0x140f09430
+namespace ns_ProcessLists_TurnOffMovementinHigh {
+// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+    uint32_t uiRefCount;
+};
+
+// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+};
+
+// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+
+    unsigned int iBits;
+};
+
+// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+// The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+// src: PC_PDB_2019 HandleManager
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
+// src: PC_PDB_2019 0x140023870 (Actor), 0x14000ac90 (TESObjectREFR)
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+// Points the smart pointer at the handle's object; a stale handle is cleared.
+// src: PC_PDB_2019 0x14000ab60 (TESObjectREFR)
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+
+// An actor.  src: RTTI (Actor)
+class Actor : public TESObjectREFR {
+public:
+    void ClearPath();
+};
+
+
+// A position in a BSTArray of actor handles.
+class Unknown_Iterator {
+public:
+    explicit Unknown_Iterator(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* apItem) : pItem(apItem) {}
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*& Get() { return pItem; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& operator*() const { return *pItem; }
+    Unknown_Iterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const Unknown_Iterator& arOther) const { return pItem != arOther.pItem; }
+
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* pItem;
+};
+
+// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>.  src: PC_PDB_2019 (layout)
+class Unknown_HandleArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    Unknown_Iterator begin()
+    {
+        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* pFirst = nullptr;
+        if (size) {
+            pFirst = static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(data);
+        }
+        return Unknown_Iterator(pFirst);
+    }
+    Unknown_Iterator end()
+    {
+        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* pLast;
+        if (size == 0) {
+            pLast = nullptr;
+        } else {
+            pLast = static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(data) + size;
+        }
+        return Unknown_Iterator(pLast);
+    }
+};
+
+// src: PC_PDB_2019 BSSemaphoreBase
+class BSSemaphoreBase {
+public:
+    void* hSemaphore;
+};
+
+// src: PC_PDB_2019 BSSemaphore
+class BSSemaphore : public BSSemaphoreBase {
+};
+
+// Event sink interface.  src: RTTI
+template <class T>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+struct PositionPlayerEvent;
+
+// The singleton bases.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer {
+};
+
+template <class T, class Op>
+struct BSTSDMTraits {
+};
+
+template <class Traits, class Op>
+struct BSTSingletonSDMBase : Traits, Op {
+};
+
+template <class T, template <class> class Op>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> >, Op<T> > {
+};
+
+// The lists of actors by process level.  src: PC_PDB_2019 ProcessLists (layout)
+class ProcessLists : public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer> {
+public:
+    void TurnOffMovementinHigh();
+
+    BSSemaphore MovementSyncSema;
+    float fCrimeUpdateTimer;
+    float fRemoveExcessDeadTimer;
+    int iNumberHighActors;
+    int iNumberFullyEnabledHighActors;
+    int iCrimeNumber;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hStatdetect;
+    bool bRunDetection;
+    bool bShowDetectionStats;
+    bool bProcessHigh;
+    bool bProcessLow;
+    bool bProcessMHigh;
+    bool bProcessMLow;
+    bool bProcessSche;
+    bool bShowSubtitle;
+    bool bUpdatingLowList;
+    float fSecondsPassedNoProcess;
+    Unknown_HandleArray HighActorHandleArray;
+};
+
+// Clears the path of every high-process actor.
+// src: PC_PDB_2019 0x140f09430
+void ProcessLists::TurnOffMovementinHigh()
+{
+    for (BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor : HighActorHandleArray) {
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+        if (spactor) {
+            spactor->ClearPath();
+        }
+    }
+}
+}   // namespace ns_ProcessLists_TurnOffMovementinHigh
+
+// @f4 0x140f09680
+namespace ns_ProcessLists_GetAlarmRunningOnPlayer {
+class BGSLocation;
+class AIProcess;
+class HandleManager;
+class TESObjectCELL;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (IAnimationGraphManagerHolder)
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    IAnimationGraphManagerHolder animationGraphManagerHolder;   // 48
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
+    TESObjectCELL* parentCell;              // b8
+    NiPoint3 angle;                         // c0
+    float unkcc;                            // cc
+    NiPoint3 location;                      // d0
+    float unkdc;                            // dc
+    // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes: the first base sub-object of Actor after it starts at 110)
+    uint64_t unke0;                         // e0
+    uint64_t unke8;                         // e8
+    uint64_t unkf0;                         // f0
+    uint64_t unkf8;                         // f8
+    uint64_t unk100;                        // 100
+    uint64_t unk108;                        // 108
+};
+
+// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0, the members start at 2d0)
+class Actor : public TESObjectREFR
+{
+public:
+    // src: PC_PDB_2019 0x140d828a0
+    bool IsAlarmed();
+
+    // src: PC_PDB_2019 (base sub-objects: MagicTarget at 110, ActorState at 128, six event sinks from 138,
+    // IPostAnimationChannelUpdateFunctor at 168 and four event sources of 0x58 bytes each from 170)
+    void* magicTarget;                      // 110  MagicTarget (its virtual table pointer)
+    uint64_t unk118;                        // 118
+    uint64_t unk120;                        // 120
+    void* actorState;                       // 128  ActorState (its virtual table pointer)
+    uint64_t unk130;                        // 130
+    void* movementDataChangedEventSink;     // 138  BSTEventSink<BSMovementDataChangedEvent>
+    void* transformDeltaEventSink;          // 140  BSTEventSink<BSTransformDeltaEvent>
+    void* subGraphActivationUpdateSink;     // 148  BSTEventSink<BSSubGraphActivationUpdate>
+    void* characterMoveFinishEventSink;     // 150  BSTEventSink<bhkCharacterMoveFinishEvent>
+    void* nonSupportContactEventSink;       // 158  BSTEventSink<bhkNonSupportContactEvent>
+    void* characterStateChangeEventSink;    // 160  BSTEventSink<bhkCharacterStateChangeEvent>
+    void* postAnimationChannelUpdateFunctor;   // 168  IPostAnimationChannelUpdateFunctor
+    // BSTEventSource<MovementMessageUpdateRequestImmediate>, 170 to 1c8
+    uint64_t unk170;                        // 170
+    uint64_t unk178;                        // 178
+    uint64_t unk180;                        // 180
+    uint64_t unk188;                        // 188
+    uint64_t unk190;                        // 190
+    uint64_t unk198;                        // 198
+    uint64_t unk1a0;                        // 1a0
+    uint64_t unk1a8;                        // 1a8
+    uint64_t unk1b0;                        // 1b0
+    uint64_t unk1b8;                        // 1b8
+    uint64_t unk1c0;                        // 1c0
+    // BSTEventSource<PerkValueEvents::PerkValueChangedEvent>, 1c8 to 220
+    uint64_t unk1c8;                        // 1c8
+    uint64_t unk1d0;                        // 1d0
+    uint64_t unk1d8;                        // 1d8
+    uint64_t unk1e0;                        // 1e0
+    uint64_t unk1e8;                        // 1e8
+    uint64_t unk1f0;                        // 1f0
+    uint64_t unk1f8;                        // 1f8
+    uint64_t unk200;                        // 200
+    uint64_t unk208;                        // 208
+    uint64_t unk210;                        // 210
+    uint64_t unk218;                        // 218
+    // BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, 220 to 278
+    uint64_t unk220;                        // 220
+    uint64_t unk228;                        // 228
+    uint64_t unk230;                        // 230
+    uint64_t unk238;                        // 238
+    uint64_t unk240;                        // 240
+    uint64_t unk248;                        // 248
+    uint64_t unk250;                        // 250
+    uint64_t unk258;                        // 258
+    uint64_t unk260;                        // 260
+    uint64_t unk268;                        // 268
+    uint64_t unk270;                        // 270
+    // BSTEventSource<ActorCPMEvent>, 278 to 2d0
+    uint64_t unk278;                        // 278
+    uint64_t unk280;                        // 280
+    uint64_t unk288;                        // 288
+    uint64_t unk290;                        // 290
+    uint64_t unk298;                        // 298
+    uint64_t unk2a0;                        // 2a0
+    uint64_t unk2a8;                        // 2a8
+    uint64_t unk2b0;                        // 2b0
+    uint64_t unk2b8;                        // 2b8
+    uint64_t unk2c0;                        // 2c0
+    uint64_t unk2c8;                        // 2c8
+    // src: PC_PDB_2019 (the members)
+    uint32_t m_uFlags;                      // 2d0  NiTFlags<unsigned int,Actor>
+    float fUpdateTargetTimer;               // 2d4
+    NiPoint3 EditorLocCoord;                // 2d8
+    NiPoint3 EditorLocRot;                  // 2e4
+    TESForm* pEditorLocForm;                // 2f0
+    BGSLocation* pEditorLocation;           // 2f8
+    AIProcess* pCurrentProcess;             // 300
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023740
+    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator GetFirst()
+    {
+        T* p = 0;
+        if (size != 0)
+            p = static_cast<T*>(this->data);
+        return iterator(p);
+    }
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the ones used here)
+class ProcessLists
+{
+public:
+    bool GetAlarmRunningOnPlayer() const;
+
+    void* pEventSinkVtbl;                                           // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                                        // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                                         // 10
+    float fCrimeUpdateTimer;                                        // 18
+    float fRemoveExcessDeadTimer;                                   // 1c
+    int iNumberHighActors;                                          // 20
+    int iNumberFullyEnabledHighActors;                              // 24
+    int iCrimeNumber;                                               // 28
+    BSPointerHandle<Actor> hStatdetect;                             // 2c
+    bool bRunDetection;                                             // 30
+    bool bShowDetectionStats;                                       // 31
+    bool bProcessHigh;                                              // 32
+    bool bProcessLow;                                               // 33
+    bool bProcessMHigh;                                             // 34
+    bool bProcessMLow;                                              // 35
+    bool bProcessSche;                                              // 36
+    bool bShowSubtitle;                                             // 37
+    bool bUpdatingLowList;                                          // 38
+    float fSecondsPassedNoProcess;                                  // 3c
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;         // 40
+    BSTArray<BSPointerHandle<Actor> > LowActorHandleArray;          // 58
+    BSTArray<BSPointerHandle<Actor> > MiddleHighActorHandleArray;   // 70
+    BSTArray<BSPointerHandle<Actor> > MiddleLowActorHandleArray;    // 88
+    BSTArray<BSPointerHandle<Actor> >* AllProcessArrays[4];         // a0  the four arrays above
+};
+
+// src: PC_PDB_2019 0x140f09680
+// Tells whether any actor of the four process lists is an alarmed one with flag bit 30 set.
+bool ProcessLists::GetAlarmRunningOnPlayer() const
+{
+    bool bAlarm = false;
+
+    // Walk the four process lists.
+    for (auto pArray : AllProcessArrays)
+    {
+        if (!pArray)
+            continue;
+
+        // Walk the handles of the actors in this list.
+        for (auto it = pArray->GetFirst(), itEnd = pArray->GetPastLast(); it != itEnd; ++it)
+        {
+            // Q14: the element is read through a const reference to the iterator; dereferencing the iterator
+            // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
+            const BSTArray<BSPointerHandle<Actor> >::iterator& itCurrent = it;
+            BSPointerHandle<Actor> hactor = *itCurrent;
+
+            // Look the actor up by its handle.
+            // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+            // handed straight to GetSmartPointer keeps other stack slots and gives other registers their roles.
+            BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hactor));
+
+            // An actor with flag bit 30 set that is alarmed ends the search.
+            // Q14: the bit is shifted down and tested as a byte; a mask test on the whole flags word is one byte
+            // shorter.
+            if (spactor && ((uint8_t)(spactor->m_uFlags >> 30) & 1) && spactor->IsAlarmed())
+            {
+                bAlarm = true;
+                break;
+            }
+        }
+    }
+    return bAlarm;
+}
+}   // namespace ns_ProcessLists_GetAlarmRunningOnPlayer
+
+// @f4 0x140f097d0
+namespace ns_ProcessLists_AddActorToTempChangeList {
+class Actor;
+class TESObjectREFR;
+class AIProcess;
+class TESForm;
+class BGSLocation;
+class Crime;
+class BSTempEffect;
+class MuzzleFlash;
+struct PositionPlayerEvent;
+
+// src: PC_PDB_2019 (array layout and element types)
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    enum { InvalidIndex = 0xFFFFFFFFu };
+
+    uint32_t Find(const T& item) const {
+        uint32_t index = InvalidIndex;
+        for (uint32_t i = 0; i < size && index == InvalidIndex; ++i) {
+            if (static_cast<const T*>(data)[i] == item)
+                index = i;
+        }
+        return index;
+    }
+
+    void PushBack(const T& item) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+        const uint32_t index = AddUninitialized(allocator, capacity, sizeof(T));
+        if (index != InvalidIndex)
+            new (static_cast<T*>(data) + index) T(item);
+    }
+};
+
+// src: PC_PDB_2019 (handle types in ProcessLists and TESObjectREFR)
+template <unsigned IndexBits, unsigned GenerationBits>
+class BSUntypedPointerHandle {
+public:
+    uint32_t handle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle {
+public:
+    BSPointerHandle() : handle() {}
+
+    bool operator==(const BSPointerHandle& rhs) const {
+        return handle.handle == rhs.handle.handle;
+    }
+
+    Handle handle;
+};
+
+// src: PC_PDB_2019 (base layout and GetHandle return type)
+class TESForm {
+public:
+    virtual ~TESForm();
+    void SetNeedToChangeProcess(bool needToChange);
+};
+
+class TESObjectREFR : public TESForm {
+public:
+    BSPointerHandle<TESObjectREFR> GetHandle();
+
+private:
+    std::aligned_storage<264, 8>::type referenceState;
+};
+
+// src: PC_PDB_2019 (base layouts preceding the fields used here)
+class MagicTarget {
+    std::aligned_storage<24, 8>::type magicTargetState;
+};
+
+class ActorState {
+    std::aligned_storage<16, 8>::type actorState;
+};
+
+template <class Event>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class Event>
+class BSTEventSource {
+    BSSpinLock lock;
+    BSTArray<BSTEventSink<Event>*> sinks;
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;
+    bool notifying;
+};
+
+class IPostAnimationChannelUpdateFunctor {
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();
+};
+
+struct BSMovementDataChangedEvent;
+struct BSTransformDeltaEvent;
+struct BSSubGraphActivationUpdate;
+struct bhkCharacterMoveFinishEvent;
+struct bhkNonSupportContactEvent;
+struct bhkCharacterStateChangeEvent;
+struct MovementMessageUpdateRequestImmediate;
+namespace PerkValueEvents {
+struct PerkValueChangedEvent;
+struct PerkEntryUpdatedEvent;
+}
+struct ActorCPMEvent;
+
+// src: PC_PDB_2019 (Actor base classes and fields)
+class Actor
+    : public TESObjectREFR,
+      public MagicTarget,
+      public ActorState,
+      public BSTEventSink<BSMovementDataChangedEvent>,
+      public BSTEventSink<BSTransformDeltaEvent>,
+      public BSTEventSink<BSSubGraphActivationUpdate>,
+      public BSTEventSink<bhkCharacterMoveFinishEvent>,
+      public BSTEventSink<bhkNonSupportContactEvent>,
+      public BSTEventSink<bhkCharacterStateChangeEvent>,
+      public IPostAnimationChannelUpdateFunctor,
+      public BSTEventSource<MovementMessageUpdateRequestImmediate>,
+      public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>,
+      public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>,
+      public BSTEventSource<ActorCPMEvent> {
+public:
+    // src: reasoned name from the flag set when adding an actor to the list
+    enum { InTempChangeList = 0x200 };
+
+    // The base reference is the primary polymorphic subobject.
+    uint32_t m_uFlags;
+    float fUpdateTargetTimer;
+    float EditorLocCoord[3];
+    float EditorLocRot[3];
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+};
+
+// src: PC_PDB_2019 (ProcessLists base classes and member layout)
+class BSSemaphore {
+    void* semaphore;
+};
+
+class BSTSingletonSDMOpStaticBuffer;
+
+template <class T, class Policy>
+class BSTSingletonSDM {
+    bool initialized;
+};
+
+template <class T>
+class NiPointer {
+    T* object;
+};
+
+class ProcessLists
+    : public BSTEventSink<PositionPlayerEvent>,
+      public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer> {
+public:
+    void AddActorToTempChangeList(Actor* apActor);
+
+private:
+    BSSemaphore MovementSyncSema;
+    float fCrimeUpdateTimer;
+    float fRemoveExcessDeadTimer;
+    int iNumberHighActors;
+    int iNumberFullyEnabledHighActors;
+    int iCrimeNumber;
+    BSPointerHandle<Actor> hStatdetect;
+    bool bRunDetection;
+    bool bShowDetectionStats;
+    bool bProcessHigh;
+    bool bProcessLow;
+    bool bProcessMHigh;
+    bool bProcessMLow;
+    bool bProcessSche;
+    bool bShowSubtitle;
+    bool bUpdatingLowList;
+    float fSecondsPassedNoProcess;
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;
+    BSTArray<BSPointerHandle<Actor> > LowActorHandleArray;
+    BSTArray<BSPointerHandle<Actor> > MiddleHighActorHandleArray;
+    BSTArray<BSPointerHandle<Actor> > MiddleLowActorHandleArray;
+    BSTArray<BSPointerHandle<Actor> >* AllProcessArrays[4];
+    BSSimpleList<Crime*>* GlobalCrimeListArray[7];
+    BSTArray<NiPointer<BSTempEffect> > GlobalTempEffectA;
+    BSSpinLock GlobalEffectsLock;
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;
+    BSSpinLock MagicEffectsLock;
+    BSTArray<NiPointer<BSTempEffect> > InterfaceEffectA;
+    BSSpinLock InterfaceEffectsLock;
+    BSSimpleList<MuzzleFlash*> ReferenceMuzzleFlashList;
+    BSTArray<BSPointerHandle<TESObjectREFR> > TempShouldMoveArray;
+};
+
+extern BSSpinLock TempChangeListLock_2;  // src: PC_PDB_2019 (TempChangeListLock)
+
+// src: reasoned name for the memory context used by the temporary change list
+enum MEM_CONTEXT { TempChangeListMemoryContext = 0x70 };
+
+// src: PC_PDB_2019 (AutoMemContext)
+class AutoMemContext {
+public:
+    explicit AutoMemContext(MEM_CONTEXT context)
+        : previousContext(etMemContextS_2) {
+        etMemContextS_2 = context;
+    }
+
+    ~AutoMemContext() { etMemContextS_2 = previousContext; }
+
+private:
+    uint32_t previousContext;
+};
+
+// src: PC_PDB_2019 0x140f097d0
+void ProcessLists::AddActorToTempChangeList(Actor* apActor) {
+    BSAutoLock<BSSpinLock> lock(&TempChangeListLock_2);
+    BSPointerHandle<TESObjectREFR> hactor = apActor->GetHandle();
+
+    if (TempShouldMoveArray.Find(hactor) == TempShouldMoveArray.InvalidIndex &&
+        apActor->pCurrentProcess) {
+        AutoMemContext context(TempChangeListMemoryContext);
+
+        apActor->SetNeedToChangeProcess(true);
+        TempShouldMoveArray.PushBack(hactor);
+        apActor->m_uFlags |= Actor::InTempChangeList;
+
+    }
+
+}
+}   // namespace ns_ProcessLists_AddActorToTempChangeList
+
+// @f4 0x140f09e60
+namespace ns_ProcessLists_MoveActorsToReference {
+class Actor;
+class TESObjectREFR;
+inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit) {
+  return ((auiFlags >> auiBit) & 1) != 0;
+}
+
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  void IncRefCount() {
+    _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount));
+  }
+  void DecRefCount() {
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)) &
+         0x3ff) == 0) {
+      DeleteThis();
+    }
+  }
+  uint32_t uiRefCount;
+};
+
+template <class T> class NiPointer {
+public:
+  NiPointer() : m_pObject(nullptr) {}
+  ~NiPointer() {
+    if (m_pObject) {
+      m_pObject->DecRefCount();
+    }
+  }
+  NiPointer &operator=(T *apObject) {
+    T *pOld = m_pObject;
+    if (pOld != apObject) {
+      if (apObject) {
+        apObject->IncRefCount();
+      }
+      m_pObject = apObject;
+      if (pOld) {
+        pOld->DecRefCount();
+      }
+    }
+    return *this;
+  }
+  NiPointer &operator=(const NiPointer &arOther) {
+    return *this = arOther.m_pObject;
+  }
+  T *operator->() const { return m_pObject; }
+  operator T *() const { return m_pObject; }
+  T *m_pObject;
+};
+
+template <int I, int J> class BSUntypedPointerHandle {
+public:
+  BSUntypedPointerHandle() : iBits(0) {}
+  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
+      : iBits(aRhs.iBits) {}
+  unsigned int iBits;
+};
+
+template <class T, class Handle> class BSPointerHandle : public Handle {};
+
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+
+template <class Handle> class BSPointerHandleManager {
+public:
+  struct Entry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+  };
+};
+
+class HandleManager
+    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
+
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
+    BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+                  NiPointer<T> &spSmartPointerOut);
+  static bool GetSmartPointer(
+      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+      NiPointer<T> &spSmartPointerOut);
+};
+
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+    NiPointer<T> &spSmartPointerOut) {
+  const unsigned int iBits = aHandle.iBits;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
+        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
+        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+      aHandle.iBits = 0;
+      spSmartPointerOut = nullptr;
+    }
+  } else {
+    spSmartPointerOut = nullptr;
+  }
+  return spSmartPointerOut.m_pObject != nullptr;
+}
+
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
+
+class BSTArrayIteratorBase {
+public:
+  ~BSTArrayIteratorBase() {}
+};
+
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+  T *pCurrent;
+  explicit BSTArrayIterator(T *p) : pCurrent(p) {}
+  T &operator*() const { return *pCurrent; }
+  BSTArrayIterator &operator++() {
+    ++pCurrent;
+    return *this;
+  }
+  bool operator!=(const BSTArrayIterator &arOther) const {
+    return pCurrent != arOther.pCurrent;
+  }
+};
+
+template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+  typedef BSTArrayIterator<T> Iterator;
+  Iterator begin() { return Iterator(!size ? 0 : static_cast<T *>(data)); }
+  Iterator end() { return Iterator(!size ? 0 : static_cast<T *>(data) + size); }
+  T &operator[](unsigned int auiIndex) {
+    return static_cast<T *>(data)[auiIndex];
+  }
+};
+
+class ActorValueInfo;
+class ActorValue {
+public:
+  char valuesBeforeWaiting[0x278];
+  ActorValueInfo *pWAITING_FOR_PLAYER;
+};
+template <class T> class BSTSingletonImplicit {
+public:
+  static T &QInstance();
+};
+class ActorValueOwner {
+public:
+  virtual ~ActorValueOwner();
+  virtual float GetActorValue(const ActorValueInfo &) const;
+  virtual float GetPermanentActorValue(const ActorValueInfo &) const;
+  virtual float GetBaseActorValue(const ActorValueInfo &) const;
+  virtual void SetBaseActorValue(const ActorValueInfo &, float);
+  virtual void ModBaseActorValue();
+  virtual void ModActorValue();
+  virtual void RestoreActorValue();
+  virtual void GetModifier();
+  virtual void SetActorValue(const ActorValueInfo &, float);
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+struct ActorMethods {
+  void *referenceMethods[192];
+  bool (*IsDead)(const Actor *, bool);
+  void *actorMethods[61];
+  bool (*IsInCombat)(const Actor *);
+  void (*UpdateCombat)(Actor *);
+  void (*StopCombat)(Actor *);
+};
+enum PROCESS_TYPE { kHighProcess = 0 };
+class Actor : public TESObjectREFR {
+public:
+  char eventInterfaces[0x28];
+  ActorValueOwner values;
+  char actorState[0x270];
+  unsigned m_uFlags;
+  char processData[0x168];
+  unsigned actorFlagsLow : 16;
+  unsigned commandedActor : 1;
+  const ActorMethods &Methods() const {
+    return **reinterpret_cast<const ActorMethods *const *>(this);
+  }
+  float GetWaitingForPlayer() const {
+    ActorValueInfo &waiting =
+        *BSTSingletonImplicit<ActorValue>::QInstance().pWAITING_FOR_PLAYER;
+    return values.GetActorValue(waiting);
+  }
+  void ClearWaitingForPlayer() {
+    ActorValueInfo &waiting =
+        *BSTSingletonImplicit<ActorValue>::QInstance().pWAITING_FOR_PLAYER;
+    values.SetActorValue(waiting, 0.0f);
+  }
+  void EndInterruptPackage(bool);
+  void EvaluatePackage(bool, bool);
+  bool IsFollowing(Actor *);
+  bool ShouldEscortPlayerToRef(TESObjectREFR &);
+  bool IsEscortingPlayer();
+  void ClearPath();
+  PROCESS_TYPE GetCurrentProcessType() const;
+  void WarpActorAndFollowers(TESObjectREFR *, bool, bool, bool);
+  bool MoveToSafePoint(bool);
+};
+extern Actor *pPlayer_2;
+class ProcessLists {
+public:
+  char processState[0xa0];
+  BSTArray<ActorHandle> *AllProcessArrays[4];
+  void MoveActorsToReference(TESObjectREFR *, bool, TESObjectREFR *);
+};
+// src: PC_PDB_2019 0x140f09e60
+void ProcessLists::MoveActorsToReference(TESObjectREFR *apMarker,
+                                         bool abCommandedUseHorseMarker,
+                                         TESObjectREFR *apHorseMarker) {
+  if (!apMarker)
+    return;
+  for (BSTArray<ActorHandle> *list : AllProcessArrays) {
+    if (!list)
+      continue;
+    for (ActorHandle hactor : *list) {
+      NiPointer<Actor> spactor;
+      ActorManager::GetSmartPointer(hactor, spactor);
+      Actor *actor = spactor;
+      if (!actor || actor->Methods().IsDead(actor, true))
+        continue;
+      actor->EndInterruptPackage(false);
+      if (IsBitSet(actor->m_uFlags, 26) && actor->Methods().IsInCombat(actor)) {
+        actor->Methods().StopCombat(actor);
+        actor->EvaluatePackage(true, false);
+      }
+      if (actor->IsFollowing(pPlayer_2) ||
+          actor->ShouldEscortPlayerToRef(*apMarker) ||
+          actor->GetWaitingForPlayer() > 0) {
+        int before = actor->GetCurrentProcessType();
+        if (abCommandedUseHorseMarker && actor->commandedActor && apHorseMarker)
+          actor->WarpActorAndFollowers(apHorseMarker, false, false, true);
+        else
+          actor->WarpActorAndFollowers(apMarker, false, false, true);
+        int after = actor->GetCurrentProcessType();
+        if (before == 0 && after == 0)
+          actor->MoveToSafePoint(false);
+        if (actor->GetWaitingForPlayer() > 0) {
+          actor->ClearWaitingForPlayer();
+          actor->EvaluatePackage(false, false);
+        }
+      } else if (actor->IsEscortingPlayer()) {
+        actor->ClearPath();
+      }
+    }
+  }
+}
+}   // namespace ns_ProcessLists_MoveActorsToReference
+
+// @f4 0x140f0a0e0
+namespace ns_ProcessLists_MoveFollowersOnToPlayer {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+
+// src: PC_PDB_2019 (TESForm; 0x20 bytes)
+// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
+// slot number)
+class TESForm
+{
+public:
+    virtual ~TESForm();                     // 00
+    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
+    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
+    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
+    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
+    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
+    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
+    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
+    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
+    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
+    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
+    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
+    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
+    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
+    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
+    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
+    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
+    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
+    virtual void Virtual49();
+
+    void* sourceFiles;          // 08  container of the files that define or change the form
+    uint32_t formFlags;         // 10
+    uint32_t formID;            // 14
+    uint16_t inGameFormFlags;   // 18
+    uint8_t formType;           // 1a
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further members are not used here)
+// src: modding-community layout (its own virtual functions fill slots 4a and up of the primary virtual table;
+// only IsDead in slot c0 is used here, the others carry their slot numbers)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void Virtual4a(); virtual void Virtual4b(); virtual void Virtual4c(); virtual void Virtual4d();
+    virtual void Virtual4e(); virtual void Virtual4f(); virtual void Virtual50(); virtual void Virtual51();
+    virtual void Virtual52(); virtual void Virtual53(); virtual void Virtual54(); virtual void Virtual55();
+    virtual void Virtual56(); virtual void Virtual57(); virtual void Virtual58(); virtual void Virtual59();
+    virtual void Virtual5a(); virtual void Virtual5b(); virtual void Virtual5c(); virtual void Virtual5d();
+    virtual void Virtual5e(); virtual void Virtual5f(); virtual void Virtual60(); virtual void Virtual61();
+    virtual void Virtual62(); virtual void Virtual63(); virtual void Virtual64(); virtual void Virtual65();
+    virtual void Virtual66(); virtual void Virtual67(); virtual void Virtual68(); virtual void Virtual69();
+    virtual void Virtual6a(); virtual void Virtual6b(); virtual void Virtual6c(); virtual void Virtual6d();
+    virtual void Virtual6e(); virtual void Virtual6f(); virtual void Virtual70(); virtual void Virtual71();
+    virtual void Virtual72(); virtual void Virtual73(); virtual void Virtual74(); virtual void Virtual75();
+    virtual void Virtual76(); virtual void Virtual77(); virtual void Virtual78(); virtual void Virtual79();
+    virtual void Virtual7a(); virtual void Virtual7b(); virtual void Virtual7c(); virtual void Virtual7d();
+    virtual void Virtual7e(); virtual void Virtual7f(); virtual void Virtual80(); virtual void Virtual81();
+    virtual void Virtual82(); virtual void Virtual83(); virtual void Virtual84(); virtual void Virtual85();
+    virtual void Virtual86(); virtual void Virtual87(); virtual void Virtual88(); virtual void Virtual89();
+    virtual void Virtual8a(); virtual void Virtual8b(); virtual void Virtual8c(); virtual void Virtual8d();
+    virtual void Virtual8e(); virtual void Virtual8f(); virtual void Virtual90(); virtual void Virtual91();
+    virtual void Virtual92(); virtual void Virtual93(); virtual void Virtual94(); virtual void Virtual95();
+    virtual void Virtual96(); virtual void Virtual97(); virtual void Virtual98(); virtual void Virtual99();
+    virtual void Virtual9a(); virtual void Virtual9b(); virtual void Virtual9c(); virtual void Virtual9d();
+    virtual void Virtual9e(); virtual void Virtual9f(); virtual void Virtuala0(); virtual void Virtuala1();
+    virtual void Virtuala2(); virtual void Virtuala3(); virtual void Virtuala4(); virtual void Virtuala5();
+    virtual void Virtuala6(); virtual void Virtuala7(); virtual void Virtuala8(); virtual void Virtuala9();
+    virtual void Virtualaa(); virtual void Virtualab(); virtual void Virtualac(); virtual void Virtualad();
+    virtual void Virtualae(); virtual void Virtualaf(); virtual void Virtualb0(); virtual void Virtualb1();
+    virtual void Virtualb2(); virtual void Virtualb3(); virtual void Virtualb4(); virtual void Virtualb5();
+    virtual void Virtualb6(); virtual void Virtualb7(); virtual void Virtualb8(); virtual void Virtualb9();
+    virtual void Virtualba(); virtual void Virtualbb(); virtual void Virtualbc(); virtual void Virtualbd();
+    virtual void Virtualbe(); virtual void Virtualbf();
+    // src: PC_PDB_2019 0x14040f520 (slot c0)
+    virtual bool IsDead(bool abNotEssential) const;
+
+    // src: PC_PDB_2019 0x14040f6f0
+    float GetDistanceSqFromReference(const TESObjectREFR* apRef, bool abIgnoreBounds, bool abIgnorePortals,
+        bool abUseEditorLocation) const;
+};
+
+// src: RTTI (Actor: its TESObjectREFR base is at 0; its own members are not used here)
+class Actor : public TESObjectREFR
+{
+public:
+    // src: PC_PDB_2019 0x140d85230
+    void WarpActorAndFollowers(TESObjectREFR* apTarget, bool abMatchRotation, bool abResetLoaded, bool abWarpFollowers);
+};
+
+// src: RTTI (PlayerCharacter: its Actor base is at 0; its own members are not used here)
+class PlayerCharacter : public Actor
+{
+public:
+    // src: PC_PDB_2019 0x140ea2270
+    bool IsActorFollowingPlayer(Actor* apActor);
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023740
+    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator GetFirst()
+    {
+        T* p = 0;
+        if (size != 0)
+            p = static_cast<T*>(this->data);
+        return iterator(p);
+    }
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+
+extern PlayerCharacter* pPlayer_2;   // the player
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the one used here)
+class ProcessLists
+{
+public:
+    void MoveFollowersOnToPlayer();
+
+    void* pEventSinkVtbl;                               // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                            // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                             // 10
+    float fCrimeUpdateTimer;                            // 18
+    float fRemoveExcessDeadTimer;                       // 1c
+    int iNumberHighActors;                              // 20
+    int iNumberFullyEnabledHighActors;                  // 24
+    int iCrimeNumber;                                   // 28
+    BSPointerHandle<Actor> hStatdetect;                 // 2c
+    bool bRunDetection;                                 // 30
+    bool bShowDetectionStats;                           // 31
+    bool bProcessHigh;                                  // 32
+    bool bProcessLow;                                   // 33
+    bool bProcessMHigh;                                 // 34
+    bool bProcessMLow;                                  // 35
+    bool bProcessSche;                                  // 36
+    bool bShowSubtitle;                                 // 37
+    bool bUpdatingLowList;                              // 38
+    float fSecondsPassedNoProcess;                      // 3c
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;   // 40
+};
+
+// src: PC_PDB_2019 0x140f0a0e0
+// Warps every living follower of the player that is too far away to the player.
+void ProcessLists::MoveFollowersOnToPlayer()
+{
+    // Walk the handles of the high process actors.
+    for (auto it = HighActorHandleArray.GetFirst(), itEnd = HighActorHandleArray.GetPastLast(); it != itEnd; ++it)
+    {
+        // Q14: the element is read through a const reference to the iterator; dereferencing the iterator directly
+        // keeps it in a register, where the game keeps it on the stack and reloads it after the release.
+        const BSTArray<BSPointerHandle<Actor> >::iterator& itCurrent = it;
+        BSPointerHandle<Actor> hactor = *itCurrent;
+
+        // Look the actor up by its handle.
+        // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+        // handed straight to GetSmartPointer keeps other stack slots and makes the function longer.
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hactor));
+        if (spactor)
+        {
+            // A living follower more than 350 units away from the player is warped to the player.
+            if (!spactor->IsDead(false) && pPlayer_2->IsActorFollowingPlayer(spactor)
+                && pPlayer_2->GetDistanceSqFromReference(spactor, false, false, true) > 350.0f * 350.0f)
+            {
+                spactor->WarpActorAndFollowers(pPlayer_2, false, false, true);
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_MoveFollowersOnToPlayer
+
+// @f4 0x140f0a200
+namespace ns_ProcessLists_UpdateFollowersPackages {
+class HandleManager;
+
+template <unsigned int IndexBits, unsigned int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << IndexBits) - 1,
+        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
+        IN_USE_BIT = 1u << (IndexBits + AgeBits)
+    };
+
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long m_uiRefCount;   // +0x08
+};
+
+// The low 10 bits of the count are references, the rest are handle data.
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* const& apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    uint64_t uiUnknown8;    // meaning unknown
+    uint64_t uiUnknown10;   // meaning unknown
+    uint64_t uiUnknown18;   // meaning unknown
+};
+
+class Actor : public TESForm, public BSHandleRefObject
+{
+public:
+    void EvaluatePackage(bool abImmediate, bool abResetAI);   // src: PC_PDB_2019 0x140d7f980
+};
+
+class PlayerCharacter
+{
+public:
+    bool IsActorFollowingPlayer(Actor* apActor);   // src: PC_PDB_2019 0x140ea2270
+};
+extern PlayerCharacter* pPlayer_2;
+
+// One slot of the global reference handle table (names are guesses).
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type (0x140023740 for Actor).
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+            {
+                ahHandle.uiHandle = 0;
+                aspObject = 0;
+            }
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    bool operator!=(const BSTArrayIterator& aRhs) const { return pEntry != aRhs.pEntry; }
+    BSTArrayIterator& operator=(const BSTArrayIterator& aRhs) { if (this != &aRhs) pEntry = aRhs.pEntry; return *this; }
+    BSTArrayIterator& operator++() { ++pEntry; return *this; }
+    T& operator*() const { return *pEntry; }
+
+    T* pEntry;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    T* GetData() const { return static_cast<T*>(this->data); }
+    iterator begin() const { return iterator(size == 0 ? 0 : GetData()); }
+    iterator end() const { return iterator(size == 0 ? 0 : GetData() + size); }
+};
+
+
+class PositionPlayerEvent;
+template <class T> class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+class BSSemaphore
+{
+public:
+    void* hSemaphore;  // name is a guess
+};
+
+class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
+                     public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    void UpdateFollowersPackages();
+
+    BSSemaphore MovementSyncSema;
+    float fCrimeUpdateTimer;
+    float fRemoveExcessDeadTimer;
+    int iNumberHighActors;
+    int iNumberFullyEnabledHighActors;
+    int iCrimeNumber;
+    BSPointerHandle<Actor> hStatdetect;
+    bool bRunDetection;
+    bool bShowDetectionStats;
+    bool bProcessHigh;
+    bool bProcessLow;
+    bool bProcessMHigh;
+    bool bProcessMLow;
+    bool bProcessSche;
+    bool bShowSubtitle;
+    bool bUpdatingLowList;
+    float fSecondsPassedNoProcess;
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;
+};
+
+// src: PC_PDB_2019 0x140f0a200
+void ProcessLists::UpdateFollowersPackages()
+{
+    BSTArray<BSPointerHandle<Actor> >::iterator current(0);
+    BSTArray<BSPointerHandle<Actor> >::iterator last(0);
+    for (current = HighActorHandleArray.begin(), last = HighActorHandleArray.end(); current != last; ++current)
+    {
+        BSPointerHandle<Actor> hactor = *current;
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+        if (spactor)
+        {
+            if (pPlayer_2->IsActorFollowingPlayer(spactor))
+                spactor->EvaluatePackage(false, false);
+        }
+    }
+}
+}   // namespace ns_ProcessLists_UpdateFollowersPackages
+
+// @f4 0x140f0abf0
+namespace ns_ProcessLists_RemoveAllCrimesforAnActor {
+struct HandleRef {
+  virtual ~HandleRef();
+  virtual void DeleteThis();
+  long count;
+  void release() {
+    if (!((_InterlockedDecrement(&count)) & 0x3ff))
+      DeleteThis();
+  }
+};
+struct FormHeader {
+  virtual ~FormHeader();
+  char formData[0x12];
+  unsigned char formType;
+  char formTail[5];
+};
+struct WorldReference : FormHeader, HandleRef {};
+struct ReferencePtr {
+  ~ReferencePtr() { release(); }
+  WorldReference *ptr;
+  ReferencePtr() : ptr(0) {}
+  void release() {
+    if (ptr)
+      ptr->release();
+  }
+  void assign(WorldReference *value) {
+    if (ptr != value) {
+      WorldReference *old = ptr;
+      if (value)
+        _InterlockedIncrement(&value->count);
+      ptr = value;
+      if (old)
+        old->release();
+    }
+  }
+};
+struct ObjectHandle {
+  unsigned value;
+};
+struct ReferenceEntry {
+  unsigned state, next;
+  HandleRef *object;
+};
+extern ReferenceEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager *, int *);
+
+class Actor : public WorldReference {};
+class TESFaction {
+public:
+  void SetPCAnEnemy(unsigned, bool);
+};
+void Actor_SetAngryAtPlayer(Actor *, bool);
+struct Crime {
+  unsigned iRefCount, ecrime;
+  ObjectHandle hCrimetarget, hCriminal;
+  char reportData[0x50];
+  TESFaction *pCrimeFaction;
+};
+typedef BSSimpleList<Crime *> CrimeList;
+void BSSimpleList_Crime_dtor(CrimeList *);
+static inline void releaseNode(CrimeList *node) {
+  node->m_pkNext = 0;
+  BSSimpleList_Crime_dtor(node);
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+  MemoryManager_Instance_cbuffer.Deallocate(node, false);
+}
+static inline void removeCrime(CrimeList &head, Crime *ref) {
+  if (head.m_pkNext || head.m_item) {
+    CrimeList *node = &head;
+    CrimeList *previous = &head;
+    do {
+      if (node->m_item == ref) {
+        if (node == &head) {
+          CrimeList *second = head.m_pkNext;
+          if (second) {
+            head.m_pkNext = second->m_pkNext;
+            head.m_item = second->m_item;
+            releaseNode(second);
+          } else {
+            head.m_item = 0;
+          }
+        } else {
+          previous->m_pkNext = node->m_pkNext;
+          releaseNode(node);
+        }
+        break;
+      }
+      previous = node;
+      node = node->m_pkNext;
+    } while (node);
+  }
+}
+
+struct ProcessLists {
+  char processState[0xc0];
+  CrimeList *GlobalCrimeListArray[7];
+  void RemoveAllCrimesforAnActor(Actor *apActor);
+  bool IsEnemyFactionofOtherCrime(TESFaction *, Crime *);
+};
+extern ProcessLists *BSTSingletonSDMBase_pinstanceS_15;
+// src: PC_PDB_2019 0x140f0abf0
+void ProcessLists::RemoveAllCrimesforAnActor(Actor *apActor) {
+  for (auto list : GlobalCrimeListArray) {
+    for (CrimeList *it = list; it;) {
+      Crime *crime = it->m_item;
+      if (!crime)
+        break;
+      ReferencePtr criminal;
+      {
+        unsigned raw = crime->hCriminal.value;
+        if (raw) {
+          unsigned index = raw & 0x1fffff;
+          unsigned generation = raw & 0x3e00000;
+          ReferenceEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          HandleRef *object = entry.object;
+          WorldReference *reference = static_cast<WorldReference *>(object);
+          criminal.assign(reference);
+          if (!(entry.state & 0x4000000) ||
+              (entry.state & 0x3e00000) != generation ||
+              (static_cast<unsigned>(criminal.ptr->count) >> 11) != index)
+            criminal.assign(0);
+        } else {
+          criminal.assign(0);
+        }
+      }
+
+      if (criminal.ptr == apActor) {
+        TESFaction *faction = crime->pCrimeFaction;
+        if (faction && !BSTSingletonSDMBase_pinstanceS_15->IsEnemyFactionofOtherCrime(faction, crime))
+          faction->SetPCAnEnemy(0, false);
+        ReferencePtr victim;
+        {
+          unsigned raw = crime->hCrimetarget.value;
+          if (raw) {
+            unsigned index = raw & 0x1fffff;
+            unsigned generation = raw & 0x3e00000;
+            ReferenceEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            HandleRef *object = entry.object;
+            WorldReference *reference = static_cast<WorldReference *>(object);
+            victim.assign(reference);
+            if (!(entry.state & 0x4000000) ||
+                (entry.state & 0x3e00000) != generation ||
+                (static_cast<unsigned>(victim.ptr->count) >> 11) != index)
+              victim.assign(0);
+          } else {
+            victim.assign(0);
+          }
+        }
+        if (victim.ptr) {
+          Actor *actor =
+              victim.ptr->formType == 65 ? static_cast<Actor *>(victim.ptr) : 0;
+          if (actor)
+            Actor_SetAngryAtPlayer(actor, false);
+        }
+        removeCrime(*list, crime);
+        it = list;
+      } else
+        it = it->m_pkNext;
+    }
+  }
+}
+}   // namespace ns_ProcessLists_RemoveAllCrimesforAnActor
+
+// @f4 0x140f0afb0
+namespace ns_ProcessLists_GetNumberofCrimes {
+class Actor : public TESObjectREFR
+{
+};
+
+template <class T> class NiPointer
+{
+public:
+    NiPointer(T* p = 0) : m_pObject(p) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    T* m_pObject;
+};
+
+template <uint32_t A, uint32_t B> class BSUntypedPointerHandle
+{
+public:
+    uint32_t uiHandle;
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H
+{
+};
+
+class HandleManager;
+
+template <class T, class M> class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
+};
+
+namespace PackageNS { enum CRIME_TYPE { CRIME_TYPE_FIRST = 0 }; }
+
+class Crime
+{
+public:
+    char pad00[0xc];
+    BSPointerHandle<Actor> hCriminal;       // 0x0c
+};
+
+class ProcessLists
+{
+public:
+    int GetNumberofCrimes(PackageNS::CRIME_TYPE aeType, Actor* apActor);
+
+    char pad00[0xc0];
+    BSSimpleList<Crime*>* GlobalCrimeListArray[7];  // 0xc0
+};
+
+// src: PC_PDB_2019 0x140f0afb0
+int ProcessLists::GetNumberofCrimes(PackageNS::CRIME_TYPE aeType, Actor* apActor)
+{
+    if ((unsigned int)aeType <= 7)
+    {
+        int iCount = 0;
+        BSSimpleList<Crime*>* pNode = GlobalCrimeListArray[aeType];
+        if (pNode)
+        {
+            if (!apActor)
+            {
+                do
+                {
+                    if (pNode->m_item)
+                        iCount++;
+                    pNode = pNode->m_pkNext;
+                } while (pNode);
+            }
+            else
+            {
+                do
+                {
+                    Crime* pCrime = pNode->m_item;
+                    if (!pCrime)
+                        break;
+                    BSPointerHandle<Actor> hCriminal = pCrime->hCriminal;
+                    NiPointer<Actor> spcriminal;
+                    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCriminal, spcriminal);
+                    if (spcriminal.m_pObject == apActor)
+                        iCount++;
+                    pNode = pNode->m_pkNext;
+                } while (pNode);
+            }
+        }
+        return iCount;
+    }
+    return 0;
+}
+}   // namespace ns_ProcessLists_GetNumberofCrimes
+
+// @f4 0x140f0b0d0
+namespace ns_ProcessLists_GetCrimeinGlobalCrimeList_Actor_TESObjectREFR_PackageNS_CRIME_TYPE {
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount() {
+        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0)
+            DeleteThis();
+    }
+
+private:
+    enum { kRefCountMask = 0x3FF };
+    long refCount;
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : object(nullptr) {}
+    ~NiPointer() {
+        if (object)
+            object->DecRefCount();
+    }
+
+    T* get() const { return object; }
+
+private:
+    T* object;
+};
+
+template <unsigned IndexBits = 21, unsigned AgeBits = 5>
+class BSUntypedPointerHandle {
+    uint32_t bits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<>>
+class BSPointerHandle {
+    Handle handle;
+};
+
+class HandleManager;
+
+template <class T, class Manager = HandleManager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& object);
+};
+
+class TESForm {
+public:
+    virtual ~TESForm();
+private:
+    uint8_t formFields[0x18];
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+class Actor : public TESObjectREFR {};
+
+class Crime {
+public:
+    uint8_t crimeState[8];
+    BSPointerHandle<TESObjectREFR> item;
+    BSPointerHandle<Actor> criminal;
+};
+
+namespace PackageNS {
+enum CRIME_TYPE : int { kLastCrimeType = 7, kCrimeTypeCount };
+}
+
+class ProcessLists {
+public:
+    Crime* GetCrimeinGlobalCrimeList(Actor* criminal, TESObjectREFR* item, PackageNS::CRIME_TYPE type);
+
+private:
+    uint8_t processListsState[0xC0];
+    BSSimpleList<Crime*>* crimes[PackageNS::kCrimeTypeCount];
+};
+
+// src: PC_PDB_2019 0x140f0b0d0
+Crime* ProcessLists::GetCrimeinGlobalCrimeList(Actor* criminal, TESObjectREFR* item, PackageNS::CRIME_TYPE type) {
+    if (static_cast<unsigned>(type) <= PackageNS::kLastCrimeType) {
+        Crime* result = nullptr;
+        BSSimpleList<Crime*>* node = crimes[type];
+        while (node && node->m_item && !result) {
+            Crime* crime = node->m_item;
+            node = node->m_pkNext;
+            if (crime) {
+                const BSPointerHandle<Actor> criminalHandle = crime->criminal;
+                NiPointer<Actor> crimeCriminal;
+                BSPointerHandleManagerInterface<Actor>::GetSmartPointer(criminalHandle, crimeCriminal);
+                const BSPointerHandle<TESObjectREFR> itemHandle = crime->item;
+                NiPointer<TESObjectREFR> crimeItem;
+                BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer(itemHandle, crimeItem);
+                if (crimeCriminal.get() == criminal && crimeItem.get() == item)
+                    result = crime;
+            }
+        }
+        return result;
+    }
+    return nullptr;
+}
+}   // namespace ns_ProcessLists_GetCrimeinGlobalCrimeList_Actor_TESObjectREFR_PackageNS_CRIME_TYPE
+
+// @f4 0x140f0b2a0
+namespace ns_ProcessLists_UpdateTheCrimeList {
+class Actor;
+class Crime;
+class MemoryManager;
+class TESFaction;
+
+extern bool Crime_ShouldCrimeBeRemoved(Crime *self);
+extern bool Crime_IsCrimeViolent(Crime *self);
+extern void Actor_SetAngryAtPlayer(Actor *self, bool abFlag);
+extern void TESFaction_SetPCAnEnemy(TESFaction *self, bool abVal, bool abClearCrime);
+extern void Crime_ClearActorKnowList(Crime *self);
+extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
+extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
+                          bool abAlignmentRequired);
+extern bool TESFaction_GetPCAnEnemy(TESFaction *self);
+extern int BSsprintf_char_u_int64_char(char *apDest, unsigned __int64 auiSize,
+                         char const *apFormat, ...);
+extern void SendHUDMessage_ShowHUDMessage(char const *apcMessageA, char const *apcSoundA,
+                          bool abThrottle, bool abWarning);
+extern void BSSimpleList_Crime_dtor(BSSimpleList<Crime *> *);
+extern void Crime_dtor(Crime *);
+extern unsigned MemoryManager_Instance_uiinitFence, hPlayer_2;
+extern char MemoryManager_Instance_cbuffer[];
+extern const char *sWitnessKilled_uValue_str, *sRemoveCrimeGold_uValue_str;
+
+struct ActorVTable {
+  void *beforeModifyCrimeGold[216];
+  void (*ModifyCrimeGold)(Actor *, TESFaction *, bool, int);
+};
+
+class Actor : public TESObjectREFR {};
+
+template <class T> class NiPointer {
+public:
+  NiPointer() : m_pObject(nullptr) {}
+  NiPointer(const NiPointer &aRhs) : m_pObject(aRhs.m_pObject) {
+    if (m_pObject) {
+      m_pObject->IncRefCount();
+    }
+  }
+  ~NiPointer() {
+    if (m_pObject) {
+      m_pObject->DecRefCount();
+    }
+  }
+
+  NiPointer &operator=(T *apObject) {
+    T *pOld = m_pObject;
+    if (pOld != apObject) {
+      if (apObject) {
+        apObject->IncRefCount();
+      }
+      m_pObject = apObject;
+      if (pOld) {
+        pOld->DecRefCount();
+      }
+    }
+    return *this;
+  }
+
+  T *operator->() const { return m_pObject; }
+  operator T *() const { return m_pObject; }
+
+  T *m_pObject;
+};
+
+template <int I, int J> class BSUntypedPointerHandle {
+public:
+  BSUntypedPointerHandle(const BSUntypedPointerHandle &aRhs)
+      : iBits(aRhs.iBits) {}
+
+  unsigned int iBits;
+};
+
+template <class T, class Handle> class BSPointerHandle : public Handle {};
+
+template <class Handle> class BSPointerHandleManager {
+public:
+  struct Entry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+  };
+};
+
+class HandleManager
+    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
+
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
+    BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+                  NiPointer<T> &spSmartPointerOut);
+  static bool GetSmartPointer(
+      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+      NiPointer<T> &spSmartPointerOut);
+};
+
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+    NiPointer<T> &spSmartPointerOut) {
+  const unsigned int iBits = aHandle.iBits;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
+        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.m_pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
+        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
+      spSmartPointerOut = nullptr;
+    }
+  } else {
+    spSmartPointerOut = nullptr;
+  }
+  return spSmartPointerOut.m_pObject != nullptr;
+}
+
+template <class T> struct BSPointerHandleSmartPointer : NiPointer<T> {
+  BSPointerHandleSmartPointer(
+      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> handle) {
+    BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(handle,
+                                                                       *this);
+  }
+};
+struct FullName {
+  struct Table {
+    void *baseMethods[8];
+    const char *(*GetFullName)(FullName *);
+  } *vtable;
+};
+class TESFaction {
+public:
+  char form[32];
+  FullName fullName;
+};
+class Crime {
+public:
+  unsigned iRefCount, ecrime;
+  BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>> hCrimetarget;
+  BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> hCriminal;
+  char reportedAndStolenItem[24];
+  struct {
+    void *data;
+    unsigned capacity, reserved, size;
+  } pActorsknowofCrime;
+  char ownershipAndTiming[24];
+  unsigned iCrimeGoldAdded;
+  TESFaction *pCrimeFaction;
+  char removalAndValue[12];
+  bool bProcessed;
+};
+
+inline void FreeCrimeMemory(void *p) {
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+  MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+}
+typedef BSSimpleList<Crime *> CrimeList;
+class ProcessLists {
+  char eventSinkAndSemaphore[24];
+  float fCrimeUpdateTimer;
+  char processStateAndArrays[164];
+  CrimeList *GlobalCrimeListArray[7];
+
+public:
+  void UpdateTheCrimeList();
+};
+
+// src: PC_PDB_2019 0x140f0b2a0
+void ProcessLists::UpdateTheCrimeList() {
+  unsigned goldRemoved = 0;
+  TESFaction *lastFaction = 0;
+  for (auto head : GlobalCrimeListArray) {
+    CrimeList *node = head;
+    while (node && (node->m_pkNext || node->m_item)) {
+      Crime *crime = node->m_item;
+      if (crime->bProcessed) {
+        if (Crime_ShouldCrimeBeRemoved(crime)) {
+          BSPointerHandleSmartPointer<Actor> spcriminal(crime->hCriminal);
+          BSPointerHandleSmartPointer<TESObjectREFR> sptarget(
+              crime->hCrimetarget);
+
+          TESFaction *faction = crime->pCrimeFaction;
+          if (faction) {
+            if (spcriminal.m_pObject)
+              (*reinterpret_cast<ActorVTable **>(spcriminal.m_pObject))
+                  ->ModifyCrimeGold(spcriminal.m_pObject, faction,
+                                    Crime_IsCrimeViolent(crime),
+                                    -static_cast<int>(crime->iCrimeGoldAdded));
+            if (sptarget.m_pObject) {
+              Actor *actor = sptarget.m_pObject->cFormType == 65
+                                 ? static_cast<Actor *>(sptarget.m_pObject)
+                                 : 0;
+              if (actor)
+                Actor_SetAngryAtPlayer(actor, false);
+            }
+            lastFaction = crime->pCrimeFaction;
+            if (crime->pActorsknowofCrime.size > 0 || crime->ecrime == 3)
+              goldRemoved += crime->iCrimeGoldAdded;
+            TESFaction_SetPCAnEnemy(lastFaction, false, false);
+          }
+          Crime_ClearActorKnowList(crime);
+          if (head->m_pkNext || head->m_item) {
+            CrimeList *node = head;
+            for (CrimeList *previous = head; node; node = node->m_pkNext) {
+              if (node->m_item == crime) {
+                if (node == head) {
+                  CrimeList *next = head->m_pkNext;
+                  if (next) {
+                    head->m_pkNext = next->m_pkNext;
+                    head->m_item = next->m_item;
+                    next->m_pkNext = 0;
+                    BSSimpleList_Crime_dtor(next);
+                    FreeCrimeMemory(next);
+                  } else
+                    head->m_item = 0;
+                } else {
+                  previous->m_pkNext = node->m_pkNext;
+                  node->m_pkNext = 0;
+                  BSSimpleList_Crime_dtor(node);
+                  FreeCrimeMemory(node);
+                }
+                break;
+              }
+              previous = node;
+            }
+          }
+          Crime_dtor(crime);
+          FreeCrimeMemory(crime);
+          node = head;
+          continue;
+        }
+        if (crime->pCrimeFaction && !TESFaction_GetPCAnEnemy(crime->pCrimeFaction) &&
+            crime->pActorsknowofCrime.size > 0 &&
+            crime->hCriminal.iBits == hPlayer_2)
+          TESFaction_SetPCAnEnemy(crime->pCrimeFaction, true, true);
+        node = node->m_pkNext;
+      } else {
+        node = node->m_pkNext;
+      }
+    }
+  }
+  if (goldRemoved) {
+    char strTemp[260];
+    BSsprintf_char_u_int64_char(strTemp, sizeof(strTemp), "%s %u %s %s", sWitnessKilled_uValue_str,
+                  goldRemoved, sRemoveCrimeGold_uValue_str,
+                  lastFaction ? lastFaction->fullName.vtable->GetFullName(
+                                    &lastFaction->fullName)
+                              : "None");
+    SendHUDMessage_ShowHUDMessage(strTemp, 0, true, true);
+  }
+  fCrimeUpdateTimer = 1.0f;
+}
+}   // namespace ns_ProcessLists_UpdateTheCrimeList
+
+// @f4 0x140f0b820
+namespace ns_ProcessLists_RemoveActorInCombatFollowerFleeTargetLists {
+class Actor;
+class AIProcess;
+class ActorPackage;
+class CombatController;
+class ExtraDataList;
+class PackageLocation;
+class PackageTarget;
+class TESPackage;
+class TESObjectREFR;
+class HandleManager;
+
+inline bool IsBitSet(unsigned int auiFlags, unsigned int auiBit)
+{
+    return ((auiFlags >> auiBit) & 1) != 0;
+}
+
+// src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+    uint32_t uiRefCount;
+};
+
+// src: PC_PDB_2019 (NiPointer)
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+    NiPointer& operator=(const NiPointer& arOther) { return *this = arOther.m_pObject; }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+    unsigned int iBits;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle)
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+// src: PC_PDB_2019 (BSPointerHandleManager)
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefManager;
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
+
+// src: PC_PDB_2019 (BSPointerHandleSmartPointer)
+template <class T>
+class BSPointerHandleSmartPointer : public NiPointer<T> {
+public:
+    BSPointerHandleSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle)
+    {
+        BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aHandle, *this);
+    }
+};
+
+// src: PC_PDB_2019 (BSTArray iterators)
+class BSTArrayIteratorBase {
+public:
+    ~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+struct BSTArrayIterator : BSTArrayIteratorBase {
+    T* pCurrent;
+    explicit BSTArrayIterator(T* p) : pCurrent(p) {}
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+};
+
+template <class T>
+struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+    typedef BSTArrayIterator<T> Iterator;
+    Iterator begin()
+    {
+        return Iterator(!size ? 0 : static_cast<T*>(data));
+    }
+    Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
+    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+};
+
+class ExtraDataList {
+public:
+    void RemoveFollower(ActorHandle ahActor);
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    T* operator->() const { return pObject; }
+    T* pObject;
+};
+
+class CombatController {
+public:
+    void RemoveTarget(Actor* apActor);
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+};
+
+class Actor : public TESObjectREFR {
+public:
+    bool IsFleeing();
+    void RemoveFleeTarget(TESObjectREFR* apRef);
+    ActorHandle GetActorHandle();
+
+    char data30[0x100 - 0x30];
+    BSTSmartPointer<ExtraDataList> spExtraList;
+    char data108[0x328 - 0x108];
+    CombatController* pCombatController;
+};
+
+class PlayerCharacter : public Actor {
+};
+extern PlayerCharacter* pPlayer_2;
+
+class ProcessLists {
+public:
+    void RemoveActorInCombatFollowerFleeTargetLists(Actor* apActor);
+
+    char data00[0xa0];
+    BSTArray<ActorHandle>* AllProcessArrays[4];
+};
+
+// src: PC_PDB_2019 0x140f0b820
+void ProcessLists::RemoveActorInCombatFollowerFleeTargetLists(Actor* apActor)
+{
+    for (BSTArray<ActorHandle>* pArray : AllProcessArrays) {
+        if (pArray) {
+            for (ActorHandle hactor : *pArray) {
+                NiPointer<Actor> spactor;
+                ActorManager::GetSmartPointer(hactor, spactor);
+                if (spactor) {
+                    if (spactor->IsFleeing())
+                        spactor->RemoveFleeTarget(apActor);
+                    if (spactor->pCombatController)
+                        spactor->pCombatController->RemoveTarget(apActor);
+                    if (apActor)
+                        spactor->spExtraList->RemoveFollower(apActor->GetActorHandle());
+                }
+            }
+        }
+    }
+    if (apActor)
+        pPlayer_2->spExtraList->RemoveFollower(apActor->GetActorHandle());
+}
+}   // namespace ns_ProcessLists_RemoveActorInCombatFollowerFleeTargetLists
+
+// @f4 0x140f0c0d0
+namespace ns_ProcessLists_RunActorUpdates {
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long refCount;
+  void Release() {
+    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+class TESForm {
+public:
+  virtual ~TESForm();
+  void *sourceFiles;
+  unsigned flags;
+  unsigned formID;
+  char formState[8];
+  bool HasFlag(unsigned bit) const { return (flags >> bit) & 1; }
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+class Actor : public TESObjectREFR {};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    if (ptr)
+      ptr->Release();
+  }
+  void Set(T *value) {
+    T *old = ptr;
+    if (old != value) {
+      if (value)
+        _InterlockedIncrement(&value->refCount);
+      ptr = value;
+      if (old)
+        old->Release();
+    }
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle() {}
+  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> RefHandle;
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+                  NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        handle.value = 0;
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+};
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> RefManager;
+class Actor;
+class BGSAIOperationsMeter;
+class MenuTopicManager;
+class ProcessLists;
+extern void BGSAIOperationsMeter_NewFrame(BGSAIOperationsMeter *self);
+extern void ProcessLists_CountFullyEnabledHighProcessActors(ProcessLists *self);
+extern void ProcessLists_UpdateHighListTargets(ProcessLists *self);
+extern void ProcessLists_RunActorUpdate(ProcessLists *self, class Actor *apActor,
+                          bool abOnlyPackages, float afTimeDelta);
+extern void AIProcessUtils_ClearWanderStarted();
+extern void ProcessLists_DisableExcessDeadActors(ProcessLists *self, float afDeltaTime);
+extern void AIProcessUtils_UpdateGreetingIdleChatterTickets();
+extern void MenuTopicManager_UpdateSpeaker(MenuTopicManager *self);
+
+extern BGSAIOperationsMeter *BSTSingletonSDMBase_pinstanceS_92;
+extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_7;
+extern float appTimer_fDelta;
+extern __declspec(thread) unsigned etMemContextS_2;
+
+struct ScopedMemoryContext {
+  unsigned previous;
+  ScopedMemoryContext(unsigned context) : previous(etMemContextS_2) {
+    etMemContextS_2 = context;
+  }
+  ~ScopedMemoryContext() { etMemContextS_2 = previous; }
+};
+
+struct BSTArrayIteratorBase {
+  ~BSTArrayIteratorBase() {}
+};
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+  T *current;
+  explicit BSTArrayIterator(T *p) : current(p) {}
+  T &operator*() const { return *current; }
+  BSTArrayIterator &operator++() {
+    ++current;
+    return *this;
+  }
+  bool operator!=(const BSTArrayIterator &other) const {
+    return current != other.current;
+  }
+};
+struct ActorHandleArray : BSTArrayHeapAllocator, BSTArrayBase {
+  typedef BSTArrayIterator<RefHandle> Iterator;
+  Iterator begin() const {
+    RefHandle *first = nullptr;
+    if (size)
+      first = static_cast<RefHandle *>(data);
+    return Iterator(first);
+  }
+  Iterator end() const {
+    RefHandle *last;
+    if (!size)
+      last = nullptr;
+    else
+      last = static_cast<RefHandle *>(data) + size;
+    return Iterator(last);
+  }
+};
+class ProcessLists {
+  char processState[64];
+  ActorHandleArray HighActorHandleArray;
+  char otherProcessLists[444];
+  bool bRunSchedules;
+
+public:
+  void RunActorUpdates(float afTimeDelta, bool abOnlyPackages);
+};
+
+// src: PC_PDB_2019 0x140f0c0d0
+void ProcessLists::RunActorUpdates(float afTimeDelta, bool abOnlyPackages) {
+  ScopedMemoryContext context(109);
+  BGSAIOperationsMeter_NewFrame(BSTSingletonSDMBase_pinstanceS_92);
+  ProcessLists_CountFullyEnabledHighProcessActors(this);
+  if (bRunSchedules) {
+    ProcessLists_UpdateHighListTargets(this);
+    if (afTimeDelta > 0.0f) {
+      for (auto hactor : HighActorHandleArray) {
+        NiPointer<Actor> spactor;
+        RefManager::GetSmartPointer(hactor, spactor);
+        if (spactor.ptr)
+          ProcessLists_RunActorUpdate(this, spactor.ptr, abOnlyPackages, afTimeDelta);
+      }
+    }
+    AIProcessUtils_ClearWanderStarted();
+    ProcessLists_DisableExcessDeadActors(this, appTimer_fDelta);
+    AIProcessUtils_UpdateGreetingIdleChatterTickets();
+    MenuTopicManager_UpdateSpeaker(BSTSingletonSDMBase_pinstanceS_7);
+  }
+}
+}   // namespace ns_ProcessLists_RunActorUpdates
+
+// @f4 0x140f0c260
+namespace ns_ProcessLists_QueueActorProcesses {
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        long count = -1;
+        count = _InterlockedExchangeAdd(&uiRefCount, count) - 1;
+        if ((count & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+private:
+    volatile long uiRefCount;
+};
+
+class TESObjectREFR
+{
+public:
+    char reserved[0x20];
+    BSHandleRefObject handleRef;
+};
+
+class Actor : public TESObjectREFR {};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : pObject(0) {}
+    ~NiPointer()
+    {
+        if (pObject)
+            pObject->handleRef.DecRefCount();
+    }
+
+private:
+    T* pObject;
+};
+
+template <unsigned int IndexBits, unsigned int AgeBits>
+class BSUntypedPointerHandle
+{
+    uint32_t value;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+    Handle handle;
+};
+
+class HandleManager;
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arPointer);
+};
+
+class BSTObjectArenaScrapAllocBase
+{
+public:
+    BSTObjectArenaScrapAllocBase();
+
+private:
+    void* pAllocator;
+};
+
+struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
+
+template <class T, class Allocator, unsigned int N>
+class BSTObjectArena : public Allocator
+{
+    struct Page
+    {
+        T items[N];
+        Page* pNext;
+    };
+
+public:
+    struct iterator
+    {
+        iterator(T* apCurrent, Page* apPage) : pCurrent(apCurrent), pPage(apPage) {}
+        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
+        const T& operator*() const { return *pCurrent; }
+
+        iterator& operator++()
+        {
+            T* pPageEnd = pPage->items + N;
+            ++pCurrent;
+            if (pCurrent >= pPageEnd) {
+                pPage = pPage->pNext;
+                if (pPage)
+                    pCurrent = pPage->items;
+            }
+            return *this;
+        }
+
+        T* pCurrent;
+        Page* pPage;
+    };
+
+    BSTObjectArena()
+        : pHead(0), ppTail(&pHead), pTail(0), pFree(0), pEnd(0), pBegin(0), uiSize(0)
+    {}
+    ~BSTObjectArena();
+
+    __forceinline iterator begin() const
+    {
+        return pBegin == pEnd ? end() : iterator(pHead ? pBegin : 0, pHead);
+    }
+
+    __forceinline iterator end() const
+    {
+        T* p = pEnd;
+        if (pTail && p >= pTail->items + N && pTail->pNext)
+            p = pTail->pNext->items;
+        return iterator(p, 0);
+    }
+
+    bool empty() const { return uiSize == 0; }
+
+private:
+    Page* pHead;
+    Page** ppTail;
+    Page* pTail;
+    Page* pFree;
+    T* pEnd;
+    T* pBegin;
+    unsigned int uiSize;
+};
+
+namespace BSJobs
+{
+    enum SyncType
+    {
+        kSyncStart = 1,
+        kSyncEnd = 2
+    };
+
+    class JobList
+    {
+    public:
+        void InsertSyncPoint(SyncType aeType);
+    };
+}
+
+class ProcessLists
+{
+public:
+    void QueueActorProcesses(BSJobs::JobList& arProcessJobList, BSJobs::JobList& arSGUpdateJobList);
+    void UpdateReferenceMuzzleFlashes(BSJobs::JobList& arSGUpdateJobList, float afDelta);
+
+private:
+    char reserved[0x216];
+    bool bRunAnimations;
+};
+
+class VATS
+{
+public:
+    float GetUpdateMult(const TESObjectREFR* apReference) const;
+};
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+};
+
+class BSAutoReadLock
+{
+public:
+    explicit BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
+    ~BSAutoReadLock()
+    {
+        if (pLock)
+            pLock->UnlockRead();
+    }
+
+private:
+    BSReadWriteLock* pLock;
+};
+
+typedef BSTObjectArena<BSPointerHandle<Actor>, BSTObjectArenaScrapAlloc, 32> ActorHandleArena;
+
+struct ActorJobAdder
+{
+    ProcessLists* pLists;
+    BSJobs::JobList& rProcessJobs;
+    BSJobs::JobList& rSGUpdateJobs;
+};
+
+struct GatherDependentActors
+{
+    ActorHandleArena& rHandles;
+    ActorJobAdder& rAddJobs;
+};
+
+struct VisitReferenceHandle
+{
+    const GatherDependentActors& rGather;
+};
+
+class ReferenceHandleTable
+{
+public:
+    void ForEach(const GatherDependentActors& arGather) const;
+};
+
+struct DependentReferenceIndex
+{
+    BSReadWriteLock lock;
+    char lockState[0xf];
+    ReferenceHandleTable handles;
+};
+
+struct ReferenceRegistry
+{
+    char reserved[0xe0];
+    DependentReferenceIndex dependentReferences;
+};
+
+extern "C" ReferenceRegistry* pLoadedReferenceCollection;
+extern "C" VATS* BSTSingletonSDMBase_pinstanceS_57;
+extern "C" float appTimer_fDelta;
+
+void BSTScatterTableBase_ForEachImpl_lambda_f4f4805a(const ReferenceHandleTable* apHandles, const VisitReferenceHandle& arVisit);
+void lambda_50f535b0_operator_call(const ActorJobAdder* apAddJobs, const NiPointer<Actor>& arActor);
+
+inline void ReferenceHandleTable::ForEach(const GatherDependentActors& arGather) const
+{
+    VisitReferenceHandle visit = { arGather };
+    BSTScatterTableBase_ForEachImpl_lambda_f4f4805a(this, visit);
+}
+
+// src: PC_PDB_2019 0x140f0c260
+void ProcessLists::QueueActorProcesses(BSJobs::JobList& arProcessJobList, BSJobs::JobList& arSGUpdateJobList)
+{
+    ActorJobAdder addJobs = { this, arProcessJobList, arSGUpdateJobList };
+    if (!bRunAnimations)
+        return;
+
+    ActorHandleArena dependentA;
+    GatherDependentActors gather = { dependentA, addJobs };
+    {
+        DependentReferenceIndex& index = pLoadedReferenceCollection->dependentReferences;
+        BSAutoReadLock lock(&index.lock);
+        index.handles.ForEach(gather);
+    }
+
+    if (!dependentA.empty()) {
+        arProcessJobList.InsertSyncPoint(BSJobs::kSyncStart);
+        arProcessJobList.InsertSyncPoint(BSJobs::kSyncEnd);
+        arSGUpdateJobList.InsertSyncPoint(BSJobs::kSyncStart);
+        arSGUpdateJobList.InsertSyncPoint(BSJobs::kSyncEnd);
+        for (const BSPointerHandle<Actor>& handle : dependentA) {
+            NiPointer<Actor> spactor;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+            lambda_50f535b0_operator_call(&addJobs, spactor);
+        }
+    }
+
+    const float fFrameTime = appTimer_fDelta;
+    const float fDelta = fFrameTime * BSTSingletonSDMBase_pinstanceS_57->GetUpdateMult(0);
+    UpdateReferenceMuzzleFlashes(arSGUpdateJobList, fDelta);
+}
+}   // namespace ns_ProcessLists_QueueActorProcesses
+
+// @f4 0x140f0d000
+namespace ns_ProcessLists_UpdateActorTransformWithFootIKResults {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: modding-community layout (NiAVObject: the 64-bit object flags at 108)
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();                  // 00
+
+    uint64_t unk008;                        // 008
+    uint64_t unk010;                        // 010
+    uint64_t unk018;                        // 018
+    uint64_t unk020;                        // 020
+    uint64_t unk028;                        // 028
+    uint64_t unk030;                        // 030
+    uint64_t unk038;                        // 038
+    uint64_t unk040;                        // 040
+    uint64_t unk048;                        // 048
+    uint64_t unk050;                        // 050
+    uint64_t unk058;                        // 058
+    uint64_t unk060;                        // 060
+    uint64_t unk068;                        // 068
+    uint64_t unk070;                        // 070
+    uint64_t unk078;                        // 078
+    uint64_t unk080;                        // 080
+    uint64_t unk088;                        // 088
+    uint64_t unk090;                        // 090
+    uint64_t unk098;                        // 098
+    uint64_t unk0a0;                        // 0a0
+    uint64_t unk0a8;                        // 0a8
+    uint64_t unk0b0;                        // 0b0
+    uint64_t unk0b8;                        // 0b8
+    uint64_t unk0c0;                        // 0c0
+    uint64_t unk0c8;                        // 0c8
+    uint64_t unk0d0;                        // 0d0
+    uint64_t unk0d8;                        // 0d8
+    uint64_t unk0e0;                        // 0e0
+    uint64_t unk0e8;                        // 0e8
+    uint64_t unk0f0;                        // 0f0
+    uint64_t unk0f8;                        // 0f8
+    uint64_t unk100;                        // 100
+    uint64_t uiFlags;                       // 108
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: PC_PDB_2019 (TESForm; 0x20 bytes)
+// src: modding-community layout (the members; the virtual functions of the reference and the actor that are used
+// here sit in slots 8C and D0 of the shared table)
+class TESForm
+{
+public:
+    virtual ~TESForm();         // 00
+    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
+    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
+    virtual void Unk0B(); virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
+    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
+    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
+    virtual void Unk1A(); virtual void Unk1B(); virtual void Unk1C(); virtual void Unk1D(); virtual void Unk1E();
+    virtual void Unk1F(); virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23();
+    virtual void Unk24(); virtual void Unk25(); virtual void Unk26(); virtual void Unk27(); virtual void Unk28();
+    virtual void Unk29(); virtual void Unk2A(); virtual void Unk2B(); virtual void Unk2C(); virtual void Unk2D();
+    virtual void Unk2E(); virtual void Unk2F(); virtual void Unk30(); virtual void Unk31(); virtual void Unk32();
+    virtual void Unk33(); virtual void Unk34(); virtual void Unk35(); virtual void Unk36(); virtual void Unk37();
+    virtual void Unk38(); virtual void Unk39(); virtual void Unk3A(); virtual void Unk3B(); virtual void Unk3C();
+    virtual void Unk3D(); virtual void Unk3E(); virtual void Unk3F(); virtual void Unk40(); virtual void Unk41();
+    virtual void Unk42(); virtual void Unk43(); virtual void Unk44(); virtual void Unk45(); virtual void Unk46();
+    virtual void Unk47(); virtual void Unk48(); virtual void Unk49(); virtual void Unk4A(); virtual void Unk4B();
+    virtual void Unk4C(); virtual void Unk4D(); virtual void Unk4E(); virtual void Unk4F(); virtual void Unk50();
+    virtual void Unk51(); virtual void Unk52(); virtual void Unk53(); virtual void Unk54(); virtual void Unk55();
+    virtual void Unk56(); virtual void Unk57(); virtual void Unk58(); virtual void Unk59(); virtual void Unk5A();
+    virtual void Unk5B(); virtual void Unk5C(); virtual void Unk5D(); virtual void Unk5E(); virtual void Unk5F();
+    virtual void Unk60(); virtual void Unk61(); virtual void Unk62(); virtual void Unk63(); virtual void Unk64();
+    virtual void Unk65(); virtual void Unk66(); virtual void Unk67(); virtual void Unk68(); virtual void Unk69();
+    virtual void Unk6A(); virtual void Unk6B(); virtual void Unk6C(); virtual void Unk6D(); virtual void Unk6E();
+    virtual void Unk6F(); virtual void Unk70(); virtual void Unk71(); virtual void Unk72(); virtual void Unk73();
+    virtual void Unk74(); virtual void Unk75(); virtual void Unk76(); virtual void Unk77(); virtual void Unk78();
+    virtual void Unk79(); virtual void Unk7A(); virtual void Unk7B(); virtual void Unk7C(); virtual void Unk7D();
+    virtual void Unk7E(); virtual void Unk7F(); virtual void Unk80(); virtual void Unk81(); virtual void Unk82();
+    virtual void Unk83(); virtual void Unk84(); virtual void Unk85(); virtual void Unk86(); virtual void Unk87();
+    virtual void Unk88(); virtual void Unk89(); virtual void Unk8A(); virtual void Unk8B();
+    // src: reasoned name (the loaded 3D of the reference, or none)
+    virtual NiAVObject* GetCurrent3D() const;  // 8C
+    virtual void Unk8D(); virtual void Unk8E(); virtual void Unk8F(); virtual void Unk90(); virtual void Unk91();
+    virtual void Unk92(); virtual void Unk93(); virtual void Unk94(); virtual void Unk95(); virtual void Unk96();
+    virtual void Unk97(); virtual void Unk98(); virtual void Unk99(); virtual void Unk9A(); virtual void Unk9B();
+    virtual void Unk9C(); virtual void Unk9D(); virtual void Unk9E(); virtual void Unk9F(); virtual void UnkA0();
+    virtual void UnkA1(); virtual void UnkA2(); virtual void UnkA3(); virtual void UnkA4(); virtual void UnkA5();
+    virtual void UnkA6(); virtual void UnkA7(); virtual void UnkA8(); virtual void UnkA9(); virtual void UnkAA();
+    virtual void UnkAB(); virtual void UnkAC(); virtual void UnkAD(); virtual void UnkAE(); virtual void UnkAF();
+    virtual void UnkB0(); virtual void UnkB1(); virtual void UnkB2(); virtual void UnkB3(); virtual void UnkB4();
+    virtual void UnkB5(); virtual void UnkB6(); virtual void UnkB7(); virtual void UnkB8(); virtual void UnkB9();
+    virtual void UnkBA(); virtual void UnkBB(); virtual void UnkBC(); virtual void UnkBD(); virtual void UnkBE();
+    virtual void UnkBF(); virtual void UnkC0(); virtual void UnkC1(); virtual void UnkC2(); virtual void UnkC3();
+    virtual void UnkC4(); virtual void UnkC5(); virtual void UnkC6(); virtual void UnkC7(); virtual void UnkC8();
+    virtual void UnkC9(); virtual void UnkCA(); virtual void UnkCB(); virtual void UnkCC(); virtual void UnkCD();
+    virtual void UnkCE(); virtual void UnkCF();
+    // src: reasoned name (moves the actor to where the foot IK left it, over the given time)
+    virtual void UpdateTransformFromFootIK(float afTime);  // D0
+
+    void* sourceFiles;          // 08
+    uint32_t formFlags;         // 10
+    uint32_t formID;            // 14
+    uint16_t inGameFormFlags;   // 18
+    uint8_t formType;           // 1a
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+// src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
+    void* parentCell;                       // b8
+    uint64_t unkc0;                         // c0
+    uint64_t unkc8;                         // c8
+    uint64_t unkd0;                         // d0
+    uint64_t unkd8;                         // d8
+    uint64_t unke0;                         // e0
+    uint64_t unke8;                         // e8
+    uint64_t unkf0;                         // f0
+    uint64_t unkf8;                         // f8
+    void* spExtraList;                      // 100
+    uint64_t unk108;                        // 108
+};
+
+// src: RTTI (MagicTarget, the base sub-object of Actor at 110)
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    uint64_t unk08;             // 08
+    uint64_t unk10;             // 10
+};
+
+// src: RTTI (ActorState, the base sub-object of Actor at 128; its IMovementState base is folded in)
+class ActorState
+{
+public:
+    virtual ~ActorState();      // 00
+    virtual void Unk01(); virtual void Unk02(); virtual void Unk03(); virtual void Unk04(); virtual void Unk05();
+    virtual void Unk06(); virtual void Unk07(); virtual void Unk08(); virtual void Unk09(); virtual void Unk0A();
+    virtual void Unk0B(); virtual void Unk0C(); virtual void Unk0D(); virtual void Unk0E(); virtual void Unk0F();
+    virtual void Unk10(); virtual void Unk11(); virtual void Unk12(); virtual void Unk13(); virtual void Unk14();
+    virtual void Unk15(); virtual void Unk16(); virtual void Unk17(); virtual void Unk18(); virtual void Unk19();
+    virtual void Unk1A(); virtual void Unk1B(); virtual void Unk1C(); virtual void Unk1D(); virtual void Unk1E();
+    virtual void Unk1F(); virtual void Unk20(); virtual void Unk21(); virtual void Unk22(); virtual void Unk23();
+    // src: reasoned name (nonzero while the movement of the actor is driven from outside its animation)
+    virtual int IsMovementControlled() const;  // 24
+
+    uint32_t uiFlags08;         // 08
+    uint32_t uiFlags0C;         // 0c
+};
+
+// src: RTTI (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128)
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState
+{
+public:
+    bool ShouldBeRagdolled() const;  // src: PC_PDB_2019 0x140d8a160
+};
+
+// src: PC_PDB_2019 (FootIKUtils)
+namespace FootIKUtils
+{
+    // src: PC_PDB_2019 0x140fa1100
+    bool ApplyFootIKErrorFeedback(Actor& arActor);
+}
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023740
+    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator GetFirst()
+    {
+        T* p = 0;
+        if (size != 0)
+            p = static_cast<T*>(this->data);
+        return iterator(p);
+    }
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the one used here)
+class ProcessLists
+{
+public:
+    void UpdateActorTransformWithFootIKResults();
+
+    void* pEventSinkVtbl;                               // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                            // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                             // 10
+    float fCrimeUpdateTimer;                            // 18
+    float fRemoveExcessDeadTimer;                       // 1c
+    int iNumberHighActors;                              // 20
+    int iNumberFullyEnabledHighActors;                  // 24
+    int iCrimeNumber;                                   // 28
+    BSPointerHandle<Actor> hStatdetect;                 // 2c
+    bool bRunDetection;                                 // 30
+    bool bShowDetectionStats;                           // 31
+    bool bProcessHigh;                                  // 32
+    bool bProcessLow;                                   // 33
+    bool bProcessMHigh;                                 // 34
+    bool bProcessMLow;                                  // 35
+    bool bProcessSche;                                  // 36
+    bool bShowSubtitle;                                 // 37
+    bool bUpdatingLowList;                              // 38
+    float fSecondsPassedNoProcess;                      // 3c
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;   // 40
+};
+
+// src: PC_PDB_2019 0x140f0d000
+// Applies the foot IK results to the transform of every high process actor.
+void ProcessLists::UpdateActorTransformWithFootIKResults()
+{
+    // Walk the handles of the high process actors.
+    for (auto it = HighActorHandleArray.GetFirst(), itEnd = HighActorHandleArray.GetPastLast(); it != itEnd; ++it)
+    {
+        // Q14: the element is read through a const reference to the iterator; dereferencing the iterator directly
+        // keeps it in a register, where the game keeps it on the stack and reloads it after the release.
+        const BSTArray<BSPointerHandle<Actor> >::iterator& itCurrent = it;
+        BSPointerHandle<Actor> hactor = *itCurrent;
+
+        // Look the actor up by its handle; skip handles whose actor no longer exists.
+        // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+        // handed straight to GetSmartPointer keeps other stack slots and makes the code longer.
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hactor));
+        if (spactor)
+        {
+            bool bRagdolled = spactor->ShouldBeRagdolled();
+
+            // Feed the foot IK error back into the actor when its 3D is loaded and not flagged, its movement is
+            // not controlled from outside and it is not a ragdoll.
+            // Q14: the flag is tested as a byte of the shifted flags; masking the 64-bit flags with the bit
+            // directly compiles to a longer test.
+            if (spactor->GetCurrent3D() && ((uint8_t)(spactor->GetCurrent3D()->uiFlags >> 39) & 1) == 0
+                && !spactor->IsMovementControlled() && !bRagdolled)
+                FootIKUtils::ApplyFootIKErrorFeedback(*spactor);
+
+            // Move the actor to its updated transform.
+            spactor->UpdateTransformFromFootIK(0.0f);
+        }
+    }
+}
+}   // namespace ns_ProcessLists_UpdateActorTransformWithFootIKResults
+
+// @f4 0x140f0d120
+namespace ns_ProcessLists_FixupCollisionForLandedFlyingActors {
+// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+    uint32_t uiRefCount;
+};
+
+// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+};
+
+// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer)
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+
+    unsigned int iBits;
+};
+
+// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle)
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+// The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+// src: PC_PDB_2019 HandleManager
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
+// src: PC_PDB_2019 0x140023870 (Actor), 0x14000ac90 (TESObjectREFR)
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+// Points the smart pointer at the handle's object; a stale handle is cleared.
+// src: PC_PDB_2019 0x14000ab60 (TESObjectREFR)
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+
+// An actor.  src: RTTI (Actor)
+class Actor : public TESObjectREFR {
+};
+
+namespace ActorUtils {
+bool FixupCollisionForLandedFlyingActor(Actor& arActor);
+}
+
+
+// A position in a BSTArray of actor handles.
+class Unknown_Iterator {
+public:
+    explicit Unknown_Iterator(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* apItem) : pItem(apItem) {}
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*& Get() { return pItem; }
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >& operator*() const { return *pItem; }
+    Unknown_Iterator& operator++()
+    {
+        ++Get();
+        return *this;
+    }
+    bool operator!=(const Unknown_Iterator& arOther) const { return pItem != arOther.pItem; }
+
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* pItem;
+};
+
+// BSTArray<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >,BSTArrayHeapAllocator>.  src: PC_PDB_2019 (layout)
+class Unknown_HandleArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    Unknown_Iterator begin()
+    {
+        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* pFirst = nullptr;
+        if (size) {
+            pFirst = static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(data);
+        }
+        return Unknown_Iterator(pFirst);
+    }
+    Unknown_Iterator end()
+    {
+        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >* pLast;
+        if (size == 0) {
+            pLast = nullptr;
+        } else {
+            pLast = static_cast<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >*>(data) + size;
+        }
+        return Unknown_Iterator(pLast);
+    }
+};
+
+// src: PC_PDB_2019 BSSemaphoreBase
+class BSSemaphoreBase {
+public:
+    void* hSemaphore;
+};
+
+// src: PC_PDB_2019 BSSemaphore
+class BSSemaphore : public BSSemaphoreBase {
+};
+
+// Event sink interface.  src: RTTI
+template <class T>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+struct PositionPlayerEvent;
+
+// The singleton bases.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer {
+};
+
+template <class T, class Op>
+struct BSTSDMTraits {
+};
+
+template <class Traits, class Op>
+struct BSTSingletonSDMBase : Traits, Op {
+};
+
+template <class T, template <class> class Op>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> >, Op<T> > {
+};
+
+// The lists of actors by process level.  src: PC_PDB_2019 ProcessLists (layout)
+class ProcessLists : public BSTEventSink<PositionPlayerEvent>, public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer> {
+public:
+    void FixupCollisionForLandedFlyingActors();
+
+    BSSemaphore MovementSyncSema;
+    float fCrimeUpdateTimer;
+    float fRemoveExcessDeadTimer;
+    int iNumberHighActors;
+    int iNumberFullyEnabledHighActors;
+    int iCrimeNumber;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hStatdetect;
+    bool bRunDetection;
+    bool bShowDetectionStats;
+    bool bProcessHigh;
+    bool bProcessLow;
+    bool bProcessMHigh;
+    bool bProcessMLow;
+    bool bProcessSche;
+    bool bShowSubtitle;
+    bool bUpdatingLowList;
+    float fSecondsPassedNoProcess;
+    Unknown_HandleArray HighActorHandleArray;
+};
+
+// Fixes the collision of every high-process actor that has landed from flight.
+// src: PC_PDB_2019 0x140f0d120
+void ProcessLists::FixupCollisionForLandedFlyingActors()
+{
+    for (BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor : HighActorHandleArray) {
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+        if (spactor) {
+            ActorUtils::FixupCollisionForLandedFlyingActor(*spactor);
+        }
+    }
+}
+}   // namespace ns_ProcessLists_FixupCollisionForLandedFlyingActors
+
+// @f4 0x140f0d2d0
+namespace ns_ProcessLists_FindOwnerSellsObject {
+class HandleManager;
+class TESBoundObject;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+class Actor;
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20, then the base sub-objects listed below)
+// src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes; only the members up to the base object are needed here)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // src: PC_PDB_2019 0x14047f770
+    bool IsAnOwner(const Actor* apActor, bool abUseCrimeFaction, bool abIgnoreFollowerRelations) const;
+
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: PC_PDB_2019 (pParentCell at b8, then the OBJ_REFR data: rotation at c0, position at d0, base object at e0)
+    void* pParentCell;                      // b8
+    float fRotationX, fRotationY, fRotationZ, fRotationW;   // c0
+    float fPositionX, fPositionY, fPositionZ, fPositionW;   // d0
+    TESBoundObject* pObjectReference;       // e0
+};
+
+// src: RTTI (Actor: TESObjectREFR at 0)
+class Actor : public TESObjectREFR
+{
+public:
+    // src: PC_PDB_2019 0x140d7ee00
+    bool CalculateSellsBuysObject(TESBoundObject* apObject, bool abA, bool abB, bool abC, bool abD);
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023740
+    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator GetFirst()
+    {
+        T* p = 0;
+        if (size != 0)
+            p = static_cast<T*>(this->data);
+        return iterator(p);
+    }
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+// src: reasoned name (the null handle)
+extern BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the one used here)
+class ProcessLists
+{
+public:
+    BSPointerHandle<Actor> FindOwnerSellsObject(TESObjectREFR* pRef);
+
+    void* pEventSinkVtbl;                               // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                            // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                             // 10
+    float fCrimeUpdateTimer;                            // 18
+    float fRemoveExcessDeadTimer;                       // 1c
+    int iNumberHighActors;                              // 20
+    int iNumberFullyEnabledHighActors;                  // 24
+    int iCrimeNumber;                                   // 28
+    BSPointerHandle<Actor> hStatdetect;                 // 2c
+    bool bRunDetection;                                 // 30
+    bool bShowDetectionStats;                           // 31
+    bool bProcessHigh;                                  // 32
+    bool bProcessLow;                                   // 33
+    bool bProcessMHigh;                                 // 34
+    bool bProcessMLow;                                  // 35
+    bool bProcessSche;                                  // 36
+    bool bShowSubtitle;                                 // 37
+    bool bUpdatingLowList;                              // 38
+    float fSecondsPassedNoProcess;                      // 3c
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;   // 40
+};
+
+// src: PC_PDB_2019 0x140f0d2d0
+// Finds a high process actor that owns the reference and sells or buys its base object, or the null handle.
+BSPointerHandle<Actor> ProcessLists::FindOwnerSellsObject(TESObjectREFR* pRef)
+{
+    BSPointerHandle<Actor> hResult = BSUntypedPointerHandle_21_5_hNull;
+
+    // Walk the handles of the high process actors.
+    for (auto it = HighActorHandleArray.GetFirst(), itEnd = HighActorHandleArray.GetPastLast(); it != itEnd; ++it)
+    {
+        // Q14: the element is read through a const reference to the iterator; dereferencing the iterator directly
+        // keeps it in a register, where the game keeps it on the stack and reloads it after the release.
+        const BSTArray<BSPointerHandle<Actor> >::iterator& itCurrent = it;
+        BSPointerHandle<Actor> hactor = *itCurrent;
+
+        // Look the actor up by its handle; skip handles whose actor no longer exists.
+        // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+        // handed straight to GetSmartPointer keeps other stack slots and makes the code longer.
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hactor));
+        if (spactor)
+        {
+            // The first actor that owns the reference and trades in its base object is the answer.
+            if (pRef->IsAnOwner(spactor, true, false)
+                && spactor->CalculateSellsBuysObject(pRef->pObjectReference, false, false, false, false))
+            {
+                hResult = hactor;
+                break;
+            }
+        }
+    }
+    return hResult;
+}
+}   // namespace ns_ProcessLists_FindOwnerSellsObject
+
+// @f4 0x140f0d960
+namespace ns_ProcessLists_RemoveTempEffectsForCell {
+class TESObjectCELL;
+class BSTempEffect;
+
+template <class T> class NiPointer {
+public:
+    NiPointer(const NiPointer& other);
+    ~NiPointer();
+
+private:
+    T* object;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+
+typedef BSTArray<NiPointer<BSTempEffect> > TempEffectArray;
+
+struct CellEffectPredicate {
+    explicit CellEffectPredicate(const TESObjectCELL* const& targetCell) : cell(targetCell) {}
+    const TESObjectCELL* const& cell;
+};
+
+extern "C" void BSTArray_ConditionalRemove_lambda_d8d3e44b_bool(TempEffectArray* effects, const CellEffectPredicate& predicate, bool deferShrink);
+extern "C" bool BSTArrayBase_SetAllocSize(BSTArrayBase* array, const BSTArrayBase::IAllocatorFunctor& allocator,
+                              unsigned int currentCapacity, unsigned int requestedCapacity, unsigned int itemSize);
+
+class BGSDecalManager {
+public:
+    void RemoveAllDecalsFromCell(const TESObjectCELL* cell);
+};
+
+extern "C" BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;
+
+class ProcessLists {
+public:
+    void RemoveTempEffectsForCell(const TESObjectCELL* cell);
+
+private:
+    unsigned char actorLists[0xf8];
+    TempEffectArray tempEffects;
+    BSSpinLock tempEffectsLock;
+    TempEffectArray secondaryTempEffects;
+    BSSpinLock secondaryTempEffectsLock;
+};
+
+inline void ShrinkTempEffects(TempEffectArray& effects)
+{
+    if (effects.capacity >= effects.size * 2) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&effects);
+        BSTArrayBase_SetAllocSize(&effects, allocator, effects.capacity, effects.size, sizeof(NiPointer<BSTempEffect>));
+    }
+}
+
+inline void TransferTempEffectsLock(BSAutoLock<BSSpinLock>& heldLock, BSAutoLock<BSSpinLock>&& nextLock)
+{
+    if (nextLock.pLock != heldLock.pLock)
+        std::swap(heldLock.pLock, nextLock.pLock);
+}
+
+// src: PC_PDB_2019 0x140f0d960
+void ProcessLists::RemoveTempEffectsForCell(const TESObjectCELL* cell)
+{
+    BSTSingletonSDMBase_pinstanceS_48->RemoveAllDecalsFromCell(cell);
+    const TESObjectCELL* const targetCell = cell;
+    BSAutoLock<BSSpinLock> lock(tempEffectsLock);
+    BSTArray_ConditionalRemove_lambda_d8d3e44b_bool(&tempEffects, CellEffectPredicate(targetCell), true);
+    ShrinkTempEffects(tempEffects);
+
+    TransferTempEffectsLock(lock, BSAutoLock<BSSpinLock>(secondaryTempEffectsLock));
+
+    BSTArray_ConditionalRemove_lambda_d8d3e44b_bool(&secondaryTempEffects, CellEffectPredicate(targetCell), true);
+    ShrinkTempEffects(secondaryTempEffects);
+}
+}   // namespace ns_ProcessLists_RemoveTempEffectsForCell
+
+// @f4 0x140f0dfa0
+namespace ns_ProcessLists_KillInterfaceTempEffects {
+class NiRefObject {
+public:
+    virtual void Unk_00();
+    virtual void DeleteThis();
+
+    volatile long refCount;   // +0x08
+};
+
+struct NiPointer {
+    ~NiPointer()
+    {
+        NiRefObject* object = ptr;
+        if (object) {
+            const long count = _InterlockedDecrement(&object->refCount);
+            if (count == 0) {
+                object->DeleteThis();
+            }
+        }
+    }
+
+    NiRefObject* ptr;
+};
+
+struct PointerArray {
+    void Free()
+    {
+        NiPointer* items = static_cast<NiPointer*>(allocator.data);
+        if (items) {
+            const uint32_t size = count.size;
+            if (size) {
+                size_t n = size;
+                do {
+                    items->~NiPointer();
+                    ++items;
+                } while (--n);
+            }
+            allocator.Deallocate();
+            count.size = 0;
+        }
+    }
+
+    BSTArrayHeapAllocator allocator;   // +0x00
+    BSTArrayBase count;                // +0x10
+};
+
+class ProcessLists {
+public:
+    void KillInterfaceTempEffects();
+
+
+    uint8_t unk000[0x138];
+    PointerArray interfaceTempEffects;   // +0x138
+    BSSpinLock tempEffectsLock;        // +0x150
+};
+
+// src: PC_PDB_2019 0x140f0dfa0
+// Releases every interface temporary effect and frees the list, under its lock.
+void ProcessLists::KillInterfaceTempEffects()
+{
+    BSAutoLock<BSSpinLock> guard(tempEffectsLock);
+    interfaceTempEffects.Free();
+}
+}   // namespace ns_ProcessLists_KillInterfaceTempEffects
+
+// @f4 0x140f0e060
+namespace ns_ProcessLists_FinishShaderEffect {
+struct NiRTTI;
+extern const NiRTTI ShaderReferenceEffect_ms_RTTI;
+
+class TESEffectShader;
+class TESObjectCELL;
+class ReferenceEffectController;
+
+template <unsigned int IndexBits, unsigned int AgeBits>
+class BSUntypedPointerHandle {
+public:
+    uint32_t handle;
+
+    bool operator==(const BSUntypedPointerHandle& other) const { return handle == other.handle; }
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle {
+public:
+    BSPointerHandle();
+    Handle GetHandle() const { return handle; }
+
+private:
+    Handle handle;
+};
+
+class TESObjectREFR {
+public:
+    BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+class NiObject : public NiRefObject {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+class BSTempEffect : public NiObject {
+private:
+    float lifetime;
+    TESObjectCELL* cell;
+    float age;
+    bool initialized;
+    uint32_t effectID;
+};
+
+class ReferenceEffect : public BSTempEffect {
+public:
+    ReferenceEffectController* controller;
+    BSPointerHandle<TESObjectREFR> target;
+    BSPointerHandle<TESObjectREFR> aimAtTarget;
+    bool finished;
+};
+
+class ShaderReferenceEffect : public ReferenceEffect {
+public:
+    uint8_t shaderEffectData[0xA8];
+    TESEffectShader* effectShader;
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* get() const { return pointer; }
+
+private:
+    T* pointer;
+};
+
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T& operator*() const { return *item; }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+    BSTArrayIterator& operator++() {
+        ++item;
+        return *this;
+    }
+
+private:
+    T* item;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<T> iterator;
+    iterator begin() {
+        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data));
+    }
+    iterator end() {
+        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data) + this->size);
+    }
+};
+
+class ProcessLists {
+public:
+    void FinishShaderEffect(TESObjectREFR* target, TESEffectShader* shader);
+
+private:
+    uint8_t processLists[0x118];
+    BSTArray<NiPointer<BSTempEffect> > tempEffects;
+    BSSpinLock tempEffectsLock;
+};
+
+// src: PC_PDB_2019 0x140f0e060
+void ProcessLists::FinishShaderEffect(TESObjectREFR* target, TESEffectShader* shader) {
+    BSAutoLock<BSSpinLock> lock(tempEffectsLock);
+    auto&& entry = tempEffects.begin();
+    const auto end = tempEffects.end();
+    for (; entry != end; ++entry) {
+        if ((*entry).get() && (*entry).get()->GetRTTI() == &ShaderReferenceEffect_ms_RTTI) {
+            ShaderReferenceEffect* effect = static_cast<ShaderReferenceEffect*>((*entry).get());
+            const auto effectTarget = effect->target.GetHandle();
+            if (effectTarget == target->GetHandle().GetHandle() && effect->effectShader == shader) {
+                effect->finished = true;
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_FinishShaderEffect
+
+// @f4 0x140f0e180
+namespace ns_ProcessLists_FinishModelEffect {
+struct NiRTTI;
+extern const NiRTTI ModelReferenceEffect_ms_RTTI;
+
+class BGSArtObject;
+class TESObjectCELL;
+class ReferenceEffectController;
+
+template <unsigned int IndexBits, unsigned int AgeBits>
+class BSUntypedPointerHandle {
+public:
+    uint32_t handle;
+
+    bool operator==(const BSUntypedPointerHandle& other) const { return handle == other.handle; }
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle {
+public:
+    BSPointerHandle();
+    Handle GetHandle() const { return handle; }
+
+private:
+    Handle handle;
+};
+
+class TESObjectREFR {
+public:
+    BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+class NiObject : public NiRefObject {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+class BSTempEffect : public NiObject {
+private:
+    float lifetime;
+    TESObjectCELL* cell;
+    float age;
+    bool initialized;
+    uint32_t effectID;
+};
+
+class ReferenceEffect : public BSTempEffect {
+public:
+    ReferenceEffectController* controller;
+    BSPointerHandle<TESObjectREFR> target;
+    BSPointerHandle<TESObjectREFR> aimAtTarget;
+    bool finished;
+};
+
+class ModelReferenceEffect : public ReferenceEffect {
+public:
+    uint8_t modelEffectData[0x70];
+    BGSArtObject* artObject;
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* get() const { return pointer; }
+
+private:
+    T* pointer;
+};
+
+template <class T>
+class BSTArrayIterator {
+public:
+    explicit BSTArrayIterator(T* item) : item(item) {}
+    T& operator*() const { return *item; }
+    bool operator!=(const BSTArrayIterator& other) const { return item != other.item; }
+    BSTArrayIterator& operator++() {
+        ++item;
+        return *this;
+    }
+
+private:
+    T* item;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<T> iterator;
+    iterator begin() {
+        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data));
+    }
+    iterator end() {
+        return iterator(this->size == 0 ? nullptr : static_cast<T*>(this->data) + this->size);
+    }
+};
+
+class ProcessLists {
+public:
+    void FinishModelEffect(TESObjectREFR* target, BGSArtObject* artObject);
+
+private:
+    uint8_t processLists[0x118];
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;
+    BSSpinLock MagicEffectsLock;
+};
+
+// src: PC_PDB_2019 0x140f0e180
+void ProcessLists::FinishModelEffect(TESObjectREFR* target, BGSArtObject* artObject) {
+    BSAutoLock<BSSpinLock> lock(MagicEffectsLock);
+    auto&& entry = MagicEffectA.begin();
+    const auto end = MagicEffectA.end();
+    for (; entry != end; ++entry) {
+        if ((*entry).get() && (*entry).get()->GetRTTI() == &ModelReferenceEffect_ms_RTTI) {
+            ModelReferenceEffect* effect = static_cast<ModelReferenceEffect*>((*entry).get());
+            const auto effectTarget = effect->target.GetHandle();
+            if (effectTarget == target->GetHandle().GetHandle() && effect->artObject == artObject) {
+                effect->finished = true;
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_FinishModelEffect
+
+// @f4 0x140f0e660
+namespace ns_ProcessLists_StopAllActorsInDialog {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    // Q14: the handle has no constructor; a default constructor that zeroes it adds a second zero store of the
+    // loop's handle in front of the loop.
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+
+// src: PC_PDB_2019 (TESForm; 0x20 bytes)
+// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
+// slot number)
+class TESForm
+{
+public:
+    virtual ~TESForm();                     // 00
+    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
+    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
+    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
+    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
+    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
+    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
+    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
+    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
+    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
+    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
+    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
+    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
+    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
+    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
+    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
+    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
+    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
+    virtual void Virtual49();
+
+    void* sourceFiles;          // 08  container of the files that define or change the form
+    uint32_t formFlags;         // 10
+    uint32_t formID;            // 14
+    uint16_t inGameFormFlags;   // 18
+    uint8_t formType;           // 1a
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further members are not used here)
+// src: modding-community layout (its own virtual functions fill slots 4a and up of the primary virtual table;
+// none of them is used here; each carries its slot number)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void Virtual4a(); virtual void Virtual4b(); virtual void Virtual4c(); virtual void Virtual4d();
+    virtual void Virtual4e(); virtual void Virtual4f(); virtual void Virtual50(); virtual void Virtual51();
+    virtual void Virtual52(); virtual void Virtual53(); virtual void Virtual54(); virtual void Virtual55();
+    virtual void Virtual56(); virtual void Virtual57(); virtual void Virtual58(); virtual void Virtual59();
+    virtual void Virtual5a(); virtual void Virtual5b(); virtual void Virtual5c(); virtual void Virtual5d();
+    virtual void Virtual5e(); virtual void Virtual5f(); virtual void Virtual60(); virtual void Virtual61();
+    virtual void Virtual62(); virtual void Virtual63(); virtual void Virtual64(); virtual void Virtual65();
+    virtual void Virtual66(); virtual void Virtual67(); virtual void Virtual68(); virtual void Virtual69();
+    virtual void Virtual6a(); virtual void Virtual6b(); virtual void Virtual6c(); virtual void Virtual6d();
+    virtual void Virtual6e(); virtual void Virtual6f(); virtual void Virtual70(); virtual void Virtual71();
+    virtual void Virtual72(); virtual void Virtual73(); virtual void Virtual74(); virtual void Virtual75();
+    virtual void Virtual76(); virtual void Virtual77(); virtual void Virtual78(); virtual void Virtual79();
+    virtual void Virtual7a(); virtual void Virtual7b(); virtual void Virtual7c(); virtual void Virtual7d();
+    virtual void Virtual7e(); virtual void Virtual7f(); virtual void Virtual80(); virtual void Virtual81();
+    virtual void Virtual82(); virtual void Virtual83(); virtual void Virtual84(); virtual void Virtual85();
+    virtual void Virtual86(); virtual void Virtual87(); virtual void Virtual88(); virtual void Virtual89();
+    virtual void Virtual8a(); virtual void Virtual8b(); virtual void Virtual8c(); virtual void Virtual8d();
+    virtual void Virtual8e(); virtual void Virtual8f(); virtual void Virtual90(); virtual void Virtual91();
+    virtual void Virtual92(); virtual void Virtual93(); virtual void Virtual94(); virtual void Virtual95();
+    virtual void Virtual96(); virtual void Virtual97(); virtual void Virtual98(); virtual void Virtual99();
+    virtual void Virtual9a(); virtual void Virtual9b(); virtual void Virtual9c(); virtual void Virtual9d();
+    virtual void Virtual9e(); virtual void Virtual9f(); virtual void Virtuala0(); virtual void Virtuala1();
+    virtual void Virtuala2(); virtual void Virtuala3(); virtual void Virtuala4(); virtual void Virtuala5();
+    virtual void Virtuala6(); virtual void Virtuala7(); virtual void Virtuala8(); virtual void Virtuala9();
+    virtual void Virtualaa(); virtual void Virtualab(); virtual void Virtualac(); virtual void Virtualad();
+    virtual void Virtualae(); virtual void Virtualaf(); virtual void Virtualb0(); virtual void Virtualb1();
+    virtual void Virtualb2(); virtual void Virtualb3(); virtual void Virtualb4(); virtual void Virtualb5();
+    virtual void Virtualb6(); virtual void Virtualb7(); virtual void Virtualb8(); virtual void Virtualb9();
+    virtual void Virtualba(); virtual void Virtualbb(); virtual void Virtualbc(); virtual void Virtualbd();
+    virtual void Virtualbe(); virtual void Virtualbf();
+};
+
+// src: RTTI (Actor: TESObjectREFR at 0; its members are not used here)
+// src: modding-community layout (its own virtual functions continue the primary virtual table from slot c0)
+class Actor : public TESObjectREFR
+{
+public:
+    virtual void Virtualc0(); virtual void Virtualc1(); virtual void Virtualc2(); virtual void Virtualc3();
+    virtual void Virtualc4(); virtual void Virtualc5(); virtual void Virtualc6(); virtual void Virtualc7();
+    virtual void Virtualc8(); virtual void Virtualc9(); virtual void Virtualca(); virtual void Virtualcb();
+    virtual void Virtualcc(); virtual void Virtualcd(); virtual void Virtualce(); virtual void Virtualcf();
+    virtual void Virtuald0(); virtual void Virtuald1(); virtual void Virtuald2(); virtual void Virtuald3();
+    virtual void Virtuald4(); virtual void Virtuald5(); virtual void Virtuald6(); virtual void Virtuald7();
+    virtual void Virtuald8(); virtual void Virtuald9(); virtual void Virtualda(); virtual void Virtualdb();
+    virtual void Virtualdc(); virtual void Virtualdd(); virtual void Virtualde(); virtual void Virtualdf();
+    virtual void Virtuale0(); virtual void Virtuale1(); virtual void Virtuale2(); virtual void Virtuale3();
+    virtual void Virtuale4(); virtual void Virtuale5(); virtual void Virtuale6(); virtual void Virtuale7();
+    virtual void Virtuale8(); virtual void Virtuale9(); virtual void Virtualea(); virtual void Virtualeb();
+    virtual void Virtualec(); virtual void Virtualed(); virtual void Virtualee(); virtual void Virtualef();
+    virtual void Virtualf0(); virtual void Virtualf1(); virtual void Virtualf2(); virtual void Virtualf3();
+    virtual void Virtualf4(); virtual void Virtualf5();
+    // src: reasoned name (virtual slot f6; called here to end the dialogue the actor is in)
+    virtual void Virtualf6();
+
+    // src: PC_PDB_2019 0x140da8e80
+    bool IsinDialogue();
+    // src: PC_PDB_2019 0x140d7f650
+    BSPointerHandle<TESObjectREFR> GetCurrentTarget();
+};
+
+// src: PC_PDB_2019 (NiPointer<T>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    bool operator!=(T* apObject) const { return m_pObject != apObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<T,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023740 (Actor), 0x14000ab60 (TESObjectREFR)
+    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+    // src: PC_PDB_2019 0x14000ac90 (TESObjectREFR)
+    static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+// Q14: the holder keeps the smart pointer as a member; deriving it from NiPointer keeps the actor in a register
+// across the release of the target, where the game reloads it.
+template <class T>
+class BSScopedHandleRef
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : spPointer(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (spPointer.m_pObject)
+            spPointer.m_pObject->DecRefCount();
+    }
+
+    operator T*() const { return spPointer.m_pObject; }
+    T* operator->() const { return spPointer.m_pObject; }
+
+    NiPointer<T> spPointer;
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks a reference up by its handle and holds it while the expression is evaluated)
+class ScopedRefLookup : public NiPointer<TESObjectREFR>
+{
+public:
+    explicit ScopedRefLookup(const BSPointerHandle<TESObjectREFR>& arHandle)
+    {
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, *this);
+    }
+    ~ScopedRefLookup()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator GetFirst()
+    {
+        T* p = 0;
+        if (size != 0)
+            p = static_cast<T*>(this->data);
+        return iterator(p);
+    }
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+typedef BSTArray<BSPointerHandle<Actor> > ActorHandleArray;
+
+// src: PC_PDB_2019 (the player character)
+extern TESObjectREFR* pPlayer_2;
+
+// src: reasoned name (the player character as a reference)
+inline TESObjectREFR* GetPlayerRef() { return pPlayer_2; }
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the ones used here)
+class ProcessLists
+{
+public:
+    void StopAllActorsInDialog();
+
+    void* pEventSinkVtbl;                               // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                            // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                             // 10
+    float fCrimeUpdateTimer;                            // 18
+    float fRemoveExcessDeadTimer;                       // 1c
+    int iNumberHighActors;                              // 20
+    int iNumberFullyEnabledHighActors;                  // 24
+    int iCrimeNumber;                                   // 28
+    BSPointerHandle<Actor> hStatdetect;                 // 2c
+    bool bRunDetection;                                 // 30
+    bool bShowDetectionStats;                           // 31
+    bool bProcessHigh;                                  // 32
+    bool bProcessLow;                                   // 33
+    bool bProcessMHigh;                                 // 34
+    bool bProcessMLow;                                  // 35
+    bool bProcessSche;                                  // 36
+    bool bShowSubtitle;                                 // 37
+    bool bUpdatingLowList;                              // 38
+    float fSecondsPassedNoProcess;                      // 3c
+    ActorHandleArray HighActorHandleArray;              // 40
+};
+
+// src: PC_PDB_2019 0x140f0e660
+// Ends the dialogue of every high process actor that is talking to someone other than the player.
+void ProcessLists::StopAllActorsInDialog()
+{
+    BSPointerHandle<Actor> hactor;
+
+    // Walk the handles of the high process actors.
+    for (auto it = HighActorHandleArray.GetFirst(), itEnd = HighActorHandleArray.GetPastLast(); it != itEnd; ++it)
+    {
+        // Q14: the element is read through a const reference to the iterator; dereferencing the iterator directly
+        // keeps it in a register, where the game keeps it on the stack and reloads it after the releases.
+        const ActorHandleArray::iterator& itCurrent = it;
+        hactor = *itCurrent;
+
+        // Look the actor up by its handle.
+        // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+        // handed straight to GetSmartPointer keeps the actor on the stack and reloads it after every call.
+        BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hactor));
+
+        // An actor in dialogue whose current target is not the player stops talking.
+        // Q14: the target is compared through the smart pointer's operator!= and the player getter; the built-in
+        // comparison or the global read directly reads the player after the target lookup instead of before it.
+        if (spactor && spactor->IsinDialogue() && ScopedRefLookup(spactor->GetCurrentTarget()) != GetPlayerRef())
+            spactor->Virtualf6();
+    }
+}
+}   // namespace ns_ProcessLists_StopAllActorsInDialog
+
+// @f4 0x140f0e7c0
+namespace ns_ProcessLists_InitActorLeveledItems {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+
+// src: PC_PDB_2019 (TESForm; 0x20 bytes)
+// src: modding-community layout (the members; 4a virtual functions, none of them used here, each carries its
+// slot number)
+class TESForm
+{
+public:
+    virtual ~TESForm();                     // 00
+    virtual void Virtual01(); virtual void Virtual02(); virtual void Virtual03(); virtual void Virtual04();
+    virtual void Virtual05(); virtual void Virtual06(); virtual void Virtual07(); virtual void Virtual08();
+    virtual void Virtual09(); virtual void Virtual0a(); virtual void Virtual0b(); virtual void Virtual0c();
+    virtual void Virtual0d(); virtual void Virtual0e(); virtual void Virtual0f(); virtual void Virtual10();
+    virtual void Virtual11(); virtual void Virtual12(); virtual void Virtual13(); virtual void Virtual14();
+    virtual void Virtual15(); virtual void Virtual16(); virtual void Virtual17(); virtual void Virtual18();
+    virtual void Virtual19(); virtual void Virtual1a(); virtual void Virtual1b(); virtual void Virtual1c();
+    virtual void Virtual1d(); virtual void Virtual1e(); virtual void Virtual1f(); virtual void Virtual20();
+    virtual void Virtual21(); virtual void Virtual22(); virtual void Virtual23(); virtual void Virtual24();
+    virtual void Virtual25(); virtual void Virtual26(); virtual void Virtual27(); virtual void Virtual28();
+    virtual void Virtual29(); virtual void Virtual2a(); virtual void Virtual2b(); virtual void Virtual2c();
+    virtual void Virtual2d(); virtual void Virtual2e(); virtual void Virtual2f(); virtual void Virtual30();
+    virtual void Virtual31(); virtual void Virtual32(); virtual void Virtual33(); virtual void Virtual34();
+    virtual void Virtual35(); virtual void Virtual36(); virtual void Virtual37(); virtual void Virtual38();
+    virtual void Virtual39(); virtual void Virtual3a(); virtual void Virtual3b(); virtual void Virtual3c();
+    virtual void Virtual3d(); virtual void Virtual3e(); virtual void Virtual3f(); virtual void Virtual40();
+    virtual void Virtual41(); virtual void Virtual42(); virtual void Virtual43(); virtual void Virtual44();
+    virtual void Virtual45(); virtual void Virtual46(); virtual void Virtual47(); virtual void Virtual48();
+    virtual void Virtual49();
+
+    void* sourceFiles;          // 08  container of the files that define or change the form
+    uint32_t formFlags;         // 10
+    uint32_t formID;            // 14
+    uint16_t inGameFormFlags;   // 18
+    uint8_t formType;           // 1a
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20; its further members are not used here)
+// src: modding-community layout (its own virtual functions fill slots 4a and up of the primary virtual table;
+// only IsDead in slot c0 is used here, the others carry their slot numbers)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void Virtual4a(); virtual void Virtual4b(); virtual void Virtual4c(); virtual void Virtual4d();
+    virtual void Virtual4e(); virtual void Virtual4f(); virtual void Virtual50(); virtual void Virtual51();
+    virtual void Virtual52(); virtual void Virtual53(); virtual void Virtual54(); virtual void Virtual55();
+    virtual void Virtual56(); virtual void Virtual57(); virtual void Virtual58(); virtual void Virtual59();
+    virtual void Virtual5a(); virtual void Virtual5b(); virtual void Virtual5c(); virtual void Virtual5d();
+    virtual void Virtual5e(); virtual void Virtual5f(); virtual void Virtual60(); virtual void Virtual61();
+    virtual void Virtual62(); virtual void Virtual63(); virtual void Virtual64(); virtual void Virtual65();
+    virtual void Virtual66(); virtual void Virtual67(); virtual void Virtual68(); virtual void Virtual69();
+    virtual void Virtual6a(); virtual void Virtual6b(); virtual void Virtual6c(); virtual void Virtual6d();
+    virtual void Virtual6e(); virtual void Virtual6f(); virtual void Virtual70(); virtual void Virtual71();
+    virtual void Virtual72(); virtual void Virtual73(); virtual void Virtual74(); virtual void Virtual75();
+    virtual void Virtual76(); virtual void Virtual77(); virtual void Virtual78(); virtual void Virtual79();
+    virtual void Virtual7a(); virtual void Virtual7b(); virtual void Virtual7c(); virtual void Virtual7d();
+    virtual void Virtual7e(); virtual void Virtual7f(); virtual void Virtual80(); virtual void Virtual81();
+    virtual void Virtual82(); virtual void Virtual83(); virtual void Virtual84(); virtual void Virtual85();
+    virtual void Virtual86(); virtual void Virtual87(); virtual void Virtual88(); virtual void Virtual89();
+    virtual void Virtual8a(); virtual void Virtual8b(); virtual void Virtual8c(); virtual void Virtual8d();
+    virtual void Virtual8e(); virtual void Virtual8f(); virtual void Virtual90(); virtual void Virtual91();
+    virtual void Virtual92(); virtual void Virtual93(); virtual void Virtual94(); virtual void Virtual95();
+    virtual void Virtual96(); virtual void Virtual97(); virtual void Virtual98(); virtual void Virtual99();
+    virtual void Virtual9a(); virtual void Virtual9b(); virtual void Virtual9c(); virtual void Virtual9d();
+    virtual void Virtual9e(); virtual void Virtual9f(); virtual void Virtuala0(); virtual void Virtuala1();
+    virtual void Virtuala2(); virtual void Virtuala3(); virtual void Virtuala4(); virtual void Virtuala5();
+    virtual void Virtuala6(); virtual void Virtuala7(); virtual void Virtuala8(); virtual void Virtuala9();
+    virtual void Virtualaa(); virtual void Virtualab(); virtual void Virtualac(); virtual void Virtualad();
+    virtual void Virtualae(); virtual void Virtualaf(); virtual void Virtualb0(); virtual void Virtualb1();
+    virtual void Virtualb2(); virtual void Virtualb3(); virtual void Virtualb4(); virtual void Virtualb5();
+    virtual void Virtualb6(); virtual void Virtualb7(); virtual void Virtualb8(); virtual void Virtualb9();
+    virtual void Virtualba(); virtual void Virtualbb(); virtual void Virtualbc(); virtual void Virtualbd();
+    virtual void Virtualbe(); virtual void Virtualbf();
+    // src: PC_PDB_2019 0x14040f520 (slot c0)
+    virtual bool IsDead(bool abNotEssential) const;
+    virtual void Virtualc1();
+    virtual void Virtualc2(); virtual void Virtualc3(); virtual void Virtualc4(); virtual void Virtualc5();
+
+    // src: RTTI (further base sub-objects, each one virtual table pointer)
+    void* activeGraphIfInactiveEventSink;   // 30  BSTEventSink<BSActiveGraphIfInactiveEvent>
+    void* animationGraphEventSink;          // 38  BSTEventSink<BSAnimationGraphEvent>
+    void* inventoryListEventSink;           // 40  BSTEventSink<BGSInventoryListEvent::Event>
+    void* animationGraphManagerHolder;      // 48  IAnimationGraphManagerHolder
+    void* keywordFormBase;                  // 50  IKeywordFormBase
+    void* actorValueOwner;                  // 58  ActorValueOwner
+    // src: RTTI (BSTEventSource<ActorValueEvents::ActorValueChangedEvent> base sub-object, 60 to b8)
+    uint64_t unk60;                         // 60
+    uint64_t unk68;                         // 68
+    uint64_t unk70;                         // 70
+    uint64_t unk78;                         // 78
+    uint64_t unk80;                         // 80
+    uint64_t unk88;                         // 88
+    uint64_t unk90;                         // 90
+    uint64_t unk98;                         // 98
+    uint64_t unka0;                         // a0
+    uint64_t unka8;                         // a8
+    uint64_t unkb0;                         // b0
+    // src: modding-community layout (the parent cell, then a 16-byte rotation and a 16-byte position)
+    void* parentCell;              // b8
+    uint64_t unkc0;                         // c0
+    uint64_t unkc8;                         // c8
+    uint64_t unkd0;                         // d0
+    uint64_t unkd8;                         // d8
+    // src: PC_PDB_2019 (TESObjectREFR is 0x110 bytes)
+    uint64_t unke0;                         // e0
+    uint64_t unke8;                         // e8
+    uint64_t unkf0;                         // f0
+    uint64_t unkf8;                         // f8
+    // src: PC_PDB_2019 (spExtraList, the reference's extra data)
+    void* spExtraList;             // 100
+    uint64_t unk108;                        // 108
+
+    // src: PC_PDB_2019 0x14040ec60
+    bool GetRefRespawns() const;
+
+};
+
+// src: PC_PDB_2019 (Actor: TESObjectREFR at 0; only the member written here is named, the others carry their
+// offsets)
+class Actor : public TESObjectREFR
+{
+public:
+    uint64_t unk110; uint64_t unk118; uint64_t unk120; uint64_t unk128;
+    uint64_t unk130; uint64_t unk138; uint64_t unk140; uint64_t unk148;
+    uint64_t unk150; uint64_t unk158; uint64_t unk160; uint64_t unk168;
+    uint64_t unk170; uint64_t unk178; uint64_t unk180; uint64_t unk188;
+    uint64_t unk190; uint64_t unk198; uint64_t unk1a0; uint64_t unk1a8;
+    uint64_t unk1b0; uint64_t unk1b8; uint64_t unk1c0; uint64_t unk1c8;
+    uint64_t unk1d0; uint64_t unk1d8; uint64_t unk1e0; uint64_t unk1e8;
+    uint64_t unk1f0; uint64_t unk1f8; uint64_t unk200; uint64_t unk208;
+    uint64_t unk210; uint64_t unk218; uint64_t unk220; uint64_t unk228;
+    uint64_t unk230; uint64_t unk238; uint64_t unk240; uint64_t unk248;
+    uint64_t unk250; uint64_t unk258; uint64_t unk260; uint64_t unk268;
+    uint64_t unk270; uint64_t unk278; uint64_t unk280; uint64_t unk288;
+    uint64_t unk290; uint64_t unk298; uint64_t unk2a0; uint64_t unk2a8;
+    uint64_t unk2b0; uint64_t unk2b8; uint64_t unk2c0; uint64_t unk2c8;
+    uint64_t unk2d0; uint64_t unk2d8; uint64_t unk2e0; uint64_t unk2e8;
+    uint64_t unk2f0; uint64_t unk2f8; uint64_t unk300; uint64_t unk308;
+    uint64_t unk310; uint64_t unk318; uint64_t unk320; uint64_t unk328;
+    uint64_t unk330; uint64_t unk338; uint64_t unk340; uint64_t unk348;
+    uint64_t unk350; uint64_t unk358; uint64_t unk360; uint64_t unk368;
+    uint64_t unk370; uint64_t unk378; uint64_t unk380; uint64_t unk388;
+    uint64_t unk390; uint64_t unk398; uint64_t unk3a0; uint64_t unk3a8;
+    uint64_t unk3b0; uint64_t unk3b8; uint64_t unk3c0; uint64_t unk3c8;
+    uint64_t unk3d0; uint64_t unk3d8; uint64_t unk3e0; uint64_t unk3e8;
+    uint64_t unk3f0; uint64_t unk3f8; uint64_t unk400; uint64_t unk408;
+    uint64_t unk410; uint64_t unk418; uint64_t unk420; uint64_t unk428;
+    uint64_t unk430; uint64_t unk438; uint64_t unk440; uint64_t unk448;
+    uint64_t unk450; uint64_t unk458; uint64_t unk460; uint64_t unk468;
+    uint64_t unk470;
+    // src: reasoned name (the day the actor's leveled items were last set up; -1 makes them set up again)
+    uint32_t uiLeveledItemsInitDay;         // 478
+
+    // src: PC_PDB_2019 0x140da8700
+    bool ShouldReset(uint32_t auiDays, bool abCheckDetach) const;
+};
+
+// src: PC_PDB_2019 (NiPointer<Actor>)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023740
+    static bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
+};
+
+// src: reasoned name (takes over the reference a handle lookup added and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: reasoned name (looks an actor up by its handle; the pointer comes back holding one reference)
+inline NiPointer<Actor> LookupActorByHandle(BSPointerHandle<Actor>& handle)
+{
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(handle, spactor);
+    return spactor;
+}
+
+// src: PC_PDB_2019 (BSTArrayIterator<T>: the element pointer)
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apCurrent) : pCurrent(apCurrent) {}
+
+    T& operator*() const { return *pCurrent; }
+    BSTArrayIterator& operator++()
+    {
+        ++pCurrent;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+    T* pCurrent;
+};
+
+// src: PC_PDB_2019 (BSTArray<T,Allocator>: the allocator at 0, BSTArrayBase with the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    // src: reasoned name (the first element, or no element when the array is empty)
+    iterator GetFirst()
+    {
+        T* p = 0;
+        if (size != 0)
+            p = static_cast<T*>(this->data);
+        return iterator(p);
+    }
+    // src: reasoned name (one past the last element, or no element when the array is empty)
+    iterator GetPastLast() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+};
+
+// src: PC_PDB_2019 (PROCESS_TYPE; the names of its values are reasoned from the arrays they select)
+enum PROCESS_TYPE
+{
+    PROCESS_TYPE_HIGH = 0,
+    PROCESS_TYPE_MIDDLE_HIGH = 1,
+    PROCESS_TYPE_MIDDLE_LOW = 2,
+    PROCESS_TYPE_LOW = 3,
+    PROCESS_TYPE_COUNT = 4
+};
+
+typedef BSTArray<BSPointerHandle<Actor> > ActorHandleArray;
+
+// src: PC_PDB_2019 (ProcessLists; 0x218 bytes, only the members up to the ones used here)
+class ProcessLists
+{
+public:
+    void InitActorLeveledItems();
+
+    void* pEventSinkVtbl;                               // 00  BSTEventSink<PositionPlayerEvent>
+    uint64_t uiSingletonPad;                            // 08  BSTSingletonSDM base
+    void* MovementSyncSema;                             // 10
+    float fCrimeUpdateTimer;                            // 18
+    float fRemoveExcessDeadTimer;                       // 1c
+    int iNumberHighActors;                              // 20
+    int iNumberFullyEnabledHighActors;                  // 24
+    int iCrimeNumber;                                   // 28
+    BSPointerHandle<Actor> hStatdetect;                 // 2c
+    bool bRunDetection;                                 // 30
+    bool bShowDetectionStats;                           // 31
+    bool bProcessHigh;                                  // 32
+    bool bProcessLow;                                   // 33
+    bool bProcessMHigh;                                 // 34
+    bool bProcessMLow;                                  // 35
+    bool bProcessSche;                                  // 36
+    bool bShowSubtitle;                                 // 37
+    bool bUpdatingLowList;                              // 38
+    float fSecondsPassedNoProcess;                      // 3c
+    ActorHandleArray HighActorHandleArray;              // 40
+    ActorHandleArray LowActorHandleArray;               // 58
+    ActorHandleArray MiddleHighActorHandleArray;        // 70
+    ActorHandleArray MiddleLowActorHandleArray;         // 88
+};
+
+// src: PC_PDB_2019 0x140f0e7c0
+// Makes the middle low and low process actors that are due for a reset set up their leveled items again.
+void ProcessLists::InitActorLeveledItems()
+{
+    // Q14: the array pointer is declared once outside the loop and the level is counted up right after the
+    // switch; a for loop with the pointer set inside it moves the count to the end of the pass and drops the
+    // alignment of the inner loop, and a pointer declared per pass gives other registers their roles.
+    ActorHandleArray* pArray = 0;
+    int i = PROCESS_TYPE_MIDDLE_LOW;
+    while (i < PROCESS_TYPE_COUNT)
+    {
+        // The handle array of this process level.
+        switch (i)
+        {
+        case PROCESS_TYPE_MIDDLE_LOW:
+            pArray = &MiddleLowActorHandleArray;
+            break;
+        case PROCESS_TYPE_LOW:
+            pArray = &LowActorHandleArray;
+            break;
+        }
+        ++i;
+        if (!pArray)
+            continue;
+
+        // Walk the handles of the actors at this level.
+        for (auto it = pArray->GetFirst(), itEnd = pArray->GetPastLast(); it != itEnd; ++it)
+        {
+            // Q14: the element is read through a const reference to the iterator; dereferencing the iterator
+            // directly keeps it in a register, where the game keeps it on the stack and reloads it after the release.
+            const ActorHandleArray::iterator& itCurrent = it;
+            BSPointerHandle<Actor> hActor = *itCurrent;
+
+            // Look the actor up by its handle.
+            // Q14: the lookup goes through an inline helper whose result is copied into the owning holder; a holder
+            // handed straight to GetSmartPointer keeps other stack slots and gives other registers their roles.
+            BSScopedHandleRef<Actor> spactor(LookupActorByHandle(hActor));
+            if (spactor)
+            {
+                // A living actor that respawns and is due for a reset gets its leveled items set up again.
+                if (!spactor->IsDead(false) && spactor->GetRefRespawns() && spactor->ShouldReset(0xffffffff, true)
+                    && spactor->uiLeveledItemsInitDay != 0)
+                    spactor->uiLeveledItemsInitDay = 0xffffffff;
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_InitActorLeveledItems
+
+// @f4 0x140f0ec80
+namespace ns_ProcessLists_UnloadAllActorPermanentMagic {
+template <int A, int B> class BSUntypedPointerHandle { public: unsigned int h; };
+template <class T, class U> class BSPointerHandle { public: unsigned int h; };
+class Actor;
+class HandleManager;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis() throw();
+    unsigned int uiRefCount;
+    void IncRefCount() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount() throw()
+    {
+        if (((_InterlockedExchangeAdd(reinterpret_cast<long*>(&uiRefCount), -1) - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+class TESFormBase
+{
+public:
+    virtual ~TESFormBase();
+    char pad[0x18];
+};
+
+class Actor : public TESFormBase, public BSHandleRefObject
+{
+public:
+    void UnloadPermanentMagic() throw();
+};
+extern Actor* pPlayer_2;
+
+template <class T> class NiPointer
+{
+public:
+    T* m_pObject;
+    NiPointer() throw() : m_pObject(0) {}
+    ~NiPointer() throw()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject) throw()
+    {
+        T* pOld = m_pObject;
+        if (apObject != pOld) {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+};
+
+struct HandleEntry
+{
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class M> class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& h, NiPointer<T>& out) throw();
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& h, NiPointer<T>& out) throw();
+};
+
+template <class T, class M>
+bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& h, NiPointer<T>& out) throw()
+{
+    const unsigned int iBits = h.h;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        out = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (out.m_pObject->uiRefCount >> 11) != iIndex) {
+            h.h = 0;
+            out = 0;
+        }
+    } else {
+        out = 0;
+    }
+    return out.m_pObject != 0;
+}
+
+template <class T, class M>
+bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& h, NiPointer<T>& out) throw()
+{
+    const unsigned int iBits = h.h;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        out = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (out.m_pObject->uiRefCount >> 11) != iIndex)
+            out = 0;
+    } else {
+        out = 0;
+    }
+    return out.m_pObject != 0;
+}
+
+
+class IteratorBase { public: ~IteratorBase() throw() {} };
+class HandleIterator : public IteratorBase {
+public:
+    ActorHandle* p;
+    HandleIterator(ActorHandle* ap) : p(ap) {}
+    ActorHandle& operator*() const { return *p; }
+    HandleIterator& operator++() { ++p; return *this; }
+    bool operator!=(const HandleIterator& o) const { return p != o.p; }
+};
+
+class ActorHandleArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    HandleIterator begin() { ActorHandle* first = 0; if (size) first = (ActorHandle*)data; return HandleIterator(first); }
+    HandleIterator end() { ActorHandle* last; if (!size) last = 0; else last = (ActorHandle*)data + size; return HandleIterator(last); }
+};
+
+class ProcessLists {
+public:
+    void UnloadAllActorPermanentMagic();
+    char pad[0x40];
+    ActorHandleArray HighActorHandleArray;
+    char pad2[0x70 - 0x58];
+    ActorHandleArray MiddleHighActorHandleArray;
+};
+
+// src: PC_PDB_2019 0x140f0ec80
+void ProcessLists::UnloadAllActorPermanentMagic()
+{
+    for (ActorHandle& h : HighActorHandleArray) {
+        ActorHandle hactor = h;
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+        if (spactor.m_pObject)
+            spactor.m_pObject->UnloadPermanentMagic();
+    }
+    for (ActorHandle& h : MiddleHighActorHandleArray) {
+        ActorHandle hactor = h;
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+        if (spactor.m_pObject)
+            spactor.m_pObject->UnloadPermanentMagic();
+    }
+    if (pPlayer_2)
+        pPlayer_2->UnloadPermanentMagic();
+}
+}   // namespace ns_ProcessLists_UnloadAllActorPermanentMagic
+
+// @f4 0x140f0edf0
+namespace ns_ProcessLists_ProcessHighActorsForFastTravel {
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long refCount;
+  void Release() {
+    unsigned remaining = _InterlockedExchangeAdd(&refCount, -1) - 1;
+    if (!(remaining & 0x3ff))
+      DeleteThis();
+  }
+};
+class TESForm {
+public:
+  virtual ~TESForm();
+  void *sourceFiles;
+  unsigned flags;
+  unsigned formID;
+  char formState[8];
+};
+template <class T> class NiPointer {
+public:
+  T *ptr;
+  NiPointer() : ptr(0) {}
+  ~NiPointer() {
+    if (ptr)
+      ptr->Release();
+  }
+  void Set(T *value) {
+    T *old = ptr;
+    if (old != value) {
+      if (value)
+        _InterlockedIncrement(&value->refCount);
+      ptr = value;
+      if (old)
+        old->Release();
+    }
+  }
+};
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+  unsigned value;
+};
+template <class T, class Handle> class BSPointerHandle : public Handle {
+public:
+  BSPointerHandle() {}
+  BSPointerHandle(const BSPointerHandle &h) { value = h.value; }
+};
+class BSTArrayIteratorBase {
+public:
+    ~BSTArrayIteratorBase() {}
+};
+template <class T> struct BSTArrayIterator : BSTArrayIteratorBase {
+    T* current;
+    explicit BSTArrayIterator(T* p) : current(p) {}
+    T& operator*() const { return *current; }
+    BSTArrayIterator& operator++() { ++current; return *this; }
+    bool operator!=(const BSTArrayIterator& other) const { return current != other.current; }
+};
+template <class T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {
+    typedef BSTArrayIterator<T> Iterator;
+    Iterator begin() {
+        T* first = 0;
+        if (size) first = static_cast<T*>(data);
+        return Iterator(first);
+    }
+    Iterator end() { return Iterator(!size ? 0 : static_cast<T*>(data) + size); }
+};
+class Actor;
+class TESWorldSpace;
+class Calendar;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> ActorHandle;
+
+class AIProcess {
+public:
+  char processData[0x48];
+  float fLastUpdateHour;
+};
+struct ActorMethods {
+  void *before[254];
+  bool (*slot254)(Actor *);
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  char referenceData[0xb8 - 0x30];
+  void *parentCell;
+};
+class Actor : public TESObjectREFR {
+public:
+  char actorData[0x300 - 0xc0];
+  AIProcess *currentProcess;
+};
+inline bool IsBitSet(unsigned flags, unsigned bit) {
+  return ((flags >> bit) & 1) != 0;
+}
+
+extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+extern Actor *pPlayer_2;
+extern unsigned hPlayer_2;
+extern float Calendar_GetHour(Calendar const *self);
+extern TESWorldSpace *TESObjectREFR_GetWorldSpace(TESObjectREFR const *self);
+extern bool Actor_IsEscortingPlayer(Actor *self);
+extern bool Actor_IsFollowing_Actor(Actor *self, Actor *apLeader);
+extern void Actor_Process(Actor *self, float afDelta);
+
+struct HandleEntry {
+  unsigned state;
+  BSHandleRefObject *object;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool
+  GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+                  NiPointer<T> &out) {
+    if (handle.value) {
+      unsigned index = handle.value & 0x1fffff;
+      unsigned age = handle.value & 0x3e00000;
+      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+      out.Set(static_cast<T *>(entry.object));
+      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
+          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
+        handle.value = 0;
+        out.Set(0);
+      }
+    } else
+      out.Set(0);
+    return out.ptr != 0;
+  }
+};
+typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
+
+class ProcessLists {
+  char listState[0x40];
+  BSTArray<ActorHandle> HighActorHandleArray;
+public:
+  void ProcessHighActorsForFastTravel();
+};
+
+// src: PC_PDB_2019 0x140f0edf0
+void ProcessLists::ProcessHighActorsForFastTravel() {
+  for (ActorHandle hactor : HighActorHandleArray) {
+    if (hactor.value != hPlayer_2) {
+      NiPointer<Actor> spactor;
+      ActorManager::GetSmartPointer(hactor, spactor);
+      Actor *actor = spactor.ptr;
+      if (actor) {
+        if (!IsBitSet(actor->flags, 21) &&
+            (actor->parentCell || TESObjectREFR_GetWorldSpace(actor)) &&
+            actor->currentProcess && !IsBitSet(actor->flags, 5) &&
+            !IsBitSet(actor->flags, 11) &&
+            !(*reinterpret_cast<ActorMethods **>(actor))->slot254(actor)) {
+          float fLast = actor->currentProcess->fLastUpdateHour;
+          float fHour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+          float fDelta = fHour - fLast;
+          if (!(fHour >= fLast))
+            fDelta = fHour + 24.0f - fLast;
+          if (!(fDelta >= 0.05))
+            fDelta = 0;
+          if (!Actor_IsEscortingPlayer(actor) && !Actor_IsFollowing_Actor(actor, pPlayer_2))
+            Actor_Process(actor, fDelta);
+        }
+      }
+    }
+  }
+}
+}   // namespace ns_ProcessLists_ProcessHighActorsForFastTravel
+
+// @f4 0x140f0efd0
+namespace ns_ProcessLists_RemoveDetectionEventsOnActors {
+// src: PC_PDB_2019 0x140f0efd0
+// Walks HighActorHandleArray and clears each actor's detection event.
+
+class HandleManager;
+
+class TESForm {
+public:
+	virtual ~TESForm();
+};
+
+class BSHandleRefObject {
+public:
+	virtual ~BSHandleRefObject();
+	virtual void DeleteThis();
+
+	unsigned int m_uiRefCount;
+};
+
+class TESObjectREFR : public TESForm {
+public:
+	char _pad[0x18];
+	BSHandleRefObject handleRef;
+};
+
+class AIProcess {
+public:
+	void RemoveDetectionEvent();
+};
+
+class Actor : public TESObjectREFR {
+public:
+	char _pad_actor[0x300 - 0x30];
+	AIProcess* pCurrentProcess;
+};
+
+static_assert(offsetof(TESObjectREFR, handleRef) == 0x20, "handleRef");
+static_assert(offsetof(Actor, pCurrentProcess) == 0x300, "pCurrentProcess");
+
+template <class T>
+class NiPointer {
+public:
+	T* m_pObject;
+};
+
+template <unsigned int FREE, unsigned int AGE>
+class BSUntypedPointerHandle {
+public:
+	BSUntypedPointerHandle() {}
+	BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : m_bits(other.m_bits) {}
+
+	unsigned int m_bits;
+};
+
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+public:
+	BSPointerHandle() {}
+	BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+};
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+	static bool GetSmartPointer(
+		BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& ahHandle,
+		NiPointer<T>& aspPointer);
+};
+
+// L0393: empty base with user-declared destructor keeps the iterator in a home slot.
+class BSTArrayIteratorBase {
+public:
+	~BSTArrayIteratorBase() {}
+};
+
+template <class T>
+class BSTArrayIterator : public BSTArrayIteratorBase {
+public:
+	BSTArrayIterator() : p(0) {}
+	explicit BSTArrayIterator(T* ap) : p(ap) {}
+
+	bool operator!=(const BSTArrayIterator& aRhs) const { return p != aRhs.p; }
+	BSTArrayIterator& operator++()
+	{
+		++p;
+		return *this;
+	}
+	T& operator*() const { return *p; }
+
+	T* p;
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+	BSTArrayIterator<T> begin()
+	{
+		T* first = 0;
+		if (size) {
+			first = static_cast<T*>(data);
+		}
+		return BSTArrayIterator<T>(first);
+	}
+
+	BSTArrayIterator<T> end()
+	{
+		T* last;
+		if (!size) {
+			last = 0;
+		} else {
+			last = static_cast<T*>(data) + size;
+		}
+		return BSTArrayIterator<T>(last);
+	}
+};
+
+class ProcessLists {
+public:
+	char _pad[0x40];
+	BSTArray<unsigned int> HighActorHandleArray;
+
+	void RemoveDetectionEventsOnActors();
+};
+
+static_assert(offsetof(ProcessLists, HighActorHandleArray) == 0x40, "HighActorHandleArray");
+
+void ProcessLists::RemoveDetectionEventsOnActors()
+{
+	for (unsigned int& bits : HighActorHandleArray) {
+		BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hactor;
+		hactor.m_bits = bits;
+		NiPointer<Actor> spactor;
+		spactor.m_pObject = 0;
+		BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+		Actor* pActor = spactor.m_pObject;
+		if (pActor) {
+			pActor->pCurrentProcess->RemoveDetectionEvent();
+
+			BSHandleRefObject* pRef = &pActor->handleRef;
+			unsigned int uiNewRefCount = static_cast<unsigned int>(
+				_InterlockedDecrement(reinterpret_cast<long*>(&pRef->m_uiRefCount)));
+			if ((uiNewRefCount & 0x3FF) == 0) {
+				pRef->DeleteThis();
+			}
+		}
+	}
+}
+}   // namespace ns_ProcessLists_RemoveDetectionEventsOnActors
+
+// @f4 0x140f0f190
+namespace ns_ProcessLists_RequestHighestDetectionLevelAgainstActor {
+class Actor;
+class AIProcess;
+class HandleManager;
+
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public H
+{
+public:
+    bool operator==(const BSPointerHandle& arOther) const { return this->uiHandle == arOther.uiHandle; }
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteSelf();
+
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3ff) == 0)
+            DeleteSelf();
+    }
+
+    long uiRefCount;
+    unsigned int uiUnknown0C;   // meaning unknown
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    NiPointer& operator=(const NiPointer& arOther)
+    {
+        if (m_pObject != arOther.m_pObject)
+        {
+            T* pOld = m_pObject;
+            if (arOther.m_pObject)
+                arOther.m_pObject->IncRefCount();
+            m_pObject = arOther.m_pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* m_pObject;
+};
+
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type.
+    static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & 0x1fffff;
+            uint32_t uiAge = uiHandle & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
+                || (static_cast<uint32_t>(aspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+                aspObject = 0;
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject.m_pObject != 0;
+    }
+
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & 0x1fffff;
+            uint32_t uiAge = uiHandle & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
+                || (static_cast<uint32_t>(aspObject.m_pObject->uiRefCount) >> 11) != uiIndex)
+            {
+                ahHandle.uiHandle = 0;
+                aspObject = 0;
+            }
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject.m_pObject != 0;
+    }
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    virtual void UnknownVirtual008();
+    virtual void UnknownVirtual010();
+    virtual void UnknownVirtual018();
+    virtual void UnknownVirtual020();
+    virtual void UnknownVirtual028();
+    virtual void UnknownVirtual030();
+    virtual void UnknownVirtual038();
+    virtual void UnknownVirtual040();
+    virtual void UnknownVirtual048();
+    virtual void UnknownVirtual050();
+    virtual void UnknownVirtual058();
+    virtual void UnknownVirtual060();
+    virtual void UnknownVirtual068();
+    virtual void UnknownVirtual070();
+    virtual void UnknownVirtual078();
+    virtual void UnknownVirtual080();
+    virtual void UnknownVirtual088();
+    virtual void UnknownVirtual090();
+    virtual void UnknownVirtual098();
+    virtual void UnknownVirtual0A0();
+    virtual void UnknownVirtual0A8();
+    virtual void UnknownVirtual0B0();
+    virtual void UnknownVirtual0B8();
+    virtual void UnknownVirtual0C0();
+    virtual void UnknownVirtual0C8();
+    virtual void UnknownVirtual0D0();
+    virtual void UnknownVirtual0D8();
+    virtual void UnknownVirtual0E0();
+    virtual void UnknownVirtual0E8();
+    virtual void UnknownVirtual0F0();
+    virtual void UnknownVirtual0F8();
+    virtual void UnknownVirtual100();
+    virtual void UnknownVirtual108();
+    virtual void UnknownVirtual110();
+    virtual void UnknownVirtual118();
+    virtual void UnknownVirtual120();
+    virtual void UnknownVirtual128();
+    virtual void UnknownVirtual130();
+    virtual void UnknownVirtual138();
+    virtual void UnknownVirtual140();
+    virtual void UnknownVirtual148();
+    virtual void UnknownVirtual150();
+    virtual void UnknownVirtual158();
+    virtual void UnknownVirtual160();
+    virtual void UnknownVirtual168();
+    virtual void UnknownVirtual170();
+    virtual void UnknownVirtual178();
+    virtual void UnknownVirtual180();
+    virtual void UnknownVirtual188();
+    virtual void UnknownVirtual190();
+    virtual void UnknownVirtual198();
+    virtual void UnknownVirtual1A0();
+    virtual void UnknownVirtual1A8();
+    virtual void UnknownVirtual1B0();
+    virtual void UnknownVirtual1B8();
+    virtual void UnknownVirtual1C0();
+    virtual void UnknownVirtual1C8();
+    virtual void UnknownVirtual1D0();
+    virtual void UnknownVirtual1D8();
+    virtual void UnknownVirtual1E0();
+    virtual void UnknownVirtual1E8();
+    virtual void UnknownVirtual1F0();
+    virtual void UnknownVirtual1F8();
+    virtual void UnknownVirtual200();
+    virtual void UnknownVirtual208();
+    virtual void UnknownVirtual210();
+    virtual void UnknownVirtual218();
+    virtual void UnknownVirtual220();
+    virtual void UnknownVirtual228();
+    virtual void UnknownVirtual230();
+    virtual void UnknownVirtual238();
+    virtual void UnknownVirtual240();
+    virtual void UnknownVirtual248();
+    virtual void UnknownVirtual250();
+    virtual void UnknownVirtual258();
+    virtual void UnknownVirtual260();
+    virtual void UnknownVirtual268();
+    virtual void UnknownVirtual270();
+    virtual void UnknownVirtual278();
+    virtual void UnknownVirtual280();
+    virtual void UnknownVirtual288();
+    virtual void UnknownVirtual290();
+    virtual void UnknownVirtual298();
+    virtual void UnknownVirtual2A0();
+    virtual void UnknownVirtual2A8();
+    virtual void UnknownVirtual2B0();
+    virtual void UnknownVirtual2B8();
+    virtual void UnknownVirtual2C0();
+    virtual void UnknownVirtual2C8();
+    virtual void UnknownVirtual2D0();
+    virtual void UnknownVirtual2D8();
+    virtual void UnknownVirtual2E0();
+    virtual void UnknownVirtual2E8();
+    virtual void UnknownVirtual2F0();
+    virtual void UnknownVirtual2F8();
+    virtual void UnknownVirtual300();
+    virtual void UnknownVirtual308();
+    virtual void UnknownVirtual310();
+    virtual void UnknownVirtual318();
+    virtual void UnknownVirtual320();
+    virtual void UnknownVirtual328();
+    virtual void UnknownVirtual330();
+    virtual void UnknownVirtual338();
+    virtual void UnknownVirtual340();
+    virtual void UnknownVirtual348();
+    virtual void UnknownVirtual350();
+    virtual void UnknownVirtual358();
+    virtual void UnknownVirtual360();
+    virtual void UnknownVirtual368();
+    virtual void UnknownVirtual370();
+    virtual void UnknownVirtual378();
+    virtual void UnknownVirtual380();
+    virtual void UnknownVirtual388();
+    virtual void UnknownVirtual390();
+    virtual void UnknownVirtual398();
+    virtual void UnknownVirtual3A0();
+    virtual void UnknownVirtual3A8();
+    virtual void UnknownVirtual3B0();
+    virtual void UnknownVirtual3B8();
+    virtual void UnknownVirtual3C0();
+    virtual void UnknownVirtual3C8();
+    virtual void UnknownVirtual3D0();
+    virtual void UnknownVirtual3D8();
+    virtual void UnknownVirtual3E0();
+    virtual void UnknownVirtual3E8();
+    virtual void UnknownVirtual3F0();
+    virtual void UnknownVirtual3F8();
+    virtual void UnknownVirtual400();
+    virtual void UnknownVirtual408();
+    virtual void UnknownVirtual410();
+    virtual void UnknownVirtual418();
+    virtual void UnknownVirtual420();
+    virtual void UnknownVirtual428();
+    virtual void UnknownVirtual430();
+    virtual void UnknownVirtual438();
+    virtual void UnknownVirtual440();
+    virtual void UnknownVirtual448();
+    virtual void UnknownVirtual450();
+    virtual void UnknownVirtual458();
+    virtual void UnknownVirtual460();
+    virtual void UnknownVirtual468();
+    virtual void UnknownVirtual470();
+    virtual void UnknownVirtual478();
+    virtual void UnknownVirtual480();
+    virtual void UnknownVirtual488();
+    virtual void UnknownVirtual490();
+    virtual void UnknownVirtual498();
+    virtual void UnknownVirtual4A0();
+    virtual void UnknownVirtual4A8();
+    virtual void UnknownVirtual4B0();
+    virtual void UnknownVirtual4B8();
+    virtual void UnknownVirtual4C0();
+    virtual void UnknownVirtual4C8();
+    virtual void UnknownVirtual4D0();
+    virtual void UnknownVirtual4D8();
+    virtual void UnknownVirtual4E0();
+    virtual void UnknownVirtual4E8();
+    virtual void UnknownVirtual4F0();
+    virtual void UnknownVirtual4F8();
+    virtual void UnknownVirtual500();
+    virtual void UnknownVirtual508();
+    virtual void UnknownVirtual510();
+    virtual void UnknownVirtual518();
+    virtual void UnknownVirtual520();
+    virtual void UnknownVirtual528();
+    virtual void UnknownVirtual530();
+    virtual void UnknownVirtual538();
+    virtual void UnknownVirtual540();
+    virtual void UnknownVirtual548();
+    virtual void UnknownVirtual550();
+    virtual void UnknownVirtual558();
+    virtual void UnknownVirtual560();
+    virtual void UnknownVirtual568();
+    virtual void UnknownVirtual570();
+    virtual void UnknownVirtual578();
+    virtual void UnknownVirtual580();
+    virtual void UnknownVirtual588();
+    virtual void UnknownVirtual590();
+    virtual void UnknownVirtual598();
+    virtual void UnknownVirtual5A0();
+    virtual void UnknownVirtual5A8();
+    virtual void UnknownVirtual5B0();
+    virtual void UnknownVirtual5B8();
+    virtual void UnknownVirtual5C0();
+    virtual void UnknownVirtual5C8();
+    virtual void UnknownVirtual5D0();
+    virtual void UnknownVirtual5D8();
+    virtual void UnknownVirtual5E0();
+    virtual void UnknownVirtual5E8();
+    virtual void UnknownVirtual5F0();
+    virtual void UnknownVirtual5F8();
+
+    void* pSourceFiles;      // +0x08 TESFileContainer
+    unsigned int iFormFlags; // +0x10
+    unsigned int iFormID;    // +0x14
+    uint16_t sInGameFormFlags;  // +0x18
+    uint8_t cFormType;          // +0x1a
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual bool IsDead(bool abNotEssential) const;   // slot 192 (+0x600)
+};
+
+template <class T, class Owner>
+class NiTFlags
+{
+public:
+    T m_uFlags;   // name is a guess
+};
+
+class DetectionState
+{
+public:
+    uint64_t uiUnknown00;   // meaning unknown
+    uint64_t uiUnknown08;   // meaning unknown
+    uint64_t uiUnknown10;   // meaning unknown
+    uint64_t uiUnknown18;   // meaning unknown
+    uint64_t uiUnknown20;   // meaning unknown
+    uint64_t uiUnknown28;   // meaning unknown
+    uint64_t uiUnknown30;   // meaning unknown
+    uint64_t uiUnknown38;   // meaning unknown
+    uint64_t uiUnknown40;   // meaning unknown
+    uint32_t uiUnknown48;   // meaning unknown
+    short sDetectionLevel;     // +0x4c, name is a guess
+    short sAltDetectionLevel;  // +0x4e, name is a guess
+    unsigned int uiFlags;      // +0x50, name is a guess
+};
+
+enum DETECTION_PRIORITY
+{
+    kDetectionPriorityHighest = 3   // src: reasoned
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    BSPointerHandle<Actor> GetCommandingActor() const;
+    DetectionState* RequestDetectionState(Actor* apTarget, DETECTION_PRIORITY aePriority);
+
+    unsigned char unknownA[0x2d0 - 0x30];
+    NiTFlags<unsigned int, Actor> m_uFlags;   // +0x2d0
+    unsigned char unknownB[0x300 - 0x2d4];
+    AIProcess* pCurrentProcess;               // +0x300
+    unsigned char unknownC[0x43c - 0x308];
+    unsigned int uiFlags;                     // +0x43c
+};
+
+template <class T>
+class BSTArrayIterator
+{
+public:
+    BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    BSTArrayIterator& operator=(const BSTArrayIterator& arOther)
+    {
+        if (this != &arOther)
+            pEntry = arOther.pEntry;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+    BSTArrayIterator& operator++() { ++pEntry; return *this; }
+    T& operator*() const { return *pEntry; }
+
+    T* pEntry;
+};
+
+template <class T>
+class BSTArray
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+    iterator begin() { return iterator(size == 0 ? 0 : data); }
+    iterator end() { return iterator(size == 0 ? 0 : data + size); }
+
+    T* data;              // +0x00
+    unsigned int capacity; // +0x08
+    unsigned int uiPad0C;   // padding of the allocator
+    unsigned int size;     // +0x10
+};
+
+class ProcessLists
+{
+public:
+    int RequestHighestDetectionLevelAgainstActor(Actor* apActor, unsigned int& aruiLOSCount);
+
+    uint64_t uiUnknown00;              // BSTEventSink<PositionPlayerEvent> vtable
+    uint64_t uiUnknown08;              // BSTSingletonSDM base
+    uint64_t MovementSyncSema;         // +0x10 BSSemaphore
+    float fCrimeUpdateTimer;           // +0x18
+    float fRemoveExcessDeadTimer;      // +0x1c
+    int iNumberHighActors;             // +0x20
+    int iNumberFullyEnabledHighActors; // +0x24
+    int iCrimeNumber;                  // +0x28
+    BSPointerHandle<Actor> hStatdetect; // +0x2c
+    bool bRunDetection;                // +0x30
+    bool bShowDetectionStats;          // +0x31
+    bool bProcessHigh;                 // +0x32
+    bool bProcessLow;                  // +0x33
+    bool bProcessMHigh;                // +0x34
+    bool bProcessMLow;                 // +0x35
+    bool bProcessSche;                 // +0x36
+    bool bShowSubtitle;                // +0x37
+    bool bUpdatingLowList;             // +0x38
+    float fSecondsPassedNoProcess;     // +0x3c
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;   // +0x40
+};
+
+extern BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
+extern Actor* TESObjectREFR_pPlayerRefr;                    // the player
+extern BSPointerHandle<Actor> hPlayer_2;    // the player handle
+extern SettingT<GameSettingCollection> fSneakSoundBaseValue;
+
+// src: PC_PDB_2019 0x140f0f190
+int ProcessLists::RequestHighestDetectionLevelAgainstActor(Actor* apActor, unsigned int& aruiLOSCount)
+{
+    aruiLOSCount = 0;
+    int iHighestLevel = -1000;
+    int iLevel = -1000;
+    const BSPointerHandle<Actor> hStart = BSUntypedPointerHandle_21_5_hNull;
+    NiPointer<Actor> sphighactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hStart, sphighactor);
+
+    BSTArray<BSPointerHandle<Actor> >::iterator it(0);
+    BSTArray<BSPointerHandle<Actor> >::iterator end(0);
+    for (it = HighActorHandleArray.begin(), end = HighActorHandleArray.end(); it != end; ++it)
+    {
+        BSPointerHandle<Actor> hactor = *it;
+        NiPointer<Actor> spactor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+        Actor* pActor = spactor.m_pObject;
+        if (pActor && !pActor->IsDead(false))
+        {
+            const bool bFlag9 = (pActor->m_uFlags.m_uFlags >> 9) & 1;
+            const bool bFormFlag21 = (pActor->iFormFlags >> 21) & 1;
+            const bool bFlag1 = (pActor->m_uFlags.m_uFlags >> 1) & 1;
+            if (!bFlag9 && !bFormFlag21 && bFlag1 && pActor->pCurrentProcess)
+            {
+                if (apActor == TESObjectREFR_pPlayerRefr)
+                {
+                    const bool bMoreFlag26 = (pActor->uiFlags >> 26) & 1;
+                    const bool bFlag26 = (pActor->m_uFlags.m_uFlags >> 26) & 1;
+                    const bool bMoreFlag16 = (pActor->uiFlags >> 16) & 1;
+                    if (bMoreFlag26 || bFlag26 || (bMoreFlag16 && pActor->GetCommandingActor() == hPlayer_2))
+                        continue;
+                }
+                DetectionState* pState = pActor->RequestDetectionState(apActor, kDetectionPriorityHighest);
+                if (pState)
+                {
+                    iLevel = pState->sDetectionLevel > pState->sAltDetectionLevel ? pState->sDetectionLevel : pState->sAltDetectionLevel;
+                    const bool bLOS = (pState->uiFlags >> 3) & 1;
+                    if (bLOS)
+                        ++aruiLOSCount;
+                    if (iLevel > iHighestLevel)
+                    {
+                        iHighestLevel = iLevel;
+                        sphighactor = spactor;
+                    }
+                }
+            }
+        }
+    }
+
+    if (iLevel < 0 && sphighactor.m_pObject)
+    {
+        DetectionState* pState = sphighactor.m_pObject->RequestDetectionState(apActor, kDetectionPriorityHighest);
+        int iDetection = pState->sDetectionLevel;
+        int iAltDetection = pState->sAltDetectionLevel;
+        if (iAltDetection > iDetection && fSneakSoundBaseValue.uValue.f >= static_cast<float>(iAltDetection))
+            iHighestLevel = iDetection;
+    }
+    return iHighestLevel;
+}
+}   // namespace ns_ProcessLists_RequestHighestDetectionLevelAgainstActor
+
+// @f4 0x140f0f4c0
+namespace ns_ProcessLists_NotifyActorLoaded {
+extern uint32_t BSUntypedPointerHandle_21_5_hNull;
+
+class HandleManager;
+class Actor;
+
+template <typename T, typename Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    class const_iterator
+    {
+    public:
+        const_iterator(const T* apPtr) : pPtr(apPtr) {}
+        const T& operator*() const { return *pPtr; }
+        const_iterator& operator++() { ++pPtr; return *this; }
+        bool operator!=(const const_iterator& arOther) const { return pPtr != arOther.pPtr; }
+
+        const T* pPtr;
+    };
+
+    const_iterator begin() const
+    {
+        return const_iterator(size == 0 ? 0 : static_cast<const T*>(data));
+    }
+
+    const_iterator end() const
+    {
+        return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size);
+    }
+};
+
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount()
+    {
+        _InterlockedIncrement(&m_uiRefCount);
+    }
+
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+        {
+            DeleteThis();
+        }
+    }
+
+    long m_uiRefCount;
+};
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    void* formFields[3];
+};
+
+template <typename T>
+class NiPointer
+{
+public:
+    NiPointer()
+        : m_pObject(0)
+    {
+    }
+
+    ~NiPointer()
+    {
+        if (m_pObject)
+        {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* previous = m_pObject;
+        if (previous != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (previous)
+                previous->DecRefCount();
+        }
+        return *this;
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+template <unsigned int IDBits, unsigned int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle()
+        : m_uiBits(BSUntypedPointerHandle_21_5_hNull)
+    {
+    }
+
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther)
+        : m_uiBits(arOther.m_uiBits)
+    {
+    }
+
+    bool operator!=(const BSUntypedPointerHandle& arOther) const
+    {
+        return m_uiBits != arOther.m_uiBits;
+    }
+
+    uint32_t m_uiBits;
+};
+
+template <typename T, typename Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle()
+        : Handle()
+    {
+    }
+
+    BSPointerHandle(const BSPointerHandle& arOther)
+        : Handle(arOther)
+    {
+    }
+};
+
+struct HandleTableEntry
+{
+    uint32_t uiBits;
+    BSHandleRefObject* pObject;
+};
+
+extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <typename T, typename Manager = HandleManager>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arOut);
+};
+
+template <typename T, typename Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle,
+    NiPointer<T>& arOut)
+{
+    uint32_t uiBits = arHandle.m_uiBits;
+    if (uiBits == 0)
+    {
+        arOut = 0;
+        return false;
+    }
+
+    uint32_t uiIndex = uiBits & 0x1fffff;
+    HandleTableEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+    arOut = rEntry.pObject ? static_cast<T*>(rEntry.pObject) : 0;
+    if ((rEntry.uiBits & 0x4000000) != 0 && (rEntry.uiBits & 0x3e00000) == (uiBits & 0x3e00000)
+        && (static_cast<uint32_t>(arOut->m_uiRefCount) >> 11) == uiIndex)
+        return true;
+
+    arHandle.m_uiBits = 0;
+    arOut = 0;
+    return false;
+}
+
+class Actor : public TESForm, public BSHandleRefObject
+{
+public:
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > GetActorHandle();
+    void NotifyActorLoaded(Actor* apActor);
+};
+
+class ProcessLists
+{
+public:
+    void NotifyActorLoaded(Actor* apActor) const;
+
+private:
+    uint64_t pad00[8];
+    BSTArray<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> >, BSTArrayHeapAllocator> HighActorHandleArray;
+};
+
+// src: PC_PDB_2019 0x140f0f4c0
+void ProcessLists::NotifyActorLoaded(Actor* apActor) const
+{
+    typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+    ActorHandle hLoadedActor = apActor ? ActorHandle(apActor->GetActorHandle()) : ActorHandle();
+
+    for (ActorHandle hactor : HighActorHandleArray)
+    {
+        if (hactor != hLoadedActor)
+        {
+            NiPointer<Actor> spactor;
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hactor, spactor);
+            if (spactor)
+            {
+                spactor->NotifyActorLoaded(apActor);
+            }
+        }
+    }
+}
+}   // namespace ns_ProcessLists_NotifyActorLoaded
+
+// @f4 0x140f0fdb0
+namespace ns_ProcessLists_LoadTempEffects {
+// src: PC_PDB_2019 0x140f0fdb0
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
+void BSTArrayBase_ctor(BSTArrayBase* apBase);
+void BSTArrayBase_dtor(BSTArrayBase* apBase);
+
+struct BSTArrayHeapAllocatorPart : BSTArrayHeapAllocator {
+    BSTArrayHeapAllocatorPart() { BSTArrayHeapAllocator_ctor(this); }
+    ~BSTArrayHeapAllocatorPart() { BSTArrayHeapAllocator_dtor(this); }
+};
+
+struct BSTArrayBasePart : BSTArrayBase {
+    BSTArrayBasePart() { BSTArrayBase_ctor(this); }
+    ~BSTArrayBasePart() { BSTArrayBase_dtor(this); }
+};
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            DeleteThis();
+    }
+    volatile long m_uiRefCount;
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+template <class T, class Allocator>
+class BSTArray : public BSTArrayHeapAllocatorPart, public BSTArrayBasePart {
+public:
+    ~BSTArray()
+    {
+        T* pData = static_cast<T*>(data);
+        if (pData) {
+            const uint32_t uiSize = size;
+            for (uint32_t i = 0; i < uiSize; ++i)
+                pData[i].~T();
+            Deallocate();
+            size = 0;
+        }
+    }
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+    bool SetSize(uint32_t auiSize);
+    template <class U, class A>
+    bool AppendTo(BSTArray<U, A>& arDest) const;
+};
+
+class BGSSaveLoadScrapBuffer {
+public:
+    void* pBuffer;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiEndianSize);
+    uint32_t LoadVariableSizedValue();
+
+    void* vtable;
+    BGSSaveLoadScrapBuffer Buffer;
+    uint32_t iBufferSize;
+    uint32_t iBufferPosition;
+};
+
+enum TEMP_EFFECT_TYPE { TEMP_EFFECT_TYPE_COUNT = 7 };
+
+class BSTempEffect : public NiRefObject {
+public:
+    static BSTempEffect* CreateEffectForLoadGame(TEMP_EFFECT_TYPE aeType);
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
+};
+extern uint32_t BSTempEffect_uiNextID;
+
+class BGSDecalManager {
+public:
+    void LoadAllDecals(BGSLoadGameBuffer* apBuffer);
+};
+extern BGSDecalManager* BSTSingletonSDMBase_pinstanceS_48;
+
+template <class T>
+struct BSSpinLockInlinePolicy {
+    static __forceinline void Lock(T& arLock)
+    {
+        const uint32_t uiThread = GetCurrentThreadId();
+        if (arLock.owningThread == uiThread) {
+            _InterlockedIncrement((long*)&arLock.lockCount);
+        } else {
+            uint32_t uiSpins = 0;
+            if (_InterlockedCompareExchange((long*)&arLock.lockCount, 1, 0) != 0) {
+                do {
+                    if (uiSpins < 10000) {
+                        ++uiSpins;
+                        Sleep(0);
+                    } else {
+                        Sleep(1);
+                    }
+                } while (_InterlockedCompareExchange((long*)&arLock.lockCount, 1, 0) != 0);
+            }
+            arLock.owningThread = uiThread;
+            _mm_mfence();
+        }
+    }
+    static void Unlock(T& arLock) { arLock.Unlock(); }
+};
+
+class ProcessLists {
+public:
+    void LoadTempEffects(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    char pad000[0xf8];
+    BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> GlobalTempEffectA;
+    BSSpinLock GlobalEffectsLock;
+    BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> MagicEffectA;
+    BSSpinLock MagicEffectsLock;
+    BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> InterfaceEffectA;
+    BSSpinLock InterfaceEffectsLock;
+};
+
+static __forceinline void LoadEffects(BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>& arArray, BGSLoadGameBuffer* apBuffer)
+{
+    const uint32_t uiCount = apBuffer->LoadVariableSizedValue();
+    arArray.SetSize(uiCount);
+    if (uiCount) {
+    uint64_t uiOffset = 0;
+    for (uint32_t i = 0; i < uiCount; ++i) {
+        char* pData = static_cast<char*>(arArray.data);
+        TEMP_EFFECT_TYPE etype = TEMP_EFFECT_TYPE_COUNT;
+        apBuffer->LoadDataEndian(&etype, 4, 4);
+        *reinterpret_cast<NiPointer<BSTempEffect>*>(pData + uiOffset) = BSTempEffect::CreateEffectForLoadGame(etype);
+        (*reinterpret_cast<NiPointer<BSTempEffect>*>(pData + uiOffset))->LoadGame(apBuffer);
+        uiOffset += sizeof(NiPointer<BSTempEffect>);
+    }}
+}
+
+void ProcessLists::LoadTempEffects(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    BSTSingletonSDMBase_pinstanceS_48->LoadAllDecals(apLoadGameBuffer);
+    uint32_t uinextID = 0;
+    apLoadGameBuffer->LoadDataEndian(&uinextID, 4, 4);
+    BSTempEffect_uiNextID = uinextID;
+    BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> tempArray;
+    LoadEffects(tempArray, apLoadGameBuffer);
+    {
+        BSAutoLock<BSSpinLock, BSSpinLockInlinePolicy> locker(GlobalEffectsLock);
+        tempArray.AppendTo(GlobalTempEffectA);
+    }
+    LoadEffects(tempArray, apLoadGameBuffer);
+    {
+        BSAutoLock<BSSpinLock, BSSpinLockInlinePolicy> locker(MagicEffectsLock);
+        tempArray.AppendTo(MagicEffectA);
+    }
+    LoadEffects(tempArray, apLoadGameBuffer);
+    {
+        BSAutoLock<BSSpinLock, BSSpinLockInlinePolicy> locker(InterfaceEffectsLock);
+        tempArray.AppendTo(InterfaceEffectA);
+    }
+}
+}   // namespace ns_ProcessLists_LoadTempEffects
+
+// @f4 0x140f10200
+namespace ns_ProcessLists_FinishLoadTempEffects {
+// src: PC_PDB_2019 0x140f10200
+
+class BGSLoadGameBuffer;
+
+class BSTempEffect
+{
+public:
+    virtual ~BSTempEffect();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual bool GetLoaded();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* operator->() const { return pObject; }
+    T* pObject;
+};
+
+template <class T>
+struct BSTArrayIterator
+{
+    BSTArrayIterator(T* apItem) : pItem(apItem) {}
+    bool operator!=(const BSTArrayIterator& arOther) const { return pItem != arOther.pItem; }
+    BSTArrayIterator& operator++() { ++pItem; return *this; }
+    T& operator*() const { return *pItem; }
+    T* pItem;
+};
+
+template <class T>
+class TempEffectArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+    iterator begin() { T* p = 0; if (size) p = static_cast<T*>(data); return iterator(p); }
+    iterator end() { return iterator(!size ? 0 : static_cast<T*>(data) + size); }
+};
+
+typedef TempEffectArray<NiPointer<BSTempEffect> > TempEffectArrayT;
+
+struct FinishLoadFunctor
+{
+    __forceinline FinishLoadFunctor(TempEffectArrayT::iterator& arIter) : rIter(arIter) {}
+    __forceinline void operator()(BGSLoadGameBuffer* apLoadGameBuffer) const
+    {
+        if ((*rIter)->GetLoaded())
+            (*rIter)->FinishLoadGame(apLoadGameBuffer);
+    }
+    TempEffectArrayT::iterator& rIter;
+};
+
+template <class L>
+struct LockSwapper
+{
+    __forceinline LockSwapper(L& arA, L& arB) : rA(arA), rB(arB) {}
+    __forceinline void operator()() const
+    {
+        if (rB.pLock != rA.pLock) {
+            BSSpinLock* pOld = rA.pLock;
+            rA.pLock = rB.pLock;
+            rB.pLock = pOld;
+        }
+    }
+    L& rA;
+    L& rB;
+};
+
+class ProcessLists
+{
+public:
+    void FinishLoadTempEffects(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    char pad00[0xf8];
+    TempEffectArrayT GlobalTempEffectA;     // +0xf8
+    BSSpinLock GlobalEffectsLock;           // +0x110
+    TempEffectArrayT MagicEffectA;          // +0x118
+    BSSpinLock MagicEffectsLock;            // +0x130
+    TempEffectArrayT InterfaceEffectA;      // +0x138
+    BSSpinLock InterfaceEffectsLock;        // +0x150
+};
+
+void ProcessLists::FinishLoadTempEffects(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    BGSLoadGameBuffer* const pBuffer = apLoadGameBuffer;
+    BSAutoLock<BSSpinLock> lock(GlobalEffectsLock);
+    for (TempEffectArrayT::iterator it = GlobalTempEffectA.begin(), itEnd = GlobalTempEffectA.end(); it != itEnd; ++it) {
+        const FinishLoadFunctor kFinish(it);
+        kFinish(pBuffer);
+    }
+    {
+        BSAutoLock<BSSpinLock> kNext(MagicEffectsLock);
+        LockSwapper<BSAutoLock<BSSpinLock> > kSwap(lock, kNext);
+        kSwap();
+    }
+    for (TempEffectArrayT::iterator it = MagicEffectA.begin(), itEnd = MagicEffectA.end(); it != itEnd; ++it) {
+        const FinishLoadFunctor kFinish(it);
+        kFinish(pBuffer);
+    }
+    {
+        BSAutoLock<BSSpinLock> kNext(InterfaceEffectsLock);
+        LockSwapper<BSAutoLock<BSSpinLock> > kSwap(lock, kNext);
+        kSwap();
+    }
+    for (TempEffectArrayT::iterator it = InterfaceEffectA.begin(), itEnd = InterfaceEffectA.end(); it != itEnd; ++it) {
+        const FinishLoadFunctor kFinish(it);
+        kFinish(pBuffer);
+    }
+}
+}   // namespace ns_ProcessLists_FinishLoadTempEffects
+
+// @f4 0x140f10470
+namespace ns_ProcessLists_RevertTempEffects {
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+struct SpinWait {
+  unsigned attempts;
+  SpinWait() : attempts(0) {}
+  void Pause() {
+    if (attempts < 10000) {
+      ++attempts;
+      Sleep(0);
+    } else
+      Sleep(1);
+  }
+};
+struct LockGuard {
+  BSSpinLock *lock;
+  explicit LockGuard(BSSpinLock &target) : lock(&target) { lock->Lock(); }
+  explicit LockGuard(BSSpinLock *target) : lock(target) {
+    unsigned thread = GetCurrentThreadId();
+    long *count = (long *)&target->lockCount;
+    if (target->owningThread == thread) {
+      _InterlockedIncrement(count);
+    } else {
+      SpinWait wait;
+      while (_InterlockedCompareExchange(count, 1, 0)) {
+        wait.Pause();
+      }
+      target->owningThread = thread;
+      _mm_mfence();
+    }
+  }
+  LockGuard &operator=(LockGuard &&rhs) {
+    // Release the previous lock when the incoming guard goes out of scope.
+    if (rhs.lock != lock) {
+      std::swap(lock, rhs.lock);
+    }
+    return *this;
+  }
+  ~LockGuard() {
+    if (lock)
+      lock->Unlock();
+  }
+};
+
+class BSTempEffect : public NiRefObject {
+public:
+  void Detach() {
+    // The effect adds Initialize, Attach and Detach after the object slots.
+    struct Methods {
+      void (*objectMethods[40])();
+      void (*initialize)(BSTempEffect *);
+      void (*attach)(BSTempEffect *);
+      void (*detach)(BSTempEffect *);
+    };
+    (*reinterpret_cast<Methods **>(this))->detach(this);
+  }
+};
+typedef NiPointer<BSTempEffect> EffectPointer;
+struct TempEffectArray : BSTArray<EffectPointer, BSTArrayHeapAllocator> {
+  struct Iterator {
+    EffectPointer *cursor;
+    Iterator() : cursor(0) {}
+    Iterator(EffectPointer *p) : cursor(p) {}
+    Iterator &operator=(EffectPointer *p) {
+      cursor = p;
+      return *this;
+    }
+    EffectPointer &operator*() const { return *cursor; }
+    bool operator!=(const Iterator &that) const {
+      return cursor != that.cursor;
+    }
+    Iterator &operator++() {
+      ++cursor;
+      return *this;
+    }
+  };
+  EffectPointer *data() const {
+    return static_cast<EffectPointer *>(BSTArrayHeapAllocator::data);
+  }
+  bool empty() const { return !size; }
+  void end(Iterator &out) const { out = empty() ? 0 : data() + size; }
+  void clearStorage() {
+    EffectPointer *first = data();
+    if (first) {
+      unsigned count = size;
+      if (count) {
+        size_t left = count;
+        do {
+          first->~EffectPointer();
+          ++first;
+        } while (--left);
+      }
+      Deallocate();
+      size = 0;
+    }
+  }
+  Iterator begin() const { return empty() ? 0 : data(); }
+  __forceinline void DetachAll() {
+    auto &&it = begin();
+    Iterator last;
+    end(last);
+    for (; it != last; ++it) {
+      BSTempEffect *effect = *it;
+      if (effect)
+        effect->Detach();
+    }
+    clearStorage();
+  }
+};
+class BGSLoadGameBuffer;
+class ProcessLists {
+public:
+  void RevertTempEffects(BGSLoadGameBuffer *);
+  char state[0xf8];
+  TempEffectArray GlobalTempEffectA;
+  BSSpinLock GlobalEffectsLock;
+  TempEffectArray MagicEffectA;
+  BSSpinLock MagicEffectsLock;
+  TempEffectArray InterfaceEffectA;
+  BSSpinLock InterfaceEffectsLock;
+};
+class BGSDecalManager {
+public:
+  void RemoveAllDecals(bool);
+};
+extern BGSDecalManager *BSTSingletonSDMBase_pinstanceS_48;
+
+class BSTempEffectWeaponBlood {
+public:
+  static void ClearAllEffects();
+};
+// src: PC_PDB_2019 0x140f10470
+void ProcessLists::RevertTempEffects(BGSLoadGameBuffer *) {
+  {
+    LockGuard lock(GlobalEffectsLock);
+    GlobalTempEffectA.DetachAll();
+    lock = LockGuard(&MagicEffectsLock);
+    MagicEffectA.DetachAll();
+    lock = LockGuard(&InterfaceEffectsLock);
+    InterfaceEffectA.DetachAll();
+  }
+  BSTSingletonSDMBase_pinstanceS_48->RemoveAllDecals(true);
+  BSTempEffectWeaponBlood::ClearAllEffects();
+}
+}   // namespace ns_ProcessLists_RevertTempEffects
+
+// @f4 0x140f10d10
+namespace ns_ProcessLists_AddActorToInitPackageLocationsQueue {
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << INDEX_BITS) - 1,
+        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
+        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
+    };
+
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
+
+    bool operator==(const BSUntypedPointerHandle& arOther) const { return uiHandle == arOther.uiHandle; }
+
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long uiRefCount;   // +0x08
+};
+
+// The low 10 bits of the count are references, the rest are handle data.
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* const& apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class TESObjectREFR;
+class TESPackage;
+class ActorPackageData;
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
+class CachedValues;
+class ObjectstoAcquire;
+class TESBoundObject;
+class BGSListForm;
+
+class ActorPackage
+{
+public:
+    BSSpinLock PackageLock;                     // +0x00
+    TESPackage* pPackage;                       // +0x08
+    ActorPackageData* pData;                    // +0x10
+    BSPointerHandle<TESObjectREFR> hTarget;     // +0x18
+    int iCurrentProcedureIndex;                 // +0x1C
+    float fPackageStartTime;                    // +0x20
+    unsigned int iModifiedPackageFlag;          // +0x24
+    unsigned short iModifiedInterruptFlag;      // +0x28
+    unsigned char ucActorPackageFlags;          // +0x2A
+    unsigned char ucPreferredSpeed;             // +0x2B
+};
+
+class AITimer
+{
+public:
+    float fUnknown00;   // meaning unknown
+    float fUnknown04;   // meaning unknown
+};
+
+class AIProcess
+{
+public:
+    ActorPackage* GetActorPackageThatIsRunning();
+
+    MiddleLowProcessData* pMiddleLow;                       // +0x00
+    MiddleHighProcessData* pMiddleHigh;                     // +0x08
+    HighProcessData* pHigh;                                 // +0x10
+    ActorPackage CurrentPackage;                            // +0x18
+    float fHourLastProcessed;                               // +0x48
+    float fTimeAdjustmentsMade;                             // +0x4C
+    unsigned int iDateLastProcessed;                        // +0x50
+    CachedValues* pCachedValues;                            // +0x58
+    int iNumberItemsActivate;                               // +0x60
+    BSSimpleList<ObjectstoAcquire*> ObjectList;             // +0x68
+    BSSimpleList<TESObjectREFR*> GenericLocationsList;      // +0x78
+    ObjectstoAcquire* pAcquireObject;                       // +0x88
+    ObjectstoAcquire* pSavedAcquireObject;                  // +0x90
+    float fEssentialDownTimer;                              // +0x98
+    float fDeathTime;                                       // +0x9C
+    float fTrackedDamage;                                   // +0xA0
+    TESBoundObject* pItemBeingUsed;                         // +0xA8
+    AITimer fCombatDelayTimer;                              // +0xB0
+    BSPointerHandle<TESObjectREFR> hFollowTarget;           // +0xB8
+    BSPointerHandle<TESObjectREFR> hTarget;                 // +0xBC
+    BSPointerHandle<TESObjectREFR> hGenericLocation;        // +0xC0
+    BSPointerHandle<TESObjectREFR> hGenericSecondLocation;  // +0xC4
+    BGSListForm* pTargetFormList;                           // +0xC8
+    unsigned int CurrentSpeakingTopicID;                    // +0xD0
+    BSPointerHandle<TESObjectREFR> hPatrolLocation;         // +0xD4
+    BSPointerHandle<TESObjectREFR> hIdleTarget;             // +0xD8
+    short sFormListNumb;                                    // +0xDC
+    unsigned char ucLowProcessFlags;                        // +0xDE
+    unsigned char ucProcessLevel;                           // +0xDF
+    bool bSkippedTimeStampForPathing;                       // +0xE0
+    bool bIgnoringCombat;                                   // +0xE1
+    bool bEndAlarmOnActor;                                  // +0xE2
+    bool bEscortingPlayer;                                  // +0xE3
+    bool bUpdateEditorDeadModel;                            // +0xE4
+    bool bEditorDeadActive;                                 // +0xE5
+    bool InitializingPosition;                              // +0xE6
+};
+
+struct __declspec(align(16)) NiPoint3A : public NiPoint3
+{
+};
+
+// The engine's array template, cut down to what this function uses.
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    uint32_t Find(const T& arItem) const
+    {
+        uint32_t uiFound = 0xFFFFFFFF;
+        for (uint32_t i = 0; i < size && uiFound == 0xFFFFFFFF; ++i)
+        {
+            if (static_cast<T*>(data)[i] == arItem)
+                uiFound = i;
+        }
+        return uiFound;
+    }
+
+    uint32_t Add(const T& arItem)
+    {
+        BSTArrayAllocatorFunctor<Allocator> kFunctor(this);
+        uint32_t uiIndex = AddUninitialized(kFunctor, capacity, sizeof(T));
+        if (uiIndex != 0xFFFFFFFF)
+            new (static_cast<T*>(data) + uiIndex) T(arItem);
+        return uiIndex;
+    }
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    T* pPtr;
+};
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+template <class Event>
+class BSTEventSource
+{
+public:
+    BSSpinLock mLock;                                       // +0x00
+    BSTArray<BSTEventSink<Event>*> pSinksA;                 // +0x08
+    BSTArray<BSTEventSink<Event>*> pPendingRegistersA;      // +0x20
+    BSTArray<BSTEventSink<Event>*> pPendingUnregistersA;    // +0x38
+    signed char cNotifying;                                 // +0x50
+};
+
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
+
+class TESFile;
+class TESFileContainer
+{
+public:
+    TESFile** pFiles;   // name is a guess
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+    TESFileContainer SourceFiles;     // +0x08
+    unsigned int iFormFlags;          // +0x10
+    unsigned int iFormID;             // +0x14
+    unsigned short sInGameFormFlags;  // +0x18
+    unsigned char cFormType;          // +0x1A
+};
+
+class IAnimationGraphManagerHolder
+{
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+class IKeywordFormBase
+{
+public:
+    virtual ~IKeywordFormBase();
+};
+
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();
+};
+
+class BSActiveGraphIfInactiveEvent;
+class BSAnimationGraphEvent;
+namespace BGSInventoryListEvent { class Event; }
+namespace ActorValueEvents { class ActorValueChangedEvent; }
+class TESObjectCELL;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+
+struct OBJ_REFR
+{
+    NiPoint3A Angle;                    // +0x00 guess
+    NiPoint3A Location;                 // +0x10 guess
+    TESBoundObject* pBaseObject;        // +0x20 guess
+};
+
+class TESObjectREFR : public TESForm,
+                      public BSHandleRefObject,
+                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>,
+                      public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder,
+                      public IKeywordFormBase,
+                      public ActorValueOwner,
+                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
+{
+public:
+    TESObjectCELL* pParentCell;                  // +0xB8
+    OBJ_REFR data;                               // +0xC0
+    LOADED_REF_DATA* pLoadedData;                // +0xF0
+    BGSInventoryList* pInventoryList;            // +0xF8
+    BSTSmartPointer<ExtraDataList> spExtraList;  // +0x100
+    unsigned short usRefScale;                   // +0x108
+    unsigned char eModelState;                   // +0x10A
+    bool bPredestroyed;                          // +0x10B
+};
+
+class MagicTarget
+{
+public:
+    virtual ~MagicTarget();
+
+    void* pUnknown08;              // +0x08 meaning unknown
+    unsigned char ucUnknown10;     // +0x10 meaning unknown
+};
+
+class ActorState
+{
+public:
+    virtual ~ActorState();
+
+    unsigned int uiUnknown08;  // +0x08 meaning unknown
+    unsigned int uiUnknown0C;  // +0x0C meaning unknown
+};
+
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();
+};
+
+class BSMovementDataChangedEvent;
+class BSTransformDeltaEvent;
+class BSSubGraphActivationUpdate;
+class bhkCharacterMoveFinishEvent;
+class bhkNonSupportContactEvent;
+class bhkCharacterStateChangeEvent;
+class MovementMessageUpdateRequestImmediate;
+namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
+class ActorCPMEvent;
+class BGSLocation;
+
+template <class T, class Owner>
+class NiTFlags
+{
+public:
+    T Flags;  // guess
+};
+
+class Actor : public TESObjectREFR,
+              public MagicTarget,
+              public ActorState,
+              public BSTEventSink<BSMovementDataChangedEvent>,
+              public BSTEventSink<BSTransformDeltaEvent>,
+              public BSTEventSink<BSSubGraphActivationUpdate>,
+              public BSTEventSink<bhkCharacterMoveFinishEvent>,
+              public BSTEventSink<bhkNonSupportContactEvent>,
+              public BSTEventSink<bhkCharacterStateChangeEvent>,
+              public IPostAnimationChannelUpdateFunctor,
+              public BSTEventSource<MovementMessageUpdateRequestImmediate>,
+              public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>,
+              public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>,
+              public BSTEventSource<ActorCPMEvent>
+{
+public:
+    NiTFlags<unsigned int, Actor> m_uFlags;  // +0x2D0
+    float fUpdateTargetTimer;                // +0x2D4
+    NiPoint3 EditorLocCoord;                 // +0x2D8
+    NiPoint3 EditorLocRot;                   // +0x2E4
+    TESForm* pEditorLocForm;                 // +0x2F0
+    BGSLocation* pEditorLocation;            // +0x2F8
+    AIProcess* pCurrentProcess;              // +0x300
+};
+
+class HandleManager;
+
+// One slot of the global reference handle table (names are guesses).
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type (0x140023740 for Actor).
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->uiRefCount) >> 11) != uiIndex)
+            {
+                ahHandle.uiHandle = 0;
+                aspObject = 0;
+            }
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+// Files the thread's allocations under one memory context while it lives.  src: PC_PDB_2019 0x1400078e0 (constructor)
+enum MEM_CONTEXT
+{
+};
+
+class AutoMemContext
+{
+public:
+    AutoMemContext(MEM_CONTEXT eContext, bool bUnknown, const char* pFile, int iLine)
+        : eOldContext(static_cast<MEM_CONTEXT>(etMemContextS_2))
+    {
+        etMemContextS_2 = eContext;
+    }
+    ~AutoMemContext() { etMemContextS_2 = eOldContext; }
+
+    MEM_CONTEXT eOldContext;
+};
+
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+
+class BSSemaphore
+{
+public:
+    void* hSemaphore;  // name is a guess
+};
+
+class PositionPlayerEvent;
+class Crime;
+class BSTempEffect;
+class MuzzleFlash;
+
+class ProcessLists : public BSTEventSink<PositionPlayerEvent>,
+                     public BSTSingletonSDM<ProcessLists, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    void AddActorToInitPackageLocationsQueue(BSPointerHandle<Actor> ahActor);
+
+    BSSemaphore MovementSyncSema;                                   // +0x10
+    float fCrimeUpdateTimer;                                        // +0x18
+    float fRemoveExcessDeadTimer;                                   // +0x1C
+    int iNumberHighActors;                                          // +0x20
+    int iNumberFullyEnabledHighActors;                              // +0x24
+    int iCrimeNumber;                                               // +0x28
+    BSPointerHandle<Actor> hStatdetect;                             // +0x2C
+    bool bRunDetection;                                             // +0x30
+    bool bShowDetectionStats;                                       // +0x31
+    bool bProcessHigh;                                              // +0x32
+    bool bProcessLow;                                               // +0x33
+    bool bProcessMHigh;                                             // +0x34
+    bool bProcessMLow;                                              // +0x35
+    bool bProcessSche;                                              // +0x36
+    bool bShowSubtitle;                                             // +0x37
+    bool bUpdatingLowList;                                          // +0x38
+    float fSecondsPassedNoProcess;                                  // +0x3C
+    BSTArray<BSPointerHandle<Actor> > HighActorHandleArray;         // +0x40
+    BSTArray<BSPointerHandle<Actor> > LowActorHandleArray;          // +0x58
+    BSTArray<BSPointerHandle<Actor> > MiddleHighActorHandleArray;   // +0x70
+    BSTArray<BSPointerHandle<Actor> > MiddleLowActorHandleArray;    // +0x88
+    BSTArray<BSPointerHandle<Actor> >* AllProcessArrays[4];         // +0xA0 one entry per process level
+    BSSimpleList<Crime*>* GlobalCrimeListArray[7];                  // +0xC0 seven list pointers in the original layout
+    BSTArray<NiPointer<BSTempEffect> > GlobalTempEffectA;           // +0xF8
+    BSSpinLock GlobalEffectsLock;                                   // +0x110
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;                // +0x118
+    BSSpinLock MagicEffectsLock;                                    // +0x130
+    BSTArray<NiPointer<BSTempEffect> > InterfaceEffectA;            // +0x138
+    BSSpinLock InterfaceEffectsLock;                                // +0x150
+    BSSimpleList<MuzzleFlash*> ReferenceMuzzleFlashList;            // +0x158
+    BSTArray<BSPointerHandle<TESObjectREFR> > TempShouldMoveArray;  // +0x168
+    BSSimpleList<BSPointerHandle<Actor> > AliveActorList;           // +0x180
+    BSSimpleList<BSPointerHandle<Actor> > IdleChatterActorList;     // +0x190
+    BSSimpleList<BSPointerHandle<Actor> > RandomDialogueActorList;  // +0x1A0
+    BSTArray<BSPointerHandle<Actor> > InitPackageLocationsQueue;    // +0x1B0
+    BSSpinLock PackageLocationsQueueLock;                           // +0x1C8
+};
+
+// src: PC_PDB_2019 0x140f10d10
+void ProcessLists::AddActorToInitPackageLocationsQueue(BSPointerHandle<Actor> ahActor)
+{
+    BSSpinLock* pPackageLock = 0;
+    AIProcess* pProcess = 0;
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahActor, spactor);
+    if (spactor)
+    {
+        pProcess = spactor->pCurrentProcess;
+        if (pProcess)
+        {
+            ActorPackage* pPackage = pProcess->GetActorPackageThatIsRunning();
+            pPackageLock = pPackage ? &pPackage->PackageLock : 0;
+        }
+    }
+
+    BSAutoLock<BSSpinLock> kPackageLock(pPackageLock);
+    BSAutoLock<BSSpinLock> kQueueLock(PackageLocationsQueueLock);
+
+    if (pProcess)
+        pProcess->InitializingPosition = true;
+
+    if (InitPackageLocationsQueue.Find(ahActor) == 0xFFFFFFFF)
+    {
+        AutoMemContext kMemContext(static_cast<MEM_CONTEXT>(0x70), false, 0, 0);
+        InitPackageLocationsQueue.Add(ahActor);
+    }
+}
+}   // namespace ns_ProcessLists_AddActorToInitPackageLocationsQueue
+
+// @f4 0x140f10ef0
+namespace ns_ProcessLists_AddActorToInitAnimPositionQueue {
+class Actor;
+
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+    bool operator==(const BSUntypedPointerHandle& other) const { return value == other.value; }
+private:
+    uint32_t value;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+};
+
+enum MEM_CONTEXT { kAnimationQueueMemory = 0x70 };
+extern __declspec(thread) MEM_CONTEXT etMemContextS_2;
+
+class MemoryContextScope {
+public:
+    explicit MemoryContextScope(MEM_CONTEXT context) : previous(etMemContextS_2) { etMemContextS_2 = context; }
+    ~MemoryContextScope() { etMemContextS_2 = previous; }
+private:
+    MEM_CONTEXT previous;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    unsigned int Find(const T& value) const
+    {
+        unsigned int found = -1;
+        for (unsigned int i = 0; i < this->size && found == UINT32_MAX; ++i) {
+            if (static_cast<const T*>(this->data)[i] == value)
+                found = i;
+        }
+        return found;
+    }
+
+    void PushBack(const T& value)
+    {
+        BSTArrayAllocatorFunctor<Allocator> allocator(this);
+        unsigned int index = AddUninitialized(allocator, this->capacity, sizeof(T));
+        if (index != UINT32_MAX)
+            new (static_cast<T*>(this->data) + index) T(value);
+    }
+};
+
+class ProcessLists {
+public:
+    void AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> actor);
+private:
+    char beforeQueue[0x1c8];
+    BSSpinLock initAnimPositionLock;
+    BSTArray<BSPointerHandle<Actor> > initAnimPositionQueue;
+};
+
+// src: PC_PDB_2019 0x140f10ef0
+void ProcessLists::AddActorToInitAnimPositionQueue(BSPointerHandle<Actor> actor)
+{
+    BSAutoLock<BSSpinLock> lock(initAnimPositionLock);
+    if (initAnimPositionQueue.Find(actor) == UINT32_MAX) {
+        MemoryContextScope context(kAnimationQueueMemory);
+        initAnimPositionQueue.PushBack(actor);
+    }
+}
+}   // namespace ns_ProcessLists_AddActorToInitAnimPositionQueue
+
+// @f4 0x140f11100
+namespace ns_ProcessLists_AddToSyncQueue {
+struct ReferenceHandle
+{
+    uint64_t value;
+};
+
+struct ReferenceArray
+{
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
+
+    uint32_t Find(const ReferenceHandle& handle) const
+    {
+        const uint32_t count = base.size;
+        uint32_t found = UINT32_MAX;
+        for (uint32_t index = 0; index < count; ++index)
+        {
+            if (found != UINT32_MAX)
+                break;
+            if (static_cast<const ReferenceHandle*>(heap.data)[index].value == handle.value)
+                found = index;
+        }
+        return found;
+    }
+};
+
+struct TrackedObject
+{
+    uint8_t unk00[0x1c8];
+    BSSpinLock lock;
+    uint8_t unk1d0[0x18];
+    ReferenceArray array;
+};
+
+extern __declspec(thread) int32_t etMemContextS_2;
+
+struct AllocationContext
+{
+    int32_t previous;
+
+    void Enter(int32_t context)
+    {
+        previous = etMemContextS_2;
+        etMemContextS_2 = context;
+    }
+
+    void Leave() { etMemContextS_2 = previous; }
+};
+
+void BSTArray_Add_ProcessLists(ReferenceArray* array, const ReferenceHandle& handle);
+
+void ProcessLists_AddToSyncQueue(TrackedObject* object, const ReferenceHandle& handle)
+{
+    BSAutoLock<BSSpinLock> guard(object->lock);
+
+    AllocationContext scope;
+    scope.Enter(0x70);
+
+    uint32_t index = object->array.Find(handle);
+    if (index == UINT32_MAX)
+        BSTArray_Add_ProcessLists(&object->array, handle);
+
+    scope.Leave();
+}
+}   // namespace ns_ProcessLists_AddToSyncQueue
+
+// @f4 0x140f111f0
+namespace ns_ProcessLists_FindBipedAnimHitEffect {
+class BGSArtObject;
+class BSTempEffect;
+class TESObjectREFR;
+
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+    uint32_t value;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& other) : Handle(other) {}
+};
+
+typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
+
+template <class T> class NiPointer {
+    T* ptr;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {};
+
+enum TEMP_EFFECT_TYPE { kUnspecifiedEffect = 0 };
+enum EffectVisitResult { kStop, kContinue };
+
+struct FindBipedAnimHitEffectFunctor {
+    void SetTarget(ObjectRefHandle target, BGSArtObject* artObject)
+    {
+        effectType = kUnspecifiedEffect;
+        subject = target;
+        art = artObject;
+        effect = 0;
+    }
+
+    TEMP_EFFECT_TYPE effectType;
+    ObjectRefHandle subject;
+    BGSArtObject* art;
+    BSTempEffect* effect;
+};
+
+EffectVisitResult BSTArray_ForEach_ProcessLists_2(BSTArray<NiPointer<BSTempEffect> >& effects, FindBipedAnimHitEffectFunctor& finder);
+
+class ProcessLists {
+public:
+    BSTempEffect* FindBipedAnimHitEffect(ObjectRefHandle subject, BGSArtObject* art);
+
+private:
+    unsigned char beforeMagicEffects[0x118];
+    BSTArray<NiPointer<BSTempEffect> > MagicEffectA;
+    BSSpinLock MagicEffectsLock;
+};
+
+// src: PC_PDB_2019 0x140f111f0
+BSTempEffect* ProcessLists::FindBipedAnimHitEffect(ObjectRefHandle subject, BGSArtObject* art)
+{
+    FindBipedAnimHitEffectFunctor finder;
+    {
+        BSAutoLock<BSSpinLock> guard(MagicEffectsLock);
+        finder.SetTarget(subject, art);
+        BSAutoLock<BSSpinLock> visitGuard(MagicEffectsLock);
+        BSTArray_ForEach_ProcessLists_2(MagicEffectA, finder);
+    }
+    return finder.effect;
+}
+}   // namespace ns_ProcessLists_FindBipedAnimHitEffect
+
+// @f4 0x140f11ff0
+namespace ns_CheckFaceVisible {
+// The base of every form.  src: RTTI (TESForm), PC_PDB_2019 (layout)
+class TESForm {
+public:
+    virtual ~TESForm();
+    virtual void Unk008();
+    virtual void Unk010();
+    virtual void Unk018();
+    virtual void Unk020();
+    virtual void Unk028();
+    virtual void Unk030();
+    virtual void Unk038();
+    virtual void Unk040();
+    virtual void Unk048();
+    virtual void Unk050();
+    virtual void Unk058();
+    virtual void Unk060();
+    virtual void Unk068();
+    virtual void Unk070();
+    virtual void Unk078();
+    virtual void Unk080();
+    virtual void Unk088();
+    virtual void Unk090();
+    virtual void Unk098();
+    virtual void Unk0a0();
+    virtual void Unk0a8();
+    virtual void Unk0b0();
+    virtual void Unk0b8();
+    virtual void Unk0c0();
+    virtual void Unk0c8();
+    virtual void Unk0d0();
+    virtual void Unk0d8();
+    virtual void Unk0e0();
+    virtual void Unk0e8();
+    virtual void Unk0f0();
+    virtual void Unk0f8();
+    virtual void Unk100();
+    virtual void Unk108();
+    virtual void Unk110();
+    virtual void Unk118();
+    virtual void Unk120();
+    virtual void Unk128();
+    virtual void Unk130();
+    virtual void Unk138();
+    virtual void Unk140();
+    virtual void Unk148();
+    virtual void Unk150();
+    virtual void Unk158();
+    virtual void Unk160();
+    virtual void Unk168();
+    virtual void Unk170();
+    virtual void Unk178();
+    virtual void Unk180();
+    virtual void Unk188();
+    virtual void Unk190();
+    virtual void Unk198();
+    virtual void Unk1a0();
+    virtual void Unk1a8();
+    virtual void Unk1b0();
+    virtual void Unk1b8();
+    virtual void Unk1c0();
+    virtual void Unk1c8();
+    virtual void Unk1d0();
+    virtual void Unk1d8();
+    virtual void Unk1e0();
+    virtual void Unk1e8();
+    virtual void Unk1f0();
+    virtual void Unk1f8();
+    virtual void Unk200();
+    virtual void Unk208();
+    virtual void Unk210();
+    virtual void Unk218();
+    virtual void Unk220();
+    virtual void Unk228();
+    virtual void Unk230();
+    virtual void Unk238();
+    virtual void Unk240();
+    virtual void Unk248();
+    virtual void Unk250();
+    virtual void Unk258();
+    virtual void Unk260();
+    virtual void Unk268();
+    virtual void Unk270();
+    virtual void Unk278();
+    virtual void Unk280();
+    virtual void Unk288();
+    virtual void Unk290();
+    virtual void Unk298();
+    virtual void Unk2a0();
+    virtual void Unk2a8();
+    virtual void Unk2b0();
+    virtual void Unk2b8();
+    virtual void Unk2c0();
+    virtual void Unk2c8();
+    virtual void Unk2d0();
+    virtual void Unk2d8();
+    virtual void Unk2e0();
+    virtual void Unk2e8();
+    virtual void Unk2f0();
+    virtual void Unk2f8();
+    virtual void Unk300();
+    virtual void Unk308();
+    virtual void Unk310();
+    virtual void Unk318();
+    virtual void Unk320();
+    virtual void Unk328();
+    virtual void Unk330();
+    virtual void Unk338();
+    virtual void Unk340();
+    virtual void Unk348();
+    virtual void Unk350();
+    virtual void Unk358();
+    virtual void Unk360();
+    virtual void Unk368();
+    virtual void Unk370();
+    virtual void Unk378();
+    virtual void Unk380();
+    virtual void Unk388();
+    virtual void Unk390();
+    virtual void Unk398();
+    virtual void Unk3a0();
+    virtual void Unk3a8();
+    virtual void Unk3b0();
+    virtual void Unk3b8();
+    virtual void Unk3c0();
+    virtual void Unk3c8();
+    virtual void Unk3d0();
+    virtual void Unk3d8();
+    virtual void Unk3e0();
+    virtual void Unk3e8();
+    virtual void Unk3f0();
+    virtual void Unk3f8();
+    virtual void Unk400();
+
+    // Form flag 0x20 marks a deleted form.
+    bool IsDeleted() const { return (formFlags >> 5) & 1; }
+
+    void* sourceFiles;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    uint8_t formType;
+};
+
+// An object that handles can point at; the low 10 bits of its count are references.  src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+    uint32_t uiRefCount;
+};
+
+
+// Event sink interface.  src: RTTI
+template <class T>
+class BSTEventSink {
+public:
+    virtual ~BSTEventSink();
+};
+
+// A BSTArray of event sinks on the heap allocator.
+struct Unknown_SinkArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+};
+
+// An event source.  src: PC_PDB_2019 (BSTEventSource layout)
+template <class T>
+struct BSTEventSource {
+    BSSpinLock lock;
+    Unknown_SinkArray sinks;
+    Unknown_SinkArray pendingRegisters;
+    Unknown_SinkArray pendingUnregisters;
+    int8_t notifying;
+};
+
+// A NiPoint3 aligned to 16 bytes.  src: PC_PDB_2019 NiPoint3A
+class __declspec(align(16)) NiPoint3A : public NiPoint3 {
+};
+
+class TESBoundObject;
+
+// The placement of a reference.  src: PC_PDB_2019 OBJ_REFR
+struct OBJ_REFR {
+    NiPoint3A Angle;
+    NiPoint3A Location;
+    TESBoundObject* pObjectReference;
+};
+
+struct BSActiveGraphIfInactiveEvent;
+struct BSAnimationGraphEvent;
+// src: PC_PDB_2019 BGSInventoryListEvent
+struct BGSInventoryListEvent {
+    struct Event;
+};
+class TESObjectCELL;
+struct LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+
+// An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<ExtraDataList,BSTSmartPointerIntrusiveRefCount>
+template <class T>
+class BSTSmartPointer {
+public:
+    T* operator->() const { return pObj; }
+
+    T* pObj;
+};
+
+// src: PC_PDB_2019 IAnimationGraphManagerHolder
+class IAnimationGraphManagerHolder {
+public:
+    virtual ~IAnimationGraphManagerHolder();
+};
+
+// src: PC_PDB_2019 IKeywordFormBase
+class IKeywordFormBase {
+public:
+    virtual ~IKeywordFormBase();
+};
+
+// src: PC_PDB_2019 ActorValueOwner
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+};
+
+// src: PC_PDB_2019 ActorValueEvents
+namespace ActorValueEvents {
+struct ActorValueChangedEvent;
+}
+
+// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases and layout)
+class TESObjectREFR : public TESForm, public BSHandleRefObject, public BSTEventSink<BSActiveGraphIfInactiveEvent>,
+                      public BSTEventSink<BSAnimationGraphEvent>, public BSTEventSink<BGSInventoryListEvent::Event>,
+                      public IAnimationGraphManagerHolder, public IKeywordFormBase, public ActorValueOwner,
+                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent> {
+public:
+    TESObjectCELL* pParentCell;
+    OBJ_REFR data;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    BSTSmartPointer<ExtraDataList> spExtraList;
+    unsigned short usRefScale;
+    unsigned char eModelState;
+    bool bPredestroyed;
+};
+
+
+// A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(nullptr) {}
+    NiPointer(const NiPointer& aRhs) : m_pObject(aRhs.m_pObject)
+    {
+        if (m_pObject) {
+            m_pObject->IncRefCount();
+        }
+    }
+    ~NiPointer()
+    {
+        if (m_pObject) {
+            m_pObject->DecRefCount();
+        }
+    }
+
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject) {
+                apObject->IncRefCount();
+            }
+            m_pObject = apObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    NiPointer& operator=(const NiPointer& aRhs)
+    {
+        T* pOld = m_pObject;
+        if (pOld != aRhs.m_pObject) {
+            if (aRhs.m_pObject) {
+                aRhs.m_pObject->IncRefCount();
+            }
+            m_pObject = aRhs.m_pObject;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// A handle: 21 bits of entry index, then 5 bits of age.  src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int I, int J>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : iBits(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : iBits(aRhs.iBits) {}
+
+    unsigned int iBits;
+};
+
+// A handle to an object.  src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+// The table of objects that handles point at.  src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >
+template <class Handle>
+class BSPointerHandleManager {
+public:
+    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
+    struct Entry {
+        unsigned int iHandleEntryBits;
+        NiPointer<BSHandleRefObject> spPointer;
+    };
+};
+
+// src: PC_PDB_2019 HandleManager
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {
+};
+
+// BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries.  src: PC_PDB_2019 (static member)
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// Turns handles into objects.  src: PC_PDB_2019 BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut);
+};
+
+// Points the smart pointer at the handle's object; clears a stale handle and the pointer.
+// src: PC_PDB_2019 0x14000ab60
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            aHandle.iBits = 0;
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+// Points the smart pointer at the handle's object, or at nothing when the handle is null or stale.
+// src: PC_PDB_2019 0x14000ac90
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut)
+{
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        const unsigned int iAge = iBits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
+            || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
+            spSmartPointerOut = nullptr;
+        }
+    } else {
+        spSmartPointerOut = nullptr;
+    }
+    return spSmartPointerOut.m_pObject != nullptr;
+}
+
+class BSFaceGenNiNode;
+
+// src: PC_PDB_2019 MagicTarget
+class MagicTarget {
+public:
+    struct SpellDispelData;
+
+    virtual ~MagicTarget();
+
+    MagicTarget::SpellDispelData* pPostUpdateDispelList;
+    unsigned char ucFlags;
+};
+
+// src: PC_PDB_2019 IMovementState
+class IMovementState {
+public:
+    virtual ~IMovementState();
+};
+
+// The state flags of an actor.  src: PC_PDB_2019 ActorState
+class ActorState : public IMovementState {
+public:
+    unsigned int uiFlags1;
+    unsigned int uiFlags2;
+};
+
+struct BSMovementDataChangedEvent;
+struct BSTransformDeltaEvent;
+struct BSSubGraphActivationUpdate;
+struct bhkCharacterMoveFinishEvent;
+struct bhkNonSupportContactEvent;
+struct bhkCharacterStateChangeEvent;
+struct MovementMessageUpdateRequestImmediate;
+struct ActorCPMEvent;
+
+// src: PC_PDB_2019 PerkValueEvents
+namespace PerkValueEvents {
+struct PerkValueChangedEvent;
+struct PerkEntryUpdatedEvent;
+}
+
+// src: PC_PDB_2019 IPostAnimationChannelUpdateFunctor
+class IPostAnimationChannelUpdateFunctor {
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();
+};
+
+// A small array (BSTSmallArray<SpellItem*,1>, the value arrays of ActorValueStorage).  src: PC_PDB_2019 (BSTSmallArray layout, 0x18 bytes)
+struct Unknown_SmallArray {
+    uint32_t uiAllocSize;
+    void* pData;
+    uint32_t uiSize;
+};
+
+// The actor value storage of an actor.  src: PC_PDB_2019 ActorValueStorage (0x38 bytes)
+struct Unknown_ActorValueStorage {
+    Unknown_SmallArray BaseValues;
+    Unknown_SmallArray ModifiedValues;
+    uint64_t uiLock;
+};
+
+// Damage, permanent and temporary modifiers of an actor value.  src: PC_PDB_2019 Modifiers
+struct Unknown_Modifiers {
+    float fDamage;
+    float fPermanent;
+    float fTemporary;
+};
+
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class ActorMagicCaster;
+class MagicItem;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
+
+// src: PC_PDB_2019 Actor
+class Actor : public TESObjectREFR, public MagicTarget, public ActorState, public BSTEventSink<BSMovementDataChangedEvent>,
+              public BSTEventSink<BSTransformDeltaEvent>, public BSTEventSink<BSSubGraphActivationUpdate>,
+              public BSTEventSink<bhkCharacterMoveFinishEvent>, public BSTEventSink<bhkNonSupportContactEvent>,
+              public BSTEventSink<bhkCharacterStateChangeEvent>, public IPostAnimationChannelUpdateFunctor,
+              public BSTEventSource<MovementMessageUpdateRequestImmediate>,
+              public BSTEventSource<PerkValueEvents::PerkValueChangedEvent>,
+              public BSTEventSource<PerkValueEvents::PerkEntryUpdatedEvent>, public BSTEventSource<ActorCPMEvent> {
+public:
+    // src: f4decomp_symbols.json (Actor::GetFaceNodeSkinned, vtable slot 0x408)
+    virtual BSFaceGenNiNode* GetFaceNodeSkinned();
+
+    unsigned int m_uFlags;
+    float fUpdateTargetTimer;
+    NiPoint3 EditorLocCoord;
+    NiPoint3 EditorLocRot;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    BSTSmartPointer<MovementControllerNPC> spMovementController;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
+    Unknown_ActorValueStorage AVStorage;
+    BGSDialogueBranch* pExclusiveBranch;
+    int eCriticalStage;
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hDialogueItemTarget;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCurrentCombatTarget;
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hMyKiller;
+    float fCheckMyDeadBodyTimer;
+    float fVoiceTimer;
+    float fVoiceLengthTotal;
+    float fUnderWaterTimer;
+    int iThiefCrimeStamp;
+    int iActionValue;
+    float fTimeronAction;
+    float fCalculateVendorFactionTimer;
+    unsigned int iIntimidateBribeDayStamp;
+    float fEquippedWeight;
+    Unknown_SmallArray AddedSpellsA;
+    ActorMagicCaster* pMagicCastersA[4];
+    MagicItem* pSelectedSpell[4];
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BSTSmartPointer<BipedAnim> spBiped;
+    unsigned int AddingToOrRemovingFromScene;
+    unsigned int uiPerkArrayLockWriter;
+    unsigned int uiPerkArrayLockCount;
+    unsigned int uiFlags;
+    unsigned int uiMoreFlags;
+    Unknown_Modifiers HealthModifiers;
+    Unknown_Modifiers ActionPointsModifiers;
+    Unknown_Modifiers StaminaModifiers;
+    Unknown_Modifiers RadsModifiers;
+    float fLastUpdate;
+    unsigned int iLastSeenTime;
+    float fArmorRating;
+    float fArmorBaseFactorSum;
+    unsigned int nVisFlags : 4;
+    bool bRaceSwitchPending : 1;
+    char cSoundCallBackSet;
+    bool bTrespassing;
+};
+
+// src: PC_PDB_2019 NiMatrix3
+struct NiMatrix3 {
+    float entry[3][4];
+};
+
+// src: PC_PDB_2019 NiTransform
+struct NiTransform {
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+// src: PC_PDB_2019 NiBound
+struct NiBound {
+    NiPoint3 m_kCenter;
+    float m_fRadius;
+};
+
+class NiNode;
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
+
+// src: PC_PDB_2019 NiObject
+// src: PC_PDB_2019 NiObjectNET
+class NiObjectNET : public NiObject {
+public:
+    const char* m_kName;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+};
+
+// src: PC_PDB_2019 NiAVObject
+class NiAVObject : public NiObjectNET {
+public:
+    bool GetAppCulled() const { return (m_uFlags & 1) != 0; }
+
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    NiCollisionObject* m_spCollisionObject;
+    uint64_t m_uFlags;
+};
+
+// src: PC_PDB_2019 NiNode
+class NiNode : public NiAVObject {
+};
+
+// src: PC_PDB_2019 BSFaceGenNiNode
+class BSFaceGenNiNode : public NiNode {
+};
+
+// Whether the actor's face is drawn: all three visibility flags set and the face node not culled.
+// src: PC_PDB_2019 0x140f11ff0 (CheckFaceVisible, anonymous namespace)
+bool CheckFaceVisible_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5(BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ahHandle)
+{
+    bool bVisible = false;
+    NiPointer<Actor> spactor;
+    BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(ahHandle, spactor);
+    if (spactor && (spactor->nVisFlags & 7) == 7) {
+        BSFaceGenNiNode* pFaceNode = spactor->GetFaceNodeSkinned();
+        bVisible = pFaceNode ? !pFaceNode->GetAppCulled() : false;
+    }
+    return bVisible;
+}
+}   // namespace ns_CheckFaceVisible
+
+// @f4 0x140f13180
+#pragma push_macro("VF1")
+#pragma push_macro("VF8")
+namespace ns_lambda_af77669a_operator_call {
+#define VF1(n) virtual void vf##n();
+#define VF8(a) VF1(a##0) VF1(a##1) VF1(a##2) VF1(a##3) VF1(a##4) VF1(a##5) VF1(a##6) VF1(a##7)
+
+enum PROCESS_TYPE { PT_NONE = -1 };
+
+class TESObjectCELL;
+class TESFile;
+class ExtraDataList;
+class BGSEncounterZone;
+class Actor;
+class TESObjectREFR;
+class HandleManager;
+
+template <unsigned A, unsigned B>
+class BSUntypedPointerHandle {
+public:
+    unsigned iBits;
+};
+
+template <class T, class Base>
+class BSPointerHandle : public Base {
+public:
+    BSPointerHandle() { this->iBits = 0; }
+    BSPointerHandle(const BSPointerHandle &other) { this->iBits = other.iBits; }
+};
+
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+
+class TESForm {
+public:
+    virtual ~TESForm();
+    void SetNeedToChangeProcess(bool abChange);
+    TESFile *GetFile(int aiIndex) const;
+    char pad08[8];
+    unsigned iFormFlags;
+    unsigned iFormID;
+    unsigned short usInGameFormFlags;
+    unsigned char ucFormType;
+    char pad1b[5];
+    bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
+    bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
+    bool IsIgnored() const { return (iFormFlags >> 21) & 1; }
+};
+
+class BGSEncounterZone {
+public:
+    char pad[0x32];
+    unsigned char cFlags;
+};
+
+class TESObjectCELL {
+public:
+    void RemoveReference(TESObjectREFR *apRef);
+    char pad[0x44];
+    unsigned char cellState;
+};
+
+class ExtraDataList {
+public:
+    BSSimpleList<ObjectHandle> *GetDroppedItemList();
+    void SetItemDropper(ObjectHandle ahDropper);
+    void RemoveDroppedItemList();
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    VF8(a0) VF8(a1) VF8(a2) VF8(a3) VF8(a4) VF8(a5) VF8(a6) VF8(a7)
+    VF8(b0) VF8(b1) VF8(b2) VF8(b3) VF8(b4) VF8(b5) VF8(b6) VF8(b7)
+    VF8(c0) VF8(c1) VF8(c2) VF8(c3) VF8(c4) VF8(c5) VF8(c6)
+    VF1(d0) VF1(d1) VF1(d2) VF1(d3) VF1(d4) VF1(d5) VF1(d6)
+    virtual bool IsDead(bool abNotEssential) const;
+    VF1(e0) VF1(e1) VF1(e2) VF1(e3) VF1(e4) VF1(e5) VF1(e6) VF1(e7) VF1(e8) VF1(e9) VF1(e10)
+    virtual void Resurrect(bool abResetInventory, bool abAttach3D);
+    bool GetRefRespawns() const;
+    BGSEncounterZone *GetEncounterZone() const;
+    bool GetEditorDead() const;
+    bool GetQuestObject() const;
+    void MarkAsDeleted();
+    ObjectHandle GetHandle();
+    char pad30[0xb8 - 0x30];
+    TESObjectCELL *pParentCell;
+    char padc0[0x100 - 0xc0];
+    ExtraDataList *spExtraList;
+    unsigned short usRefScale;
+    unsigned char eModelState;
+};
+
+class AIProcess {
+public:
+    struct Package {
+        char pad[0x24];
+        unsigned char ucType;
+    };
+    bool IsAFollower() const;
+    void SetFollower(bool abFlag);
+    char pad00[0x20];
+    Package *pPackage;
+};
+
+template <class T, class Owner>
+class NiTFlags {
+public:
+    T uiFlags;
+    void SetBit(T aBit, bool abSet) {
+        if (abSet)
+            uiFlags |= aBit;
+        else
+            uiFlags &= ~aBit;
+    }
+};
+
+class Actor : public TESObjectREFR {
+public:
+    bool GetEssential(bool abIncludeProtected) const;
+    bool ShouldReset(unsigned auiCurrentTime, bool abAllowHigh) const;
+    PROCESS_TYPE GetCurrentProcessType() const;
+    ActorHandle GetActorHandle();
+    void DeleteCurrentProcess();
+    bool ChangeProcessLevel(bool &abDeleteMeOut, bool abImmediate, bool abNeedToAdd);
+    bool MovetoLow(bool abTempChangeListadd);
+    char pad110[0x2d0 - 0x110];
+    NiTFlags<unsigned int, Actor> m_uFlags;
+    char pad2d4[0x300 - 0x2d4];
+    AIProcess *pCurrentProcess;
+};
+
+template <class T>
+class NiPointer {
+public:
+    T *pObject;
+    NiPointer() : pObject(0) {}
+    ~NiPointer() {
+        if (pObject)
+            pObject->DecRefCount();
+    }
+    NiPointer &operator=(T *apObject) {
+        T *pOld = pObject;
+        if (pOld != apObject) {
+            if (apObject)
+                apObject->IncRefCount();
+            pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    operator T *() const { return pObject; }
+    T *operator->() const { return pObject; }
+};
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
+                                NiPointer<T> &spSmartPointerOut);
+};
+
+struct HandleEntry {
+    unsigned int iHandleEntryBits;
+    BSHandleRefObject *pPointer;
+};
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
+    const unsigned int iBits = aHandle.iBits;
+    if (iBits) {
+        const unsigned int iIndex = iBits & 0x1fffff;
+        HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        spSmartPointerOut = static_cast<T *>(rEntry.pPointer);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != (iBits & 0x3e00000) ||
+            (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex)
+            spSmartPointerOut = 0;
+    } else {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.pObject != 0;
+}
+
+class ProcessLists {
+public:
+    void AddReference(ActorHandle ahActor, PROCESS_TYPE aWhichList);
+    void RemoveReference(ActorHandle ahActor, PROCESS_TYPE aWhichList);
+};
+
+struct BSTObjectArenaScrapAlloc {};
+
+template <class T, class Alloc, unsigned N>
+class BSTObjectArena {
+public:
+    unsigned Add(T &&amValue);
+};
+
+class TES {
+public:
+    bool IsCellLoaded(TESObjectCELL *apCell, bool abIgnorebuffered);
+};
+
+class Calendar {
+public:
+    unsigned GetHoursPassed() const;
+};
+
+// BSSimpleList<ObjectHandle>::IsEmpty and RemoveHead (the shared header has no members)
+extern bool BSSimpleList_IsEmpty(const BSSimpleList<ObjectHandle> *self);
+extern void BSSimpleList_RemoveHead(BSSimpleList<ObjectHandle> *self, void *apDeallocateFn, void *apArg);
+// TESObjectREFR::GetPersistFlagValue and Actor::GetProcessLevel
+extern bool TESObjectREFR_GetRefPersists(const TESObjectREFR *self);
+extern int Actor_GetProcessLevel(const Actor *self);
+extern TES *tes_2;
+extern Calendar *BSTSingletonSDMBase_pinstanceS_34;
+
+// captures of the lambda, in order
+struct CleanupClosure {
+    ProcessLists *pProcessLists;
+    BSTObjectArena<ObjectHandle, BSTObjectArenaScrapAlloc, 32> *pDeleteList;
+};
+
+namespace BSContainer {
+    enum ForEachResult { kStop = 0, kContinue = 1 };
+}
+
+// src: PC_PDB_2019 0x140f13180
+BSContainer::ForEachResult lambda_af77669a_operator_call(const CleanupClosure *self, const ObjectHandle &ahItem, bool &abRemove) {
+    NiPointer<TESObjectREFR> spitem;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(ahItem, spitem);
+    Actor *pActor = 0;
+    if (spitem)
+        pActor = spitem->ucFormType == 0x41 ? static_cast<Actor *>(spitem.pObject) : 0;
+    if (!pActor) {
+        abRemove = true;
+    } else if (!pActor->IsIgnored() && pActor->eModelState != 4 &&
+               !(pActor->pParentCell && pActor->pParentCell->cellState == 2)) {
+        if (pActor->IsDead(false) && !pActor->GetEssential(true) && pActor->GetRefRespawns() &&
+            !tes_2->IsCellLoaded(pActor->pParentCell, false) &&
+            pActor->ShouldReset(BSTSingletonSDMBase_pinstanceS_34->GetHoursPassed(), false)) {
+            BGSEncounterZone *pZone = pActor->GetEncounterZone();
+            if (!(pZone && (pZone->cFlags & 1))) {
+                if (!pActor->GetEditorDead())
+                    pActor->Resurrect(true, false);
+                BSSimpleList<ObjectHandle> *pList = pActor->spExtraList->GetDroppedItemList();
+                while (pList) {
+                    if (BSSimpleList_IsEmpty(pList)) {
+                        pActor->spExtraList->RemoveDroppedItemList();
+                        break;
+                    }
+                    NiPointer<TESObjectREFR> spdropref;
+                    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(pList->m_item, spdropref);
+                    if (spdropref) {
+                        spdropref->spExtraList->SetItemDropper(ObjectHandle());
+                        if (!spdropref->GetQuestObject())
+                            spdropref->MarkAsDeleted();
+                    }
+                    BSSimpleList_RemoveHead(pList, 0, 0);
+                }
+                abRemove = true;
+                pActor->m_uFlags.SetBit(0x200, false);
+            }
+        } else if (pActor->IsDisabled()) {
+            if (pActor->pCurrentProcess)
+                self->pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
+            pActor->DeleteCurrentProcess();
+            abRemove = true;
+            pActor->m_uFlags.SetBit(0x200, false);
+        } else if (pActor->iFormFlags & 0x20000) {
+            pActor->SetNeedToChangeProcess(false);
+            abRemove = true;
+            pActor->m_uFlags.SetBit(0x200, false);
+            if (pActor->IsDeleted() && !pActor->GetFile(-1) && !TESObjectREFR_GetRefPersists(pActor)) {
+                if (pActor->pCurrentProcess)
+                    self->pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
+                self->pDeleteList->Add(pActor->GetHandle());
+            } else if (pActor->IsDeleted() || pActor->IsDisabled()) {
+                if (pActor->pCurrentProcess) {
+                    pActor->MovetoLow(false);
+                    self->pProcessLists->RemoveReference(pActor->GetActorHandle(), pActor->GetCurrentProcessType());
+                    pActor->DeleteCurrentProcess();
+                }
+            } else if (pActor->pCurrentProcess && pActor->pCurrentProcess->IsAFollower()) {
+                if (!(pActor->pCurrentProcess->pPackage &&
+                      static_cast<unsigned char>(pActor->pCurrentProcess->pPackage->ucType - 1) <= 1)) {
+                    pActor->pCurrentProcess->SetFollower(false);
+                    self->pProcessLists->AddReference(pActor->GetActorHandle(),
+                                                      static_cast<PROCESS_TYPE>(Actor_GetProcessLevel(pActor)));
+                }
+            } else {
+                bool bDeleteMeOut;
+                pActor->ChangeProcessLevel(bDeleteMeOut, false, true);
+                if (bDeleteMeOut) {
+                    if (pActor->pParentCell)
+                        pActor->pParentCell->RemoveReference(pActor);
+                    self->pDeleteList->Add(pActor->GetHandle());
+                } else if (pActor->iFormFlags & 0x20000) {
+                    pActor->SetNeedToChangeProcess(false);
+                }
+            }
+        }
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace ns_lambda_af77669a_operator_call
+#pragma pop_macro("VF1")
+#pragma pop_macro("VF8")
+
+// @f4 0x140f14380
+namespace ns_lambda_f4f4805a_operator_call {
+// addr: 0x14070dfe0
+// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+
+struct BSHandleRefObject {
+    virtual void V00();
+    virtual void DeleteThis();
+    long m_uiRefCount;
+};
+
+struct TESObjectREFR {
+    char pad00[0x20];
+    BSHandleRefObject handleRef;
+};
+
+template <class T>
+struct NiPointer {
+    T* m_pObject;
+
+    ~NiPointer() throw() {
+        if (m_pObject) {
+            BSHandleRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
+                ref->DeleteThis();
+            }
+        }
+    }
+};
+
+struct Closure {
+    void* pOwner;
+};
+
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
+int lambda_8375d86d_operator_call(void* apOwner, TESObjectREFR* apRef);
+
+int lambda_f4f4805a_operator_call(Closure* apThis, int, const uint32_t& ahRef) {
+    TESObjectREFR* raw = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, raw);
+    NiPointer<TESObjectREFR> spref;
+    spref.m_pObject = raw;
+    if (spref.m_pObject) {
+        return lambda_8375d86d_operator_call(apThis->pOwner, spref.m_pObject);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_f4f4805a_operator_call
+
+// @f4 0x140f14410
+namespace ns_lambda_d8eb4181_operator_call {
+// addr: 0x14070dfe0
+// src: reasoned; PC_PDB_2019 0x14070dfe0 (lambda operator() in BGSProcedureUseMagic, params __formal, ahRef, local spref)
+
+struct BSHandleRefObject {
+    virtual void V00();
+    virtual void DeleteThis();
+    long m_uiRefCount;
+};
+
+struct TESObjectREFR {
+    char pad00[0x20];
+    BSHandleRefObject handleRef;
+};
+
+template <class T>
+struct NiPointer {
+    T* m_pObject;
+
+    ~NiPointer() throw() {
+        if (m_pObject) {
+            BSHandleRefObject* ref = &m_pObject->handleRef;
+            if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0) {
+                ref->DeleteThis();
+            }
+        }
+    }
+};
+
+struct Closure {
+    void* pOwner;
+};
+
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t& ahRef, TESObjectREFR*& aspOut);
+int lambda_918b3694_operator_call(void* apOwner, TESObjectREFR* apRef);
+
+int lambda_d8eb4181_operator_call(Closure* apThis, int, const uint32_t& ahRef) {
+    TESObjectREFR* raw = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, raw);
+    NiPointer<TESObjectREFR> spref;
+    spref.m_pObject = raw;
+    if (spref.m_pObject) {
+        return lambda_918b3694_operator_call(apThis->pOwner, spref.m_pObject);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_d8eb4181_operator_call
+
+// @f4 0x140f14d50
+namespace ns_BSTArray_ConditionalRemove_lambda_060480bd_bool {
+struct BSIntrusiveRefCounted {
+    unsigned int uiRefCount;
+};
+
+class SyncQueueObj : public BSIntrusiveRefCounted {
+public:
+    enum SYNC_STATUS { SYNC_OK, SYNC_WAIT, SYNC_FAIL };
+    virtual ~SyncQueueObj();
+    virtual SYNC_STATUS QueuedSync() = 0;
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+
+template<class T, class Policy>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+
+    ~BSTSmartPointer() {
+        T* object = pPtr;
+        if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->uiRefCount)) == 0)
+            delete object;
+    }
+};
+
+template<class T>
+class BSTArrayConstIterator {
+public:
+    explicit BSTArrayConstIterator(const T* current) : pCurrent(current) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& other) : pCurrent(other.pCurrent) {}
+    ~BSTArrayConstIterator() {}
+
+    bool operator!=(const BSTArrayConstIterator& other) const {
+        return pCurrent != other.pCurrent;
+    }
+
+protected:
+    const T* pCurrent;
+};
+
+template<class T>
+class BSTArrayIterator : public BSTArrayConstIterator<T> {
+    typedef BSTArrayConstIterator<T> Base;
+public:
+    explicit BSTArrayIterator(T* current) : Base(current) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : Base(other) {}
+
+    const BSTArrayIterator& operator=(const BSTArrayIterator& other) {
+        this->pCurrent = other.pCurrent;
+        return *this;
+    }
+
+    T& operator*() const { return *const_cast<T*>(this->pCurrent); }
+    BSTArrayIterator& operator++() {
+        ++this->pCurrent;
+        return *this;
+    }
+};
+
+typedef BSTSmartPointer<SyncQueueObj, BSTSmartPointerIntrusiveRefCount> SyncPointer;
+
+namespace BSContainer {
+    enum ForEachResult { Stop, Continue, SkipChildren };
+}
+
+class ProcessSyncPositionQueuePredicate {
+public:
+    BSContainer::ForEachResult operator()(SyncPointer& arObj, bool& abRemove) const {
+        abRemove = !arObj.pPtr || arObj.pPtr->QueuedSync() != SyncQueueObj::SYNC_WAIT;
+        return BSContainer::Continue;
+    }
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<T> Iterator;
+    T* items() { return static_cast<T*>(this->data); }
+    Iterator begin() {
+        return Iterator(size == 0 ? 0 : items());
+    }
+    Iterator end() {
+        return Iterator(size == 0 ? 0 : items() + size);
+    }
+    void Remove(unsigned index, unsigned count);
+
+    Iterator RemoveAt(Iterator where) {
+        unsigned index = static_cast<unsigned>(&*where - items());
+        Remove(index, 1);
+        if (size == 0)
+            return Iterator(0);
+        return Iterator(items() + index);
+    }
+
+    Iterator RemoveFast(Iterator where) {
+        unsigned index = static_cast<unsigned>(&*where - items());
+        unsigned remaining = size - index - 1;
+        unsigned moveCount = remaining < 1 ? remaining : 1;
+        items()[index].~T();
+        MoveItems(items(), index, size - moveCount, moveCount, sizeof(T));
+        --size;
+        if (size == 0)
+            return Iterator(0);
+        return Iterator(items() + index);
+    }
+
+public:
+    template<class Predicate>
+    void ConditionalRemove(const Predicate& aFunctor, bool abRemoveFast);
+};
+
+// src: PC_PDB_2019 0x140f14d50
+template<> template<>
+void BSTArray<SyncPointer, BSTArrayHeapAllocator>::ConditionalRemove<ProcessSyncPositionQueuePredicate>(
+    const ProcessSyncPositionQueuePredicate& aFunctor, bool abRemoveFast) {
+    Iterator curr = begin();
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (result == BSContainer::Continue && curr != end()) {
+        bool remove = false;
+        result = aFunctor(*curr, remove);
+        if (remove) {
+            if (abRemoveFast)
+                curr = RemoveFast(curr);
+            else
+                curr = RemoveAt(curr);
+        } else {
+            ++curr;
+        }
+    }
+}
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_060480bd_bool
+
+// @f4 0x140f15030
+namespace ns_BSTArray_ConditionalRemove_lambda_298eee52_bool {
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObjectGroup;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiStream;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+struct bhkBlendCollisionObject;
+struct bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+struct bhkNiCollisionObject;
+struct bhkRigidBody;
+
+class NiAVObject;
+class TESObjectCELL;
+class NiUpdateData;
+class PerformOpFunc;
+class NiAlphaProperty;
+enum TEMP_EFFECT_TYPE { TEMP_EFFECT_PARTICLE = 4 };
+
+// src: PC_PDB_2019 0x140f15030
+class BSTempEffect : public NiObject {
+public:
+    virtual void Initialize();
+    virtual void Attach();
+    virtual void Detach();
+    virtual bool Update(float);
+    virtual NiAVObject* Get3D() const;
+    virtual bool GetManagerHandlesSaveLoad() const;
+    virtual bool GetClearWhenCellIsUnloaded() const;
+    virtual TEMP_EFFECT_TYPE GetType() const;
+
+    float fLifetime;
+    TESObjectCELL* pCell;
+    float fAge;
+    bool bInitialized;
+    unsigned uiEffectID;
+};
+
+class NiAVObject : public NiObject {
+public:
+    virtual void UpdateControllers(NiUpdateData&);
+    virtual void PerformOp(PerformOpFunc&);
+    virtual void AttachProperty(NiAlphaProperty*);
+    virtual void SetDefaultMaterialNeedsUpdateFlag(bool);
+    virtual void unresolved_vfunc_44();
+    virtual void SetAppCulled(bool);
+};
+
+template<class T>
+class NiPointer {
+public:
+    T* m_pObject;
+    NiPointer(T* object) : m_pObject(object) {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer() {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+};
+
+class NiPoint4 { public: float x, y, z, w; };
+class NiMatrix3 { public: NiPoint4 m_pEntry[3]; };
+class BGSParticleObjectCloneTask;
+class BSTempEffectParticle : public BSTempEffect {
+public:
+    NiPointer<NiAVObject> spParticleObject;
+    NiPointer<BGSParticleObjectCloneTask> spCloneTask;
+    void* ModelHandle;
+    NiPointer<NiNode> spParentNode;
+    NiMatrix3 Rotation;
+    NiPoint3 Position;
+    float fScale;
+    unsigned uiFlags;
+    NiPointer<NiAVObject> spFollowObject;
+};
+
+extern "C" void DeferredDeleter_Add_NiPointer_BSTempEffect(const NiPointer<BSTempEffect>& effect);
+
+namespace BSContainer { enum ForEachResult { Stop, Continue, SkipChildren }; }
+
+class ParticlePredicate {
+public:
+    NiAVObject* const& followObject;
+    BSContainer::ForEachResult operator()(const NiPointer<BSTempEffect>& entry, bool& remove) const {
+        BSTempEffectParticle* particle = entry.m_pObject->GetType() == TEMP_EFFECT_PARTICLE
+            ? static_cast<BSTempEffectParticle*>(entry.m_pObject) : 0;
+        if (particle && particle->spFollowObject.m_pObject == followObject) {
+            if (particle->spParticleObject.m_pObject)
+                particle->spParticleObject.m_pObject->SetAppCulled(true);
+            particle->pCell = 0;
+            DeferredDeleter_Add_NiPointer_BSTempEffect(particle);
+            remove = true;
+        }
+        return BSContainer::Continue;
+    }
+
+};
+
+template<class T> class BSTArrayConstIterator {
+public:
+    const T* pCurrent;
+    // src: PDB 1.10.155, destructor at 0x140185e50
+    ~BSTArrayConstIterator() {}
+    explicit BSTArrayConstIterator(const T* p) : pCurrent(p) {}
+    BSTArrayConstIterator(const BSTArrayConstIterator& other) : pCurrent(other.pCurrent) {}
+    bool operator!=(const BSTArrayConstIterator& other) const { return pCurrent != other.pCurrent; }
+};
+
+template<class T> class BSTArrayIterator : public BSTArrayConstIterator<T> {
+public:
+    // src: PDB 1.10.155, destructor at 0x140185e80
+    ~BSTArrayIterator() {}
+    explicit BSTArrayIterator(T* p) : BSTArrayConstIterator<T>(p) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : BSTArrayConstIterator<T>(other) {}
+    const BSTArrayIterator& operator=(const BSTArrayIterator& other) {
+        pCurrent = other.pCurrent;
+        return *this;
+    }
+    T& operator*() const { return *const_cast<T*>(pCurrent); }
+    BSTArrayIterator& operator++() { ++pCurrent; return *this; }
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    typedef BSTArrayIterator<T> iterator;
+    T* buffer() { return static_cast<T*>(data); }
+    iterator at(unsigned index) {
+        if (size == 0)
+            return iterator(0);
+        return iterator(buffer() + index);
+    }
+    iterator begin() { return iterator(size == 0 ? 0 : buffer()); }
+    iterator end() { return iterator(size == 0 ? 0 : buffer() + size); }
+    void Remove(unsigned index, unsigned count);
+    iterator RemoveAt(iterator pos) {
+        unsigned index = static_cast<unsigned>(pos.pCurrent - buffer());
+        Remove(index, 1);
+        return at(index);
+    }
+    iterator RemoveFast(iterator pos) {
+        unsigned index = static_cast<unsigned>(pos.pCurrent - buffer());
+        unsigned tail = size - index - 1;
+        unsigned count = tail < 1 ? tail : 1;
+        buffer()[index].~T();
+        MoveItems(data, index, size - count, count, sizeof(T));
+        --size;
+        return at(index);
+    }
+    template<class Predicate> void ConditionalRemove(const Predicate&, bool);
+};
+
+// src: PC_PDB_2019 0x140f15030
+template<> template<>
+void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConditionalRemove(
+    const ParticlePredicate& aFunctor, bool abRemoveFast) {
+    iterator curr = begin();
+    BSContainer::ForEachResult result = BSContainer::Continue;
+    while (result == BSContainer::Continue && curr != end()) {
+        bool remove = false;
+        result = aFunctor(*curr, remove);
+        if (remove) {
+            if (abRemoveFast)
+                curr = RemoveFast(curr);
+            else
+                curr = RemoveAt(curr);
+        } else {
+            ++curr;
+        }
+    }
+}
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_298eee52_bool
+
+// @f4 0x140f158e0
+namespace ns_BSTArray_ConditionalRemove_lambda_d8d3e44b_bool {
+namespace BSContainer
+{
+// src: PC_PDB_2019 (BSContainer::ForEachResult)
+enum ForEachResult
+{
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+// Iterator bookkeeping shared by the engine's containers (it has a destructor of its own).
+class BSTIteratorBase
+{
+public:
+    ~BSTIteratorBase() {}
+};
+
+template <class T>
+class BSTArrayIterator : public BSTIteratorBase
+{
+public:
+    explicit BSTArrayIterator(T* apEntry) : pEntry(apEntry) {}
+    // The iterator to an index (null in an empty array).
+    template <class Array>
+    BSTArrayIterator(Array& arArray, uint32_t auiIndex)
+    {
+        if (!arArray.size)
+            pEntry = 0;
+        else
+            pEntry = static_cast<T*>(arArray.data) + auiIndex;
+    }
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++()
+    {
+        ++pEntry;
+        return *this;
+    }
+    bool operator!=(const BSTArrayIterator& arOther) const { return pEntry != arOther.pEntry; }
+
+    T* pEntry;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    typedef BSTArrayIterator<T> iterator;
+
+    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data)); }
+    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(this->data) + size); }
+
+    void Remove(uint32_t auiIndex, uint32_t auiCount);
+
+    // Removes items by moving as many of the last ones into their place.
+    void RemoveFast(uint32_t auiIndex, uint32_t auiCount)
+    {
+        uint32_t uiMoveCount = auiCount;
+        const uint32_t uiAvailable = size - auiIndex - auiCount;
+        if (uiAvailable < uiMoveCount)
+            uiMoveCount = uiAvailable;
+        for (uint32_t i = 0; i < auiCount; ++i)
+            static_cast<T*>(this->data)[auiIndex + i].~T();
+        MoveItems(this->data, auiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
+        size -= auiCount;
+    }
+
+    // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
+    iterator RemoveAt(iterator aIter)
+    {
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        Remove(uiIndex, 1);
+        return iterator(*this, uiIndex);
+    }
+
+    // Removes the item at the iterator by moving the last item into its place.
+    iterator RemoveFast(iterator aIter)
+    {
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        RemoveFast(uiIndex, 1);
+        return iterator(*this, uiIndex);
+    }
+
+    // Removes every item the functor marks, until it says stop.
+    template <class F>
+    void ConditionalRemove(F& aFunctor, bool abRemoveFast)
+    {
+        iterator curr = begin();
+        BSContainer::ForEachResult eResult = BSContainer::kContinue;
+        while (curr != end() && eResult == BSContainer::kContinue)
+        {
+            bool bshouldDelete = false;
+            eResult = aFunctor(*curr, bshouldDelete);
+            if (bshouldDelete)
+            {
+                if (abRemoveFast)
+                    curr = RemoveFast(curr);
+                else
+                    curr = RemoveAt(curr);
+            }
+            else
+            {
+                ++curr;
+            }
+        }
+    }
+
+};
+
+// src: PC_PDB_2019 (NiPointer<T>)
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class NiRTTI;
+class NiStream;
+class NiCloningProcess;
+class TESObjectCELL;
+
+// The scene-graph object base. Slots the shared map names carry their names; the rest are unresolved placeholders that
+// only keep the vftable order (40 slots, counted from the game's NiObject vftable 0x142e142c8).
+// A temporary effect placed in a cell. Its new slots in the order of the game's vftable 0x142cfcf68 (Update, SaveGame and
+// LoadGame are named there; the others are the community names for that order). Only the members used here.
+class BSTempEffect : public NiObject
+{
+public:
+    virtual void Initialize();   // slot 40
+    virtual void Attach();   // slot 41
+    virtual void Detach();   // slot 42
+    virtual bool Update(float afTime);   // slot 43
+    virtual void* Get3D() const;   // slot 44
+    virtual bool GetManagerHandlesSaveLoad() const;   // slot 45
+    virtual bool GetClearWhenCellIsUnloaded() const;   // slot 46
+
+    float fLifetime;   // 0x10
+    TESObjectCELL* pCell;   // 0x18
+};
+
+// Queues an effect for the temp-effect cleanup (it tests the pointer itself).
+void DeferredDeleter_Add_NiPointer_BSTempEffect(const NiPointer<BSTempEffect>& arspEffect);
+
+// Picks the effects of one cell: it unhooks them from the cell and says whether they go with it.
+// src: PC_PDB_2019 (RemoveMatchingCellFunctor, in an anonymous namespace of the source file; member name inferred)
+struct RemoveMatchingCellFunctor
+{
+    bool operator()(BSTempEffect* apEffect) const
+    {
+        if (apEffect->pCell != pCell)
+            return false;
+        apEffect->pCell = 0;
+        return apEffect->GetClearWhenCellIsUnloaded();
+    }
+
+    TESObjectCELL* pCell;
+};
+
+// The functor ClearEffectsIf<RemoveMatchingCellFunctor> (0x140f14c90) passes: it drops the effects the cell functor picks
+// (and empty slots), queueing the dropped effects for cleanup.
+// src: PC_PDB_2019 (<lambda_d8d3e44b2bc95c132638f1d5ee33569c>; capture name inferred)
+struct lambda_d8d3e44b2bc95c132638f1d5ee33569c
+{
+    BSContainer::ForEachResult operator()(const NiPointer<BSTempEffect>& arspEffect, bool& abShouldDelete) const
+    {
+        abShouldDelete = !arspEffect || rFunctor(arspEffect);
+        if (abShouldDelete && arspEffect)
+            DeferredDeleter_Add_NiPointer_BSTempEffect(arspEffect);
+        return BSContainer::kContinue;
+    }
+
+    RemoveMatchingCellFunctor& rFunctor;
+};
+
+// src: PC_PDB_2019 0x140f158e0
+template void BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::ConditionalRemove<const lambda_d8d3e44b2bc95c132638f1d5ee33569c>(
+    const lambda_d8d3e44b2bc95c132638f1d5ee33569c& aFunctor, bool abRemoveFast);
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_d8d3e44b_bool
+
+// @f4 0x140f16820
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d8eb4181 {
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << IndexBits) - 1,
+        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
+        IN_USE_BIT = 1u << (IndexBits + AgeBits)
+    };
+
+    uint32_t uiHandle;  // name is a guess
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public H {};
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    long m_uiRefCount;
+};
+
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+private:
+    T* m_pObject;
+};
+
+class TESFile;
+struct TESFileContainer
+{
+    TESFile** files;
+};
+
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+};
+
+class TESForm : public BaseFormComponent
+{
+public:
+
+    TESFileContainer SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+class HandleManager;
+// Struct name is a guess: one slot of the handle table.
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type.
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+            {
+                ahHandle.uiHandle = 0;
+                aspObject = 0;
+            }
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+namespace BSContainer
+{
+    enum ForEachResult { kStop, kContinue };
+}
+
+class lambda_918b3694d51d9d2e85cc022d2bb6f81d;
+BSContainer::ForEachResult lambda_918b3694_operator_call(const lambda_918b3694d51d9d2e85cc022d2bb6f81d&, TESObjectREFR*);
+
+struct lambda_d8eb41814ac09ecf1d970651c001d6bd
+{
+    const lambda_918b3694d51d9d2e85cc022d2bb6f81d& visitor;
+    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<TESObjectREFR> handle) const
+    {
+        NiPointer<TESObjectREFR> ref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
+        return ref ? lambda_918b3694_operator_call(visitor, ref) : BSContainer::kContinue;
+    }
+};
+
+template <class K, class V> struct BSTScatterTableDefaultKVStorage
+{
+    K key;
+    V value;
+};
+template <class K, class V, template <class, class> class S>
+struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
+template <class K> struct BSTScatterTableDefaultHashPolicy {};
+template <class E> struct BSTScatterTableHeapAllocator {};
+template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
+struct BSTScatterTableTraits
+{
+    typedef BSTScatterTableEntry<K,V,S> entry_type;
+    typedef Hash hash_policy_type;
+    typedef Alloc allocator_type;
+};
+template <class Traits>
+class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
+{
+public:
+    unsigned uiSize;
+    unsigned uiFree;
+    unsigned uiLastFree;
+    typename Traits::entry_type* pTerminator;
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
+{
+public:
+    typedef typename Traits::entry_type Entry;
+    Entry* pTable;
+
+    // Iterator and member names are guesses.
+    struct Iterator
+    {
+        const Entry* current;
+        const Entry* limit;
+
+        bool IsFree() const
+        {
+            return current < limit ? current->pNext == 0 : false;
+        }
+
+        void operator++()
+        {
+            do { ++current; } while (IsFree());
+        }
+
+        Iterator(const BSTScatterTableBase& table) : current(0), limit(0)
+        {
+            if (table.pTable)
+            {
+                limit = table.pTable + table.uiSize;
+                current = table.pTable;
+                while (IsFree())
+                    ++current;
+            }
+        }
+    };
+
+    // src: PC_PDB_2019 0x140f16820
+    template <class F> void ForEachImpl(const F& aFunctor) const
+    {
+        Iterator it(*this);
+        const Entry* end = pTable ? pTable + this->uiSize : 0;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (; it.current != end && result == BSContainer::kContinue; ++it)
+            result = aFunctor(it.current->key, it.current->value);
+    }
+
+};
+
+typedef BSPointerHandle<TESObjectREFR> RefHandle;
+typedef BSTScatterTableEntry<unsigned, RefHandle, BSTScatterTableDefaultKVStorage> RefEntry;
+typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStorage,
+    BSTScatterTableDefaultHashPolicy<unsigned>, BSTScatterTableHeapAllocator<RefEntry>, 8> RefTraits;
+
+template void BSTScatterTableBase<RefTraits>::ForEachImpl(const lambda_d8eb41814ac09ecf1d970651c001d6bd&) const;
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_d8eb4181
+
+// @f4 0x140f16910
+namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f4f4805a {
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << IndexBits) - 1,
+        AGE_MASK = ((1u << AgeBits) - 1) << IndexBits,
+        IN_USE_BIT = 1u << (IndexBits + AgeBits)
+    };
+
+    BSUntypedPointerHandle() : uiHandle(0) {}
+    uint32_t uiHandle;  // name is a guess
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public H {};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+private:
+    T* m_pObject;
+};
+
+class HandleManager;
+// Struct name is a guess: one slot of the handle table.
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type.
+    static bool GetSmartPointer(BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+            {
+                ahHandle.uiHandle = 0;
+                aspObject = 0;
+            }
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+namespace BSContainer
+{
+    enum ForEachResult { kStop, kContinue };
+}
+
+// Name is a guess: the inner lambda's closure type; lambda_8375d86d_operator_call is its operator().
+class ReferenceVisitor;
+BSContainer::ForEachResult lambda_8375d86d_operator_call(const ReferenceVisitor&, TESObjectREFR*);
+
+// Name is ours: the original is the anonymous <lambda_f4f4805a6802a7e5709227ea97dc6c2a>.
+struct VisitReferenceHandle
+{
+    const ReferenceVisitor& visitor;
+    BSContainer::ForEachResult operator()(unsigned int, BSPointerHandle<TESObjectREFR> handle) const
+    {
+        NiPointer<TESObjectREFR> ref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, ref);
+        return ref ? lambda_8375d86d_operator_call(visitor, ref) : BSContainer::kContinue;
+    }
+};
+
+template <class K, class V> struct BSTScatterTableDefaultKVStorage
+{
+    K key;
+    V value;
+};
+template <class K, class V, template <class, class> class S>
+struct BSTScatterTableEntry : S<K,V> { BSTScatterTableEntry* pNext; };
+template <class K> struct BSTScatterTableDefaultHashPolicy {};
+template <class E> struct BSTScatterTableHeapAllocator {};
+template <class K, class V, template <class, class> class S, class Hash, class Alloc, unsigned N>
+struct BSTScatterTableTraits
+{
+    typedef BSTScatterTableEntry<K,V,S> entry_type;
+    typedef Hash hash_policy_type;
+    typedef Alloc allocator_type;
+};
+template <class Traits>
+class BSTScatterTableKernel : public Traits, public Traits::hash_policy_type
+{
+public:
+    unsigned uiSize;
+    unsigned uiFree;
+    unsigned uiLastFree;
+    typename Traits::entry_type* pTerminator;
+};
+
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits::allocator_type
+{
+public:
+    typedef typename Traits::entry_type Entry;
+    Entry* pTable;
+
+    struct Iterator
+    {
+        const Entry* current;
+        const Entry* limit;
+
+        bool IsFree() const
+        {
+            return current < limit ? current->pNext == 0 : false;
+        }
+
+        void operator++()
+        {
+            do { ++current; } while (IsFree());
+        }
+
+        Iterator(const BSTScatterTableBase& table) : current(0), limit(0)
+        {
+            if (table.pTable)
+            {
+                limit = table.pTable + table.uiSize;
+                current = table.pTable;
+                while (IsFree())
+                    ++current;
+            }
+        }
+    };
+
+    // src: PC_PDB_2019 0x140f16910
+    template <class F> void ForEachImpl(const F& aFunctor) const
+    {
+        Iterator it(*this);
+        const Entry* end = pTable ? pTable + this->uiSize : 0;
+        BSContainer::ForEachResult result = BSContainer::kContinue;
+        for (; it.current != end && result == BSContainer::kContinue; ++it)
+            result = aFunctor(it.current->key, it.current->value);
+    }
+
+};
+
+typedef BSPointerHandle<TESObjectREFR> RefHandle;
+typedef BSTScatterTableEntry<unsigned, RefHandle, BSTScatterTableDefaultKVStorage> RefEntry;
+typedef BSTScatterTableTraits<unsigned, RefHandle, BSTScatterTableDefaultKVStorage,
+    BSTScatterTableDefaultHashPolicy<unsigned>, BSTScatterTableHeapAllocator<RefEntry>, 8> RefTraits;
+
+template void BSTScatterTableBase<RefTraits>::ForEachImpl(const VisitReferenceHandle&) const;
+}   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f4f4805a
+
+// @f4 0x140f16af0
+namespace ns_ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor {
+// Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
+
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
+void BSTArray_ForEach_PopMatchingEffectsFunctor(void* member, void* arg);
+
+struct LockScope {
+    BSSpinLock* lock;
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
+    {
+        if (lock) {
+            uint32_t count = lock->lockCount;
+            uint32_t next = count - 1;
+            if (next == 0) {
+                lock->owningThread = next;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)count);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+};
+
+void ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor(char* self, void* arg)
+{
+    LockScope guard((BSSpinLock*)(self + 0x130));
+    BSTArray_ForEach_PopMatchingEffectsFunctor(self + 0x118, arg);
+}
+}   // namespace ns_ProcessLists_ForEachMagicTempEffect_PopMatchingEffectsFunctor
+
+// @f4 0x140f16b70
+namespace ns_ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor {
+// Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
+
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
+void BSTArray_ForEach_PushMatchingEffectsFunctor(void* member, void* arg);
+
+struct LockScope {
+    BSSpinLock* lock;
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
+    {
+        if (lock) {
+            uint32_t count = lock->lockCount;
+            uint32_t next = count - 1;
+            if (next == 0) {
+                lock->owningThread = next;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)count);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+};
+
+void ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor(char* self, void* arg)
+{
+    LockScope guard((BSSpinLock*)(self + 0x130));
+    BSTArray_ForEach_PushMatchingEffectsFunctor(self + 0x118, arg);
+}
+}   // namespace ns_ProcessLists_ForEachMagicTempEffect_PushMatchingEffectsFunctor
+
+// @f4 0x140f16bf0
+namespace ns_ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor {
+// Takes the owner's spin lock, forwards the argument to the member at 0x118, then releases the lock.
+
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t pauseCount);
+void BSTArray_ForEach_SuspendReferenceTempEffectFunctor(void* member, void* arg);
+
+struct LockScope {
+    BSSpinLock* lock;
+    explicit LockScope(BSSpinLock* a_lock) : lock(a_lock) { BSSpinLock_Lock(lock, 0); }
+    ~LockScope()
+    {
+        if (lock) {
+            uint32_t count = lock->lockCount;
+            uint32_t next = count - 1;
+            if (next == 0) {
+                lock->owningThread = next;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, (long)next, (long)count);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+};
+
+void ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor(char* self, void* arg)
+{
+    LockScope guard((BSSpinLock*)(self + 0x130));
+    BSTArray_ForEach_SuspendReferenceTempEffectFunctor(self + 0x118, arg);
+}
+}   // namespace ns_ProcessLists_ForEachMagicTempEffect_SuspendReferenceTempEffectFunctor
+
+// @f4 0x140f18090
+namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ProcessLists {
+class Actor;
+template<unsigned FreeListBits, unsigned AgeShift>
+class BSUntypedPointerHandle {
+    unsigned handle;
+public:
+    BSUntypedPointerHandle() : handle(0) {}
+    ~BSUntypedPointerHandle() { handle = 0; }
+};
+
+template<class T, class Handle>
+class BSPointerHandle {
+    Handle handle;
+};
+extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5(void* self, void* apElement);
+
+namespace BSTLocklessQueue {
+template<class T, int Capacity, int Mode>
+class PtrMultiProdCons {
+    T* QueueA[Capacity];
+    volatile unsigned uiQueueStart;
+    char startIsolation[124];
+    volatile unsigned uiQueueFetched;
+    char fetchedIsolation[124];
+    volatile unsigned uiQueueEnd;
+    char endIsolation[124];
+    volatile unsigned uiQueueAlloced;
+    char allocationIsolation[124];
+
+public:
+    PtrMultiProdCons() {
+        memset(QueueA, 0, sizeof(QueueA));
+        uiQueueStart = 0;
+        uiQueueEnd = 0;
+        uiQueueFetched = 0;
+        uiQueueAlloced = 0;
+    }
+};
+template<class Queue, class T, int Count, int Mode> class ObjQueueBase {
+    T ObjectA[Count];
+    Queue Queued, Free;
+    ObjQueueBase();
+};
+typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
+typedef PtrMultiProdCons<ActorHandle, 2048, 0> HandleQueue;
+
+// src: PC_PDB_2019 0x140f18090
+template <> ObjQueueBase<HandleQueue, ActorHandle, 1024, 0>::ObjQueueBase() {
+    for (unsigned i = 0; i < 1024; ++i)
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5(&Free, &ObjectA[i]);
+}
+}
+}   // namespace ns_BSTLocklessQueue_ObjQueueBase_ctor_ProcessLists
+
+// @f4 0x140f196a0
+namespace ns_UpdateAndRemoveFunctor_operator_call {
+// src: PC_PDB_2019 (class BSTempEffect: the virtuals this functor uses)
+class BSTempEffect
+{
+public:
+    virtual ~BSTempEffect();
+    virtual void unresolved_vfunc_01();   // slot 1
+    virtual void unresolved_vfunc_02();   // slot 2
+    virtual void unresolved_vfunc_03();   // slot 3
+    virtual void unresolved_vfunc_04();   // slot 4
+    virtual void unresolved_vfunc_05();   // slot 5
+    virtual void unresolved_vfunc_06();   // slot 6
+    virtual void unresolved_vfunc_07();   // slot 7
+    virtual void unresolved_vfunc_08();   // slot 8
+    virtual void unresolved_vfunc_09();   // slot 9
+    virtual void unresolved_vfunc_10();   // slot 10
+    virtual void unresolved_vfunc_11();   // slot 11
+    virtual void unresolved_vfunc_12();   // slot 12
+    virtual void unresolved_vfunc_13();   // slot 13
+    virtual void unresolved_vfunc_14();   // slot 14
+    virtual void unresolved_vfunc_15();   // slot 15
+    virtual void unresolved_vfunc_16();   // slot 16
+    virtual void unresolved_vfunc_17();   // slot 17
+    virtual void unresolved_vfunc_18();   // slot 18
+    virtual void unresolved_vfunc_19();   // slot 19
+    virtual void unresolved_vfunc_20();   // slot 20
+    virtual void unresolved_vfunc_21();   // slot 21
+    virtual void unresolved_vfunc_22();   // slot 22
+    virtual void unresolved_vfunc_23();   // slot 23
+    virtual void unresolved_vfunc_24();   // slot 24
+    virtual void unresolved_vfunc_25();   // slot 25
+    virtual void unresolved_vfunc_26();   // slot 26
+    virtual void unresolved_vfunc_27();   // slot 27
+    virtual void unresolved_vfunc_28();   // slot 28
+    virtual void unresolved_vfunc_29();   // slot 29
+    virtual void unresolved_vfunc_30();   // slot 30
+    virtual void unresolved_vfunc_31();   // slot 31
+    virtual void unresolved_vfunc_32();   // slot 32
+    virtual void unresolved_vfunc_33();   // slot 33
+    virtual void unresolved_vfunc_34();   // slot 34
+    virtual void unresolved_vfunc_35();   // slot 35
+    virtual void unresolved_vfunc_36();   // slot 36
+    virtual void unresolved_vfunc_37();   // slot 37
+    virtual void unresolved_vfunc_38();   // slot 38
+    virtual void unresolved_vfunc_39();   // slot 39
+    virtual void unresolved_vfunc_40();   // slot 40
+    virtual void unresolved_vfunc_41();   // slot 41
+    virtual void unresolved_vfunc_42();   // slot 42
+    virtual bool Update(float afTime);                              // slot 43
+    virtual void unresolved_vfunc_44();   // slot 44
+    virtual void unresolved_vfunc_45();   // slot 45
+    virtual void unresolved_vfunc_46();   // slot 46
+    virtual void unresolved_vfunc_47();   // slot 47
+    virtual void unresolved_vfunc_48();   // slot 48
+    virtual void unresolved_vfunc_49();   // slot 49
+    virtual void unresolved_vfunc_50();   // slot 50
+    virtual void unresolved_vfunc_51();   // slot 51
+    virtual void unresolved_vfunc_52();   // slot 52
+    virtual bool GetStackable() const;                              // slot 53
+    virtual bool GetStackableMatch(BSTempEffect* apEffect) const;   // slot 54
+    virtual void Push();                                            // slot 55
+    virtual void Pop();                                             // slot 56
+};
+
+// src: PC_PDB_2019 (class TaskQueueInterface)
+class TaskQueueInterface
+{
+public:
+    void QueueDetachTempEffect(BSTempEffect* apEffect);
+};
+
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        Stop = 0,
+        Continue = 1,
+    };
+}
+
+// src: PC_PDB_2019 (BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>: data, capacity, size)
+class TempEffectArray
+{
+public:
+    class iterator
+    {
+    public:
+        iterator(BSTempEffect* const* apCurrent) : pCurrent(apCurrent) {}
+        BSTempEffect* operator*() const { return *pCurrent; }
+        iterator& operator++() { ++pCurrent; return *this; }
+        bool operator!=(const iterator& arOther) const { return pCurrent != arOther.pCurrent; }
+
+        BSTempEffect* const* pCurrent;
+    };
+
+    iterator begin() const
+    {
+        BSTempEffect* const* pBegin = 0;
+        if (uiSize)
+            pBegin = pData;
+        return iterator(pBegin);
+    }
+    iterator end() const { return iterator(!uiSize ? 0 : pData + uiSize); }
+
+    // Calls the functor on every element until it asks to stop.
+    template <class F>
+    BSContainer::ForEachResult ForEach(F& arFunctor) const
+    {
+        for (iterator kIter = begin(), kEnd = end(); kIter != kEnd; ++kIter)
+        {
+            if (arFunctor(*kIter) == BSContainer::Stop)
+                return BSContainer::Stop;
+        }
+        return BSContainer::Continue;
+    }
+
+    BSTempEffect** pData;      // 0x00
+    unsigned int uiCapacity;   // 0x08
+    char cArray0C[0x04];
+    unsigned int uiSize;       // 0x10
+    char cArray14[0x04];
+};
+
+// src: PC_PDB_2019 (class ProcessLists: the magic temp effects and their lock)
+class ProcessLists
+{
+public:
+    // Calls the functor on every magic temp effect, under the effects' lock.
+    template <class F>
+    void ForEachMagicTempEffect(F& arFunctor) const
+    {
+        BSAutoLock<BSSpinLock> kLock(kMagicEffectsLock);
+        aMagicEffects.ForEach(arFunctor);
+    }
+
+    char cProcessLists00[0x118];
+    TempEffectArray aMagicEffects;           // 0x118
+    mutable BSSpinLock kMagicEffectsLock;    // 0x130
+};
+
+extern TaskQueueInterface* TaskQueueInterface_pInstance;   // the task queue interface
+extern ProcessLists* BSTSingletonSDMBase_pinstanceS_15;         // the process lists
+
+namespace
+{
+    // Pops the stacked effects that match an effect.
+    struct PopMatchingEffectsFunctor
+    {
+        BSContainer::ForEachResult operator()(BSTempEffect* apEffect)
+        {
+            if (apEffect && apEffect->GetStackable() && apEffect->GetStackableMatch(pEffect))
+                apEffect->Pop();
+            return BSContainer::Continue;
+        }
+
+        BSTempEffect* pEffect;
+    };
+
+    // Updates a temp effect; an effect that has finished is detached, and the stacked effects it matched are popped.
+    struct UpdateAndRemoveFunctor
+    {
+        bool operator()(BSTempEffect* apEffect) const;
+
+        float fTime;
+    };
+}
+
+// src: PC_PDB_2019 0x140f196a0
+bool UpdateAndRemoveFunctor::operator()(BSTempEffect* apEffect) const
+{
+    bool bRemove = true;
+    if (apEffect)
+    {
+        bRemove = !apEffect->Update(fTime);
+        if (bRemove)
+        {
+            TaskQueueInterface_pInstance->QueueDetachTempEffect(apEffect);
+
+            PopMatchingEffectsFunctor kPopMatching = { apEffect };
+            BSTSingletonSDMBase_pinstanceS_15->ForEachMagicTempEffect(kPopMatching);
+        }
+    }
+    return bRemove;
+}
+}   // namespace ns_UpdateAndRemoveFunctor_operator_call
+
+// @f4 0x140f1aa10
+namespace ns_BSTArray_DestructItems_ProcessLists_2 {
+class MemoryManager { public: static MemoryManager* GetSingleton(); };
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
+extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
+inline MemoryManager* MemoryManager::GetSingleton() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+}
+extern void BSTArrayBase_dtor(BSTArrayBase* self);
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    unsigned int capacity;
+    union {
+        void* heap;
+        unsigned char local[24];
+    };
+};
+extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* self);
+extern void BSTArray_DestructItems_BGSDeferredPathHelper(void* self, unsigned int aiStartIndex, unsigned int aiCount);
+
+struct MessageArray : BSTSmallArrayHeapAllocatorCore, BSTArrayBase {
+    ~MessageArray() {
+        if ((capacity & 0x80000000U) ? local : heap) {
+            BSTArray_DestructItems_BGSDeferredPathHelper(this, 0, size);
+            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+struct PathMessages {
+    long refCount;
+    MessageArray messages;
+    static void operator delete(void* ptr) {
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), ptr, false);
+    }
+};
+
+struct PackageLocation {
+    virtual ~PackageLocation();
+    long refCount;
+};
+
+template<class T>
+class BSTSmartPointer {
+    T* ptr;
+public:
+    static void Release(T* old) {
+        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            delete old;
+    }
+    ~BSTSmartPointer() { Release(ptr); }
+};
+
+namespace {
+struct PackageLocationsAwaitingPaths {
+    unsigned int actorHandle;
+    BSTSmartPointer<PackageLocation> location;
+    BSTSmartPointer<PathMessages> messages;
+};
+}
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
+};
+
+template<>
+// src: PC_PDB_2019 0x140f1aa10
+void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount) {
+    PackageLocationsAwaitingPaths* item = static_cast<PackageLocationsAwaitingPaths*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i) {
+        item->~PackageLocationsAwaitingPaths();
+        ++item;
+    }
+}
+}   // namespace ns_BSTArray_DestructItems_ProcessLists_2
+
+// @f4 0x142aad420
+namespace ns_init_bAnimateClothOnDead {
+// src: PC_PDB_2019 0x142aad420: bAnimateClothOnDead. One definition, two functions: its dynamic initializer 0x142aad420 and its atexit
+// destructor 0x142be4770.
+SettingT<INISettingCollection> bAnimateClothOnDead("bAnimateClothOnDead:Cloth", false);
+}   // namespace ns_init_bAnimateClothOnDead
+
+// @f4 0x142aad480
+namespace ns_init_bAnimateClothOnDown {
+// src: PC_PDB_2019 0x142aad480: bAnimateClothOnDown. One definition, two functions: its dynamic initializer 0x142aad480 and its atexit
+// destructor 0x142be47b0.
+SettingT<INISettingCollection> bAnimateClothOnDown("bAnimateClothOnDown:Cloth", true);
+}   // namespace ns_init_bAnimateClothOnDown
+
+// @f4 0x142aad4e0
+namespace ns_init_bAnimateClothOnSitSleep {
+// src: PC_PDB_2019 0x142aad4e0: bAnimateClothOnSitSleep. One definition, two functions: its dynamic initializer 0x142aad4e0 and its atexit
+// destructor 0x142be47f0.
+SettingT<INISettingCollection> bAnimateClothOnSitSleep("bAnimateClothOnSitSleep:Cloth", true);
+}   // namespace ns_init_bAnimateClothOnSitSleep
+
+// @f4 0x142aad540
+namespace ns_init_bAnimateClothOnSwim {
+// src: PC_PDB_2019 0x142aad540: bAnimateClothOnSwim. One definition, two functions: its dynamic initializer 0x142aad540 and its atexit
+// destructor 0x142be4830.
+SettingT<INISettingCollection> bAnimateClothOnSwim("bAnimateClothOnSwim:Cloth", true);
+}   // namespace ns_init_bAnimateClothOnSwim
+
+// @f4 0x142aad5a0
+namespace ns_init_bConstantlySwitchClothLOD {
+// src: PC_PDB_2019 0x142aad5a0: bConstantlySwitchClothLOD. One definition, two functions: its dynamic initializer 0x142aad5a0 and its atexit
+// destructor 0x142be4870.
+SettingT<INISettingCollection> bConstantlySwitchClothLOD("bConstantlySwitchClothLOD:Cloth", false);
+}   // namespace ns_init_bConstantlySwitchClothLOD
+
+// @f4 0x142aad600
+namespace ns_init_bParallelAnimUpdateS {
+// src: PC_PDB_2019 0x142aad600: bParallelAnimUpdateS. One definition, two functions: its dynamic initializer 0x142aad600 and its atexit
+// destructor 0x142be48b0.
+SettingT<INISettingCollection> bParallelAnimUpdateS("bParallelAnimUpdate:General", false);
+}   // namespace ns_init_bParallelAnimUpdateS
+
+// @f4 0x142aad660
+namespace ns_init_bRunMiddleLowLevelProcess {
+// src: PC_PDB_2019 0x142aad660: bRunMiddleLowLevelProcess. One definition, two functions: its dynamic initializer 0x142aad660 and its atexit
+// destructor 0x142be48f0.
+SettingT<INISettingCollection> bRunMiddleLowLevelProcess("bRunMiddleLowLevelProcess:General", true);
+}   // namespace ns_init_bRunMiddleLowLevelProcess
+
+// @f4 0x142aad6c0
+namespace ns_init_bSimulateClothDisable {
+// src: PC_PDB_2019 0x142aad6c0: bSimulateClothDisable. One definition, two functions: its dynamic initializer 0x142aad6c0 and its atexit
+// destructor 0x142be4930.
+SettingT<INISettingCollection> bSimulateClothDisable("bSimulateClothDisable:Cloth", false);
+}   // namespace ns_init_bSimulateClothDisable
+
+// @f4 0x142aadac0
+namespace ns_init_iLowProcessingMilliseconds {
+// src: PC_PDB_2019 0x142aadac0: iLowProcessingMilliseconds. One definition, two functions: its dynamic initializer 0x142aadac0 and its atexit
+// destructor 0x142be4b30.
+SettingT<INISettingCollection> iLowProcessingMilliseconds("iLowProcessingMilliseconds:General", 2);
+}   // namespace ns_init_iLowProcessingMilliseconds
+
+// @f4 0x142be4770
+namespace ns_atexit_bAnimateClothOnDead {
+// src: PC_PDB_2019 0x142aad420: bAnimateClothOnDead. One definition, two functions: its dynamic initializer 0x142aad420 and its atexit
+// destructor 0x142be4770.
+SettingT<INISettingCollection> bAnimateClothOnDead("bAnimateClothOnDead:Cloth", false);
+}   // namespace ns_atexit_bAnimateClothOnDead
+
+// @f4 0x142be47b0
+namespace ns_atexit_bAnimateClothOnDown {
+// src: PC_PDB_2019 0x142aad480: bAnimateClothOnDown. One definition, two functions: its dynamic initializer 0x142aad480 and its atexit
+// destructor 0x142be47b0.
+SettingT<INISettingCollection> bAnimateClothOnDown("bAnimateClothOnDown:Cloth", true);
+}   // namespace ns_atexit_bAnimateClothOnDown
+
+// @f4 0x142be47f0
+namespace ns_atexit_bAnimateClothOnSitSleep {
+// src: PC_PDB_2019 0x142aad4e0: bAnimateClothOnSitSleep. One definition, two functions: its dynamic initializer 0x142aad4e0 and its atexit
+// destructor 0x142be47f0.
+SettingT<INISettingCollection> bAnimateClothOnSitSleep("bAnimateClothOnSitSleep:Cloth", true);
+}   // namespace ns_atexit_bAnimateClothOnSitSleep
+
+// @f4 0x142be4830
+namespace ns_atexit_bAnimateClothOnSwim {
+// src: PC_PDB_2019 0x142aad540: bAnimateClothOnSwim. One definition, two functions: its dynamic initializer 0x142aad540 and its atexit
+// destructor 0x142be4830.
+SettingT<INISettingCollection> bAnimateClothOnSwim("bAnimateClothOnSwim:Cloth", true);
+}   // namespace ns_atexit_bAnimateClothOnSwim
+
+// @f4 0x142be4870
+namespace ns_atexit_bConstantlySwitchClothLOD {
+// src: PC_PDB_2019 0x142aad5a0: bConstantlySwitchClothLOD. One definition, two functions: its dynamic initializer 0x142aad5a0 and its atexit
+// destructor 0x142be4870.
+SettingT<INISettingCollection> bConstantlySwitchClothLOD("bConstantlySwitchClothLOD:Cloth", false);
+}   // namespace ns_atexit_bConstantlySwitchClothLOD
+
+// @f4 0x142be48b0
+namespace ns_atexit_bParallelAnimUpdateS {
+// src: PC_PDB_2019 0x142aad600: bParallelAnimUpdateS. One definition, two functions: its dynamic initializer 0x142aad600 and its atexit
+// destructor 0x142be48b0.
+SettingT<INISettingCollection> bParallelAnimUpdateS("bParallelAnimUpdate:General", false);
+}   // namespace ns_atexit_bParallelAnimUpdateS
+
+// @f4 0x142be48f0
+namespace ns_atexit_bRunMiddleLowLevelProcess {
+// src: PC_PDB_2019 0x142aad660: bRunMiddleLowLevelProcess. One definition, two functions: its dynamic initializer 0x142aad660 and its atexit
+// destructor 0x142be48f0.
+SettingT<INISettingCollection> bRunMiddleLowLevelProcess("bRunMiddleLowLevelProcess:General", true);
+}   // namespace ns_atexit_bRunMiddleLowLevelProcess
+
+// @f4 0x142be4930
+namespace ns_atexit_bSimulateClothDisable {
+// src: PC_PDB_2019 0x142aad6c0: bSimulateClothDisable. One definition, two functions: its dynamic initializer 0x142aad6c0 and its atexit
+// destructor 0x142be4930.
+SettingT<INISettingCollection> bSimulateClothDisable("bSimulateClothDisable:Cloth", false);
+}   // namespace ns_atexit_bSimulateClothDisable
+
+// @f4 0x142be4a30
+namespace ns_atexit_fProcessListsUpdateHighFrameRate {
+// src: PC_PDB_2019 0x142aad8c0: fProcessListsUpdateHighFrameRate. One definition, two functions: its dynamic initializer 0x142aad8c0 and its atexit
+// destructor 0x142be4a30.
+SettingT<INISettingCollection> fProcessListsUpdateHighFrameRate("fProcessListsUpdateHighFrameRate:General", 30.0f);
+}   // namespace ns_atexit_fProcessListsUpdateHighFrameRate
+
+// @f4 0x142be4a70
+namespace ns_atexit_fProcessListsUpdateLowFrameRate {
+// src: PC_PDB_2019 0x142aad930: fProcessListsUpdateLowFrameRate. One definition, two functions: its dynamic initializer 0x142aad930 and its atexit
+// destructor 0x142be4a70.
+SettingT<INISettingCollection> fProcessListsUpdateLowFrameRate("fProcessListsUpdateLowFrameRate:General", 20.0f);
+}   // namespace ns_atexit_fProcessListsUpdateLowFrameRate
+
+// @f4 0x142be4ab0
+namespace ns_atexit_fProcessListsUpdateTimeMax {
+// src: PC_PDB_2019 0x142aad9a0: fProcessListsUpdateTimeMax. One definition, two functions: its dynamic initializer 0x142aad9a0 and its atexit
+// destructor 0x142be4ab0.
+SettingT<INISettingCollection> fProcessListsUpdateTimeMax("fProcessListsUpdateTimeMax:General", 2.0f);
+}   // namespace ns_atexit_fProcessListsUpdateTimeMax
+
+// @f4 0x142be4af0
+namespace ns_atexit_fProcessListsUpdateTimeMin {
+// src: PC_PDB_2019 0x142aada10: fProcessListsUpdateTimeMin. One definition, two functions: its dynamic initializer 0x142aada10 and its atexit
+// destructor 0x142be4af0.
+SettingT<INISettingCollection> fProcessListsUpdateTimeMin("fProcessListsUpdateTimeMin:General", 0.5f);
+}   // namespace ns_atexit_fProcessListsUpdateTimeMin
+
+// @f4 0x142be4b30
+namespace ns_atexit_iLowProcessingMilliseconds {
+// src: PC_PDB_2019 0x142aadac0: iLowProcessingMilliseconds. One definition, two functions: its dynamic initializer 0x142aadac0 and its atexit
+// destructor 0x142be4b30.
+SettingT<INISettingCollection> iLowProcessingMilliseconds("iLowProcessingMilliseconds:General", 2);
+}   // namespace ns_atexit_iLowProcessingMilliseconds

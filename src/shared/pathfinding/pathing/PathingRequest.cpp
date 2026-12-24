@@ -1,0 +1,492 @@
+// Functions of shared/pathfinding/pathing/PathingRequest in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include <intrin.h>
+#include <string.h>
+#include <windows.h>
+
+// @f4 0x14077b570
+namespace ns_PathingRequest_ctor_void {
+extern char PathingRequest_vftable;
+
+struct VtableObject {
+    void* vtable;
+};
+
+void BSPathingRequest_ctor(VtableObject* object);
+
+// Initializes the base part, then stores this type's vtable.
+VtableObject* PathingRequest_ctor_void(VtableObject* object)
+{
+    BSPathingRequest_ctor(object);
+    object->vtable = &PathingRequest_vftable;
+    return object;
+}
+}   // namespace ns_PathingRequest_ctor_void
+
+// @f4 0x14077b5a0
+namespace ns_PathingRequest_dtor {
+struct DispatchObject { const void* dispatch; };
+extern const char PathingRequest_vftable[];
+void BSPathingRequest_dtor(DispatchObject* self);
+
+void PathingRequest_dtor(DispatchObject* self)
+{
+    self->dispatch = PathingRequest_vftable;
+    BSPathingRequest_dtor(self);
+}
+}   // namespace ns_PathingRequest_dtor
+
+// @f4 0x14077b5c0
+namespace ns_PathingRequest_ctor_PathingRequest {
+extern "C" void BSPathingRequest_ctor(void* self);
+extern "C" void BSPathingRequest_CopyTo(void* self, void* arg);
+extern "C" void* PathingRequest_vftable;
+
+extern "C" void* PathingRequest_ctor_PathingRequest(void* self, void* arg)
+{
+    BSPathingRequest_ctor(self);
+    *(void**)self = &PathingRequest_vftable;
+    BSPathingRequest_CopyTo(arg, self);
+    return self;
+}
+}   // namespace ns_PathingRequest_ctor_PathingRequest
+
+// @f4 0x14077b600
+namespace ns_PathingRequest_GetType {
+extern int icrc_PathingRequest;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+
+int PathingRequest_GetType()
+{
+    if (icrc_PathingRequest == 0)
+    {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequest, "PathingRequest", 0, 0);
+    }
+    return icrc_PathingRequest;
+}
+}   // namespace ns_PathingRequest_GetType
+
+// @f4 0x14077b640
+namespace ns_PathingRequest_GetClassType {
+extern int icrc_PathingRequest;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+
+int PathingRequest_GetClassType()
+{
+    if (icrc_PathingRequest == 0)
+    {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&icrc_PathingRequest, "PathingRequest", 0, 0);
+    }
+    return icrc_PathingRequest;
+}
+}   // namespace ns_PathingRequest_GetClassType
+
+// @f4 0x14077b680
+namespace ns_PathingRequest_Write {
+void BSPathingRequest_Write();
+
+void PathingRequest_Write(void)
+{
+    BSPathingRequest_Write();
+    return;
+}
+}   // namespace ns_PathingRequest_Write
+
+// @f4 0x14077b690
+namespace ns_PathingRequest_Read {
+void BSPathingRequest_Read();
+
+void PathingRequest_Read(void)
+{
+    BSPathingRequest_Read();
+    return;
+}
+}   // namespace ns_PathingRequest_Read
+
+// @f4 0x14077b6a0
+namespace ns_AutoRegisterCreator_ctor_PathingRequest {
+class PathingRequest;
+class BSPathingRequest;
+
+template <class Derived, class Base>
+struct BSTDerivedCreator
+{
+};
+
+// Registry that maps keys to the factories creating pathing requests.
+template <class Product, int Buckets>
+class BSTSmartPointerPathingFactoryManager
+{
+public:
+    // Hash map from key to factory.
+    class FactoryMap
+    {
+    public:
+        void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(const uint32_t& key, void* const& factory);
+    };
+
+    static BSTSmartPointerPathingFactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+
+    void* vtable;
+    FactoryMap factories;
+};
+
+// Factory that registers itself with the manager under its key when constructed.
+template <class Creator, class Manager>
+class AutoRegisterFactory
+{
+public:
+    virtual ~AutoRegisterFactory() {}
+
+    AutoRegisterFactory(const uint32_t& key)
+    {
+        Manager::BSTSingletonImplicit_QInstance_QuestPathingRequest()->factories.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, this);
+    }
+};
+
+template <class Product, class Manager>
+class AutoRegisterCreator
+    : public AutoRegisterFactory<BSTDerivedCreator<Product, BSPathingRequest>, Manager>
+{
+public:
+    virtual ~AutoRegisterCreator() {}
+
+    AutoRegisterCreator(const uint32_t& key)
+        : AutoRegisterFactory<BSTDerivedCreator<Product, BSPathingRequest>, Manager>(key)
+    {
+    }
+
+    AutoRegisterCreator* AutoRegisterCreator_ctor_PathingRequest(const uint32_t& key);
+};
+
+typedef AutoRegisterCreator<PathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64> >
+    PathingRequestCreator;
+
+// Constructs the creator for pathing requests and registers it under key.
+template <>
+PathingRequestCreator* PathingRequestCreator::AutoRegisterCreator_ctor_PathingRequest(const uint32_t& key)
+{
+    this->AutoRegisterCreator::AutoRegisterCreator(key);
+    return this;
+}
+}   // namespace ns_AutoRegisterCreator_ctor_PathingRequest
+
+// @f4 0x14077b6f0
+namespace ns_AutoRegisterFactory_ctor_PathingRequest {
+class BSPathingRequest;
+template <class T0, uint32_t N1>
+class BSTSmartPointerPathingFactoryManager;
+class PathingRequest;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<PathingRequest, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
+{
+    IBSTCreator<BSPathingRequest>* creator = this;
+    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_PathingRequest
+
+// @f4 0x14077b740
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest {
+extern const uint8_t AutoRegisterFactory_vftable_104;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_2;
+
+struct Factory {
+    const void* vtable;
+};
+
+struct FactoryManager {
+    uint8_t field_0[0x618];
+    void* registry;
+};
+
+struct FactoryInstance {
+    uint64_t field_0;
+    FactoryManager manager;
+};
+
+FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+                   Factory** owner, bool* inserted);
+void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+
+// Registers the factory with the factory manager, retrying until the registration is accepted.
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest(Factory* factory, uint32_t id)
+{
+    bool inserted;
+    uint32_t hash;
+    Factory* owner;
+
+    owner = factory;
+    uint32_t key = id;
+    factory->vtable = &AutoRegisterFactory_vftable_104;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    uint32_t bucket = hash;
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+    }
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_2;
+    return factory;
+}
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequest
+
+// @f4 0x14077b850
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequest {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char IBSTCreator_BSPathingRequest_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequest(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &IBSTCreator_BSPathingRequest_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequest
+
+// @f4 0x14077b8a0
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequest {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+inline void FreeCreator(void* creator)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
+}
+
+class BSPathingRequest;
+
+template<class Request>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual Request* Create() = 0;
+
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_PathingRequest(uint32_t flags);
+};
+
+template<>
+IBSTCreator<BSPathingRequest>* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_PathingRequest(uint32_t flags)
+{
+    this->IBSTCreator::~IBSTCreator();
+    if (flags & 1)
+        FreeCreator(this);
+    return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequest
+
+// @f4 0x14077b8f0
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char IBSTCreator_BSPathingRequest_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &IBSTCreator_BSPathingRequest_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
+
+// @f4 0x14077b940
+namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_scalar_deleting_dtor {
+class BSPathingRequest;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<PathingRequest, BSPathingRequest>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequest_ScalarDeletingDestructor(IBSTCreator<BSPathingRequest>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_scalar_deleting_dtor
+
+// @f4 0x14077b990
+namespace ns_PathingRequest_scalar_deleting_dtor {
+struct PathingRequest
+{
+    const void* const* vtable;
+};
+
+struct MemoryManager;
+extern const void* const PathingRequest_vftable[];
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void BSPathingRequest_dtor(PathingRequest* request);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+PathingRequest* PathingRequest_scalar_deleting_dtor(PathingRequest* request, uint32_t deletionFlags)
+{
+    request->vtable = PathingRequest_vftable;
+    BSPathingRequest_dtor(request);
+    if (deletionFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, request, false);
+    }
+    return request;
+}
+}   // namespace ns_PathingRequest_scalar_deleting_dtor
+
+// @f4 0x14077b9f0
+namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Create {
+struct Result1;
+
+struct Result1
+{
+	void** pVtable;
+};
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern void* PathingRequest_vftable[];
+void MemoryManager_UpdateInitState(void*, void*);
+void BSPathingRequest_ctor(Result1*);
+
+Result1* BSTDerivedCreator_PathingRequest_BSPathingRequest_Create()
+{
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x140, 0, false));
+	if (r1)
+	{
+	BSPathingRequest_ctor(r1);
+	r1->pVtable = PathingRequest_vftable;
+	return r1;
+	}
+	return r1;
+}
+}   // namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Create
+
+// @f4 0x14077ba60
+#pragma push_macro("BSPathingRequest_DESTRUCTOR_DECLARED")
+namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy {
+// src: BSTDerivedCreator RTTI identifies the product's base interface.
+
+#ifndef BSPathingRequest_DESTRUCTOR_DECLARED
+#define BSPathingRequest_DESTRUCTOR_DECLARED
+class BSPathingRequest {
+public:
+    virtual ~BSPathingRequest();
+};
+#endif
+
+void BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy(void*, BSPathingRequest* product)
+{
+    delete product;
+}
+}   // namespace ns_BSTDerivedCreator_PathingRequest_BSPathingRequest_Destroy
+#pragma pop_macro("BSPathingRequest_DESTRUCTOR_DECLARED")

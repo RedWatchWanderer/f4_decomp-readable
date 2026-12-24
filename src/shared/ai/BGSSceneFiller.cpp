@@ -1,0 +1,988 @@
+// Functions of shared/ai/BGSSceneFiller in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <stdint.h>
+#include <new>
+#include <intrin.h>
+
+// @f4 0x140029e50
+namespace ns_lambda_3917b636_operator_call_BGSSceneFiller {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3917b636_operator_call_BGSSceneFiller(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_BGSSceneFiller
+
+// @f4 0x140029ea0
+namespace ns_lambda_4b841932_operator_call_BGSSceneFiller {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_BGSSceneFiller(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_BGSSceneFiller
+
+// @f4 0x140029fb0
+namespace ns_BGSSceneFillerData_LoadGame {
+struct ActorRecordFields {
+    uint32_t actorHandle;
+    float angle;
+    uint8_t flags;
+};
+
+bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void* reader, uint32_t* actorHandle);
+void AITimeStamp_LoadGame(float* angle, void* reader);
+void BGSLoadGameBuffer_LoadDataEndian(void* reader, void* destination, uint32_t size, uint32_t elementSize);
+
+// src: REASONED reads an actor handle, an angle and a trailing byte.
+void ReadActorRecordFields(ActorRecordFields* record, void* reader) {
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(reader, &record->actorHandle);
+    AITimeStamp_LoadGame(&record->angle, reader);
+    BGSLoadGameBuffer_LoadDataEndian(reader, &record->flags, 1, 1);
+}
+}   // namespace ns_BGSSceneFillerData_LoadGame
+
+// @f4 0x14002a000
+namespace ns_BGSSceneFillerSingleton_RegisterSceneFiller {
+// Does nothing (an empty override or callback).
+void BGSSceneFillerSingleton_RegisterSceneFiller()
+{
+}
+}   // namespace ns_BGSSceneFillerSingleton_RegisterSceneFiller
+
+// @f4 0x14002a010
+namespace ns_BGSSceneFillerSingleton_UnRegisterSceneFiller {
+struct ActorHandle
+{
+    uint32_t value;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T* GetData() const { return (T*)this->data; }
+    uint32_t Find(const ActorHandle& h) const
+    {
+        uint32_t index = 0xffffffff;
+        for (uint32_t i = 0; i < size && index == 0xffffffff; ++i)
+            if (GetData()[i].hActor.value == h.value)
+                index = i;
+        return index;
+    }
+};
+
+struct BGSSceneFillerData
+{
+    ActorHandle hActor;
+    uint32_t unk04;
+    bool bFlag;
+};
+
+struct BGSSceneFillerMatchFunctor
+{
+};
+
+class Actor;
+
+class BGSSceneFillerSingleton
+{
+public:
+    void UnRegisterSceneFiller(Actor& arActor);
+
+    uint64_t unk00;
+    BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator> SceneFillers;
+};
+
+ActorHandle* Actor_GetActorHandle(Actor* actor, ActorHandle* result);
+uint32_t RemoveAllEqual_BGSSceneFiller(BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>* array,
+    const ActorHandle* handle, const BGSSceneFillerMatchFunctor* functor);
+
+// src: PC_PDB_2019 0x14002a010
+void BGSSceneFillerSingleton::UnRegisterSceneFiller(Actor& arActor)
+{
+    ActorHandle hActor;
+    Actor_GetActorHandle(&arActor, &hActor);
+    uint32_t index = SceneFillers.Find(hActor);
+    if (index != 0xffffffff && !SceneFillers.GetData()[index].bFlag)
+    {
+        BGSSceneFillerMatchFunctor functor;
+        RemoveAllEqual_BGSSceneFiller(&SceneFillers, &hActor, &functor);
+    }
+}
+}   // namespace ns_BGSSceneFillerSingleton_UnRegisterSceneFiller
+
+// @f4 0x14002a210
+namespace ns_BGSSceneFillerSingleton_SaveGame {
+// rewrite: select (insights buffy-p48)
+
+// src: PC_PDB_2019 0x14002a210 (declaration types; members are read and written at byte offsets)
+
+void BGSSceneFillerData_SaveGame(uint8_t*, uint8_t*);
+void BGSSaveGameBuffer_SaveVariableSizedValue_u_int(uint8_t*, uint32_t);
+
+void BGSSceneFillerSingleton_SaveGame(uint8_t* self, uint8_t* a1)
+{
+    uint32_t v0;
+    uint8_t* v1;
+    uint64_t v2;
+    uint64_t v3;
+    uint64_t v4;
+    uint64_t v5;
+    v0 = ((((uint64_t)(self + 0x8) != (uint64_t)0)) ? (*(uint32_t*)(self + 0x18)) : (0));
+    v1 = ((((uint64_t)(self + 0x8) != (uint64_t)0)) ? ((self + 0x8)) : (0));
+    BGSSaveGameBuffer_SaveVariableSizedValue_u_int(a1, v0);
+    if ((v0 != 0)) {
+        v2 = 0;
+        v3 = (uint64_t)v0;
+        do {
+            BGSSceneFillerData_SaveGame((uint8_t*)(*(uint64_t*)(v1) + v2), a1);
+            v2 = (v2 + (uint64_t)0xc);
+            v3 = (v3 - (uint64_t)1);
+        } while ((v3 != (uint64_t)0));
+        v4 = v2;
+        v5 = v3;
+    } else {
+        v4 = 0;
+        v5 = 0;
+    }
+}
+}   // namespace ns_BGSSceneFillerSingleton_SaveGame
+
+// @f4 0x14002a290
+namespace ns_BGSSceneFillerSingleton_LoadGame {
+// An untyped handle to a reference.  src: PC_PDB_2019 BSUntypedPointerHandle
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle {
+public:
+    uint32_t iHandle;
+};
+
+// A typed handle to a reference.  src: PC_PDB_2019 BSPointerHandle
+template <class T, class Handle>
+class BSPointerHandle : public Handle {
+};
+
+class Actor;
+
+// A save game being read.  src: f4decomp_symbols.json (BGSLoadGameBuffer members)
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
+    uint32_t LoadVariableSizedValue();
+
+    template <class T, class Handle>
+    bool LoadFormID(BSPointerHandle<T, Handle>& arHandle);
+};
+
+// A point in game time.  src: PC_PDB_2019 AITimeStamp
+class AITimeStamp {
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    float fTimeStamp;
+};
+
+// An actor that fills a scene, and when it was last seen.  src: PC_PDB_2019 BGSSceneFillerData
+class BGSSceneFillerData {
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+    {
+        apLoadGameBuffer->LoadFormID(hActor);
+        LastOnScreenTime.LoadGame(apLoadGameBuffer);
+        apLoadGameBuffer->LoadDataEndian(&bSuspended, sizeof(bSuspended), sizeof(bSuspended));
+    }
+
+    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hActor;
+    AITimeStamp LastOnScreenTime;
+    bool bSuspended;
+};
+
+// The engine's dynamic array.  src: PC_PDB_2019 (layout), f4decomp_symbols.json (BSTArray::SetSize)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    bool SetSize(uint32_t auiSize);
+
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
+
+    void Clear()
+    {
+        if (this->data) {
+            this->Deallocate();
+            this->size = 0;
+        }
+    }
+};
+
+// The singleton bases.  src: RTTI (BSTSingletonSDM, BSTSingletonSDMBase, BSTSDMTraits, BSTSingletonSDMOpStaticBuffer)
+template <class T>
+struct BSTSingletonSDMOpStaticBuffer {
+};
+
+template <class T, class Op>
+struct BSTSDMTraits {
+};
+
+template <class Traits, class Op>
+struct BSTSingletonSDMBase : Traits, Op {
+};
+
+template <class T, template <class> class Op>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Op<T> >, Op<T> > {
+};
+
+// The actors that fill scenes.  src: PC_PDB_2019 BGSSceneFillerSingleton
+class BGSSceneFillerSingleton : public BSTSingletonSDM<BGSSceneFillerSingleton, BSTSingletonSDMOpStaticBuffer> {
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator> SceneFillers;
+};
+
+// Reads the scene fillers from a save game, then drops them again.  src: PC_PDB_2019 0x14002a290
+void BGSSceneFillerSingleton::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    uint32_t count = apLoadGameBuffer->LoadVariableSizedValue();
+    SceneFillers.SetSize(count);
+    for (uint32_t i = 0; i < count; ++i) {
+        SceneFillers[i].LoadGame(apLoadGameBuffer);
+    }
+    SceneFillers.Clear();
+}
+}   // namespace ns_BGSSceneFillerSingleton_LoadGame
+
+// @f4 0x14002a350
+namespace ns_BGSSceneFillerSingleton_Revert {
+extern "C" void BGSSceneFillerSingleton_Revert(void* self)
+{
+    BSTArrayHeapAllocator* allocator =
+        reinterpret_cast<BSTArrayHeapAllocator*>(static_cast<char*>(self) + 8);
+
+    if (allocator->data) {
+        allocator->Deallocate();
+        reinterpret_cast<BSTArrayBase*>(allocator + 1)->size = 0;
+    }
+}
+}   // namespace ns_BGSSceneFillerSingleton_Revert
+
+// @f4 0x14002a390
+namespace ns_lambda_5b6b5f48_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_5b6b5f48_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_5b6b5f48_operator_call
+
+// @f4 0x14002a410
+namespace ns_lambda_213b2b6f_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_213b2b6f_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_213b2b6f_operator_call
+
+// @f4 0x14002a4a0
+namespace ns_lambda_98a9c93d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager (the first argument is not used); always returns true.
+bool lambda_98a9c93d_operator_call(void* context, void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_98a9c93d_operator_call
+
+// @f4 0x14002a4c0
+namespace ns_lambda_98a9c93d_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_98a9c93d_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_98a9c93d_helper_func_cdecl
+
+// @f4 0x14002a510
+namespace ns_lambda_d1be4906_operator_call {
+struct ResourceStreamEntry {
+    char pad00[0xc];
+    volatile uint32_t stateFlags;
+
+    uint32_t GetState() const { return stateFlags & 0x70000000; }
+};
+
+extern char* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* queue, ResourceStreamEntry* entry);
+
+struct ResourceStreamRequeueFunctor {
+    bool operator()(ResourceStreamEntry** entryRef);
+};
+
+// src: reasoned name (requeues an entry whose state is 1 or 2)
+bool ResourceStreamRequeueFunctor::operator()(ResourceStreamEntry** entryRef)
+{
+    ResourceStreamEntry* entry = *entryRef;
+    char* manager = BSTSingletonSDMBase_pinstanceS;
+    uint32_t state = entry->GetState();
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, entry);
+        entry->GetState(); // the state is re-read after requeueing
+    }
+    return true;
+}
+}   // namespace ns_lambda_d1be4906_operator_call
+
+// @f4 0x14002a560
+namespace ns_lambda_d1be4906_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_d1be4906_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_d1be4906_helper_func_cdecl
+
+// @f4 0x14002a5c0
+namespace ns_Find_BGSSceneFiller {
+// src: Fallout 4 1.10.163 disassembly
+uint32_t FindArrayElementByFirstWord(const BSTArrayHeapAllocator* allocator,
+                                    const uint32_t* key, uint32_t index)
+{
+    const uint32_t size = reinterpret_cast<const BSTArrayBase*>(allocator + 1)->size;
+    uint32_t result = UINT32_MAX;
+
+    for (; index < size && result == UINT32_MAX; ++index)
+    {
+        const uint32_t* words = static_cast<const uint32_t*>(allocator->data);
+        if (words[static_cast<size_t>(index) * 3] == *key)
+            result = index;
+    }
+
+    return result;
+}
+}   // namespace ns_Find_BGSSceneFiller
+
+// @f4 0x14002a610
+namespace ns_RemoveAllEqual_BGSSceneFiller {
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class H = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public H {};
+
+class Actor;
+
+class BGSSceneFillerData {
+public:
+    struct MatchFunctor {
+        bool operator()(const BGSSceneFillerData& arData, const BSPointerHandle<Actor>& arHandle) const {
+            return arData.hActor.uiHandle == arHandle.uiHandle;
+        }
+    };
+
+    BSPointerHandle<Actor> hActor;   // name is a guess
+    uint32_t uiUnknown04;            // meaning unknown
+    uint32_t uiUnknown08;            // meaning unknown
+};
+
+template<class T>
+class BSTArrayIterator {
+public:
+    BSTArrayIterator(T* entry) : pEntry(entry) {}
+    bool operator!=(const BSTArrayIterator& rhs) const { return pEntry != rhs.pEntry; }
+    T& operator*() const { return *pEntry; }
+    BSTArrayIterator& operator++() { ++pEntry; return *this; }
+
+    T* pEntry;
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* GetData() { return static_cast<T*>(data); }
+
+    BSTArrayIterator<T> begin() { return size == 0 ? 0 : GetData(); }
+    BSTArrayIterator<T> end() { return size == 0 ? 0 : GetData() + size; }
+
+    BSTArrayIterator<T> IteratorAt(unsigned int index) {
+        return size == 0 ? 0 : GetData() + index;
+    }
+
+    unsigned int IndexOf(BSTArrayIterator<T> item) {
+        return static_cast<unsigned int>(item.pEntry - GetData());
+    }
+
+    void Remove(unsigned int index, unsigned int count) {
+        if (count == size) {
+            if (GetData())
+                size = 0;
+        } else {
+            unsigned int trailingCount = size - index - count;
+            MoveItems(GetData(), index, index + count, trailingCount, sizeof(T));
+            size -= count;
+        }
+    }
+};
+
+// src: PC_PDB_2019 0x14002a610
+template<class T, class Functor, class Allocator, class Value>
+unsigned int RemoveAllEqual(BSTArray<T, Allocator>& arArray, const Value& arValue, const Functor& arFunctor)
+{
+    unsigned int originalSize = arArray.size;
+    for (BSTArrayIterator<T> item = arArray.begin(); item != arArray.end();) {
+        if (arFunctor(*item, arValue)) {
+            unsigned int index = arArray.IndexOf(item);
+            arArray.Remove(index, 1);
+            item = arArray.IteratorAt(index);
+        } else
+            ++item;
+    }
+    return originalSize - arArray.size;
+}
+
+template unsigned int RemoveAllEqual<BGSSceneFillerData, BGSSceneFillerData::MatchFunctor, BSTArrayHeapAllocator,
+    BSPointerHandle<Actor> >(BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>&, const BSPointerHandle<Actor>&,
+    const BGSSceneFillerData::MatchFunctor&);
+}   // namespace ns_RemoveAllEqual_BGSSceneFiller
+
+// @f4 0x14002a810
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear {
+struct BGSSceneFillerData;  // BGSSceneFillerData
+
+// BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>
+struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void BGSSceneFillerDataArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Clear
+
+// @f4 0x14002a840
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems {
+struct ObjectHandle {
+    unsigned int value;
+    ObjectHandle(const ObjectHandle& other) : value(other.value) {}
+};
+extern ObjectHandle BSUntypedPointerHandle_21_5_hNull;
+
+class BGSSceneFillerData {
+    ObjectHandle handle;
+    float value;
+    bool active;
+
+public:
+    BGSSceneFillerData() : handle(BSUntypedPointerHandle_21_5_hNull), value(0.0f), active(false) {}
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void ConstructDefaultItems(unsigned int aiStartIndex, unsigned int aiCount);
+};
+
+template <>
+// src: PC_PDB_2019 0x14002a840
+void BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>::ConstructDefaultItems(
+    unsigned int aiStartIndex, unsigned int aiCount)
+{
+    BGSSceneFillerData* next = static_cast<BGSSceneFillerData*>(data) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i)
+        new (next + i) BGSSceneFillerData;
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems
+
+// @f4 0x14002a880
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_DestructItems {
+// Does nothing (an empty override or callback).
+void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_DestructItems()
+{
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_DestructItems
+
+// @f4 0x14002a890
+namespace ns_AITimeStamp_ElapsedTime {
+struct Object;
+
+struct Object
+{
+	float f0;
+};
+
+extern float AITimer_fTimer;
+
+float AITimeStamp_ElapsedTime(Object* apThis)
+{
+
+	return AITimer_fTimer - apThis->f0;
+}
+}   // namespace ns_AITimeStamp_ElapsedTime
+
+// @f4 0x14002a8a0
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_GetIndex {
+int64_t FUN_0(const int64_t* first, const int64_t* last)
+{
+    return (*last - *first) / 12;
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_GetIndex
+
+// @f4 0x14002a8d0
+namespace ns_Actor_GetWasInFrustum {
+struct Obj {
+    char m_pad_0x0[0x2d0];
+    unsigned m_value;
+};
+
+unsigned Actor_GetWasInFrustum(Obj* self) { return (self->m_value >> 21) & 1; }
+}   // namespace ns_Actor_GetWasInFrustum
+
+// @f4 0x14002a8e0
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems {
+struct BGSSceneFillerData;  // BGSSceneFillerData
+
+// BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>
+struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BGSSceneFillerDataArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 12  /* sizeof(BGSSceneFillerData) */);
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_MoveItems
+
+// @f4 0x14002a910
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove {
+struct Array12 : BSTArrayHeapAllocator, BSTArrayBase
+{
+};
+
+void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove(Array12* array, uint32_t index, uint32_t count)
+{
+    if (count == array->size) {
+        if (array->data)
+            array->size = 0;
+    } else {
+        array->MoveItems(array->data, index, index + count,
+                         array->size - index - count, 12);
+        array->size -= count;
+    }
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_Remove
+
+// @f4 0x14002a970
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt {
+struct BGSSceneFillerData
+{
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+};
+
+struct BSTArrayIterator
+{
+    explicit BSTArrayIterator(BGSSceneFillerData* p) : ptr(p) {}
+    BSTArrayIterator(const BSTArrayIterator& other) : ptr(other.ptr) {}
+    BGSSceneFillerData* ptr;
+};
+
+struct BSTArray_14002a970
+{
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    BSTArrayIterator BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator aWhere);
+};
+
+BSTArrayIterator BSTArray_14002a970::BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt(BSTArrayIterator aWhere)
+{
+    BSTArrayIterator where(aWhere);
+    BGSSceneFillerData*& pos = where.ptr;
+    BGSSceneFillerData* data = (BGSSceneFillerData*)allocator.data;
+    uint32_t index = (uint32_t)(pos - data);
+    if (base.size == 1) {
+        if (allocator.data)
+            base.size = 0;
+    } else {
+        base.MoveItems(allocator.data, index, index + 1, base.size - index - 1, 12);
+        base.size--;
+    }
+    if (base.size == 0)
+        return BSTArrayIterator(0);
+    return BSTArrayIterator((BGSSceneFillerData*)allocator.data + index);
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_RemoveAt
+
+// @f4 0x14002aa30
+namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_SetSize {
+struct BGSSceneFillerData;  // BGSSceneFillerData
+// BSTArrayHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
+bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
+// BSTArrayHeapAllocator::Reallocate  // src: modding community (Buffout 4 PDB)
+bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
+
+// BSTArray<BGSSceneFillerData, BSTArrayHeapAllocator>
+struct BGSSceneFillerDataArray : BSTArrayHeapAllocator, BSTArrayBase {
+    bool SetSize(uint32_t newSize);  // BSTArray::SetSize  // src: modding community (Buffout 4 PDB)
+    // BSTArray::ConstructItems  // src: modding community (Buffout 4 PDB)
+    void BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(uint32_t start, uint32_t count);
+};
+
+// Sets the item count, growing the block when needed and constructing the new items (the items need no
+// destructor); false when the block could not grow.
+bool BGSSceneFillerDataArray::SetSize(uint32_t newSize)
+{
+    bool result = true;
+    if (newSize == 0) {
+        if (data) {
+            size = 0;
+        }
+    } else if (newSize == size) {
+        result = true;
+    } else if (newSize > capacity) {
+        if (capacity == 0) {
+            result = BSTArrayHeapAllocator_Allocate(this, newSize, 12  /* sizeof(BGSSceneFillerData) */);
+        } else {
+            result = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, 12  /* sizeof(BGSSceneFillerData) */);
+        }
+        if (result) {
+            BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+        }
+    } else if (newSize >= size) {
+        BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_ConstructDefaultItems(size, newSize - size);
+    }
+    if (result) {
+        size = newSize;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_BGSSceneFillerData_BSTArrayHeapAllocator_SetSize
+
+// @f4 0x1429a20a0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];   // registration table base
+
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller();
+void atexit_atonexit(void* handler);
+
+// Clears the pointer column of the registration table, then registers the
+// table's handler with the companion block.
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller()
+{
+    int count = 0x1FFFFF;
+    void** slot = reinterpret_cast<void**>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+
+    for (; count >= 0; --count) {
+        *slot = NULL;
+        slot += 2;
+    }
+
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller
+
+// @f4 0x1429a20d0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneFiller {
+extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+void* BSReadWriteLock_ctor(void*);
+
+void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneFiller(void) {
+    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneFiller
+
+// @f4 0x1429a20e0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller
+
+// @f4 0x1429a20f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2
+
+// @f4 0x1429a2100
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3
+
+// @f4 0x1429a2110
+namespace ns_init_DEG_15_BGSSceneFiller {
+extern float DEG_1_BGSSceneFiller;
+extern float DEG_15_BGSSceneFiller;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_BGSSceneFiller()
+{
+    DEG_15_BGSSceneFiller = DEG_1_BGSSceneFiller * 15.0f;
+}
+}   // namespace ns_init_DEG_15_BGSSceneFiller
+
+// @f4 0x1429a2130
+namespace ns_init_DEG_1_BGSSceneFiller {
+extern float DEG_TO_RAD_BGSSceneFiller;
+extern float DEG_1_BGSSceneFiller;
+
+void init_DEG_1_BGSSceneFiller()
+{
+    DEG_1_BGSSceneFiller = DEG_TO_RAD_BGSSceneFiller;
+}
+}   // namespace ns_init_DEG_1_BGSSceneFiller
+
+// @f4 0x1429a2150
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneFiller {
+extern unsigned char EmptyIdentifierSC_BGSSceneFiller[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneFiller()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSSceneFiller, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneFiller
+
+// @f4 0x1429a2160
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneFiller {
+extern float fHk2BSScaleSC_BGSSceneFiller;
+extern float fBS2HkScaleSC_BGSSceneFiller;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneFiller()
+{
+    fBS2HkScaleSC_BGSSceneFiller = 1.0f / fHk2BSScaleSC_BGSSceneFiller;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneFiller
+
+// @f4 0x1429a2180
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneFiller {
+extern float DEG_15_BGSSceneFiller;
+extern float fMaxAngleToConsiderForwardC_BGSSceneFiller;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneFiller()
+{
+    fMaxAngleToConsiderForwardC_BGSSceneFiller = DEG_15_BGSSceneFiller;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSSceneFiller
+
+// @f4 0x1429a21a0
+namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneFiller {
+extern float DEG_1_BGSSceneFiller;
+extern float fSmallAngleS_BGSSceneFiller;
+
+void init_Movement_Constants_fSmallAngleS_BGSSceneFiller()
+{
+    fSmallAngleS_BGSSceneFiller = DEG_1_BGSSceneFiller;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSSceneFiller
+
+// @f4 0x1429a21c0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneFiller {
+extern float DEG_1_BGSSceneFiller;
+extern float fSmallAngleSpeedS_BGSSceneFiller;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BGSSceneFiller()
+{
+    fSmallAngleSpeedS_BGSSceneFiller = DEG_1_BGSSceneFiller;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSSceneFiller
+
+// @f4 0x1429a21e0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneFiller {
+extern "C" float fBS2HkScaleSC_BGSSceneFiller;
+extern "C" float vBS2HkScaleSC_BGSSceneFiller;
+extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneFiller;
+extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneFiller;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vBS2HkScaleSC_BGSSceneFiller()
+{
+    float v = fBS2HkScaleSC_BGSSceneFiller;
+    vBS2HkScaleSC_BGSSceneFiller = v;
+    vBS2HkScaleSC_m128_f32_1_BGSSceneFiller = v;
+    vBS2HkScaleSC_m128_f32_2_BGSSceneFiller = v;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSSceneFiller
+
+// @f4 0x1429a2210
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSceneFiller {
+extern "C" float fHk2BSScaleSC_BGSSceneFiller;
+extern "C" float vHk2BSScaleSC_BGSSceneFiller;
+extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneFiller;
+extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneFiller;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_BGSSceneFiller()
+{
+    float v = fHk2BSScaleSC_BGSSceneFiller;
+    vHk2BSScaleSC_BGSSceneFiller = v;
+    vHk2BSScaleSC_m128_f32_1_BGSSceneFiller = v;
+    vHk2BSScaleSC_m128_f32_2_BGSSceneFiller = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSSceneFiller
+
+// @f4 0x142b52450
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller {
+struct ReferenceCount;
+struct ReferenceMethods
+{
+    void (*Destroy)(ReferenceCount*);
+    void (*DeleteThis)(ReferenceCount*);
+};
+
+struct ReferenceCount
+{
+    ReferenceMethods* methods;
+    long packedCount;
+};
+
+struct HandleEntry
+{
+    ReferenceCount* object;
+    uint32_t handle;
+    uint32_t nextFree;
+};
+
+static const int32_t handleCapacity = 0x200000;
+extern HandleEntry BSTSingletonSDMBase_pinstanceS_3[];
+
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller()
+{
+    int32_t remaining = handleCapacity - 1;
+    uintptr_t entry = reinterpret_cast<uintptr_t>(BSTSingletonSDMBase_pinstanceS_3);
+    do
+    {
+        entry -= sizeof(HandleEntry);
+        ReferenceCount* object = reinterpret_cast<HandleEntry*>(entry)->object;
+        if (object && !(_InterlockedDecrement(&object->packedCount) & 0x3ff))
+            object->methods->DeleteThis(object);
+    }
+    while (--remaining >= 0);
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneFiller
+
+// @f4 0x142b524b0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller
+
+// @f4 0x142b524c0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_2
+
+// @f4 0x142b524d0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSSceneFiller_3

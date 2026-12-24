@@ -1,0 +1,225 @@
+// Functions of Havok/common/serialize/classes/reflections/hkResourceHandleReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+
+// @f4 0x141de8fa0
+namespace ns_hkResourceBase_staticClass {
+extern unsigned char hkResourceBaseClass[];
+
+void* hkResourceBase_staticClass()
+{
+    return hkResourceBaseClass;
+}
+}   // namespace ns_hkResourceBase_staticClass
+
+// @f4 0x141de8fb0
+namespace ns_hkResourceHandle_staticClass {
+extern unsigned char hkResourceHandleClass[];
+
+void* hkResourceHandle_staticClass()
+{
+    return hkResourceHandleClass;
+}
+}   // namespace ns_hkResourceHandle_staticClass
+
+// @f4 0x141de8fc0
+namespace ns_hkResourceContainer_staticClass {
+extern unsigned char hkResourceContainerClass[];
+
+void* hkResourceContainer_staticClass()
+{
+    return hkResourceContainerClass;
+}
+}   // namespace ns_hkResourceContainer_staticClass
+
+// @f4 0x141de8fd0
+namespace ns_hkMemoryResourceHandle_staticClass {
+extern unsigned char hkMemoryResourceHandleClass[];
+
+void* hkMemoryResourceHandle_staticClass()
+{
+    return hkMemoryResourceHandleClass;
+}
+}   // namespace ns_hkMemoryResourceHandle_staticClass
+
+// @f4 0x141de8fe0
+namespace ns_hkMemoryResourceHandle_ExternalLink_staticClass {
+extern unsigned char hkMemoryResourceHandleExternalLinkClass[];
+
+void* hkMemoryResourceHandle_ExternalLink_staticClass()
+{
+    return hkMemoryResourceHandleExternalLinkClass;
+}
+}   // namespace ns_hkMemoryResourceHandle_ExternalLink_staticClass
+
+// @f4 0x141de8ff0
+namespace ns_hkMemoryResourceContainer_staticClass {
+extern unsigned char hkMemoryResourceContainerClass_2[];
+
+void* hkMemoryResourceContainer_staticClass()
+{
+    return hkMemoryResourceContainerClass_2;
+}
+}   // namespace ns_hkMemoryResourceContainer_staticClass
+
+// @f4 0x142b00f30
+namespace ns_init_hkMemoryResourceContainerClass {
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+
+// Havok reflection class description.  src: STRING "hkMemoryResourceContainer" (Havok SDK naming)
+class hkClass
+{
+};
+
+extern hkClass             hkMemoryResourceContainerClass_2; // hkMemoryResourceContainerClass
+extern hkClass             hkResourceContainerClass; // its parent class
+extern const hkClassMember hkMemoryResourceContainer_Members; // its member table
+
+// hkClass constructor.
+void hkClass_ctor(hkClass* self, const char* className, const hkClass* parentClass, int32_t objectSize,
+                   const hkClass** implementedInterfaces, int32_t numImplementedInterfaces,
+                   const hkClassEnum* declaredEnums, int32_t numDeclaredEnums, const hkClassMember* declaredMembers,
+                   int32_t numDeclaredMembers, const void* defaults, const hkCustomAttributes* attributes,
+                   uint32_t flags, uint32_t version);
+
+// Start-up initialiser of the reflection data for hkMemoryResourceContainer.
+void init_hkMemoryResourceContainerClass()
+{
+    hkClass_ctor(&hkMemoryResourceContainerClass_2, "hkMemoryResourceContainer", &hkResourceContainerClass, 0x40, NULL, 0, NULL, 0, &hkMemoryResourceContainer_Members,
+                  4, NULL, NULL, 0, 1);
+}
+}   // namespace ns_init_hkMemoryResourceContainerClass
+
+// @f4 0x142b00fa0
+namespace ns_init_hkMemoryResourceContainerTypeInfo {
+extern const char* hkMemoryResourceContainerTypeInfo;
+extern const char* hkMemoryResourceContainerTypeInfo_m_scopedName;
+extern void* hkMemoryResourceContainerTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkMemoryResourceContainerTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkMemoryResourceContainerTypeInfo_m_vtable;
+extern unsigned __int64 hkMemoryResourceContainerTypeInfo_m_size;
+void* getVtablehkMemoryResourceContainer();
+void finishLoadedObjecthkMemoryResourceContainer_hkResourceHandleReflection(void* apObject);
+void cleanupLoadedObjecthkMemoryResourceContainer(void* apObject);
+
+void init_hkMemoryResourceContainerTypeInfo()
+{
+	void* pType = getVtablehkMemoryResourceContainer();
+	hkMemoryResourceContainerTypeInfo = "hkMemoryResourceContainer";
+	hkMemoryResourceContainerTypeInfo_m_scopedName = "!hkMemoryResourceContainer";
+	hkMemoryResourceContainerTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkMemoryResourceContainer_hkResourceHandleReflection;
+	hkMemoryResourceContainerTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkMemoryResourceContainer;
+	hkMemoryResourceContainerTypeInfo_m_vtable = pType;
+	hkMemoryResourceContainerTypeInfo_m_size = 0x40;
+}
+}   // namespace ns_init_hkMemoryResourceContainerTypeInfo
+
+// @f4 0x142b01000
+namespace ns_init_hkMemoryResourceHandleClass {
+extern unsigned char hkMemoryResourceHandle_Members[];
+extern unsigned char hkMemoryResourceHandleClass[];
+extern unsigned char hkResourceHandleClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkMemoryResourceHandleClass()
+{
+    hkClass_ctor(hkMemoryResourceHandleClass, "hkMemoryResourceHandle", hkResourceHandleClass, 48, 0, 0, 0, 0, hkMemoryResourceHandle_Members, 3, 0, 0, 0, 3);
+}
+}   // namespace ns_init_hkMemoryResourceHandleClass
+
+// @f4 0x142b01070
+namespace ns_init_hkMemoryResourceHandleExternalLinkClass {
+// Registers a Havok memory-resource handle descriptor with the global link table.
+extern char hkMemoryResourceHandleExternalLinkClass[];
+extern char hkMemoryResourceHandle_ExternalLinkClass_Members[];
+
+extern void* hkClass_ctor(void* dest, const char* name, void* flags, uint32_t tag,
+                           void* slot0, uint32_t field14, void* field18, uint32_t field20,
+                           void* record, uint32_t kind, void* field38, void* field40,
+                           uint32_t field48, uint32_t field4c);
+
+void init_hkMemoryResourceHandleExternalLinkClass()
+{
+    hkClass_ctor(&hkMemoryResourceHandleExternalLinkClass, "hkMemoryResourceHandleExternalLink", nullptr, 16,
+                  nullptr, 0, nullptr, 0, &hkMemoryResourceHandle_ExternalLinkClass_Members, 2, nullptr, nullptr, 0, 1);
+}
+}   // namespace ns_init_hkMemoryResourceHandleExternalLinkClass
+
+// @f4 0x142b010e0
+namespace ns_init_hkMemoryResourceHandleTypeInfo {
+extern const char* hkMemoryResourceHandleTypeInfo;
+extern const char* hkMemoryResourceHandleTypeInfo_m_scopedName;
+extern void* hkMemoryResourceHandleTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkMemoryResourceHandleTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkMemoryResourceHandleTypeInfo_m_vtable;
+extern unsigned __int64 hkMemoryResourceHandleTypeInfo_m_size;
+void* getVtablehkMemoryResourceHandle();
+void finishLoadedObjecthkMemoryResourceHandle(void* apObject);
+void cleanupLoadedObjecthkMemoryResourceHandle(void* apObject);
+
+void init_hkMemoryResourceHandleTypeInfo()
+{
+	void* pType = getVtablehkMemoryResourceHandle();
+	hkMemoryResourceHandleTypeInfo = "hkMemoryResourceHandle";
+	hkMemoryResourceHandleTypeInfo_m_scopedName = "!hkMemoryResourceHandle";
+	hkMemoryResourceHandleTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkMemoryResourceHandle;
+	hkMemoryResourceHandleTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkMemoryResourceHandle;
+	hkMemoryResourceHandleTypeInfo_m_vtable = pType;
+	hkMemoryResourceHandleTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkMemoryResourceHandleTypeInfo
+
+// @f4 0x142b01140
+namespace ns_init_hkResourceBaseClass {
+class hkClass;
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+
+extern hkClass hkResourceBaseClass;
+extern const hkClass hkReferencedObjectClass_2;
+extern hkClassEnum const hkResourceBaseEnums[];
+
+// Constructs an hkClass in place (Havok reflection: name, parent, size, interfaces, enums, members, defaults,
+// attributes, flags, version).
+void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClass, int objectSizeInBytes,
+                   const hkClass* const* implementedInterfaces, int numImplementedInterfaces,
+                   const hkClassEnum* declaredEnums, int numDeclaredEnums,
+                   const hkClassMember* declaredMembers, int numDeclaredMembers,
+                   const void* defaults, const hkCustomAttributes* attributes, uint32_t flags, uint32_t version);
+
+// src: string in the exe ("hkResourceBase"); named like the bound hkClassInit_ siblings
+void hkClassInit_hkResourceBase()
+{
+    hkClass_ctor(&hkResourceBaseClass, "hkResourceBase", &hkReferencedObjectClass_2, 0x10, 0, 0, hkResourceBaseEnums, 1, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkResourceBaseClass
+
+// @f4 0x142b011a0
+namespace ns_init_hkResourceContainerClass {
+extern unsigned char hkResourceBaseClass[];
+extern unsigned char hkResourceContainerClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
+
+void init_hkResourceContainerClass()
+{
+    hkClass_ctor(hkResourceContainerClass, "hkResourceContainer", hkResourceBaseClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkResourceContainerClass
+
+// @f4 0x142b01200
+namespace ns_init_hkResourceHandleClass {
+extern unsigned char hkResourceBaseClass[];
+extern unsigned char hkResourceHandleClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, int64_t, int, int64_t, int64_t, int, int);
+
+void init_hkResourceHandleClass()
+{
+    hkClass_ctor(hkResourceHandleClass, "hkResourceHandle", hkResourceBaseClass, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkResourceHandleClass

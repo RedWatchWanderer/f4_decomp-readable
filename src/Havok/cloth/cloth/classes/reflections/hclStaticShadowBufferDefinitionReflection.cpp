@@ -1,0 +1,172 @@
+// Functions of Havok/cloth/cloth/classes/reflections/hclStaticShadowBufferDefinitionReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+
+// @f4 0x141e02b30
+namespace ns_finishLoadedObjecthclStaticShadowBufferDefinition {
+extern "C" void* hclBufferDefinition_vftable;
+extern "C" void* hclStaticShadowBufferDefinition_vftable;
+extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self);
+
+struct hclStaticShadowBufferDefinition {
+    void* vtable;
+    uint64_t unk08;
+    void* vtable10;
+};
+
+extern "C" void finishLoadedObjecthclStaticShadowBufferDefinition(hclStaticShadowBufferDefinition* self)
+{
+    if (self == nullptr) {
+        return;
+    }
+    self->vtable = &hclBufferDefinition_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&self->vtable10);
+    self->vtable = &hclStaticShadowBufferDefinition_vftable;
+}
+}   // namespace ns_finishLoadedObjecthclStaticShadowBufferDefinition
+
+// @f4 0x141e02b70
+namespace ns_cleanupLoadedObjecthclStaticShadowBufferDefinition {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthclStaticShadowBufferDefinition(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthclStaticShadowBufferDefinition
+
+// @f4 0x141e02b80
+namespace ns_getVtablehclStaticShadowBufferDefinition {
+// Constructs the buffer member in place and returns its address.  src: reasoned name
+extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* member, int value);
+
+// The buffer definition's vtable.  src: RTTI (??_7hclBufferDefinition@@6B@)
+extern "C" char hclBufferDefinition_vftable[];
+
+// The static shadow buffer definition's vtable.
+// src: RTTI (??_7hclStaticShadowBufferDefinition@@6B@)
+extern "C" char hclStaticShadowBufferDefinition_vftable[];
+
+// The generic buffer definition.  src: RTTI (class key hclBufferDefinition)
+struct hclBufferDefinition {
+    void* vtbl;         // +0x00
+    char pad08[8];      // +0x08
+    char member[0x88];  // +0x10
+
+    hclBufferDefinition()
+    {
+        vtbl = hclBufferDefinition_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(member, 0);
+    }
+};
+
+// Returns the static shadow buffer definition's vtable for the class registry.
+void* getVtablehclStaticShadowBufferDefinition()
+{
+    hclBufferDefinition instance;
+    return hclStaticShadowBufferDefinition_vftable;
+}
+}   // namespace ns_getVtablehclStaticShadowBufferDefinition
+
+// @f4 0x141e02bb0
+namespace ns_hclStaticShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag {
+struct Member10
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x8];
+	Member10 k10;
+};
+extern void* hclBufferDefinition_vftable[];
+void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* apThis);
+extern void* hclStaticShadowBufferDefinition_vftable[];
+
+Object* hclStaticShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag(Object* apThis)
+{
+	apThis->pVtable = hclBufferDefinition_vftable;
+	hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apThis->k10);
+	apThis->pVtable = hclStaticShadowBufferDefinition_vftable;
+	return apThis;
+}
+}   // namespace ns_hclStaticShadowBufferDefinition_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141e02be0
+namespace ns_hclStaticShadowBufferDefinition_dtor {
+struct Heap;struct HeapVtable{void* v0;void* v1;void* v2;void* v3;void (*Free)(Heap*,void*,int);};struct Heap{HeapVtable* vtable;void Free(void* p,int n){vtable->Free(this,p,n);}};extern Heap hkContainerHeapAllocator_s_alloc;extern void* hkBaseObject_vftable[];struct Array{void* data;int count,capacity;void Clear(int stride){count=0;if(capacity>=0)hkContainerHeapAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*stride);data=0;capacity=0x80000000u;}};struct Part{void* data;void hkStringPtr_dtor();};struct Object{void* vtable;void* field8;Part part;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;Array a,b,c,d,e;void hclStaticShadowBufferDefinition_dtor();};void Object::hclStaticShadowBufferDefinition_dtor(){e.Clear(2);d.Clear(16);c.Clear(16);b.Clear(16);a.Clear(16);part.hkStringPtr_dtor();vtable=hkBaseObject_vftable;}
+}   // namespace ns_hclStaticShadowBufferDefinition_dtor
+
+// @f4 0x141e02d50
+namespace ns_hclStaticShadowBufferDefinition_operator_delete {
+// Header Havok puts in front of every reference-counted allocation; the allocator remembers the
+// block size there.
+// src: PDB 1.10.155 hkReferencedObject
+struct hkReferencedObject
+{
+    unsigned char padding[0xa];
+    unsigned short m_memSizeAndFlags;
+};
+
+// src: PDB 1.10.155 hkMemoryAllocator
+struct Alloc
+{
+    virtual ~Alloc();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, unsigned int numBytes);
+};
+
+// The per-thread router; slot 11 is the heap allocator.
+// src: PDB 1.10.155 hkMemoryRouter
+struct Router
+{
+    Alloc* m_allocators[12];
+};
+
+extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned hkMemoryRouter_s_memoryRouter;
+
+// hclStaticShadowBufferDefinition::operator delete  // src: PDB 1.10.155
+void hclStaticShadowBufferDefinition_operator_delete(unsigned short* p, unsigned __int64 nbytes)
+{
+    unsigned short count = p[5];
+    unsigned __int64 size = nbytes;
+    if (count != 0xFFFF)
+        size = count;
+
+    Router* router = (Router*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    router->m_allocators[11]->blockFree(p, (unsigned int)size);
+}
+}   // namespace ns_hclStaticShadowBufferDefinition_operator_delete
+
+// @f4 0x141e02da0
+namespace ns_hclStaticShadowBufferDefinition_scalar_deleting_dtor {
+void hclStaticShadowBufferDefinition_dtor(void* object);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
+
+// src: RTTI hclStaticShadowBufferDefinition; REASONED destroys the object and conditionally releases its storage.
+void* DeletehclStaticShadowBufferDefinition(void* object, uint32_t flags) {
+    hclStaticShadowBufferDefinition_dtor(object);
+    if (flags & 1) {
+        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
+        const uint32_t size = storedSize == 0xFFFF ? 152 : storedSize;
+        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        void* allocator = *reinterpret_cast<void**>(context + 0x58);
+        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
+        methods[2](allocator, object, size);
+    }
+    return object;
+}
+}   // namespace ns_hclStaticShadowBufferDefinition_scalar_deleting_dtor

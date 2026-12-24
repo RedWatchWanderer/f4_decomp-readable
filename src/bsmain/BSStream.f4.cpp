@@ -1,0 +1,254 @@
+// Functions of bsmain/BSStream in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <xmmintrin.h>
+#include <intrin.h>
+
+// @f4 0x141cdff60
+namespace ns_BSStream_RegisterSaveObject {
+// src: PC_PDB_2019 0x141cdff60
+
+class BSFixedString
+{
+public:
+    const char* QString() const;
+    const char* pData;
+};
+
+struct NiRTTI
+{
+    const char* pcName;
+    const NiRTTI* pkBaseRTTI;
+};
+
+extern "C" NiRTTI NiObjectNET_ms_RTTI;   // NiObjectNET RTTI
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        const long lCount = _InterlockedDecrement(&m_uiRefCount);
+        if (lCount == 0)
+            DeleteThis();
+    }
+    virtual void DeleteThis();
+    volatile long m_uiRefCount;   // +08
+};
+
+class NiObject : public NiRefObject
+{
+public:
+    virtual const NiRTTI* GetRTTI() const;
+    bool IsKindOf(const NiRTTI& arRTTI) const
+    {
+        for (const NiRTTI* p = GetRTTI(); p; p = p->pkBaseRTTI) {
+            if (p == &arRTTI)
+                return true;
+        }
+        return false;
+    }
+};
+
+inline bool NiIsKindOf(const NiRTTI* apRTTI, const NiObject* apObject)
+{
+    return apObject && apObject->IsKindOf(*apRTTI);
+}
+
+class NiObjectNET : public NiObject
+{
+public:
+    BSFixedString m_kName;   // +10
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    NiPointer(const NiPointer& arOther) : m_pObject(arOther.m_pObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject) {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    NiPointer& operator=(const NiPointer& arOther) { return operator=(arOther.m_pObject); }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    bool operator==(const T* apObject) const { return m_pObject == apObject; }
+    bool operator!=(const T* apObject) const { return m_pObject != apObject; }
+    bool operator==(const NiPointer& arOther) const { return m_pObject == arOther.m_pObject; }
+    bool operator!=(const NiPointer& arOther) const { return m_pObject != arOther.m_pObject; }
+    T* m_pObject;
+};
+
+class BSStream;
+
+class BSReference : public NiObject
+{
+protected:
+    friend class BSStream;
+    BSReference(const char* apName);
+    char pad10[0x18 - 0x10];
+};
+
+class BSNodeReferences : public NiObject
+{
+protected:
+    friend class BSStream;
+    bool AddParentRef(BSStream& arStream, NiObject* apObject);
+};
+
+template <class T>
+class NiTNewInterface;
+
+template <class T, class TAlloc>
+class NiTLargeArray
+{
+public:
+    virtual ~NiTLargeArray();
+    void SetSize(unsigned int uiMaxSize);
+    unsigned int GetSize() const { return m_uiSize; }
+    void SetAt(unsigned int uiIndex, const T& element)
+    {
+        if (uiIndex >= m_uiSize) {
+            m_uiSize = uiIndex + 1;
+            if (element != T(0))
+                m_uiESize++;
+        }
+        else {
+            if (element != T(0)) {
+                if (m_pBase[uiIndex] == T(0))
+                    m_uiESize++;
+            }
+            else {
+                if (m_pBase[uiIndex] != T(0))
+                    m_uiESize--;
+            }
+        }
+        m_pBase[uiIndex] = element;
+    }
+    unsigned int SetAtGrow(unsigned int uiIndex, const T& element)
+    {
+        if (uiIndex >= m_uiMaxSize)
+            SetSize(uiIndex + m_uiGrowBy);
+        SetAt(uiIndex, element);
+        return uiIndex;
+    }
+    unsigned int Add(const T& element) { return SetAtGrow(m_uiSize, element); }
+
+    T* m_pBase;               // +08
+    unsigned int m_uiMaxSize; // +10
+    unsigned int m_uiSize;    // +14
+    unsigned int m_uiESize;   // +18
+    unsigned int m_uiGrowBy;  // +1C
+};
+
+template <class T>
+class NiTPointerAllocator;
+
+template <class TKEY, class TVAL>
+struct NiTMapItem
+{
+    NiTMapItem* m_pkNext;   // +00
+    TKEY m_key;             // +08
+    TVAL m_val;             // +10
+};
+
+template <class TAlloc, class TKEY, class TVAL>
+class NiTMapBase
+{
+public:
+    typedef NiTMapItem<TKEY, TVAL> Item;
+    virtual ~NiTMapBase();
+    virtual unsigned int KeyToHashIndex(TKEY key) const;
+    virtual bool IsKeysEqual(TKEY key1, TKEY key2) const;
+
+    bool GetAt(TKEY key, TVAL& val) const
+    {
+        unsigned int uiIndex = KeyToHashIndex(key);
+        Item* pkItem = m_ppkHashTable[uiIndex];
+        while (pkItem) {
+            if (IsKeysEqual(key, pkItem->m_key)) {
+                val = pkItem->m_val;
+                return true;
+            }
+            pkItem = pkItem->m_pkNext;
+        }
+        return false;
+    }
+    void SetAt(TKEY key, TVAL val);
+
+    unsigned int m_uiHashSize;   // +08
+    Item** m_ppkHashTable;       // +10
+    unsigned int m_uiCount;      // +18
+};
+
+class NiStream
+{
+public:
+    virtual ~NiStream();
+    virtual bool RegisterSaveObject(NiObject* apObject);
+
+    char pad008[0x318 - 0x8];
+    NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject> > > m_kObjects;   // +318
+    char pad338[0x3b0 - 0x338];
+    NiTMapBase<NiTPointerAllocator<unsigned __int64>, const NiObject*, unsigned int> m_kRegisterMap;   // +3B0
+};
+
+class BSStream : public NiStream
+{
+public:
+    virtual bool RegisterSaveObject(NiObject* apObject);
+    NiObjectNET* GetObjectReference(const char* apName);
+
+    char pad3d0[0x6f8 - 0x3d0];
+    void* pObjectRefMap;                         // +6F8
+    NiPointer<BSNodeReferences> spNodeReferences; // +700
+};
+
+bool BSStream::RegisterSaveObject(NiObject* apObject)
+{
+    if (pObjectRefMap) {
+        NiObject* pSaveObject = apObject;
+        unsigned int uiLinkID;
+        if (m_kRegisterMap.GetAt(apObject, uiLinkID))
+            return false;
+
+        NiPointer<BSReference> spReference;
+        NiObjectNET* pObjectNET = apObject ? (apObject->IsKindOf(NiObjectNET_ms_RTTI) ? static_cast<NiObjectNET*>(apObject) : 0) : 0;
+        if (pObjectNET && GetObjectReference(pObjectNET->m_kName.QString())) {
+            spReference = new BSReference(pObjectNET->m_kName.QString());
+            pSaveObject = spReference;
+        }
+        else {
+            spNodeReferences->AddParentRef(*this, apObject);
+        }
+        m_kRegisterMap.SetAt(apObject, m_kObjects.GetSize());
+        m_kObjects.Add(NiPointer<NiObject>(pSaveObject));
+        return true;
+    }
+    return NiStream::RegisterSaveObject(apObject);
+}
+}   // namespace ns_BSStream_RegisterSaveObject

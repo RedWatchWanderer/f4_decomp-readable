@@ -1,0 +1,544 @@
+// Functions of game/magic/DamageEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stddef.h>
+#include <stdint.h>
+#include <intrin.h>
+
+// @f4 0x140c59750
+namespace ns_lambda_3917b636_operator_call_DamageEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_DamageEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_DamageEffect
+
+// @f4 0x140c597a0
+namespace ns_lambda_4b841932_operator_call_DamageEffect {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_DamageEffect(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_DamageEffect
+
+// @f4 0x140c59800
+namespace ns_lambda_35c53ae9_operator_call {
+struct WorldReference;
+
+struct ReferencePointer
+{
+    WorldReference* reference;
+};
+
+struct ReferenceTable
+{
+    unsigned char tableState[0x22400];
+    uint32_t lock;
+};
+
+struct ReferenceManager
+{
+    unsigned char managerState[0x200];
+    ReferenceTable references;
+};
+
+struct ReferenceVisitor
+{
+    uint32_t changeFlags;
+};
+
+extern ReferenceManager* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(ReferenceTable* table, WorldReference* reference, uint32_t changeFlags);
+
+bool lambda_35c53ae9_operator_call(const ReferenceVisitor* visitor, const ReferencePointer& entry)
+{
+    WorldReference* reference = entry.reference;
+    if (reference)
+    {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->references, reference, visitor->changeFlags);
+    }
+    return false;
+}
+}   // namespace ns_lambda_35c53ae9_operator_call
+
+// @f4 0x140c59880
+namespace ns_lambda_9cfa07d4_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_9cfa07d4_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_9cfa07d4_operator_call
+
+// @f4 0x140c59900
+namespace ns_lambda_b8a964ed_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_b8a964ed_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_b8a964ed_operator_call
+
+// @f4 0x140c59990
+namespace ns_lambda_84fab872_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_84fab872_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_84fab872_operator_call
+
+// @f4 0x140c599e0
+namespace ns_lambda_84fab872_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_84fab872_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_84fab872_helper_func_cdecl
+
+// @f4 0x140c59a60
+namespace ns_lambda_ffd45cbf_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_ffd45cbf_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_ffd45cbf_operator_call
+
+// @f4 0x140c59a80
+namespace ns_lambda_ffd45cbf_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_ffd45cbf_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_ffd45cbf_helper_func_cdecl
+
+// @f4 0x140c59ab0
+namespace ns_lambda_07af6b5c_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_07af6b5c_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_07af6b5c_operator_call
+
+// @f4 0x140c59b00
+namespace ns_lambda_07af6b5c_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_07af6b5c_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_07af6b5c_helper_func_cdecl
+
+// @f4 0x140c59b60
+namespace ns_DamageEffect_ctor {
+char* BSTSingletonImplicit_ActorValue_QInstance();
+void ValueModifierEffect_ctor_Actor_MagicItem_EffectItem_ActorValueInfo(char*, char*, char*, char*, char*);
+extern char DamageEffect_vftable[];
+
+// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+char* DamageEffect_ctor(char* arg0, char* arg1, char* arg2, char* arg3)
+{
+    char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
+    char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
+    ValueModifierEffect_ctor_Actor_MagicItem_EffectItem_ActorValueInfo(arg0, arg1, arg2, arg3, value2);
+    *reinterpret_cast<char**>(arg0) = DamageEffect_vftable;
+    return arg0;
+}
+}   // namespace ns_DamageEffect_ctor
+
+// @f4 0x140c59be0
+namespace ns_DamageEffect_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class DamageEffect;
+
+void ActiveEffect_dtor(DamageEffect* object);  // DamageEffect's destructor
+
+// src: RTTI (slot 0 of DamageEffect's vtable, .?AVDamageEffect@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(DamageEffect* object, unsigned int flags)
+{
+    ActiveEffect_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_DamageEffect_scalar_deleting_dtor
+
+// @f4 0x142a950f0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect
+
+// @f4 0x142a95120
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DamageEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DamageEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DamageEffect
+
+// @f4 0x142a95130
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect
+
+// @f4 0x142a95140
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2
+
+// @f4 0x142a95150
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3
+
+// @f4 0x142a95160
+namespace ns_init_DEG_15_DamageEffect {
+extern float DEG_1_DamageEffect;
+extern float real_41700000;
+extern float DEG_15_DamageEffect;
+
+void init_DEG_15_DamageEffect()
+{
+	DEG_15_DamageEffect = real_41700000 * DEG_1_DamageEffect;
+}
+}   // namespace ns_init_DEG_15_DamageEffect
+
+// @f4 0x142a95180
+namespace ns_init_DEG_1_DamageEffect {
+extern float DEG_TO_RAD_DamageEffect;
+extern float DEG_1_DamageEffect;
+
+void init_DEG_1_DamageEffect()
+{
+    DEG_1_DamageEffect = DEG_TO_RAD_DamageEffect;
+}
+}   // namespace ns_init_DEG_1_DamageEffect
+
+// @f4 0x142a951a0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DamageEffect {
+extern unsigned char EmptyIdentifierSC_DamageEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_DamageEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DamageEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DamageEffect
+
+// @f4 0x142a951b0
+namespace ns_init_damageRegistrar {
+extern unsigned char damageRegistrar[];
+
+void DamageEffect_Instantiate();
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
+void ValueModifierEffect_CheckTarget();
+
+void init_damageRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(damageRegistrar, 45, DamageEffect_Instantiate, 0, ValueModifierEffect_CheckTarget);
+}
+}   // namespace ns_init_damageRegistrar
+
+// @f4 0x142a951e0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_DamageEffect {
+extern float fHk2BSScaleSC_DamageEffect;
+extern float fBS2HkScaleSC_DamageEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_DamageEffect()
+{
+    fBS2HkScaleSC_DamageEffect = 1.0f / fHk2BSScaleSC_DamageEffect;
+    return 1.0f / fHk2BSScaleSC_DamageEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DamageEffect
+
+// @f4 0x142a95200
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DamageEffect {
+extern float DEG_15_DamageEffect;
+extern float fMaxAngleToConsiderForwardC_DamageEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_DamageEffect()
+{
+    fMaxAngleToConsiderForwardC_DamageEffect = DEG_15_DamageEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DamageEffect
+
+// @f4 0x142a95220
+namespace ns_init_Movement_Constants_fSmallAngleS_DamageEffect {
+extern float DEG_1_DamageEffect;
+extern float fSmallAngleS_DamageEffect;
+
+void init_Movement_Constants_fSmallAngleS_DamageEffect()
+{
+    fSmallAngleS_DamageEffect = DEG_1_DamageEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_DamageEffect
+
+// @f4 0x142a95240
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DamageEffect {
+extern float DEG_1_DamageEffect;
+extern float fSmallAngleSpeedS_DamageEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_DamageEffect()
+{
+    fSmallAngleSpeedS_DamageEffect = DEG_1_DamageEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DamageEffect
+
+// @f4 0x142a95260
+namespace ns_init_bhkConvert_vBS2HkScaleSC_DamageEffect {
+extern float fBS2HkScaleSC_DamageEffect;
+extern float vBS2HkScaleSC_DamageEffect;
+extern float vBS2HkScaleSC_m128_f32_1_DamageEffect;
+extern float vBS2HkScaleSC_m128_f32_2_DamageEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_DamageEffect()
+{
+	vBS2HkScaleSC_DamageEffect = fBS2HkScaleSC_DamageEffect;
+	vBS2HkScaleSC_m128_f32_1_DamageEffect = fBS2HkScaleSC_DamageEffect;
+	vBS2HkScaleSC_m128_f32_2_DamageEffect = fBS2HkScaleSC_DamageEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DamageEffect
+
+// @f4 0x142a95290
+namespace ns_init_bhkConvert_vHk2BSScaleSC_DamageEffect {
+extern float fHk2BSScaleSC_DamageEffect;
+extern float vHk2BSScaleSC_DamageEffect;
+extern float vHk2BSScaleSC_m128_f32_1_DamageEffect;
+extern float vHk2BSScaleSC_m128_f32_2_DamageEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_DamageEffect()
+{
+	vHk2BSScaleSC_DamageEffect = fHk2BSScaleSC_DamageEffect;
+	vHk2BSScaleSC_m128_f32_1_DamageEffect = fHk2BSScaleSC_DamageEffect;
+	vHk2BSScaleSC_m128_f32_2_DamageEffect = fHk2BSScaleSC_DamageEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DamageEffect
+
+// @f4 0x142bd4c90
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect
+
+// @f4 0x142bd4cf0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect
+
+// @f4 0x142bd4d00
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_2
+
+// @f4 0x142bd4d10
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DamageEffect_3

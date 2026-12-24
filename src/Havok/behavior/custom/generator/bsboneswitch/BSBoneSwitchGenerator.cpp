@@ -1,0 +1,674 @@
+// Functions of Havok/behavior/custom/generator/bsboneswitch/BSBoneSwitchGenerator in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+#include <stdint.h>
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
+
+// @f4 0x141f5f060
+namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor {
+// Havok heap interface; slot 4 returns a buffer to the heap.
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+    virtual void* bufAlloc(int& requestedBytes);
+    virtual void bufFree(void* p, int numBytes);
+};
+
+// The container heap allocator object.
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+// Havok array of 8-byte elements on the container heap.
+struct PointerArray {
+    void hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor();
+
+    void** data;
+    int size;
+    int capacityAndFlags;
+};
+
+// Empties the array and frees its buffer unless the buffer is not owned.
+void PointerArray::hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor()
+{
+    size = 0;
+    if (capacityAndFlags >= 0) {
+        hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
+        allocator->bufFree(data, (capacityAndFlags & 0x3fffffff) * static_cast<int>(sizeof(void*)));
+    }
+    data = 0;
+    capacityAndFlags = static_cast<int>(0x80000000);
+}
+}   // namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_dtor
+
+// @f4 0x141f5f0d0
+namespace ns_BSBoneSwitchGenerator_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* BSBoneSwitchGenerator_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_BSBoneSwitchGenerator_operator_new
+
+// @f4 0x141f5f100
+namespace ns_BSBoneSwitchGeneratorBoneData_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* BSBoneSwitchGeneratorBoneData_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_BSBoneSwitchGeneratorBoneData_operator_new
+
+// @f4 0x141f5f130
+namespace ns_BSBoneSwitchGenerator_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
+void BSBoneSwitchGenerator_operator_delete(void* p, hk_size_t nbytes)
+{
+    hkReferencedObject::operator delete(p, nbytes);
+}
+}   // namespace ns_BSBoneSwitchGenerator_operator_delete
+
+// @f4 0x141f5f190
+namespace ns_BSBoneSwitchGenerator_scalar_deleting_dtor {
+// BSBoneSwitchGenerator_scalar_deleting_dtor: BSBoneSwitchGenerator, virtual function slot 0 (the deleting destructor).
+// Runs the destructor body, then frees the object to the thread's Havok heap, using the stored
+// allocation size unless it is the 0xffff marker (then the class size, 0xb0).
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+class HavokHeap
+{
+public:
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void BlockFree(void* a_block, int a_bytes);
+};
+
+struct HavokMemoryRouter
+{
+    unsigned char pad00[0x58];
+    HavokHeap* heap;
+};
+
+class BSBoneSwitchGenerator
+{
+public:
+    virtual void Unk_00();
+
+    BSBoneSwitchGenerator* BSBoneSwitchGenerator_scalar_deleting_dtor(unsigned int a_flags);
+    void BSBoneSwitchGenerator_dtor();
+
+    uint16_t pad08;
+    uint16_t memSizeAndFlags;
+};
+
+BSBoneSwitchGenerator* BSBoneSwitchGenerator::BSBoneSwitchGenerator_scalar_deleting_dtor(unsigned int a_flags)
+{
+    BSBoneSwitchGenerator_dtor();
+    if (a_flags & 1) {
+        int size = 0xb0;
+        if (memSizeAndFlags != 0xffff) {
+            size = memSizeAndFlags;
+        }
+        static_cast<HavokMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter))->heap->BlockFree(this, size);
+    }
+    return this;
+}
+}   // namespace ns_BSBoneSwitchGenerator_scalar_deleting_dtor
+
+// @f4 0x141f5f1f0
+namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate {
+typedef void* Element;
+
+struct Allocator
+{
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void ReturnMemory(void*, int);
+};
+struct Array
+{
+    Element* data;
+    int count;
+    int capacity;
+    void hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(Allocator& allocator);
+};
+// src: New Vegas Havok array clear and deallocate reference.
+void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate(Allocator& allocator)
+{
+    count = 0;
+    if ((capacity & 0x80000000) == 0)
+        allocator.ReturnMemory(data, (capacity & 0x3fffffff) * sizeof(Element));
+    data = 0;
+    capacity = 0x80000000;
+}
+}   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_clearAndDeallocate
+
+// @f4 0x141f5f250
+namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack {
+// src: New Vegas reference; FO4 target uses its address-specific name.
+typedef void* Element;
+template<class T> inline void ConstructWithCopy(T* destination, int count, const T& value) {
+ for(int i=0; i<count; ++i) destination[i]=value;
+}
+struct Allocator;
+extern void hkArrayUtil_reserveMore(Allocator&, void*, int);
+struct Array {
+ Element* data; int count; int capacity;
+ void hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& allocator, const Element& value);
+};
+void Array::hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack(Allocator& allocator, const Element& value) {
+ if(count==(capacity&0x3fffffff)) hkArrayUtil_reserveMore(allocator,this,sizeof(Element));
+ ConstructWithCopy(data+count,1,value);
+ ++count;
+}
+}   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_pushBack
+
+// @f4 0x141f5f2a0
+namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly {
+struct ArrayAllocator;
+struct ArrayStorage;
+struct ReserveResult
+{
+    int32_t status;
+};
+
+void hkArrayUtil_reserve(ReserveResult* result, ArrayAllocator* allocator, ArrayStorage* array,
+                   int32_t requestedCapacity, uint32_t elementSize);
+
+struct ArrayStorage
+{
+    void* elements;
+    int32_t size;
+    int32_t capacityAndFlags;
+
+    ReserveResult* hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(ReserveResult* result, ArrayAllocator* allocator, int32_t requestedCapacity);
+};
+
+ReserveResult* ArrayStorage::hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly(ReserveResult* result, ArrayAllocator* allocator, int32_t requestedCapacity)
+{
+    if ((capacityAndFlags & 0x3fffffff) < requestedCapacity)
+    {
+        hkArrayUtil_reserve(result, allocator, this, requestedCapacity, sizeof(void*));
+    }
+    else
+    {
+        result->status = 0;
+    }
+    return result;
+}
+}   // namespace ns_hkArrayBase_BSBoneSwitchGeneratorBoneData_reserveExactly
+
+// @f4 0x141f5f2f0
+namespace ns_hkArrayBase_bool_setSize_hkMemoryAllocator_int {
+class hkMemoryAllocator;
+
+// Result code of Havok operations.
+struct hkResult
+{
+    int m_enum;
+};
+
+// Havok array of bytes (hkArray<hkUint8>).
+struct hkByteArray
+{
+    enum
+    {
+        CAPACITY_MASK = 0x3fffffff
+    };
+
+    uint8_t* m_data;
+    int m_size;              // 0x08
+    int m_capacityAndFlags;  // 0x0c
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void hkArrayBase_bool_setSize(hkMemoryAllocator& allocator, int size);
+};
+
+void hkArrayUtil_reserve(hkResult* result, hkMemoryAllocator& allocator, void* array, int requestedCapacity, int sizeOfT);
+
+// Resizes the array, growing the buffer to at least double its capacity when it is too small.
+void hkByteArray::hkArrayBase_bool_setSize(hkMemoryAllocator& allocator, int size)
+{
+    if (getCapacity() < size)
+    {
+        int doubled = 2 * getCapacity();
+        int newCapacity = size < doubled ? doubled : size;
+        hkResult result;
+        hkArrayUtil_reserve(&result, allocator, this, newCapacity, 1);
+    }
+    m_size = size;
+}
+}   // namespace ns_hkArrayBase_bool_setSize_hkMemoryAllocator_int
+
+// @f4 0x141f5f360
+namespace ns_hkArray_clearAndDeallocate_BSBoneSwitchGenerator {
+struct PhysicsArrayStorage {
+    void* data;
+    int32_t size;
+    int32_t capacityAndFlags;
+};
+typedef void (*ReleasePhysicsBlock)(void*, void*, uint32_t);
+extern ReleasePhysicsBlock* hkContainerHeapAllocator_s_alloc;
+
+// src: REASONED; Frees owned physics array storage and resets the header.
+void hkArray_clearAndDeallocate_BSBoneSwitchGenerator(PhysicsArrayStorage* array) {
+    const int32_t capacityAndFlags = array->capacityAndFlags;
+    array->size = 0;
+    if (capacityAndFlags >= 0) {
+        hkContainerHeapAllocator_s_alloc[4](&hkContainerHeapAllocator_s_alloc, array->data, (capacityAndFlags & 0x3fffffffu) * 8);
+    }
+    array->data = nullptr;
+    array->capacityAndFlags = INT32_MIN;
+}
+}   // namespace ns_hkArray_clearAndDeallocate_BSBoneSwitchGenerator
+
+// @f4 0x141f5f3d0
+namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_pushBack {
+// pushBack: appends an 8-byte element to an array, growing the buffer through the container allocator first
+// when it is full. Written after the Havok 2014.1.0 SDK headers (hkArray, hkArrayUtil, hkMemoryAllocator); private
+// stand-ins until include/ has them.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Memory/Allocator/hkMemoryAllocator.h
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;   // the allocator of container buffers
+
+inline hkMemoryAllocator& ContainerAllocator()
+{
+    return hkContainerHeapAllocator_s_alloc;
+}
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the plain-data overload)
+struct hkArrayUtil
+{
+    template <class T>
+    static void constructWithCopy(T* t, int n, const T& tcopy)
+    {
+        for (int i = 0; i < n; ++i)
+            t[i] = tcopy;
+    }
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArray.h and .inl
+template <class T>
+class hkArray
+{
+public:
+    enum
+    {
+        CAPACITY_MASK = 0x3FFFFFFF
+    };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    void pushBack(const T& t);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+void hkArrayUtil_reserveMore(hkMemoryAllocator& a, void* array, int sizeElem);   // hkArrayUtil::_reserveMore
+
+template <class T>
+void hkArray<T>::pushBack(const T& t)
+{
+    if (m_size == getCapacity())
+        hkArrayUtil_reserveMore(ContainerAllocator(), this, sizeof(T));
+    hkArrayUtil::constructWithCopy<T>(m_data + m_size, 1, t);
+    m_size++;
+}
+
+template void hkArray<uint64_t>::pushBack(const uint64_t& t);
+}   // namespace ns_hkArray_BSBoneSwitchGeneratorBoneData_hkContainerHeapAllocator_pushBack
+
+// @f4 0x141f5f430
+namespace ns_hkArray_reserveExactly_BSBoneSwitchGenerator {
+// Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
+class hkMemoryAllocator;
+
+// Success or failure.  src: modding community (Buffout 4 PDB)
+enum hkResultEnum {
+    HK_SUCCESS = 0,
+    HK_FAILURE = 1
+};
+
+// src: modding community (Buffout 4 PDB)
+struct hkResult {
+    hkResult(hkResultEnum value) : m_enum(value) {}
+
+    hkResultEnum m_enum;
+};
+
+// Havok's untyped array growth.  src: modding community (Buffout 4 PDB)
+struct hkArrayUtil {
+    // hkArrayUtil::_reserve  // src: modding community (Buffout 4 PDB)
+    static hkResult hkArrayUtil_reserve(hkMemoryAllocator& allocator, void* array, int requestedCapacity, int elementSize);
+    // hkArrayUtil::_reserveMore  // src: modding community (Buffout 4 PDB)
+    static void hkArrayUtil_reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
+};
+
+// src: RTTI (class key)
+class BSBoneSwitchGeneratorBoneData;
+
+// The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T>
+class hkArrayBase {
+public:
+    enum { CAPACITY_MASK = 0x3FFFFFFF };
+
+    int getCapacity() const { return m_capacityAndFlags & CAPACITY_MASK; }
+
+    hkResult _reserve(hkMemoryAllocator& allocator, int n);
+    T& _expandOne(hkMemoryAllocator& allocator);
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+// hkContainerHeapAllocator::s_alloc  // src: reasoned (the allocator Havok containers use)
+extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
+
+// The allocator Havok containers use.  src: modding community (Buffout 4 PDB)
+struct hkContainerHeapAllocator {
+    static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
+};
+
+// Havok's dynamic array.  src: modding community (Buffout 4 PDB)
+template <class T, class Allocator>
+class hkArray : public hkArrayBase<T> {
+public:
+    hkResult reserve(int n);
+    hkResult reserveExactly(int n);
+    void setSize(int n);
+};
+
+// Grows the block to room for exactly n items.  src: modding community (Buffout 4 PDB)
+template <>
+hkResult hkArray<BSBoneSwitchGeneratorBoneData*, hkContainerHeapAllocator>::reserveExactly(int n)
+{
+    if (getCapacity() < n) {
+        return hkArrayUtil::hkArrayUtil_reserve(hkContainerHeapAllocator::get(), this, n, sizeof(BSBoneSwitchGeneratorBoneData*));
+    }
+    return HK_SUCCESS;
+}
+}   // namespace ns_hkArray_reserveExactly_BSBoneSwitchGenerator
+
+// @f4 0x141f5f480
+namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_int {
+// src: PDB 1.10.155
+struct hkArrayBase_bool {
+    void* m_data;
+    uint32_t m_size;
+    uint32_t m_capacityAndFlags;
+};
+
+// src: PDB 1.10.155
+struct hkResult {
+    uint32_t code;
+};
+
+extern unsigned char hkContainerHeapAllocator_s_alloc[];
+
+// hkArrayUtil::_reserve  // src: PDB 1.10.155
+void hkArrayUtil_reserve(hkResult* result, void* allocator, void** ppData, uint32_t capacity, uint32_t itemSize);
+
+// hkArray<bool,hkContainerHeapAllocator>::setSize  // src: PDB 1.10.155
+void hkArray_bool_hkContainerHeapAllocator_setSize(hkArrayBase_bool* thisPtr, int size)
+{
+    int capacity = thisPtr->m_capacityAndFlags & 0x3FFFFFFF;
+    if (capacity < size) {
+        int doubled = capacity * 2;
+        int newCapacity = size;
+        if (size < doubled)
+            newCapacity = doubled;
+        hkResult result;
+        hkArrayUtil_reserve(&result, hkContainerHeapAllocator_s_alloc, &thisPtr->m_data, newCapacity, 1);
+        thisPtr->m_size = size;
+    } else {
+        thisPtr->m_size = size;
+    }
+}
+}   // namespace ns_hkArray_bool_hkContainerHeapAllocator_setSize_int

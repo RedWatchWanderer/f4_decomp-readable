@@ -1,0 +1,26 @@
+// Functions of Havok/physics/physics/dynamics/modifier/restitution/hknpRestitutionModifier in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <cstddef>
+
+// @f4 0x14177eec0
+namespace ns_hknpRestitutionModifier_manifoldCreatedCallback {
+extern __m128 g_vectorfConstants_2_m128_f32_0;
+
+void* hknpManifoldCollisionCache_allocateProperty(void* allocator, uint32_t count, uint32_t size, uint32_t alignment);
+
+void hknpRestitutionModifier_manifoldCreatedCallback(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4, void** holder)
+{
+    void** slot = holder;
+    void* alloc = *slot;
+    uint32_t count = 1;
+    void* buffer = hknpManifoldCollisionCache_allocateProperty(alloc, count, count + 0x1f, count + 0xf);
+    __m128 value = g_vectorfConstants_2_m128_f32_0;
+    __m128* values = static_cast<__m128*>(buffer);
+    values[0] = value;
+    values[1] = value;
+}
+}   // namespace ns_hknpRestitutionModifier_manifoldCreatedCallback

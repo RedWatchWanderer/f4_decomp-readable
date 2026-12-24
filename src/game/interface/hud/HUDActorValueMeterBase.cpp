@@ -1,0 +1,1004 @@
+// Functions of game/interface/hud/HUDActorValueMeterBase in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <string.h>
+#include "BSSpinLock.h"
+#include <new>
+#include <stdint.h>
+#include "MemoryManager.h"
+#include "Setting.h"
+
+// @f4 0x140a0d990
+namespace ns_lambda_3917b636_operator_call_HUDActorValueMeterBase {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_3917b636_operator_call_HUDActorValueMeterBase(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_HUDActorValueMeterBase
+
+// @f4 0x140a0d9e0
+namespace ns_lambda_4b841932_operator_call_HUDActorValueMeterBase {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_4b841932_operator_call_HUDActorValueMeterBase(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_HUDActorValueMeterBase
+
+// @f4 0x140a0dcf0
+namespace ns_HUDActorValueMeterBase_CalculatePercent {
+class ProvidedObject;
+
+void* HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(ProvidedObject* object);  // works on the provided object
+
+// src: reasoned name. An object whose virtual at slot 0xe (+0x70) provides another object.
+class ProviderObject {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual ProvidedObject* Provide();  // slot 0xe
+
+    void* HUDActorValueMeterBase_CalculatePercent();
+};
+
+// Forwards the provided object.
+void* ProviderObject::HUDActorValueMeterBase_CalculatePercent()
+{
+    return HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(Provide());
+}
+}   // namespace ns_HUDActorValueMeterBase_CalculatePercent
+
+// @f4 0x140a0dd10
+namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar {
+typedef uint64_t (*Callback0R)(void);
+typedef void (*Callback1V)(uint64_t);
+extern void UIUtils_PlayMenuSound_char(uint64_t);
+extern uint64_t BSFixedString_QString(uint64_t);
+extern uint64_t BSFixedString_QLength(uint64_t);
+extern void BSGFxDisplayObject_GotoAndPlay(uint64_t, uint64_t);
+
+void HUDActorValueMeterBase_BeginFlashingMeterBar(int64_t *argument1)
+{
+  char value1;
+  int value2;
+  uint64_t value3;
+
+  value1 = (char)(((Callback0R)(*(uint64_t *)(*argument1 + 0x78)))());
+  if ((value1 != '\0') && (value2 = (int)BSFixedString_QLength((uint64_t)(argument1 + 0x7c)), value2 != 0)) {
+    value3 = BSFixedString_QString((uint64_t)(argument1 + 0x7c));
+    UIUtils_PlayMenuSound_char((uint64_t)(value3));
+  }
+  if ((char)argument1[0x80] == '\0') {
+    BSGFxDisplayObject_GotoAndPlay((uint64_t)(argument1 + 0x66), (uint64_t)("Start"));
+  }
+                     ((Callback1V)(*(uint64_t *)(*argument1 + 0x60)))((uint64_t)(argument1));
+  return;
+}
+}   // namespace ns_HUDActorValueMeterBase_BeginFlashingMeterBar
+
+// @f4 0x140a0dd90
+namespace ns_HUDActorValueMeterBase_OnBeginFlashingMeter {
+struct Object
+{
+    void HUDActorValueMeterBase_OnBeginFlashingMeter();
+
+    uint8_t unk00[0x400];
+    uint8_t value; // 0x400
+};
+
+// Sets the field at 0x400 to 1.
+void Object::HUDActorValueMeterBase_OnBeginFlashingMeter()
+{
+    value = 1;
+}
+}   // namespace ns_HUDActorValueMeterBase_OnBeginFlashingMeter
+
+// @f4 0x140a0dda0
+namespace ns_HUDActorValueMeterBase_OnFinishedFlashingMeter {
+// src: REASONED sets the field to the observed constant.
+void SetByteAt400To0(uint8_t* fields) {
+    fields[1024] = 0x0;
+}
+}   // namespace ns_HUDActorValueMeterBase_OnFinishedFlashingMeter
+
+// @f4 0x140a0ddb0
+namespace ns_HUDActorValueMeterBase_onBarFlashedDark {
+class DispatchInterface_c {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual void ReservedSlot10() = 0;
+    virtual void ReservedSlot11() = 0;
+    virtual void ReservedSlot12() = 0;
+    virtual void ReservedSlot13() = 0;
+    virtual void ReservedSlot14() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+uint64_t BSFixedString_QLength(uint64_t);
+uint64_t BSFixedString_QString(uint64_t);
+uint64_t UIUtils_PlayMenuSound_char(uint64_t);
+
+uint64_t HUDActorValueMeterBase_onBarFlashedDark(uint64_t arg1)
+{
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    if (static_cast<uint8_t>(callResult1) == 0) {
+        return callResult1;
+    }
+    const uint64_t callResult2 = BSFixedString_QLength(arg1 + 0x3f0);
+    if (static_cast<uint32_t>(callResult2) == 0) {
+        return callResult2;
+    }
+    const uint64_t callResult3 = BSFixedString_QString(arg1 + 0x3f0);
+    return UIUtils_PlayMenuSound_char(callResult3);
+}
+}   // namespace ns_HUDActorValueMeterBase_onBarFlashedDark
+
+// @f4 0x140a0de00
+namespace ns_HUDActorValueMeterBase_onBarFlashedBright {
+int BSFixedString_QLength(void* name);
+const char* BSFixedString_QString(void* name);
+void UIUtils_PlayMenuSound_char(const char* name);
+
+class Object
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual bool IsEnabled();
+
+    void HUDActorValueMeterBase_onBarFlashedBright();
+
+    char pad08[0x3E8 - 0x8];
+    char name[8];               // 0x3E8
+};
+
+void Object::HUDActorValueMeterBase_onBarFlashedBright()
+{
+    if (IsEnabled() && BSFixedString_QLength(name))
+        UIUtils_PlayMenuSound_char(BSFixedString_QString(name));
+}
+}   // namespace ns_HUDActorValueMeterBase_onBarFlashedBright
+
+// @f4 0x140a0de50
+namespace ns_HUDActorValueMeterBase_onBarFlashingDone {
+// Same code as 0x140024db0 (matched). Original name unknown.
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+};
+
+void HUDActorValueMeterBase_onBarFlashingDone(__int64 a0)
+{
+    (*(__int64*)((char*)((__int64)(a0))));
+    ((vc0*)((__int64)(a0)))->s13();
+    return;
+}
+}   // namespace ns_HUDActorValueMeterBase_onBarFlashingDone
+
+// @f4 0x140a0de60
+namespace ns_HUDActorValueMeterBase_ProcessHUDMessage {
+extern const void* HUDCRC32_HDT_HIDE_METER;
+extern const void* HUDCRC32_HDT_REFRESH_METERS;
+extern const void* HUDCRC32_HDT_FLASH_METER;
+struct FormLike { char unk00[0x14]; unsigned int m_id; };
+class HUDDataBase { public: void* vtbl; char unk08[0x10]; const void* MessageType; int eClassType; char unk24[0x1c]; unsigned int m_value; };
+class HUDMeter
+{
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+    virtual void SetFlag(bool b);
+    virtual void v0a(); virtual void v0b(); virtual void v0c(); virtual void v0d();
+    virtual FormLike* GetForm();
+protected:
+    virtual bool ProcessHUDMessage(const HUDDataBase& d);
+public:
+    char unk08[0x318];
+    float m_pct;
+};
+class HUDActorValueMeterBase : public HUDMeter
+{
+protected:
+    void BeginFlashingMeterBar();
+    virtual bool ProcessHUDMessage(const HUDDataBase& d);
+};
+// src: PC_PDB_2019 0x140a0de60
+bool HUDActorValueMeterBase::ProcessHUDMessage(const HUDDataBase& d)
+{
+    bool r = HUDMeter::ProcessHUDMessage(d);
+    if (!r && d.eClassType == 1)
+    {
+        FormLike* f = GetForm();
+        unsigned int val = d.m_value;
+        if (val == f->m_id || d.MessageType == HUDCRC32_HDT_HIDE_METER || d.MessageType == HUDCRC32_HDT_REFRESH_METERS)
+        {
+            if (d.MessageType == HUDCRC32_HDT_HIDE_METER)
+            {
+                m_pct = (float)(unsigned long long)val;
+            }
+            else if (d.MessageType == HUDCRC32_HDT_FLASH_METER)
+            {
+                BeginFlashingMeterBar();
+                r = true;
+            }
+            else if (d.MessageType == HUDCRC32_HDT_REFRESH_METERS)
+            {
+                SetFlag(true);
+                r = false;
+            }
+        }
+    }
+    return r;
+}
+}   // namespace ns_HUDActorValueMeterBase_ProcessHUDMessage
+
+// @f4 0x140a0df40
+namespace ns_HUDActorValueMeterBase_GetValueInfo {
+// src: reasoned name. An object with a void* field at +0x3f8.
+struct FieldHolder_ptr_3f8 {
+    char unk00[0x3f8];
+    void* field;  // 3f8
+};
+
+// src: reasoned name (one instance of a field getter). Returns the field.
+void* HUDActorValueMeterBase_GetValueInfo(const FieldHolder_ptr_3f8* holder)
+{
+    return holder->field;
+}
+}   // namespace ns_HUDActorValueMeterBase_GetValueInfo
+
+// @f4 0x140a0df50
+namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects {
+struct vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+};
+
+
+void HUDActorValueMeterBase_CanPlaySoundEffects(__int64 a0)
+{
+    (*(__int64*)((char*)((__int64)(a0))));
+    ((vc0*)((__int64)(a0)))->s7();
+    return;
+}
+}   // namespace ns_HUDActorValueMeterBase_CanPlaySoundEffects
+
+// @f4 0x140a0df60
+namespace ns_lambda_db0d8d6c_ctor {
+// src: reasoned name. A 32-bit handle or value wrapper.
+struct Handle32 {
+    Handle32& lambda_db0d8d6c_ctor(const Handle32& other);
+
+    uint32_t value;  // 00
+};
+
+// Copies the other's value (one instance of the wrapper's assignment).
+Handle32& Handle32::lambda_db0d8d6c_ctor(const Handle32& other)
+{
+    value = other.value;
+    return *this;
+}
+}   // namespace ns_lambda_db0d8d6c_ctor
+
+// @f4 0x140a0df70
+namespace ns_lambda_db0d8d6c_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_db0d8d6c_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_db0d8d6c_operator_call
+
+// @f4 0x140a0dff0
+namespace ns_lambda_c0e7150d_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_c0e7150d_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_c0e7150d_operator_call
+
+// @f4 0x140a0e080
+namespace ns_lambda_adc91ed2_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_adc91ed2_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_adc91ed2_operator_call
+
+// @f4 0x140a0e0d0
+namespace ns_lambda_adc91ed2_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_adc91ed2_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_adc91ed2_helper_func_cdecl
+
+// @f4 0x140a0e150
+namespace ns_lambda_c8de4002_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_c8de4002_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_c8de4002_operator_call
+
+// @f4 0x140a0e170
+namespace ns_lambda_c8de4002_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_c8de4002_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+    return true;
+}
+}   // namespace ns_lambda_c8de4002_helper_func_cdecl
+
+// @f4 0x140a0e1a0
+namespace ns_BSTArray_Add_BSTFunction_HUDActorValueMeterBase {
+// An array of pointers grown on demand: the element count lives in its base.
+class PointerArray : public BSTArrayHeapAllocator
+{
+public:
+    BSTArrayBase base;  // 0x10
+};
+
+// Appends the pointer, growing the block when it is full, and returns its index.
+uint32_t BSTArray_Add_BSTFunction_HUDActorValueMeterBase(PointerArray* array, void* value)
+{
+    const uint32_t available = array->capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
+    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    if (index != uint32_t(-1))
+        new (static_cast<void**>(array->data) + index) void*(value);
+    return index;
+}
+}   // namespace ns_BSTArray_Add_BSTFunction_HUDActorValueMeterBase
+
+// @f4 0x140a0e200
+namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase {
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+inline MemoryManager* GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return &MemoryManager_Instance_cbuffer;
+}
+
+// First base of the meter: 0x28 bytes with its own vtable.
+struct MeterPrimaryBase {
+    virtual void Unk00();
+    uint8_t unk08[0x20];
+};
+
+// Second base of the meter at +0x28; the callback base keeps a pointer to it.
+struct MeterCallbackTarget {
+    uint64_t unk00;
+};
+
+// src: RTTI
+class HUDActorValueMeterBase : public MeterPrimaryBase, public MeterCallbackTarget {
+};
+
+// Shared part of every bound callback; built by its own constructor.
+struct FunctionBase {
+    uint8_t unk08[0x18];
+};
+
+void BSGFxFunctionBase_ctor(void* function, MeterCallbackTarget* target, void* arg1, void* arg2);
+
+// A member function of an object, called back later.  src: RTTI (class key)
+template <class T>
+class BSTFunction : public FunctionBase {
+public:
+    typedef void (T::*Method)();
+
+    BSTFunction(T* object, Method method) : method(method), object(object) {}
+    virtual void Invoke();
+
+    Method method;
+    T* object;
+};
+
+typedef BSTFunction<HUDActorValueMeterBase> MeterFunction;
+
+// Builds the shared part with its constructor, then the bound method on top of it.
+inline MeterFunction* ConstructMeterFunction(void* memory, HUDActorValueMeterBase* meter, MeterFunction::Method method, void* arg1, void* arg2)
+{
+    BSGFxFunctionBase_ctor(memory, meter, arg1, arg2);
+    return new (memory) MeterFunction(meter, method);
+}
+
+// Array of the meter's bound callbacks.
+struct MeterFunctionArray : BSTArrayHeapAllocator, BSTArrayBase {
+    // Appends one callback pointer.
+    void PushBack(MeterFunction* function)
+    {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+        uint32_t index = AddUninitialized(functor, capacity, sizeof(MeterFunction*));
+        if (index != 0xFFFFFFFF)
+            new (static_cast<MeterFunction**>(data) + index) MeterFunction*(function);
+    }
+
+    void UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* meter, MeterFunction::Method method, void* arg1, void* arg2);
+};
+
+// Binds a method of the meter into a new callback and appends it to the array (a null entry when allocation fails).
+void MeterFunctionArray::UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase(HUDActorValueMeterBase* meter, MeterFunction::Method method, void* arg1, void* arg2)
+{
+    void* memory = MemoryManager_Allocate(GetMemoryManager(), sizeof(MeterFunction), 0, false);
+    MeterFunction* function = memory ? ConstructMeterFunction(memory, meter, method, arg1, arg2) : 0;
+    PushBack(function);
+}
+}   // namespace ns_UsesBSGFXFunctionHandler_AddFunction_HUDActorValueMeterBase
+
+// @f4 0x140a0e330
+namespace ns_BSTFunction_HUDActorValueMeterBase_ctor {
+extern uint8_t BSTFunction_HUDActorValueMeterBase_vftable[];
+void BSGFxFunctionBase_ctor(uint64_t, uint64_t, uint64_t, uint64_t);
+
+uint64_t *
+BSTFunction_HUDActorValueMeterBase_ctor(uint64_t *argument1,int64_t argument2,uint64_t *argument3,uint64_t argument4,
+             uint64_t argument5)
+
+{
+  int64_t value1;
+
+  value1 = argument2;
+  if (argument2 != 0) {
+    value1 = argument2 + 0x28;
+  }
+  BSGFxFunctionBase_ctor((uint64_t)(argument1),(uint64_t)(value1),(uint64_t)(argument4),(uint64_t)(argument5));
+  *argument1 = (uint64_t)BSTFunction_HUDActorValueMeterBase_vftable;
+  argument1[4] = *argument3;
+  argument1[5] = argument3[1];
+  argument1[6] = argument2;
+  return argument1;
+}
+}   // namespace ns_BSTFunction_HUDActorValueMeterBase_ctor
+
+// @f4 0x140a0e3c0
+namespace ns_BSTFunction_HUDActorValueMeterBase_scalar_deleting_dtor {
+extern const void* const BSTFunction_HUDActorValueMeterBase_vftable[];
+void BSGFxFunctionBase_dtor(void* object);
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
+void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
+
+// src: RTTI BSTFunctionOfHUDActorValueMeterBase; REASONED destroys the object and conditionally releases its storage.
+void* DeleteBSTFunctionOfHUDActorValueMeterBase(void* object, uint32_t flags) {
+    *static_cast<const void* const**>(object) = BSTFunction_HUDActorValueMeterBase_vftable;
+    BSGFxFunctionBase_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTFunction_HUDActorValueMeterBase_scalar_deleting_dtor
+
+// @f4 0x140a0e420
+namespace ns_HUDActorValueMeterBase_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// src: RTTI (HUDActorValueMeterBase), seen only as the parts its destructor destroys.
+struct HUDActorValueMeterBaseView {
+    char unk000[0x330];
+    char part330[8];  // 330
+    char unk338[0xa8];
+    char part3E0[8];  // 3E0
+    char part3E8[8];  // 3E8
+    char part3F0[8];  // 3F0
+};
+
+void BSFixedString_dtor(void* part);  // destroys a member
+void BSGFxShaderFXTarget_dtor(void* part);  // destroys a member
+void HUDMeterBase_dtor(void* object);  // a base part's destructor
+
+// src: RTTI (slot 0 of HUDActorValueMeterBase's vtable: its scalar deleting destructor, written out). Destroys the member at +0x3f0, the member at +0x3e8, the member at +0x3e0, the member at +0x330, the base part,
+// then returns the memory to the engine heap when bit 0 of flags is set.
+void* HUDActorValueMeterBase_scalar_deleting_dtor(HUDActorValueMeterBaseView* object, unsigned int flags)
+{
+    BSFixedString_dtor(object->part3F0);
+    BSFixedString_dtor(object->part3E8);
+    BSFixedString_dtor(object->part3E0);
+    BSGFxShaderFXTarget_dtor(object->part330);
+    HUDMeterBase_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_HUDActorValueMeterBase_scalar_deleting_dtor
+
+// @f4 0x140a0e4b0
+namespace ns_BSTFunction_HUDActorValueMeterBase_CallFlashFunction {
+struct VirtualTable
+{
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    int32_t unk28;
+    void* unk30;
+};
+
+void BSTFunction_HUDActorValueMeterBase_CallFlashFunction(void* self)
+{
+    VirtualTable* vtable = static_cast<VirtualTable*>(self);
+    void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
+    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
+}
+}   // namespace ns_BSTFunction_HUDActorValueMeterBase_CallFlashFunction
+
+// @f4 0x140a0e4c0
+namespace ns_HUDDataBase_IsType {
+// An object that holds a handle-like value at +0x18 (its earlier fields are not known here).
+struct HandleOwner
+{
+	void* unk00;
+	void* unk08;
+	void* unk10;
+	void* m_handle;  // 18
+
+	bool HUDDataBase_IsType(void* const& a_handle) const;
+};
+
+// Whether the value held at +0x18 equals the one passed by reference.
+bool HandleOwner::HUDDataBase_IsType(void* const& a_handle) const
+{
+	return m_handle == a_handle;
+}
+}   // namespace ns_HUDDataBase_IsType
+
+// @f4 0x142a782b0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase
+
+// @f4 0x142a782e0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActorValueMeterBase {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActorValueMeterBase()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_HUDActorValueMeterBase
+
+// @f4 0x142a782f0
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActorValueMeterBase {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_HUDActorValueMeterBase
+
+// @f4 0x142a78340
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase
+
+// @f4 0x142a78350
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2
+
+// @f4 0x142a78360
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3
+
+// @f4 0x142a78370
+namespace ns_init_DEG_15_HUDActorValueMeterBase {
+extern float DEG_1_HUDActorValueMeterBase;
+extern float real_41700000;
+extern float DEG_15_HUDActorValueMeterBase;
+
+void init_DEG_15_HUDActorValueMeterBase()
+{
+	DEG_15_HUDActorValueMeterBase = real_41700000 * DEG_1_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_DEG_15_HUDActorValueMeterBase
+
+// @f4 0x142a78390
+namespace ns_init_DEG_1_HUDActorValueMeterBase {
+extern float DEG_TO_RAD_HUDActorValueMeterBase;
+extern float DEG_1_HUDActorValueMeterBase;
+
+void init_DEG_1_HUDActorValueMeterBase()
+{
+    DEG_1_HUDActorValueMeterBase = DEG_TO_RAD_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_DEG_1_HUDActorValueMeterBase
+
+// @f4 0x142a783b0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActorValueMeterBase {
+extern unsigned char EmptyIdentifierSC_HUDActorValueMeterBase[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_HUDActorValueMeterBase()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_HUDActorValueMeterBase, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_HUDActorValueMeterBase
+
+// @f4 0x142a783c0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase {
+extern float fHk2BSScaleSC_HUDActorValueMeterBase;
+extern float fBS2HkScaleSC_HUDActorValueMeterBase;
+
+float init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase()
+{
+    fBS2HkScaleSC_HUDActorValueMeterBase = 1.0f / fHk2BSScaleSC_HUDActorValueMeterBase;
+    return 1.0f / fHk2BSScaleSC_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDActorValueMeterBase
+
+// @f4 0x142a783e0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActorValueMeterBase {
+extern float DEG_15_HUDActorValueMeterBase;
+extern float fMaxAngleToConsiderForwardC_HUDActorValueMeterBase;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActorValueMeterBase()
+{
+    fMaxAngleToConsiderForwardC_HUDActorValueMeterBase = DEG_15_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_HUDActorValueMeterBase
+
+// @f4 0x142a78400
+namespace ns_init_Movement_Constants_fSmallAngleS_HUDActorValueMeterBase {
+extern float DEG_1_HUDActorValueMeterBase;
+extern float fSmallAngleS_HUDActorValueMeterBase;
+
+void init_Movement_Constants_fSmallAngleS_HUDActorValueMeterBase()
+{
+    fSmallAngleS_HUDActorValueMeterBase = DEG_1_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_HUDActorValueMeterBase
+
+// @f4 0x142a78420
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActorValueMeterBase {
+extern float DEG_1_HUDActorValueMeterBase;
+extern float fSmallAngleSpeedS_HUDActorValueMeterBase;
+
+void init_Movement_Constants_fSmallAngleSpeedS_HUDActorValueMeterBase()
+{
+    fSmallAngleSpeedS_HUDActorValueMeterBase = DEG_1_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_HUDActorValueMeterBase
+
+// @f4 0x142a78440
+namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActorValueMeterBase {
+extern float fBS2HkScaleSC_HUDActorValueMeterBase;
+extern float vBS2HkScaleSC_HUDActorValueMeterBase;
+extern float vBS2HkScaleSC_m128_f32_1_HUDActorValueMeterBase;
+extern float vBS2HkScaleSC_m128_f32_2_HUDActorValueMeterBase;
+
+void init_bhkConvert_vBS2HkScaleSC_HUDActorValueMeterBase()
+{
+	vBS2HkScaleSC_HUDActorValueMeterBase = fBS2HkScaleSC_HUDActorValueMeterBase;
+	vBS2HkScaleSC_m128_f32_1_HUDActorValueMeterBase = fBS2HkScaleSC_HUDActorValueMeterBase;
+	vBS2HkScaleSC_m128_f32_2_HUDActorValueMeterBase = fBS2HkScaleSC_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_HUDActorValueMeterBase
+
+// @f4 0x142a78470
+namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase {
+extern float fHk2BSScaleSC_HUDActorValueMeterBase;
+extern float vHk2BSScaleSC_HUDActorValueMeterBase;
+extern float vHk2BSScaleSC_m128_f32_1_HUDActorValueMeterBase;
+extern float vHk2BSScaleSC_m128_f32_2_HUDActorValueMeterBase;
+
+void init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase()
+{
+	vHk2BSScaleSC_HUDActorValueMeterBase = fHk2BSScaleSC_HUDActorValueMeterBase;
+	vHk2BSScaleSC_m128_f32_1_HUDActorValueMeterBase = fHk2BSScaleSC_HUDActorValueMeterBase;
+	vHk2BSScaleSC_m128_f32_2_HUDActorValueMeterBase = fHk2BSScaleSC_HUDActorValueMeterBase;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_HUDActorValueMeterBase
+
+// @f4 0x142bc7fa0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDActorValueMeterBase
+
+// @f4 0x142bc8000
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase
+
+// @f4 0x142bc8010
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_2
+
+// @f4 0x142bc8020
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_HUDActorValueMeterBase_3

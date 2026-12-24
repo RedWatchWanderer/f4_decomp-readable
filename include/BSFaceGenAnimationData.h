@@ -2,7 +2,7 @@
 // the blinking and the emotional idle (header of 23 Dec 2026; standards Q5: use it, do not redefine it).
 // src: PC_PDB_2019 0x140667e50 (class layout, field and method names, as the matched copy of UpdateMorphsFromLip carries them);
 // the offsets agree with the raw offsets of the matched constructor 0x140668430, of SetDead 0x140668840 and of the other
-// functions of the class in src/f4staging/f4blk_140660000_8_o2.cpp and f4blk_140660000_8_f2.cpp. Method names and parameter
+// functions of the class in src/shared/facegen/ (the BSFaceGenAnimationData files). Method names and parameter
 // names: the PDB-tagged copies of the tree (SetDead, Update, ResetCurrentMorphs, CopyDataForCharGen, SetLidsToFollowEyes,
 // SetLipSynchAnimResource, InitSDM, KillSDM, BlinkEyes, ReleaseLipHandleIfFinished, UpdateMorphsFromLip).
 // Fields are at their PDB offsets; size 0x2e8.
@@ -33,7 +33,7 @@ class BSFaceGenAnimationData
 public:
     // src: the 1.10.155 PDB, which carries these four enumerators (reported by RedWatchWanderer on #6). The LS_* names
     // this replaces were invented in #4 and described the states wrongly: LS_START is the playing state, LS_FADE the
-    // ending one and LS_DONE "no lip". f4blk_140830000_c_f5.cpp had LIP_SYNC_PLAYING of its own before #4 took it.
+    // ending one and LS_DONE "no lip". One unit had LIP_SYNC_PLAYING of its own before #4 took it.
     enum LIP_SYNC_STATE {
         LIP_SYNC_STATE_NONE = 0,
         LIP_SYNC_STATE_PLAYING = 1,

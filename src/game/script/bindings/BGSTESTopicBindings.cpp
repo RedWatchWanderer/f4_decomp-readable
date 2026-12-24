@@ -1,0 +1,371 @@
+// Functions of game/script/bindings/BGSTESTopicBindings in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <utility>
+#include <stdint.h>
+#include <new>
+#include "TESForm.h"
+#include "BSFixedString.h"
+
+// @f4 0x14144e9b0
+namespace ns_GameScript_mem_Topic_Add {
+struct Data { unsigned char unknown[0x20]; unsigned flags; };
+struct Owner { unsigned char unknown[0x38]; Data* data; };
+
+void GameScript_mem_Topic_Add(void*, void*, Owner* self)
+{
+    self->data->flags |= 1;
+}
+}   // namespace ns_GameScript_mem_Topic_Add
+
+// @f4 0x14144e9c0
+namespace ns_GameScript_BindTESTopicTypeToScript {
+// Receives named entries by id.  src: reasoned name
+struct Sink {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
+};
+
+struct Holder {
+    Sink* sink;
+};
+
+// Reports entry 78 as "Topic".  src: STRING "Topic"
+void GameScript_BindTESTopicTypeToScript(Holder* holder)
+{
+    holder->sink->Report(78, "Topic");
+}
+}   // namespace ns_GameScript_BindTESTopicTypeToScript
+
+// @f4 0x14144eae0
+namespace ns_BSScript_NativeFunction0_TESTopic_void_ctor {
+extern __declspec(thread) unsigned int etMemContextS_2;
+void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern void* BSScript_NativeFunction0_TESTopic_void_vftable[];
+struct TypeInfo
+{
+	unsigned __int64 uiRaw;
+	TypeInfo(unsigned int auiType) : uiRaw(0) { *reinterpret_cast<unsigned int*>(&uiRaw) = auiType; }
+};
+struct Param
+{
+	void* pName;
+	TypeInfo kType;
+};
+struct ContextScope
+{
+	unsigned int uiSaved;
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
+	~ContextScope() { etMemContextS_2 = uiSaved; }
+};
+struct ParamArray
+{
+	Param* pData;
+	Param& operator[](unsigned int i) { return pData[i]; }
+};
+struct NativeFunction
+{
+	void** vptr;
+	char pad08[0x20];
+	TypeInfo kReturn;
+	ParamArray kParams;
+	char pad38[0x18];
+	void* pCallback;
+};
+
+NativeFunction* BSScript_NativeFunction0_TESTopic_void_ctor(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+{
+	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, false, 0);
+	apThis->pCallback = apCallback;
+	apThis->vptr = BSScript_NativeFunction0_TESTopic_void_vftable;
+	{
+		ContextScope kScope(0x12);
+		apThis->kReturn = TypeInfo(0);
+	}
+	return apThis;
+}
+}   // namespace ns_BSScript_NativeFunction0_TESTopic_void_ctor
+
+// @f4 0x14144eb70
+namespace ns_BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dtor {
+struct NativeScriptFunction;
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void BSScript_NF_util_NativeFunctionBase_dtor(NativeScriptFunction* function);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+NativeScriptFunction* BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dtor(NativeScriptFunction* function, uint32_t deleteFlags)
+{
+    BSScript_NF_util_NativeFunctionBase_dtor(function);
+    if (deleteFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, function, false);
+    }
+    return function;
+}
+}   // namespace ns_BSScript_NativeFunction0_TESTopic_void_scalar_deleting_dtor
+
+// @f4 0x14144ebd0
+namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings {
+// The function-local static of this function, written out as the compiler generates it (guard bit, construction,
+// registration), because the checker binds only placeholders.
+// BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings: looks up the item for a context and hands it to a callback; then the script result is reset to a
+// copy of the empty value (a static built on first use). Returns false when no item is found.
+// Variable and TypeInfo are private stand-ins after CommonLibF4 (BSScript.h); the item and its source are opaque.
+
+class Item;
+class ItemSource;
+
+class TypeInfo
+{
+public:
+    TypeInfo(uint32_t type) { data.rawType = type; }
+
+    union D
+    {
+        D() : complexTypeInfo(0) {}
+
+        uint32_t rawType;
+        void* complexTypeInfo;
+    } data;
+};
+
+class Variable;
+void BSScript_Variable_Assign(Variable* variable, const Variable* source);   // VMValue::Set (src: F4SE 0.6.23 PapyrusValue.h)
+void BSScript_Variable_Cleanup(Variable* variable);                          // VMValue::Destroy (src: F4SE 0.6.23 PapyrusValue.h)
+
+class Variable
+{
+public:
+    Variable() : varType(0) { value.p = 0; }
+    Variable(const Variable& source) : varType(0) { value.p = 0; BSScript_Variable_Assign(this, &source); }
+    ~Variable() { BSScript_Variable_Cleanup(this); }
+
+    void Swap(Variable& other)
+    {
+        TypeInfo type = varType;
+        varType = other.varType;
+        other.varType = type;
+        void* p = value.p;
+        value.p = other.value.p;
+        other.value.p = p;
+    }
+
+    TypeInfo varType;
+    union
+    {
+        void* p;
+    } value;
+};
+
+extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;   // guard bit of the empty value
+extern Variable BSScript_Variable_QNoneValue_noneVar;   // the empty value
+void atexit_BSScript_Variable_QNoneValue_noneVar();            // its destructor, run at exit
+int atexit_atonexit(void (*function)());   // atexit
+
+static inline const Variable& EmptyVariable()
+{
+    if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0)
+    {
+        BSScript_Variable_QNoneValue_local_static_guard |= 1;
+        new (&BSScript_Variable_QNoneValue_noneVar) Variable;
+        atexit_atonexit(atexit_BSScript_Variable_QNoneValue_noneVar);
+    }
+    return BSScript_Variable_QNoneValue_noneVar;
+}
+
+typedef void (*ItemCallback)(void* context, uint32_t argument, Item* item);
+
+Item* BSScript_TypeTraits_TESTopic_ExtractFromVariable(ItemSource* source, void* context);
+
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings(ItemSource* source, ItemCallback callback, void* context, uint32_t argument, Variable* result)
+{
+    bool found = true;
+    Item* item = BSScript_TypeTraits_TESTopic_ExtractFromVariable(source, context);
+    if (item)
+        callback(context, argument, item);
+    else
+        found = false;
+    Variable empty(EmptyVariable());
+    empty.Swap(*result);
+    return found;
+}
+}   // namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings
+
+// @f4 0x14144ecb0
+namespace ns_BSScript_NativeFunction0_TESTopic_void_HasStub {
+// Private stand-in (Q5 debt): object with an optional attached resource.
+struct Attached12ed {
+    unsigned long long f0000[10];
+    void* attached;              // 0x50
+};
+
+// True while the attached resource is live.
+bool BSScript_NativeFunction0_TESTopic_void_HasStub(Attached12ed* self)
+{
+    return self->attached != NULL;
+}
+}   // namespace ns_BSScript_NativeFunction0_TESTopic_void_HasStub
+
+// @f4 0x14144ecc0
+namespace ns_BSScript_SelfTraits_TESTopic_IsValid {
+bool BSScript_SelfTraits_TESTopic_IsValid(const void *object) {
+  return *reinterpret_cast<void *const *>(object) != nullptr;
+}
+}   // namespace ns_BSScript_SelfTraits_TESTopic_IsValid
+
+// @f4 0x14144ecd0
+namespace ns_BSScript_NativeFunction0_TESTopic_void_MarshallAndDispatch {
+class TESTopic;
+
+namespace BSScript {
+
+class Variable;
+class IVirtualMachine;
+class Stack;
+
+// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
+struct StackFrame {
+    Stack* parent;
+    StackFrame* previousFrame;
+    void* owningFunction;
+    void* owningObjectType;
+    uint32_t ip;
+    uint64_t selfType;
+    uint64_t selfValue;
+    uint32_t size;
+};
+
+// A native Papyrus function with 0 arguments.  src: RTTI (BSScript::NativeFunction0<Base, R>)
+template <class Base, class R>
+class NativeFunction0 {
+public:
+    typedef R (*Callback)(IVirtualMachine&, uint32_t, Base*);
+
+    bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result,
+                             const StackFrame& frame) const;
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    Callback callback;
+};
+
+}  // namespace BSScript
+
+uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
+bool BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings(BSScript::Variable& baseValue, BSScript::NativeFunction0<TESTopic, void>::Callback callback,
+                   BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+
+namespace BSScript {
+
+// Calls the native function; it takes no arguments from the caller's stack frame.  src: modding community
+template <class Base, class R>
+bool NativeFunction0<Base, R>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
+                                                   Variable& result, const StackFrame& frame) const
+{
+    BSScript_Stack_GetPageForFrame(frame.parent, &frame);
+    return BSScript_NativeFunction0_StubHandler_CallStub_BGSTESTopicBindings(baseValue, callback, vm, stackID, result);
+}
+
+template bool NativeFunction0<TESTopic, void>::MarshallAndDispatch(
+    Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
+
+}  // namespace BSScript
+}   // namespace ns_BSScript_NativeFunction0_TESTopic_void_MarshallAndDispatch
+
+// @f4 0x142add110
+namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings {
+class BSFixedString;
+
+extern BSFixedString sBaseObjectNameC_BGSTESTopicBindings;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings()
+{
+    BSFixedString_ctor_char(&sBaseObjectNameC_BGSTESTopicBindings, "ScriptObject");
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings
+
+// @f4 0x142add140
+namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings {
+extern unsigned char string_2[];
+extern unsigned char sEmptyStateNameC_BGSTESTopicBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings();
+
+void init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings()
+{
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSTESTopicBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings
+
+// @f4 0x142add170
+namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings {
+class BSFixedString;
+
+extern BSFixedString sSelfVarNameC_BGSTESTopicBindings;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings()
+{
+    BSFixedString_ctor_char(&sSelfVarNameC_BGSTESTopicBindings, "self");
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings
+
+// @f4 0x142add1a0
+namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings {
+class BSFixedString;
+
+extern BSFixedString sStateVarNameC_BGSTESTopicBindings;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings()
+{
+    BSFixedString_ctor_char(&sStateVarNameC_BGSTESTopicBindings, "::State");
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings
+
+// @f4 0x142add1d0
+namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings {
+extern unsigned char string_2[];
+extern unsigned char sUngroupedPropertyGroupNameC_BGSTESTopicBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings();
+
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings()
+{
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSTESTopicBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings

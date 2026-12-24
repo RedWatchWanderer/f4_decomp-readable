@@ -1,0 +1,1521 @@
+// Functions of shared/formcomponents/TESModel in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSScrapArray.h"
+#include "BSTArray.h"
+#include <new>
+#include <stdint.h>
+#include "BSFixedString.h"
+#include "MemoryManager.h"
+#include <intrin.h>
+#include "BSTArray_inst.h"
+#include "BSSpinLock.h"
+
+// @f4 0x14015fd20
+namespace ns_TESModel_ctor {
+struct Member8
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	void** pVtable;
+	Member8 k8;
+};
+extern void* TESModel_vftable[];
+void BSFixedString_ctor_void(void* apThis);
+void TESModel_InitializeDataComponent(Object* apThis);
+
+Object* TESModel_ctor(Object* apThis)
+{
+	apThis->pVtable = TESModel_vftable;
+	BSFixedString_ctor_void(&apThis->k8);
+	TESModel_InitializeDataComponent(apThis);
+	return apThis;
+}
+}   // namespace ns_TESModel_ctor
+
+// @f4 0x14015fd60
+namespace ns_TESModel_dtor {
+// src: RTTI - the two addresses this stores into the object's first word are, by the
+// executable's own symbols, ??_7TESModel@@6B@ and ??_7BaseFormComponent@@6B@, and the function
+// it calls in between is a slot of the first of those. So this is the part of a TESModel that
+// belongs to TESModel: it runs while the object still answers as a TESModel, releases the
+// string the class owns, and ends by leaving the object answering as its base. Its callers are
+// the destructors of the forms that derive from it, which is why so many functions call it.
+//
+// The real name of this function is a destructor, and it cannot be spelled here: reproducing
+// the mangled name of a virtual destructor needs a polymorphic class, and a polymorphic class
+// owns its own vptr, so neither of the two vptr writes below could be written. It stays the
+// placeholder with its provenance.
+
+// A pooled string handle: one machine word, released through the shared five-byte destructor
+// thunk. The type is not in include/ yet (Q5).
+struct BSFixedString
+{
+    ~BSFixedString();
+
+    const char* text; // +0x00
+};
+
+// A vtable, insofar as this function knows about one: it only ever stores the address of one.
+struct Vftable
+{
+    const void* slot00; // +0x00
+};
+
+// src: RTTI (??_7TESModel@@6B@)
+extern const Vftable TESModel_vftable;
+// src: RTTI (??_7BaseFormComponent@@6B@)
+extern const Vftable BaseFormComponent_vftable;
+
+// What a TESModel gives up before the class is done with the object. Not in include/, and no
+// name for it here (Q5).
+struct TESModel
+{
+    const Vftable* vftable; // +0x00
+    BSFixedString modelPath; // +0x08
+};
+
+extern void TESModel_ClearDataComponent(TESModel* model);
+
+void TESModel_dtor(TESModel* model)
+{
+    model->vftable = &TESModel_vftable;
+    TESModel_ClearDataComponent(model);
+    model->modelPath.~BSFixedString();
+    model->vftable = &BaseFormComponent_vftable;
+}
+}   // namespace ns_TESModel_dtor
+
+// @f4 0x14015fda0
+namespace ns_TESModel_InitializeDataComponent {
+namespace BSResource
+{
+    struct ID;
+}
+
+void BSFixedString_ctor_char(BSFixedString* a_string, const char* a_text);
+BSFixedString* BSFixedString_operator_assign_BSFixedString(BSFixedString* a_this, const BSFixedString* a_other);
+void atexit_BSFixedString_QEmptyString_empty();
+int atexit_atonexit(void (*a_function)());
+
+struct Saved { unsigned int value; };
+
+class BaseFormComponent
+{
+public:
+    virtual void InitializeDataComponent();
+};
+
+class TESModel : public BaseFormComponent
+{
+public:
+    virtual void InitializeDataComponent();
+
+    BSFixedString cModel;
+    BSResource::ID* pTexturesA;
+    BSResource::ID* pMaterialsA;
+    unsigned int* pAddonsA;
+    unsigned char uiNumTextures;
+    unsigned char uiNumTexturesSRGB;
+    unsigned char uiNumAddons;
+    unsigned char NumMaterials;
+    unsigned char cFlags;
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+extern unsigned int BSFixedString_QEmptyString_local_static_guard;
+extern BSFixedString BSFixedString_QEmptyString_empty;
+extern const char string_2[];
+
+// src: PC_PDB_2019 0x14015fda0
+void TESModel::InitializeDataComponent()
+{
+    Saved previous = { etMemContextS_2 };
+    etMemContextS_2 = 0x62;
+
+    unsigned int flags = BSFixedString_QEmptyString_local_static_guard;
+    if (!(flags & 1))
+    {
+        BSFixedString_QEmptyString_local_static_guard = flags | 1;
+        BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, string_2);
+        atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
+    }
+
+    BSFixedString_operator_assign_BSFixedString(&cModel, &BSFixedString_QEmptyString_empty);
+    pTexturesA = 0;
+    pAddonsA = 0;
+    pMaterialsA = 0;
+    uiNumTextures = 0;
+    uiNumTexturesSRGB = 0;
+    uiNumAddons = 0;
+    NumMaterials = 0;
+    cFlags = 0;
+    etMemContextS_2 = previous.value;
+}
+}   // namespace ns_TESModel_InitializeDataComponent
+
+// @f4 0x14015fe50
+namespace ns_TESModel_ClearDataComponent {
+// The allocation context of the current thread.  src: reasoned
+extern __declspec(thread) int32_t etMemContextS_2;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
+
+// Returns the heap, setting it up on first use.
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+// Sets the thread's allocation context until it is restored.  src: reasoned
+struct MemoryContextScope {
+    MemoryContextScope(int32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    void Restore() { etMemContextS_2 = saved; }
+
+    int32_t saved;
+};
+
+
+class BaseFormComponent {
+public:
+    virtual ~BaseFormComponent();
+};
+
+class TESModel : public BaseFormComponent {
+public:
+    virtual void ClearDataComponent();
+
+    void* cModel;
+    void* pTexturesA;
+    void* pMaterialsA;
+    void* pAddonsA;
+    uint8_t uiNumTextures;
+    uint8_t uiNumTexturesSRGB;
+    uint8_t uiNumAddons;
+    uint8_t NumMaterials;
+};
+
+// src: PC_PDB_2019 0x14015fe50
+void TESModel::ClearDataComponent()
+{
+    MemoryContextScope scope(0x62);
+    void* a = pTexturesA;
+    GetMemoryManager().Deallocate(a, false);
+    void* b = pAddonsA;
+    pTexturesA = 0;
+    uiNumTextures = 0;
+    uiNumTexturesSRGB = 0;
+    GetMemoryManager().Deallocate(b, false);
+    void* c = pMaterialsA;
+    pAddonsA = 0;
+    uiNumAddons = 0;
+    GetMemoryManager().Deallocate(c, false);
+    pMaterialsA = 0;
+    NumMaterials = 0;
+    scope.Restore();
+}
+}   // namespace ns_TESModel_ClearDataComponent
+
+// @f4 0x14015ff70
+namespace ns_TESModel_CopyComponent {
+// Base of every form component.  src: RTTI
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void CopyComponent(BaseFormComponent* other);  // slot 6
+};
+
+// Form component naming a model file.  src: RTTI
+class TESModel : public BaseFormComponent
+{
+public:
+    virtual const char* GetModel();            // slot 7
+    virtual void SetModel(const char* model);  // slot 8
+};
+
+// Model component of a weapon/armor addon.  src: RTTI
+class TESModelRDT : public TESModel
+{
+public:
+    void TESModel_CopyComponent(BaseFormComponent* other);
+};
+
+// CopyComponent: takes the model path from another model component.
+void TESModelRDT::TESModel_CopyComponent(BaseFormComponent* other)
+{
+    TESModel* model = dynamic_cast<TESModel*>(other);
+    if (model)
+        SetModel(model->GetModel());
+}
+}   // namespace ns_TESModel_CopyComponent
+
+// @f4 0x14015ffd0
+namespace ns_TESModel_LoadFlags {
+uint64_t TESFile_GetChunkData_void_u_int(uint64_t, uint64_t, uint32_t);
+
+uint32_t TESModel_LoadFlags(uint64_t arg1, uint64_t arg2)
+{
+    uint8_t outputValue1;
+    TESFile_GetChunkData_void_u_int(arg2, reinterpret_cast<uintptr_t>(&outputValue1), 1);
+    const uint8_t value2 = outputValue1;
+    *reinterpret_cast<uint8_t*>(arg1 + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    return static_cast<uint32_t>(value2);
+}
+}   // namespace ns_TESModel_LoadFlags
+
+// @f4 0x140160010
+namespace ns_TESModel_SetModel {
+struct FixedString
+{
+    const char* text;
+};
+
+struct ModelMaterialSwap
+{
+    void* vtable;
+    FixedString modelPath;
+};
+
+extern __declspec(thread) int32_t etMemContextS_2;
+
+FixedString* BSFixedString_operator_shl(FixedString* string, const char* text);
+
+struct AllocationContextScope
+{
+    int32_t previous;
+
+    void Enter(int32_t context)
+    {
+        previous = etMemContextS_2;
+        etMemContextS_2 = context;
+    }
+
+    void Leave()
+    {
+        etMemContextS_2 = previous;
+    }
+};
+
+void TESModel_SetModel(ModelMaterialSwap* model, const char* path)
+{
+    AllocationContextScope scope;
+    scope.Enter(0x62);
+    BSFixedString_operator_shl(&model->modelPath, path);
+    scope.Leave();
+}
+}   // namespace ns_TESModel_SetModel
+
+// @f4 0x140160060
+namespace ns_TESModel_GetDistantModelName_char {
+struct ModelComponent;
+typedef const char* (*GetModelPath)(const ModelComponent* model);
+
+struct ModelComponent
+{
+    const GetModelPath* virtualMethods;
+
+    const char* ModelPath() const
+    {
+        const size_t modelPathIndex = 7;
+        return virtualMethods[modelPathIndex](this);
+    }
+};
+
+void TESModel_GetDistantModelName_char(const ModelComponent* model, char* path)
+{
+    const size_t pathCapacity = 260;
+    strcpy_s(path, pathCapacity, model->ModelPath());
+    if (char* extension = strrchr(path, '.'))
+        strcpy_s(extension, pathCapacity - (extension - path), "_far.NIF");
+}
+}   // namespace ns_TESModel_GetDistantModelName_char
+
+// @f4 0x1401601e0
+namespace ns_TESModel_LoadModelChildDataChunk {
+extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_TESModel_2(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);
+
+extern "C" void TESModel_LoadModelChildDataChunk(void* self, void* arg)
+{
+    if (self == nullptr) {
+        return;
+    }
+    uint8_t* p = static_cast<uint8_t*>(self);
+    TESModel_LoadModelChildDataChunkIntoArrays_TESModel_2(p + 0x10, p + 0x28, p + 0x29, p + 0x20, p + 0x2A, p + 0x18, p + 0x2B, arg);
+}
+}   // namespace ns_TESModel_LoadModelChildDataChunk
+
+// @f4 0x140160230
+namespace ns_TESModel_LoadModelChildDataChunkIntoArrays_TESModel {
+// src: PC_PDB_2019 0x140160230
+namespace BSResource {
+    struct ID;
+}
+class TESFile;
+
+namespace {
+    template <class Allocator>
+    void LoadModelChildDataChunkIntoArrays_Helper(
+        BSTArray<BSResource::ID, Allocator>& arTextureA,
+        unsigned char& aruiNumTexturesSRGB,
+        BSTArray<unsigned int, Allocator>& arAddOnsA,
+        BSTArray<BSResource::ID, Allocator>& arMaterialsA,
+        TESFile* apFile);
+}
+
+class TESModel
+{
+public:
+    static void LoadModelChildDataChunkIntoArrays(
+        BSTArray<BSResource::ID, BSTArrayHeapAllocator>& arTextureA,
+        unsigned char& aruiNumTexturesSRGB,
+        BSTArray<unsigned int, BSTArrayHeapAllocator>& arAddOnsA,
+        BSTArray<BSResource::ID, BSTArrayHeapAllocator>& arMaterialsA,
+        TESFile* apFile);
+};
+
+// src: PC_PDB_2019 0x140160230
+void TESModel::LoadModelChildDataChunkIntoArrays(
+    BSTArray<BSResource::ID, BSTArrayHeapAllocator>& arTextureA,
+    unsigned char& aruiNumTexturesSRGB,
+    BSTArray<unsigned int, BSTArrayHeapAllocator>& arAddOnsA,
+    BSTArray<BSResource::ID, BSTArrayHeapAllocator>& arMaterialsA,
+    TESFile* apFile)
+{
+    LoadModelChildDataChunkIntoArrays_Helper(
+        arTextureA, aruiNumTexturesSRGB, arAddOnsA, arMaterialsA, apFile);
+}
+}   // namespace ns_TESModel_LoadModelChildDataChunkIntoArrays_TESModel
+
+// @f4 0x140160560
+namespace ns_TESModel_GetModelLength {
+uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
+uint64_t BSFixedString_QLength(uint64_t);
+uint64_t TESBipedModelForm_GetWorldTESModel_TESForm_TESObjectREFR(uint64_t, uint64_t);
+
+extern unsigned char TESModel_RTTI_Type_Descriptor[];
+extern unsigned char TESForm_RTTI_Type_Descriptor[];
+extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
+
+uint64_t TESModel_GetModelLength(uint64_t arg1)
+{
+    const uint64_t callResult1 = RTDynamicCast(arg1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
+    if (!(callResult1 != 0)) {
+        const uint64_t callResult2 = RTDynamicCast(arg1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), static_cast<uint32_t>(callResult1));
+        const uint64_t callResult3 = TESBipedModelForm_GetWorldTESModel_TESForm_TESObjectREFR(arg1, callResult2);
+        if (!(callResult3 != 0)) {
+            return callResult3;
+        }
+        return BSFixedString_QLength(callResult3 + 0x8);
+    }
+    return BSFixedString_QLength(callResult1 + 0x8);
+}
+}   // namespace ns_TESModel_GetModelLength
+
+// @f4 0x1401605e0
+namespace ns_TESModel_GetModel_TESForm {
+struct TESForm {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual const char* GetName();
+    uint8_t pad8[0x12];
+    uint8_t formType;
+};
+
+struct TESObjectREFR;
+
+extern uint8_t string_2;
+extern uint8_t TESModel_RTTI_Type_Descriptor[];
+extern uint8_t TESForm_RTTI_Type_Descriptor[];
+extern uint8_t TESObjectREFR_RTTI_Type_Descriptor[];
+void* RTDynamicCast(void* obj, int offset, void* from, void* to, int isRef);
+TESForm* TESBipedModelForm_GetWorldTESModel_TESForm_TESObjectREFR(TESForm*, TESObjectREFR*);
+const char* TESNPC_GetModel(TESForm*, int);
+
+const char* TESModel_GetModel_TESForm(TESForm* form)
+{
+    if (form != nullptr)
+    {
+        TESForm* target = (TESForm*)RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, TESModel_RTTI_Type_Descriptor, 0);
+        if (target == nullptr)
+        {
+            TESObjectREFR* refr = (TESObjectREFR*)RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, TESObjectREFR_RTTI_Type_Descriptor, 0);
+            target = TESBipedModelForm_GetWorldTESModel_TESForm_TESObjectREFR(form, refr);
+            if (target == nullptr)
+            {
+                if (form->formType == 0x2d)
+                {
+                    return TESNPC_GetModel(form, 0);
+                }
+                return reinterpret_cast<const char*>(&string_2);
+            }
+        }
+        return target->GetName();
+    }
+    return reinterpret_cast<const char*>(&string_2);
+}
+}   // namespace ns_TESModel_GetModel_TESForm
+
+// @f4 0x140160680
+namespace ns_TESModel_GetDistantModelName_char_TESForm {
+uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
+uint64_t TESModel_GetDistantModelName_char(uint64_t, uint64_t);
+
+extern unsigned char TESModel_RTTI_Type_Descriptor[];
+extern unsigned char TESForm_RTTI_Type_Descriptor[];
+
+void TESModel_GetDistantModelName_char_TESForm(uint64_t arg1, uint64_t arg2)
+{
+    if (!(arg2 == 0)) {
+        const uint64_t callResult431 = RTDynamicCast(arg2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
+        if (!(callResult431 == 0)) {
+            TESModel_GetDistantModelName_char(callResult431, arg1);
+        }
+    }
+}
+}   // namespace ns_TESModel_GetDistantModelName_char_TESForm
+
+// @f4 0x1401606d0
+namespace ns_TESModel_GetFacebonesModelAvailability {
+// src: PC_PDB_2019 0x1401606d0
+// Shared/FormComponents/TESModel.cpp
+
+namespace BSResource
+{
+    class ID;
+    class Location;
+
+    bool Exists(const char* apPath, Location* apLocation);
+}
+
+namespace BSFaceGenUtils
+{
+    bool VerifyFileOkay(const char* apPath, bool abCheckPath);
+}
+
+class BSFixedString
+{
+public:
+    const char* QString() const;
+
+    const char* m_data;  // 0x00
+};
+
+class FixedLengthMemoryManagementPol
+{
+public:
+    char Buffer[260];  // 0x000
+};
+
+template <class T, unsigned int N, class MemoryPolicy>
+class BSStringT : public MemoryPolicy
+{
+public:
+    BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
+
+    bool Set(const char* apString, unsigned __int64 auiMaxLen = 0);
+    BSStringT& operator+=(const char* apString);
+
+    const char* c_str() const { return pString ? pString : ""; }
+
+    char* pString;           // 0x108
+    unsigned short sLen;     // 0x110
+    unsigned short sMaxLen;  // 0x112
+};
+
+class BaseFormComponent
+{
+public:
+    virtual ~BaseFormComponent();
+    virtual void Unk08();
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void Unk20();
+    virtual void Unk28();
+    virtual void CopyComponent(BaseFormComponent* apCopy);
+    virtual const char* GetModelName() const;
+};
+
+class TESModel : public BaseFormComponent
+{
+public:
+    bool GetFacebonesModelAvailability();
+
+    BSFixedString cModel;            // 0x08
+    BSResource::ID* pTexturesA;      // 0x10
+    BSResource::ID* pMaterialsA;     // 0x18
+    unsigned int* pAddonsA;          // 0x20
+    unsigned char uiNumTextures;     // 0x28
+    unsigned char uiNumTexturesSRGB; // 0x29
+    unsigned char uiNumAddons;       // 0x2A
+    unsigned char NumMaterials;      // 0x2B
+    unsigned char cFlags;            // 0x2C
+};
+
+class NiFilename
+{
+public:
+    bool GetFullPath(char* apPath, unsigned int auiSize) const;
+
+    char m_directory[256];       // 0x000
+    char m_drive[3];             // 0x100
+    char m_extension[256];       // 0x103
+    char m_filename[256];        // 0x203
+    char m_subDirectory[256];    // 0x303
+};
+
+class PathParts : public NiFilename
+{
+public:
+    PathParts(const char* apPath);
+};
+
+bool TESModel::GetFacebonesModelAvailability()
+{
+    const char* pModelName = GetModelName();
+    if (!pModelName || !*pModelName)
+        return false;
+
+    bool bFileOkay = false;
+
+    BSStringT<char, 260, FixedLengthMemoryManagementPol> fileName;
+    fileName.Set("Meshes\\");
+    fileName += GetModelName();
+
+    bFileOkay = BSFaceGenUtils::VerifyFileOkay(fileName.c_str(), true);
+    if (bFileOkay)
+    {
+        char filePath[260];
+        PathParts faceBoneFile(fileName.c_str());
+
+        fileName.Set(faceBoneFile.m_filename);
+        fileName += "_faceBones";
+        strcpy_s(faceBoneFile.m_filename, sizeof(faceBoneFile.m_filename), fileName.c_str());
+
+        faceBoneFile.GetFullPath(filePath, sizeof(filePath));
+        bFileOkay = BSResource::Exists(filePath, 0);
+    }
+    return bFileOkay;
+}
+}   // namespace ns_TESModel_GetFacebonesModelAvailability
+
+// @f4 0x140160810
+namespace ns_TESModel_QueueAddons {
+class ResourceBatch {
+public:
+    virtual ~ResourceBatch() throw();
+    unsigned char state[0x28];
+    volatile long references;
+    unsigned char loadState[0x4c];
+    bool defer;
+};
+
+void QueuedFile_QueueMe(ResourceBatch*) throw();
+
+namespace AnimationSystemUtils {
+class TESModelAndAnimationHandles;
+}
+namespace BSTextureDB {
+class QueuedHandles;
+}
+
+template <class Handles>
+class BSAutoQueuedResourceCollection {
+public:
+    BSAutoQueuedResourceCollection(void* spec, uint32_t kind) throw()
+        : batch(0), specification(spec), kind(kind) {}
+
+    virtual ~BSAutoQueuedResourceCollection() throw() {
+        if (batch)
+            QueuedFile_QueueMe(batch);
+        ResourceBatch* last = batch;
+        if (last)
+        {
+            long count = _InterlockedDecrement(&last->references);
+            if (count == 0)
+                delete last;
+        }
+    }
+
+    ResourceBatch* batch;
+    void* specification;
+    uint32_t kind;
+};
+
+typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> ModelQueue;
+typedef BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles> TextureQueue;
+
+struct QueueSpec {
+    unsigned char state[0xf];
+    uint8_t kind;
+};
+
+struct RecordData {
+    unsigned char data[0x198];
+    void* path;
+};
+
+struct ModelSource {
+    unsigned char base[0x68];
+    unsigned char model[0x50];
+    RecordData* detail;
+    unsigned char state[2];
+    uint8_t flags;
+};
+
+struct ModelQueueOptions {
+    uint32_t attributes;
+    uint32_t index;
+    uint8_t stream : 1;
+    uint8_t preload : 1;
+    uint8_t queue : 1;
+    uint8_t track : 1;
+    uint8_t blocking : 1;
+    uint8_t fallback : 1;
+};
+
+struct ModelList {
+    unsigned char attributes[0x20];
+    uint32_t* ids;
+    unsigned char flags[2];
+    uint8_t count;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_17;
+ResourceBatch** BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(TextureQueue*) throw();
+ModelSource* TESDataHandler_GetAddonNode(void*, uint32_t) throw();
+void TESModel_QueueTextures(void*, TextureQueue*, uint32_t) throw();
+ResourceBatch** BSAutoQueuedResourceCollection_operator_arrow_MagicItem(ModelQueue*) throw();
+void TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(ResourceBatch*, void*, ModelQueueOptions*) throw();
+uint32_t BSFixedString_QLength(void**) throw();
+void* BSFixedString_QString(void**) throw();
+void BSTextureDB_QueuedHandles_AddRequest_char_bool_bool_u_int_bool_bool_bool(ResourceBatch*, void*, bool, bool, uint32_t, bool, bool, bool) throw();
+
+void TESModel_QueueAddons(const ModelList& list, QueueSpec* specification, uint32_t flags) {
+    if (list.count <= 0)
+        return;
+
+    const uint32_t kind = specification->kind;
+    ModelQueueOptions options;
+    options.attributes = 1;
+    options.index = flags;
+    options.stream = 1;
+    options.preload = 0;
+    options.queue = 1;
+    options.track = 1;
+    options.blocking = 0;
+    options.fallback = 1;
+    ModelQueue models(specification, kind);
+    TextureQueue textures(specification, kind);
+
+    (*BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&textures))->defer = false;
+    for (uint32_t i = 0; i < list.count; ++i) {
+        ModelSource* model = TESDataHandler_GetAddonNode(BSTSingletonSDMBase_pinstanceS_17, list.ids[i]);
+        if (model && !(model->flags & 2)) {
+            TESModel_QueueTextures(model->model, &textures, flags);
+            ResourceBatch* modelBatch = *BSAutoQueuedResourceCollection_operator_arrow_MagicItem(&models);
+            TESModelDB_TESQueuedHandles_AddRequest_TESModel_BSModelDB_DBTraits_ArgsType(modelBatch, model->model, &options);
+            RecordData* detail = model->detail;
+            if (detail && BSFixedString_QLength(&detail->path)) {
+                void* path = BSFixedString_QString(&detail->path);
+                BSTextureDB_QueuedHandles_AddRequest_char_bool_bool_u_int_bool_bool_bool(*BSAutoQueuedResourceCollection_BSTextureDB_QueuedHandles_operator_arrow(&textures), path, true, false, 0, false, false, true);
+            }
+        }
+    }
+}
+}   // namespace ns_TESModel_QueueAddons
+
+// @f4 0x140160b60
+namespace ns_TESModel_QueueMaterials {
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" MemoryManager MemoryManager_Instance_cbuffer;
+extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
+
+// The object the context caches, reference-counted at +0x30.
+// src: reasoned name
+struct CachedObject
+{
+    virtual void Destroy(int aFlag);  // vtable slot 0
+    char pad08[0x28];
+    volatile long m_refCount;  // +0x30
+};
+
+// The context the elements are built from.  src: reasoned name
+struct BuildContext
+{
+    char pad0[8];
+    CachedObject* m_pCached;  // +0x08
+    void* m_pField10;         // +0x10
+    int m_iField18;           // +0x18
+};
+
+// The owner of the element data.  src: reasoned name
+struct BuildOwner
+{
+    char pad0[0x18];
+    void* m_pData;             // +0x18
+    char pad20[0x0B];
+    unsigned char m_ucCount;   // +0x2B
+};
+
+void* BSMaterialDB_QueuedHandles_ctor(void* aObject, int aValue, void* aSource);
+
+// One stored element, twelve bytes.  src: reasoned name
+struct Element12
+{
+    char pad0[12];
+};
+void BSMaterialDB_QueuedHandles_AddRequest(void* aObject, void* aElement, bool aFlag);
+
+// Builds one cached object for each entry and feeds it the element.
+// src: reasoned name
+void TESModel_QueueMaterials(BuildOwner* self, BuildContext* ctx)
+{
+    for (unsigned int i = 0; i < self->m_ucCount; ++i)
+    {
+        if (!ctx->m_pCached)
+        {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+            CachedObject* created = (CachedObject*)MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
+            if (created)
+                created = (CachedObject*)BSMaterialDB_QueuedHandles_ctor(created, ctx->m_iField18, ctx->m_pField10);
+
+            CachedObject* old = ctx->m_pCached;
+            if (created != old)
+            {
+                if (created)
+                    _InterlockedIncrement(&created->m_refCount);
+                ctx->m_pCached = created;
+                if (old)
+                {
+                    long count = _InterlockedDecrement(&old->m_refCount);
+                    if (count == 0)
+                        old->Destroy(1);
+                }
+            }
+        }
+        BSMaterialDB_QueuedHandles_AddRequest(ctx->m_pCached, &((Element12*)self->m_pData)[i], 1);
+    }
+}
+}   // namespace ns_TESModel_QueueMaterials
+
+// @f4 0x140160db0
+namespace ns_lambda_3917b636_operator_call_TESModel {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3917b636_operator_call_TESModel(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_TESModel
+
+// @f4 0x140160e00
+namespace ns_lambda_4b841932_operator_call_TESModel {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_TESModel(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_TESModel
+
+// @f4 0x140160e60
+namespace ns_lambda_0bac997d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_0bac997d_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_0bac997d_operator_call
+
+// @f4 0x140160ee0
+namespace ns_lambda_96c63bcd_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_96c63bcd_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_96c63bcd_operator_call
+
+// @f4 0x140160f70
+namespace ns_lambda_dc785359_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_dc785359_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_dc785359_operator_call
+
+// @f4 0x140160fc0
+namespace ns_lambda_dc785359_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_dc785359_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_dc785359_helper_func_cdecl
+
+// @f4 0x140161040
+namespace ns_lambda_cb1b9868_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_cb1b9868_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_cb1b9868_operator_call
+
+// @f4 0x140161060
+namespace ns_lambda_cb1b9868_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_cb1b9868_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_cb1b9868_helper_func_cdecl
+
+// @f4 0x140161090
+#pragma push_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
+namespace ns_AllocateSufficient_unsigned_int_BSScrapArrayAllocator {
+#ifndef F4_SCRAP_ARRAY_GROWTH_TYPES
+#define F4_SCRAP_ARRAY_GROWTH_TYPES
+struct ScrapHeap;
+
+struct ScrapArray : BSScrapArrayAllocator {
+    uint32_t size;
+};
+
+struct ScrapAllocatorView {
+    const void* dispatch;
+    BSScrapArrayAllocator* allocator;
+};
+
+extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+bool BSTArrayBase_SetAllocSize(uint32_t* size, ScrapAllocatorView* allocator,
+                   uint32_t capacity, uint32_t requested, uint32_t elementSize);
+
+#endif
+
+void AllocateSufficient_unsigned_int_BSScrapArrayAllocator(ScrapArray* array, uint32_t additional)
+{
+    const uint32_t elementSize = 4;
+    const uint32_t requested = array->size + additional;
+    if (requested > array->capacity) {
+        ScrapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, array };
+        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, elementSize);
+    }
+}
+}   // namespace ns_AllocateSufficient_unsigned_int_BSScrapArrayAllocator
+#pragma pop_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
+
+// @f4 0x1401610d0
+namespace ns_AllocateSufficient_unsigned_int_BSTArrayHeapAllocator {
+struct WordArrayStorage {
+    uint32_t* data;
+    uint32_t capacity;
+};
+struct WordArray : WordArrayStorage {
+    uint32_t size;
+};
+struct HeapAllocatorView {
+    const void* dispatch;
+    WordArray* array;
+};
+extern "C" const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern "C" bool BSTArrayBase_SetAllocSize(uint32_t* size, HeapAllocatorView* allocator,
+                              uint32_t capacity, uint32_t requested, uint32_t elementSize);
+
+extern "C" void AllocateSufficient_unsigned_int_BSTArrayHeapAllocator(WordArray* array, uint32_t additional)
+{
+    const uint32_t requested = array->size + additional;
+    if (requested > array->capacity) {
+        HeapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array };
+        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, sizeof(uint32_t));
+    }
+}
+}   // namespace ns_AllocateSufficient_unsigned_int_BSTArrayHeapAllocator
+
+// @f4 0x140161110
+#pragma push_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
+namespace ns_AllocateSufficient_BSResource_ID_BSScrapArrayAllocator {
+#ifndef F4_SCRAP_ARRAY_GROWTH_TYPES
+#define F4_SCRAP_ARRAY_GROWTH_TYPES
+struct ScrapHeap;
+
+struct ScrapArray : BSScrapArrayAllocator {
+    uint32_t size;
+};
+
+struct ScrapAllocatorView {
+    const void* dispatch;
+    BSScrapArrayAllocator* allocator;
+};
+
+extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+bool BSTArrayBase_SetAllocSize(uint32_t* size, ScrapAllocatorView* allocator,
+                   uint32_t capacity, uint32_t requested, uint32_t elementSize);
+
+#endif
+
+void AllocateSufficient_BSResource_ID_BSScrapArrayAllocator(ScrapArray* array, uint32_t additional)
+{
+    const uint32_t elementSize = 12;
+    const uint32_t requested = array->size + additional;
+    if (requested > array->capacity) {
+        ScrapAllocatorView allocator = { BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, array };
+        BSTArrayBase_SetAllocSize(&array->size, &allocator, array->capacity, requested, elementSize);
+    }
+}
+}   // namespace ns_AllocateSufficient_BSResource_ID_BSScrapArrayAllocator
+#pragma pop_macro("F4_SCRAP_ARRAY_GROWTH_TYPES")
+
+// @f4 0x140161150
+namespace ns_AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator {
+struct BSTArrayBase {
+    struct IAllocatorFunctor {
+        const void* dispatch;
+    };
+
+    uint32_t size;
+    bool BSTArrayBase_SetAllocSize(IAllocatorFunctor& allocator, uint32_t capacity,
+                       uint32_t requested, uint32_t elementSize);
+};
+
+struct BSTArrayHeapAllocator {
+    void* data;
+    uint32_t capacity;
+};
+
+struct HeapArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase elements;
+};
+
+struct HeapArrayAllocatorFunctor {
+    BSTArrayBase::IAllocatorFunctor dispatch;
+    BSTArrayHeapAllocator* allocator;
+};
+
+extern "C" const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+
+extern "C" void AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator(HeapArrayStorage& array, uint32_t additional)
+{
+    const uint32_t requested = array.elements.size + additional;
+    if (requested > array.allocator.capacity) {
+        HeapArrayAllocatorFunctor allocator = { { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable }, &array.allocator };
+        array.elements.BSTArrayBase_SetAllocSize(allocator.dispatch, array.allocator.capacity, requested, 12);
+    }
+}
+}   // namespace ns_AllocateSufficient_BSResource_ID_BSTArrayHeapAllocator
+
+// @f4 0x140161830
+namespace ns_BSScrapArray_BSResource_ID_ctor {
+// Stand-in (Q5 flagged until include/ has the class).
+class Cls {
+public:
+    void* f00;          // +0x00
+    void* f08;          // +0x08
+    uint32_t f10;       // +0x10
+    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
+    void* f18;          // +0x18
+
+    Cls* BSScrapArray_BSResource_ID_ctor();
+};
+
+extern void BSTArrayBase_ctor(void*);
+
+Cls* Cls::BSScrapArray_BSResource_ID_ctor()
+{
+    f00 = 0;
+    f08 = 0;
+    f10 = 0;
+    BSTArrayBase_ctor(&f18);
+    return this;
+}
+}   // namespace ns_BSScrapArray_BSResource_ID_ctor
+
+// @f4 0x140161860
+namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor {
+// Stand-in (Q5 flagged until include/ has the class).
+class Cls {
+public:
+    void* f00;          // +0x00
+    void* f08;          // +0x08
+    uint32_t f10;       // +0x10
+    char pad[4];        // +0x14 .. +0x17 (Q4 debt)
+    void* f18;          // +0x18
+
+    Cls* BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor();
+};
+
+extern void BSTArrayBase_ctor(void*);
+
+Cls* Cls::BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor()
+{
+    f00 = 0;
+    f08 = 0;
+    f10 = 0;
+    BSTArrayBase_ctor(&f18);
+    return this;
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_ctor
+
+// @f4 0x1401618c0
+namespace ns_BSScrapArray_BSResource_ID_dtor {
+struct BSResource_ID;  // BSResource::ID
+class ScrapHeap;
+
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+
+// BSTArray<BSResource::ID, BSScrapArrayAllocator>
+struct BSResource_IDArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
+    void BSScrapArray_BSResource_ID_dtor();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
+void BSResource_IDArrayScrap::BSScrapArray_BSResource_ID_dtor()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+}
+}   // namespace ns_BSScrapArray_BSResource_ID_dtor
+
+// @f4 0x1401618f0
+namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
+};
+
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
+
+    void BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor();
+};
+
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
+
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor()
+{
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_dtor
+
+// @f4 0x140161960
+namespace ns_TESModel_scalar_deleting_dtor {
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint8_t TESModel_vftable[];
+extern uint8_t BaseFormComponent_vftable[];
+void TESModel_ClearDataComponent(void* ptr);
+void BSFixedString_dtor(void* ptr);
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
+static inline void HeapFree(void* ptr) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+}
+
+void* TESModel_scalar_deleting_dtor(void** self, uint32_t flags) {
+    self[0] = TESModel_vftable;
+    TESModel_ClearDataComponent(self);
+    BSFixedString_dtor(self + 1);
+    self[0] = BaseFormComponent_vftable;
+    if (flags & 1) {
+        HeapFree(self);
+    }
+    return self;
+}
+}   // namespace ns_TESModel_scalar_deleting_dtor
+
+// @f4 0x1401619e0
+namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add {
+// BSResource::ID
+struct BSResource_ID {
+    BSResource_ID(const BSResource_ID& other)
+    {
+        value0 = other.value0;
+        value1 = other.value1;
+        value2 = other.value2;
+    }
+
+    uint32_t value0;
+    uint32_t value1;
+    uint32_t value2;
+};
+class ScrapHeap;
+
+// BSTArray<BSResource::ID, BSScrapArrayAllocator>
+struct BSResource_IDArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
+    uint32_t Add(const BSResource_ID& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+};
+
+// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
+uint32_t BSResource_IDArrayScrap::Add(const BSResource_ID& item)
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSResource_ID));
+    if (index != (uint32_t)-1) {
+        new (&static_cast<BSResource_ID*>(data)[index]) BSResource_ID(item);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Add
+
+// @f4 0x140161a60
+namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_TESModel {
+// BSResource::ID
+struct BSResource_ID {
+    BSResource_ID(const BSResource_ID& other)
+    {
+        value0 = other.value0;
+        value1 = other.value1;
+        value2 = other.value2;
+    }
+
+    uint32_t value0;
+    uint32_t value1;
+    uint32_t value2;
+};
+
+// BSTArray<BSResource::ID, BSTArrayHeapAllocator>
+struct BSResource_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t Add(const BSResource_ID& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
+};
+
+// Adds a copy of item at the end; returns its index, or -1 when the block could not grow.
+uint32_t BSResource_IDArray::Add(const BSResource_ID& item)
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(BSResource_ID));
+    if (index != (uint32_t)-1) {
+        new (&static_cast<BSResource_ID*>(data)[index]) BSResource_ID(item);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_Add_TESModel
+
+// @f4 0x140161ae0
+namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_AddUninitialized {
+struct BSResource_ID;  // BSResource::ID
+class ScrapHeap;
+
+// BSTArray<BSResource::ID, BSScrapArrayAllocator>
+struct BSResource_IDArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSResource_IDArrayScrap::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSResource::ID) */);
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_AddUninitialized
+
+// @f4 0x140161b20
+namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_AddUninitialized {
+struct BSResource_ID;  // BSResource::ID
+
+// BSTArray<BSResource::ID, BSTArrayHeapAllocator>
+struct BSResource_IDArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSResource_IDArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 12  /* sizeof(BSResource::ID) */);
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_AddUninitialized
+
+// @f4 0x140161b60
+namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear {
+class NiAVObject {
+public:
+    uint8_t pad0[0x8];
+    void* unk08;
+};
+
+void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+
+class NiCamera : public NiAVObject {
+public:
+    void BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear(bool enable);
+};
+
+void NiCamera::BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear(bool enable)
+{
+    if (unk08) {
+        if (enable) {
+            BSScrapArrayAllocator_Deallocate(this);
+        }
+        *((uint32_t*)this + 6) = 0;
+    }
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_Clear
+
+// @f4 0x140161c00
+namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize {
+// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class BSScrapArrayAllocator {
+public:
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+};
+
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    void BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 4);
+}
+}   // namespace ns_BSTArray_unsigned_int_BSScrapArrayAllocator_SetAllocSize
+
+// @f4 0x140161c40
+namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize {
+// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class BSScrapArrayAllocator {
+public:
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+};
+
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    void BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 12);
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSScrapArrayAllocator_SetAllocSize
+
+// @f4 0x140161c80
+namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    void BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 12);
+}
+}   // namespace ns_BSTArray_BSResource_ID_BSTArrayHeapAllocator_SetAllocSize
+
+// @f4 0x1429ac870
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESModel {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESModel(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESModel
+
+// @f4 0x1429ac880
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESModel_2 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_2;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESModel_2(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESModel_2
+
+// @f4 0x1429ac890
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESModel_3 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_3;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESModel_3(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESModel_3
+
+// @f4 0x1429ac8a0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModel {
+extern unsigned char EmptyIdentifierSC_TESModel[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_TESModel()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESModel, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESModel
+
+// @f4 0x142b58140
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel
+
+// @f4 0x142b58150
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_2
+
+// @f4 0x142b58160
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESModel_3

@@ -1,0 +1,718 @@
+// Functions of bsshader/shaders/BSEffectShaderMaterial in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <string.h>
+#include <intrin.h>
+#include "BSTArray.h"
+
+// @f4 0x142884610
+namespace ns_BSEffectShaderMaterial_ctor {
+extern "C" {
+extern unsigned char BSEffectShaderMaterial_vftable[];
+extern uint32_t NiColorA_WHITE;
+extern uint32_t NiColorA_WHITE_g;
+extern uint32_t NiColorA_WHITE_b;
+extern uint32_t NiColorA_WHITE_a;
+void BSShaderMaterial_ctor(void*);
+void* BSFixedString_ctor_void(void*);
+}
+
+class NiTexture
+{
+public:
+    void IncRefCount()
+    {
+        _InterlockedIncrement(&m_uiRefCount);
+    }
+
+private:
+    void* m_vtable;
+    volatile long m_uiRefCount;
+};
+
+extern "C" {
+extern NiTexture* BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject;
+extern NiTexture* BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
+extern NiTexture* BSGraphics_gState_pDefaultTextureWhite_m_pObject;
+}
+
+static inline void AssignTexture(NiTexture*& field, NiTexture* const& value)
+{
+    field = value;
+    NiTexture* texture = value;
+    if (texture)
+        texture->IncRefCount();
+    field = texture;
+}
+
+struct NiColorA
+{
+    uint32_t r;
+    uint32_t g;
+    uint32_t b;
+    uint32_t a;
+};
+
+struct BSFixedString
+{
+    uint64_t data;
+};
+
+struct BSEffectShaderMaterial
+{
+    void* vtable;
+    uint8_t pad08[0x30];
+    NiColorA kFalloffData;
+    NiColorA kBaseColor;
+    NiTexture* spBaseTexture;
+    NiTexture* spGrayscaleTexture;
+    NiTexture* spEnvMap;
+    NiTexture* spEnvMapMask;
+    NiTexture* spNormalMap;
+    float fSoftFalloffDepth;
+    float fBaseColorScale;
+    BSFixedString strTextureFilename;
+    BSFixedString strGrayscaleTextureFilename;
+    BSFixedString strEnvmapFilename;
+    BSFixedString strEnvmapMaskFilename;
+    BSFixedString strNormalFilename;
+    float fEnvmapScale;
+    uint8_t ucTextureClampMode;
+    uint8_t ucLightingInfluence;
+    uint8_t ucEnvmapMinLOD;
+    uint8_t padB7;
+};
+
+static_assert(sizeof(BSEffectShaderMaterial) == 184, "layout");
+
+extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(BSEffectShaderMaterial* apArg1)
+{
+    BSShaderMaterial_ctor(apArg1);
+    apArg1->vtable = BSEffectShaderMaterial_vftable;
+    *(uint64_t*)&apArg1->kFalloffData = 0;
+    *((uint64_t*)&apArg1->kFalloffData + 1) = 0;
+    apArg1->kBaseColor.r = NiColorA_WHITE;
+    apArg1->kBaseColor.g = NiColorA_WHITE_g;
+    apArg1->kBaseColor.b = NiColorA_WHITE_b;
+    apArg1->kBaseColor.a = NiColorA_WHITE_a;
+    AssignTexture(apArg1->spBaseTexture, BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject);
+    AssignTexture(apArg1->spGrayscaleTexture, BSGraphics_gState_pDefaultTextureNormalMap_m_pObject);
+    AssignTexture(apArg1->spEnvMap, BSGraphics_gState_pDefaultTextureDiffuseMap_m_pObject);
+    AssignTexture(apArg1->spEnvMapMask, BSGraphics_gState_pDefaultTextureWhite_m_pObject);
+    AssignTexture(apArg1->spNormalMap, BSGraphics_gState_pDefaultTextureNormalMap_m_pObject);
+    apArg1->fSoftFalloffDepth = 100.0f;
+    apArg1->fBaseColorScale = 1.0f;
+    BSFixedString_ctor_void(&apArg1->strTextureFilename);
+    BSFixedString_ctor_void(&apArg1->strGrayscaleTextureFilename);
+    BSFixedString_ctor_void(&apArg1->strEnvmapFilename);
+    BSFixedString_ctor_void(&apArg1->strEnvmapMaskFilename);
+    BSFixedString_ctor_void(&apArg1->strNormalFilename);
+    apArg1->fEnvmapScale = 1.0f;
+    apArg1->ucTextureClampMode = (uint8_t)3;
+    apArg1->ucLightingInfluence = (uint8_t)0xff;
+    apArg1->ucEnvmapMinLOD = (uint8_t)0;
+    return apArg1;
+}
+}   // namespace ns_BSEffectShaderMaterial_ctor
+
+// @f4 0x142884770
+namespace ns_BSEffectShaderMaterial_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+struct Object6;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x50];
+    Object2* m58; // +0x58
+    Object3* m60; // +0x60
+    Object4* m68; // +0x68
+    Object6* m70; // +0x70
+    Object5* m78; // +0x78
+    uint8_t pad80[0x8];
+    unsigned char m88; // +0x88
+    uint8_t pad89[0x7];
+    unsigned char m90; // +0x90
+    uint8_t pad91[0x7];
+    unsigned char m98; // +0x98
+    uint8_t pad99[0x7];
+    unsigned char ma0; // +0xa0
+    uint8_t pada1[0x7];
+    unsigned char ma8; // +0xa8
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object6
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+
+extern unsigned char BSEffectShaderMaterial_vftable[];
+void* BSFixedString_dtor(void*);
+void BSShaderMaterial_dtor(void*);
+
+void BSEffectShaderMaterial_dtor(Object* apArg1)
+{
+    apArg1->m0 = BSEffectShaderMaterial_vftable;
+    if (apArg1->m58 != 0)
+    {
+        Object2* value = apArg1->m58;
+        apArg1->m58 = 0;
+        long count0 = _InterlockedDecrement((long*)&value->m8);
+        if (count0 == 0)
+        {
+            value->vf1();
+        }
+    }
+    if (apArg1->m60 != 0)
+    {
+        Object3* value3 = apArg1->m60;
+        apArg1->m60 = 0;
+        if (_InterlockedDecrement((long*)&value3->m8) == 0)
+        {
+            value3->vf1();
+        }
+    }
+    if (apArg1->m68 != 0)
+    {
+        Object4* value5 = apArg1->m68;
+        apArg1->m68 = 0;
+        if (_InterlockedDecrement((long*)&value5->m8) == 0)
+        {
+            value5->vf1();
+        }
+    }
+    if (apArg1->m78 != 0)
+    {
+        Object5* value7 = apArg1->m78;
+        apArg1->m78 = 0;
+        if (_InterlockedDecrement((long*)&value7->m8) == 0)
+        {
+            value7->vf1();
+        }
+    }
+    BSFixedString_dtor(&apArg1->ma8);
+    BSFixedString_dtor(&apArg1->ma0);
+    BSFixedString_dtor(&apArg1->m98);
+    BSFixedString_dtor(&apArg1->m90);
+    BSFixedString_dtor(&apArg1->m88);
+    if (apArg1->m78 != 0)
+    {
+        Object5* value14 = apArg1->m78;
+        if (_InterlockedDecrement((long*)&apArg1->m78->m8) == 0)
+        {
+            value14->vf1();
+        }
+    }
+    if (apArg1->m70 != 0)
+    {
+        Object6* value16 = apArg1->m70;
+        if (_InterlockedDecrement((long*)&apArg1->m70->m8) == 0)
+        {
+            value16->vf1();
+        }
+    }
+    if (apArg1->m68 != 0)
+    {
+        Object4* value18 = apArg1->m68;
+        if (_InterlockedDecrement((long*)&apArg1->m68->m8) == 0)
+        {
+            value18->vf1();
+        }
+    }
+    if (apArg1->m60 != 0)
+    {
+        Object3* value20 = apArg1->m60;
+        if (_InterlockedDecrement((long*)&apArg1->m60->m8) == 0)
+        {
+            value20->vf1();
+        }
+    }
+    if (apArg1->m58 != 0)
+    {
+        Object2* value22 = apArg1->m58;
+        if (_InterlockedDecrement((long*)&apArg1->m58->m8) == 0)
+        {
+            value22->vf1();
+        }
+    }
+    BSShaderMaterial_dtor(apArg1);
+}
+}   // namespace ns_BSEffectShaderMaterial_dtor
+
+// @f4 0x1428848c0
+namespace ns_BSEffectShaderMaterial_Create {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+void* MemoryManager_Allocate(void*, int, int, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSEffectShaderMaterial_ctor(void*);
+
+void BSEffectShaderMaterial_Create()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 184, 0, 0);
+    if (result != 0) {
+        BSEffectShaderMaterial_ctor(result);
+    }
+}
+}   // namespace ns_BSEffectShaderMaterial_Create
+
+// @f4 0x142884920
+namespace ns_BSEffectShaderMaterial_CopyMembers {
+// src: PC_PDB_2019 0x142884920 (declaration types; members are read and written at byte offsets)
+
+uint8_t* BSFixedString_operator_assign_BSFixedString(uint8_t*, uint8_t*);
+void BSShaderMaterial_CopyMembers(uint8_t*, uint8_t*);
+
+void BSEffectShaderMaterial_CopyMembers(uint8_t* self, uint8_t* a1)
+{
+    uint64_t v0;
+    uint64_t v1;
+    uint64_t v2;
+    uint64_t v3;
+    uint64_t v4;
+    uint64_t t0;
+    uint64_t t1;
+    int32_t r2;
+    uint64_t t3;
+    uint64_t t4;
+    int32_t r5;
+    uint64_t t6;
+    uint64_t t7;
+    int32_t r8;
+    uint64_t t9;
+    uint64_t t10;
+    int32_t r11;
+    uint64_t t12;
+    uint64_t t13;
+    int32_t r14;
+    BSShaderMaterial_CopyMembers(self, a1);
+    t0 = *(uint64_t*)(self + 0x58);
+    t1 = *(uint64_t*)(a1 + 0x58);
+    if ((t0 != t1)) {
+        if ((t1 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            v0 = t1;
+        } else {
+            v0 = (uint64_t)0;
+        }
+        *(uint64_t*)(self + 0x58) = v0;
+        if ((t0 != (uint64_t)0)) {
+            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            if ((r2 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t0) + 0x8))();
+            }
+        }
+    }
+    t3 = *(uint64_t*)(self + 0x60);
+    t4 = *(uint64_t*)(a1 + 0x60);
+    if ((t3 != t4)) {
+        if ((t4 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            v1 = t4;
+        } else {
+            v1 = (uint64_t)0;
+        }
+        *(uint64_t*)(self + 0x60) = v1;
+        if ((t3 != (uint64_t)0)) {
+            r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+            if ((r5 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3) + 0x8))();
+            }
+        }
+    }
+    t6 = *(uint64_t*)(self + 0x68);
+    t7 = *(uint64_t*)(a1 + 0x68);
+    if ((t6 != t7)) {
+        if ((t7 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
+            v2 = t7;
+        } else {
+            v2 = (uint64_t)0;
+        }
+        *(uint64_t*)(self + 0x68) = v2;
+        if ((t6 != (uint64_t)0)) {
+            r8 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x8));
+            if ((r8 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t6) + 0x8))();
+            }
+        }
+    }
+    t9 = *(uint64_t*)(self + 0x70);
+    t10 = *(uint64_t*)(a1 + 0x70);
+    if ((t9 != t10)) {
+        if ((t10 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
+            v3 = t10;
+        } else {
+            v3 = (uint64_t)0;
+        }
+        *(uint64_t*)(self + 0x70) = v3;
+        if ((t9 != (uint64_t)0)) {
+            r11 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
+            if ((r11 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t9) + 0x8))();
+            }
+        }
+    }
+    t12 = *(uint64_t*)(self + 0x78);
+    t13 = *(uint64_t*)(a1 + 0x78);
+    if ((t12 != t13)) {
+        if ((t13 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t13 + 0x8));
+            v4 = t13;
+        } else {
+            v4 = (uint64_t)0;
+        }
+        *(uint64_t*)(self + 0x78) = v4;
+        if ((t12 != (uint64_t)0)) {
+            r14 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t12 + 0x8));
+            if ((r14 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t12) + 0x8))();
+            }
+        }
+    }
+    *(uint32_t*)(self + 0x38) = *(uint32_t*)(a1 + 0x38);
+    *(uint32_t*)(self + 0x3c) = *(uint32_t*)(a1 + 0x3c);
+    *(uint32_t*)(self + 0x40) = *(uint32_t*)(a1 + 0x40);
+    *(uint32_t*)(self + 0x44) = *(uint32_t*)(a1 + 0x44);
+    *(uint32_t*)(self + 0x80) = *(uint32_t*)(a1 + 0x80);
+    *(uint32_t*)(self + 0x48) = *(uint32_t*)(a1 + 0x48);
+    *(uint32_t*)(self + 0x4c) = *(uint32_t*)(a1 + 0x4c);
+    *(uint32_t*)(self + 0x50) = *(uint32_t*)(a1 + 0x50);
+    *(uint32_t*)(self + 0x54) = *(uint32_t*)(a1 + 0x54);
+    *(uint32_t*)(self + 0x84) = *(uint32_t*)(a1 + 0x84);
+    BSFixedString_operator_assign_BSFixedString((self + 0x88), (a1 + 0x88));
+    BSFixedString_operator_assign_BSFixedString((self + 0x90), (a1 + 0x90));
+    BSFixedString_operator_assign_BSFixedString((self + 0x98), (a1 + 0x98));
+    BSFixedString_operator_assign_BSFixedString((self + 0xa8), (a1 + 0xa8));
+    BSFixedString_operator_assign_BSFixedString((self + 0xa0), (a1 + 0xa0));
+    *(uint8_t*)(self + 0xb4) = (uint8_t)*(uint8_t*)(a1 + 0xb4);
+    *(uint8_t*)(self + 0xb5) = (uint8_t)*(uint8_t*)(a1 + 0xb5);
+    *(uint8_t*)(self + 0xb6) = (uint8_t)*(uint8_t*)(a1 + 0xb6);
+    *(uint32_t*)(self + 0xb0) = *(uint32_t*)(a1 + 0xb0);
+}
+}   // namespace ns_BSEffectShaderMaterial_CopyMembers
+
+// @f4 0x142884b10
+namespace ns_BSEffectShaderMaterial_ComputeCRC32 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x38];
+    float m38;
+    float m3c;
+    float m40;
+    float m44;
+    float m48;
+    float m4c;
+    float m50;
+    float m54;
+    uint8_t pad58[0x28];
+    float m80;
+    float m84;
+    unsigned char m88;
+    uint8_t pad89[0x7];
+    unsigned char m90;
+    uint8_t pad91[0x7];
+    unsigned char m98;
+    uint8_t pad99[0x7];
+    unsigned char ma0;
+    uint8_t pada1[0x7];
+    unsigned char ma8;
+    uint8_t pada9[0x7];
+    float mb0;
+    unsigned char mb4;
+    unsigned char mb5;
+    unsigned char mb6;
+};
+
+struct StackObj20
+{
+    float m0;
+    float m4;
+    float m8;
+    float mc;
+    float m10;
+    float m14;
+    float m18;
+    float m1c;
+    float m20;
+    float m24;
+    float m28;
+    unsigned char m2c;
+    unsigned char m2d;
+    unsigned char m2e;
+    unsigned char m2f;
+};
+
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(void*, void*, int, int);
+const char* BSFixedString_QString(void*);
+uint32_t BSShaderMaterial_ComputeCRC32(void*);
+
+uint32_t BSEffectShaderMaterial_ComputeCRC32(Object* apArg1, uint32_t apArg2, bool apArg3)
+{
+    uint32_t crc;
+    StackObj20 data;
+    crc = BSShaderMaterial_ComputeCRC32(apArg1);
+    const char* text = BSFixedString_QString(&apArg1->m88);
+    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, text, 2, crc);
+    text = BSFixedString_QString(&apArg1->m90);
+    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, text, 2, crc);
+    text = BSFixedString_QString(&apArg1->m98);
+    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, text, 2, crc);
+    text = BSFixedString_QString(&apArg1->ma8);
+    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, text, 2, crc);
+    text = BSFixedString_QString(&apArg1->ma0);
+    BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, text, 2, crc);
+    uint8_t b4 = apArg1->mb4;
+    float f3c = apArg1->m3c;
+    data.m0 = apArg1->m38;
+    float f40 = apArg1->m40;
+    data.m4 = f3c;
+    data.m2c = b4;
+    uint8_t b5 = apArg1->mb5;
+    float f44 = apArg1->m44;
+    data.m8 = f40;
+    float f80 = apArg1->m80;
+    data.m2d = b5;
+    uint8_t b6 = apArg1->mb6;
+    data.m10 = f80;
+    float f48 = apArg1->m48;
+    data.mc = f44;
+    data.m2f = 0;
+    data.m2e = b6;
+    float f4c = apArg1->m4c;
+    data.m14 = f48;
+    float f50 = apArg1->m50;
+    data.m18 = f4c;
+    float f54 = apArg1->m54;
+    data.m1c = f50;
+    float f84 = apArg1->m84;
+    data.m20 = f54;
+    float fb0 = apArg1->mb0;
+    data.m24 = f84;
+    data.m28 = fb0;
+    uint32_t result;
+    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&result, &data, 0x30, crc);
+    return result;
+}
+}   // namespace ns_BSEffectShaderMaterial_ComputeCRC32
+
+// @f4 0x142884ca0
+namespace ns_BSEffectShaderMaterial_GetDefault {
+extern void* BSEffectShaderMaterial_pEffectDefault;
+
+void* BSEffectShaderMaterial_GetDefault()
+{
+    return BSEffectShaderMaterial_pEffectDefault;
+}
+}   // namespace ns_BSEffectShaderMaterial_GetDefault
+
+// @f4 0x142884cb0
+namespace ns_BSEffectShaderMaterial_GetType {
+class BSEffectShaderMaterial;
+
+unsigned int BSEffectShaderMaterial_GetType(const BSEffectShaderMaterial*)
+{
+    return 1u;
+}
+}   // namespace ns_BSEffectShaderMaterial_GetType
+
+// @f4 0x142884fd0
+namespace ns_BSEffectShaderMaterial_CreateDefault {
+extern void* BSEffectShaderMaterial_pEffectDefault;
+extern void* BSTSingletonSDMBase_pinstanceS_74;
+struct Description {
+    char data[0xb8];
+};
+void BSEffectShaderMaterial_ctor(Description* description);
+void BSEffectShaderMaterial_dtor(Description* description);
+void* BSMaterialManager_RegisterMaterial(void* factory, Description* description, void* a, void* b);
+
+// Creates the object at 0x146732ca0 once, from a description built by BSEffectShaderMaterial_ctor.
+void BSEffectShaderMaterial_CreateDefault()
+{
+    if (!BSEffectShaderMaterial_pEffectDefault) {
+        Description description;
+        BSEffectShaderMaterial_ctor(&description);
+        BSEffectShaderMaterial_pEffectDefault = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_74, &description, 0, 0);
+        BSEffectShaderMaterial_dtor(&description);
+    }
+}
+}   // namespace ns_BSEffectShaderMaterial_CreateDefault
+
+// @f4 0x142885030
+namespace ns_BSEffectShaderMaterial_DestroyDefault {
+extern void* BSTSingletonSDMBase_pinstanceS_74;
+extern void* BSEffectShaderMaterial_pEffectDefault;
+void BSMaterialManager_UnregisterMaterial(void*, void*);
+
+void BSEffectShaderMaterial_DestroyDefault()
+{
+    BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_74, BSEffectShaderMaterial_pEffectDefault);
+    BSEffectShaderMaterial_pEffectDefault = 0;
+}
+}   // namespace ns_BSEffectShaderMaterial_DestroyDefault
+
+// @f4 0x142885200
+namespace ns_lambda_96a68235_ctor {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_96a68235_ctor(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_lambda_96a68235_ctor
+
+// @f4 0x142885210
+namespace ns_lambda_96a68235_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+void BSResource_Streamer_RescheduleEntry_TES_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_96a68235_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_96a68235_operator_call
+
+// @f4 0x1428852a0
+namespace ns_lambda_d86eeb18_operator_call {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_d86eeb18_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    return true;
+}
+}   // namespace ns_lambda_d86eeb18_operator_call
+
+// @f4 0x1428852c0
+namespace ns_lambda_d86eeb18_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_23;
+void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_d86eeb18_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, apArg);
+	return true;
+}
+}   // namespace ns_lambda_d86eeb18_helper_func_cdecl
+
+// @f4 0x1428852f0
+namespace ns_BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer {
+// A 32-bit handle.  src: reasoned name
+struct Handle {
+    uint32_t value;
+};
+
+struct Object;
+void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(Handle* handle, Object* object, int kind, uint32_t value);
+
+// The kind-48 handle for the object and value.
+uint32_t BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer(Object* object, uint32_t value)
+{
+    Handle handle;
+    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&handle, object, 48, value);
+    return handle.value;
+}
+}   // namespace ns_BSCRC32_CRC_BSEffectShaderMaterial_ComputeCRC32_2_Databuffer
+
+// @f4 0x142885320
+namespace ns_BSCRC32_CRC_BSEffectShaderMaterial {
+void BSCRC32_GenerateCRC_u_int_void_u_int_u_int(uint32_t* result, const void* data, uint32_t size, uint32_t seed);  // checksum of a block of bytes
+
+// Returns the checksum of the 0x30-byte object, continuing from seed.
+uint32_t BSCRC32_CRC_BSEffectShaderMaterial(const void* object, uint32_t seed, void* unused)
+{
+    uint32_t result;
+    BSCRC32_GenerateCRC_u_int_void_u_int_u_int(&result, object, 0x30, seed);
+    return result;
+}
+}   // namespace ns_BSCRC32_CRC_BSEffectShaderMaterial
+
+// @f4 0x142885350
+namespace ns_BSEffectShaderMaterial_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSEffectShaderMaterial_dtor(void*, int);
+
+void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    BSEffectShaderMaterial_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSEffectShaderMaterial_scalar_deleting_dtor
+
+// @f4 0x142b4e230
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial
+
+// @f4 0x142c0ae00
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSEffectShaderMaterial

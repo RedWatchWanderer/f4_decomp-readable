@@ -1,0 +1,63 @@
+// Functions of Havok/physics/physics/classes/reflections/hknpDynamicCompoundShapeReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <windows.h>
+#include <intrin.h>
+#include <string.h>
+
+// @f4 0x1418916b0
+namespace ns_finishLoadedObjecthknpDynamicCompoundShape {
+// Same code as 0x1414d8440 (matched). Original name unknown.
+
+void hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(void* apThis);
+
+void finishLoadedObjecthknpDynamicCompoundShape(void* apThis)
+{
+	if (apThis)
+		hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(apThis);
+}
+}   // namespace ns_finishLoadedObjecthknpDynamicCompoundShape
+
+// @f4 0x1418916d0
+namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthknpDynamicCompoundShape(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthknpDynamicCompoundShape
+
+// @f4 0x1418916e0
+namespace ns_getVtablehknpDynamicCompoundShape {
+// src: PC_PDB_2019 0x1418916e0
+
+class hkFinishLoadedObjectFlag
+{
+public:
+    int m_i;
+};
+
+class hknpDynamicCompoundShape
+{
+public:
+    hknpDynamicCompoundShape(hkFinishLoadedObjectFlag flag);
+
+private:
+    unsigned char m_state[0xd0];
+};
+
+void* getVtablehknpDynamicCompoundShape()
+{
+    hkFinishLoadedObjectFlag flag = { 0 };
+    hknpDynamicCompoundShape shape(flag);
+    return *(void**)&shape;
+}
+}   // namespace ns_getVtablehknpDynamicCompoundShape

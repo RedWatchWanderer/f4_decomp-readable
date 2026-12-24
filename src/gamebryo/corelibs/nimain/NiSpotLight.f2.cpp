@@ -1,0 +1,124 @@
+// Functions of gamebryo/corelibs/nimain/NiSpotLight in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cmath>
+#include <math.h>
+
+// @f4 0x141bd48d0
+namespace ns_NiSpotLight_IsEqual {
+// src: RTTI (.?AVNiSpotLight@@); fields from this function, names from the modding community (Gamebryo)
+class NiSpotLight {
+public:
+    virtual ~NiSpotLight();
+
+    void* unk008;
+    void* unk010;
+    void* unk018;
+    void* unk020;
+    void* unk028;
+    void* unk030;
+    void* unk038;
+    void* unk040;
+    void* unk048;
+    void* unk050;
+    void* unk058;
+    void* unk060;
+    void* unk068;
+    void* unk070;
+    void* unk078;
+    void* unk080;
+    void* unk088;
+    void* unk090;
+    void* unk098;
+    void* unk0A0;
+    void* unk0A8;
+    void* unk0B0;
+    void* unk0B8;
+    void* unk0C0;
+    void* unk0C8;
+    void* unk0D0;
+    void* unk0D8;
+    void* unk0E0;
+    void* unk0E8;
+    void* unk0F0;
+    void* unk0F8;
+    void* unk100;
+    void* unk108;
+    void* unk110;
+    void* unk118;
+    void* unk120;
+    void* unk128;
+    void* unk130;
+    void* unk138;
+    void* unk140;
+    void* unk148;
+    void* unk150;
+    void* unk158;
+    void* unk160;
+    void* unk168;
+    void* unk170;
+    void* unk178;
+    void* unk180;
+    void* unk188;
+    void* unk190;
+    uint32_t unk198;
+    float outerSpotAngle;  // 19C
+    float innerSpotAngle;  // 1A0
+    float spotExponent;    // 1A4
+};
+
+bool NiPointLight_IsEqual(NiSpotLight* light, NiSpotLight* other);  // NiPointLight::IsEqual
+
+// src: modding community (NiObject::IsEqual, overridden by NiSpotLight) and RTTI. Equal when the point light part is
+// equal and the spot angles and exponent are the same.
+bool IsEqual(NiSpotLight* light, NiSpotLight* other)
+{
+    if (!NiPointLight_IsEqual(light, other)) {
+        return false;
+    }
+    if (light->outerSpotAngle != other->outerSpotAngle ||
+        light->spotExponent != other->spotExponent ||
+        light->innerSpotAngle != other->innerSpotAngle) {
+        return false;
+    }
+    return true;
+}
+}   // namespace ns_NiSpotLight_IsEqual
+
+// @f4 0x142af00e0
+namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSpotLight {
+extern "C" float real_3f758559;
+extern "C" float real_3f800a31;
+extern "C" float ISQRT_ADDITIVE_CONSTANT_NiSpotLight;
+
+void init_ISQRT_ADDITIVE_CONSTANT_NiSpotLight()
+{
+    float val1 = real_3f758559;
+    float val2 = real_3f800a31;
+
+    float sqrt_val = std::sqrt(val1);
+    float result = val2 / sqrt_val;
+
+    ISQRT_ADDITIVE_CONSTANT_NiSpotLight = result;
+}
+}   // namespace ns_init_ISQRT_ADDITIVE_CONSTANT_NiSpotLight
+
+// @f4 0x142af0100
+namespace ns_init_ISQRT_FACTOR_NiSpotLight {
+extern "C" float real_3f758559;
+extern "C" float real_bf000000;
+extern "C" float real_3f800a31;
+extern "C" float ISQRT_FACTOR_NiSpotLight;
+
+void init_ISQRT_FACTOR_NiSpotLight()
+{
+    float val1 = real_3f758559;
+    float val2 = real_bf000000;
+    float val3 = real_3f800a31;
+
+    float sqrt_val = std::sqrt(val1);
+    float product = sqrt_val * val1;
+    float result = (val2 / product) * val3;
+
+    ISQRT_FACTOR_NiSpotLight = result;
+}
+}   // namespace ns_init_ISQRT_FACTOR_NiSpotLight

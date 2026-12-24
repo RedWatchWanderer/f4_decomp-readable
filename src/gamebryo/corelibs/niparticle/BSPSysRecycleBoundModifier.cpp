@@ -1,0 +1,614 @@
+// Functions of gamebryo/corelibs/niparticle/BSPSysRecycleBoundModifier in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <float.h>
+#include <intrin.h>
+#include "BSFixedString.h"
+#include "NiObject.h"
+#include "NiPoint3.h"
+#include "MemoryManager.h"
+#include "BSTArray.h"
+#include "Setting.h"
+
+// @f4 0x141c7eba0
+namespace ns_BSPSysRecycleBoundModifier_CopyMembers {
+extern "C" void NiPSysModifier_CopyMembers(void* self, void* other);
+
+struct Obj_141c7eba0 {
+    uint8_t unk00[0x30];
+    uint32_t unk30;
+    uint32_t unk34;
+    uint32_t unk38;
+    uint32_t unk3c;
+    uint32_t unk40;
+    uint32_t unk44;
+};
+
+extern "C" void BSPSysRecycleBoundModifier_CopyMembers(Obj_141c7eba0* self, Obj_141c7eba0* other)
+{
+    NiPSysModifier_CopyMembers(self, other);
+    other->unk30 = self->unk30;
+    other->unk34 = self->unk34;
+    other->unk38 = self->unk38;
+    other->unk3c = self->unk3c;
+    other->unk40 = self->unk40;
+    other->unk44 = self->unk44;
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_CopyMembers
+
+// @f4 0x141c7ebf0
+namespace ns_BSPSysRecycleBoundModifier_LoadBinary {
+struct Object;
+
+struct Member30_Object
+{
+	char data[0xc];
+};
+
+struct Member3c_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x30];
+	Member30_Object k30;
+	Member3c_Object k3c;
+};
+
+void NiPSysModifier_LoadBinary();
+void NiPoint3_LoadBinary_NiStream(void*, unsigned __int64);
+void NiStream_ReadLinkID(unsigned __int64);
+
+void BSPSysRecycleBoundModifier_LoadBinary(Object* apThis, unsigned __int64 auiArg1)
+{
+	NiPSysModifier_LoadBinary();
+	NiPoint3_LoadBinary_NiStream(&apThis->k30, auiArg1);
+	NiPoint3_LoadBinary_NiStream(&apThis->k3c, auiArg1);
+	NiStream_ReadLinkID(auiArg1);
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_LoadBinary
+
+// @f4 0x141c7ec40
+namespace ns_BSPSysRecycleBoundModifier_LinkObject {
+// Reference-counted base of the engine's shared objects.  src: Gamebryo naming
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void DecRefCount()
+    {
+        long count = _InterlockedDecrement(&refCount);
+        if (IsZero(count)) {
+            DeleteThis();
+        }
+    }
+
+    // Whether a reference count has run out.
+    static bool IsZero(const long& count) { return count == 0; }
+
+    long refCount;
+};
+
+// Counted pointer.  src: Gamebryo naming
+template <class T>
+class NiPointer {
+public:
+    NiPointer& operator=(T* replacement)
+    {
+        T* previous = object;
+        if (previous != replacement) {
+            if (replacement) {
+                replacement->IncRefCount();
+            }
+            object = replacement;
+            if (previous) {
+                previous->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* object;
+};
+
+// The stream objects are loaded from.
+class NiStream {
+public:
+    NiRefObject* NiStream_GetObjectFromLinkID();
+};
+
+// The modifier base.  src: Gamebryo naming
+class NiPSysModifier {
+public:
+    void NiPSysModifier_LinkObject(NiStream& stream);
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+};
+
+// A particle modifier that recycles particles leaving a bound around a target object.  src: RTTI
+class BSPSysRecycleBoundModifier : public NiPSysModifier {
+public:
+    void BSPSysRecycleBoundModifier_LinkObject(NiStream& stream);
+
+    NiPointer<NiRefObject> target;
+};
+
+// Links the modifier after loading: the base's links, then the target object from the stream.
+void BSPSysRecycleBoundModifier::BSPSysRecycleBoundModifier_LinkObject(NiStream& stream)
+{
+    NiPSysModifier_LinkObject(stream);
+    target = stream.NiStream_GetObjectFromLinkID();
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_LinkObject
+
+// @f4 0x141c7eca0
+namespace ns_BSPSysRecycleBoundModifier_RegisterStreamables {
+extern "C" bool NiPSysModifier_RegisterStreamables(void* self, void* arg);
+
+struct Cls_141c7eca0 {
+    uint8_t unk00[0x48];
+    void* ptr48;
+};
+
+extern "C" bool BSPSysRecycleBoundModifier_RegisterStreamables(Cls_141c7eca0* self, void* arg)
+{
+    bool result = NiPSysModifier_RegisterStreamables(self, arg);
+    if (result) {
+        void* obj = self->ptr48;
+        if (obj != nullptr) {
+            void** vtbl = *reinterpret_cast<void***>(obj);
+            typedef void (*Fn)(void*, void*);
+            Fn fn = reinterpret_cast<Fn>(vtbl[0x1d]);
+            fn(obj, arg);
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_RegisterStreamables
+
+// @f4 0x141c7ecf0
+namespace ns_BSPSysRecycleBoundModifier_SaveBinary {
+struct Object;
+class Arg1;
+
+struct Member30_Object
+{
+	char data[0xc];
+};
+
+struct Member3c_Object
+{
+	char data[0xc];
+};
+
+struct Object
+{
+	char pad00[0x30];
+	Member30_Object k30;
+	Member3c_Object k3c;
+	unsigned __int64 u48;
+};
+
+class Arg1
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11(unsigned __int64);
+};
+
+void NiPSysModifier_SaveBinary();
+void NiPoint3_SaveBinary_NiStream(void*, Arg1*);
+
+void BSPSysRecycleBoundModifier_SaveBinary(Object* apThis, Arg1* apArg1)
+{
+	NiPSysModifier_SaveBinary();
+	NiPoint3_SaveBinary_NiStream(&apThis->k30, apArg1);
+	NiPoint3_SaveBinary_NiStream(&apThis->k3c, apArg1);
+	apArg1->V11(apThis->u48);
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_SaveBinary
+
+// @f4 0x141c7edc0
+namespace ns_BSPSysRecycleBoundModifier_CreateObject {
+// Allocates and constructs a 0x50-byte object with the TLS allocation context set to 62 for the duration
+// (restored by an RAII guard).
+
+extern __declspec(thread) int32_t etMemContextS_2;
+
+struct MemoryManager
+{
+	void MemoryManager_UpdateInitState(int32_t* a_state) throw();
+	void* MemoryManager_Allocate(uint64_t a_size, uint32_t a_alignment, bool a_aligned) throw();
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+struct Object141c7ee50
+{
+	Object141c7ee50* BSPSysRecycleBoundModifier_ctor() throw();
+
+};
+
+struct AllocContextGuard
+{
+	AllocContextGuard(int32_t a_context) : saved(etMemContextS_2) { etMemContextS_2 = a_context; }
+	~AllocContextGuard() { etMemContextS_2 = saved; }
+
+	int32_t saved;
+};
+
+Object141c7ee50* BSPSysRecycleBoundModifier_CreateObject()
+{
+	AllocContextGuard guard(62);
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
+	void* mem = MemoryManager_Instance_cbuffer.MemoryManager_Allocate(0x50, 0, false);
+	return mem ? static_cast<Object141c7ee50*>(mem)->BSPSysRecycleBoundModifier_ctor() : 0;
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_CreateObject
+
+// @f4 0x141c7ee50
+namespace ns_BSPSysRecycleBoundModifier_ctor {
+// The particle-system modifier constructor this type chains to.  src: reasoned name
+extern "C" void NiPSysModifier_ctor_BSFixedString_u_int(void* self, const void* pName, uint32_t uiSize);
+
+// The vtable of BSPSysRecycleBoundModifier.  src: RTTI
+extern "C" char BSPSysRecycleBoundModifier_vftable[];
+
+// The bounds of the two radius triples.  src: reasoned name
+extern "C" const float NiPoint3_ZERO_2;
+extern "C" const float NiPoint3_ZERO_y;
+extern "C" const float NiPoint3_ZERO_z;
+
+// The parameter block passed to the base constructor.  src: reasoned name
+extern "C" char BSPSysRecycleBoundModifier_ModifierTagS[];
+
+// A recycle-bound modifier: two radius triples and a trailing pointer.
+// src: RTTI (BSPSysRecycleBoundModifier)
+struct BSPSysRecycleBoundModifier
+{
+    void*  m_pVtable;      // +0x00
+    char   m_auGap08[0x28];
+    float  m_fBound0;      // +0x30
+    float  m_fBound1;      // +0x34
+    float  m_fBound2;      // +0x38
+    float  m_fBound3;      // +0x3c
+    float  m_fBound4;      // +0x40
+    float  m_fBound5;      // +0x44
+    void*  m_pOwner;       // +0x48
+};
+
+// Builds a recycle-bound modifier with both radius triples at their defaults.
+// src: reasoned name
+BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(BSPSysRecycleBoundModifier* self)
+{
+    NiPSysModifier_ctor_BSFixedString_u_int(self, BSPSysRecycleBoundModifier_ModifierTagS, 0x1964);
+    self->m_pVtable = BSPSysRecycleBoundModifier_vftable;
+
+    self->m_fBound0 = NiPoint3_ZERO_2;
+    self->m_fBound1 = NiPoint3_ZERO_y;
+    self->m_fBound2 = NiPoint3_ZERO_z;
+    self->m_fBound3 = NiPoint3_ZERO_2;
+    self->m_fBound4 = NiPoint3_ZERO_y;
+    self->m_fBound5 = NiPoint3_ZERO_z;
+
+    self->m_pOwner = NULL;
+    return self;
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_ctor
+
+// @f4 0x141c7eee0
+namespace ns_BSPSysRecycleBoundModifier_dtor {
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
+};
+struct Object
+{
+	void** pVtable;
+	char pad08[0x40];
+	NiRefObject* p48;
+};
+extern void* BSPSysRecycleBoundModifier_vftable[];
+void NiPSysModifier_dtor(Object* apThis);
+
+void BSPSysRecycleBoundModifier_dtor(Object* apThis)
+{
+	apThis->pVtable = BSPSysRecycleBoundModifier_vftable;
+	if (NiRefObject* p48 = apThis->p48)
+	{
+		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
+			p48->DeleteThis();
+	}
+	NiPSysModifier_dtor(apThis);
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_dtor
+
+// @f4 0x141c7f450
+namespace ns_BSPSysRecycleBoundModifier_ProcessClone {
+namespace BSCRC32 {
+void GenerateCRC(unsigned int& crc, uint64_t value, unsigned int seed);
+}
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount() {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            DeleteThis();
+    }
+
+private:
+    volatile long m_uiRefCount;
+};
+
+class NiObjectNET : public NiObject {};
+class NiAVObject : public NiObjectNET {};
+class NiParticleSystem;
+
+template <class T> class NiPointer {
+public:
+    operator T*() const { return m_pObject; }
+
+    NiPointer& operator=(T* object) {
+        T* previous = m_pObject;
+        if (previous != object) {
+            if (object)
+                object->IncRefCount();
+            m_pObject = object;
+            if (previous)
+                previous->DecRefCount();
+        }
+        return *this;
+    }
+
+private:
+    T* m_pObject;
+};
+
+template <class Key, class Value> struct BSTScatterTableEntry {
+    Key key;
+    Value value;
+    BSTScatterTableEntry* next;
+};
+
+template <class Key, class Value> struct BSTScatterTableTraits {};
+template <class Key> struct BSTScatterTableDefaultHashPolicy {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+template <class Key, class Value> struct BSTHashMapTraits {};
+
+template <class Key, class Value> class BSTScatterTableKernel
+    : BSTScatterTableTraits<Key, Value>, BSTScatterTableDefaultHashPolicy<Key> {
+protected:
+    typedef BSTScatterTableEntry<Key, Value> Entry;
+
+    const Entry* FindEntry(Entry* entries, unsigned int hash, const Key& key) const {
+        const Entry* result = nullptr;
+        if (entries) {
+            const Entry* entry = &entries[(size - 1) & hash];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key == key) {
+                        result = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != terminator);
+            }
+        }
+        return result;
+    }
+
+private:
+    unsigned int size;
+    unsigned int freeCount;
+    unsigned int lastFree;
+    const Entry* terminator;
+};
+
+template <class Key, class Value> class BSTDefaultScatterTable : BSTScatterTableKernel<Key, Value> {
+    typedef BSTScatterTableEntry<Key, Value> Entry;
+
+protected:
+    bool GetAt(const Key& key, Value& value) const {
+        unsigned int hash;
+        BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(key), 0);
+        const Entry* entry = this->FindEntry(entries, hash, key);
+        if (!entry)
+            return false;
+        value = entry->value;
+        return true;
+    }
+
+private:
+    BSTScatterTableHeapAllocator<Entry> allocator;
+    Entry* entries;
+};
+
+template <class Key, class Value, template <class, class> class Table = BSTDefaultScatterTable>
+class BSTHashMap : BSTHashMapTraits<Key, Value>, private Table<Key, Value> {
+public:
+    using Table<Key, Value>::GetAt;
+};
+
+class NiCloningProcess {
+public:
+    BSTHashMap<NiObject*, NiObject*> m_kCloneMap;
+    BSTHashMap<NiObject*, bool> m_kProcessMap;
+};
+
+class NiPSysModifier : public NiObject {
+public:
+    virtual void ProcessClone(NiCloningProcess& process);
+
+private:
+    BSFixedString m_kName;
+    unsigned int m_uiOrder;
+    NiParticleSystem* m_pkTarget;
+    bool m_bActive;
+};
+
+class BSPSysRecycleBoundModifier : public NiPSysModifier {
+public:
+    virtual void ProcessClone(NiCloningProcess& process);
+
+private:
+    NiPoint3 m_kBoundMin;
+    NiPoint3 m_kBoundMax;
+    NiPointer<NiAVObject> m_spBoundObject;
+};
+
+// src: PC_PDB_2019 0x141c7f450
+void BSPSysRecycleBoundModifier::ProcessClone(NiCloningProcess& process) {
+    static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier layout");
+    static_assert(sizeof(BSTHashMap<NiObject*, NiObject*>) == 0x30, "clone map layout");
+    NiPSysModifier::ProcessClone(process);
+
+    NiObject* clone = nullptr;
+    process.m_kCloneMap.GetAt(this, clone);
+    NiObject* boundClone = nullptr;
+    process.m_kCloneMap.GetAt(m_spBoundObject, boundClone);
+    static_cast<BSPSysRecycleBoundModifier*>(clone)->m_spBoundObject = static_cast<NiAVObject*>(boundClone);
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_ProcessClone
+
+// @f4 0x141c7f560
+namespace ns_CreateNS_BSPSysRecycleBoundModifier_Create {
+// Same code as 0x14019c020 (matched). Original name unknown.
+void BSPSysRecycleBoundModifier_CreateObject();
+
+void CreateNS_BSPSysRecycleBoundModifier_Create(void)
+{
+    BSPSysRecycleBoundModifier_CreateObject();
+    return;
+}
+}   // namespace ns_CreateNS_BSPSysRecycleBoundModifier_Create
+
+// @f4 0x141c7f570
+namespace ns_BSPSysRecycleBoundModifier_scalar_deleting_dtor {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
+};
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x40];
+	NiRefObject* p48;
+};
+extern void* BSPSysRecycleBoundModifier_vftable[];
+void NiPSysModifier_dtor(Object* apThis);
+
+Object* BSPSysRecycleBoundModifier_scalar_deleting_dtor(Object* apThis, unsigned int auiFlags)
+{
+	apThis->pVtable = BSPSysRecycleBoundModifier_vftable;
+	if (NiRefObject* p48 = apThis->p48)
+	{
+		if (_InterlockedDecrement(&p48->m_uiRefCount) == 0)
+			p48->DeleteThis();
+	}
+	NiPSysModifier_dtor(apThis);
+	if (auiFlags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+	}
+	return apThis;
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_scalar_deleting_dtor
+
+// @f4 0x141c7f5f0
+namespace ns_BSPSysRecycleBoundModifier_GetRTTI {
+struct NiRTTI;
+extern const NiRTTI BSPSysRecycleBoundModifier_ms_RTTI;
+
+class BSPSysRecycleBoundModifier {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* BSPSysRecycleBoundModifier::GetRTTI() const
+{
+    return &BSPSysRecycleBoundModifier_ms_RTTI;
+}
+}   // namespace ns_BSPSysRecycleBoundModifier_GetRTTI
+
+// @f4 0x142af3f60
+namespace ns_init_BSPSysRecycleBoundModifier_ModifierTagS {
+class BSFixedString;
+
+extern BSFixedString BSPSysRecycleBoundModifier_ModifierTagS;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_BSPSysRecycleBoundModifier_ModifierTagS();
+
+// src: The initializer's string literal supplies the name.
+void InitializeBSPSysRecycleBoundModifierFixedString()
+{
+    BSFixedString_ctor_char(&BSPSysRecycleBoundModifier_ModifierTagS, "BSPSysRecycleBoundModifier");
+    atexit_atonexit(atexit_BSPSysRecycleBoundModifier_ModifierTagS);
+}
+}   // namespace ns_init_BSPSysRecycleBoundModifier_ModifierTagS
+
+// @f4 0x142af3f90
+namespace ns_init_BSPSysRecycleBoundModifier_ms_RTTI {
+struct TypeRegistration;
+struct TypeInfo;
+extern TypeRegistration BSPSysRecycleBoundModifier_ms_RTTI;
+extern TypeInfo NiPSysModifier_ms_RTTI;
+void NiRTTI_ctor(TypeRegistration* registration, const char* name, TypeInfo* info);
+
+// Registers the BSPSysRecycleBoundModifier type by name.  src: STRING "BSPSysRecycleBoundModifier"
+void init_BSPSysRecycleBoundModifier_ms_RTTI()
+{
+    NiRTTI_ctor(&BSPSysRecycleBoundModifier_ms_RTTI, "BSPSysRecycleBoundModifier", &NiPSysModifier_ms_RTTI);
+}
+}   // namespace ns_init_BSPSysRecycleBoundModifier_ms_RTTI
+
+// @f4 0x142bfe2c0
+namespace ns_atexit_BSPSysRecycleBoundModifier_ModifierTagS {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BSPSysRecycleBoundModifier_ModifierTagS;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSPSysRecycleBoundModifier_ModifierTagS() { BSFixedString_dtor(&BSPSysRecycleBoundModifier_ModifierTagS); }
+}   // namespace ns_atexit_BSPSysRecycleBoundModifier_ModifierTagS

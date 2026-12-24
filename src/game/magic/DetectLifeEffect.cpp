@@ -1,0 +1,546 @@
+// Functions of game/magic/DetectLifeEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <type_traits>
+#include "MemoryManager.h"
+#include <stdint.h>
+#include <intrin.h>
+
+// @f4 0x140c5a5d0
+namespace ns_lambda_3917b636_operator_call_DetectLifeEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_DetectLifeEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_DetectLifeEffect
+
+// @f4 0x140c5a620
+namespace ns_lambda_4b841932_operator_call_DetectLifeEffect {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_DetectLifeEffect(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_DetectLifeEffect
+
+// @f4 0x140c5a680
+namespace ns_lambda_96280a2d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_96280a2d_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_96280a2d_operator_call
+
+// @f4 0x140c5a700
+namespace ns_lambda_03b36e3e_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_03b36e3e_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_03b36e3e_operator_call
+
+// @f4 0x140c5a790
+namespace ns_lambda_2c730d12_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_2c730d12_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_2c730d12_operator_call
+
+// @f4 0x140c5a7b0
+namespace ns_lambda_2c730d12_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_2c730d12_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_2c730d12_helper_func_cdecl
+
+// @f4 0x140c5a800
+namespace ns_lambda_6684f2bd_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_6684f2bd_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_6684f2bd_operator_call
+
+// @f4 0x140c5a850
+namespace ns_lambda_6684f2bd_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_6684f2bd_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_6684f2bd_helper_func_cdecl
+
+// @f4 0x140c5a8b0
+namespace ns_DetectLifeEffect_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const DetectLifeEffect_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* DetectLifeEffect_ctor();
+};
+// Base class constructor.
+void ActiveEffect_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::DetectLifeEffect_ctor()
+{
+    ActiveEffect_ctor(this);
+    vftable = DetectLifeEffect_vftable;
+    return this;
+}
+}   // namespace ns_DetectLifeEffect_ctor
+
+// @f4 0x140c5a8f0
+namespace ns_DetectLifeEffect_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class DetectLifeEffect;
+
+void ActiveEffect_dtor(DetectLifeEffect* object);  // DetectLifeEffect's destructor
+
+// src: RTTI (slot 0 of DetectLifeEffect's vtable, .?AVDetectLifeEffect@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(DetectLifeEffect* object, unsigned int flags)
+{
+    ActiveEffect_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_DetectLifeEffect_scalar_deleting_dtor
+
+// @f4 0x140c5a950
+namespace ns_DetectLifeEffect_CheckCustomSkillUseConditions {
+uint64_t MagicTarget_GetTargetAsActor(uint64_t, uint64_t, uint64_t, uint64_t);
+
+extern uint64_t TESObjectREFR_pPlayerRefr;
+
+bool DetectLifeEffect_CheckCustomSkillUseConditions(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x58);
+    const uint64_t value2 = MagicTarget_GetTargetAsActor(value1, arg2, arg3, arg4);
+    const uint64_t value3 = TESObjectREFR_pPlayerRefr;
+    return value2 != value3;
+}
+}   // namespace ns_DetectLifeEffect_CheckCustomSkillUseConditions
+
+// @f4 0x140c5a970
+namespace ns_DetectLifeEffect_CheckTarget {
+struct Object;
+
+struct Object
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+};
+
+extern unsigned __int64 TESObjectREFR_pPlayerRefr;
+unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
+
+unsigned char DetectLifeEffect_CheckTarget(Object* apThis)
+{
+	unsigned __int64 v0 = apThis->u8;
+	if (v0)
+	{
+	if (v0 == TESObjectREFR_pPlayerRefr)
+	{
+	unsigned __int64 v1 = apThis->u0;
+	if (v1)
+	{
+	unsigned __int64 r0 = MagicTarget_GetTargetAsActor(v1);
+	if (r0)
+	{
+	return 1;
+	}
+	}
+	}
+	}
+	return 0;
+}
+}   // namespace ns_DetectLifeEffect_CheckTarget
+
+// @f4 0x140c5a9b0
+namespace ns_DetectLifeEffect_Instantiate {
+extern "C" {
+    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+    extern uint8_t MemoryManager_Instance_cbuffer[];
+    extern void* DetectLifeEffect_vftable[];
+    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
+    void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
+    void* ActiveEffect_ctor(void* mem, void* a, void* b, void* c);
+}
+
+struct _140c5a9b0_Tls {
+    uint32_t prev;
+    _140c5a9b0_Tls(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
+    ~_140c5a9b0_Tls() { etMemContextS_2 = prev; }
+};
+
+struct _140c5a9b0_Obj {
+    void* vtbl;
+};
+
+// Allocates and constructs an active effect instance under guarded TLS state.
+// src: reasoned name
+void* CreateEffect(void* a, void* b, void* c) {
+    _140c5a9b0_Tls guard(0x5c);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    _140c5a9b0_Obj* obj = (_140c5a9b0_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x98, 0, false);
+    if (obj) {
+        ActiveEffect_ctor(obj, a, b, c);
+        obj->vtbl = DetectLifeEffect_vftable;
+    } else {
+        obj = 0;
+    }
+    return obj;
+}
+}   // namespace ns_DetectLifeEffect_Instantiate
+
+// @f4 0x140c5aa70
+namespace ns_DetectLifeEffect_Update {
+void ActiveEffect_DoStandardCustomSkillUsage();
+
+void DetectLifeEffect_Update(void)
+{
+    ActiveEffect_DoStandardCustomSkillUsage();
+    return;
+}
+}   // namespace ns_DetectLifeEffect_Update
+
+// @f4 0x142a95490
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect
+
+// @f4 0x142a954c0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectLifeEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectLifeEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DetectLifeEffect
+
+// @f4 0x142a954d0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect
+
+// @f4 0x142a954e0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2
+
+// @f4 0x142a954f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3
+
+// @f4 0x142a95500
+namespace ns_init_DetectLifeEffect_Registrar {
+extern unsigned char DetectLifeEffect_Registrar[];
+
+void DetectLifeEffect_CheckTarget();
+void DetectLifeEffect_Instantiate();
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
+
+void init_DetectLifeEffect_Registrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(DetectLifeEffect_Registrar, 19, DetectLifeEffect_Instantiate, 0, DetectLifeEffect_CheckTarget);
+}
+}   // namespace ns_init_DetectLifeEffect_Registrar
+
+// @f4 0x142a95530
+namespace ns_init_DEG_15_DetectLifeEffect {
+extern float DEG_1_DetectLifeEffect;
+extern float real_41700000;
+extern float DEG_15_DetectLifeEffect;
+
+void init_DEG_15_DetectLifeEffect()
+{
+	DEG_15_DetectLifeEffect = real_41700000 * DEG_1_DetectLifeEffect;
+}
+}   // namespace ns_init_DEG_15_DetectLifeEffect
+
+// @f4 0x142a95550
+namespace ns_init_DEG_1_DetectLifeEffect {
+extern float DEG_TO_RAD_DetectLifeEffect;
+extern float DEG_1_DetectLifeEffect;
+
+void init_DEG_1_DetectLifeEffect()
+{
+    DEG_1_DetectLifeEffect = DEG_TO_RAD_DetectLifeEffect;
+}
+}   // namespace ns_init_DEG_1_DetectLifeEffect
+
+// @f4 0x142a95570
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectLifeEffect {
+extern unsigned char EmptyIdentifierSC_DetectLifeEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_DetectLifeEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DetectLifeEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DetectLifeEffect
+
+// @f4 0x142a95580
+namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectLifeEffect {
+extern float fHk2BSScaleSC_DetectLifeEffect;
+extern float fBS2HkScaleSC_DetectLifeEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_DetectLifeEffect()
+{
+    fBS2HkScaleSC_DetectLifeEffect = 1.0f / fHk2BSScaleSC_DetectLifeEffect;
+    return 1.0f / fHk2BSScaleSC_DetectLifeEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DetectLifeEffect
+
+// @f4 0x142a955a0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectLifeEffect {
+extern float DEG_15_DetectLifeEffect;
+extern float fMaxAngleToConsiderForwardC_DetectLifeEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectLifeEffect()
+{
+    fMaxAngleToConsiderForwardC_DetectLifeEffect = DEG_15_DetectLifeEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DetectLifeEffect
+
+// @f4 0x142a955c0
+namespace ns_init_Movement_Constants_fSmallAngleS_DetectLifeEffect {
+extern float DEG_1_DetectLifeEffect;
+extern float fSmallAngleS_DetectLifeEffect;
+
+void init_Movement_Constants_fSmallAngleS_DetectLifeEffect()
+{
+    fSmallAngleS_DetectLifeEffect = DEG_1_DetectLifeEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_DetectLifeEffect
+
+// @f4 0x142a955e0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DetectLifeEffect {
+extern float DEG_1_DetectLifeEffect;
+extern float fSmallAngleSpeedS_DetectLifeEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_DetectLifeEffect()
+{
+    fSmallAngleSpeedS_DetectLifeEffect = DEG_1_DetectLifeEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DetectLifeEffect
+
+// @f4 0x142a95600
+namespace ns_init_bhkConvert_vBS2HkScaleSC_DetectLifeEffect {
+extern float fBS2HkScaleSC_DetectLifeEffect;
+extern float vBS2HkScaleSC_DetectLifeEffect;
+extern float vBS2HkScaleSC_m128_f32_1_DetectLifeEffect;
+extern float vBS2HkScaleSC_m128_f32_2_DetectLifeEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_DetectLifeEffect()
+{
+	vBS2HkScaleSC_DetectLifeEffect = fBS2HkScaleSC_DetectLifeEffect;
+	vBS2HkScaleSC_m128_f32_1_DetectLifeEffect = fBS2HkScaleSC_DetectLifeEffect;
+	vBS2HkScaleSC_m128_f32_2_DetectLifeEffect = fBS2HkScaleSC_DetectLifeEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DetectLifeEffect
+
+// @f4 0x142a95630
+namespace ns_init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect {
+extern float fHk2BSScaleSC_DetectLifeEffect;
+extern float vHk2BSScaleSC_DetectLifeEffect;
+extern float vHk2BSScaleSC_m128_f32_1_DetectLifeEffect;
+extern float vHk2BSScaleSC_m128_f32_2_DetectLifeEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect()
+{
+	vHk2BSScaleSC_DetectLifeEffect = fHk2BSScaleSC_DetectLifeEffect;
+	vHk2BSScaleSC_m128_f32_1_DetectLifeEffect = fHk2BSScaleSC_DetectLifeEffect;
+	vHk2BSScaleSC_m128_f32_2_DetectLifeEffect = fHk2BSScaleSC_DetectLifeEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DetectLifeEffect
+
+// @f4 0x142bd4db0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DetectLifeEffect
+
+// @f4 0x142bd4e10
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect
+
+// @f4 0x142bd4e20
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_2
+
+// @f4 0x142bd4e30
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DetectLifeEffect_3

@@ -1,0 +1,2724 @@
+// Functions of Havok/behavior/utilities/classes/reflections/hkbVdbCommandsReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+#include <stdint.h>
+#include <intrin.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+
+// @f4 0x141dea470
+namespace ns_hkbSimulationControlCommand_staticClass {
+extern unsigned char hkbSimulationControlCommandClass[];
+
+void* hkbSimulationControlCommand_staticClass()
+{
+    return hkbSimulationControlCommandClass;
+}
+}   // namespace ns_hkbSimulationControlCommand_staticClass
+
+// @f4 0x141dea480
+namespace ns_hkbCharacterControlCommand_staticClass {
+extern unsigned char hkbCharacterControlCommandClass[];
+
+void* hkbCharacterControlCommand_staticClass()
+{
+    return hkbCharacterControlCommandClass;
+}
+}   // namespace ns_hkbCharacterControlCommand_staticClass
+
+// @f4 0x141dea490
+namespace ns_hkbRaiseEventCommand_staticClass {
+extern unsigned char hkbRaiseEventCommandClass[];
+
+void* hkbRaiseEventCommand_staticClass()
+{
+    return hkbRaiseEventCommandClass;
+}
+}   // namespace ns_hkbRaiseEventCommand_staticClass
+
+// @f4 0x141dea4a0
+namespace ns_hkbSetSelectedCharacterCommand_staticClass {
+extern unsigned char hkbSetSelectedCharacterCommandClass[];
+
+void* hkbSetSelectedCharacterCommand_staticClass()
+{
+    return hkbSetSelectedCharacterCommandClass;
+}
+}   // namespace ns_hkbSetSelectedCharacterCommand_staticClass
+
+// @f4 0x141dea4b0
+namespace ns_hkbSetWordVariableCommand_staticClass {
+extern unsigned char hkbSetWordVariableCommandClass[];
+
+void* hkbSetWordVariableCommand_staticClass()
+{
+    return hkbSetWordVariableCommandClass;
+}
+}   // namespace ns_hkbSetWordVariableCommand_staticClass
+
+// @f4 0x141dea4c0
+namespace ns_hkbSetLocalTimeOfClipGeneratorCommand_staticClass {
+extern unsigned char hkbSetLocalTimeOfClipGeneratorCommandClass[];
+
+void* hkbSetLocalTimeOfClipGeneratorCommand_staticClass()
+{
+    return hkbSetLocalTimeOfClipGeneratorCommandClass;
+}
+}   // namespace ns_hkbSetLocalTimeOfClipGeneratorCommand_staticClass
+
+// @f4 0x141dea4d0
+namespace ns_hkbSetBehaviorCommand_staticClass {
+extern unsigned char hkbSetBehaviorCommandClass[];
+
+void* hkbSetBehaviorCommand_staticClass()
+{
+    return hkbSetBehaviorCommandClass;
+}
+}   // namespace ns_hkbSetBehaviorCommand_staticClass
+
+// @f4 0x141dea4e0
+namespace ns_hkbSetNodePropertyCommand_staticClass {
+extern unsigned char hkbSetNodePropertyCommandClass[];
+
+void* hkbSetNodePropertyCommand_staticClass()
+{
+    return hkbSetNodePropertyCommandClass;
+}
+}   // namespace ns_hkbSetNodePropertyCommand_staticClass
+
+// @f4 0x141dea4f0
+namespace ns_hkbRebuildScriptsCommand_staticClass {
+extern unsigned char hkbRebuildScriptsCommandClass[];
+
+void* hkbRebuildScriptsCommand_staticClass()
+{
+    return hkbRebuildScriptsCommandClass;
+}
+}   // namespace ns_hkbRebuildScriptsCommand_staticClass
+
+// @f4 0x141dea500
+namespace ns_hkbCameraVariablesChangedCommand_staticClass {
+extern unsigned char hkbCameraVariablesChangedCommandClass[];
+
+void* hkbCameraVariablesChangedCommand_staticClass()
+{
+    return hkbCameraVariablesChangedCommandClass;
+}
+}   // namespace ns_hkbCameraVariablesChangedCommand_staticClass
+
+// @f4 0x141dea510
+namespace ns_hkbAiControlPathToCommand_staticClass {
+extern unsigned char hkbAiControlPathToCommandClass[];
+
+void* hkbAiControlPathToCommand_staticClass()
+{
+    return hkbAiControlPathToCommandClass;
+}
+}   // namespace ns_hkbAiControlPathToCommand_staticClass
+
+// @f4 0x141dea520
+namespace ns_hkbAiControlCancelPathCommand_staticClass {
+extern unsigned char hkbAiControlCancelPathCommandClass[];
+
+void* hkbAiControlCancelPathCommand_staticClass()
+{
+    return hkbAiControlCancelPathCommandClass;
+}
+}   // namespace ns_hkbAiControlCancelPathCommand_staticClass
+
+// @f4 0x141dea530
+namespace ns_hkbToolNodeType_staticClass {
+extern unsigned char hkbToolNodeTypeClass[];
+
+void* hkbToolNodeType_staticClass()
+{
+    return hkbToolNodeTypeClass;
+}
+}   // namespace ns_hkbToolNodeType_staticClass
+
+// @f4 0x141dea540
+namespace ns_hkbCharacterAddedInfo_staticClass {
+extern unsigned char hkbCharacterAddedInfoClass[];
+
+void* hkbCharacterAddedInfo_staticClass()
+{
+    return hkbCharacterAddedInfoClass;
+}
+}   // namespace ns_hkbCharacterAddedInfo_staticClass
+
+// @f4 0x141dea550
+namespace ns_hkbCharacterInfo_staticClass {
+extern unsigned char hkbCharacterInfoClass[];
+
+void* hkbCharacterInfo_staticClass()
+{
+    return hkbCharacterInfoClass;
+}
+}   // namespace ns_hkbCharacterInfo_staticClass
+
+// @f4 0x141dea560
+namespace ns_hkbCharacterSteppedInfo_staticClass {
+extern unsigned char hkbCharacterSteppedInfoClass[];
+
+void* hkbCharacterSteppedInfo_staticClass()
+{
+    return hkbCharacterSteppedInfoClass;
+}
+}   // namespace ns_hkbCharacterSteppedInfo_staticClass
+
+// @f4 0x141dea570
+namespace ns_hkbCharacterSkinInfo_staticClass {
+extern unsigned char hkbCharacterSkinInfoClass[];
+
+void* hkbCharacterSkinInfo_staticClass()
+{
+    return hkbCharacterSkinInfoClass;
+}
+}   // namespace ns_hkbCharacterSkinInfo_staticClass
+
+// @f4 0x141dea580
+namespace ns_hkbBehaviorInfo_staticClass {
+extern unsigned char hkbBehaviorInfoClass[];
+
+void* hkbBehaviorInfo_staticClass()
+{
+    return hkbBehaviorInfoClass;
+}
+}   // namespace ns_hkbBehaviorInfo_staticClass
+
+// @f4 0x141dea590
+namespace ns_hkbBehaviorInfo_IdToNamePair_staticClass {
+extern unsigned char hkbBehaviorInfoIdToNamePairClass[];
+
+void* hkbBehaviorInfo_IdToNamePair_staticClass()
+{
+    return hkbBehaviorInfoIdToNamePairClass;
+}
+}   // namespace ns_hkbBehaviorInfo_IdToNamePair_staticClass
+
+// @f4 0x141dea5a0
+namespace ns_hkbBehaviorEventsInfo_staticClass {
+extern unsigned char hkbBehaviorEventsInfoClass[];
+
+void* hkbBehaviorEventsInfo_staticClass()
+{
+    return hkbBehaviorEventsInfoClass;
+}
+}   // namespace ns_hkbBehaviorEventsInfo_staticClass
+
+// @f4 0x141dea5b0
+namespace ns_hkbEventRaisedInfo_staticClass {
+extern unsigned char hkbEventRaisedInfoClass[];
+
+void* hkbEventRaisedInfo_staticClass()
+{
+    return hkbEventRaisedInfoClass;
+}
+}   // namespace ns_hkbEventRaisedInfo_staticClass
+
+// @f4 0x141dea5c0
+namespace ns_hkbSimulationStateInfo_staticClass {
+extern unsigned char hkbSimulationStateInfoClass[];
+
+void* hkbSimulationStateInfo_staticClass()
+{
+    return hkbSimulationStateInfoClass;
+}
+}   // namespace ns_hkbSimulationStateInfo_staticClass
+
+// @f4 0x141dea5d0
+namespace ns_hkbLinkedSymbolInfo_staticClass {
+extern unsigned char hkbLinkedSymbolInfoClass[];
+
+void* hkbLinkedSymbolInfo_staticClass()
+{
+    return hkbLinkedSymbolInfoClass;
+}
+}   // namespace ns_hkbLinkedSymbolInfo_staticClass
+
+// @f4 0x141dea5e0
+namespace ns_hkbAuxiliaryNodeInfo_staticClass {
+extern unsigned char hkbAuxiliaryNodeInfoClass[];
+
+void* hkbAuxiliaryNodeInfo_staticClass()
+{
+    return hkbAuxiliaryNodeInfoClass;
+}
+}   // namespace ns_hkbAuxiliaryNodeInfo_staticClass
+
+// @f4 0x141dea5f0
+namespace ns_hkbBehaviorGraphInternalStateInfo_staticClass {
+extern unsigned char hkbBehaviorGraphInternalStateInfoClass[];
+
+void* hkbBehaviorGraphInternalStateInfo_staticClass()
+{
+    return hkbBehaviorGraphInternalStateInfoClass;
+}
+}   // namespace ns_hkbBehaviorGraphInternalStateInfo_staticClass
+
+// @f4 0x141dea600
+namespace ns_hkbCharacterSelectedInfo_staticClass {
+extern unsigned char hkbCharacterSelectedInfoClass[];
+
+void* hkbCharacterSelectedInfo_staticClass()
+{
+    return hkbCharacterSelectedInfoClass;
+}
+}   // namespace ns_hkbCharacterSelectedInfo_staticClass
+
+// @f4 0x141dea610
+namespace ns_finishLoadedObjecthkbAiControlCancelPathCommand {
+extern uint8_t hkbAiControlCancelPathCommand_vftable;
+
+void finishLoadedObjecthkbAiControlCancelPathCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbAiControlCancelPathCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbAiControlCancelPathCommand
+
+// @f4 0x141dea630
+namespace ns_cleanupLoadedObjecthkbAiControlCancelPathCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbAiControlCancelPathCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbAiControlCancelPathCommand
+
+// @f4 0x141dea640
+namespace ns_getVtablehkbAiControlCancelPathCommand {
+extern unsigned char hkbAiControlCancelPathCommand_vftable[];
+
+void* getVtablehkbAiControlCancelPathCommand()
+{
+    return hkbAiControlCancelPathCommand_vftable;
+}
+}   // namespace ns_getVtablehkbAiControlCancelPathCommand
+
+// @f4 0x141dea650
+namespace ns_finishLoadedObjecthkbAiControlPathToCommand {
+extern uint8_t hkbAiControlPathToCommand_vftable;
+
+void finishLoadedObjecthkbAiControlPathToCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbAiControlPathToCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbAiControlPathToCommand
+
+// @f4 0x141dea670
+namespace ns_cleanupLoadedObjecthkbAiControlPathToCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbAiControlPathToCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbAiControlPathToCommand
+
+// @f4 0x141dea680
+namespace ns_getVtablehkbAiControlPathToCommand {
+extern unsigned char hkbAiControlPathToCommand_vftable[];
+
+void* getVtablehkbAiControlPathToCommand()
+{
+    return hkbAiControlPathToCommand_vftable;
+}
+}   // namespace ns_getVtablehkbAiControlPathToCommand
+
+// @f4 0x141dea6c0
+namespace ns_cleanupLoadedObjecthkbAuxiliaryNodeInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbAuxiliaryNodeInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbAuxiliaryNodeInfo
+
+// @f4 0x141dea6d0
+namespace ns_getVtablehkbAuxiliaryNodeInfo {
+// src: PC_PDB_2019 0x141dea6d0
+
+class hkFinishLoadedObjectFlag
+{
+public:
+    hkFinishLoadedObjectFlag() : m_flag(0) {}
+
+    int m_flag;
+};
+
+class hkStringPtr
+{
+public:
+    hkStringPtr(hkFinishLoadedObjectFlag flag);
+
+private:
+    char m_pad[8];
+};
+
+class hkbAuxiliaryNodeInfo
+{
+public:
+    hkbAuxiliaryNodeInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+
+    virtual void Slot0();
+
+private:
+    char m_pad[0x10];
+    hkStringPtr m_name;
+    char m_rest[8];
+};
+
+const void* getVtablehkbAuxiliaryNodeInfo()
+{
+    hkbAuxiliaryNodeInfo u((hkFinishLoadedObjectFlag()));
+    return *reinterpret_cast<void**>(&u);
+}
+}   // namespace ns_getVtablehkbAuxiliaryNodeInfo
+
+// @f4 0x141dea700
+namespace ns_finishLoadedObjecthkbBehaviorEventsInfo {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hkbBehaviorEventsInfo_vftable;
+
+void finishLoadedObjecthkbBehaviorEventsInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbBehaviorEventsInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbBehaviorEventsInfo
+
+// @f4 0x141dea720
+namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbBehaviorEventsInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbBehaviorEventsInfo
+
+// @f4 0x141dea730
+namespace ns_getVtablehkbBehaviorEventsInfo {
+extern unsigned char hkbBehaviorEventsInfo_vftable[];
+
+void* getVtablehkbBehaviorEventsInfo()
+{
+    return hkbBehaviorEventsInfo_vftable;
+}
+}   // namespace ns_getVtablehkbBehaviorEventsInfo
+
+// @f4 0x141dea740
+namespace ns_finishLoadedObjecthkbBehaviorGraphInternalStateInfo {
+extern uint8_t hkbBehaviorGraphInternalStateInfo_vftable;
+
+void finishLoadedObjecthkbBehaviorGraphInternalStateInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbBehaviorGraphInternalStateInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbBehaviorGraphInternalStateInfo
+
+// @f4 0x141dea760
+namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo
+
+// @f4 0x141dea770
+namespace ns_getVtablehkbBehaviorGraphInternalStateInfo {
+extern unsigned char hkbBehaviorGraphInternalStateInfo_vftable[];
+
+void* getVtablehkbBehaviorGraphInternalStateInfo()
+{
+    return hkbBehaviorGraphInternalStateInfo_vftable;
+}
+}   // namespace ns_getVtablehkbBehaviorGraphInternalStateInfo
+
+// @f4 0x141dea780
+namespace ns_finishLoadedObjecthkbBehaviorInfoIdToNamePair {
+// src: PC_PDB_2019 0x141dea780
+
+// The finish-loaded constructor of hkStringPtr. It receives the address to initialise and
+// the finishing flag; an empty string pointer needs no other state.
+extern "C" void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* self, int finishing);
+
+struct IdToNamePair {
+    void* a;
+    void* b;
+};
+
+// The reflection finisher for hkbBehaviorInfoIdToNamePair: both string pointers in the
+// pair are finish-constructed, with the null object skipped.
+void finishLoadedObjecthkbBehaviorInfoIdToNamePair(IdToNamePair* p, int finishing)
+{
+    if (!p) return;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(p, finishing);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&p->b, finishing);
+}
+}   // namespace ns_finishLoadedObjecthkbBehaviorInfoIdToNamePair
+
+// @f4 0x141dea7c0
+namespace ns_cleanupLoadedObjecthkbBehaviorInfoIdToNamePair {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void hkStringPtr_dtor(void*);
+
+void cleanupLoadedObjecthkbBehaviorInfoIdToNamePair(Object* apArg1)
+{
+    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(apArg1);
+}
+}   // namespace ns_cleanupLoadedObjecthkbBehaviorInfoIdToNamePair
+
+// @f4 0x141dea7f0
+namespace ns_finishLoadedObjecthkbBehaviorInfo {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hkbBehaviorInfo_vftable;
+
+void finishLoadedObjecthkbBehaviorInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbBehaviorInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbBehaviorInfo
+
+// @f4 0x141dea810
+namespace ns_cleanupLoadedObjecthkbBehaviorInfo {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbBehaviorInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbBehaviorInfo
+
+// @f4 0x141dea820
+namespace ns_getVtablehkbBehaviorInfo {
+extern unsigned char hkbBehaviorInfo_vftable[];
+
+void* getVtablehkbBehaviorInfo()
+{
+    return hkbBehaviorInfo_vftable;
+}
+}   // namespace ns_getVtablehkbBehaviorInfo
+
+// @f4 0x141dea830
+namespace ns_finishLoadedObjecthkbCameraVariablesChangedCommand {
+extern uint8_t hkbCameraVariablesChangedCommand_vftable;
+
+void finishLoadedObjecthkbCameraVariablesChangedCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbCameraVariablesChangedCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbCameraVariablesChangedCommand
+
+// @f4 0x141dea850
+namespace ns_cleanupLoadedObjecthkbCameraVariablesChangedCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbCameraVariablesChangedCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbCameraVariablesChangedCommand
+
+// @f4 0x141dea860
+namespace ns_getVtablehkbCameraVariablesChangedCommand {
+extern unsigned char hkbCameraVariablesChangedCommand_vftable[];
+
+void* getVtablehkbCameraVariablesChangedCommand()
+{
+    return hkbCameraVariablesChangedCommand_vftable;
+}
+}   // namespace ns_getVtablehkbCameraVariablesChangedCommand
+
+// @f4 0x141dea870
+namespace ns_finishLoadedObjecthkbCharacterAddedInfo {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x10];
+    unsigned char m18; // +0x18
+    uint8_t pad19[0x7];
+    unsigned char m20; // +0x20
+    uint8_t pad21[0x7];
+    unsigned char m28; // +0x28
+    uint8_t pad29[0x7];
+    unsigned char m30; // +0x30
+    uint8_t pad31[0x7];
+    unsigned char m38; // +0x38
+};
+
+extern unsigned char hkbCharacterAddedInfo_vftable[];
+void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*, int);
+
+void finishLoadedObjecthkbCharacterAddedInfo(Object* apArg1, int apArg2)
+{
+    if (apArg1 != 0)
+    {
+        apArg1->m0 = hkbCharacterAddedInfo_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m18, apArg2);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m20, apArg2);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m28, apArg2);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m30, apArg2);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&apArg1->m38, apArg2);
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbCharacterAddedInfo
+
+// @f4 0x141dea8e0
+namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbCharacterAddedInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbCharacterAddedInfo
+
+// @f4 0x141dea8f0
+namespace ns_getVtablehkbCharacterAddedInfo {
+extern "C" {
+    extern uint64_t hkbCharacterAddedInfo_vftable[];
+    void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* item, uint32_t value);
+}
+
+struct Item {
+    uint64_t unk00;
+};
+
+struct Object {
+    void* vptr;
+    uint64_t unk08;
+    uint64_t unk10;
+    Item item0;
+    Item item1;
+    Item item2;
+    Item item3;
+    Item item4;
+    uint8_t unk40[0x48];
+};
+
+void* getVtablehkbCharacterAddedInfo()
+{
+    Object obj;
+    obj.vptr = hkbCharacterAddedInfo_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item0, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item1, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item2, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item3, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&obj.item4, 0);
+    return obj.vptr;
+}
+}   // namespace ns_getVtablehkbCharacterAddedInfo
+
+// @f4 0x141dea960
+namespace ns_finishLoadedObjecthkbCharacterControlCommand {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hkbCharacterControlCommand_vftable;
+
+void finishLoadedObjecthkbCharacterControlCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbCharacterControlCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbCharacterControlCommand
+
+// @f4 0x141dea980
+namespace ns_cleanupLoadedObjecthkbCharacterControlCommand {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbCharacterControlCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbCharacterControlCommand
+
+// @f4 0x141dea990
+namespace ns_getVtablehkbCharacterControlCommand {
+extern unsigned char hkbCharacterControlCommand_vftable[];
+
+void* getVtablehkbCharacterControlCommand()
+{
+    return hkbCharacterControlCommand_vftable;
+}
+}   // namespace ns_getVtablehkbCharacterControlCommand
+
+// @f4 0x141dea9a0
+namespace ns_finishLoadedObjecthkbCharacterInfo {
+extern uint8_t hkbCharacterInfo_vftable;
+
+void finishLoadedObjecthkbCharacterInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbCharacterInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbCharacterInfo
+
+// @f4 0x141dea9c0
+namespace ns_cleanupLoadedObjecthkbCharacterInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbCharacterInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbCharacterInfo
+
+// @f4 0x141dea9d0
+namespace ns_getVtablehkbCharacterInfo {
+extern unsigned char hkbCharacterInfo_vftable[];
+
+void* getVtablehkbCharacterInfo()
+{
+    return hkbCharacterInfo_vftable;
+}
+}   // namespace ns_getVtablehkbCharacterInfo
+
+// @f4 0x141dea9e0
+namespace ns_finishLoadedObjecthkbCharacterSelectedInfo {
+extern uint8_t hkbCharacterSelectedInfo_vftable;
+
+void finishLoadedObjecthkbCharacterSelectedInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbCharacterSelectedInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbCharacterSelectedInfo
+
+// @f4 0x141deaa00
+namespace ns_cleanupLoadedObjecthkbCharacterSelectedInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbCharacterSelectedInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbCharacterSelectedInfo
+
+// @f4 0x141deaa10
+namespace ns_getVtablehkbCharacterSelectedInfo {
+extern unsigned char hkbCharacterSelectedInfo_vftable[];
+
+void* getVtablehkbCharacterSelectedInfo()
+{
+    return hkbCharacterSelectedInfo_vftable;
+}
+}   // namespace ns_getVtablehkbCharacterSelectedInfo
+
+// @f4 0x141deaa20
+namespace ns_finishLoadedObjecthkbCharacterSkinInfo {
+extern uint8_t hkbCharacterSkinInfo_vftable;
+
+void finishLoadedObjecthkbCharacterSkinInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbCharacterSkinInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbCharacterSkinInfo
+
+// @f4 0x141deaa40
+namespace ns_cleanupLoadedObjecthkbCharacterSkinInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbCharacterSkinInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbCharacterSkinInfo
+
+// @f4 0x141deaa50
+namespace ns_getVtablehkbCharacterSkinInfo {
+extern unsigned char hkbCharacterSkinInfo_vftable[];
+
+void* getVtablehkbCharacterSkinInfo()
+{
+    return hkbCharacterSkinInfo_vftable;
+}
+}   // namespace ns_getVtablehkbCharacterSkinInfo
+
+// @f4 0x141deaa60
+namespace ns_finishLoadedObjecthkbCharacterSteppedInfo {
+extern uint8_t hkbCharacterSteppedInfo_vftable;
+
+void finishLoadedObjecthkbCharacterSteppedInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbCharacterSteppedInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbCharacterSteppedInfo
+
+// @f4 0x141deaa80
+namespace ns_cleanupLoadedObjecthkbCharacterSteppedInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbCharacterSteppedInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbCharacterSteppedInfo
+
+// @f4 0x141deaa90
+namespace ns_getVtablehkbCharacterSteppedInfo {
+extern unsigned char hkbCharacterSteppedInfo_vftable[];
+
+void* getVtablehkbCharacterSteppedInfo()
+{
+    return hkbCharacterSteppedInfo_vftable;
+}
+}   // namespace ns_getVtablehkbCharacterSteppedInfo
+
+// @f4 0x141deaad0
+namespace ns_cleanupLoadedObjecthkbEventRaisedInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbEventRaisedInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbEventRaisedInfo
+
+// @f4 0x141deaae0
+namespace ns_getVtablehkbEventRaisedInfo {
+// src: PC_PDB_2019 0x141deaae0
+
+class hkFinishLoadedObjectFlag
+{
+public:
+    hkFinishLoadedObjectFlag() : m_flag(0) {}
+
+    int m_flag;
+};
+
+class hkStringPtr
+{
+public:
+    hkStringPtr(hkFinishLoadedObjectFlag flag);
+
+private:
+    char m_pad[8];
+};
+
+class hkbEventRaisedInfo
+{
+public:
+    hkbEventRaisedInfo(hkFinishLoadedObjectFlag flag) : m_name(flag) {}
+
+    virtual void Slot0();
+
+private:
+    char m_pad[0x10];
+    hkStringPtr m_name;
+    char m_rest[8];
+};
+
+const void* getVtablehkbEventRaisedInfo()
+{
+    hkbEventRaisedInfo u((hkFinishLoadedObjectFlag()));
+    return *reinterpret_cast<void**>(&u);
+}
+}   // namespace ns_getVtablehkbEventRaisedInfo
+
+// @f4 0x141deab10
+namespace ns_finishLoadedObjecthkbLinkedSymbolInfo {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hkbLinkedSymbolInfo_vftable;
+
+void finishLoadedObjecthkbLinkedSymbolInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbLinkedSymbolInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbLinkedSymbolInfo
+
+// @f4 0x141deab30
+namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbLinkedSymbolInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbLinkedSymbolInfo
+
+// @f4 0x141deab40
+namespace ns_getVtablehkbLinkedSymbolInfo {
+extern unsigned char hkbLinkedSymbolInfo_vftable[];
+
+void* getVtablehkbLinkedSymbolInfo()
+{
+    return hkbLinkedSymbolInfo_vftable;
+}
+}   // namespace ns_getVtablehkbLinkedSymbolInfo
+
+// @f4 0x141deab50
+namespace ns_finishLoadedObjecthkbRaiseEventCommand {
+extern uint8_t hkbRaiseEventCommand_vftable;
+
+void finishLoadedObjecthkbRaiseEventCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbRaiseEventCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbRaiseEventCommand
+
+// @f4 0x141deab70
+namespace ns_cleanupLoadedObjecthkbRaiseEventCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbRaiseEventCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbRaiseEventCommand
+
+// @f4 0x141deab80
+namespace ns_getVtablehkbRaiseEventCommand {
+extern unsigned char hkbRaiseEventCommand_vftable[];
+
+void* getVtablehkbRaiseEventCommand()
+{
+    return hkbRaiseEventCommand_vftable;
+}
+}   // namespace ns_getVtablehkbRaiseEventCommand
+
+// @f4 0x141deab90
+namespace ns_finishLoadedObjecthkbRebuildScriptsCommand {
+extern uint8_t hkbRebuildScriptsCommand_vftable;
+
+void finishLoadedObjecthkbRebuildScriptsCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbRebuildScriptsCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbRebuildScriptsCommand
+
+// @f4 0x141deabb0
+namespace ns_cleanupLoadedObjecthkbRebuildScriptsCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbRebuildScriptsCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbRebuildScriptsCommand
+
+// @f4 0x141deabc0
+namespace ns_getVtablehkbRebuildScriptsCommand {
+extern unsigned char hkbRebuildScriptsCommand_vftable[];
+
+void* getVtablehkbRebuildScriptsCommand()
+{
+    return hkbRebuildScriptsCommand_vftable;
+}
+}   // namespace ns_getVtablehkbRebuildScriptsCommand
+
+// @f4 0x141deabd0
+namespace ns_finishLoadedObjecthkbSetBehaviorCommand {
+class hkFinishLoadedObjectFlag {
+public:
+    hkFinishLoadedObjectFlag(int finishing) : m_finishing(finishing) {}
+    int m_finishing;
+};
+
+class __declspec(novtable) hkBaseObject {
+public:
+    hkBaseObject(hkFinishLoadedObjectFlag) {}
+    virtual ~hkBaseObject() {}
+};
+class __declspec(novtable) hkReferencedObject : public hkBaseObject {
+public:
+    hkReferencedObject(hkFinishLoadedObjectFlag flag) : hkBaseObject(flag) {}
+    uint16_t m_memSizeAndFlags;
+    int16_t m_referenceCount;
+};
+class __declspec(novtable) hkbBehaviorGraphCommand : public hkReferencedObject {
+public:
+    hkbBehaviorGraphCommand(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) {}
+};
+class hkbSetBehaviorCommand : public hkbBehaviorGraphCommand {
+public:
+    hkbSetBehaviorCommand(hkFinishLoadedObjectFlag flag) : hkbBehaviorGraphCommand(flag) {}
+    virtual ~hkbSetBehaviorCommand();
+};
+
+// hkbSetBehaviorCommand finish-loaded-object hook: re-establishes the vtable of a loaded object.
+void finishLoadedObjecthkbSetBehaviorCommand(void* p, int finishing) {
+    new (p) hkbSetBehaviorCommand(hkFinishLoadedObjectFlag(finishing));
+}
+}   // namespace ns_finishLoadedObjecthkbSetBehaviorCommand
+
+// @f4 0x141deabf0
+namespace ns_cleanupLoadedObjecthkbSetBehaviorCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbSetBehaviorCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSetBehaviorCommand
+
+// @f4 0x141deac00
+namespace ns_getVtablehkbSetBehaviorCommand {
+extern unsigned char hkbSetBehaviorCommand_vftable[];
+
+void* getVtablehkbSetBehaviorCommand()
+{
+    return hkbSetBehaviorCommand_vftable;
+}
+}   // namespace ns_getVtablehkbSetBehaviorCommand
+
+// @f4 0x141deac10
+namespace ns_finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand {
+extern uint8_t hkbSetLocalTimeOfClipGeneratorCommand_vftable;
+
+void finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbSetLocalTimeOfClipGeneratorCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand
+
+// @f4 0x141deac30
+namespace ns_cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand
+
+// @f4 0x141deac40
+namespace ns_getVtablehkbSetLocalTimeOfClipGeneratorCommand {
+extern unsigned char hkbSetLocalTimeOfClipGeneratorCommand_vftable[];
+
+void* getVtablehkbSetLocalTimeOfClipGeneratorCommand()
+{
+    return hkbSetLocalTimeOfClipGeneratorCommand_vftable;
+}
+}   // namespace ns_getVtablehkbSetLocalTimeOfClipGeneratorCommand
+
+// @f4 0x141deac50
+namespace ns_finishLoadedObjecthkbSetNodePropertyCommand {
+// generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+
+// hkbSetNodePropertyCommand's vtable
+extern unsigned char hkbSetNodePropertyCommand_vftable[];
+void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void*, int);
+
+struct hkbSetNodePropertyCommand
+{
+    void* vtable;
+    uint8_t pad8[0x10];
+    void* m_nodeName; // hkStringPtr
+    void* m_propertyName; // hkStringPtr
+};
+
+// src: PC_PDB_2019 0x141deac50
+void finishLoadedObjecthkbSetNodePropertyCommand(void* p, int finishing)
+{
+    if (p != 0)
+    {
+        hkbSetNodePropertyCommand* command = static_cast<hkbSetNodePropertyCommand*>(p);
+        command->vtable = hkbSetNodePropertyCommand_vftable;
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&command->m_nodeName, finishing);
+        hkStringPtr_ctor_hkFinishLoadedObjectFlag(&command->m_propertyName, finishing);
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbSetNodePropertyCommand
+
+// @f4 0x141deaca0
+namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbSetNodePropertyCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSetNodePropertyCommand
+
+// @f4 0x141deacb0
+namespace ns_getVtablehkbSetNodePropertyCommand {
+// addr: 0x141deacb0
+// src: reasoned
+
+extern void* hkbSetNodePropertyCommand_vftable;
+extern void hkStringPtr_ctor_hkFinishLoadedObjectFlag(void* object, uint32_t flags);
+
+struct NodePropertyCommand
+{
+    void* vtable;
+    uint8_t pad[0x10];
+    uint8_t s1[8];
+    uint8_t s2[8];
+};
+
+void* getVtablehkbSetNodePropertyCommand()
+{
+    NodePropertyCommand info;
+    info.vtable = &hkbSetNodePropertyCommand_vftable;
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&info.s1, 0);
+    hkStringPtr_ctor_hkFinishLoadedObjectFlag(&info.s2, 0);
+    return info.vtable;
+}
+}   // namespace ns_getVtablehkbSetNodePropertyCommand
+
+// @f4 0x141deacf0
+namespace ns_finishLoadedObjecthkbSetSelectedCharacterCommand {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hkbSetSelectedCharacterCommand_vftable;
+
+void finishLoadedObjecthkbSetSelectedCharacterCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbSetSelectedCharacterCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbSetSelectedCharacterCommand
+
+// @f4 0x141dead10
+namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbSetSelectedCharacterCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSetSelectedCharacterCommand
+
+// @f4 0x141dead20
+namespace ns_getVtablehkbSetSelectedCharacterCommand {
+extern unsigned char hkbSetSelectedCharacterCommand_vftable[];
+
+void* getVtablehkbSetSelectedCharacterCommand()
+{
+    return hkbSetSelectedCharacterCommand_vftable;
+}
+}   // namespace ns_getVtablehkbSetSelectedCharacterCommand
+
+// @f4 0x141dead30
+namespace ns_finishLoadedObjecthkbSetWordVariableCommand {
+class hkFinishLoadedObjectFlag
+{
+public:
+    hkFinishLoadedObjectFlag(int finishing) : m_finishing(finishing) {}
+    int m_finishing;
+};
+
+class hkStringPtr
+{
+public:
+    hkStringPtr(hkFinishLoadedObjectFlag f) throw();
+    const char* m_stringAndFlag;
+};
+
+class hkbSetWordVariableCommand
+{
+public:
+    hkbSetWordVariableCommand(hkFinishLoadedObjectFlag f) throw() : m_variableName(f) {}
+    virtual ~hkbSetWordVariableCommand();
+
+    uint64_t pad08[2];
+    hkStringPtr m_variableName;     // 0x18
+};
+
+// src: PC_PDB_2019 0x141dead30
+extern "C" void finishLoadedObjecthkbSetWordVariableCommand(void* p, int finishing)
+{
+    if (p)
+        new (p) hkbSetWordVariableCommand(hkFinishLoadedObjectFlag(finishing));
+}
+}   // namespace ns_finishLoadedObjecthkbSetWordVariableCommand
+
+// @f4 0x141dead60
+namespace ns_cleanupLoadedObjecthkbSetWordVariableCommand {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbSetWordVariableCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSetWordVariableCommand
+
+// @f4 0x141dead70
+namespace ns_getVtablehkbSetWordVariableCommand {
+// src: PC_PDB_2019 0x141dead70
+
+class hkFinishLoadedObjectFlag {
+public:
+    hkFinishLoadedObjectFlag() : m_finished(0) {}
+    int m_finished;
+};
+
+struct hkStringPtr {
+    hkStringPtr(hkFinishLoadedObjectFlag flag);
+    void* m_data;
+};
+
+struct hkbSetWordVariableCommand {
+    hkbSetWordVariableCommand() : m_stringPtr(hkFinishLoadedObjectFlag()) {}
+    virtual void getVtable();
+    int unk08;
+    int unk0C;
+    int unk10;
+    int unk14;
+    hkStringPtr m_stringPtr;
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2C;
+    int unk30;
+    int unk34;
+    int unk38;
+    int unk3C;
+    int unk40;
+    int unk44;
+    int unk48;
+    int unk4C;
+};
+
+void* getVtablehkbSetWordVariableCommand() {
+    hkbSetWordVariableCommand u;
+    return *(void**)&u;
+}
+}   // namespace ns_getVtablehkbSetWordVariableCommand
+
+// @f4 0x141deada0
+namespace ns_finishLoadedObjecthkbSimulationControlCommand {
+// Same code as 0x1417b9d40 (matched). Original name unknown.
+
+extern uint8_t hkbSimulationControlCommand_vftable;
+
+void finishLoadedObjecthkbSimulationControlCommand(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbSimulationControlCommand_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbSimulationControlCommand
+
+// @f4 0x141deadc0
+namespace ns_cleanupLoadedObjecthkbSimulationControlCommand {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbSimulationControlCommand(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSimulationControlCommand
+
+// @f4 0x141deadd0
+namespace ns_getVtablehkbSimulationControlCommand {
+extern unsigned char hkbSimulationControlCommand_vftable[];
+
+void* getVtablehkbSimulationControlCommand()
+{
+    return hkbSimulationControlCommand_vftable;
+}
+}   // namespace ns_getVtablehkbSimulationControlCommand
+
+// @f4 0x141deade0
+namespace ns_finishLoadedObjecthkbSimulationStateInfo {
+extern uint8_t hkbSimulationStateInfo_vftable;
+
+void finishLoadedObjecthkbSimulationStateInfo(void* p)
+{
+    if (p != nullptr)
+    {
+        *(void**)p = &hkbSimulationStateInfo_vftable;
+    }
+}
+}   // namespace ns_finishLoadedObjecthkbSimulationStateInfo
+
+// @f4 0x141deae00
+namespace ns_cleanupLoadedObjecthkbSimulationStateInfo {
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+
+void cleanupLoadedObjecthkbSimulationStateInfo(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbSimulationStateInfo
+
+// @f4 0x141deae10
+namespace ns_getVtablehkbSimulationStateInfo {
+extern unsigned char hkbSimulationStateInfo_vftable[];
+
+void* getVtablehkbSimulationStateInfo()
+{
+    return hkbSimulationStateInfo_vftable;
+}
+}   // namespace ns_getVtablehkbSimulationStateInfo
+
+// @f4 0x141deae20
+namespace ns_cleanupLoadedObjecthkbToolNodeType {
+// Empty stub: returns immediately without touching any state.
+void cleanupLoadedObjecthkbToolNodeType() {
+}
+}   // namespace ns_cleanupLoadedObjecthkbToolNodeType
+
+// @f4 0x141deae30
+namespace ns_hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair {
+void hkStringPtr_dtor(void* entry);
+
+struct Object {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+};
+
+void hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair(Object* entries, int count)
+{
+    for (int index = count - 1; index >= 0; --index)
+    {
+        Object* entry = &entries[index];
+        hkStringPtr_dtor(&entry->unk08);
+        hkStringPtr_dtor(entry);
+    }
+}
+}   // namespace ns_hkArrayUtil_destruct_hkbBehaviorInfo_IdToNamePair
+
+// @f4 0x141deae80
+namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo {
+// hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo: destroys a run of reference-counted object pointers from the last to the first, releasing each
+// reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
+// Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
+// HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
+class hkClass;
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual const hkClass* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+
+    void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
+            uint32_t oldVal, newVal;
+            do
+            {
+                oldVal = *addr;
+                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
+            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
+
+            if ((newVal & 0xFFFF) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    uint32_t m_memSizeAndRefCount;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
+template <class TYPE>
+class hkRefPtr
+{
+public:
+    __forceinline ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+
+    TYPE* m_pntr;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
+struct hkArrayUtil
+{
+    template <class T>
+    static void hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo(T* t, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+            static_cast<T*>(t)[i].~T();
+    }
+};
+
+template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
+}   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo
+
+// @f4 0x141deaf00
+namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph {
+// hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph: destroys a run of reference-counted object pointers from the last to the first, releasing each
+// reference (the out-of-line copy of the SDK's hkArrayUtil::destruct for hkRefPtr elements).
+// Written after the Havok 2014.1.0 SDK headers (hkArrayUtil, hkRefPtr, hkReferencedObject, hkBaseObject), whose
+// HK_FORCE_INLINE is __forceinline on this compiler; private stand-ins of those classes until include/ has them.
+
+// src: Havok 2014.1.0 SDK, Common/Base/Object/hkBaseObject.h
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
+class hkClass;
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    virtual const hkClass* getClassType() const;
+    virtual void deleteThisReferencedObject() const;
+
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+
+    void removeReference() const
+    {
+        if (getMemorySizeAndFlags() != 0)
+        {
+            long* addr = reinterpret_cast<long*>(const_cast<uint32_t*>(&m_memSizeAndRefCount));
+            uint32_t oldVal, newVal;
+            do
+            {
+                oldVal = *addr;
+                newVal = (oldVal & 0xFFFF0000) | (((oldVal & 0xFFFF) - 1) & 0xFFFF);
+            } while (_InterlockedCompareExchange(addr, newVal, oldVal) != (long)oldVal);
+
+            if ((newVal & 0xFFFF) == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    uint32_t m_memSizeAndRefCount;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Types/hkRefPtr.h and .inl
+template <class TYPE>
+class hkRefPtr
+{
+public:
+    __forceinline ~hkRefPtr()
+    {
+        if (m_pntr)
+            m_pntr->removeReference();
+        m_pntr = 0;
+    }
+
+    TYPE* m_pntr;
+};
+
+// src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
+struct hkArrayUtil
+{
+    template <class T>
+    static void hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph(T* t, int n)
+    {
+        for (int i = n - 1; i >= 0; --i)
+            static_cast<T*>(t)[i].~T();
+    }
+};
+
+template void hkArrayUtil::hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph<hkRefPtr<hkReferencedObject> >(hkRefPtr<hkReferencedObject>* t, int n);
+}   // namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph
+
+// @f4 0x142b024b0
+namespace ns_init_hkbAiControlCancelPathCommandClass {
+extern unsigned char hkbAiControlCancelPathCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbAiControlCancelPathCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbAiControlCancelPathCommandClass()
+{
+    hkClass_ctor(hkbAiControlCancelPathCommandClass, "hkbAiControlCancelPathCommand", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbAiControlCancelPathCommandClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbAiControlCancelPathCommandClass
+
+// @f4 0x142b02520
+namespace ns_init_hkbAiControlCancelPathCommandTypeInfo {
+extern const char* hkbAiControlCancelPathCommandTypeInfo;
+extern const char* hkbAiControlCancelPathCommandTypeInfo_m_scopedName;
+extern void* hkbAiControlCancelPathCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbAiControlCancelPathCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbAiControlCancelPathCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbAiControlCancelPathCommandTypeInfo_m_size;
+void* getVtablehkbAiControlCancelPathCommand();
+void finishLoadedObjecthkbAiControlCancelPathCommand(void* apObject);
+void cleanupLoadedObjecthkbAiControlCancelPathCommand(void* apObject);
+
+void init_hkbAiControlCancelPathCommandTypeInfo()
+{
+	void* pType = getVtablehkbAiControlCancelPathCommand();
+	hkbAiControlCancelPathCommandTypeInfo = "hkbAiControlCancelPathCommand";
+	hkbAiControlCancelPathCommandTypeInfo_m_scopedName = "!hkbAiControlCancelPathCommand";
+	hkbAiControlCancelPathCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbAiControlCancelPathCommand;
+	hkbAiControlCancelPathCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbAiControlCancelPathCommand;
+	hkbAiControlCancelPathCommandTypeInfo_m_vtable = pType;
+	hkbAiControlCancelPathCommandTypeInfo_m_size = 0x18;
+}
+}   // namespace ns_init_hkbAiControlCancelPathCommandTypeInfo
+
+// @f4 0x142b02580
+namespace ns_init_hkbAiControlPathToCommandClass {
+extern unsigned char hkbAiControlPathToCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbAiControlPathToCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbAiControlPathToCommandClass()
+{
+    hkClass_ctor(hkbAiControlPathToCommandClass, "hkbAiControlPathToCommand", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbAiControlPathToCommandClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbAiControlPathToCommandClass
+
+// @f4 0x142b025f0
+namespace ns_init_hkbAiControlPathToCommandTypeInfo {
+extern const char* hkbAiControlPathToCommandTypeInfo;
+extern const char* hkbAiControlPathToCommandTypeInfo_m_scopedName;
+extern void* hkbAiControlPathToCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbAiControlPathToCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbAiControlPathToCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbAiControlPathToCommandTypeInfo_m_size;
+void* getVtablehkbAiControlPathToCommand();
+void finishLoadedObjecthkbAiControlPathToCommand(void* apObject);
+void cleanupLoadedObjecthkbAiControlPathToCommand(void* apObject);
+
+void init_hkbAiControlPathToCommandTypeInfo()
+{
+	void* pType = getVtablehkbAiControlPathToCommand();
+	hkbAiControlPathToCommandTypeInfo = "hkbAiControlPathToCommand";
+	hkbAiControlPathToCommandTypeInfo_m_scopedName = "!hkbAiControlPathToCommand";
+	hkbAiControlPathToCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbAiControlPathToCommand;
+	hkbAiControlPathToCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbAiControlPathToCommand;
+	hkbAiControlPathToCommandTypeInfo_m_vtable = pType;
+	hkbAiControlPathToCommandTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbAiControlPathToCommandTypeInfo
+
+// @f4 0x142b02650
+namespace ns_init_hkbAuxiliaryNodeInfoClass {
+extern unsigned char hkbAuxiliaryNodeInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbAuxiliaryNodeInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbAuxiliaryNodeInfoClass()
+{
+    hkClass_ctor(hkbAuxiliaryNodeInfoClass, "hkbAuxiliaryNodeInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbAuxiliaryNodeInfoClass_Members, 4, 0, 0, 0, 2);
+}
+}   // namespace ns_init_hkbAuxiliaryNodeInfoClass
+
+// @f4 0x142b026c0
+namespace ns_init_hkbAuxiliaryNodeInfoClass_Members {
+extern void* hkbToolNodeTypeNodeTypeEnum;
+extern void* hkbAuxiliaryNodeInfoClass_Members_0_m_enum;
+
+void* init_hkbAuxiliaryNodeInfoClass_Members()
+{
+    hkbAuxiliaryNodeInfoClass_Members_0_m_enum = hkbToolNodeTypeNodeTypeEnum;
+    return hkbToolNodeTypeNodeTypeEnum;
+}
+}   // namespace ns_init_hkbAuxiliaryNodeInfoClass_Members
+
+// @f4 0x142b026d0
+namespace ns_init_hkbAuxiliaryNodeInfoTypeInfo {
+extern const char* hkbAuxiliaryNodeInfoTypeInfo;
+extern const char* hkbAuxiliaryNodeInfoTypeInfo_m_scopedName;
+extern void* hkbAuxiliaryNodeInfoTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbAuxiliaryNodeInfoTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbAuxiliaryNodeInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbAuxiliaryNodeInfoTypeInfo_m_size;
+void* getVtablehkbAuxiliaryNodeInfo_hkbVdbCommandsReflection();
+void finishLoadedObjecthkbAuxiliaryNodeInfo_hkbVdbCommandsReflection(void* apObject);
+void cleanupLoadedObjecthkbAuxiliaryNodeInfo(void* apObject);
+
+void init_hkbAuxiliaryNodeInfoTypeInfo()
+{
+	void* pType = getVtablehkbAuxiliaryNodeInfo_hkbVdbCommandsReflection();
+	hkbAuxiliaryNodeInfoTypeInfo = "hkbAuxiliaryNodeInfo";
+	hkbAuxiliaryNodeInfoTypeInfo_m_scopedName = "!hkbAuxiliaryNodeInfo";
+	hkbAuxiliaryNodeInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbAuxiliaryNodeInfo_hkbVdbCommandsReflection;
+	hkbAuxiliaryNodeInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbAuxiliaryNodeInfo;
+	hkbAuxiliaryNodeInfoTypeInfo_m_vtable = pType;
+	hkbAuxiliaryNodeInfoTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbAuxiliaryNodeInfoTypeInfo
+
+// @f4 0x142b02730
+namespace ns_init_hkbBehaviorEventsInfoClass {
+extern unsigned char hkbBehaviorEventsInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbBehaviorEventsInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbBehaviorEventsInfoClass()
+{
+    hkClass_ctor(hkbBehaviorEventsInfoClass, "hkbBehaviorEventsInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbBehaviorEventsInfoClass_Members, 3, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbBehaviorEventsInfoClass
+
+// @f4 0x142b027a0
+namespace ns_init_hkbBehaviorEventsInfoTypeInfo {
+extern const char* hkbBehaviorEventsInfoTypeInfo;
+extern const char* hkbBehaviorEventsInfoTypeInfo_m_scopedName;
+extern void* hkbBehaviorEventsInfoTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbBehaviorEventsInfoTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbBehaviorEventsInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbBehaviorEventsInfoTypeInfo_m_size;
+void* getVtablehkbBehaviorEventsInfo();
+void finishLoadedObjecthkbBehaviorEventsInfo(void* apObject);
+void cleanupLoadedObjecthkbBehaviorEventsInfo(void* apObject);
+
+void init_hkbBehaviorEventsInfoTypeInfo()
+{
+	void* pType = getVtablehkbBehaviorEventsInfo();
+	hkbBehaviorEventsInfoTypeInfo = "hkbBehaviorEventsInfo";
+	hkbBehaviorEventsInfoTypeInfo_m_scopedName = "!hkbBehaviorEventsInfo";
+	hkbBehaviorEventsInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbBehaviorEventsInfo;
+	hkbBehaviorEventsInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbBehaviorEventsInfo;
+	hkbBehaviorEventsInfoTypeInfo_m_vtable = pType;
+	hkbBehaviorEventsInfoTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbBehaviorEventsInfoTypeInfo
+
+// @f4 0x142b02800
+namespace ns_init_hkbBehaviorGraphInternalStateInfoClass {
+extern unsigned char hkbBehaviorGraphInternalStateInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbBehaviorGraphInternalStateInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbBehaviorGraphInternalStateInfoClass()
+{
+    hkClass_ctor(hkbBehaviorGraphInternalStateInfoClass, "hkbBehaviorGraphInternalStateInfo", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbBehaviorGraphInternalStateInfoClass_Members, 5, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbBehaviorGraphInternalStateInfoClass
+
+// @f4 0x142b02870
+namespace ns_init_hkbBehaviorGraphInternalStateInfoTypeInfo {
+void finishLoadedObjecthkbBehaviorGraphInternalStateInfo(void* object);
+void cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo(void* object);
+void* getVtablehkbBehaviorGraphInternalStateInfo();
+
+struct TypeInfo
+{
+    const char* name;                     // 0x00
+    const char* scopedName;               // 0x08
+    void (*finishLoaded)(void* object);   // 0x10
+    void (*cleanupLoaded)(void* object);  // 0x18
+    void* classInfo;                      // 0x20
+    uint64_t size;                        // 0x28
+};
+
+extern TypeInfo hkbBehaviorGraphInternalStateInfoTypeInfo;
+
+// Registers the Havok type info for hkbBehaviorGraphInternalStateInfo.
+void init_hkbBehaviorGraphInternalStateInfoTypeInfo()
+{
+    void* classInfo = getVtablehkbBehaviorGraphInternalStateInfo();
+    hkbBehaviorGraphInternalStateInfoTypeInfo.name = "hkbBehaviorGraphInternalStateInfo";
+    hkbBehaviorGraphInternalStateInfoTypeInfo.scopedName = "!hkbBehaviorGraphInternalStateInfo";
+    hkbBehaviorGraphInternalStateInfoTypeInfo.finishLoaded = finishLoadedObjecthkbBehaviorGraphInternalStateInfo;
+    hkbBehaviorGraphInternalStateInfoTypeInfo.cleanupLoaded = cleanupLoadedObjecthkbBehaviorGraphInternalStateInfo;
+    hkbBehaviorGraphInternalStateInfoTypeInfo.classInfo = classInfo;
+    hkbBehaviorGraphInternalStateInfoTypeInfo.size = 0x50;
+}
+}   // namespace ns_init_hkbBehaviorGraphInternalStateInfoTypeInfo
+
+// @f4 0x142b028d0
+namespace ns_init_hkbBehaviorInfoClass {
+extern unsigned char hkbBehaviorInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbBehaviorInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbBehaviorInfoClass()
+{
+    hkClass_ctor(hkbBehaviorInfoClass, "hkbBehaviorInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbBehaviorInfoClass_Members, 3, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbBehaviorInfoClass
+
+// @f4 0x142b02940
+namespace ns_init_hkbBehaviorInfoIdToNamePairClass {
+extern unsigned char hkbBehaviorInfo_IdToNamePairClass_Members[];
+extern unsigned char hkbBehaviorInfoIdToNamePairClass[];
+
+void hkClass_ctor(void*, const char*, int, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbBehaviorInfoIdToNamePairClass()
+{
+    hkClass_ctor(hkbBehaviorInfoIdToNamePairClass, "hkbBehaviorInfoIdToNamePair", 0, 24, 0, 0, 0, 0, hkbBehaviorInfo_IdToNamePairClass_Members, 4, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbBehaviorInfoIdToNamePairClass
+
+// @f4 0x142b029b0
+namespace ns_init_hkbBehaviorInfoTypeInfo {
+extern const char* hkbBehaviorInfoTypeInfo;
+extern const char* hkbBehaviorInfoTypeInfo_m_scopedName;
+extern void* hkbBehaviorInfoTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbBehaviorInfoTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbBehaviorInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbBehaviorInfoTypeInfo_m_size;
+void* getVtablehkbBehaviorInfo();
+void finishLoadedObjecthkbBehaviorInfo(void* apObject);
+void cleanupLoadedObjecthkbBehaviorInfo(void* apObject);
+
+void init_hkbBehaviorInfoTypeInfo()
+{
+	void* pType = getVtablehkbBehaviorInfo();
+	hkbBehaviorInfoTypeInfo = "hkbBehaviorInfo";
+	hkbBehaviorInfoTypeInfo_m_scopedName = "!hkbBehaviorInfo";
+	hkbBehaviorInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbBehaviorInfo;
+	hkbBehaviorInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbBehaviorInfo;
+	hkbBehaviorInfoTypeInfo_m_vtable = pType;
+	hkbBehaviorInfoTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbBehaviorInfoTypeInfo
+
+// @f4 0x142b02a10
+namespace ns_init_hkbBehaviorInfo_IdToNamePairClass_Members {
+extern void* hkbToolNodeTypeNodeTypeEnum;
+extern void* hkbBehaviorInfo_IdToNamePairClass_Members_2_m_enum;
+
+void* init_hkbBehaviorInfo_IdToNamePairClass_Members()
+{
+    hkbBehaviorInfo_IdToNamePairClass_Members_2_m_enum = hkbToolNodeTypeNodeTypeEnum;
+    return hkbToolNodeTypeNodeTypeEnum;
+}
+}   // namespace ns_init_hkbBehaviorInfo_IdToNamePairClass_Members
+
+// @f4 0x142b02a20
+namespace ns_init_hkbCameraVariablesChangedCommandClass {
+extern unsigned char hkbCameraVariablesChangedCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbCameraVariablesChangedCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbCameraVariablesChangedCommandClass()
+{
+    hkClass_ctor(hkbCameraVariablesChangedCommandClass, "hkbCameraVariablesChangedCommand", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbCameraVariablesChangedCommandClass_Members, 4, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbCameraVariablesChangedCommandClass
+
+// @f4 0x142b02a90
+namespace ns_init_hkbCameraVariablesChangedCommandTypeInfo {
+extern const void* hkbCameraVariablesChangedCommandTypeInfo;
+extern const void* hkbCameraVariablesChangedCommandTypeInfo_m_scopedName;
+extern void (*hkbCameraVariablesChangedCommandTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbCameraVariablesChangedCommandTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbCameraVariablesChangedCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbCameraVariablesChangedCommandTypeInfo_m_size;
+extern char string_2069[];
+extern char string_2070[];
+void* getVtablehkbCameraVariablesChangedCommand();
+void finishLoadedObjecthkbCameraVariablesChangedCommand();
+void cleanupLoadedObjecthkbCameraVariablesChangedCommand();
+
+void init_hkbCameraVariablesChangedCommandTypeInfo()
+{
+	void* pResult = getVtablehkbCameraVariablesChangedCommand();
+	hkbCameraVariablesChangedCommandTypeInfo = string_2069;
+	hkbCameraVariablesChangedCommandTypeInfo_m_scopedName = string_2070;
+	hkbCameraVariablesChangedCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCameraVariablesChangedCommand;
+	hkbCameraVariablesChangedCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCameraVariablesChangedCommand;
+	hkbCameraVariablesChangedCommandTypeInfo_m_vtable = pResult;
+	hkbCameraVariablesChangedCommandTypeInfo_m_size = 0x50;
+}
+}   // namespace ns_init_hkbCameraVariablesChangedCommandTypeInfo
+
+// @f4 0x142b02af0
+namespace ns_init_hkbCharacterAddedInfoClass {
+extern unsigned char hkbCharacterAddedInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbCharacterAddedInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbCharacterAddedInfoClass()
+{
+    hkClass_ctor(hkbCharacterAddedInfoClass, "hkbCharacterAddedInfo", hkReferencedObjectClass_2, 144, 0, 0, 0, 0, hkbCharacterAddedInfoClass_Members, 9, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbCharacterAddedInfoClass
+
+// @f4 0x142b02b60
+namespace ns_init_hkbCharacterAddedInfoTypeInfo {
+extern const void* hkbCharacterAddedInfoTypeInfo;
+extern const void* hkbCharacterAddedInfoTypeInfo_m_scopedName;
+extern void (*hkbCharacterAddedInfoTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbCharacterAddedInfoTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbCharacterAddedInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbCharacterAddedInfoTypeInfo_m_size;
+extern char string_2071[];
+extern char string_2072[];
+void* getVtablehkbCharacterAddedInfo();
+void finishLoadedObjecthkbCharacterAddedInfo();
+void cleanupLoadedObjecthkbCharacterAddedInfo();
+
+void init_hkbCharacterAddedInfoTypeInfo()
+{
+	void* pResult = getVtablehkbCharacterAddedInfo();
+	hkbCharacterAddedInfoTypeInfo = string_2071;
+	hkbCharacterAddedInfoTypeInfo_m_scopedName = string_2072;
+	hkbCharacterAddedInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterAddedInfo;
+	hkbCharacterAddedInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterAddedInfo;
+	hkbCharacterAddedInfoTypeInfo_m_vtable = pResult;
+	hkbCharacterAddedInfoTypeInfo_m_size = 0x90;
+}
+}   // namespace ns_init_hkbCharacterAddedInfoTypeInfo
+
+// @f4 0x142b02bc0
+namespace ns_init_hkbCharacterControlCommandClass {
+extern unsigned char hkbCharacterControlCommandEnums[];
+extern unsigned char hkbCharacterControlCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbCharacterControlCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbCharacterControlCommandClass()
+{
+    hkClass_ctor(hkbCharacterControlCommandClass, "hkbCharacterControlCommand", hkReferencedObjectClass_2, 32, 0, 0, hkbCharacterControlCommandEnums, 1, hkbCharacterControlCommandClass_Members, 3, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbCharacterControlCommandClass
+
+// @f4 0x142b02c30
+namespace ns_init_hkbCharacterControlCommandClass_Members {
+extern void* hkbCharacterControlCommandCharacterControlCommandEnum;
+extern void* hkbCharacterControlCommandClass_Members_1_m_enum;
+
+void* init_hkbCharacterControlCommandClass_Members()
+{
+    hkbCharacterControlCommandClass_Members_1_m_enum = hkbCharacterControlCommandCharacterControlCommandEnum;
+    return hkbCharacterControlCommandCharacterControlCommandEnum;
+}
+}   // namespace ns_init_hkbCharacterControlCommandClass_Members
+
+// @f4 0x142b02c40
+namespace ns_init_hkbCharacterControlCommandTypeInfo {
+extern const char* hkbCharacterControlCommandTypeInfo;
+extern const char* hkbCharacterControlCommandTypeInfo_m_scopedName;
+extern void* hkbCharacterControlCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbCharacterControlCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbCharacterControlCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbCharacterControlCommandTypeInfo_m_size;
+void* getVtablehkbCharacterControlCommand();
+void finishLoadedObjecthkbCharacterControlCommand(void* apObject);
+void cleanupLoadedObjecthkbCharacterControlCommand(void* apObject);
+
+void init_hkbCharacterControlCommandTypeInfo()
+{
+	void* pType = getVtablehkbCharacterControlCommand();
+	hkbCharacterControlCommandTypeInfo = "hkbCharacterControlCommand";
+	hkbCharacterControlCommandTypeInfo_m_scopedName = "!hkbCharacterControlCommand";
+	hkbCharacterControlCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterControlCommand;
+	hkbCharacterControlCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterControlCommand;
+	hkbCharacterControlCommandTypeInfo_m_vtable = pType;
+	hkbCharacterControlCommandTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbCharacterControlCommandTypeInfo
+
+// @f4 0x142b02ca0
+namespace ns_init_hkbCharacterInfoClass {
+extern unsigned char hkbCharacterInfoEnums[];
+extern unsigned char hkbCharacterInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbCharacterInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbCharacterInfoClass()
+{
+    hkClass_ctor(hkbCharacterInfoClass, "hkbCharacterInfo", hkReferencedObjectClass_2, 32, 0, 0, hkbCharacterInfoEnums, 1, hkbCharacterInfoClass_Members, 3, 0, 0, 0, 2);
+}
+}   // namespace ns_init_hkbCharacterInfoClass
+
+// @f4 0x142b02d10
+namespace ns_init_hkbCharacterInfoClass_Members {
+extern void* hkbCharacterInfoEventEnum;
+extern void* hkbCharacterInfoClass_Members_1_m_enum;
+
+void* init_hkbCharacterInfoClass_Members()
+{
+    hkbCharacterInfoClass_Members_1_m_enum = hkbCharacterInfoEventEnum;
+    return hkbCharacterInfoEventEnum;
+}
+}   // namespace ns_init_hkbCharacterInfoClass_Members
+
+// @f4 0x142b02d20
+namespace ns_init_hkbCharacterInfoTypeInfo {
+extern const char* hkbCharacterInfoTypeInfo;
+extern const char* hkbCharacterInfoTypeInfo_m_scopedName;
+extern void* hkbCharacterInfoTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbCharacterInfoTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbCharacterInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbCharacterInfoTypeInfo_m_size;
+void* getVtablehkbCharacterInfo();
+void finishLoadedObjecthkbCharacterInfo(void* apObject);
+void cleanupLoadedObjecthkbCharacterInfo(void* apObject);
+
+void init_hkbCharacterInfoTypeInfo()
+{
+	void* pType = getVtablehkbCharacterInfo();
+	hkbCharacterInfoTypeInfo = "hkbCharacterInfo";
+	hkbCharacterInfoTypeInfo_m_scopedName = "!hkbCharacterInfo";
+	hkbCharacterInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterInfo;
+	hkbCharacterInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterInfo;
+	hkbCharacterInfoTypeInfo_m_vtable = pType;
+	hkbCharacterInfoTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbCharacterInfoTypeInfo
+
+// @f4 0x142b02d80
+namespace ns_init_hkbCharacterSelectedInfoClass {
+extern unsigned char hkbCharacterSelectedInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbCharacterSelectedInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbCharacterSelectedInfoClass()
+{
+    hkClass_ctor(hkbCharacterSelectedInfoClass, "hkbCharacterSelectedInfo", hkReferencedObjectClass_2, 32, 0, 0, 0, 0, hkbCharacterSelectedInfoClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbCharacterSelectedInfoClass
+
+// @f4 0x142b02df0
+namespace ns_init_hkbCharacterSelectedInfoTypeInfo {
+extern const char* hkbCharacterSelectedInfoTypeInfo;
+extern const char* hkbCharacterSelectedInfoTypeInfo_m_scopedName;
+extern void* hkbCharacterSelectedInfoTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbCharacterSelectedInfoTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbCharacterSelectedInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbCharacterSelectedInfoTypeInfo_m_size;
+void* getVtablehkbCharacterSelectedInfo();
+void finishLoadedObjecthkbCharacterSelectedInfo(void* apObject);
+void cleanupLoadedObjecthkbCharacterSelectedInfo(void* apObject);
+
+void init_hkbCharacterSelectedInfoTypeInfo()
+{
+	void* pType = getVtablehkbCharacterSelectedInfo();
+	hkbCharacterSelectedInfoTypeInfo = "hkbCharacterSelectedInfo";
+	hkbCharacterSelectedInfoTypeInfo_m_scopedName = "!hkbCharacterSelectedInfo";
+	hkbCharacterSelectedInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterSelectedInfo;
+	hkbCharacterSelectedInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterSelectedInfo;
+	hkbCharacterSelectedInfoTypeInfo_m_vtable = pType;
+	hkbCharacterSelectedInfoTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbCharacterSelectedInfoTypeInfo
+
+// @f4 0x142b02e50
+namespace ns_init_hkbCharacterSkinInfoClass {
+extern unsigned char hkbCharacterSkinInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbCharacterSkinInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbCharacterSkinInfoClass()
+{
+    hkClass_ctor(hkbCharacterSkinInfoClass, "hkbCharacterSkinInfo", hkReferencedObjectClass_2, 56, 0, 0, 0, 0, hkbCharacterSkinInfoClass_Members, 3, 0, 0, 0, 2);
+}
+}   // namespace ns_init_hkbCharacterSkinInfoClass
+
+// @f4 0x142b02ec0
+namespace ns_init_hkbCharacterSkinInfoTypeInfo {
+extern const void* hkbCharacterSkinInfoTypeInfo;
+extern const void* hkbCharacterSkinInfoTypeInfo_m_scopedName;
+extern void (*hkbCharacterSkinInfoTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbCharacterSkinInfoTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbCharacterSkinInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbCharacterSkinInfoTypeInfo_m_size;
+extern char string_2073[];
+extern char string_2074[];
+void* getVtablehkbCharacterSkinInfo();
+void finishLoadedObjecthkbCharacterSkinInfo();
+void cleanupLoadedObjecthkbCharacterSkinInfo();
+
+void init_hkbCharacterSkinInfoTypeInfo()
+{
+	void* pResult = getVtablehkbCharacterSkinInfo();
+	hkbCharacterSkinInfoTypeInfo = string_2073;
+	hkbCharacterSkinInfoTypeInfo_m_scopedName = string_2074;
+	hkbCharacterSkinInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbCharacterSkinInfo;
+	hkbCharacterSkinInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbCharacterSkinInfo;
+	hkbCharacterSkinInfoTypeInfo_m_vtable = pResult;
+	hkbCharacterSkinInfoTypeInfo_m_size = 0x38;
+}
+}   // namespace ns_init_hkbCharacterSkinInfoTypeInfo
+
+// @f4 0x142b02f20
+namespace ns_init_hkbCharacterSteppedInfoClass {
+extern unsigned char hkbCharacterSteppedInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbCharacterSteppedInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbCharacterSteppedInfoClass()
+{
+    hkClass_ctor(hkbCharacterSteppedInfoClass, "hkbCharacterSteppedInfo", hkReferencedObjectClass_2, 112, 0, 0, 0, 0, hkbCharacterSteppedInfoClass_Members, 5, 0, 0, 0, 2);
+}
+}   // namespace ns_init_hkbCharacterSteppedInfoClass
+
+// @f4 0x142b02f90
+namespace ns_init_hkbCharacterSteppedInfoTypeInfo {
+// Havok's per-class type information record.
+struct hkTypeInfo
+{
+    const char* typeName;
+    const char* scopedName;
+    void (*finishLoadedObject)(void* object, int finishing);
+    void (*cleanupLoadedObject)(void* object);
+    const void* vtable;
+    unsigned __int64 size;
+};
+
+extern hkTypeInfo hkbCharacterSteppedInfoTypeInfo;
+const void* getVtablehkbCharacterSteppedInfo();
+void finishLoadedObjecthkbCharacterSteppedInfo(void* object, int finishing);
+void cleanupLoadedObjecthkbCharacterSteppedInfo(void* object);
+
+// src: string ("hkbCharacterSteppedInfo" type info registration)
+void InitTypeInfo_hkbCharacterSteppedInfo()
+{
+    const void* vtable = getVtablehkbCharacterSteppedInfo();
+    hkbCharacterSteppedInfoTypeInfo.typeName = "hkbCharacterSteppedInfo";
+    hkbCharacterSteppedInfoTypeInfo.scopedName = "!hkbCharacterSteppedInfo";
+    hkbCharacterSteppedInfoTypeInfo.finishLoadedObject = finishLoadedObjecthkbCharacterSteppedInfo;
+    hkbCharacterSteppedInfoTypeInfo.cleanupLoadedObject = cleanupLoadedObjecthkbCharacterSteppedInfo;
+    hkbCharacterSteppedInfoTypeInfo.vtable = vtable;
+    hkbCharacterSteppedInfoTypeInfo.size = 0x70;
+}
+}   // namespace ns_init_hkbCharacterSteppedInfoTypeInfo
+
+// @f4 0x142b02ff0
+namespace ns_init_hkbEventRaisedInfoClass {
+extern unsigned char hkbEventRaisedInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbEventRaisedInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbEventRaisedInfoClass()
+{
+    hkClass_ctor(hkbEventRaisedInfoClass, "hkbEventRaisedInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbEventRaisedInfoClass_Members, 5, 0, 0, 0, 2);
+}
+}   // namespace ns_init_hkbEventRaisedInfoClass
+
+// @f4 0x142b03060
+namespace ns_init_hkbEventRaisedInfoTypeInfo {
+extern const char* hkbEventRaisedInfoTypeInfo;
+extern const char* hkbEventRaisedInfoTypeInfo_m_scopedName;
+extern void* hkbEventRaisedInfoTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbEventRaisedInfoTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbEventRaisedInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbEventRaisedInfoTypeInfo_m_size;
+void* getVtablehkbEventRaisedInfo_hkbVdbCommandsReflection();
+void finishLoadedObjecthkbEventRaisedInfo_hkbVdbCommandsReflection(void* apObject);
+void cleanupLoadedObjecthkbEventRaisedInfo(void* apObject);
+
+void init_hkbEventRaisedInfoTypeInfo()
+{
+	void* pType = getVtablehkbEventRaisedInfo_hkbVdbCommandsReflection();
+	hkbEventRaisedInfoTypeInfo = "hkbEventRaisedInfo";
+	hkbEventRaisedInfoTypeInfo_m_scopedName = "!hkbEventRaisedInfo";
+	hkbEventRaisedInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbEventRaisedInfo_hkbVdbCommandsReflection;
+	hkbEventRaisedInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbEventRaisedInfo;
+	hkbEventRaisedInfoTypeInfo_m_vtable = pType;
+	hkbEventRaisedInfoTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbEventRaisedInfoTypeInfo
+
+// @f4 0x142b030c0
+namespace ns_init_hkbLinkedSymbolInfoClass {
+extern unsigned char hkbLinkedSymbolInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbLinkedSymbolInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbLinkedSymbolInfoClass()
+{
+    hkClass_ctor(hkbLinkedSymbolInfoClass, "hkbLinkedSymbolInfo", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbLinkedSymbolInfoClass_Members, 2, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbLinkedSymbolInfoClass
+
+// @f4 0x142b03130
+namespace ns_init_hkbLinkedSymbolInfoTypeInfo {
+extern const char* hkbLinkedSymbolInfoTypeInfo;
+extern const char* hkbLinkedSymbolInfoTypeInfo_m_scopedName;
+extern void* hkbLinkedSymbolInfoTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbLinkedSymbolInfoTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbLinkedSymbolInfoTypeInfo_m_vtable;
+extern unsigned __int64 hkbLinkedSymbolInfoTypeInfo_m_size;
+void* getVtablehkbLinkedSymbolInfo();
+void finishLoadedObjecthkbLinkedSymbolInfo(void* apObject);
+void cleanupLoadedObjecthkbLinkedSymbolInfo(void* apObject);
+
+void init_hkbLinkedSymbolInfoTypeInfo()
+{
+	void* pType = getVtablehkbLinkedSymbolInfo();
+	hkbLinkedSymbolInfoTypeInfo = "hkbLinkedSymbolInfo";
+	hkbLinkedSymbolInfoTypeInfo_m_scopedName = "!hkbLinkedSymbolInfo";
+	hkbLinkedSymbolInfoTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbLinkedSymbolInfo;
+	hkbLinkedSymbolInfoTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbLinkedSymbolInfo;
+	hkbLinkedSymbolInfoTypeInfo_m_vtable = pType;
+	hkbLinkedSymbolInfoTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbLinkedSymbolInfoTypeInfo
+
+// @f4 0x142b03190
+namespace ns_init_hkbRaiseEventCommandClass {
+struct hkClass
+{
+    void hkClass_ctor(const char* name, const hkClass* parent, int objectSize,
+                       const void* interfaces, int numInterfaces, const void* enums, int numEnums,
+                       const void* members, int numMembers, const void* defaults,
+                       const void* attributes, uint32_t flags, int version);
+};
+
+extern hkClass hkbRaiseEventCommandClass;
+extern hkClass hkReferencedObjectClass_2;
+extern char hkbRaiseEventCommandClass_Members;
+
+void init_hkbRaiseEventCommandClass()
+{
+    hkbRaiseEventCommandClass.hkClass_ctor("hkbRaiseEventCommand", &hkReferencedObjectClass_2, 0x20,
+                                0, 0, 0, 0, &hkbRaiseEventCommandClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbRaiseEventCommandClass
+
+// @f4 0x142b03200
+namespace ns_init_hkbRaiseEventCommandTypeInfo {
+extern const char* hkbRaiseEventCommandTypeInfo;
+extern const char* hkbRaiseEventCommandTypeInfo_m_scopedName;
+extern void* hkbRaiseEventCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbRaiseEventCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbRaiseEventCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbRaiseEventCommandTypeInfo_m_size;
+void* getVtablehkbRaiseEventCommand();
+void finishLoadedObjecthkbRaiseEventCommand(void* apObject);
+void cleanupLoadedObjecthkbRaiseEventCommand(void* apObject);
+
+void init_hkbRaiseEventCommandTypeInfo()
+{
+	void* pType = getVtablehkbRaiseEventCommand();
+	hkbRaiseEventCommandTypeInfo = "hkbRaiseEventCommand";
+	hkbRaiseEventCommandTypeInfo_m_scopedName = "!hkbRaiseEventCommand";
+	hkbRaiseEventCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbRaiseEventCommand;
+	hkbRaiseEventCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbRaiseEventCommand;
+	hkbRaiseEventCommandTypeInfo_m_vtable = pType;
+	hkbRaiseEventCommandTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbRaiseEventCommandTypeInfo
+
+// @f4 0x142b03260
+namespace ns_init_hkbRebuildScriptsCommandClass {
+extern unsigned char hkbRebuildScriptsCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbRebuildScriptsCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbRebuildScriptsCommandClass()
+{
+    hkClass_ctor(hkbRebuildScriptsCommandClass, "hkbRebuildScriptsCommand", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbRebuildScriptsCommandClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbRebuildScriptsCommandClass
+
+// @f4 0x142b032d0
+namespace ns_init_hkbRebuildScriptsCommandTypeInfo {
+extern const char* hkbRebuildScriptsCommandTypeInfo;
+extern const char* hkbRebuildScriptsCommandTypeInfo_m_scopedName;
+extern void* hkbRebuildScriptsCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbRebuildScriptsCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbRebuildScriptsCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbRebuildScriptsCommandTypeInfo_m_size;
+void* getVtablehkbRebuildScriptsCommand();
+void finishLoadedObjecthkbRebuildScriptsCommand(void* apObject);
+void cleanupLoadedObjecthkbRebuildScriptsCommand(void* apObject);
+
+void init_hkbRebuildScriptsCommandTypeInfo()
+{
+	void* pType = getVtablehkbRebuildScriptsCommand();
+	hkbRebuildScriptsCommandTypeInfo = "hkbRebuildScriptsCommand";
+	hkbRebuildScriptsCommandTypeInfo_m_scopedName = "!hkbRebuildScriptsCommand";
+	hkbRebuildScriptsCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbRebuildScriptsCommand;
+	hkbRebuildScriptsCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbRebuildScriptsCommand;
+	hkbRebuildScriptsCommandTypeInfo_m_vtable = pType;
+	hkbRebuildScriptsCommandTypeInfo_m_size = 0x18;
+}
+}   // namespace ns_init_hkbRebuildScriptsCommandTypeInfo
+
+// @f4 0x142b03330
+namespace ns_init_hkbSetBehaviorCommandClass {
+extern unsigned char hkbSetBehaviorCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbSetBehaviorCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbSetBehaviorCommandClass()
+{
+    hkClass_ctor(hkbSetBehaviorCommandClass, "hkbSetBehaviorCommand", hkReferencedObjectClass_2, 72, 0, 0, 0, 0, hkbSetBehaviorCommandClass_Members, 7, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbSetBehaviorCommandClass
+
+// @f4 0x142b033a0
+namespace ns_init_hkbSetBehaviorCommandTypeInfo {
+extern const char* hkbSetBehaviorCommandTypeInfo;
+extern const char* hkbSetBehaviorCommandTypeInfo_m_scopedName;
+extern void* hkbSetBehaviorCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbSetBehaviorCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbSetBehaviorCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbSetBehaviorCommandTypeInfo_m_size;
+void* getVtablehkbSetBehaviorCommand();
+void finishLoadedObjecthkbSetBehaviorCommand(void* apObject);
+void cleanupLoadedObjecthkbSetBehaviorCommand(void* apObject);
+
+void init_hkbSetBehaviorCommandTypeInfo()
+{
+	void* pType = getVtablehkbSetBehaviorCommand();
+	hkbSetBehaviorCommandTypeInfo = "hkbSetBehaviorCommand";
+	hkbSetBehaviorCommandTypeInfo_m_scopedName = "!hkbSetBehaviorCommand";
+	hkbSetBehaviorCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetBehaviorCommand;
+	hkbSetBehaviorCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetBehaviorCommand;
+	hkbSetBehaviorCommandTypeInfo_m_vtable = pType;
+	hkbSetBehaviorCommandTypeInfo_m_size = 0x48;
+}
+}   // namespace ns_init_hkbSetBehaviorCommandTypeInfo
+
+// @f4 0x142b03400
+namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandClass {
+class hkClass;
+class hkClassEnum;
+class hkClassMember;
+class hkCustomAttributes;
+struct hkClassInterface;
+
+extern hkClass hkbSetLocalTimeOfClipGeneratorCommandClass;
+extern const hkClass hkReferencedObjectClass_2;
+extern const hkClassMember hkbSetLocalTimeOfClipGeneratorCommandClass_Members[];
+
+hkClass* hkClass_ctor(hkClass* type, const char* name, const hkClass* parent, int32_t objectSize,
+                      const hkClassInterface* interfaces, int32_t interfaceCount,
+                      const hkClassEnum* enums, int32_t enumCount,
+                      const hkClassMember* members, int32_t memberCount,
+                      const void* defaults, const hkCustomAttributes* attributes,
+                      uint32_t flags, int32_t version);
+
+void init_hkbSetLocalTimeOfClipGeneratorCommandClass()
+{
+    hkClass_ctor(&hkbSetLocalTimeOfClipGeneratorCommandClass, "hkbSetLocalTimeOfClipGeneratorCommand", &hkReferencedObjectClass_2, 0x20,
+                  0, 0, 0, 0, hkbSetLocalTimeOfClipGeneratorCommandClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandClass
+
+// @f4 0x142b03470
+namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo {
+extern const char* hkbSetLocalTimeOfClipGeneratorCommandTypeInfo;
+extern const char* hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_scopedName;
+extern void* hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_size;
+void* getVtablehkbSetLocalTimeOfClipGeneratorCommand();
+void finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(void* apObject);
+void cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand(void* apObject);
+
+void init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo()
+{
+	void* pType = getVtablehkbSetLocalTimeOfClipGeneratorCommand();
+	hkbSetLocalTimeOfClipGeneratorCommandTypeInfo = "hkbSetLocalTimeOfClipGeneratorCommand";
+	hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_scopedName = "!hkbSetLocalTimeOfClipGeneratorCommand";
+	hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand;
+	hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetLocalTimeOfClipGeneratorCommand;
+	hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_vtable = pType;
+	hkbSetLocalTimeOfClipGeneratorCommandTypeInfo_m_size = 0x20;
+}
+}   // namespace ns_init_hkbSetLocalTimeOfClipGeneratorCommandTypeInfo
+
+// @f4 0x142b034d0
+namespace ns_init_hkbSetNodePropertyCommandClass {
+extern unsigned char hkbSetNodePropertyCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbSetNodePropertyCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, uint32_t);
+
+void init_hkbSetNodePropertyCommandClass()
+{
+    hkClass_ctor(hkbSetNodePropertyCommandClass, "hkbSetNodePropertyCommand", hkReferencedObjectClass_2, 48, 0, 0, 0, 0, hkbSetNodePropertyCommandClass_Members, 5, 0, 0, 0, 1);
+}
+}   // namespace ns_init_hkbSetNodePropertyCommandClass
+
+// @f4 0x142b03540
+namespace ns_init_hkbSetNodePropertyCommandTypeInfo {
+extern const char* hkbSetNodePropertyCommandTypeInfo;
+extern const char* hkbSetNodePropertyCommandTypeInfo_m_scopedName;
+extern void* hkbSetNodePropertyCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbSetNodePropertyCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbSetNodePropertyCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbSetNodePropertyCommandTypeInfo_m_size;
+void* getVtablehkbSetNodePropertyCommand();
+void finishLoadedObjecthkbSetNodePropertyCommand_hkbVdbCommandsReflection(void* apObject);
+void cleanupLoadedObjecthkbSetNodePropertyCommand(void* apObject);
+
+void init_hkbSetNodePropertyCommandTypeInfo()
+{
+	void* pType = getVtablehkbSetNodePropertyCommand();
+	hkbSetNodePropertyCommandTypeInfo = "hkbSetNodePropertyCommand";
+	hkbSetNodePropertyCommandTypeInfo_m_scopedName = "!hkbSetNodePropertyCommand";
+	hkbSetNodePropertyCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetNodePropertyCommand_hkbVdbCommandsReflection;
+	hkbSetNodePropertyCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetNodePropertyCommand;
+	hkbSetNodePropertyCommandTypeInfo_m_vtable = pType;
+	hkbSetNodePropertyCommandTypeInfo_m_size = 0x30;
+}
+}   // namespace ns_init_hkbSetNodePropertyCommandTypeInfo
+
+// @f4 0x142b035a0
+namespace ns_init_hkbSetSelectedCharacterCommandClass {
+class hkClass;
+class hkClassMember;
+
+extern hkClass hkbSetSelectedCharacterCommandClass;                 // hkbSetSelectedCharacterCommand's class
+extern hkClass hkReferencedObjectClass_2;                 // its parent class
+extern const hkClassMember hkbSetSelectedCharacterCommandClass_Members[];   // its declared members
+// hkClass constructor
+void hkClass_ctor(hkClass* cls, const char* className, const hkClass* parentClass, int objectSizeInBytes,
+                   const hkClass** implementedInterfaces, int numImplementedInterfaces, const void* declaredEnums,
+                   int numDeclaredEnums, const hkClassMember* declaredMembers, int numDeclaredMembers,
+                   const void* defaults, const void* attributes, uint32_t flags, uint32_t describedVersion);
+
+// src: STRING "hkbSetSelectedCharacterCommand" (dynamic initializer of the class's reflection data)
+void InitHkbSetSelectedCharacterCommandClass()
+{
+    hkClass_ctor(&hkbSetSelectedCharacterCommandClass, "hkbSetSelectedCharacterCommand", &hkReferencedObjectClass_2, 0x18, nullptr, 0, nullptr, 0,
+                  hkbSetSelectedCharacterCommandClass_Members, 1, nullptr, nullptr, 0, 0);
+}
+}   // namespace ns_init_hkbSetSelectedCharacterCommandClass
+
+// @f4 0x142b03610
+namespace ns_init_hkbSetSelectedCharacterCommandTypeInfo {
+extern const char* hkbSetSelectedCharacterCommandTypeInfo;
+extern const char* hkbSetSelectedCharacterCommandTypeInfo_m_scopedName;
+extern void* hkbSetSelectedCharacterCommandTypeInfo_m_finishLoadedObjectFunction;
+extern void* hkbSetSelectedCharacterCommandTypeInfo_m_cleanupLoadedObjectFunction;
+extern void* hkbSetSelectedCharacterCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbSetSelectedCharacterCommandTypeInfo_m_size;
+void* getVtablehkbSetSelectedCharacterCommand();
+void finishLoadedObjecthkbSetSelectedCharacterCommand(void* apObject);
+void cleanupLoadedObjecthkbSetSelectedCharacterCommand(void* apObject);
+
+void init_hkbSetSelectedCharacterCommandTypeInfo()
+{
+	void* pType = getVtablehkbSetSelectedCharacterCommand();
+	hkbSetSelectedCharacterCommandTypeInfo = "hkbSetSelectedCharacterCommand";
+	hkbSetSelectedCharacterCommandTypeInfo_m_scopedName = "!hkbSetSelectedCharacterCommand";
+	hkbSetSelectedCharacterCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetSelectedCharacterCommand;
+	hkbSetSelectedCharacterCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetSelectedCharacterCommand;
+	hkbSetSelectedCharacterCommandTypeInfo_m_vtable = pType;
+	hkbSetSelectedCharacterCommandTypeInfo_m_size = 0x18;
+}
+}   // namespace ns_init_hkbSetSelectedCharacterCommandTypeInfo
+
+// @f4 0x142b03670
+namespace ns_init_hkbSetWordVariableCommandClass {
+extern unsigned char hkbSetWordVariableCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbSetWordVariableCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbSetWordVariableCommandClass()
+{
+    hkClass_ctor(hkbSetWordVariableCommandClass, "hkbSetWordVariableCommand", hkReferencedObjectClass_2, 80, 0, 0, 0, 0, hkbSetWordVariableCommandClass_Members, 6, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbSetWordVariableCommandClass
+
+// @f4 0x142b036e0
+namespace ns_init_hkbSetWordVariableCommandClass_Members {
+extern void* hkbVariableInfoVariableTypeEnum;
+extern void* hkbSetWordVariableCommandClass_Members_4_m_enum;
+
+void* init_hkbSetWordVariableCommandClass_Members()
+{
+    hkbSetWordVariableCommandClass_Members_4_m_enum = hkbVariableInfoVariableTypeEnum;
+    return hkbVariableInfoVariableTypeEnum;
+}
+}   // namespace ns_init_hkbSetWordVariableCommandClass_Members
+
+// @f4 0x142b036f0
+namespace ns_init_hkbSetWordVariableCommandTypeInfo {
+extern const void* hkbSetWordVariableCommandTypeInfo;
+extern const void* hkbSetWordVariableCommandTypeInfo_m_scopedName;
+extern void (*hkbSetWordVariableCommandTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*hkbSetWordVariableCommandTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* hkbSetWordVariableCommandTypeInfo_m_vtable;
+extern unsigned __int64 hkbSetWordVariableCommandTypeInfo_m_size;
+extern char string_2075[];
+extern char string_2076[];
+void* getVtablehkbSetWordVariableCommand();
+void finishLoadedObjecthkbSetWordVariableCommand_hkbVdbCommandsReflection();
+void cleanupLoadedObjecthkbSetWordVariableCommand();
+
+void init_hkbSetWordVariableCommandTypeInfo()
+{
+	void* pResult = getVtablehkbSetWordVariableCommand();
+	hkbSetWordVariableCommandTypeInfo = string_2075;
+	hkbSetWordVariableCommandTypeInfo_m_scopedName = string_2076;
+	hkbSetWordVariableCommandTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjecthkbSetWordVariableCommand_hkbVdbCommandsReflection;
+	hkbSetWordVariableCommandTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSetWordVariableCommand;
+	hkbSetWordVariableCommandTypeInfo_m_vtable = pResult;
+	hkbSetWordVariableCommandTypeInfo_m_size = 0x50;
+}
+}   // namespace ns_init_hkbSetWordVariableCommandTypeInfo
+
+// @f4 0x142b03750
+namespace ns_init_hkbSimulationControlCommandClass {
+extern unsigned char hkbSimulationControlCommandEnums[];
+extern unsigned char hkbSimulationControlCommandClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbSimulationControlCommandClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, void*, uint32_t, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbSimulationControlCommandClass()
+{
+    hkClass_ctor(hkbSimulationControlCommandClass, "hkbSimulationControlCommand", hkReferencedObjectClass_2, 24, 0, 0, hkbSimulationControlCommandEnums, 1, hkbSimulationControlCommandClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbSimulationControlCommandClass
+
+// @f4 0x142b037c0
+namespace ns_init_hkbSimulationControlCommandClass_Members {
+extern void* hkbSimulationControlCommandSimulationControlCommandEnum;
+extern void* hkbSimulationControlCommandClass_Members_0_m_enum;
+
+void* init_hkbSimulationControlCommandClass_Members()
+{
+    hkbSimulationControlCommandClass_Members_0_m_enum = hkbSimulationControlCommandSimulationControlCommandEnum;
+    return hkbSimulationControlCommandSimulationControlCommandEnum;
+}
+}   // namespace ns_init_hkbSimulationControlCommandClass_Members
+
+// @f4 0x142b037d0
+namespace ns_init_hkbSimulationControlCommandTypeInfo {
+void finishLoadedObjecthkbSimulationControlCommand(void* object);
+void cleanupLoadedObjecthkbSimulationControlCommand(void* object);
+void* getVtablehkbSimulationControlCommand();
+
+struct TypeInfo
+{
+    const char* name;                     // 0x00
+    const char* scopedName;               // 0x08
+    void (*finishLoaded)(void* object);   // 0x10
+    void (*cleanupLoaded)(void* object);  // 0x18
+    void* classInfo;                      // 0x20
+    uint64_t size;                        // 0x28
+};
+
+extern TypeInfo hkbSimulationControlCommandTypeInfo;
+
+// Registers the Havok type info for hkbSimulationControlCommand (src: STRING "hkbSimulationControlCommand").
+void init_hkbSimulationControlCommandTypeInfo()
+{
+    void* classInfo = getVtablehkbSimulationControlCommand();
+    hkbSimulationControlCommandTypeInfo.name = "hkbSimulationControlCommand";
+    hkbSimulationControlCommandTypeInfo.scopedName = "!hkbSimulationControlCommand";
+    hkbSimulationControlCommandTypeInfo.finishLoaded = finishLoadedObjecthkbSimulationControlCommand;
+    hkbSimulationControlCommandTypeInfo.cleanupLoaded = cleanupLoadedObjecthkbSimulationControlCommand;
+    hkbSimulationControlCommandTypeInfo.classInfo = classInfo;
+    hkbSimulationControlCommandTypeInfo.size = 0x18;
+}
+}   // namespace ns_init_hkbSimulationControlCommandTypeInfo
+
+// @f4 0x142b03830
+namespace ns_init_hkbSimulationStateInfoClass {
+extern unsigned char hkbSimulationStateInfoClass_Members[];
+extern unsigned char hkReferencedObjectClass_2[];
+extern unsigned char hkbSimulationStateInfoClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_hkbSimulationStateInfoClass()
+{
+    hkClass_ctor(hkbSimulationStateInfoClass, "hkbSimulationStateInfo", hkReferencedObjectClass_2, 24, 0, 0, 0, 0, hkbSimulationStateInfoClass_Members, 1, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbSimulationStateInfoClass
+
+// @f4 0x142b038a0
+namespace ns_init_hkbSimulationStateInfoClass_Members {
+extern void* hkbWorldEnumsSimulationStateEnum;
+extern void* hkbSimulationStateInfoClass_Members_0_m_enum;
+
+void* init_hkbSimulationStateInfoClass_Members()
+{
+    hkbSimulationStateInfoClass_Members_0_m_enum = hkbWorldEnumsSimulationStateEnum;
+    return hkbWorldEnumsSimulationStateEnum;
+}
+}   // namespace ns_init_hkbSimulationStateInfoClass_Members
+
+// @f4 0x142b038b0
+namespace ns_init_hkbSimulationStateInfoTypeInfo {
+// src: Havok 2014.1.0 SDK (hkTypeInfo)
+struct hkTypeInfo {
+    const char* m_typeName;
+    const char* m_scopedName;
+    void (*m_finishLoadedObjectFunction)(void*, int);
+    void (*m_cleanupLoadedObjectFunction)(void*);
+    const void* m_vtable;
+    uint64_t m_size;
+};
+
+extern hkTypeInfo hkbSimulationStateInfoTypeInfo;
+
+void finishLoadedObjecthkbSimulationStateInfo(void* object, int finishing);
+void cleanupLoadedObjecthkbSimulationStateInfo(void* object);
+const void* getVtablehkbSimulationStateInfo();
+
+// Fills in the type information record for hkbSimulationStateInfo at start-up.
+void init_hkbSimulationStateInfoTypeInfo()
+{
+    const void* vtable = getVtablehkbSimulationStateInfo();
+    hkbSimulationStateInfoTypeInfo.m_typeName = "hkbSimulationStateInfo";
+    hkbSimulationStateInfoTypeInfo.m_scopedName = "!hkbSimulationStateInfo";
+    hkbSimulationStateInfoTypeInfo.m_finishLoadedObjectFunction = finishLoadedObjecthkbSimulationStateInfo;
+    hkbSimulationStateInfoTypeInfo.m_cleanupLoadedObjectFunction = cleanupLoadedObjecthkbSimulationStateInfo;
+    hkbSimulationStateInfoTypeInfo.m_vtable = vtable;
+    hkbSimulationStateInfoTypeInfo.m_size = 0x18;
+}
+}   // namespace ns_init_hkbSimulationStateInfoTypeInfo
+
+// @f4 0x142b03910
+namespace ns_init_hkbToolNodeTypeClass {
+extern char hkbToolNodeTypeEnums[];
+extern char hkbToolNodeTypeClass[];
+void hkClass_ctor(void* klass, const char* name, void* parent, int size, void* interfaces, int numInterfaces, void* enums, int numEnums, void* members, int numMembers, void* defaults, void* attributes, uint32_t flags, uint32_t version);
+
+// Registers the reflection class hkbToolNodeType (hkClass_ctor).
+void init_hkbToolNodeTypeClass()
+{
+    hkClass_ctor(hkbToolNodeTypeClass, "hkbToolNodeType", 0, 1, 0, 0, hkbToolNodeTypeEnums, 1, 0, 0, 0, 0, 0, 0);
+}
+}   // namespace ns_init_hkbToolNodeTypeClass

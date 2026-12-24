@@ -1,0 +1,764 @@
+// Functions of game/magic/InvisibilityEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include "BSTArray.h"
+#include <new>
+#include "MemoryManager.h"
+#include <stdint.h>
+#include "Actor.h"
+#include "ActorValue.h"
+#include "BSIntrusiveRefCounted.h"
+
+// @f4 0x140c5fe30
+namespace ns_lambda_3917b636_operator_call_InvisibilityEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_InvisibilityEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_InvisibilityEffect
+
+// @f4 0x140c5fe80
+namespace ns_lambda_4b841932_operator_call_InvisibilityEffect {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_4b841932_operator_call_InvisibilityEffect(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_InvisibilityEffect
+
+// @f4 0x140c5fed0
+namespace ns_InvisibilityEffect_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const InvisibilityEffect_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* InvisibilityEffect_ctor();
+};
+// Base class constructor.
+void ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::InvisibilityEffect_ctor()
+{
+    ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(this);
+    vftable = InvisibilityEffect_vftable;
+    return this;
+}
+}   // namespace ns_InvisibilityEffect_ctor
+
+// @f4 0x140c5ff00
+namespace ns_InvisibilityEffect_Instantiate {
+extern "C" {
+    extern __declspec(thread) uint32_t etMemContextS_2;
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+    extern uint8_t MemoryManager_Instance_cbuffer[];
+    extern void* InvisibilityEffect_vftable[];
+    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
+    void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
+    void* ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(void* mem, void* a, void* b, void* c);
+}
+
+struct _140c5ff00_Tls {
+    uint32_t prev;
+    _140c5ff00_Tls(uint32_t v) : prev(etMemContextS_2) { etMemContextS_2 = v; }
+    ~_140c5ff00_Tls() { etMemContextS_2 = prev; }
+};
+
+struct _140c5ff00_Obj {
+    void* vtbl;
+};
+
+// Allocates and constructs an active effect instance under guarded TLS state.
+// src: reasoned name
+void* CreateEffect(void* a, void* b, void* c) {
+    _140c5ff00_Tls guard(0x5c);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    _140c5ff00_Obj* obj = (_140c5ff00_Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, false);
+    if (obj) {
+        ValueModifierEffect_ctor_Actor_MagicItem_EffectItem(obj, a, b, c);
+        obj->vtbl = InvisibilityEffect_vftable;
+    } else {
+        obj = 0;
+    }
+    return obj;
+}
+}   // namespace ns_InvisibilityEffect_Instantiate
+
+// @f4 0x140c5ffc0
+namespace ns_InvisibilityEffect_FinishLoadGame {
+class BGSLoadGameBuffer
+{
+public:
+    virtual ~BGSLoadGameBuffer();
+    virtual unsigned char GetVersion();
+
+    unsigned long long unk08;
+    unsigned long long unk10;
+    unsigned long long unk18;
+    unsigned long long unk20;
+};
+
+class BGSLoadFormData
+{
+public:
+    Actor* GetActor();
+};
+
+class BGSLoadFormBuffer : public BGSLoadGameBuffer, public BGSLoadFormData
+{
+};
+
+namespace MagicSystem
+{
+    // src: PC_PDB_2019 0x14007b900
+    float GetInvisibilityMaxRefraction();
+    // src: PC_PDB_2019 0x14007b910
+    float GetInvisibilityMinRefraction();
+}
+
+class ActiveEffect : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~ActiveEffect();
+    virtual void AdjustForPerks(Actor* apCaster, MagicTarget* apTarget);
+    virtual void OnAdd(MagicTarget* apTarget);
+    virtual void OnRemove();
+    virtual TESObjectREFR* GetVisualsTarget() const;
+    virtual void Update(float afDelta);
+    virtual void EvaluateConditions(float afTimeDelta, bool abForceUpdate);
+    virtual void EvaluateActiveStatus(float afTimeDelta, bool abForceUpdate);
+    virtual bool IsCausingHealthDamage();
+    virtual bool IsCausingRadDamage();
+    virtual void SetLocation(const NiPoint3& arLocation);
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) const;
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+class ValueModifierEffect : public ActiveEffect
+{
+};
+
+class InvisibilityEffect : public ValueModifierEffect
+{
+public:
+    virtual void FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+};
+
+// Actor virtual slots not yet declared in Actor.h: SetAlpha (slot 252, +0x7e0) and SetRefraction (slot 232, +0x740).
+typedef void (*ActorSetAlphaFn)(Actor*, float);
+typedef void (*ActorSetRefractionFn)(Actor*, bool, float);
+
+// Q14: separate min/max inline helpers with !(afValue >= afMin) so the lower clamp keeps `comiss xmm7, xmm6; jae` under both /O2 and /O2 /fp:fast
+static inline float ClampUpperFloat(float afValue, float afMax)
+{
+    return afValue > afMax ? afMax : afValue;
+}
+
+static inline float ClampLowerFloat(float afValue, float afMin)
+{
+    return !(afValue >= afMin) ? afMin : afValue;
+}
+
+// src: PC_PDB_2019 0x140c5ffc0
+void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    Actor* pActor = apLoadGameBuffer->GetActor();
+    ActiveEffect::FinishLoadGame(apLoadGameBuffer);
+    (*(ActorSetAlphaFn**)pActor)[252](pActor, 1.0f);
+
+    ActorValueInfo* pInvisibility = ActorValue::QInstance().pINVISIBILITY;
+    float fInvisibility = static_cast<ActorValueOwner*>(pActor)->GetActorValue(*pInvisibility) * 0.01f;
+
+    float fRefraction = 0.0f;
+    // Q14: clamp inside the condition so the compiler threads the 1.0f branch past the > 0.0f test and places the upper check after the tail jump
+    if ((fInvisibility = ClampUpperFloat(ClampLowerFloat(fInvisibility, 0.0f), 1.0f)) > 0.0f)
+    {
+        float fMaxRefraction = MagicSystem::GetInvisibilityMaxRefraction();
+        float fMinRefraction = MagicSystem::GetInvisibilityMinRefraction();
+        fRefraction = (fMaxRefraction - fMinRefraction) * (1.0f - fInvisibility) + fMinRefraction;
+    }
+
+    (*(ActorSetRefractionFn**)pActor)[232](pActor, true, fRefraction);
+}
+}   // namespace ns_InvisibilityEffect_FinishLoadGame
+
+// @f4 0x140c600b0
+namespace ns_InvisibilityEffect_Revert {
+// The effect context getter.  src: traced callee
+extern "C" void* BGSLoadFormData_GetActor(void* p);
+
+// The effect reset.  src: traced callee
+extern "C" void ActiveEffect_Revert(void* self, void* a2);
+
+// The context's virtual table; slot 232 is the apply.  src: reasoned name
+struct VTable {
+    void* m_pad000[0xe8];
+    void (*m_pMethod232)(void* self, bool a2, float a3);   // +0x740
+};
+
+// The context.  src: reasoned name
+struct Result {
+    VTable* m_pVTable;   // +0x00
+};
+
+// Resets the effect and applies the context.  src: reasoned name
+void InvisibilityEffect_Revert(void* self, void* a2)
+{
+    Result* r = (Result*)BGSLoadFormData_GetActor((char*)a2 + 0x28);
+    ActiveEffect_Revert(self, a2);
+    r->m_pVTable->m_pMethod232(r, true, 0.0f);
+}
+}   // namespace ns_InvisibilityEffect_Revert
+
+// @f4 0x140c60110
+namespace ns_InvisibilityEffect_Update {
+void ValueModifierEffect_Update();
+
+void InvisibilityEffect_Update(void)
+{
+    ValueModifierEffect_Update();
+    return;
+}
+}   // namespace ns_InvisibilityEffect_Update
+
+// @f4 0x140c60120
+namespace ns_InvisibilityEffect_Start {
+class ActorValueInfo;
+
+template <class T> class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class ActorValue : public BSTSingletonImplicit<ActorValue> {
+public:
+    char precedingValues[0x108];
+    const ActorValueInfo* invisibility;  // src: STRING "Invisibility"
+};
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo& value) const;
+};
+
+class Actor {
+public:
+    void SetAlpha(float alpha)
+    {
+        typedef void (*SetAlphaFn)(Actor*, float);
+        reinterpret_cast<SetAlphaFn>(vtable[0x7e0 / sizeof(void*)])(this, alpha);
+    }
+
+    void SetRefraction(bool enabled, float amount)
+    {
+        typedef void (*SetRefractionFn)(Actor*, bool, float);
+        reinterpret_cast<SetRefractionFn>(vtable[0x740 / sizeof(void*)])(this, enabled, amount);
+    }
+
+    const ActorValueOwner& GetActorValueOwner() const { return actorValues; }
+
+private:
+    const void* const* vtable;
+    char beforeActorValues[0x58 - sizeof(void*)];
+    ActorValueOwner actorValues;
+};
+
+class MagicTarget {
+public:
+    Actor* GetTargetAsActor();
+};
+
+class ActiveEffect {
+protected:
+    virtual void Start();
+
+    char beforeTarget[0x58 - sizeof(void*)];
+    MagicTarget* target;
+};
+
+class ValueModifierEffect : public ActiveEffect {
+protected:
+    virtual void Start();
+};
+
+class InvisibilityEffect : public ValueModifierEffect {
+protected:
+    virtual void Start();
+};
+
+namespace MagicSystem {
+float GetInvisibilityMaxRefraction();
+float GetInvisibilityMinRefraction();
+}
+
+// src: PC_PDB_2019 0x140c60120
+void InvisibilityEffect::Start()
+{
+    Actor* actor = target ? target->GetTargetAsActor() : 0;
+    ValueModifierEffect::Start();
+    if (actor) {
+        actor->SetAlpha(1.0f);
+        const ActorValueInfo& invisibilityValue = *ActorValue::QInstance().invisibility;
+        const float value = actor->GetActorValueOwner().GetActorValue(invisibilityValue) * 0.01f;
+        float invisibility = 0.0f;
+        if (value >= 0.0f) {
+            invisibility = value;
+            if (invisibility > 1.0f)
+                invisibility = 1.0f;
+        }
+        const float maximum = MagicSystem::GetInvisibilityMaxRefraction();
+        const float minimum = MagicSystem::GetInvisibilityMinRefraction();
+        actor->SetRefraction(true, minimum + (maximum - minimum) * (1.0f - invisibility));
+    }
+}
+}   // namespace ns_InvisibilityEffect_Start
+
+// @f4 0x140c60330
+namespace ns_lambda_c8101d81_operator_call {
+// Object whose first word keys the handle it owns.
+struct HandleOwner
+{
+    uint32_t key;   // +0x00
+};
+
+// Opaque entry of the global handle store.
+struct HandleEntry;
+
+// The store keeps its entry table 0x200 bytes into the global object.
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+
+// Drops the handle held through the pointer to pointer when it is set.
+bool lambda_c8101d81_operator_call(HandleOwner* owner, void** handle)
+{
+    void* entry = *handle;
+    if (entry)
+    {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_c8101d81_operator_call
+
+// @f4 0x140c603b0
+namespace ns_lambda_e3971847_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_e3971847_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_e3971847_operator_call
+
+// @f4 0x140c60440
+namespace ns_lambda_778ffc26_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_778ffc26_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_778ffc26_operator_call
+
+// @f4 0x140c60460
+namespace ns_lambda_778ffc26_helper_func_cdecl {
+struct EventSource;
+struct EventSink;
+
+extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
+
+// Hands the sink to the global source; always succeeds.
+bool lambda_778ffc26_helper_func_cdecl(EventSink* sink)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    return true;
+}
+}   // namespace ns_lambda_778ffc26_helper_func_cdecl
+
+// @f4 0x140c604b0
+namespace ns_lambda_f072ad22_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_f072ad22_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_f072ad22_operator_call
+
+// @f4 0x140c60500
+namespace ns_lambda_f072ad22_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_f072ad22_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_f072ad22_helper_func_cdecl
+
+// @f4 0x140c60570
+namespace ns_InvisibilityEffect_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class InvisibilityEffect;
+
+void ActiveEffect_dtor(InvisibilityEffect* object);  // InvisibilityEffect's destructor
+
+// src: RTTI (slot 0 of InvisibilityEffect's vtable, .?AVInvisibilityEffect@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(InvisibilityEffect* object, unsigned int flags)
+{
+    ActiveEffect_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_InvisibilityEffect_scalar_deleting_dtor
+
+// @f4 0x142a96310
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect
+
+// @f4 0x142a96340
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InvisibilityEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InvisibilityEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_InvisibilityEffect
+
+// @f4 0x142a96350
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect
+
+// @f4 0x142a96360
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2
+
+// @f4 0x142a96370
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3
+
+// @f4 0x142a96380
+namespace ns_init_DEG_15_InvisibilityEffect {
+extern float DEG_1_InvisibilityEffect;
+extern float real_41700000;
+extern float DEG_15_InvisibilityEffect;
+
+void init_DEG_15_InvisibilityEffect()
+{
+	DEG_15_InvisibilityEffect = real_41700000 * DEG_1_InvisibilityEffect;
+}
+}   // namespace ns_init_DEG_15_InvisibilityEffect
+
+// @f4 0x142a963a0
+namespace ns_init_DEG_1_InvisibilityEffect {
+extern float DEG_TO_RAD_InvisibilityEffect;
+extern float DEG_1_InvisibilityEffect;
+
+void init_DEG_1_InvisibilityEffect()
+{
+    DEG_1_InvisibilityEffect = DEG_TO_RAD_InvisibilityEffect;
+}
+}   // namespace ns_init_DEG_1_InvisibilityEffect
+
+// @f4 0x142a963c0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_InvisibilityEffect {
+extern unsigned char EmptyIdentifierSC_InvisibilityEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_InvisibilityEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_InvisibilityEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_InvisibilityEffect
+
+// @f4 0x142a963d0
+namespace ns_init_chameleonRegistrar {
+extern unsigned char chameleonRegistrar[];
+
+void ActiveEffect_CheckTargetActorsOnly();
+void InvisibilityEffect_Instantiate();
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
+
+void init_chameleonRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(chameleonRegistrar, 49, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+}
+}   // namespace ns_init_chameleonRegistrar
+
+// @f4 0x142a96400
+namespace ns_init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect {
+extern float fHk2BSScaleSC_InvisibilityEffect;
+extern float fBS2HkScaleSC_InvisibilityEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect()
+{
+    fBS2HkScaleSC_InvisibilityEffect = 1.0f / fHk2BSScaleSC_InvisibilityEffect;
+    return 1.0f / fHk2BSScaleSC_InvisibilityEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_InvisibilityEffect
+
+// @f4 0x142a96420
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect {
+extern float DEG_15_InvisibilityEffect;
+extern float fMaxAngleToConsiderForwardC_InvisibilityEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect()
+{
+    fMaxAngleToConsiderForwardC_InvisibilityEffect = DEG_15_InvisibilityEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_InvisibilityEffect
+
+// @f4 0x142a96440
+namespace ns_init_Movement_Constants_fSmallAngleS_InvisibilityEffect {
+extern float DEG_1_InvisibilityEffect;
+extern float fSmallAngleS_InvisibilityEffect;
+
+void init_Movement_Constants_fSmallAngleS_InvisibilityEffect()
+{
+    fSmallAngleS_InvisibilityEffect = DEG_1_InvisibilityEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_InvisibilityEffect
+
+// @f4 0x142a96460
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect {
+extern float DEG_1_InvisibilityEffect;
+extern float fSmallAngleSpeedS_InvisibilityEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect()
+{
+    fSmallAngleSpeedS_InvisibilityEffect = DEG_1_InvisibilityEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_InvisibilityEffect
+
+// @f4 0x142a96480
+namespace ns_init_invisibilityRegistrar {
+extern unsigned char invisibilityRegistrar[];
+
+void ActiveEffect_CheckTargetActorsOnly();
+void InvisibilityEffect_Instantiate();
+void ActiveEffectFactory_AutoAERegistrar_ctor(void*, uint32_t, void (*)(), int, void (*)());
+
+void init_invisibilityRegistrar()
+{
+    ActiveEffectFactory_AutoAERegistrar_ctor(invisibilityRegistrar, 11, InvisibilityEffect_Instantiate, 0, ActiveEffect_CheckTargetActorsOnly);
+}
+}   // namespace ns_init_invisibilityRegistrar
+
+// @f4 0x142a964b0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect {
+extern float fBS2HkScaleSC_InvisibilityEffect;
+extern float vBS2HkScaleSC_InvisibilityEffect;
+extern float vBS2HkScaleSC_m128_f32_1_InvisibilityEffect;
+extern float vBS2HkScaleSC_m128_f32_2_InvisibilityEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect()
+{
+	vBS2HkScaleSC_InvisibilityEffect = fBS2HkScaleSC_InvisibilityEffect;
+	vBS2HkScaleSC_m128_f32_1_InvisibilityEffect = fBS2HkScaleSC_InvisibilityEffect;
+	vBS2HkScaleSC_m128_f32_2_InvisibilityEffect = fBS2HkScaleSC_InvisibilityEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_InvisibilityEffect
+
+// @f4 0x142a964e0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_InvisibilityEffect {
+extern float fHk2BSScaleSC_InvisibilityEffect;
+extern float vHk2BSScaleSC_InvisibilityEffect;
+extern float vHk2BSScaleSC_m128_f32_1_InvisibilityEffect;
+extern float vHk2BSScaleSC_m128_f32_2_InvisibilityEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_InvisibilityEffect()
+{
+	vHk2BSScaleSC_InvisibilityEffect = fHk2BSScaleSC_InvisibilityEffect;
+	vHk2BSScaleSC_m128_f32_1_InvisibilityEffect = fHk2BSScaleSC_InvisibilityEffect;
+	vHk2BSScaleSC_m128_f32_2_InvisibilityEffect = fHk2BSScaleSC_InvisibilityEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_InvisibilityEffect
+
+// @f4 0x142bd5230
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_InvisibilityEffect
+
+// @f4 0x142bd5290
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect
+
+// @f4 0x142bd52a0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_2
+
+// @f4 0x142bd52b0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_InvisibilityEffect_3

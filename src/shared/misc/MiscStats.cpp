@@ -1,0 +1,1115 @@
+// Functions of shared/misc/MiscStats in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSFixedString.h"
+#include "BSTArray.h"
+#include <new>
+#include <stdint.h>
+#include "MemoryManager.h"
+
+// @f4 0x1401e10c0
+namespace ns_lambda_3763db3e_ctor_MiscStats {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* lambda_3763db3e_ctor_MiscStats(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_lambda_3763db3e_ctor_MiscStats
+
+// @f4 0x1401e10e0
+namespace ns_lambda_3763db3e_operator_call_MiscStats {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool lambda_3763db3e_operator_call_MiscStats(void **item);
+};
+
+bool HolderStub::lambda_3763db3e_operator_call_MiscStats(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_MiscStats
+
+// @f4 0x1401e1120
+namespace ns_MiscStatManager_InitSDM {
+extern unsigned char bMiscStatsInitialized_2;
+
+void MiscStatManager_InitSDM()
+{
+    bMiscStatsInitialized_2 = 1;
+}
+}   // namespace ns_MiscStatManager_InitSDM
+
+// @f4 0x1401e11e0
+namespace ns_MiscStatManager_SetVal {
+extern unsigned char bMiscStatsInitialized_2;
+extern unsigned __int64 MiscStatsA_2;
+extern unsigned MiscStatsA_iSize;
+
+// Sets the value of an existing misc statistic, returning the stored value.  // src: PDB 1.10.155
+int MiscStatManager__SetVal(void* astrID, int aiVal)
+{
+    int foundValue = -1;
+
+    if (bMiscStatsInitialized_2)
+    {
+        unsigned int count = MiscStatsA_iSize;
+        unsigned int index = 0;
+
+        if (count != 0)
+        {
+            char* pBuffer = reinterpret_cast<char*>(MiscStatsA_2);
+
+            do
+            {
+                unsigned __int64 offset = 32ULL * index;
+                if (*reinterpret_cast<void**>(&pBuffer[offset]) == *reinterpret_cast<void**>(astrID))
+                {
+                    *reinterpret_cast<int*>(&pBuffer[offset + 0x10]) = aiVal;
+                    pBuffer = reinterpret_cast<char*>(MiscStatsA_2);
+                    count = MiscStatsA_iSize;
+                    foundValue = *reinterpret_cast<int*>(&pBuffer[offset + 0x10]);
+                    index = count;
+                }
+                ++index;
+            } while (index < count);
+        }
+    }
+
+    return foundValue;
+}
+}   // namespace ns_MiscStatManager_SetVal
+
+// @f4 0x1401e1260
+namespace ns_MiscStatManager_ModVal {
+struct Key { uint64_t id; };
+
+struct Slot
+{
+    uint64_t key;
+    uint64_t pad08;
+    uint32_t count;
+    uint32_t pad14;
+    uint64_t pad18;
+};
+
+extern bool bMiscStatsInitialized_2;
+extern Slot* MiscStatsA_2;
+extern uint32_t MiscStatsA_iSize;
+
+void TESObjectREFR_Events_SendTrackedStatsEvent(Key* key, uint32_t count);
+
+int MiscStatManager_ModVal(Key* key, uint32_t delta, bool notify)
+{
+    int result = -1;
+    if (bMiscStatsInitialized_2)
+    {
+        for (uint32_t i = 0; i < MiscStatsA_iSize; i++)
+        {
+            if (MiscStatsA_2[i].key == key->id)
+            {
+                MiscStatsA_2[i].count += delta;
+                result = MiscStatsA_2[i].count;
+                i = MiscStatsA_iSize;
+                if (notify && delta)
+                    TESObjectREFR_Events_SendTrackedStatsEvent(key, result);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_MiscStatManager_ModVal
+
+// @f4 0x1401e1320
+namespace ns_MiscStatManager_Increment {
+struct Object {
+    uint64_t key;
+    void* unk08;
+    uint32_t counter;
+    uint32_t unk14;
+    uint64_t unk18;
+};
+
+extern uint8_t bMiscStatsInitialized_2;
+extern Object* MiscStatsA_2;
+extern uint32_t MiscStatsA_iSize;
+
+void TESObjectREFR_Events_SendTrackedStatsEvent(uint64_t* key, int counter);
+
+int MiscStatManager_Increment(uint64_t* key, bool notify)
+{
+    int result = -1;
+    if (bMiscStatsInitialized_2 != 0) {
+        for (uint32_t index = 0; index < MiscStatsA_iSize; ++index) {
+            if (MiscStatsA_2[index].key == *key) {
+                ++MiscStatsA_2[index].counter;
+                result = MiscStatsA_2[index].counter;
+                index = MiscStatsA_iSize;
+                if (notify)
+                    TESObjectREFR_Events_SendTrackedStatsEvent(key, result);
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_MiscStatManager_Increment
+
+// @f4 0x1401e13e0
+namespace ns_MiscStatManager_SendStatUpdateEvent {
+class MiscStatManager
+{
+public:
+    static void SendStatUpdateEvent(BSFixedString const& astrID);
+};
+
+struct MiscStatEntry
+{
+    BSFixedString id;
+    uint8_t pad08[0x8];
+    int istatValue;
+    uint8_t pad14[0xC];
+};
+
+extern bool bMiscStatsInitialized_2;
+extern uint32_t MiscStatsA_iSize;
+extern MiscStatEntry* MiscStatsA_2;
+
+extern "C" void TESObjectREFR_Events_SendTrackedStatsEvent(BSFixedString const& astrID, int istatValue);
+
+// src: PC_PDB_2019 0x1401e13e0
+void MiscStatManager::SendStatUpdateEvent(BSFixedString const& astrID)
+{
+    bool found = false;
+    if (!bMiscStatsInitialized_2)
+        return;
+
+    uint32_t count = MiscStatsA_iSize;
+    uint32_t index = 0;
+    if (!count)
+        return;
+
+    MiscStatEntry* entry = MiscStatsA_2;
+    int istatValue;
+    do {
+        if (found)
+            break;
+        void* id = astrID.pData;
+        istatValue = entry->istatValue;
+        found = entry->id.pData == id;
+        ++index;
+        entry = (MiscStatEntry*)((uint8_t*)entry + 0x20);
+    } while (index < count);
+
+    if (!found)
+        return;
+
+    TESObjectREFR_Events_SendTrackedStatsEvent(astrID, istatValue);
+}
+}   // namespace ns_MiscStatManager_SendStatUpdateEvent
+
+// @f4 0x1401e1440
+namespace ns_MiscStatManager_QueryStat {
+// One misc stat.  src: reasoned name
+struct MiscStat
+{
+    BSFixedString m_id;   // 0x00
+    char pad008[8];
+    int m_value;          // 0x10
+    char pad014[0xc];
+};
+
+// Whether the stats were initialized.  src: PC_PDB_2019 (bMiscStatsInitialized)
+extern "C" bool bMiscStatsInitialized_2;
+
+// The stat array's block.  src: PC_PDB_2019 (MiscStatsA)
+extern "C" MiscStat* MiscStatsA_2;
+
+// The stat count.  src: reasoned name
+extern "C" unsigned int MiscStatsA_iSize;
+
+// The misc stat manager.  src: PC_PDB_2019
+class MiscStatManager
+{
+public:
+    static bool QueryStat(BSFixedString const& astrID, int& val);
+};
+
+// Looks the stat up and copies its value out.
+// src: PC_PDB_2019 0x1401e1440
+bool MiscStatManager::QueryStat(BSFixedString const& astrID, int& val)
+{
+    bool found = false;
+    if (bMiscStatsInitialized_2)
+    {
+        for (unsigned int i = 0; i < MiscStatsA_iSize; ++i)
+        {
+            if (found)
+                break;
+            int v = MiscStatsA_2[i].m_value;
+            found = (MiscStatsA_2[i].m_id.pData == astrID.pData);
+            val = v;
+        }
+    }
+    return found;
+}
+}   // namespace ns_MiscStatManager_QueryStat
+
+// @f4 0x1401e14a0
+namespace ns_MiscStatManager_AddStat {
+void AddStatPriv_MiscStats(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+
+void MiscStatManager_AddStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+{
+	AddStatPriv_MiscStats(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 0);
+}
+}   // namespace ns_MiscStatManager_AddStat
+
+// @f4 0x1401e14d0
+namespace ns_MiscStatManager_SetStat {
+void AddStatPriv_MiscStats(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char, unsigned char);
+
+void MiscStatManager_SetStat(unsigned __int64 auiArg0, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
+{
+	AddStatPriv_MiscStats(auiArg0, auiArg1, auiArg2, auiArg3, (unsigned char)((unsigned char)auiArg4), 1);
+}
+}   // namespace ns_MiscStatManager_SetStat
+
+// @f4 0x1401e1500
+namespace ns_MiscStatManager_VisitStats {
+// src: PC_PDB_2019 0x1401e1500
+// MiscStatManager::VisitStats -- walk the global misc-stat array and forward
+// each entry to the visitor until it stops.
+
+namespace MiscStatManager
+{
+    struct BSFixedString { void* data; };
+    struct IMiscStatVisitor {
+        virtual int Visit(BSFixedString const&, BSFixedString const&, unsigned int, int, bool) = 0;
+    };
+    void VisitStats(IMiscStatVisitor& arVisitor);
+}
+
+struct MiscStatEntry
+{
+    MiscStatManager::BSFixedString name;        // +0
+    MiscStatManager::BSFixedString displayName; // +8
+    int value;                                  // +0x10
+    unsigned int type;                          // +0x14
+    bool flag;                                  // +0x18
+    unsigned char pad[7];
+};
+
+extern "C" {
+    extern MiscStatEntry* MiscStatsA_2;
+    extern unsigned int MiscStatsA_iSize;
+}
+
+void MiscStatManager::VisitStats(IMiscStatVisitor& arVisitor)
+{
+    unsigned int count = MiscStatsA_iSize;
+    MiscStatEntry* base = MiscStatsA_2;
+    MiscStatEntry* p = (count == 0) ? 0 : base;
+    MiscStatEntry* end = count ? base + count : 0;
+    if (p == end) return;
+    char* cur = (char*)&p->value;
+    do
+    {
+        MiscStatEntry& e = *(MiscStatEntry*)(cur - 0x10);
+        if (arVisitor.Visit(e.name, e.displayName, e.type, e.value, e.flag) != 1) break;
+        cur += 0x20;
+    } while ((char*)(cur - 0x10) != (char*)end);
+}
+}   // namespace ns_MiscStatManager_VisitStats
+
+// @f4 0x1401e1590
+namespace ns_MiscStatManager_FindStatByCRC_Visit {
+struct Local8;
+struct Object;
+
+struct Local8
+{
+	unsigned int u0;
+	char pad04[0x4];
+};
+
+struct Member8_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x8];
+	Member8_Object k8;
+	unsigned int u10;
+};
+
+unsigned __int64 BSFixedString_QString(unsigned __int64);
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, unsigned __int64, unsigned int, unsigned int);
+void BSFixedString_operator_assign_BSFixedString(void*, unsigned __int64);
+
+unsigned int MiscStatManager_FindStatByCRC_Visit(Object* apThis, unsigned __int64 auiArg1)
+{
+	Local8 kLocal8;
+	kLocal8.u0 = 0;
+	unsigned __int64 r0 = BSFixedString_QString(auiArg1);
+	BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&kLocal8, r0, 0, 0);
+	if (kLocal8.u0 == apThis->u10)
+	{
+	BSFixedString_operator_assign_BSFixedString(&apThis->k8, auiArg1);
+	return 0;
+	}
+	return 1;
+}
+}   // namespace ns_MiscStatManager_FindStatByCRC_Visit
+
+// @f4 0x1401e1600
+namespace ns_MiscStatManager_GetValue {
+// One entry of the global table.  src: reasoned name
+struct Entry
+{
+    void* m_p0;          // 0x00
+    char pad008[8];
+    int m_i10;           // 0x10
+    char pad014[0x0c];
+};
+
+// The entry array's block.  src: reasoned name
+extern "C" Entry* MiscStatsA_2;
+
+// The number of live entries.  src: reasoned name
+extern "C" unsigned int MiscStatsA_iSize;
+
+// The object being looked up.  src: reasoned name
+struct Self
+{
+    void* m_p0;   // 0x00
+};
+
+// Finds the entry whose pointer matches and copies its value out.
+// src: reasoned name
+bool MiscStatManager_GetValue(Self* self, int* a2)
+{
+    bool found = false;
+    for (unsigned int i = 0; i < MiscStatsA_iSize; ++i)
+    {
+        if (found)
+            break;
+
+        found = (MiscStatsA_2[i].m_p0 == self->m_p0);
+        if (found)
+            *a2 = MiscStatsA_2[i].m_i10;
+    }
+    return found;
+}
+}   // namespace ns_MiscStatManager_GetValue
+
+// @f4 0x1401e1650
+namespace ns_MiscStatManager_GetNumberOfStats {
+extern "C" int MiscStatsA_iSize;
+
+// src: reasoned - reads a global dword
+int MiscStatManager_GetNumberOfStats()
+{
+    return MiscStatsA_iSize;
+}
+}   // namespace ns_MiscStatManager_GetNumberOfStats
+
+// @f4 0x1401e1840
+namespace ns_lambda_0bbe06c3_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_0bbe06c3_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_0bbe06c3_operator_call
+
+// @f4 0x1401e18c0
+namespace ns_lambda_912f32ba_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_912f32ba_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_912f32ba_operator_call
+
+// @f4 0x1401e1950
+namespace ns_lambda_548ada1b_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_548ada1b_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_548ada1b_operator_call
+
+// @f4 0x1401e19a0
+namespace ns_lambda_548ada1b_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_548ada1b_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_548ada1b_helper_func_cdecl
+
+// @f4 0x1401e1a20
+namespace ns_lambda_6e3368fc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_6e3368fc_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_6e3368fc_operator_call
+
+// @f4 0x1401e1a40
+namespace ns_lambda_6e3368fc_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_6e3368fc_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_6e3368fc_helper_func_cdecl
+
+// @f4 0x1401e1a70
+namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_ConstructItems_MiscStat {
+class BSFixedString;
+extern void BSFixedString_ctor_BSFixedString(BSFixedString* destination, const BSFixedString& source) throw();
+
+class BSFixedString {
+public:
+    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_BSFixedString(this, other); }
+private:
+    const char* data;
+};
+
+namespace {
+struct MiscStat {
+    BSFixedString name;
+    BSFixedString displayName;
+    int value;
+    unsigned index;
+    unsigned char flags;
+};
+}
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    template<class P> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0);
+};
+
+template<class T, class Allocator>
+template<class P>
+// src: PC_PDB_2019 0x1401e1a70
+void BSTArray<T, Allocator>::ConstructItems(unsigned aiStartIndex, unsigned aiCount, P aP0) {
+    T* next = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        new (next) T(aP0);
+}
+
+template void BSTArray<MiscStat, BSTArrayHeapAllocator>::ConstructItems<const MiscStat&>(
+    unsigned, unsigned, const MiscStat&);
+}   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_ConstructItems_MiscStat
+
+// @f4 0x1401e1ae0
+namespace ns_BSTArray_ForEach_MiscStatManager_IMiscStatVisitorWrapper {
+struct Visitor {
+    virtual int Visit(void* a, void* b, uint32_t c, uint32_t d, uint8_t e);
+};
+
+struct Entry {
+    uint64_t first;
+    uint64_t second;
+    uint32_t d;
+    uint32_t c;
+    uint8_t e;
+};
+
+struct EntryArray {
+    Entry* entries;
+    uint32_t pad8;
+    uint32_t padc;
+    uint32_t count;
+};
+
+int BSTArray_ForEach_MiscStatManager_IMiscStatVisitorWrapper(EntryArray* arr, Visitor** holder)
+{
+    Entry* end = nullptr;
+    Entry* it = nullptr;
+    if (arr->count != 0) {
+        it = arr->entries;
+        end = it + arr->count;
+    }
+    int result = 1;
+    while (it != end) {
+        result = (*holder)->Visit(&it->first, &it->second, it->c, it->d, it->e);
+        if (result != 1)
+            break;
+        ++it;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_ForEach_MiscStatManager_IMiscStatVisitorWrapper
+
+// @f4 0x1401e1b70
+namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_MiscStat_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_ctor
+
+// @f4 0x1401e1bc0
+namespace ns_MiscStat_ctor_MiscStat {
+struct BSFixedString;
+
+void BSFixedString_ctor_BSFixedString(BSFixedString* string, const BSFixedString* other) throw();
+
+// Interned engine string.
+struct BSFixedString
+{
+    const char* data;
+
+    BSFixedString(const BSFixedString& other) { BSFixedString_ctor_BSFixedString(this, &other); }
+};
+
+// Two names with two values and a flag.
+struct NamedEntry
+{
+    BSFixedString first;   // 0x00
+    BSFixedString second;  // 0x08
+    uint32_t valueA;       // 0x10
+    uint32_t valueB;       // 0x14
+    bool flag;             // 0x18
+
+    NamedEntry* MiscStat_ctor_MiscStat(const NamedEntry& other);
+};
+
+// Copy constructor.
+NamedEntry* NamedEntry::MiscStat_ctor_MiscStat(const NamedEntry& other)
+{
+    this->NamedEntry::NamedEntry(other);
+    return this;
+}
+}   // namespace ns_MiscStat_ctor_MiscStat
+
+// @f4 0x1401e1c10
+namespace ns_MiscStat_ctor_void {
+// MiscStat_ctor_void: runs BSFixedString_ctor_void on itself and BSFixedString_ctor_void on its part at +0x08; returns itself.
+// src: reasoned (name unknown)
+struct Part {
+    uint64_t unk00;  // 00
+
+    void BSFixedString_ctor_void();
+};
+
+struct Object {
+    uint64_t unk00;  // 00
+    Part part;  // 08
+
+    void BSFixedString_ctor_void();
+    Object* MiscStat_ctor_void();
+};
+
+Object* Object::MiscStat_ctor_void()
+{
+    BSFixedString_ctor_void();
+    part.BSFixedString_ctor_void();
+    return this;
+}
+}   // namespace ns_MiscStat_ctor_void
+
+// @f4 0x1401e1c30
+namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_dtor {
+void BSFixedString_dtor(uint64_t);
+void BSTArrayHeapAllocator_Deallocate(uint64_t);
+void BSTArrayBase_dtor(uint64_t);
+void BSTArrayHeapAllocator_dtor(uint64_t);
+
+void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(int64_t *argument1)
+
+{
+  int64_t value1;
+  uint64_t value2;
+
+  value1 = *argument1;
+  if (value1 != 0) {
+    if (*(uint32_t *)(argument1 + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+      do {
+        BSFixedString_dtor((uint64_t)(value1 + 8));
+        BSFixedString_dtor((uint64_t)(value1));
+        value1 = value1 + 0x20;
+        value2 = value2 - 1;
+      } while (value2 != 0);
+    }
+    BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    *(uint32_t *)(argument1 + 2) = 0;
+  }
+  BSTArrayBase_dtor((uint64_t)(argument1 + 2));
+  BSTArrayHeapAllocator_dtor((uint64_t)(argument1));
+  return;
+}
+}   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_dtor
+
+// @f4 0x1401e1cc0
+namespace ns_MiscStat_dtor {
+struct Object {
+    uint8_t pad0[0x8];
+    uintptr_t vtable;
+};
+
+void BSFixedString_dtor(Object* obj);
+
+void MiscStat_dtor(Object* obj)
+{
+    BSFixedString_dtor(reinterpret_cast<Object*>(reinterpret_cast<uintptr_t>(obj) + 8));
+    BSFixedString_dtor(obj);
+}
+}   // namespace ns_MiscStat_dtor
+
+// @f4 0x1401e1d20
+namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call {
+struct Arg1;
+struct Object;
+class Type2_0;
+
+struct Member8_Arg1
+{
+	char data[0x8];
+};
+
+struct Arg1
+{
+	char pad00[0x8];
+	Member8_Arg1 k8;
+	unsigned int u10;
+	unsigned int u14;
+	unsigned char u18;
+};
+
+struct Object
+{
+	Type2_0* p0;
+};
+
+class Type2_0
+{
+
+public:
+	virtual void V0(Arg1*, void*, unsigned int, unsigned int, unsigned char);
+};
+
+void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* apArg1)
+{
+	unsigned int v0 = apArg1->u10;
+	apThis->p0->V0(apArg1, &apArg1->k8, apArg1->u14, v0, (unsigned char)apArg1->u18);
+}
+}   // namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call
+
+// @f4 0x1401e1d50
+namespace ns_MiscStat_scalar_deleting_dtor {
+class BSFixedString
+{
+public:
+	~BSFixedString();
+
+	void* data;
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
+
+// A pair of interned strings.
+struct StringPair
+{
+	BSFixedString first;   // 00
+	BSFixedString second;  // 08
+
+	StringPair* MiscStat_scalar_deleting_dtor(unsigned int a_flags);
+};
+
+// The pair's deleting destructor: both strings are released (the second first), and with bit 0 of the flags the
+// object goes back to the game's memory manager, set up first if needed.
+StringPair* StringPair::MiscStat_scalar_deleting_dtor(unsigned int a_flags)
+{
+	second.~BSFixedString();
+	first.~BSFixedString();
+	if (a_flags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(this, false);
+	}
+	return this;
+}
+}   // namespace ns_MiscStat_scalar_deleting_dtor
+
+// @f4 0x1401e1dc0
+namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Add {
+extern const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];  // BSTArrayBase::IAllocatorFunctor vftable  // src: PDB 1.10.155
+extern const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vftable  // src: PDB 1.10.155
+
+// BSFixedString copy constructor  // src: PDB 1.10.155
+void BSFixedString_ctor_BSFixedString(BSFixedString* destination, const BSFixedString* source);
+
+// An entry of the misc stats table.  // src: PDB 1.10.155
+struct MiscStat {  // src: PDB 1.10.155
+    BSFixedString strID;
+    BSFixedString strDisplayName;
+    int iValue;
+    int eType;
+    bool bShowIfZero;
+};
+
+// BSTArray<MiscStat, BSTArrayHeapAllocator>  // src: PDB 1.10.155
+struct MiscStatArray {
+    BSTArrayHeapAllocator allocator;  // 0x00
+    BSTArrayBase base;                // 0x10
+};
+
+// Allocation functor for the heap-backed array.  // src: PDB 1.10.155
+struct HeapAllocatorFunctor {
+    const unsigned char* vftable;
+    MiscStatArray* allocator;
+
+    HeapAllocatorFunctor(MiscStatArray* a)
+        : vftable(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable), allocator(a) {}
+};
+
+// BSTArray<`anonymous namespace'::MiscStat,BSTArrayHeapAllocator>::Add  // src: PDB 1.10.155
+uint32_t BSTArray_MiscStat_BSTArrayHeapAllocator_Add(MiscStatArray* aArray, const MiscStat* aValue)
+{
+    HeapAllocatorFunctor functor(aArray);
+    uint32_t capacity = aArray->allocator.capacity;
+    uint32_t index = aArray->base.AddUninitialized(
+        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(&functor),
+        capacity, 0x20);
+    functor.vftable = BSTArrayBase_IAllocatorFunctor_vftable;
+
+    if (index != 0xFFFFFFFF) {
+        MiscStat* slot = static_cast<MiscStat*>(aArray->allocator.data) + index;
+        if (slot != nullptr) {
+            BSFixedString_ctor_BSFixedString(&slot->strID, &aValue->strID);
+            BSFixedString_ctor_BSFixedString(&slot->strDisplayName, &aValue->strDisplayName);
+            slot->iValue = aValue->iValue;
+            slot->eType = aValue->eType;
+            slot->bShowIfZero = aValue->bShowIfZero;
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Add
+
+// @f4 0x1401e1e80
+namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_AddUninitialized {
+struct Anonymous_namespace_MiscStat;  // `anonymous_namespace'::MiscStat
+
+// BSTArray<`anonymous_namespace'::MiscStat, BSTArrayHeapAllocator>
+struct Anonymous_namespace_MiscStatArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t Anonymous_namespace_MiscStatArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 32  /* sizeof(`anonymous_namespace'::MiscStat) */);
+}
+}   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_AddUninitialized
+
+// @f4 0x1401e1ec0
+namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear {
+void BSFixedString_dtor(uint64_t);
+void BSTArrayHeapAllocator_Deallocate(uint64_t);
+
+void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(int64_t *argument1,char argument2)
+
+{
+  int64_t value1;
+  uint64_t value2;
+
+  value1 = *argument1;
+  if (value1 != 0) {
+    if (*(uint32_t *)(argument1 + 2) != 0) {
+      value2 = (uint64_t)*(uint32_t *)(argument1 + 2);
+      do {
+        BSFixedString_dtor((uint64_t)(value1 + 8));
+        BSFixedString_dtor((uint64_t)(value1));
+        value1 = value1 + 0x20;
+        value2 = value2 - 1;
+      } while (value2 != 0);
+    }
+    if (argument2 != '\0') {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(argument1));
+    }
+    *(uint32_t *)(argument1 + 2) = 0;
+  }
+  return;
+}
+}   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear
+
+// @f4 0x1401e1f40
+namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems {
+class BSFixedString
+{
+public:
+    ~BSFixedString() throw();
+    const char* data;
+};
+
+struct Entry
+{
+    BSFixedString first;        // 0x00
+    BSFixedString second;       // 0x08
+    uint64_t pad10[2];
+};
+
+struct EntryArray
+{
+    Entry* data;
+};
+
+// Destroys count entries starting at index start.
+void BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems(EntryArray* array, uint32_t start, uint32_t count)
+{
+    Entry* entries = &array->data[start];
+    for (uint32_t i = 0; i < count; ++i)
+        entries[i].~Entry();
+}
+}   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_DestructItems
+
+// @f4 0x1429b2e00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MiscStats {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_MiscStats(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MiscStats
+
+// @f4 0x1429b2e10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2
+
+// @f4 0x1429b2e20
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MiscStats {
+extern unsigned char EmptyIdentifierSC_MiscStats[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_MiscStats()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MiscStats, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MiscStats
+
+// @f4 0x1429b2e30
+namespace ns_init_MiscStatsA {
+extern unsigned char MiscStatsA_2[];
+extern unsigned char MiscStatsA_iSize[];
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+void atexit_atonexit(void (*)());
+void atexit_MiscStatsA();
+
+void init_MiscStatsA()
+{
+    BSTArrayHeapAllocator_ctor(MiscStatsA_2);
+    BSTArrayBase_ctor(MiscStatsA_iSize);
+    atexit_atonexit(atexit_MiscStatsA);
+}
+}   // namespace ns_init_MiscStatsA
+
+// @f4 0x1429b2e60
+namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStats {
+extern float fHk2BSScaleSC_MiscStats;
+extern float fBS2HkScaleSC_MiscStats;
+
+float init_bhkConvert_fBS2HkScaleSC_MiscStats()
+{
+    fBS2HkScaleSC_MiscStats = 1.0f / fHk2BSScaleSC_MiscStats;
+    return 1.0f / fHk2BSScaleSC_MiscStats;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MiscStats
+
+// @f4 0x1429b2e80
+namespace ns_init_bhkConvert_vBS2HkScaleSC_MiscStats {
+extern "C" float fBS2HkScaleSC_MiscStats;
+extern "C" float vBS2HkScaleSC_MiscStats;
+extern "C" float vBS2HkScaleSC_m128_f32_1_MiscStats;
+extern "C" float vBS2HkScaleSC_m128_f32_2_MiscStats;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vBS2HkScaleSC_MiscStats()
+{
+    float v = fBS2HkScaleSC_MiscStats;
+    vBS2HkScaleSC_MiscStats = v;
+    vBS2HkScaleSC_m128_f32_1_MiscStats = v;
+    vBS2HkScaleSC_m128_f32_2_MiscStats = v;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MiscStats
+
+// @f4 0x1429b2eb0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_MiscStats {
+extern "C" float fHk2BSScaleSC_MiscStats;
+extern "C" float vHk2BSScaleSC_MiscStats;
+extern "C" float vHk2BSScaleSC_m128_f32_1_MiscStats;
+extern "C" float vHk2BSScaleSC_m128_f32_2_MiscStats;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_MiscStats()
+{
+    float v = fHk2BSScaleSC_MiscStats;
+    vHk2BSScaleSC_MiscStats = v;
+    vHk2BSScaleSC_m128_f32_1_MiscStats = v;
+    vHk2BSScaleSC_m128_f32_2_MiscStats = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MiscStats
+
+// @f4 0x142b5af70
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats
+
+// @f4 0x142b5af80
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MiscStats_2
+
+// @f4 0x142b5af90
+namespace ns_atexit_MiscStatsA {
+extern int MiscStatsA_iSize;
+extern void* MiscStatsA_2;
+void BSTArrayBase_dtor(void*);
+void BSTArrayHeapAllocator_Deallocate(void*);
+void BSTArrayHeapAllocator_dtor(void*);
+void BSFixedString_dtor(void*);
+
+void atexit_MiscStatsA()
+{
+    void* value6 = MiscStatsA_2;
+    if (MiscStatsA_2 != 0)
+    {
+        void* value5 = MiscStatsA_2;
+        if (MiscStatsA_iSize != 0)
+        {
+            void* value = MiscStatsA_2;
+            int value2 = MiscStatsA_iSize;
+            void* cur = value;
+            unsigned __int64 cur2 = (unsigned int)value2;
+            do
+            {
+                BSFixedString_dtor((uint8_t*)cur + 8);
+                BSFixedString_dtor(cur);
+                cur = (uint8_t*)cur + 0x20;
+                cur2 = cur2 - 1;
+            } while ((cur2) != 0);
+            value5 = cur;
+        }
+        BSTArrayHeapAllocator_Deallocate(&MiscStatsA_2);
+        MiscStatsA_iSize = 0;
+        value6 = value5;
+    }
+    BSTArrayBase_dtor(&MiscStatsA_iSize);
+    BSTArrayHeapAllocator_dtor(&MiscStatsA_2);
+}
+}   // namespace ns_atexit_MiscStatsA

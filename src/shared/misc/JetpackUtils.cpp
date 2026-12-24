@@ -1,0 +1,201 @@
+// Functions of shared/misc/JetpackUtils in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include <intrin.h>
+#include <stdint.h>
+
+// @f4 0x1401d4fe0
+namespace ns_lambda_b4f61d57_operator_call_JetpackUtils {
+struct MaskResponder14b5 {
+    virtual void open();
+    virtual void close();
+    virtual void sync();
+    virtual unsigned char consult(void* arg);   // 0x18
+};
+
+struct FlagHolder14b5 {
+    unsigned char* flags;            // 0x00
+    MaskResponder14b5* consulted;    // 0x08
+};
+
+int lambda_b4f61d57_operator_call_JetpackUtils(FlagHolder14b5* self, void* unused, void* arg)
+{
+    if (arg != NULL) {
+        void* a = arg;
+        MaskResponder14b5* responder = self->consulted;
+        unsigned char* flags = self->flags;
+        unsigned char answer = responder->consult(a);
+        *flags &= answer;
+    }
+    return true;
+}
+}   // namespace ns_lambda_b4f61d57_operator_call_JetpackUtils
+
+// @f4 0x1401d5040
+namespace ns_lambda_8070c6ed_operator_call_JetpackUtils {
+// lambda_8070c6ed_operator_call_JetpackUtils: a for-each callback: asks the checker at +0x08 about each item (its virtual function 4) and ANDs the
+// answer into the result flag at +0x00. Always asks to continue (returns 1).
+// src: reasoned (name unknown)
+
+struct Item;
+
+class Checker {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool Unk04(Item* a_item);  // 20
+};
+
+struct Callback {
+    bool*              result;   // 00
+    Checker* checker;  // 08
+
+    uint32_t lambda_8070c6ed_operator_call_JetpackUtils(void* a_key, Item* a_item);
+};
+
+uint32_t Callback::lambda_8070c6ed_operator_call_JetpackUtils(void* a_key, Item* a_item)
+{
+    if (a_item) {
+        *result &= checker->Unk04(a_item);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_8070c6ed_operator_call_JetpackUtils
+
+// @f4 0x1401d5080
+namespace ns_JetpackUtils_GetJetpackThrustSound {
+extern void* JetpackThrustSoundDO_SC_pForm;
+
+void* JetpackUtils_GetJetpackThrustSound()
+{
+    return JetpackThrustSoundDO_SC_pForm;
+}
+}   // namespace ns_JetpackUtils_GetJetpackThrustSound
+
+// @f4 0x1401d5090
+namespace ns_JetpackUtils_GetActionJetpack {
+struct UnknownData
+{
+    uint8_t unknown000[0x1a];
+    uint8_t unknown01a;
+};
+
+extern UnknownData* ActionJetpackDO_SC_pForm;
+
+UnknownData* JetpackUtils_GetActionJetpack()
+{
+    UnknownData* object = ActionJetpackDO_SC_pForm;
+    if (object != NULL && object->unknown01a == 6)
+        return object;
+    return NULL;
+}
+}   // namespace ns_JetpackUtils_GetActionJetpack
+
+// @f4 0x1401d50b0
+namespace ns_JetpackUtils_GetActionPostJetpack {
+// src: RTTI
+class TESForm {
+public:
+    uint8_t pad00[0x1A];
+    uint8_t formType;
+};
+
+// src: RTTI (class key) (form type 6)
+class BGSAction;
+
+// The default object's form.  src: reasoned (a default object's form pointer)
+extern TESForm* ActionPostJetpackDO_SC_pForm;
+
+namespace JetpackUtils {
+
+// The default object's form when it is a BGSAction, else null.  src: modding community (Buffout 4 PDB)
+BGSAction* GetActionPostJetpack()
+{
+    TESForm* form = ActionPostJetpackDO_SC_pForm;
+    if (form && form->formType == 6) {
+        return reinterpret_cast<BGSAction*>(form);
+    }
+    return 0;
+}
+}
+}   // namespace ns_JetpackUtils_GetActionPostJetpack
+
+// @f4 0x1429b2400
+namespace ns_init_ActionJetpackDO_SC {
+// The dynamic initializer of a static object, written out as the function the compiler generates, because the
+// checker binds only placeholders.
+
+void BGSDefaultObject_ctor(void* object, const char* name, uint8_t count, void* data);
+int atexit_atonexit(void* destructor);
+
+extern unsigned char ActionJetpackDO_SC[];
+extern unsigned char string_78[];
+extern unsigned char atexit_ActionJetpackDO_SC[];
+
+void init_ActionJetpackDO_SC()
+{
+    BGSDefaultObject_ctor(ActionJetpackDO_SC, "ActionJetpack_DO", 6, string_78);
+    atexit_atonexit(atexit_ActionJetpackDO_SC);
+}
+}   // namespace ns_init_ActionJetpackDO_SC
+
+// @f4 0x1429b2440
+namespace ns_init_ActionPostJetpackDO_SC {
+extern unsigned char ActionPostJetpackDO_SC[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_ActionPostJetpackDO_SC();
+
+void init_ActionPostJetpackDO_SC()
+{
+    BGSDefaultObject_ctor(ActionPostJetpackDO_SC, "ActionPostJetpack_DO", 6, "The action to get called after the actor's jumpjets cut out but they are still rising upwards");
+    atexit_atonexit(atexit_ActionPostJetpackDO_SC);
+}
+}   // namespace ns_init_ActionPostJetpackDO_SC
+
+// @f4 0x1429b2480
+namespace ns_init_JetpackThrustSoundDO_SC {
+extern unsigned char JetpackThrustSoundDO_SC[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_JetpackThrustSoundDO_SC();
+
+void init_JetpackThrustSoundDO_SC()
+{
+    BGSDefaultObject_ctor(JetpackThrustSoundDO_SC, "JetpackThrustSound_DO", 0x84, "Sound played when the power armor jetpack is being fired");
+    atexit_atonexit(atexit_JetpackThrustSoundDO_SC);
+}
+}   // namespace ns_init_JetpackThrustSoundDO_SC
+
+// @f4 0x142b5aab0
+namespace ns_atexit_ActionJetpackDO_SC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char ActionJetpackDO_SC;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_ActionJetpackDO_SC() { BGSDefaultObject_dtor(&ActionJetpackDO_SC); }
+}   // namespace ns_atexit_ActionJetpackDO_SC
+
+// @f4 0x142b5aac0
+namespace ns_atexit_ActionPostJetpackDO_SC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char ActionPostJetpackDO_SC;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_ActionPostJetpackDO_SC() { BGSDefaultObject_dtor(&ActionPostJetpackDO_SC); }
+}   // namespace ns_atexit_ActionPostJetpackDO_SC
+
+// @f4 0x142b5aad0
+namespace ns_atexit_JetpackThrustSoundDO_SC {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char JetpackThrustSoundDO_SC;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_JetpackThrustSoundDO_SC() { BGSDefaultObject_dtor(&JetpackThrustSoundDO_SC); }
+}   // namespace ns_atexit_JetpackThrustSoundDO_SC

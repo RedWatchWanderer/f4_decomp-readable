@@ -1,0 +1,90 @@
+// Functions of game/ai/movement/MovementHandlerAgentStairsHelper in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+#include "Setting.h"
+
+// @f4 0x142aaf3f0
+namespace ns_init_autoRegisterMovementHandlerAgentStairsHelper {
+class BSFixedString {
+public:
+    const char* data;
+    BSFixedString(const char* str);
+};
+
+namespace BSCRC32 {
+void GenerateCRC(uint32_t& outCrc, uint64_t value, uint32_t seed);
+}
+
+class MovementAgent {
+public:
+    static void RegisterSaveType(uint8_t saveType, const BSFixedString& name);
+};
+
+struct NoOpPreviousValueFunctor {
+    uint8_t dummy;
+};
+
+struct BSTScatterTable {
+    uint8_t pad[0x618];
+    void* entries;
+};
+
+struct BSTFactoryManager {
+    uint64_t pad;
+    BSTScatterTable table;
+};
+
+extern "C" {
+extern uint32_t S2_MovementHandlerAgentStairsHelper;
+extern BSFixedString typeString_MovementHandlerAgentStairsHelper;
+extern void* autoRegisterMovementHandlerAgentStairsHelper;
+extern const void* AutoRegisterFactory_vftable_151;
+extern const void* AutoRegisterMovementAgentCreator_vftable_9;
+void atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString();
+void atexit_autoRegisterMovementHandlerAgentStairsHelper();
+int atexit(void (*func)(void));
+BSTFactoryManager& BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+bool BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(BSTScatterTable* table, void* entries, uint32_t hash, const BSFixedString& key, void* const& value, NoOpPreviousValueFunctor& functor);
+void BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(BSTScatterTable* table);
+}
+
+static inline uint32_t HashFixedString(const BSFixedString& str) {
+    uint32_t crc;
+    BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(str.data), 0);
+    return crc;
+}
+
+static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key, void* const& value) {
+    uint32_t hash = HashFixedString(key);
+    NoOpPreviousValueFunctor functor;
+    while (!BSTScatterTableKernel_SetAt_MovementHandlerAgentAnimationDriven(table, table->entries, hash, key, value, functor)) {
+        BSTScatterTableBase_Rehash_MovementHandlerAgentAnimationDriven(table);
+    }
+}
+
+// Dynamic initializer for AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>.
+// src: PC_PDB_2019 0x142aaf3f0
+int InitMovementHandlerAgentStairsHelperCreator() {
+    {
+        if ((S2_MovementHandlerAgentStairsHelper & 1) == 0) {
+            S2_MovementHandlerAgentStairsHelper |= 1;
+            new (&typeString_MovementHandlerAgentStairsHelper) BSFixedString("Stairs Helper");
+            atexit(atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString);
+        }
+        autoRegisterMovementHandlerAgentStairsHelper = const_cast<void*>(static_cast<const void*>(&AutoRegisterFactory_vftable_151));
+        void* creator = &autoRegisterMovementHandlerAgentStairsHelper;
+        BSTFactoryManager& mgr = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+        InsertEntry(&mgr.table, typeString_MovementHandlerAgentStairsHelper, creator);
+        autoRegisterMovementHandlerAgentStairsHelper = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_vftable_9));
+        MovementAgent::RegisterSaveType(135, typeString_MovementHandlerAgentStairsHelper);
+    }
+    return atexit(atexit_autoRegisterMovementHandlerAgentStairsHelper);
+}
+}   // namespace ns_init_autoRegisterMovementHandlerAgentStairsHelper
+
+// @f4 0x142be5460
+namespace ns_atexit_fMinStairSpeedSC {
+// src: PC_PDB_2019 0x142aaf550: fMinStairSpeedSC. One definition, two functions: its dynamic initializer 0x142aaf550 and its atexit
+// destructor 0x142be5460.
+SettingT<INISettingCollection> fMinStairSpeedSC("fMinStairSpeed:Pathfinding", 80.0f);
+}   // namespace ns_atexit_fMinStairSpeedSC

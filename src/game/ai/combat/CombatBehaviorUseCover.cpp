@@ -1,0 +1,19528 @@
+// Functions of game/ai/combat/CombatBehaviorUseCover in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSHandleRefObject.h"
+#include "TESObjectREFR.h"
+#include "TESForm.h"
+#include <float.h>
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include <stdint.h>
+#include "BSTArray.h"
+#include "Setting.h"
+#include <type_traits>
+#include "BSFixedString.h"
+#include <new>
+#include <atomic>
+#include "BSSpinLock.h"
+#include <string.h>
+#include "MemoryManager.h"
+
+// @f4 0x1411b9b50
+namespace ns_lambda_3763db3e_ctor_CombatBehaviorUseCover {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* lambda_3763db3e_ctor_CombatBehaviorUseCover(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_lambda_3763db3e_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411b9b70
+namespace ns_lambda_3763db3e_operator_call_CombatBehaviorUseCover {
+void BSTSmartPointerPrivate_IfHelperDummy();
+
+typedef void (*BoolType)();
+
+static inline BoolType ToBool(void* const* handle)
+{
+    return *handle == 0 ? 0 : &BSTSmartPointerPrivate_IfHelperDummy;
+}
+
+bool lambda_3763db3e_operator_call_CombatBehaviorUseCover(void*** self, void** other)
+{
+    if (ToBool(other) == ToBool(self[0])) {
+        *self[1] = other;
+    }
+    return *self[1] == 0;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_CombatBehaviorUseCover
+
+// @f4 0x1411b9bb0
+namespace ns_lambda_3917b636_ctor_CombatBehaviorUseCover {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_3917b636_ctor_CombatBehaviorUseCover(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_lambda_3917b636_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411b9bc0
+namespace ns_lambda_3917b636_operator_call_CombatBehaviorUseCover {
+// Object whose first word keys the handle it owns.
+struct HandleOwner
+{
+    uint32_t key;   // +0x00
+};
+
+// Opaque entry of the global handle store.
+struct HandleEntry;
+
+// The store keeps its entry table 0x200 bytes into the global object.
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, void* entry, uint32_t key);
+
+// Drops the handle held through the pointer to pointer when it is set.
+bool lambda_3917b636_operator_call_CombatBehaviorUseCover(HandleOwner* owner, void** handle)
+{
+    void* entry = *handle;
+    if (entry)
+    {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper((char*)BSTSingletonSDMBase_pinstanceS_4 + 0x200, entry, owner->key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_CombatBehaviorUseCover
+
+// @f4 0x1411b9c10
+namespace ns_lambda_4b841932_operator_call_CombatBehaviorUseCover {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_CombatBehaviorUseCover(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_CombatBehaviorUseCover
+
+// @f4 0x1411b9c60
+namespace ns_CombatBehaviorContextCover_ctor {
+// Stand-in for the static blackboard base; its constructor is CombatStaticBlackboard_ctor_CombatBehaviorUseCover.
+struct CombatStaticBlackboard_ctor_CombatBehaviorUseCover_
+{
+    CombatStaticBlackboard_ctor_CombatBehaviorUseCover_() throw();
+};
+
+struct AITimer
+{
+    AITimer() throw() : fStart(-3.402823466e+38f), fDuration(-3.402823466e+38f) {}
+    float fStart;
+    float fDuration;
+};
+
+struct AITimeStamp
+{
+    AITimeStamp() throw() : fTime(-3.402823466e+38f) {}
+    float fTime;
+};
+
+struct SmartPtr
+{
+    SmartPtr() throw() : p(0) {}
+    void* p;
+};
+
+// src: PC_PDB_2019 0x1411b9c60
+struct CombatBehaviorContextCover : CombatStaticBlackboard_ctor_CombatBehaviorUseCover_
+{
+    CombatBehaviorContextCover() throw();
+
+    SmartPtr spCoverLocation;                 // 0x00
+    SmartPtr spSuppressiveFireBehavior;       // 0x08
+    AITimer UpdateTimer;                      // 0x10
+    AITimeStamp fEnteredCoverTimeStamp;       // 0x18
+    AITimeStamp fAttackedFromCoverTimeStamp;  // 0x1c
+    uint8_t ucAttackFromCoverFailedCount;               // 0x20
+    bool bAttackLocationThreatened;                     // 0x21
+    bool bAttackLocationInvalid;                        // 0x22
+};
+
+CombatBehaviorContextCover::CombatBehaviorContextCover() throw()
+    : ucAttackFromCoverFailedCount(0), bAttackLocationThreatened(false), bAttackLocationInvalid(false)
+{
+}
+}   // namespace ns_CombatBehaviorContextCover_ctor
+
+// @f4 0x1411ba900
+namespace ns_CombatBehaviorContextCover_LeaveCoverLocation {
+extern void CombatCoverLocation_UnreserveCoverLocation(void* object);
+extern float real_ff7fffff;
+
+class Object
+{
+public:
+    virtual void unk00();
+    virtual void unk08();
+
+    int32_t refCount;
+};
+
+struct Holder
+{
+    Object* object;
+    uint64_t field08;
+    uint64_t unk10;
+    uint32_t value;
+};
+
+void CombatBehaviorContextCover_LeaveCoverLocation(Holder* holder)
+{
+    Object* object = holder->object;
+    if (object)
+    {
+        CombatCoverLocation_UnreserveCoverLocation(object);
+        object = holder->object;
+        if (object)
+        {
+            holder->object = 0;
+            if (_InterlockedDecrement((long*)&object->refCount) == 0)
+                object->unk08();
+        }
+    }
+    float defaultValue = real_ff7fffff;
+    uint32_t bits = *(uint32_t*)&defaultValue;
+    holder->value = bits;
+}
+}   // namespace ns_CombatBehaviorContextCover_LeaveCoverLocation
+
+// @f4 0x1411ba960
+namespace ns_CombatBehaviorContextCover_EnteredCoverLocation {
+struct RefObject
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    long refCount;
+};
+
+struct RefPointerSlot
+{
+    RefObject* pointer;
+    uint8_t unknown008[0x10];
+    uint32_t unknown018;
+    uint32_t unknown01c;
+    uint8_t unknown020;
+};
+
+extern float real_ff7fffff;
+extern float AITimer_fTimer;
+
+void CombatBehaviorContextCover_EnteredCoverLocation(RefPointerSlot* self, RefObject* source)
+{
+    RefObject* previous = self->pointer;
+    if (previous != source)
+    {
+        if (source != NULL)
+            _InterlockedIncrement(&source->refCount);
+        self->pointer = source;
+        if (previous != NULL)
+        {
+            if (_InterlockedDecrement(&previous->refCount) == 0)
+                previous->unknown008();
+        }
+    }
+    float value = real_ff7fffff;
+    self->unknown01c = *(uint32_t*)&value;
+    value = AITimer_fTimer;
+    self->unknown018 = *(uint32_t*)&value;
+    self->unknown020 = 0;
+}
+}   // namespace ns_CombatBehaviorContextCover_EnteredCoverLocation
+
+// @f4 0x1411ba9d0
+namespace ns_CombatBehaviorContextCover_ChangeCoverStance {
+class HandleManager;
+class CombatSuppressiveFireBehavior;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    // Q14: the copy constructor is written out; with the implicit one the handle value is moved through eax
+    // instead of ecx.
+    BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
+
+    Handle m_handle;
+};
+
+// src: PC_PDB_2019 (ACTOR_STANCE)
+// src: reasoned name (the enumerators: only the values 2, 3 and 5 are used here)
+enum ACTOR_STANCE
+{
+    ACTOR_STANCE_2 = 2,
+    ACTOR_STANCE_3 = 3,
+    ACTOR_STANCE_5 = 5
+};
+
+// src: PC_PDB_2019 (ActorStance)
+class ActorStance
+{
+public:
+    uint8_t ucStance;                   // 0
+    uint8_t ucStanceModifier;           // 1
+    bool bMirrored;                     // 2
+};
+
+// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
+class Actor : public TESObjectREFR
+{
+public:
+    // src: PC_PDB_2019 0x140db8e40
+    ActorStance GetFullStance() const;
+    // src: PC_PDB_2019 0x140db8e20
+    void SetStance(ACTOR_STANCE aeStance);
+    // src: PC_PDB_2019 0x140e04190
+    bool EnterCover(ACTOR_STANCE aeStance, bool abMirrored, const NiPoint3& arOffset, float afTime);
+};
+
+// src: PC_PDB_2019 (NiPointer<T>)
+// Q14: this stand-in has no destructor; the looked-up reference is dropped by hand at the end of the function.
+// With a releasing destructor the proxy owns the release and the function comes out 8 bytes shorter.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x140023870
+    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
+};
+
+// src: reasoned name (the null actor handle)
+extern BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;
+
+// src: PC_PDB_2019 (CombatHandlePtr<Actor>: a cached pointer and a handle; the handle is only used when no pointer
+// is cached)
+template <class T>
+class CombatHandlePtr
+{
+public:
+    CombatHandlePtr(T* apObject, BSPointerHandle<T> ahObject)
+        : pObject(apObject), hObject(apObject ? BSUntypedPointerHandle_21_5_hNull : ahObject) {}
+
+    T* pObject;                         // 00
+    BSPointerHandle<T> hObject;         // 08
+};
+
+// src: PC_PDB_2019 (CombatHandlePtrProxy<Actor>: holds the looked-up object, or the cached pointer when there was
+// no handle to look up)
+template <class T>
+class CombatHandlePtrProxy
+{
+public:
+    CombatHandlePtrProxy(const CombatHandlePtr<T>& arPtr)
+    {
+        if (arPtr.hObject.m_handle.m_handle) {
+            BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(arPtr.hObject, spObject);
+            pObject = spObject;
+        } else {
+            pObject = arPtr.pObject;
+        }
+    }
+
+    // src: reasoned name (the object the proxy stands for)
+    T* GetPointer() const { return pObject; }
+
+    NiPointer<T> spObject;              // 00
+    T* pObject;                         // 08
+};
+
+// src: PC_PDB_2019 (CombatController)
+// src: reasoned layout (the attacker's handle at 68 and its cached pointer at 178)
+class CombatController
+{
+public:
+    // src: reasoned name (the actor this controller fights for)
+    CombatHandlePtrProxy<Actor> GetAttacker() const
+    {
+        return CombatHandlePtr<Actor>(pAttacker, hAttacker);
+    }
+
+    uint64_t unk0;                      // 0
+    uint64_t unk8;                      // 8
+    uint64_t unk10;                     // 10
+    uint64_t unk18;                     // 18
+    uint64_t unk20;                     // 20
+    uint64_t unk28;                     // 28
+    uint64_t unk30;                     // 30
+    uint64_t unk38;                     // 38
+    uint64_t unk40;                     // 40
+    uint64_t unk48;                     // 48
+    uint64_t unk50;                     // 50
+    uint64_t unk58;                     // 58
+    uint64_t unk60;                     // 60
+    BSPointerHandle<Actor> hAttacker;   // 68
+    uint32_t unk6c;                     // 6c
+    uint64_t unk70;                     // 70
+    uint64_t unk78;                     // 78
+    uint64_t unk80;                     // 80
+    uint64_t unk88;                     // 88
+    uint64_t unk90;                     // 90
+    uint64_t unk98;                     // 98
+    uint64_t unka0;                     // a0
+    uint64_t unka8;                     // a8
+    uint64_t unkb0;                     // b0
+    uint64_t unkb8;                     // b8
+    uint64_t unkc0;                     // c0
+    uint64_t unkc8;                     // c8
+    uint64_t unkd0;                     // d0
+    uint64_t unkd8;                     // d8
+    uint64_t unke0;                     // e0
+    uint64_t unke8;                     // e8
+    uint64_t unkf0;                     // f0
+    uint64_t unkf8;                     // f8
+    uint64_t unk100;                    // 100
+    uint64_t unk108;                    // 108
+    uint64_t unk110;                    // 110
+    uint64_t unk118;                    // 118
+    uint64_t unk120;                    // 120
+    uint64_t unk128;                    // 128
+    uint64_t unk130;                    // 130
+    uint64_t unk138;                    // 138
+    uint64_t unk140;                    // 140
+    uint64_t unk148;                    // 148
+    uint64_t unk150;                    // 150
+    uint64_t unk158;                    // 158
+    uint64_t unk160;                    // 160
+    uint64_t unk168;                    // 168
+    uint64_t unk170;                    // 170
+    Actor* pAttacker;                   // 178
+};
+
+// src: PC_PDB_2019 (CombatBehaviorController)
+// src: reasoned layout (its combat controller at 68)
+class CombatBehaviorController
+{
+public:
+    uint64_t unk0;                      // 0
+    uint64_t unk8;                      // 8
+    uint64_t unk10;                     // 10
+    uint64_t unk18;                     // 18
+    uint64_t unk20;                     // 20
+    uint64_t unk28;                     // 28
+    uint64_t unk30;                     // 30
+    uint64_t unk38;                     // 38
+    uint64_t unk40;                     // 40
+    uint64_t unk48;                     // 48
+    uint64_t unk50;                     // 50
+    uint64_t unk58;                     // 58
+    uint64_t unk60;                     // 60
+    CombatController* pCombatController;    // 68
+};
+
+// src: PC_PDB_2019 (CombatBehaviorThread)
+// src: reasoned layout (its behavior controller at 158)
+class CombatBehaviorThread
+{
+public:
+    uint64_t unk0;                      // 0
+    uint64_t unk8;                      // 8
+    uint64_t unk10;                     // 10
+    uint64_t unk18;                     // 18
+    uint64_t unk20;                     // 20
+    uint64_t unk28;                     // 28
+    uint64_t unk30;                     // 30
+    uint64_t unk38;                     // 38
+    uint64_t unk40;                     // 40
+    uint64_t unk48;                     // 48
+    uint64_t unk50;                     // 50
+    uint64_t unk58;                     // 58
+    uint64_t unk60;                     // 60
+    uint64_t unk68;                     // 68
+    uint64_t unk70;                     // 70
+    uint64_t unk78;                     // 78
+    uint64_t unk80;                     // 80
+    uint64_t unk88;                     // 88
+    uint64_t unk90;                     // 90
+    uint64_t unk98;                     // 98
+    uint64_t unka0;                     // a0
+    uint64_t unka8;                     // a8
+    uint64_t unkb0;                     // b0
+    uint64_t unkb8;                     // b8
+    uint64_t unkc0;                     // c0
+    uint64_t unkc8;                     // c8
+    uint64_t unkd0;                     // d0
+    uint64_t unkd8;                     // d8
+    uint64_t unke0;                     // e0
+    uint64_t unke8;                     // e8
+    uint64_t unkf0;                     // f0
+    uint64_t unkf8;                     // f8
+    uint64_t unk100;                    // 100
+    uint64_t unk108;                    // 108
+    uint64_t unk110;                    // 110
+    uint64_t unk118;                    // 118
+    uint64_t unk120;                    // 120
+    uint64_t unk128;                    // 128
+    uint64_t unk130;                    // 130
+    uint64_t unk138;                    // 138
+    uint64_t unk140;                    // 140
+    uint64_t unk148;                    // 148
+    uint32_t uiFlags;                   // 150  state flags
+    uint32_t unk154;                    // 154
+    CombatBehaviorController* pController;  // 158
+};
+
+// src: reasoned name (the combat behavior thread that runs on the current thread)
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+// src: reasoned name (the zero point)
+extern const NiPoint3 NiPoint3_ZERO_2;
+
+// src: PC_PDB_2019 (AITimer; 8 bytes)
+class AITimer
+{
+public:
+    float fStartTime;           // 00
+    float fTargetTime;          // 04
+};
+
+// src: PC_PDB_2019 (AITimeStamp; 4 bytes)
+class AITimeStamp
+{
+public:
+    // A new time stamp lies before every time (-FLT_MAX), as in the CombatBehaviorContextCover constructor.
+    AITimeStamp() : fTime(-FLT_MAX) {}
+
+    float fTime;                // 00
+};
+
+// src: PC_PDB_2019 (CombatCoverLocation)
+// src: reasoned layout (the cover point at 80 and its height at b0, with the point and height used in the current
+// stance at 8c and b4, as CombatCoverLocation::Initialize sets them)
+class CombatCoverLocation
+{
+public:
+    virtual ~CombatCoverLocation();
+
+    // src: reasoned name (sets the point used in the current stance; a height above -FLT_MAX replaces the cover's
+    // own height, as in CombatCoverLocation::Initialize)
+    void SetStanceLocation(const NiPoint3& arLocation, float afHeight)
+    {
+        // Q14: the point is copied member by member; as one assignment the height store is placed between the
+        // point stores.
+        kStanceLocation.x = arLocation.x;
+        kStanceLocation.y = arLocation.y;
+        kStanceLocation.z = arLocation.z;
+        fStanceHeight = afHeight > -FLT_MAX ? afHeight : fHeight;
+    }
+
+    uint32_t uiRefCount;                // 08
+    uint32_t unkc;                      // 0c
+    uint64_t unk10;                     // 10
+    uint64_t unk18;                     // 18
+    uint64_t unk20;                     // 20
+    uint64_t unk28;                     // 28
+    uint64_t unk30;                     // 30
+    uint64_t unk38;                     // 38
+    uint64_t unk40;                     // 40
+    uint64_t unk48;                     // 48
+    uint64_t unk50;                     // 50
+    uint64_t unk58;                     // 58
+    uint64_t unk60;                     // 60
+    uint64_t unk68;                     // 68
+    uint64_t unk70;                     // 70
+    uint64_t unk78;                     // 78
+    NiPoint3 kLocation;                 // 80
+    NiPoint3 kStanceLocation;           // 8c
+    uint32_t unk98;                     // 98
+    uint64_t unka0;                     // a0
+    uint64_t unka8;                     // a8
+    float fHeight;                      // b0
+    float fStanceHeight;                // b4
+};
+
+// src: PC_PDB_2019 (CombatBehaviorContextCover; 0x28 bytes)
+class CombatBehaviorContextCover
+{
+public:
+    // src: PC_PDB_2019 0x1411bbdc0
+    void StopAttackFromCover();
+    void ChangeCoverStance(ACTOR_STANCE aeNewStance, bool abDirection);
+
+    NiPointer<CombatCoverLocation> spCoverLocation;                 // 00
+    NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;  // 08
+    AITimer UpdateTimer;                                               // 10
+    AITimeStamp fEnteredCoverTimeStamp;                                // 18
+    AITimeStamp fAttackedFromCoverTimeStamp;                           // 1c
+    uint8_t ucAttackFromCoverFailedCount;                              // 20
+    bool bAttackLocationThreatened;                                    // 21
+    bool bAttackLocationInvalid;                                       // 22
+};
+
+// src: PC_PDB_2019 0x1411ba9d0
+void CombatBehaviorContextCover::ChangeCoverStance(ACTOR_STANCE aeNewStance, bool abDirection)
+{
+    // Look up the attacker of the combat controller this behavior runs for.
+    CombatHandlePtrProxy<Actor> spattacker(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetAttacker());
+    // Q14: the reference the lookup added is kept in a plain pointer and dropped by hand at the end; held by an
+    // owning holder with a destructor, the saved registers of the actor, the holder and the new stance rotate.
+    Actor* pLookedUp = spattacker.spObject.m_pObject;
+    // Q14: the calls go through a local copy of the attacker; through the proxy the pointer is read again from the
+    // proxy after every call.
+    Actor* pAttacker = spattacker.GetPointer();
+    ActorStance stance = pAttacker->GetFullStance();
+    // Only the stance changes when neither stance is stance 5 and the side stays the same; otherwise the actor
+    // enters the cover again in the new stance.
+    if (stance.ucStance != ACTOR_STANCE_5 && aeNewStance != ACTOR_STANCE_5 && abDirection == stance.bMirrored)
+        pAttacker->SetStance(aeNewStance);
+    else
+        pAttacker->EnterCover(aeNewStance, abDirection, NiPoint3_ZERO_2, -FLT_MAX);
+    StopAttackFromCover();
+    if (stance.ucStance != aeNewStance) {
+        // A new stance starts the attack from cover over.
+        bAttackLocationThreatened = false;
+        fAttackedFromCoverTimeStamp = AITimeStamp();
+        // Stances 2 and 3 use the cover point itself and the cover's own height.
+        if (aeNewStance == ACTOR_STANCE_2 || aeNewStance == ACTOR_STANCE_3) {
+            CombatCoverLocation* pCoverLocation = spCoverLocation;
+            // Q14: the height goes through the select of SetStanceLocation; copied straight from fHeight it is
+            // moved through an integer register and the function is 4 bytes shorter.
+            pCoverLocation->SetStanceLocation(pCoverLocation->kLocation, -FLT_MAX);
+        }
+    }
+    // Drop the reference the lookup added.
+    if (pLookedUp)
+        pLookedUp->DecRefCount();
+}
+}   // namespace ns_CombatBehaviorContextCover_ChangeCoverStance
+
+// @f4 0x1411bab60
+namespace ns_CombatBehaviorContextCover_CalcChangeStanceChance {
+struct CombatCoverLocation;            // src: PDB 1.10.155
+struct CombatSuppressiveFireBehavior;  // src: PDB 1.10.155
+
+template <typename T>
+struct NiPointer  // src: PDB 1.10.155
+{
+  T* m_pObject;
+};
+
+struct AITimer  // src: PDB 1.10.155
+{
+  float fStartTime;
+  float fTargetTime;
+};
+
+struct AITimeStamp  // src: PDB 1.10.155
+{
+  float fTimeStamp;
+};
+
+// src: PDB 1.10.155
+struct CombatBehaviorContextCover
+{
+  NiPointer<CombatCoverLocation> spCoverLocation;                     // 0x00
+  NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;  // 0x08
+  AITimer UpdateTimer;                                                // 0x10
+  AITimeStamp fEnteredCoverTimeStamp;                                 // 0x18
+  AITimeStamp fAttackedFromCoverTimeStamp;                            // 0x1c
+  unsigned char ucAttackFromCoverFailedCount;                         // 0x20
+  bool bAttackLocationThreatened;                                     // 0x21
+  bool bAttackLocationInvalid;                                        // 0x22
+
+  float CalcChangeStanceChance();  // src: PDB 1.10.155
+};
+
+extern "C" float CombatAIFormulas_CalcCoverChangeStanceChance();  // CombatAIFormulas::CalcCoverChangeStanceChance  // src: PDB 1.10.155
+extern "C" float CombatAIFormulas_Approach(float afValue, float afDesiredValue, float afPercent);  // CombatAIFormulas::Approach  // src: PDB 1.10.155
+
+extern "C" const float real_3f800000;
+extern "C" float fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str;
+
+// CombatBehaviorContextCover::CalcChangeStanceChance  // src: PDB 1.10.155
+float CombatBehaviorContextCover::CalcChangeStanceChance()
+{
+  float chance = 0.0f;
+  if (spCoverLocation.m_pObject != nullptr && ucAttackFromCoverFailedCount <= 0)
+  {
+    chance = CombatAIFormulas_CalcCoverChangeStanceChance();
+    if (chance > 0.0f && (bAttackLocationThreatened || bAttackLocationInvalid))
+      chance = CombatAIFormulas_Approach(chance, real_3f800000, fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str);
+  }
+  return chance;
+}
+}   // namespace ns_CombatBehaviorContextCover_CalcChangeStanceChance
+
+// @f4 0x1411bb150
+namespace ns_CombatBehaviorContextCover_CalcChangeCoverChance {
+float Lerp(float a, float b, float t);
+extern float fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str;
+
+class CombatAIFormulas
+{
+public:
+    static float CalcCoverChangeCoverChance();
+};
+
+class CombatBehaviorContextCover
+{
+public:
+    float CalcChangeCoverChance() const;
+
+    void* pCoverLocation;
+    char pad8[0x20 - 8];
+    uint8_t uiCoverAttempts;
+    uint8_t pad21;
+    bool bCoverExposed;
+};
+
+// src: PC_PDB_2019 0x1411bb150
+float CombatBehaviorContextCover::CalcChangeCoverChance() const
+{
+    float fResult = 0.0f;
+    if (pCoverLocation)
+    {
+        float fChance = CombatAIFormulas::CalcCoverChangeCoverChance();
+        if (fChance > fResult && (bCoverExposed || uiCoverAttempts > 0))
+            fResult = Lerp(fChance, 1.0f, fCombatCoverChangeCoverInvalidAttackFailedBonus_uValue_str);
+        else
+            fResult = fChance;
+    }
+    return fResult;
+}
+}   // namespace ns_CombatBehaviorContextCover_CalcChangeCoverChance
+
+// @f4 0x1411bbbb0
+namespace ns_CombatBehaviorContextCover_CheckAtCoverLocation {
+// Same code as 0x14042bb70 (matched). Original name unknown.
+
+bool CombatBehaviorContextCover_CheckAtCoverLocation(void *const *block)
+{
+    return block[0] != 0;
+}
+}   // namespace ns_CombatBehaviorContextCover_CheckAtCoverLocation
+
+// @f4 0x1411bbbc0
+namespace ns_CombatBehaviorContextCover_CheckShouldFail {
+struct CombatCoverState
+{
+    uint64_t unk00, unk08, unk10, unk18;
+    uint8_t unk20;
+    bool coverLost;                     // 0x21
+};
+class CombatController
+{
+public:
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
+    CombatCoverState* coverState;       // 0x48
+};
+struct CombatBehaviorOwner
+{
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk60;
+    CombatController* controller;       // 0x68
+};
+class CombatBehaviorThread
+{
+public:
+    uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8;
+    uint64_t unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118;
+    uint64_t unk120, unk128, unk130, unk138, unk140, unk148, unk150;
+    CombatBehaviorOwner* behavior;      // 0x158
+};
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;      // the combat behavior thread that runs now
+
+class CombatBehaviorContextCover
+{
+public:
+    bool CheckShouldFail() const;
+
+    uint64_t unk00, unk08, unk10, unk18;
+    uint8_t coverPhase;                 // 0x20
+};
+
+// Condition of the "Check Should Fail" node of the cover behavior.
+bool CombatBehaviorContextCover::CheckShouldFail() const
+{
+    return coverPhase > 1 || (coverPhase != 0 && CombatBehaviorController_pCurrentThread->behavior->controller->coverState->coverLost);
+}
+}   // namespace ns_CombatBehaviorContextCover_CheckShouldFail
+
+// @f4 0x1411bbc10
+namespace ns_CombatBehaviorContextCover_StartAttackFromCover {
+class Actor;
+
+template <uint32_t IDBits, uint32_t AgeBits>
+class BSUntypedPointerHandle {
+public:
+    BSUntypedPointerHandle() : uiHandle(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arOther) : uiHandle(arOther.uiHandle) {}
+
+    uint32_t uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& arOther) : Handle(arOther) {}
+};
+
+typedef BSPointerHandle<Actor> ActorHandle;
+
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount() {
+        if (((_InterlockedExchangeAdd(&uiRefCount, -1) - 1) & 0x3ff) == 0) {
+            DeleteThis();
+        }
+    }
+
+    volatile long uiRefCount;
+};
+
+enum ACTOR_STANCE { ACTOR_STANCE_2 = 2, ACTOR_STANCE_3 = 3 };
+
+class Actor {
+public:
+    void SetStance(ACTOR_STANCE aeStance);
+    uint32_t GetStance() const { return uiFlags134 & 0x3800; }
+
+    uint64_t pad00[4];
+    BSHandleRefObject kRefObject;   // 0x20
+    uint8_t pad30[0x104];
+    uint32_t uiFlags134;            // 0x134
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() {}
+
+    T* m_pObject;
+};
+
+class HandleManager;
+template <class T, class Manager>
+class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arOut);
+};
+namespace CombatCoverActorUtilities { bool StartAttackFromCover(Actor* apActor); }
+
+struct CachedActorRef {
+    Actor* pCached;
+    ActorHandle hActor;
+
+    CachedActorRef(Actor* apCached, const ActorHandle& arHandle)
+        : pCached(apCached), hActor(arHandle) {}
+};
+
+struct ScopedActorPtr {
+    NiPointer<Actor> spActor;
+    Actor* pActor;
+
+    ScopedActorPtr(const CachedActorRef& arRef) {
+        spActor.m_pObject = 0;
+        Actor* pRes = arRef.pCached;
+        if (arRef.hActor.uiHandle != 0) {
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arRef.hActor, spActor);
+            pRes = spActor.m_pObject;
+        }
+        pActor = pRes;
+    }
+
+    Actor* const& GetPtr() const { return pActor; }
+    Actor* operator->() const { return GetPtr(); }
+};
+
+struct CombatTargetLocation {
+    uint8_t pad00[0x20];
+    float fZ;   // 0x20
+};
+
+class CombatController {
+public:
+    ActorHandle GetAttackerHandle() const { return hAttacker; }
+
+    CachedActorRef GetAttacker() const {
+        ActorHandle hLocal = GetAttackerHandle();
+        Actor* pCached = pCachedAttacker;
+        return CachedActorRef(pCached, pCached ? BSUntypedPointerHandle_21_5_hNull : hLocal);
+    }
+
+    uint64_t pad00[13];
+    ActorHandle hAttacker;              // 0x68
+    uint32_t pad6C;
+    uint64_t pad70[8];
+    CombatTargetLocation* pTargetLocation;  // 0xb0
+    uint64_t padB8[24];
+    Actor* pCachedAttacker;             // 0x178
+};
+
+class CombatBehaviorController {
+public:
+    uint64_t pad00[13];
+    CombatController* pCombatController;    // 0x68
+};
+
+class CombatBehaviorThread {
+public:
+    CombatController* GetCombatController() const { return pController->pCombatController; }
+
+    uint64_t pad00[43];
+    CombatBehaviorController* pController;  // 0x158
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+struct CombatCoverEdge {
+    uint8_t GetCoverHeight(float afOffset) const;
+    uint8_t pad00[0x44];
+    float fEdgeZ;   // 0x44
+};
+
+class CombatCoverLocation {
+public:
+    float GetCoverWorldHeight() const;
+    uint8_t pad00[0x10];
+    CombatCoverEdge kEdge;      // 0x10
+    uint8_t pad58[0x30];
+    float fZ;                   // 0x88
+    uint8_t pad8C[0x1c];
+    uint32_t eType;             // 0xa8
+    uint32_t padAC;
+    float fOffset;              // 0xb0
+};
+
+class CombatSuppressiveFireBehavior {
+public:
+    void StartedSuppression();
+};
+
+template <class T>
+class NiPointerPlain {
+public:
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+struct AITimer { uint8_t data[8]; };
+struct AITimeStamp { float fTime; };
+
+class CombatBehaviorContextCover {
+public:
+    bool StartAttackFromCover();
+
+    NiPointerPlain<CombatCoverLocation> spCoverLocation;
+    NiPointerPlain<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;
+    AITimer UpdateTimer;
+    AITimeStamp fEnteredCoverTimeStamp;
+    AITimeStamp fAttackedFromCoverTimeStamp;
+    uint8_t ucAttackFromCoverFailedCount;
+    bool bAttackLocationThreatened;
+    bool bAttackLocationInvalid;
+};
+
+// src: PC_PDB_2019 0x1411bbc10
+bool CombatBehaviorContextCover::StartAttackFromCover()
+{
+    ScopedActorPtr spattacker(CombatBehaviorController_pCurrentThread->GetCombatController()->GetAttacker());
+    Actor* pAttacker = spattacker.pActor;
+    Actor* pOwned = spattacker.spActor.m_pObject;
+    CombatTargetLocation* pTarget = CombatBehaviorController_pCurrentThread->GetCombatController()->pTargetLocation;
+
+    if (pAttacker->GetStance() == 0x1000 && pTarget) {
+        CombatCoverLocation* pLoc = spCoverLocation;
+        float fBase = pLoc->kEdge.fEdgeZ * 0.0f + pLoc->fZ;
+        uint8_t ucHeight = pLoc->kEdge.GetCoverHeight(pLoc->fOffset);
+        if (ucHeight + fBase > pTarget->fZ) {
+            pAttacker->SetStance(ACTOR_STANCE_3);
+            goto start;
+        }
+    }
+    if (pAttacker->GetStance() == 0x1800 && spCoverLocation->eType == 2 && pTarget &&
+        !(spCoverLocation->GetCoverWorldHeight() >= pTarget->fZ)) {
+        pAttacker->SetStance(ACTOR_STANCE_2);
+    }
+start:
+    bool bStarted = CombatCoverActorUtilities::StartAttackFromCover(pAttacker);
+    if (bStarted && spSuppressiveFireBehavior) {
+        spSuppressiveFireBehavior->StartedSuppression();
+    }
+    if (pOwned) {
+        pOwned->kRefObject.DecRefCount();
+    }
+    return bStarted;
+}
+}   // namespace ns_CombatBehaviorContextCover_StartAttackFromCover
+
+// @f4 0x1411bbdc0
+namespace ns_CombatBehaviorContextCover_StopAttackFromCover {
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle)
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : uiBits(arHandle.uiBits) {}
+
+    unsigned int uiBits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle kHandle;
+};
+
+// A reference-counted object that can be reached through a handle (the low 10 bits of the count are references).
+// src: PC_PDB_2019 (BSHandleRefObject)
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+// src: Gamebryo (NiPointer)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class HandleManager;
+class Actor;
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
+};
+
+// src: PC_PDB_2019 (Actor: its BSHandleRefObject at 0x20)
+class Actor
+{
+public:
+    void DecRefCount() { kHandleRefObject.DecRefCount(); }
+
+    char cFormData[0x20];
+    BSHandleRefObject kHandleRefObject;   // 0x20
+};
+
+extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
+
+// A combat actor given either directly or by its handle (the handle only when there is no pointer).
+struct CombatTargetPtrProxy
+{
+    CombatTargetPtrProxy(Actor* apActor, BSPointerHandle<Actor> ahActor) : pActor(apActor), hActor(apActor ? BSUntypedPointerHandle_21_5_hNull : ahActor) {}
+
+    Actor* pActor;
+    BSPointerHandle<Actor> hActor;
+};
+
+// The actor of a proxy, held for the scope.
+class CombatTargetPtr
+{
+public:
+    explicit CombatTargetPtr(const CombatTargetPtrProxy& arProxy)
+    {
+        if (arProxy.hActor.kHandle.uiBits)
+        {
+            BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(arProxy.hActor, spActor);
+            pActor = spActor;
+        }
+        else
+            pActor = arProxy.pActor;
+    }
+    Actor* operator->() const { return pActor; }
+    operator Actor*() const { return pActor; }
+
+    NiPointer<Actor> spActor;
+    Actor* pActor;
+};
+
+// src: PC_PDB_2019 (CombatController: the attacker handle at 0x68, the cached attacker at 0x178)
+class CombatController
+{
+public:
+    CombatTargetPtrProxy GetAttacker() const { return CombatTargetPtrProxy(pCachedAttacker, hAttacker); }
+
+    char cControllerData[0x68];
+    BSPointerHandle<Actor> hAttacker;       // 0x68
+    char cControllerData2[0x178 - 0x6c];
+    Actor* pCachedAttacker;                 // 0x178
+};
+
+// src: PC_PDB_2019 (the behavior tree's current context; its controller at 0x68)
+struct CombatBehaviorTreeContext
+{
+    char cData[0x68];
+    CombatController* pController;          // 0x68
+};
+
+// src: PC_PDB_2019 (CombatBehaviorThread: the tree context at 0x158)
+struct CombatBehaviorThread
+{
+    char cData[0x158];
+    CombatBehaviorTreeContext* pContext;    // 0x158
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the thread's current combat behavior thread
+
+// src: PC_PDB_2019 (CombatCoverActorUtilities::StopAttackFromCover)
+namespace CombatCoverActorUtilities
+{
+    void StopAttackFromCover(Actor* apActor) throw();
+}
+
+// src: PC_PDB_2019 (CombatBehaviorContextCover)
+class CombatBehaviorContextCover
+{
+public:
+    void StopAttackFromCover();
+};
+
+// Ends the attacker's attack from cover.
+// src: PC_PDB_2019 0x1411bbdc0
+void CombatBehaviorContextCover::StopAttackFromCover()
+{
+    CombatTargetPtr spattacker(CombatBehaviorController_pCurrentThread->pContext->pController->GetAttacker());
+    if (spattacker)
+        CombatCoverActorUtilities::StopAttackFromCover(spattacker);
+}
+}   // namespace ns_CombatBehaviorContextCover_StopAttackFromCover
+
+// @f4 0x1411bbe90
+namespace ns_CombatBehaviorContextCover_SetAttackFromCoverResult {
+extern "C" float AITimer_fTimer; // Current AI time.
+
+class AITimeStamp {
+public:
+    explicit AITimeStamp(float value) : time(value) {}
+
+private:
+    float time;
+};
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0)
+            DeleteThis();
+    }
+
+private:
+    long refCount;
+};
+
+template <class T> class NiPointer {
+public:
+    T* get() const { return object; }
+    T* operator->() const { return object; }
+
+    void Reset()
+    {
+        if (T* previous = object) {
+            object = 0;
+            previous->DecRefCount();
+        }
+    }
+
+private:
+    T* object;
+};
+
+class CombatCoverEdgeSegment {
+public:
+    bool AllowsAttackOverCover() const { return (static_cast<uint32_t>(flags) >> 2 & 1) != 0; }
+
+private:
+    uint32_t type;
+    uint16_t coverRange;
+    int16_t flags;
+    char remainingSegmentData[0x20 - 8];
+};
+
+class CombatCoverLocation : public NiRefObject {
+public:
+    bool AllowsAttackFromCover() const { return (flags >> 10 & 1) != 0; }
+    bool AllowsAttackOverCover() const { return segment.AllowsAttackOverCover(); }
+
+private:
+    char coverEdge[0x58];
+    CombatCoverEdgeSegment segment;
+    char locationData[0xac - 0x88];
+    uint32_t flags;
+};
+
+class CombatSuppressiveFireBehavior : public NiRefObject {
+public:
+    void ClearSuppressor();
+};
+
+class CombatBehaviorContextCover {
+public:
+    void SetAttackFromCoverResult(bool success);
+
+private:
+    NiPointer<CombatCoverLocation> coverLocation;
+    NiPointer<CombatSuppressiveFireBehavior> suppressiveFireBehavior;
+    AITimeStamp lastStanceChangeTime;
+    AITimeStamp lastPositionChangeTime;
+    AITimeStamp enteredCoverTime;
+    AITimeStamp lastAttackFromCoverTime;
+    uint8_t consecutiveAttackFailures;
+};
+
+// src: PC_PDB_2019 0x1411bbe90
+void CombatBehaviorContextCover::SetAttackFromCoverResult(bool success)
+{
+    consecutiveAttackFailures = success ? 0 : consecutiveAttackFailures + 1;
+    lastAttackFromCoverTime = AITimeStamp(AITimer_fTimer);
+
+    if (suppressiveFireBehavior.get() &&
+        (!coverLocation.get() || !coverLocation->AllowsAttackFromCover() || coverLocation->AllowsAttackOverCover())) {
+        suppressiveFireBehavior->ClearSuppressor();
+        suppressiveFireBehavior.Reset();
+    }
+}
+}   // namespace ns_CombatBehaviorContextCover_SetAttackFromCoverResult
+
+// @f4 0x1411bc670
+namespace ns_CombatBehaviorContextCover_StopSuppressiveFireBehavior {
+extern "C" void CombatSuppressiveFireBehavior_ClearSuppressor(void* self);
+
+struct RefCounted {
+    void* vtable;
+    volatile long refCount;
+};
+
+struct Holder {
+    uint64_t unk00;
+    RefCounted* ptr;
+};
+
+extern "C" void CombatBehaviorContextCover_StopSuppressiveFireBehavior(Holder* self)
+{
+    RefCounted* p = self->ptr;
+    if (p != nullptr) {
+        CombatSuppressiveFireBehavior_ClearSuppressor(p);
+        RefCounted* q = self->ptr;
+        if (q != nullptr) {
+            self->ptr = nullptr;
+            if (_InterlockedDecrement(&q->refCount) == 0) {
+                void** vtbl = *reinterpret_cast<void***>(q);
+                typedef void (*DtorFn)(RefCounted*);
+                DtorFn fn = reinterpret_cast<DtorFn>(vtbl[1]);
+                fn(q);
+            }
+        }
+    }
+}
+}   // namespace ns_CombatBehaviorContextCover_StopSuppressiveFireBehavior
+
+// @f4 0x1411bc6c0
+namespace ns_CombatBehaviorContextCover_SaveGame {
+extern "C" void CombatStaticBlackboard_SaveGame_CombatBehaviorUseCover(void* self);
+extern "C" void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(void* self, void* value);
+extern "C" void CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(void* self, void* value);
+extern "C" void AITimeStamp_SaveGame(void* self, void* arg);
+extern "C" void AITimer_SaveGame(void* self, void* arg);
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
+
+struct Src {
+    void* field_00;
+    void* field_08;
+    uint32_t field_10;
+    uint32_t field_14;
+    uint32_t field_18;
+    uint32_t field_1c;
+    uint8_t field_20;
+    uint8_t field_21;
+    uint8_t field_22;
+};
+
+struct Dst {
+    uint8_t unk00[8];
+    uint8_t* data;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+extern "C" void CombatBehaviorContextCover_SaveGame(Src* src, Dst* dst)
+{
+    CombatStaticBlackboard_SaveGame_CombatBehaviorUseCover(src);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(dst, src->field_00);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(dst, src->field_08);
+    AITimeStamp_SaveGame(&src->field_18, dst);
+    AITimeStamp_SaveGame(&src->field_1c, dst);
+    AITimer_SaveGame(&src->field_10, dst);
+
+    uint32_t idx = dst->size + 1;
+    uint8_t b0 = src->field_20;
+    if (idx > dst->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    }
+    dst->data[dst->size] = b0;
+    dst->size = idx;
+
+    uint8_t b1 = src->field_21;
+    idx += 1;
+    if (idx > dst->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    }
+    dst->data[dst->size] = b1;
+    dst->size = idx;
+
+    uint8_t b2 = src->field_22;
+    idx += 1;
+    if (idx > dst->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(dst, idx);
+    }
+    dst->data[dst->size] = b2;
+    dst->size = idx;
+}
+}   // namespace ns_CombatBehaviorContextCover_SaveGame
+
+// @f4 0x1411bc7b0
+namespace ns_CombatBehaviorContextCover_LoadGame {
+// A save game being read.  src: PC_PDB_2019 BGSLoadGameBuffer
+class BGSLoadGameBuffer {
+public:
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
+};
+
+// A save game being read, form by form.  src: PC_PDB_2019 BGSLoadFormBuffer
+class BGSLoadFormBuffer : public BGSLoadGameBuffer {
+};
+
+class BGSSaveGameBuffer;
+
+// A reference-counted object.  src: RTTI (NiRefObject)
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void DecRefCount()
+    {
+        uint32_t newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount));
+        if (newRefCount == 0) {
+            DeleteThis();
+        }
+    }
+
+    uint32_t uiRefCount;
+};
+
+// A counted reference.  src: PC_PDB_2019 NiPointer
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : m_pObject(0) {}
+
+    NiPointer& operator=(T* object)
+    {
+        T* old = m_pObject;
+        if (old != object) {
+            if (object) {
+                object->IncRefCount();
+            }
+            m_pObject = object;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (CombatObject)
+class CombatObject : public NiRefObject {
+};
+
+// src: PC_PDB_2019 (CombatPath)
+class CombatPath : public CombatObject {
+};
+
+// src: PC_PDB_2019 (CombatObjectSaveLoadManager)
+class CombatObjectSaveLoadManager;
+
+// Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
+template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
+class CombatObjectT {
+public:
+    static Object* Load(LoadBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 (CombatSharedObject)
+class CombatSharedObject : public NiRefObject {
+};
+
+// src: PC_PDB_2019 (CombatObjectSharedSaveLoadManager)
+class CombatObjectSharedSaveLoadManager;
+
+// src: PC_PDB_2019 (CombatCoverLocation)
+class CombatCoverLocation : public CombatObject {
+};
+
+// src: PC_PDB_2019 (CombatSuppressiveFireBehavior)
+class CombatSuppressiveFireBehavior : public CombatSharedObject {
+};
+
+// A point in game time.  src: PC_PDB_2019 AITimeStamp
+class AITimeStamp {
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    float fTimeStamp;
+};
+
+// A countdown in game time.  src: PC_PDB_2019 AITimer
+class AITimer {
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    float fStartTime;
+    float fTargetTime;
+};
+
+// src: PC_PDB_2019 (CombatBehaviorAccessors)
+class CombatBehaviorAccessors {
+};
+
+// src: PC_PDB_2019 (CombatBehaviorContextBase)
+class CombatBehaviorContextBase : public CombatBehaviorAccessors {
+};
+
+// A context whose blackboard members follow it on the stack.  src: PC_PDB_2019 CombatBehaviorStaticBlackboardBase
+template <class Context, class Base>
+class CombatBehaviorStaticBlackboardBase : public Base {
+};
+
+// The blackboard members of a context.  src: PC_PDB_2019 CombatStaticBlackboard
+template <class Base>
+class CombatStaticBlackboard : public Base {
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+};
+
+// src: PC_PDB_2019 (CombatBehaviorStaticBlackboard)
+template <class Context, class Base>
+class CombatBehaviorStaticBlackboard : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<Context, Base> > {
+};
+
+// src: PC_PDB_2019 (CombatBehaviorContext)
+template <class Context>
+class CombatBehaviorContext : public CombatBehaviorStaticBlackboard<Context, CombatBehaviorContextBase> {
+};
+
+// The context of the cover behaviors.  src: PC_PDB_2019 CombatBehaviorContextCover
+class CombatBehaviorContextCover : public CombatBehaviorContext<CombatBehaviorContextCover> {
+public:
+    void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
+
+    NiPointer<CombatCoverLocation> spCoverLocation;
+    NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;
+    AITimer UpdateTimer;
+    AITimeStamp fEnteredCoverTimeStamp;
+    AITimeStamp fAttackedFromCoverTimeStamp;
+    uint8_t ucAttackFromCoverFailedCount;
+    bool bAttackLocationThreatened;
+    bool bAttackLocationInvalid;
+};
+
+// Reads the blackboard, the cover location, the suppressive fire behavior, the timers and the flags from a save game.
+// src: PC_PDB_2019 0x1411bc7b0
+void CombatBehaviorContextCover::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
+{
+    CombatBehaviorContext<CombatBehaviorContextCover>::LoadGame(apLoadGameBuffer);
+    spCoverLocation = static_cast<CombatCoverLocation*>(CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load(apLoadGameBuffer));
+    spSuppressiveFireBehavior = static_cast<CombatSuppressiveFireBehavior*>(CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer>::Load(apLoadGameBuffer));
+    fEnteredCoverTimeStamp.LoadGame(apLoadGameBuffer);
+    fAttackedFromCoverTimeStamp.LoadGame(apLoadGameBuffer);
+    UpdateTimer.LoadGame(apLoadGameBuffer);
+    apLoadGameBuffer->LoadDataEndian(&ucAttackFromCoverFailedCount, sizeof(ucAttackFromCoverFailedCount), sizeof(ucAttackFromCoverFailedCount));
+    apLoadGameBuffer->LoadDataEndian(&bAttackLocationThreatened, sizeof(bAttackLocationThreatened), sizeof(bAttackLocationThreatened));
+    apLoadGameBuffer->LoadDataEndian(&bAttackLocationInvalid, sizeof(bAttackLocationInvalid), sizeof(bAttackLocationInvalid));
+}
+}   // namespace ns_CombatBehaviorContextCover_LoadGame
+
+// @f4 0x1411bd3b0
+namespace ns_CombatBehaviorFindCover_Exit {
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer& operator=(T* apObject)
+    {
+        T* old = m_pObject;
+        if (old != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (old)
+                old->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class CombatPath : public NiRefObject
+{
+public:
+    void Fail();
+};
+
+class CombatCoverSearch : public NiRefObject {};
+class CombatCoverSearchResult : public NiRefObject {};
+class CombatCoverLocation : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) == 0)
+            DeleteThis();
+    }
+};
+class CombatSuppressiveFireBehavior : public NiRefObject {};
+
+extern const float real_ff7fffff;
+extern float AITimer_fTimer;
+
+class AITimer
+{
+public:
+    float fStartTime;
+    float fDuration;
+};
+
+class AITimeStamp
+{
+public:
+    AITimeStamp() : fTime(real_ff7fffff) {}
+    AITimeStamp(float afTime) : fTime(afTime) {}
+    static AITimeStamp Now() { return AITimeStamp(AITimer_fTimer); }
+
+    float fTime;
+};
+
+class CombatBehaviorContextCover
+{
+public:
+    NiPointer<CombatCoverLocation> spCoverLocation;
+    NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;
+    AITimer UpdateTimer;
+    AITimeStamp fEnteredCoverTimeStamp;
+    AITimeStamp fAttackedFromCoverTimeStamp;
+    uint8_t ucAttackFromCoverFailedCount;
+    bool bAttackLocationThreatened;
+    bool bAttackLocationInvalid;
+};
+
+template <class A, class B>
+struct BSTTuple
+{
+    A first;
+    B second;
+};
+
+class CombatBehaviorTreeNode;
+
+class CombatBehaviorStack
+{
+public:
+    unsigned char* pBuffer;
+    uint32_t uiBufferSize;
+    uint32_t uiSize;
+};
+
+struct StackFrameArray
+{
+    typedef BSTTuple<const CombatBehaviorTreeNode*, unsigned int> Frame;
+
+    Frame* GetData() const { return (uiCapacity & 0x80000000) ? (Frame*)&pHeap : pHeap; }
+
+    uint32_t uiCapacity;
+    uint32_t pad04;
+    Frame* pHeap;
+};
+
+class CombatBehaviorThread
+{
+public:
+    class ObjectPtr
+    {
+    public:
+        template <class T>
+        T* Get() const
+        {
+            CombatBehaviorThread* pT = pThread;
+            uint64_t ullFrame = uiFrame;
+            return (T*)(pT->Stack.pBuffer + pT->StackFrameArray.GetData()[static_cast<uint32_t>(ullFrame)].second);
+        }
+
+        CombatBehaviorThread* pThread;
+        uint64_t uiFrame;
+    };
+
+    CombatBehaviorStack Stack;
+    StackFrameArray StackFrameArray;
+    char pad020[0x128 - 0x20];
+    ObjectPtr ContextPtr;
+    char pad138[0x148 - 0x138];
+    int eState;
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+template <class Context>
+class CombatBehaviorContextAction
+{
+};
+
+class CombatBehaviorFindCover : public CombatBehaviorContextAction<CombatBehaviorContextCover>
+{
+public:
+    void Exit();
+
+    NiPointer<CombatPath> spPath;
+    NiPointer<CombatCoverSearch> spCoverSearch;
+    NiPointer<CombatCoverSearchResult> spCoverSearchResult;
+    NiPointer<CombatCoverLocation> spCoverLocation;
+    NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;
+    AITimer CheckCoverLocationTimer;
+    float fSearchRadius;
+};
+
+// src: PC_PDB_2019 0x1411bd3b0
+void CombatBehaviorFindCover::Exit()
+{
+    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    if (thread->eState == 0)
+    {
+        CombatCoverLocation* pCover = spCoverLocation;
+        CombatBehaviorContextCover* context = thread->ContextPtr.Get<CombatBehaviorContextCover>();
+        context->spCoverLocation = pCover;
+        context->fAttackedFromCoverTimeStamp = AITimeStamp();
+        context->fEnteredCoverTimeStamp = AITimeStamp::Now();
+        context->ucAttackFromCoverFailedCount = 0;
+    }
+    else if (spPath)
+    {
+        spPath->Fail();
+    }
+}
+}   // namespace ns_CombatBehaviorFindCover_Exit
+
+// @f4 0x1411bd490
+namespace ns_CombatBehaviorFindCover_SaveGame {
+uint64_t CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(uint64_t, uint64_t);
+uint64_t CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(uint64_t, uint64_t);
+uint64_t AITimer_SaveGame(uint64_t, uint64_t);
+uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
+
+uint64_t CombatBehaviorFindCover_SaveGame(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(arg2, value131);
+    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(arg2, value321);
+    const uint64_t value441 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(arg2, value441);
+    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arg1 + 0x18);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(arg2, value561);
+    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(arg2, value681);
+    AITimer_SaveGame(arg1 + 0x28, arg2);
+    const float value921 = *reinterpret_cast<const float*>(arg1 + 0x30);
+    const uint32_t value971 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+    const uint32_t value1031 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    if (!((value971 + 4) <= value1031)) {
+        BGSSaveGameBuffer_ExpandBuffer(arg2, (value971 + 4));
+    }
+    const uint32_t value1181 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+    const uint64_t value1211 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    *reinterpret_cast<float*>(static_cast<uint64_t>(value1181) + value1211) = value921;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x14) = (value971 + 4);
+    return value1211;
+}
+}   // namespace ns_CombatBehaviorFindCover_SaveGame
+
+// @f4 0x1411bd530
+namespace ns_CombatBehaviorFindCover_LoadGame {
+// src: PC_PDB_2019 0x1411bd530 (declaration types; members are read and written at byte offsets)
+
+uint8_t* CombatObjectT_Load_CombatObject(uint8_t*);
+uint8_t* CombatObjectT_Load_CombatObject_2(uint8_t*);
+void BGSLoadGameBuffer_LoadDataEndian(uint8_t*, uint8_t*, uint32_t, uint32_t);
+void AITimer_LoadGame(uint8_t*, uint8_t*);
+
+void CombatBehaviorFindCover_LoadGame(uint8_t* self, uint8_t* a1)
+{
+    uint8_t* v0;
+    uint8_t* v1;
+    uint8_t* v2;
+    uint8_t* v3;
+    uint8_t* v4;
+    uint8_t* r0;
+    uint64_t t1;
+    int32_t r2;
+    uint8_t* r3;
+    uint64_t t4;
+    int32_t r5;
+    uint8_t* r6;
+    uint64_t t7;
+    int32_t r8;
+    uint8_t* r9;
+    uint64_t t10;
+    int32_t r11;
+    uint8_t* r12;
+    uint64_t t13;
+    int32_t r14;
+    r0 = CombatObjectT_Load_CombatObject(a1);
+    t1 = *(uint64_t*)(self);
+    if ((t1 != (uint64_t)r0)) {
+        if (((uint64_t)r0 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(r0 + 0x8));
+            v0 = r0;
+        } else {
+            v0 = 0;
+        }
+        *(uint64_t*)(self) = (uint64_t)v0;
+        if ((t1 != (uint64_t)0)) {
+            r2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+            if ((r2 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+            }
+        }
+    }
+    r3 = CombatObjectT_Load_CombatObject(a1);
+    t4 = *(uint64_t*)(self + 0x8);
+    if ((t4 != (uint64_t)r3)) {
+        if (((uint64_t)r3 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(r3 + 0x8));
+            v1 = r3;
+        } else {
+            v1 = 0;
+        }
+        *(uint64_t*)(self + 0x8) = (uint64_t)v1;
+        if ((t4 != (uint64_t)0)) {
+            r5 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+            if ((r5 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))();
+            }
+        }
+    }
+    r6 = CombatObjectT_Load_CombatObject(a1);
+    t7 = *(uint64_t*)(self + 0x10);
+    if ((t7 != (uint64_t)r6)) {
+        if (((uint64_t)r6 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(r6 + 0x8));
+            v2 = r6;
+        } else {
+            v2 = 0;
+        }
+        *(uint64_t*)(self + 0x10) = (uint64_t)v2;
+        if ((t7 != (uint64_t)0)) {
+            r8 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t7 + 0x8));
+            if ((r8 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t7) + 0x8))();
+            }
+        }
+    }
+    r9 = CombatObjectT_Load_CombatObject(a1);
+    t10 = *(uint64_t*)(self + 0x18);
+    if ((t10 != (uint64_t)r9)) {
+        if (((uint64_t)r9 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(r9 + 0x8));
+            v3 = r9;
+        } else {
+            v3 = 0;
+        }
+        *(uint64_t*)(self + 0x18) = (uint64_t)v3;
+        if ((t10 != (uint64_t)0)) {
+            r11 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t10 + 0x8));
+            if ((r11 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t10) + 0x8))();
+            }
+        }
+    }
+    r12 = CombatObjectT_Load_CombatObject_2(a1);
+    t13 = *(uint64_t*)(self + 0x20);
+    if ((t13 != (uint64_t)r12)) {
+        if (((uint64_t)r12 != (uint64_t)0)) {
+            _InterlockedIncrement((long*)(r12 + 0x8));
+            v4 = r12;
+        } else {
+            v4 = 0;
+        }
+        *(uint64_t*)(self + 0x20) = (uint64_t)v4;
+        if ((t13 != (uint64_t)0)) {
+            r14 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t13 + 0x8));
+            if ((r14 == 0)) {
+                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t13) + 0x8))();
+            }
+        }
+    }
+    AITimer_LoadGame((self + 0x28), a1);
+    BGSLoadGameBuffer_LoadDataEndian(a1, (self + 0x30), 4, 4);
+}
+}   // namespace ns_CombatBehaviorFindCover_LoadGame
+
+// @f4 0x1411be890
+namespace ns_CombatBehaviorCoverFlank_Update {
+class AITimer
+{
+public:
+    AITimer() {}
+    explicit AITimer(float afDuration)
+    {
+        Start(afDuration);
+    }
+
+    void Start(float afDuration)
+    {
+        fStartTime = AITimer_fTimer;
+        fDuration = afDuration;
+    }
+
+    static float AITimer_fTimer;
+
+    float fStartTime;
+    float fDuration;
+};
+
+template <class T>
+class CombatBlackboardKey
+{
+public:
+    uint32_t index;
+};
+
+class CombatBlackboard
+{
+public:
+    template <class T>
+    void Set(const CombatBlackboardKey<T>& arKey, const T& arValue);
+};
+
+struct CombatCoverSearch
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t searchState;
+    uint32_t resultState;
+};
+
+struct CombatGroupData
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    CombatBlackboard* pBlackboard;
+};
+
+struct CombatController
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    CombatGroupData* pGroupData;
+};
+
+struct CombatBehaviorThreadData
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    CombatController* pController;
+};
+
+struct CombatBehaviorThread
+{
+    uint64_t unk000;
+    uint64_t unk008;
+    uint64_t unk010;
+    uint64_t unk018;
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0A0;
+    uint64_t unk0A8;
+    uint64_t unk0B0;
+    uint64_t unk0B8;
+    uint64_t unk0C0;
+    uint64_t unk0C8;
+    uint64_t unk0D0;
+    uint64_t unk0D8;
+    uint64_t unk0E0;
+    uint64_t unk0E8;
+    uint64_t unk0F0;
+    uint64_t unk0F8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    CombatBehaviorThreadData* pData;
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+extern float fCombatCoverFlankRestrictionTime_uValue_str;
+extern CombatBlackboardKey<AITimer> CoverFlankRestrictionTimerKey;
+
+namespace CombatBehaviorTreeUtils
+{
+    inline CombatController* GetCombatController()
+    {
+        return CombatBehaviorController_pCurrentThread->pData->pController;
+    }
+
+    inline CombatBlackboard* GetCombatBlackboard()
+    {
+        return GetCombatController()->pGroupData->pBlackboard;
+    }
+}
+
+class CombatBehaviorFindCover
+{
+public:
+    void Update();
+
+    CombatCoverSearch* pCoverSearch;
+};
+
+class CombatBehaviorCoverFlank : public CombatBehaviorFindCover
+{
+public:
+    void Update();
+};
+
+// src: PC_PDB_2019 0x1411be890
+void CombatBehaviorCoverFlank::Update()
+{
+    CombatBehaviorFindCover::Update();
+    if (pCoverSearch->searchState == 2 && pCoverSearch->resultState != 2)
+    {
+        CombatBlackboard* blackboard = CombatBehaviorTreeUtils::GetCombatBlackboard();
+        blackboard->Set(CoverFlankRestrictionTimerKey, AITimer(fCombatCoverFlankRestrictionTime_uValue_str));
+    }
+}
+}   // namespace ns_CombatBehaviorCoverFlank_Update
+
+// @f4 0x1411bf190
+namespace ns_CombatBehaviorCoverRush_SaveGame {
+struct Object;
+
+struct Member10_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+	Member10_Object k10;
+};
+
+void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(unsigned __int64, unsigned __int64);
+void CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(unsigned __int64, unsigned __int64);
+void AITimer_SaveGame(void*, unsigned __int64);
+
+void CombatBehaviorCoverRush_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+{
+	CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(auiArg1, apThis->u0);
+	CombatObjectT_Save_BGSSaveGameBuffer_CombatSharedObject(auiArg1, apThis->u8);
+	AITimer_SaveGame(&apThis->k10, auiArg1);
+}
+}   // namespace ns_CombatBehaviorCoverRush_SaveGame
+
+// @f4 0x1411bf1e0
+namespace ns_CombatBehaviorCoverRush_LoadGame {
+// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
+inline long AtomicDecrement(volatile long* value)
+{
+    long count = _InterlockedDecrement(value);
+    return count;
+}
+
+
+class RefObj {
+public:
+    virtual void FUN_slot0();
+    virtual void FUN_Destroy();
+    volatile long ref;
+};
+
+extern RefObj* CombatObjectT_Load_CombatObject(void* src) throw();
+extern RefObj* CombatObjectT_Load_CombatObject_2(void* src) throw();
+extern void AITimer_LoadGame(void* dst, void* src) throw();
+
+struct Holder {
+    RefObj* a;
+    RefObj* b;
+    char f10[1];
+};
+
+void CombatBehaviorCoverRush_LoadGame(Holder* self, void* src)
+{
+    RefObj* n = CombatObjectT_Load_CombatObject(src);
+    RefObj* old = self->a;
+    if (old != n) {
+        if (n) _InterlockedIncrement(&n->ref);
+        self->a = n;
+        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+    }
+    n = CombatObjectT_Load_CombatObject_2(src);
+    old = self->b;
+    if (old != n) {
+        if (n) _InterlockedIncrement(&n->ref);
+        self->b = n;
+        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+    }
+    AITimer_LoadGame(self->f10, src);
+}
+}   // namespace ns_CombatBehaviorCoverRush_LoadGame
+
+// @f4 0x1411bf280
+namespace ns_CombatBehaviorCoverRush_StartPath {
+typedef unsigned int uint32_t;
+typedef unsigned long long uint64_t;
+
+extern "C" const float real_ff7fffff;
+
+struct CombatController;
+extern "C" void CombatController_ClearStance(CombatController* pController);
+
+class CombatCoverLocation : public NiRefObject {
+public:
+    void UnreserveCoverLocation();
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+
+    NiPointer& operator=(T* pOther) {
+        if (m_pObject != pOther) {
+            if (pOther) {
+                pOther->IncRefCount();
+            }
+            T* pOld = m_pObject;
+            m_pObject = pOther;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    operator T*() const {
+        return m_pObject;
+    }
+
+    T* operator->() const {
+        return m_pObject;
+    }
+};
+
+struct AITimeStamp {
+    float fTimeStamp;
+
+    AITimeStamp(float fTime) : fTimeStamp(fTime) {}
+};
+
+struct CombatBehaviorContextUseCover {
+    NiPointer<CombatCoverLocation> spCoverLocation;
+    uint64_t pad08;
+    uint64_t pad10;
+    AITimeStamp kCoverTimeStamp;
+
+    void ClearCover() {
+        if (spCoverLocation) {
+            spCoverLocation->UnreserveCoverLocation();
+            spCoverLocation = 0;
+        }
+        kCoverTimeStamp = AITimeStamp(real_ff7fffff);
+    }
+};
+
+struct CombatBehaviorStackEntry {
+    uint64_t unk00;
+    uint32_t uiOffset;
+    uint32_t pad0C;
+};
+
+struct CombatBehaviorStack {
+    char* pData;
+    uint64_t pad08;
+    uint32_t uiAllocSize;
+    uint32_t pad14;
+    union {
+        CombatBehaviorStackEntry* pEntries;
+        CombatBehaviorStackEntry aLocal[1];
+    };
+
+    CombatBehaviorStackEntry* GetEntries() {
+        return (uiAllocSize & 0x80000000) ? aLocal : pEntries;
+    }
+};
+
+struct CombatBehaviorControllerHolder {
+        unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    CombatController* pController;
+};
+
+struct CombatBehaviorThread {
+        unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    CombatBehaviorStack* pStack;
+    uint32_t uiContextIndex;
+        unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    CombatBehaviorControllerHolder* pHolder;
+
+    template <class T>
+    T* GetContext() {
+        unsigned int index = uiContextIndex; return reinterpret_cast<T*>(pStack->pData + pStack->GetEntries()[index].uiOffset);
+    }
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+class CombatPath {
+public:
+    virtual void vfn0();
+    virtual void vfn1();
+    virtual void vfn2();
+    virtual void vfn3();
+    virtual void vfn4();
+    virtual void vfn5();
+    virtual void vfn6();
+    virtual void Start();
+};
+
+struct CombatBehaviorCoverRush {
+    CombatPath* pPath;
+    void StartPath();
+};
+
+// src: PC_PDB_2019 0x1411bf280
+void CombatBehaviorCoverRush::StartPath() {
+    CombatBehaviorController_pCurrentThread->GetContext<CombatBehaviorContextUseCover>()->ClearCover();
+
+    CombatController_ClearStance(CombatBehaviorController_pCurrentThread->pHolder->pController);
+
+    pPath->Start();
+}
+}   // namespace ns_CombatBehaviorCoverRush_StartPath
+
+// @f4 0x1411bf9b0
+namespace ns_CombatBehaviorCoverPairedRush_SaveGame {
+void AITimer_SaveGame(void*, void*);
+void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(void*, void*);
+
+void CombatBehaviorCoverPairedRush_SaveGame(void* apArg1, void* apArg2)
+{
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(apArg2, *reinterpret_cast<void**>(apArg1));
+    AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 8, apArg2);
+}
+}   // namespace ns_CombatBehaviorCoverPairedRush_SaveGame
+
+// @f4 0x1411bf9f0
+namespace ns_CombatBehaviorCoverPairedRush_LoadGame {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+struct Member08
+{
+	void* m_data;  // 00
+};
+
+NiRefObject* CombatObjectT_Load_CombatObject(void* a_source);
+void AITimer_LoadGame(Member08* a_member, void* a_source);
+
+// A reference-counted pointer at +0 and a member at +8, both set from one source by CombatBehaviorCoverPairedRush_LoadGame.
+struct PointerAndMember
+{
+	NiPointer<NiRefObject> m_pointer;  // 00
+	Member08               m_member;   // 08
+
+	void CombatBehaviorCoverPairedRush_LoadGame(void* a_source);
+};
+
+void PointerAndMember::CombatBehaviorCoverPairedRush_LoadGame(void* a_source)
+{
+	NiRefObject* object = CombatObjectT_Load_CombatObject(a_source);
+	NiRefObject* old = m_pointer.m_object;
+	if (old != object) {
+		if (object) {
+			_InterlockedIncrement(&object->m_refCount);
+		}
+		m_pointer.m_object = object;
+		if (old) {
+			old->DecRefCount();
+		}
+	}
+	AITimer_LoadGame(&m_member, a_source);
+}
+}   // namespace ns_CombatBehaviorCoverPairedRush_LoadGame
+
+// @f4 0x1411bfa50
+namespace ns_CombatBehaviorCoverPairedRush_StartPath {
+// solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
+
+typedef unsigned int uint32_t;
+typedef unsigned long long uint64_t;
+
+extern "C" const float real_ff7fffff;
+
+struct CombatController;
+extern "C" void CombatController_ClearStance(CombatController* pController);
+
+class CombatCoverLocation : public NiRefObject {
+public:
+    void UnreserveCoverLocation();
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+
+    NiPointer& operator=(T* pOther) {
+        if (m_pObject != pOther) {
+            if (pOther) {
+                pOther->IncRefCount();
+            }
+            T* pOld = m_pObject;
+            m_pObject = pOther;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    operator T*() const {
+        return m_pObject;
+    }
+
+    T* operator->() const {
+        return m_pObject;
+    }
+};
+
+struct AITimeStamp {
+    float fTimeStamp;
+
+    AITimeStamp(float fTime) : fTimeStamp(fTime) {}
+};
+
+struct CombatBehaviorContextUseCover {
+    NiPointer<CombatCoverLocation> spCoverLocation;
+    uint64_t pad08;
+    uint64_t pad10;
+    AITimeStamp kCoverTimeStamp;
+
+    void ClearCover() {
+        if (spCoverLocation) {
+            spCoverLocation->UnreserveCoverLocation();
+            spCoverLocation = 0;
+        }
+        kCoverTimeStamp = AITimeStamp(real_ff7fffff);
+    }
+};
+
+struct CombatBehaviorStackEntry {
+    uint64_t unk00;
+    uint32_t uiOffset;
+    uint32_t pad0C;
+};
+
+struct CombatBehaviorStack {
+    char* pData;
+    uint64_t pad08;
+    uint32_t uiAllocSize;
+    uint32_t pad14;
+    union {
+        CombatBehaviorStackEntry* pEntries;
+        CombatBehaviorStackEntry aLocal[1];
+    };
+
+    CombatBehaviorStackEntry* GetEntries() {
+        return (uiAllocSize & 0x80000000) ? aLocal : pEntries;
+    }
+};
+
+struct CombatBehaviorControllerHolder {
+        unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    CombatController* pController;
+};
+
+struct CombatBehaviorThread {
+        unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    unsigned __int64 : 64;
+    CombatBehaviorStack* pStack;
+    uint32_t uiContextIndex;
+        unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    unsigned int : 32;
+    CombatBehaviorControllerHolder* pHolder;
+
+    template <class T>
+    T* GetContext() {
+        unsigned int index = uiContextIndex; return reinterpret_cast<T*>(pStack->pData + pStack->GetEntries()[index].uiOffset);
+    }
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+class CombatPath {
+public:
+    virtual void vfn0();
+    virtual void vfn1();
+    virtual void vfn2();
+    virtual void vfn3();
+    virtual void vfn4();
+    virtual void vfn5();
+    virtual void vfn6();
+    virtual void Start();
+};
+
+struct CombatBehaviorCoverRush {
+    CombatPath* pPath;
+    void CombatBehaviorCoverPairedRush_StartPath();
+};
+
+// src: PC_PDB_2019 0x1411bfa50
+void CombatBehaviorCoverRush::CombatBehaviorCoverPairedRush_StartPath() {
+    CombatBehaviorController_pCurrentThread->GetContext<CombatBehaviorContextUseCover>()->ClearCover();
+
+    CombatController_ClearStance(CombatBehaviorController_pCurrentThread->pHolder->pController);
+
+    pPath->Start();
+}
+
+}   // namespace ns_CombatBehaviorCoverPairedRush_StartPath
+
+// @f4 0x1411c08d0
+namespace ns_CombatBehaviorChangeCoverPosition_Exit {
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount() {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    long m_uiRefCount;
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer& operator=(const NiPointer& ptr) { return operator=(ptr.m_pObject); }
+
+    NiPointer& operator=(T* pNew) {
+        T* pOld = m_pObject;
+        if (pOld != pNew) {
+            if (pNew) {
+                pNew->IncRefCount();
+            }
+            m_pObject = pNew;
+            if (pOld) {
+                pOld->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+template <class T1, class T2>
+struct BSTTuple {
+    T1 first;
+    T2 second;
+};
+
+// Array storage that lives in the owner while it fits (bit 31 of the capacity word set), else on the heap.
+template <unsigned int SIZE>
+class BSTSmallArrayHeapAllocator {
+public:
+    void* GetBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(cLocal) : pHeap; }
+
+    uint32_t uiCapacity;    // +0x00
+    union {
+        void* pHeap;
+        char cLocal[SIZE];
+    };                      // +0x08
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->GetBuffer())[auiIndex]; }
+};
+
+class CombatBehaviorTreeNode;
+
+// The behavior stack: object storage plus the (node, storage offset) entry of each running node.
+class CombatBehaviorStack {
+public:
+    char* pBuffer;              // +0x00
+    uint32_t uiUnknown08;
+    uint32_t uiTop;             // +0x0c, end of the used storage
+    BSTArray<BSTTuple<const CombatBehaviorTreeNode*, unsigned int>, BSTSmallArrayHeapAllocator<0x100> > Entries;    // +0x10
+};
+
+// A node's object on a behavior stack, by entry index.
+template <class T>
+class CombatBehaviorStackEntryPtr {
+public:
+    T* Get() const { return reinterpret_cast<T*>(pStack->pBuffer + pStack->Entries[uiIndex].second); }
+
+    CombatBehaviorStack* pStack;    // +0x00
+    uint32_t uiIndex;               // +0x08
+};
+
+class CombatController {
+public:
+    // CombatController::ClearStance
+    void ClearStance();
+};
+
+class CombatBehaviorController {
+public:
+    void* pUnknown00;
+    void* pUnknown08;
+    void* pUnknown10;
+    void* pUnknown18;
+    void* pUnknown20;
+    void* pUnknown28;
+    void* pUnknown30;
+    void* pUnknown38;
+    void* pUnknown40;
+    void* pUnknown48;
+    void* pUnknown50;
+    void* pUnknown58;
+    void* pUnknown60;
+    CombatController* pCombatController;    // +0x68
+};
+
+class CombatBehaviorContextBase;
+
+class CombatBehaviorThread : public CombatBehaviorStack {
+public:
+    void* pUnknown120;
+    CombatBehaviorStackEntryPtr<CombatBehaviorContextBase> CurrentContext;    // +0x128
+    void* pUnknown138;
+    void* pUnknown140;
+    uint32_t uiResult;          // +0x148, 0 = not failed, 1 = failed (SetFailed)
+    uint32_t uiUnknown14C;
+    void* pUnknown150;
+    CombatBehaviorController* pController;    // +0x158
+    CombatBehaviorThread* pParent;            // +0x160
+};
+
+// The behavior thread running on this thread (TLS).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+class CombatPath : public NiRefObject {
+public:
+    void Fail();
+};
+
+class CombatCoverLocation : public NiRefObject {
+};
+
+class CombatSuppressiveFireBehavior;
+
+// The AI clock the timers measure against (bss, runtime-updated).
+extern float AITimer_fTimer;
+
+class AITimer {
+public:
+    float fStartTime;
+    float fDuration;
+};
+
+class AITimeStamp {
+public:
+    AITimeStamp(float afTime) : fTime(afTime) {}
+
+    static AITimeStamp Now() { return AITimeStamp(AITimer_fTimer); }
+
+    float fTime;
+};
+
+class CombatBehaviorContextCover {
+public:
+    NiPointer<CombatCoverLocation> spCoverLocation;                       // +0x00
+    NiPointer<CombatSuppressiveFireBehavior> spSuppressiveFireBehavior;   // +0x08
+    AITimer UpdateTimer;                                                  // +0x10
+    AITimeStamp fEnteredCoverTimeStamp;                                   // +0x18
+    AITimeStamp fAttackedFromCoverTimeStamp;                              // +0x1c
+    unsigned char ucAttackFromCoverFailedCount;                           // +0x20
+    bool bAttackLocationThreatened;                                       // +0x21
+    bool bAttackLocationInvalid;                                          // +0x22
+};
+
+template <class T>
+class CombatBehaviorContextAction {
+public:
+    static T* GetContext() { return reinterpret_cast<T*>(CombatBehaviorController_pCurrentThread->CurrentContext.Get()); }
+};
+
+class CombatBehaviorChangeCoverPosition : public CombatBehaviorContextAction<CombatBehaviorContextCover> {
+public:
+    void Exit();
+
+    NiPointer<CombatPath> spPath;                      // +0x00
+    NiPointer<CombatCoverLocation> spCoverLocation;    // +0x08
+    unsigned int uiConnectedCoverDirection;            // +0x10
+    AITimer CheckCoverLocationTimer;                   // +0x14
+};
+
+// src: PC_PDB_2019 0x1411c08d0
+void CombatBehaviorChangeCoverPosition::Exit()
+{
+    if (CombatBehaviorController_pCurrentThread->uiResult == 0) {
+        CombatCoverLocation* pCoverLocation = spCoverLocation;
+        CombatBehaviorContextCover* pContext = GetContext();
+        pContext->spCoverLocation = pCoverLocation;
+        pContext->fAttackedFromCoverTimeStamp = AITimeStamp(-FLT_MAX);
+        pContext->fEnteredCoverTimeStamp = AITimeStamp::Now();
+        pContext->ucAttackFromCoverFailedCount = 0;
+    } else if (spPath) {
+        spPath->Fail();
+        if (!GetContext()->spCoverLocation) {
+            CombatBehaviorController_pCurrentThread->pController->pCombatController->ClearStance();
+        }
+    }
+}
+}   // namespace ns_CombatBehaviorChangeCoverPosition_Exit
+
+// @f4 0x1411c09f0
+namespace ns_CombatBehaviorChangeCoverPosition_SaveGame {
+// Byte buffer: the used byte count and the capacity are both counted in bytes.
+// Fields not touched by this routine are left as an opaque header.
+struct ByteBuffer {
+    uint64_t header;
+    void* data;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+// Source record: two 64-bit values, a 32-bit tag, and a sub-object at offset 0x14.
+struct Record {
+    uint64_t first;
+    uint64_t second;
+    uint32_t tag;
+    uint32_t subObject[2];
+};
+
+void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(ByteBuffer* out, uint64_t value);
+void AITimer_SaveGame(void* subObject, ByteBuffer* out);
+void BGSSaveGameBuffer_ExpandBuffer(ByteBuffer* out, uint32_t requiredSize);
+
+void CombatBehaviorChangeCoverPosition_SaveGame(Record* record, ByteBuffer* out)
+{
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(out, record->first);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(out, record->second);
+    AITimer_SaveGame(record->subObject, out);
+
+    uint32_t value = record->tag;
+    uint32_t newSize = out->size + 4;
+    if (newSize > out->capacity) {
+        BGSSaveGameBuffer_ExpandBuffer(out, newSize);
+    }
+    *(uint32_t*)((uint8_t*)out->data + out->size) = value;
+    out->size = newSize;
+}
+}   // namespace ns_CombatBehaviorChangeCoverPosition_SaveGame
+
+// @f4 0x1411c0a70
+namespace ns_CombatBehaviorChangeCoverPosition_LoadGame {
+// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
+inline long AtomicDecrement(volatile long* value)
+{
+    long count = _InterlockedDecrement(value);
+    return count;
+}
+
+
+class RefObj {
+public:
+    virtual void FUN_slot0();
+    virtual void FUN_Destroy();
+    volatile long ref;
+};
+
+extern RefObj* CombatObjectT_Load_CombatObject(void* src) throw();
+extern void AITimer_LoadGame(void* dst, void* src) throw();
+extern void BGSLoadGameBuffer_LoadDataEndian(void* src, void* dst, int a, int b) throw();
+
+struct Holder {
+    RefObj* a;
+    RefObj* b;
+    uint32_t f10;
+    char f14[4];
+    void CombatBehaviorChangeCoverPosition_LoadGame(void* src);
+};
+
+void Holder::CombatBehaviorChangeCoverPosition_LoadGame(void* src)
+{
+    RefObj* n = CombatObjectT_Load_CombatObject(src);
+    RefObj* old = a;
+    if (old != n) {
+        if (n) _InterlockedIncrement(&n->ref);
+        a = n;
+        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+    }
+    n = CombatObjectT_Load_CombatObject(src);
+    old = b;
+    if (old != n) {
+        if (n) _InterlockedIncrement(&n->ref);
+        b = n;
+        if (old && AtomicDecrement(&old->ref) == 0) old->FUN_Destroy();
+    }
+    AITimer_LoadGame(f14, src);
+    BGSLoadGameBuffer_LoadDataEndian(src, &f10, 4, 4);
+}
+}   // namespace ns_CombatBehaviorChangeCoverPosition_LoadGame
+
+// @f4 0x1411c1290
+namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatSuppressiveFireRequest {
+// src: PC_PDB_2019 0x1411c1290
+// CombatBehaviorAttackFromCover::ProcessEvent -- handle a suppressive fire request.
+
+extern float fCombatCoverSuppressiveFireAttackTime_uValue_str;
+extern float AITimer_fTimer;
+
+class CombatController;
+class Actor;
+class CombatSuppressiveFireBehavior;
+class CombatBehaviorContextCover;
+
+struct CombatFlagsT {
+    uint32_t value;
+};
+
+template <class A, class B>
+struct BSTTuple {
+    A first;
+    B second;
+};
+
+template <class T, class A>
+class BSTArray {
+public:
+    template <class U, class V>
+    uint32_t Add(U value, V controller);
+};
+
+class CombatSuppressiveFireRequest {
+public:
+    BSTArray<BSTTuple<float, CombatController*>, BSTArrayHeapAllocator> SuppressorArray;
+    char gap0[0x18 - sizeof(BSTArray<BSTTuple<float, CombatController*>, BSTArrayHeapAllocator>)];
+    Actor* pActor;
+    char gap1[0x40 - 0x20];
+    CombatSuppressiveFireBehavior* spBehavior;
+    char gap2[4];
+    CombatFlagsT Flags;
+};
+
+class CombatSuppressiveFireBehavior {
+public:
+    void StartedSuppression();
+};
+
+class CombatBehaviorContextCover {
+public:
+    bool StartSuppressiveFireBehavior(CombatSuppressiveFireRequest& arRequest);
+    float CalculateSuppressiveFireScore(const CombatSuppressiveFireRequest& arRequest) const;
+};
+
+struct SuppressorEntry {
+    float fScore;
+    uint32_t uiPad;
+    uint32_t uiOffset;
+    uint32_t uiPad2;
+};
+
+struct SuppressorArray {
+    void* pBase;
+    uint32_t uiCount;
+    uint32_t uiPad;
+    uint32_t uiFlags;
+    uint32_t uiPad2;
+    SuppressorEntry* pEntries;
+};
+
+struct SuppressionOwner {
+    char gap[0x68];
+    CombatController* pController;
+};
+
+struct SuppressionState {
+    char gap0[0x128];
+    SuppressorArray* pArray;
+    uint32_t uiIndex;
+    char gap1[0x24];
+    SuppressionOwner* pOwner;
+};
+
+extern __declspec(thread) SuppressionState* CombatBehaviorController_pCurrentThread;
+
+class CombatBehaviorAttackFromCover {
+public:
+    void ProcessEvent(CombatSuppressiveFireRequest& arRequest);
+private:
+    char gap0[0xc];
+    float fAttackTime;
+    float fWaitTime;
+};
+
+void CombatBehaviorAttackFromCover::ProcessEvent(CombatSuppressiveFireRequest& arRequest)
+{
+    const bool suppress = ((arRequest.Flags.value >> 29) & 1) != 0;
+    if (suppress) {
+        SuppressionState* state = CombatBehaviorController_pCurrentThread;
+        SuppressorArray* array = state->pArray;
+        uint32_t index = state->uiIndex;
+        SuppressorEntry* entries = (array->uiFlags & 0x80000000) ? (SuppressorEntry*)((char*)array + 0x18) : array->pEntries;
+        CombatBehaviorContextCover* target = (CombatBehaviorContextCover*)((char*)array->pBase + entries[index].uiOffset);
+        if (target->StartSuppressiveFireBehavior(arRequest)) {
+            arRequest.spBehavior->StartedSuppression();
+            const float wait = fCombatCoverSuppressiveFireAttackTime_uValue_str;
+            fAttackTime = AITimer_fTimer;
+            fWaitTime = wait;
+        }
+    } else {
+        SuppressionState* state = CombatBehaviorController_pCurrentThread;
+        SuppressorArray* array = state->pArray;
+        uint32_t index = state->uiIndex;
+        SuppressorEntry* entries = (array->uiFlags & 0x80000000) ? (SuppressorEntry*)((char*)array + 0x18) : array->pEntries;
+        CombatBehaviorContextCover* target = (CombatBehaviorContextCover*)((char*)array->pBase + entries[index].uiOffset);
+        const float score = target->CalculateSuppressiveFireScore(arRequest);
+        if (score > 0.0f)
+            arRequest.SuppressorArray.Add(score, CombatBehaviorController_pCurrentThread->pOwner->pController);
+    }
+}
+}   // namespace ns_CombatBehaviorAttackFromCover_ProcessEvent_CombatSuppressiveFireRequest
+
+// @f4 0x1411c15d0
+namespace ns_CombatBehaviorAttackFromCover_SaveGame {
+extern "C" void AITimer_SaveGame(void* self, void* arg);
+extern "C" void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(void* self, void* arg);
+
+extern "C" void CombatBehaviorAttackFromCover_SaveGame(void* self, void* arg)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    AITimer_SaveGame(p + 4, arg);
+    AITimer_SaveGame(p + 0xc, arg);
+    CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(arg, *reinterpret_cast<void**>(p + 0x18));
+}
+}   // namespace ns_CombatBehaviorAttackFromCover_SaveGame
+
+// @f4 0x1411c1620
+namespace ns_CombatBehaviorAttackFromCover_LoadGame {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// Two floats read from a source by AITimer_LoadGame (which then adjusts the first when it is out of range).
+struct FloatPair
+{
+	float m_first;   // 0
+	float m_second;  // 4
+};
+
+NiRefObject* CombatObjectT_Load_CombatObject(void* a_source);
+void AITimer_LoadGame(FloatPair* a_pair, void* a_source);
+
+// Two float pairs at +4 and +0xc and a reference-counted pointer at +0x18, all set from one source by CombatBehaviorAttackFromCover_LoadGame.
+struct PairsAndPointer
+{
+	int                    unk00;      // 00
+	FloatPair              m_first;    // 04
+	FloatPair              m_second;   // 0C
+	NiPointer<NiRefObject> m_pointer;  // 18
+
+	void CombatBehaviorAttackFromCover_LoadGame(void* a_source);
+};
+
+void PairsAndPointer::CombatBehaviorAttackFromCover_LoadGame(void* a_source)
+{
+	AITimer_LoadGame(&m_first, a_source);
+	AITimer_LoadGame(&m_second, a_source);
+	NiRefObject* object = CombatObjectT_Load_CombatObject(a_source);
+	NiRefObject* old = m_pointer.m_object;
+	if (old != object) {
+		if (object) {
+			_InterlockedIncrement(&object->m_refCount);
+		}
+		m_pointer.m_object = object;
+		if (old) {
+			old->DecRefCount();
+		}
+	}
+}
+}   // namespace ns_CombatBehaviorAttackFromCover_LoadGame
+
+// @f4 0x1411c1690
+namespace ns_CombatBehaviorBlindFireFromCover_Enter {
+// src: PC_PDB_2019 0x1411c1690
+// void CombatBehaviorBlindFireFromCover::Enter() (Game/AI/Combat/CombatBehaviorUseCover.cpp): clears one of the
+// thread's current combat attacker's state bits and starts the behavior's two timers from their globals.
+
+// src: RTTI (BSHandleRefObject: NiRefObject whose low 10 count bits are the reference count)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject() throw();
+    virtual void DeleteThis() throw();
+
+    void DecRefCount() throw()
+    {
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    volatile long refCount;  // 08
+};
+
+// src: RTTI (Actor; its BSHandleRefObject base sits at +0x20)
+class Actor
+{
+public:
+    void* vtable;                  // 00
+    void* formData[3];             // 08
+    BSHandleRefObject handleRef;   // 20
+    char unk30[0x43c - 0x30];
+    uint32_t uiBoolBits;           // 43C
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<Actor>)
+struct ActorHandle
+{
+    ActorHandle(const ActorHandle& rhs) : handle(rhs.handle) {}
+    operator bool() const { return handle != 0; }
+
+    uint32_t handle;
+};
+
+extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;   // the empty handle
+
+// src: PC_PDB_2019 (NiPointer<Actor>, released through the handle ref count)
+struct ActorPtr
+{
+    ActorPtr() throw() : ptr(0) {}
+    ActorPtr& operator=(ActorPtr&& rhs) throw() { Actor* p = rhs.ptr; rhs.ptr = 0; ptr = p; return *this; }
+    ~ActorPtr() throw()
+    {
+        if (ptr)
+            ptr->handleRef.DecRefCount();
+    }
+
+    Actor* ptr;
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor,HandleManager>::GetSmartPointer)
+bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(const ActorHandle& ahHandle, ActorPtr& aspSmartPointerOut) throw();
+
+// Reasoned: a cached actor pointer, or the handle to look it up through when nothing is cached.
+struct CachedActorReference
+{
+    CachedActorReference(Actor* apActor, ActorHandle ahActor) : pActor(apActor), hActor(apActor ? BSUntypedPointerHandle_21_5_hNull : ahActor) {}
+
+    Actor* pActor;          // 00
+    ActorHandle hActor;     // 08
+};
+
+// Reasoned: resolves a CachedActorReference: the looked-up actor (kept alive) or the cached one.
+struct ActorLookup
+{
+    ActorLookup(const CachedActorReference& arReference)
+    {
+        if (arReference.hActor) {
+            BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(arReference.hActor, spActor);
+            pActor = spActor.ptr;
+        } else {
+            pActor = arReference.pActor;
+        }
+    }
+
+    ActorPtr spActor;   // 00
+    Actor* pActor;      // 08
+};
+
+// Reasoned: keeps the actor of a CachedActorReference alive while it is used.
+struct ActorReferenceLock
+{
+    ActorReferenceLock(const CachedActorReference& arReference)
+    {
+        ActorLookup lookup(arReference);
+        pActor = lookup.pActor;
+        spActor = static_cast<ActorPtr&&>(lookup.spActor);
+    }
+
+    ActorPtr spActor;   // 00
+    Actor* pActor;      // 08
+};
+
+// Reasoned: the combat controller of the actor whose behavior tree runs on this thread.
+struct CombatController
+{
+    CachedActorReference GetAttacker() const { return CachedActorReference(pAttacker, hAttacker); }
+
+    char unk000[0x68];
+    ActorHandle hAttacker;      // 068
+    char unk06c[0x178 - 0x6c];
+    Actor* pAttacker;           // 178
+};
+
+struct CombatBehaviorTreeData
+{
+    char unk00[0x68];
+    CombatController* pCombatController;   // 68
+};
+
+struct CombatBehaviorThread
+{
+    char unk000[0x158];
+    CombatBehaviorTreeData* pTreeData;     // 158
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;   // the thread's current behavior-tree run
+
+extern float AITimer_fTimer;   // starting value of the first timer
+extern float fCombatCoverBlindFireMaxWaitTime_uValue_str;   // starting value of the second timer
+
+// src: PC_PDB_2019 (CombatBehaviorAttackFromCover / CombatBehaviorBlindFireFromCover; 32 bytes)
+class CombatBehaviorBlindFireFromCover
+{
+public:
+    enum
+    {
+        kActorBoolBitBlindFire = 0x100000   // reasoned: the attacker state bit this behavior clears
+    };
+
+    void Enter() throw();
+
+    uint32_t uiState;     // 00
+    float fTimer;         // 04
+    float fDuration;      // 08
+};
+
+void CombatBehaviorBlindFireFromCover::Enter() throw()
+{
+    ActorReferenceLock spattacker(CombatBehaviorController_pCurrentThread->pTreeData->pCombatController->GetAttacker());
+    spattacker.pActor->uiBoolBits &= ~kActorBoolBitBlindFire;
+    float duration = fCombatCoverBlindFireMaxWaitTime_uValue_str;
+    fTimer = AITimer_fTimer;
+    fDuration = duration;
+}
+}   // namespace ns_CombatBehaviorBlindFireFromCover_Enter
+
+// @f4 0x1411c1f20
+namespace ns_CombatBehaviorWaitBehindCover_ProcessEvent {
+extern float AITimer_fTimer;
+extern const float fCombatCoverSuppressiveFireSuppressorWaitTimeMin_uValue_str;
+extern const float fCombatCoverSuppressiveFireSuppressorWaitTimeMax_uValue_str;
+
+class Actor;
+class CombatController;
+class CombatAimController;
+class CombatPath;
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+};
+
+template <class T1, class T2>
+struct BSTTuple {
+    T1 first;
+    T2 second;
+};
+
+template <class T, class Allocator>
+class BSTArray {
+public:
+    template <class A, class B>
+    unsigned int Add(A a, B b);
+
+    T* pData;
+    uint32_t uiCapacity;
+    uint32_t pad0c;
+    uint32_t uiSize;
+    uint32_t pad14;
+};
+
+struct AITimer {
+    float fStartTime;
+    float fTimer;
+
+    void Start(float afDuration) {
+        fStartTime = AITimer_fTimer;
+        fTimer = afDuration;
+    }
+};
+
+template <class T>
+struct CombatFlagsT {
+    T iFlags;
+
+    bool IsFlagSet(T aiFlag) const { return (static_cast<uint32_t>(iFlags) >> aiFlag) & 1; }
+};
+
+class CombatSuppressiveFireBehavior {
+public:
+    uint8_t unk00[0x30];
+    CombatFlagsT<int> Flags; // +0x30
+};
+
+class CombatSuppressiveFireRequest {
+public:
+    BSTArray<BSTTuple<float, CombatController*>, BSTArrayHeapAllocator> SuppressorArray; // +0x00
+    Actor* pActor;                                     // +0x18
+    NiPoint3 ActorLocation;                            // +0x20
+    NiPoint3 ThreatLocation;                           // +0x2c
+    float fActorThreatAngle;                           // +0x38
+    NiPointer<CombatSuppressiveFireBehavior> spBehavior; // +0x40
+    int eType;                                         // +0x48
+    CombatFlagsT<int> Flags;                           // +0x4c
+};
+
+class CombatBehaviorContextCover {
+public:
+    bool StartSuppressiveFireBehavior(CombatSuppressiveFireRequest& arRequest);
+    float CalculateSuppressiveFireScore(const CombatSuppressiveFireRequest& arRequest) const;
+};
+
+struct CombatBehaviorStackFrame {
+    uint64_t unk00;
+    uint32_t uiContextOffset; // +0x08
+    uint32_t pad0c;
+};
+
+struct CombatBehaviorStack {
+    char* pBuffer;                   // +0x00
+    uint64_t unk08;
+    uint32_t uiCapacity;             // +0x10, high bit = local storage
+    uint32_t pad14;
+    union {
+        CombatBehaviorStackFrame* pHeap;
+        CombatBehaviorStackFrame Local[1];
+    };                               // +0x18
+
+    CombatBehaviorStackFrame* GetFrames() {
+        return (uiCapacity & 0x80000000) ? Local : pHeap;
+    }
+};
+
+class CombatBehaviorController {
+public:
+    uint8_t unk00[0x68];
+    CombatController* pCombatController; // +0x68
+};
+
+class CombatBehaviorThread {
+public:
+    uint8_t unk00[0x128];
+    CombatBehaviorStack* pStack;          // +0x128
+    uint32_t uiFrame;                     // +0x130
+    uint8_t unk134[0x158 - 0x134];
+    CombatBehaviorController* pController; // +0x158
+};
+
+// behavior thread running on this thread
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+template <class T>
+class CombatBehaviorContextAction {
+public:
+    T* GetContext() {
+        CombatBehaviorThread* pThread = CombatBehaviorController_pCurrentThread;
+        uint32_t uiFrame = pThread->uiFrame;
+        CombatBehaviorStack* pStack = pThread->pStack;
+        return reinterpret_cast<T*>(pStack->pBuffer + pStack->GetFrames()[uiFrame].uiContextOffset);
+    }
+};
+
+template <class T, class E>
+class CombatBehaviorEventSink {
+};
+
+class CombatBehaviorWaitBehindCover
+    : public CombatBehaviorContextAction<CombatBehaviorContextCover>
+    , public CombatBehaviorEventSink<CombatBehaviorWaitBehindCover, CombatSuppressiveFireRequest> {
+public:
+    void ProcessEvent(CombatSuppressiveFireRequest& arRequest);
+
+    NiPointer<CombatAimController> spAimController; // +0x08
+    NiPointer<CombatPath> spPath;                   // +0x10
+    AITimer WaitTimer;                              // +0x18
+};
+
+// src: PC_PDB_2019 0x1411c1f20
+void CombatBehaviorWaitBehindCover::ProcessEvent(CombatSuppressiveFireRequest& arRequest) {
+    if (arRequest.Flags.IsFlagSet(29)) {
+        if (GetContext()->StartSuppressiveFireBehavior(arRequest)) {
+            float fDuration;
+            CombatSuppressiveFireBehavior* pBehavior = arRequest.spBehavior;
+            if (pBehavior->Flags.IsFlagSet(0)) {
+                if (pBehavior->Flags.IsFlagSet(2)) {
+                    fDuration = fCombatCoverSuppressiveFireSuppressorWaitTimeMin_uValue_str;
+                } else {
+                    fDuration = 0.0f;
+                }
+            } else {
+                fDuration = fCombatCoverSuppressiveFireSuppressorWaitTimeMax_uValue_str;
+            }
+            WaitTimer.Start(fDuration);
+        }
+    } else {
+        float fScore = GetContext()->CalculateSuppressiveFireScore(arRequest);
+        if (fScore > 0.0f) {
+            arRequest.SuppressorArray.Add(fScore, CombatBehaviorController_pCurrentThread->pController->pCombatController);
+        }
+    }
+}
+}   // namespace ns_CombatBehaviorWaitBehindCover_ProcessEvent
+
+// @f4 0x1411c2060
+namespace ns_CombatBehaviorWaitBehindCover_SaveGame {
+struct Object;
+
+struct Member18_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x8];
+	unsigned __int64 u8;
+	unsigned __int64 u10;
+	Member18_Object k18;
+};
+
+void AITimer_SaveGame(void*);
+void CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(unsigned __int64, unsigned __int64);
+
+void CombatBehaviorWaitBehindCover_SaveGame(Object* apThis, unsigned __int64 auiArg1)
+{
+	AITimer_SaveGame(&apThis->k18);
+	CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(auiArg1, apThis->u10);
+	CombatObjectT_Save_BGSSaveGameBuffer_CombatObject(auiArg1, apThis->u8);
+}
+}   // namespace ns_CombatBehaviorWaitBehindCover_SaveGame
+
+// @f4 0x1411c20b0
+namespace ns_CombatBehaviorWaitBehindCover_LoadGame {
+// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
+inline long AtomicDecrement(volatile long* value)
+{
+    long count = _InterlockedDecrement(value);
+    return count;
+}
+
+
+struct RefObj
+{
+    virtual void v0();
+    virtual void DeleteThis();
+    volatile long refCount;
+};
+
+struct Source { char pad[1]; };
+
+void AITimer_LoadGame(void* self) throw();
+RefObj* CombatObjectT_Load_CombatObject(Source* s) throw();
+
+class Holder
+{
+public:
+    char pad00[8];
+    RefObj* second;       // 0x08
+    RefObj* first;        // 0x10
+    char pad18[8];
+
+    void CombatBehaviorWaitBehindCover_LoadGame(Source* src);
+};
+
+void Holder::CombatBehaviorWaitBehindCover_LoadGame(Source* src)
+{
+    AITimer_LoadGame(pad18);
+    RefObj* n = CombatObjectT_Load_CombatObject(src);
+    RefObj* old = first;
+    if (old != n)
+    {
+        if (n)
+            _InterlockedIncrement(&n->refCount);
+        first = n;
+        if (old && AtomicDecrement(&old->refCount) == 0)
+            old->DeleteThis();
+    }
+    n = CombatObjectT_Load_CombatObject(src);
+    old = second;
+    if (old != n)
+    {
+        if (n)
+            _InterlockedIncrement(&n->refCount);
+        second = n;
+        if (old && AtomicDecrement(&old->refCount) == 0)
+            old->DeleteThis();
+    }
+}
+}   // namespace ns_CombatBehaviorWaitBehindCover_LoadGame
+
+// @f4 0x1411c29c0
+namespace ns_lambda_c899123f_operator_call {
+struct Node
+{
+    uint8_t unk00;
+    uint8_t unk01;
+    uint8_t type;
+    uint8_t flags;
+};
+
+typedef bool (*MatchFunc)(Node* a_node, Node* a_other);
+
+extern MatchFunc** CombatMathUtilities_pCheckIntersectionFunctionArray;
+
+struct NodeRef
+{
+    Node* node;
+};
+
+uint32_t lambda_c899123f_operator_call(NodeRef* a_this, Node* a_node)
+{
+    if ((a_node->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    {
+        return 1;
+    }
+    return 0;
+}
+}   // namespace ns_lambda_c899123f_operator_call
+
+// @f4 0x1411c2a30
+namespace ns_lambda_0d7a2012_operator_call {
+struct Node
+{
+    uint8_t unk00;
+    uint8_t unk01;
+    uint8_t type;
+    uint8_t flags;
+};
+
+typedef bool (*MatchFunc)(Node* a_node, Node* a_other);
+
+extern MatchFunc** CombatMathUtilities_pCheckIntersectionFunctionArray;
+
+struct NodeRef
+{
+    Node* node;
+};
+
+uint32_t lambda_0d7a2012_operator_call(NodeRef* a_this, Node* a_node)
+{
+    if ((a_node->flags & 0x80) ||
+        CombatMathUtilities_pCheckIntersectionFunctionArray[a_node->type][a_this->node->type](a_node, a_this->node) != (bool)(a_node->flags & 1))
+    {
+        return 1;
+    }
+    return 0;
+}
+}   // namespace ns_lambda_0d7a2012_operator_call
+
+// @f4 0x1411c2aa0
+namespace ns_lambda_5e06a287_operator_call {
+struct Condition;
+struct Subject;
+
+typedef bool (*ConditionFunction)(Condition* condition, Subject* subject);
+
+extern ConditionFunction** CombatMathUtilities_pCheckIntersectionFunctionArray;
+
+struct Subject {
+    uint8_t unk00[0x2];
+    uint8_t type;
+};
+
+struct Condition {
+    uint8_t unk00[0x2];
+    uint8_t type;
+    uint8_t flags;
+};
+
+// Evaluates an enabled condition for the subject; true when it passes (or is not enabled).
+uint32_t lambda_5e06a287_operator_call(Subject** subject, Condition* condition)
+{
+    if (condition->flags & 0x80) {
+        Subject* target = *subject;
+        bool result = CombatMathUtilities_pCheckIntersectionFunctionArray[condition->type][target->type](condition, target);
+        if (result != (condition->flags & 1))
+            return 0;
+    }
+    return 1;
+}
+}   // namespace ns_lambda_5e06a287_operator_call
+
+// @f4 0x1411c2b10
+namespace ns_lambda_e689cc45_operator_call {
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* target);
+
+int32_t lambda_e689cc45_operator_call(void** owner)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*owner);
+    return true;
+}
+}   // namespace ns_lambda_e689cc45_operator_call
+
+// @f4 0x1411c2b40
+namespace ns_lambda_89ff3d09_operator_call {
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* target);
+
+int32_t lambda_89ff3d09_operator_call(void** owner)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*owner);
+    return true;
+}
+}   // namespace ns_lambda_89ff3d09_operator_call
+
+// @f4 0x1411c3560
+namespace ns_CombatBehaviorMoveInCover_Initialize {
+struct BehaviorTree;
+struct MemoryManager;
+struct FixedString { const char* text; };
+struct TreeNode {
+    const void* dispatch;
+    FixedString name;
+    TreeNode* parent;
+    TreeNode** children;
+    uint32_t count, capacity;
+};
+struct CoverContext;
+typedef bool (*BehaviorCallback)(const CoverContext*);
+struct GameSetting;
+struct PredicateNode : TreeNode { BehaviorCallback predicate; };
+struct ConditionNode : PredicateNode { bool inverted; };
+struct SettingExpression { float (*evaluate)(GameSetting*); GameSetting* setting; };
+struct SettingNode : TreeNode { SettingExpression expression; };
+template<class Value> struct ComputedValueNode : TreeNode { TreeNode* child; Value (*evaluate)(const CoverContext*); };
+
+struct TreeBranch : BSTArrayHeapAllocator, BSTArrayBase {
+    void Release();
+};
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
+void BSTArrayBase_dtor(BSTArrayBase*);
+inline void TreeBranch::Release() {
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
+void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
+void CombatBehaviorTreeNode_ctor(TreeNode*);
+TreeBranch* CombatBehaviorTree_AddNode(TreeBranch*, const char*, TreeNode*);
+TreeBranch* CombatBehaviorTree_TreeBuilder_operator_comma(TreeBranch*, TreeBranch*);
+TreeBranch* CombatBehaviorTree_TreeBuilder_operator_index(TreeBranch*, TreeBranch*);
+TreeNode* CombatBehaviorTree_TreeBuilder_GetNode(TreeBranch*);
+void CombatBehaviorTreeNode_AddChild(TreeNode*, TreeNode*);
+void CombatBehaviorTree_CreateTree(BehaviorTree*, TreeNode*);
+FixedString* BSFixedString_ctor_char(FixedString*, const char*);
+void BSFixedString_operator_assign_BSFixedString_2(FixedString*, const FixedString*);
+void BSFixedString_dtor(FixedString*);
+int FormatTextBuffer(char*, size_t, const char*, ...);
+
+template<class T>
+inline T* AllocateNode() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return static_cast<T*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(T), 0, false));
+}
+
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorForceSuccess_vftable;
+extern const char CombatBehaviorTreeConditionalNode_vftable_31;
+bool CombatBehaviorContextCover_CheckAtCoverLocation(const CoverContext*);
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_vftable;
+float GetGameSettingValue_float(GameSetting*);
+extern const char CombatBehaviorTreeNodeObject1_vftable_20;
+extern GameSetting fCombatCoverChangeCoverDistance_2;
+float CombatBehaviorContextCover_CalcChangeCoverChance(const CoverContext*);
+extern const char CombatBehaviorTreeValueNodeT_vftable_32;
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_vftable;
+float CombatBehaviorContextCover_CalcChangePositionChance(const CoverContext*);
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_vftable;
+float CombatBehaviorContextCover_CalcChangeStanceChance(const CoverContext*);
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_vftable;
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_vftable;
+extern const char CombatBehaviorTreeNodeObject_vftable;
+float CombatBehaviorContextCover_CalcCoverAdvanceChance(const CoverContext*);
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_vftable;
+float CombatBehaviorContextCover_CalcCoverFlankChance(const CoverContext*);
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_vftable;
+float CombatBehaviorContextCover_CalcCoverPairedRushChance(const CoverContext*);
+extern const char CombatBehaviorTreeNodeObject_vftable_24;
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_vftable;
+extern const char CombatBehaviorTreeNodeObject_vftable_4;
+extern const char CombatBehaviorTreeValueNodeT_vftable_33;
+bool CombatBehaviorContextCover_ShouldMoveInCover(const CoverContext*);
+extern const char CombatBehaviorTreeNodeEvaluateFunction_vftable_7;
+bool CombatBehaviorContextCover_UpdateCoverLocationData(const CoverContext*);
+extern const char CombatBehaviorTreeNodeObject_CombatBehaviorSequence_vftable;
+
+void CombatBehaviorMoveInCover_Initialize(BehaviorTree* tree) {
+    TreeNode* forceSuccessNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorForceSuccess_vftable;
+        forceSuccessNode = storage;
+    } else {
+        forceSuccessNode = 0;
+    }
+    ConditionNode* conditionNode;
+    if (ConditionNode* storage = AllocateNode<ConditionNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeConditionalNode_vftable_31;
+        storage->predicate = CombatBehaviorContextCover_CheckAtCoverLocation;
+        storage->inverted = true;
+        conditionNode = storage;
+    } else {
+        conditionNode = 0;
+    }
+    char forceSuccessName[260];
+    FormatTextBuffer(forceSuccessName, sizeof(forceSuccessName), "ConditionalNode - %s", "Force Success");
+    FixedString temporaryName;
+    BSFixedString_operator_assign_BSFixedString_2(&conditionNode->name, BSFixedString_ctor_char(&temporaryName, forceSuccessName));
+    BSFixedString_dtor(&temporaryName);
+    CombatBehaviorTreeNode_AddChild(conditionNode, forceSuccessNode);
+    TreeBranch forceSuccessBranch;
+    CombatBehaviorTree_AddNode(&forceSuccessBranch, "Force Success", forceSuccessNode);
+    TreeNode* changeDirectionNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_vftable;
+        changeDirectionNode = storage;
+    } else {
+        changeDirectionNode = 0;
+    }
+    SettingExpression coverDistance = {GetGameSettingValue_float, &fCombatCoverChangeCoverDistance_2};
+    SettingNode* findCoverNode;
+    if (SettingNode* storage = AllocateNode<SettingNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->expression = coverDistance;
+        storage->dispatch = &CombatBehaviorTreeNodeObject1_vftable_20;
+        findCoverNode = storage;
+    } else {
+        findCoverNode = 0;
+    }
+    ComputedValueNode<float>* changeCoverNode;
+    if (ComputedValueNode<float>* storage = AllocateNode<ComputedValueNode<float>>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->child = findCoverNode;
+        storage->evaluate = CombatBehaviorContextCover_CalcChangeCoverChance;
+        storage->dispatch = &CombatBehaviorTreeValueNodeT_vftable_32;
+        changeCoverNode = storage;
+    } else {
+        changeCoverNode = 0;
+    }
+    FixedString temporaryName2;
+    BSFixedString_operator_assign_BSFixedString_2(&findCoverNode->name, BSFixedString_ctor_char(&temporaryName2, "Change Cover"));
+    BSFixedString_dtor(&temporaryName2);
+    char changeCoverName[260];
+    FormatTextBuffer(changeCoverName, sizeof(changeCoverName), "ValueNode - %s", "Change Cover");
+    TreeBranch changeCoverBranch;
+    CombatBehaviorTree_AddNode(&changeCoverBranch, changeCoverName, changeCoverNode);
+    TreeNode* changeCoverPositionNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_vftable;
+        changeCoverPositionNode = storage;
+    } else {
+        changeCoverPositionNode = 0;
+    }
+    ComputedValueNode<float>* changeCoverPositionNode2;
+    if (ComputedValueNode<float>* storage = AllocateNode<ComputedValueNode<float>>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->child = changeCoverPositionNode;
+        storage->evaluate = CombatBehaviorContextCover_CalcChangePositionChance;
+        storage->dispatch = &CombatBehaviorTreeValueNodeT_vftable_32;
+        changeCoverPositionNode2 = storage;
+    } else {
+        changeCoverPositionNode2 = 0;
+    }
+    FixedString temporaryName3;
+    BSFixedString_operator_assign_BSFixedString_2(&changeCoverPositionNode->name, BSFixedString_ctor_char(&temporaryName3, "Change Cover Position"));
+    BSFixedString_dtor(&temporaryName3);
+    char changeCoverPositionName[260];
+    FormatTextBuffer(changeCoverPositionName, sizeof(changeCoverPositionName), "ValueNode - %s", "Change Cover Position");
+    TreeBranch changeCoverPositionBranch;
+    CombatBehaviorTree_AddNode(&changeCoverPositionBranch, changeCoverPositionName, changeCoverPositionNode2);
+    TreeNode* changeCoverStanceNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_vftable;
+        changeCoverStanceNode = storage;
+    } else {
+        changeCoverStanceNode = 0;
+    }
+    ComputedValueNode<float>* changeCoverStanceNode2;
+    if (ComputedValueNode<float>* storage = AllocateNode<ComputedValueNode<float>>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->child = changeCoverStanceNode;
+        storage->evaluate = CombatBehaviorContextCover_CalcChangeStanceChance;
+        storage->dispatch = &CombatBehaviorTreeValueNodeT_vftable_32;
+        changeCoverStanceNode2 = storage;
+    } else {
+        changeCoverStanceNode2 = 0;
+    }
+    FixedString temporaryName4;
+    BSFixedString_operator_assign_BSFixedString_2(&changeCoverStanceNode->name, BSFixedString_ctor_char(&temporaryName4, "Change Cover Stance"));
+    BSFixedString_dtor(&temporaryName4);
+    char changeCoverStanceName[260];
+    FormatTextBuffer(changeCoverStanceName, sizeof(changeCoverStanceName), "ValueNode - %s", "Change Cover Stance");
+    TreeBranch changeCoverStanceBranch;
+    CombatBehaviorTree_AddNode(&changeCoverStanceBranch, changeCoverStanceName, changeCoverStanceNode2);
+    TreeNode* rushFromCoverNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_vftable;
+        rushFromCoverNode = storage;
+    } else {
+        rushFromCoverNode = 0;
+    }
+    ConditionNode* conditionNode2;
+    if (ConditionNode* storage = AllocateNode<ConditionNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeConditionalNode_vftable_31;
+        storage->predicate = CombatBehaviorContextCover_CheckAtCoverLocation;
+        storage->inverted = true;
+        conditionNode2 = storage;
+    } else {
+        conditionNode2 = 0;
+    }
+    char rushFromCoverName[260];
+    FormatTextBuffer(rushFromCoverName, sizeof(rushFromCoverName), "ConditionalNode - %s", "Rush From Cover");
+    FixedString temporaryName5;
+    BSFixedString_operator_assign_BSFixedString_2(&conditionNode2->name, BSFixedString_ctor_char(&temporaryName5, rushFromCoverName));
+    BSFixedString_dtor(&temporaryName5);
+    CombatBehaviorTreeNode_AddChild(conditionNode2, rushFromCoverNode);
+    TreeBranch rushFromCoverBranch;
+    CombatBehaviorTree_AddNode(&rushFromCoverBranch, "Rush From Cover", rushFromCoverNode);
+    TreeNode* advanceCoverNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_vftable;
+        advanceCoverNode = storage;
+    } else {
+        advanceCoverNode = 0;
+    }
+    TreeNode* fallbackSelectorNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_vftable;
+        fallbackSelectorNode = storage;
+    } else {
+        fallbackSelectorNode = 0;
+    }
+    ComputedValueNode<float>* advanceRushSelectorNode;
+    if (ComputedValueNode<float>* storage = AllocateNode<ComputedValueNode<float>>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->child = fallbackSelectorNode;
+        storage->evaluate = CombatBehaviorContextCover_CalcCoverAdvanceChance;
+        storage->dispatch = &CombatBehaviorTreeValueNodeT_vftable_32;
+        advanceRushSelectorNode = storage;
+    } else {
+        advanceRushSelectorNode = 0;
+    }
+    FixedString temporaryName6;
+    BSFixedString_operator_assign_BSFixedString_2(&fallbackSelectorNode->name, BSFixedString_ctor_char(&temporaryName6, "Advance/Rush Selector"));
+    BSFixedString_dtor(&temporaryName6);
+    char advanceRushSelectorName[260];
+    FormatTextBuffer(advanceRushSelectorName, sizeof(advanceRushSelectorName), "ValueNode - %s", "Advance/Rush Selector");
+    TreeBranch advanceRushSelectorBranch;
+    CombatBehaviorTree_AddNode(&advanceRushSelectorBranch, advanceRushSelectorName, advanceRushSelectorNode);
+    TreeNode* coverFlankNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_vftable;
+        coverFlankNode = storage;
+    } else {
+        coverFlankNode = 0;
+    }
+    ComputedValueNode<float>* flankCoverNode;
+    if (ComputedValueNode<float>* storage = AllocateNode<ComputedValueNode<float>>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->child = coverFlankNode;
+        storage->evaluate = CombatBehaviorContextCover_CalcCoverFlankChance;
+        storage->dispatch = &CombatBehaviorTreeValueNodeT_vftable_32;
+        flankCoverNode = storage;
+    } else {
+        flankCoverNode = 0;
+    }
+    FixedString temporaryName7;
+    BSFixedString_operator_assign_BSFixedString_2(&coverFlankNode->name, BSFixedString_ctor_char(&temporaryName7, "Flank Cover"));
+    BSFixedString_dtor(&temporaryName7);
+    char flankCoverName[260];
+    FormatTextBuffer(flankCoverName, sizeof(flankCoverName), "ValueNode - %s", "Flank Cover");
+    TreeBranch flankCoverBranch;
+    CombatBehaviorTree_AddNode(&flankCoverBranch, flankCoverName, flankCoverNode);
+    TreeNode* coverPairedRushNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_vftable;
+        coverPairedRushNode = storage;
+    } else {
+        coverPairedRushNode = 0;
+    }
+    ComputedValueNode<float>* pairedRushNode;
+    if (ComputedValueNode<float>* storage = AllocateNode<ComputedValueNode<float>>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->child = coverPairedRushNode;
+        storage->evaluate = CombatBehaviorContextCover_CalcCoverPairedRushChance;
+        storage->dispatch = &CombatBehaviorTreeValueNodeT_vftable_32;
+        pairedRushNode = storage;
+    } else {
+        pairedRushNode = 0;
+    }
+    FixedString temporaryName8;
+    BSFixedString_operator_assign_BSFixedString_2(&coverPairedRushNode->name, BSFixedString_ctor_char(&temporaryName8, "Paired Rush"));
+    BSFixedString_dtor(&temporaryName8);
+    char pairedRushName[260];
+    FormatTextBuffer(pairedRushName, sizeof(pairedRushName), "ValueNode - %s", "Paired Rush");
+    TreeBranch pairedRushBranch;
+    CombatBehaviorTree_AddNode(&pairedRushBranch, pairedRushName, pairedRushNode);
+    TreeNode* moveInCoverChanceSelectorNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_vftable_24;
+        moveInCoverChanceSelectorNode = storage;
+    } else {
+        moveInCoverChanceSelectorNode = 0;
+    }
+    TreeNode* moveInCoverSelectorNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_vftable;
+        moveInCoverSelectorNode = storage;
+    } else {
+        moveInCoverSelectorNode = 0;
+    }
+    TreeNode* changeDirectionNode2;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_vftable;
+        changeDirectionNode2 = storage;
+    } else {
+        changeDirectionNode2 = 0;
+    }
+    TreeNode* ignoreChangeDirectionFailureNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_vftable;
+        ignoreChangeDirectionFailureNode = storage;
+    } else {
+        ignoreChangeDirectionFailureNode = 0;
+    }
+    TreeNode* childSelectorNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_vftable_4;
+        childSelectorNode = storage;
+    } else {
+        childSelectorNode = 0;
+    }
+    ComputedValueNode<bool>* checkShouldMoveInCoverNode;
+    if (ComputedValueNode<bool>* storage = AllocateNode<ComputedValueNode<bool>>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->child = childSelectorNode;
+        storage->dispatch = &CombatBehaviorTreeValueNodeT_vftable_33;
+        storage->evaluate = CombatBehaviorContextCover_ShouldMoveInCover;
+        checkShouldMoveInCoverNode = storage;
+    } else {
+        checkShouldMoveInCoverNode = 0;
+    }
+    FixedString temporaryName9;
+    BSFixedString_operator_assign_BSFixedString_2(&childSelectorNode->name, BSFixedString_ctor_char(&temporaryName9, "Check Should Move In Cover"));
+    BSFixedString_dtor(&temporaryName9);
+    char checkShouldMoveInCoverName[260];
+    FormatTextBuffer(checkShouldMoveInCoverName, sizeof(checkShouldMoveInCoverName), "ValueNode - %s", "Check Should Move In Cover");
+    TreeBranch checkShouldMoveInCoverBranch;
+    CombatBehaviorTree_AddNode(&checkShouldMoveInCoverBranch, checkShouldMoveInCoverName, checkShouldMoveInCoverNode);
+    PredicateNode* updateCoverLocationDataNode;
+    if (PredicateNode* storage = AllocateNode<PredicateNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeEvaluateFunction_vftable_7;
+        storage->predicate = CombatBehaviorContextCover_UpdateCoverLocationData;
+        updateCoverLocationDataNode = storage;
+    } else {
+        updateCoverLocationDataNode = 0;
+    }
+    TreeNode* moveInCoverSequenceNode;
+    if (TreeNode* storage = AllocateNode<TreeNode>()) {
+        CombatBehaviorTreeNode_ctor(storage);
+        storage->dispatch = &CombatBehaviorTreeNodeObject_CombatBehaviorSequence_vftable;
+        moveInCoverSequenceNode = storage;
+    } else {
+        moveInCoverSequenceNode = 0;
+    }
+    TreeBranch changeDirectionBranch;
+    TreeBranch* changeDirectionBranchResult = CombatBehaviorTree_AddNode(&changeDirectionBranch, "Change Direction", changeDirectionNode);
+    TreeBranch advanceCoverBranch;
+    TreeBranch* advanceCoverBranchResult = CombatBehaviorTree_AddNode(&advanceCoverBranch, "Advance Cover", advanceCoverNode);
+    TreeBranch* advanceCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(advanceCoverBranchResult, &rushFromCoverBranch);
+    TreeBranch* advanceRushSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(&advanceRushSelectorBranch, advanceCoverBranchTree);
+    TreeBranch* pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(&pairedRushBranch, &flankCoverBranch);
+    pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, advanceRushSelectorBranchTree);
+    pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, &changeCoverStanceBranch);
+    pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, &changeCoverPositionBranch);
+    pairedRushBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(pairedRushBranchTree, &changeCoverBranch);
+    TreeBranch moveInCoverChanceSelectorBranch;
+    TreeBranch* moveInCoverChanceSelectorBranchResult = CombatBehaviorTree_AddNode(&moveInCoverChanceSelectorBranch, "Move In Cover Chance Selector", moveInCoverChanceSelectorNode);
+    TreeBranch* moveInCoverChanceSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverChanceSelectorBranchResult, pairedRushBranchTree);
+    moveInCoverChanceSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(moveInCoverChanceSelectorBranchTree, changeDirectionBranchResult);
+    moveInCoverChanceSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(moveInCoverChanceSelectorBranchTree, &forceSuccessBranch);
+    TreeBranch moveInCoverSelectorBranch;
+    TreeBranch* moveInCoverSelectorBranchResult = CombatBehaviorTree_AddNode(&moveInCoverSelectorBranch, "Move In Cover Selector", moveInCoverSelectorNode);
+    TreeBranch* moveInCoverSelectorBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverSelectorBranchResult, moveInCoverChanceSelectorBranchTree);
+    TreeBranch changeDirectionBranch2;
+    TreeBranch* changeDirectionBranch2Result = CombatBehaviorTree_AddNode(&changeDirectionBranch2, "Change Direction", changeDirectionNode2);
+    TreeBranch ignoreChangeDirectionFailureBranch;
+    TreeBranch* ignoreChangeDirectionFailureBranchResult = CombatBehaviorTree_AddNode(&ignoreChangeDirectionFailureBranch, "Ignore Change Direction Failure", ignoreChangeDirectionFailureNode);
+    TreeBranch* ignoreChangeDirectionFailureBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(ignoreChangeDirectionFailureBranchResult, changeDirectionBranch2Result);
+    ignoreChangeDirectionFailureBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(ignoreChangeDirectionFailureBranchTree, moveInCoverSelectorBranchTree);
+    TreeBranch* checkShouldMoveInCoverBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(&checkShouldMoveInCoverBranch, ignoreChangeDirectionFailureBranchTree);
+    TreeBranch updateCoverLocationDataBranch;
+    TreeBranch* updateCoverLocationDataBranchResult = CombatBehaviorTree_AddNode(&updateCoverLocationDataBranch, "Update Cover Location Data", updateCoverLocationDataNode);
+    TreeBranch* updateCoverLocationDataBranchTree = CombatBehaviorTree_TreeBuilder_operator_comma(updateCoverLocationDataBranchResult, checkShouldMoveInCoverBranchTree);
+    TreeBranch moveInCoverSequenceBranch;
+    TreeBranch* moveInCoverSequenceBranchResult = CombatBehaviorTree_AddNode(&moveInCoverSequenceBranch, "Move In Cover Sequence", moveInCoverSequenceNode);
+    TreeBranch* moveInCoverSequenceBranchTree = CombatBehaviorTree_TreeBuilder_operator_index(moveInCoverSequenceBranchResult, updateCoverLocationDataBranchTree);
+    TreeNode* root = CombatBehaviorTree_TreeBuilder_GetNode(moveInCoverSequenceBranchTree);
+    CombatBehaviorTree_CreateTree(tree, root);
+    moveInCoverSequenceBranch.Release();
+    updateCoverLocationDataBranch.Release();
+    checkShouldMoveInCoverBranch.Release();
+    ignoreChangeDirectionFailureBranch.Release();
+    changeDirectionBranch2.Release();
+    moveInCoverSelectorBranch.Release();
+    moveInCoverChanceSelectorBranch.Release();
+    pairedRushBranch.Release();
+    flankCoverBranch.Release();
+    advanceRushSelectorBranch.Release();
+    advanceCoverBranch.Release();
+    rushFromCoverBranch.Release();
+    changeCoverStanceBranch.Release();
+    changeCoverPositionBranch.Release();
+    changeCoverBranch.Release();
+    changeDirectionBranch.Release();
+    forceSuccessBranch.Release();
+}
+}   // namespace ns_CombatBehaviorMoveInCover_Initialize
+
+// @f4 0x1411c4630
+namespace ns_lambda_06d5158c_operator_call {
+// The weapon, equipped-item and lambda types have no shared header yet; minimal local layouts follow.
+
+class TESObjectWEAP
+{
+public:
+    struct InstanceData
+    {
+        uint8_t pad000[0x110];
+        union { uint32_t flags; struct { uint32_t uiLowFlags : 3; uint32_t bFlag08 : 1; } bits; };  // +0x110
+    };
+
+    float GetShotsPerSecond(const InstanceData* apInstanceData) const;
+
+    uint8_t pad000[0x198];
+    InstanceData weaponData;  // +0x198
+};
+
+struct EquippedWeaponData
+{
+    uint8_t pad00[0x18];
+    uint32_t ammoCount;  // +0x18
+};
+
+struct EquippedItem
+{
+    TESObjectWEAP* pObject;                      // +0x00
+    TESObjectWEAP::InstanceData* pInstanceData;  // +0x08
+    void* pEquipSlot;                            // +0x10
+    uint32_t equipIndex;                         // +0x18
+    EquippedWeaponData* pData;                   // +0x20
+};
+
+extern SettingT<GameSettingCollection> iCombatCoverBlindFireMinClipCount;
+extern SettingT<GameSettingCollection> fCombatCoverBlindFireMinRateOfFire;
+
+class lambda_06d5158cdce3d907b2f71d3ced7576c3
+{
+public:
+    int operator()(const EquippedItem& arEquippedWeapon) const;
+
+    bool* pbCanBlindFire;
+};
+
+// src: PC_PDB_2019 0x1411c4630
+int lambda_06d5158cdce3d907b2f71d3ced7576c3::operator()(const EquippedItem& arEquippedWeapon) const
+{
+    float fMinRate;
+    *pbCanBlindFire = arEquippedWeapon.pData->ammoCount > (uint32_t)iCombatCoverBlindFireMinClipCount.uValue.i
+        && !(arEquippedWeapon.pInstanceData ? (bool)arEquippedWeapon.pInstanceData->bits.bFlag08 : (bool)arEquippedWeapon.pObject->weaponData.bits.bFlag08)
+        && (fMinRate = fCombatCoverBlindFireMinRateOfFire.uValue.f,
+            arEquippedWeapon.pObject->GetShotsPerSecond(arEquippedWeapon.pInstanceData) > fMinRate);
+    return *pbCanBlindFire == false;
+}
+}   // namespace ns_lambda_06d5158c_operator_call
+
+// @f4 0x1411c4730
+namespace ns_CombatPathingGoalPolicyFindFlankCover_CheckAngle {
+// Direction of the vector (x, y) as an angle in [0, 2*pi).  src: reasoned name
+extern "C" float NiPoint3_GetZAngleFromVector(float* direction);
+
+// Shortest angular difference between two angles, in radians.  src: reasoned name
+extern "C" float GetAngleDelta_float_float(float angleA, float angleB);
+
+// The two limits multiplied into the comparison threshold.  src: reasoned name
+extern "C" const float fCombatCoverFlankTargetAimAngle_uValue_str;
+extern "C" const float DEG_1_CombatBehaviorUseCover;
+
+// A point in world space.  src: reasoned name
+struct WorldPoint {
+    WorldPoint() {}
+    WorldPoint(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+
+    float x;  // +0x00
+    float y;  // +0x04
+    float z;  // +0x08
+};
+
+// The placed object the test runs against.  src: reasoned name
+struct WorldObject {
+    char pad4c[0x4c];
+    float x;  // +0x4c
+    float y;  // +0x50
+    float z;  // +0x54
+};
+
+// The holder: the tested object and a reference angle.  src: reasoned name
+struct AngleTester {
+    char pad08[0x08];
+    WorldObject* object;  // +0x08
+    float angle;          // +0x10
+};
+
+// True when the point lies outside the tested object's angular limit.
+bool CombatPathingGoalPolicyFindFlankCover_CheckAngle(AngleTester* self, WorldPoint* point)
+{
+    WorldObject* object = self->object;
+
+    WorldPoint delta(point->x - object->x,
+                     point->y - object->y,
+                     point->z - object->z);
+
+    float direction = NiPoint3_GetZAngleFromVector(&delta.x);
+    float difference = GetAngleDelta_float_float(direction, self->angle);
+    float magnitude = difference < 0.0f ? -difference : difference;
+
+    return magnitude > DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimAngle_uValue_str;
+}
+}   // namespace ns_CombatPathingGoalPolicyFindFlankCover_CheckAngle
+
+// @f4 0x1411c47b0
+namespace ns_CombatPathingGoalPolicyFindFlankCover_IsGoal {
+extern uint64_t CombatPathingGoalPolicyFindCover_IsGoal(uint64_t, uint64_t);
+extern uint64_t CombatPathingGoalPolicyFindFlankCover_CheckAngle(uint64_t, uint64_t);
+
+uint64_t CombatPathingGoalPolicyFindFlankCover_IsGoal(uint64_t argument1,int64_t argument2)
+{
+  char value1;
+  uint64_t value2;
+
+  if (*(char *)(argument2 + 0x26) != '\x01') {
+    value1 = (char)(CombatPathingGoalPolicyFindFlankCover_CheckAngle((uint64_t)(argument1), (uint64_t)(argument2 + 0x10)));
+    if (value1 == '\0') {
+      return 0;
+    }
+  }
+  value2 = CombatPathingGoalPolicyFindCover_IsGoal((uint64_t)(argument1), (uint64_t)(argument2));
+  return value2;
+}
+}   // namespace ns_CombatPathingGoalPolicyFindFlankCover_IsGoal
+
+// @f4 0x1411c4800
+namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame {
+uint64_t CombatPathingGoalPolicyFindCover_SaveGame();
+uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
+
+uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(uint64_t arg1, uint64_t arg2)
+{
+    CombatPathingGoalPolicyFindCover_SaveGame();
+    const float value261 = *reinterpret_cast<const float*>(arg1 + 0x10);
+    const uint32_t value311 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+    const uint32_t value371 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
+    if (!((value311 + 4) <= value371)) {
+        BGSSaveGameBuffer_ExpandBuffer(arg2, (value311 + 4));
+    }
+    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+    const uint64_t value551 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+    *reinterpret_cast<float*>(static_cast<uint64_t>(value521) + value551) = value261;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x14) = (value311 + 4);
+    return value551;
+}
+}   // namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame
+
+// @f4 0x1411c4860
+namespace ns_CombatPathingGoalPolicyFindFlankCover_LoadGame {
+struct Object;
+
+struct Member10_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x10];
+	Member10_Object k10;
+};
+
+void CombatPathingGoalPolicyFindCover_LoadGame();
+void BGSLoadGameBuffer_LoadDataEndian(unsigned __int64, void*, unsigned int, unsigned int);
+
+void CombatPathingGoalPolicyFindFlankCover_LoadGame(Object* apThis, unsigned __int64 auiArg1)
+{
+	CombatPathingGoalPolicyFindCover_LoadGame();
+	BGSLoadGameBuffer_LoadDataEndian(auiArg1, &apThis->k10, 4, 4);
+}
+}   // namespace ns_CombatPathingGoalPolicyFindFlankCover_LoadGame
+
+// @f4 0x1411c48c0
+namespace ns_lambda_8843e561_operator_call {
+struct Point3
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct PositionedObject
+{
+    std::aligned_storage<0xd0, 8>::type referenceState;
+    Point3 position;
+};
+
+struct OriginReference
+{
+    void* owner;
+    const PositionedObject* origin;
+};
+
+extern float fCombatCoverFlankTargetAimCone_uValue_str;
+extern float DEG_1_CombatBehaviorUseCover;
+
+bool Actor_IsPointInAimCone(const PositionedObject* origin, const Point3* point, float range);
+
+struct RangeCountVisitor
+{
+    const OriginReference* reference;
+    uint32_t* count;
+    unsigned int lambda_8843e561_operator_call(const PositionedObject& candidate) const;
+};
+
+unsigned int RangeCountVisitor::lambda_8843e561_operator_call(const PositionedObject& candidate) const
+{
+    const OriginReference* context = reference;
+    const float distanceScale = DEG_1_CombatBehaviorUseCover;
+    const PositionedObject* origin = context->origin;
+    const Point3& position = candidate.position;
+    if (Actor_IsPointInAimCone(origin, &position, distanceScale * fCombatCoverFlankTargetAimCone_uValue_str))
+    {
+        ++*count;
+    }
+    return 1;
+}
+}   // namespace ns_lambda_8843e561_operator_call
+
+// @f4 0x1411c4920
+namespace ns_lambda_64589acd_operator_call {
+// Evaluates the value for the given key.  src: traced callee
+extern "C" float Actor_GetAmmoClipPercentage(void* pObject, int iKey);
+
+// The comparison threshold.  src: data in the executable (0.75f)
+extern "C" const float fCombatCoverWaitReloadClipPercentage_uValue_str;
+
+// The key object.  src: reasoned name
+struct Key {
+    uint8_t m_pad00[0x18];
+    int32_t m_iField18;   // +0x18
+};
+
+// The inner object providing the evaluation target.  src: reasoned name
+struct Inner {
+    void* m_pad00;
+    void* m_pField08;   // +0x08
+};
+
+// The outer object.  src: reasoned name
+struct Self {
+    Inner* m_pField00;   // +0x00
+};
+
+// Reports whether the evaluated value reaches the threshold.
+// src: reasoned name
+//
+// Keeping the threshold in a local holds it in xmm6 across the call, and the
+// int return makes cl zero eax before the `setbe`.
+int lambda_64589acd_operator_call(Self* self, Key* pKey)
+{
+    float fThreshold = fCombatCoverWaitReloadClipPercentage_uValue_str;
+    void* pTarget = self->m_pField00->m_pField08;
+
+    float fValue = Actor_GetAmmoClipPercentage(pTarget, pKey->m_iField18);
+
+    return !(fValue < fThreshold);
+}
+}   // namespace ns_lambda_64589acd_operator_call
+
+// @f4 0x1411c4970
+namespace ns_lambda_8ffdb72e_operator_call {
+// Object whose first word keys the handle it owns.
+struct HandleOwner
+{
+    uint32_t key;   // +0x00
+};
+
+// Opaque entry of the global handle store.
+struct HandleEntry;
+
+// The store keeps its entry table 0x200 bytes into the global object.
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, void* entry, uint32_t key);
+
+// Drops the handle held through the pointer to pointer when it is set.
+bool lambda_8ffdb72e_operator_call(HandleOwner* owner, void** handle)
+{
+    void* entry = *handle;
+    if (entry)
+    {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation((char*)BSTSingletonSDMBase_pinstanceS_2 + 0x200, entry, owner->key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_8ffdb72e_operator_call
+
+// @f4 0x1411c49f0
+namespace ns_lambda_16c30d48_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_16c30d48_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_16c30d48_operator_call
+
+// @f4 0x1411c4a80
+namespace ns_lambda_efde1f3b_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_efde1f3b_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_efde1f3b_operator_call
+
+// @f4 0x1411c4aa0
+namespace ns_lambda_efde1f3b_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_efde1f3b_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_efde1f3b_helper_func_cdecl
+
+// @f4 0x1411c4af0
+namespace ns_lambda_c47b23b5_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_c47b23b5_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_c47b23b5_operator_call
+
+// @f4 0x1411c4b40
+namespace ns_lambda_c47b23b5_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_c47b23b5_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_c47b23b5_helper_func_cdecl
+
+// @f4 0x1411c4be0
+namespace ns_lambda_75ca4eea_operator_call {
+// src: modding community (TESForm, formType at 0x1A)
+struct TESForm
+{
+    uint64_t vtable;
+    uint64_t unk08;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint16_t unk18;
+    uint8_t formType;
+};
+
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void* array, TESForm* const& form);
+
+struct FormTypeFilter
+{
+    const uint8_t* formType;
+    void** array;
+};
+
+uint32_t lambda_75ca4eea_operator_call(const FormTypeFilter* filter, TESForm* const& form)
+{
+    if (form->formType == *filter->formType)
+    {
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*filter->array, form);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_75ca4eea_operator_call
+
+// @f4 0x1411c4c20
+namespace ns_lambda_bdea5f77_operator_call {
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
+
+int lambda_bdea5f77_operator_call(void* apArg1)
+{
+    apArg1 = *(void**)*(void**)(apArg1);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
+    return 1;
+}
+}   // namespace ns_lambda_bdea5f77_operator_call
+
+// @f4 0x1411c4cc0
+namespace ns_lambda_580d7e7f_operator_call {
+// The threshold the measured value is compared against.  src: data in the executable
+extern "C" float fCombatCoverWaitReloadClipPercentage_uValue_str;
+
+// Measures the value for the given id.  src: traced callee
+extern "C" float Actor_GetAmmoClipPercentage(void* pObject, uint32_t uId);
+
+// The innermost object holding the measured field.  src: reasoned name
+struct MeasureTarget {
+    uint8_t m_pad00[8];
+    void* m_pField08;   // +0x08
+};
+
+// The middle object.  src: reasoned name
+struct MeasureOwner {
+    MeasureTarget* m_pField00;   // +0x00
+};
+
+// The object passed to the function.  src: reasoned name
+struct MeasureSelf {
+    MeasureOwner* m_pField00;   // +0x00
+};
+
+// The argument record.  src: reasoned name
+struct MeasureArg {
+    uint8_t m_pad00[0x18];
+    uint32_t m_uField18;   // +0x18
+};
+
+// Returns 1 when the measured value reaches the threshold, 0 otherwise.
+// src: reasoned name
+int lambda_580d7e7f_operator_call(MeasureSelf* self, MeasureArg* arg)
+{
+    float fThreshold = fCombatCoverWaitReloadClipPercentage_uValue_str;
+    float fValue = Actor_GetAmmoClipPercentage(self->m_pField00->m_pField00->m_pField08,
+                                 arg->m_uField18);
+    return !(fValue < fThreshold);
+}
+}   // namespace ns_lambda_580d7e7f_operator_call
+
+// @f4 0x1411c4d20
+namespace ns_lambda_e0849816_operator_call {
+struct Form
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint16_t unk18;
+    uint8_t formType;
+};
+
+struct Collector
+{
+    void* unk00;
+};
+
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
+
+struct Functor
+{
+    const uint8_t* formType;
+    Collector** collector;
+
+    uint32_t operator()(Form** form) const
+    {
+        if ((*form)->formType == *formType)
+            BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add((*collector)->unk00, form);
+        return 1;
+    }
+};
+
+uint32_t lambda_e0849816_operator_call(Functor* self, Form** form)
+{
+    return (*self)(form);
+}
+}   // namespace ns_lambda_e0849816_operator_call
+
+// @f4 0x1411c4e20
+namespace ns_lambda_1639204b_operator_call {
+// src: reasoned
+class BGSEquipIndex { public: uint32_t index; };
+class Actor { public: float GetAmmoClipPercentage(BGSEquipIndex aIndex) const; };
+struct ActorHolder { void* pad; Actor* pActor; };
+struct ItemData { uint8_t pad[0x1a]; uint8_t type; };
+struct ItemRef { ItemData* pItem; uint8_t pad[0x10]; BGSEquipIndex equipIndex; };
+struct Lambda {
+    const uint8_t* pType;
+    ActorHolder*** ppHolder;
+};
+extern float fCombatCoverWaitReloadClipPercentage_uValue_str;
+int lambda_1639204b_operator_call(const Lambda* self, const ItemRef* pRef)
+{
+    ItemData* item = pRef->pItem;
+    if (item->type == *self->pType) {
+        float limit = fCombatCoverWaitReloadClipPercentage_uValue_str;
+        Actor* actor = (**self->ppHolder)->pActor;
+        float pct = actor->GetAmmoClipPercentage(pRef->equipIndex);
+        return !(limit > pct);
+    }
+    return true;
+}
+}   // namespace ns_lambda_1639204b_operator_call
+
+// @f4 0x1411c4e90
+namespace ns_lambda_e359574c_operator_call {
+struct Object {
+    virtual void unk00();
+    virtual void unk08();
+
+    void Release()
+    {
+        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
+            unk08();
+    }
+
+    long packedRefCount;
+};
+
+struct Reference_1411c4e90 {
+    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
+    Object handleRef;
+};
+
+struct PathSource {
+    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
+    const void* points;
+    uint64_t unk98;
+    uint32_t pointCount;
+};
+
+struct Params {
+    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38;
+    PathSource* source;
+    uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
+    float radius;
+};
+
+struct Filter {
+    Params* params;
+};
+
+struct __declspec(align(16)) ReferenceHolder {
+    Reference_1411c4e90* pointer;
+};
+
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t* handle, Reference_1411c4e90** reference);
+float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Reference_1411c4e90* reference, const void* points);
+
+static inline const void* PointsOrNull(const PathSource* source)
+{
+    return source->pointCount == 0 ? 0 : source->points;
+}
+
+static inline bool IsBeyondRadius(const Filter* self, Reference_1411c4e90* reference)
+{
+    float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(reference, PointsOrNull(self->params->source));
+    float radius = self->params->radius;
+    return distance > radius * radius;
+}
+
+// src: PC_PDB_2019 0x1411c4e90
+int lambda_e359574c_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+{
+    uint32_t isOutside = 0;
+    uint32_t target = *ahPartner;
+    ReferenceHolder sppartner;
+    sppartner.pointer = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, &sppartner.pointer);
+
+    Reference_1411c4e90* reference = sppartner.pointer;
+    if (!reference || IsBeyondRadius(self, reference))
+        isOutside = 1;
+    *arbRemove = (uint8_t)isOutside;
+
+    if (reference)
+        reference->handleRef.Release();
+    return 1;
+}
+}   // namespace ns_lambda_e359574c_operator_call
+
+// @f4 0x1411c4f60
+namespace ns_lambda_4259d04d_operator_call {
+struct Reference_1411c4e90;
+struct Reference_140853bf0;
+
+struct Object {
+    virtual void unk00();
+    virtual void unk08();
+
+    void Release()
+    {
+        if ((_InterlockedDecrement(&packedRefCount) & 0x3ff) == 0)
+            unk08();
+    }
+
+    long packedRefCount;
+};
+
+struct Reference_1411c4f60 {
+    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18;
+    Object handleRef;
+};
+
+struct PathSource {
+    uint64_t field00; uint64_t unk08; uint64_t unk10; uint64_t unk18; uint64_t unk20; uint64_t unk28; uint64_t unk30; uint64_t unk38; uint64_t unk40; uint64_t unk48; uint64_t unk50; uint64_t unk58; uint64_t unk60; uint64_t unk68; uint64_t unk70; uint64_t unk78; uint64_t unk80; uint64_t unk88;
+    const void* points;
+    uint64_t unk98;
+    uint32_t pointCount;
+};
+
+struct Params {
+    uint64_t field00; uint64_t field08; uint64_t field10; uint64_t field18; uint64_t field20; uint64_t field28; uint64_t field30; uint64_t field38; uint64_t field40; uint64_t field48; uint64_t field50; uint64_t field58; uint64_t field60; uint64_t field68; uint64_t field70;
+    PathSource* source;
+    uint64_t field80; uint64_t field88; uint64_t field90; uint64_t field98; uint64_t fieldA0; uint64_t fieldA8; uint64_t fieldB0; uint64_t fieldB8; uint64_t fieldC0;
+    float radius;
+};
+
+struct Filter {
+    Params* params;
+};
+
+struct __declspec(align(16)) ReferenceHolder {
+    Reference_1411c4f60* pointer;
+};
+void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const uint32_t*,Reference_1411c4e90**);
+float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Reference_1411c4e90*,const void*);
+
+static inline const void* PointsOrNull(const PathSource* source)
+{
+    return source->pointCount == 0 ? 0 : source->points;
+}
+
+static inline bool IsBeyondRadius(const Filter* self, Reference_1411c4f60* reference)
+{
+    float distance = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3((Reference_1411c4e90*)((Reference_140853bf0*)reference), PointsOrNull(self->params->source));
+    float radius = self->params->radius;
+    return distance > radius * radius;
+}
+
+// src: PC_PDB_2019 0x1411c4f60
+int lambda_4259d04d_operator_call(Filter* self, const uint32_t* ahPartner, uint8_t* arbRemove)
+{
+    uint32_t isOutside = 0;
+    uint32_t target = *ahPartner;
+    ReferenceHolder sppartner;
+    sppartner.pointer = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&target, (Reference_1411c4e90**)((Reference_140853bf0**)&sppartner.pointer));
+
+    Reference_1411c4f60* reference = sppartner.pointer;
+    if (!reference || IsBeyondRadius(self, reference))
+        isOutside = 1;
+    *arbRemove = (uint8_t)isOutside;
+
+    if (reference)
+        reference->handleRef.Release();
+    return 1;
+}
+}   // namespace ns_lambda_4259d04d_operator_call
+
+// @f4 0x1411c5190
+namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUseCover {
+struct CombatBehaviorTreeNode;
+struct CombatBehaviorStack {
+    unsigned char* pBuffer;
+    unsigned int uiBufferSize, uiSize;
+};
+struct BehaviorFrame {
+    const CombatBehaviorTreeNode* node;
+    unsigned int offset;
+};
+struct BehaviorFrames {
+    unsigned int capacity;
+    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
+    unsigned int size;
+    const BehaviorFrame* data() const {
+        return (capacity & 0x80000000) ? storage.local : storage.heap;
+    }
+};
+class CombatBehaviorThread {
+public:
+    struct ObjectPtr {
+        CombatBehaviorThread* pThread;
+        unsigned int uiStackIndex;
+    };
+    static CombatBehaviorThread* Current();
+    CombatBehaviorStack Stack;
+    BehaviorFrames StackFrameArray;
+    unsigned int uiStackPosition;
+    ObjectPtr ContextPtr;
+};
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
+class CombatBehaviorContextCover {};
+template<class Context, class FunctionType> class CombatBehaviorMemberFunc { public: FunctionType Function; };
+template<class E> class CombatBehaviorExpression {
+public:
+    E Expression;
+    template<class T> operator T() const;
+};
+template<class Context> inline Context* CurrentBehaviorContext() {
+    CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
+    return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
+}
+// src: PC_PDB_2019 0x1411c5190
+template<> template<>
+CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const> >::operator unsigned int() const {
+    return (CurrentBehaviorContext<CombatBehaviorContextCover>()->*Expression.Function)();
+}
+}   // namespace ns_CombatBehaviorExpression_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUseCover
+
+// @f4 0x1411c51f0
+namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUseCover {
+struct CombatBehaviorTreeNode;
+struct CombatBehaviorStack {
+    unsigned char* pBuffer;
+    unsigned int uiBufferSize, uiSize;
+};
+struct BehaviorFrame {
+    const CombatBehaviorTreeNode* node;
+    unsigned int offset;
+};
+struct BehaviorFrames {
+    unsigned int capacity;
+    union { BehaviorFrame* heap; BehaviorFrame local[16]; } storage;
+    unsigned int size;
+    const BehaviorFrame* data() const {
+        return (capacity & 0x80000000) ? storage.local : storage.heap;
+    }
+};
+class CombatBehaviorThread {
+public:
+    struct ObjectPtr {
+        CombatBehaviorThread* pThread;
+        unsigned int uiStackIndex;
+    };
+    static CombatBehaviorThread* Current();
+    CombatBehaviorStack Stack;
+    BehaviorFrames StackFrameArray;
+    unsigned int uiStackPosition;
+    ObjectPtr ContextPtr;
+};
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+inline CombatBehaviorThread* CombatBehaviorThread::Current(){return CombatBehaviorController_pCurrentThread;}
+class CombatBehaviorContextCover {};
+template<class Context, class FunctionType> class CombatBehaviorMemberFunc {
+public:
+    FunctionType Function;
+    template<class T> operator T() const;
+};
+template<class Context> inline Context* CurrentBehaviorContext() {
+    CombatBehaviorThread::ObjectPtr c = CombatBehaviorThread::Current()->ContextPtr;
+    return reinterpret_cast<Context*>(c.pThread->Stack.pBuffer + c.pThread->StackFrameArray.data()[c.uiStackIndex].offset);
+}
+// src: PC_PDB_2019 0x1411c51f0
+template<> template<>
+CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>::operator unsigned int() const {
+    return (CurrentBehaviorContext<CombatBehaviorContextCover>()->*Function)();
+}
+}   // namespace ns_CombatBehaviorMemberFunc_operator_cast_unsigned_int_unsigned_int_CombatBehaviorUseCover
+
+// @f4 0x1411c5470
+namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorUseCover_2 {
+class CombatBehaviorTreeNode;
+class CombatBehaviorThread;
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+class CombatBehaviorContextCover
+{
+public:
+    void* pVtable;   // 0x00
+};
+
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    uint32_t capacity;
+    union
+    {
+        void* heap;
+        char local[N];
+    };
+};
+
+// One frame of the behaviour thread: the node and the offset of its context on the byte stack.
+struct CombatBehaviorStackFrame
+{
+    const CombatBehaviorTreeNode* pNode;   // 0x00
+    uint32_t uiStackOffset;                // 0x08
+};
+
+struct CombatBehaviorStackFrameArray : BSTSmallArrayHeapAllocator<16 * sizeof(CombatBehaviorStackFrame)>, BSTArrayBase
+{
+    const CombatBehaviorStackFrame* GetData() const
+    {
+        return (capacity & 0x80000000) ? reinterpret_cast<const CombatBehaviorStackFrame*>(local) : static_cast<const CombatBehaviorStackFrame*>(heap);
+    }
+};
+
+class CombatBehaviorStack
+{
+public:
+    uint8_t* pBuffer;        // 0x00
+    uint32_t uiBufferSize;   // 0x08
+    uint32_t uiSize;         // 0x0C
+};
+
+class CombatBehaviorThread
+{
+public:
+    struct ObjectPtr
+    {
+        CombatBehaviorThread* pThread;   // 0x00
+        uint32_t uiStackIndex;           // 0x08
+
+        template <class T>
+        T* Get() const
+        {
+            return reinterpret_cast<T*>(pThread->Stack.pBuffer + pThread->StackFrameArray.GetData()[uiStackIndex].uiStackOffset);
+        }
+    };
+
+    // The context object of the current thread's context frame.
+    template <class T>
+    static T* GetCurrentContext()
+    {
+        CombatBehaviorThread* pCurrent = CombatBehaviorController_pCurrentThread;
+        ObjectPtr kContext = pCurrent->ContextPtr;
+        return kContext.Get<T>();
+    }
+
+    CombatBehaviorStack Stack;                       // 0x000
+    CombatBehaviorStackFrameArray StackFrameArray;   // 0x010
+    uint32_t uiStackPosition;                        // 0x120
+    ObjectPtr ContextPtr;                            // 0x128
+};
+
+template <class Context, class Func>
+class CombatBehaviorMemberFunc
+{
+public:
+    bool operator()() const { return (CombatBehaviorThread::GetCurrentContext<Context>()->*pFunc)(); }
+
+    Func pFunc;   // 0x00
+};
+
+struct OpNot
+{
+};
+
+template <class Expr, class Op>
+class CombatBehaviorUnaryExpression
+{
+public:
+    Expr kExpression;   // 0x00
+};
+
+template <class E>
+class CombatBehaviorExpression;
+
+template <class Expr, class Op>
+class CombatBehaviorExpression<CombatBehaviorUnaryExpression<Expr, Op> >
+{
+public:
+    template <class T>
+    operator T() const;
+
+    CombatBehaviorUnaryExpression<Expr, Op> kExpression;   // 0x00
+};
+
+typedef CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const> CoverMemberFunc;
+
+// Negates the cover context member function result.
+// src: PC_PDB_2019 0x1411c5470
+template <>
+template <>
+CombatBehaviorExpression<CombatBehaviorUnaryExpression<CoverMemberFunc, OpNot> >::operator bool() const
+{
+    return !(CombatBehaviorThread::GetCurrentContext<CombatBehaviorContextCover>()->*kExpression.kExpression.pFunc)();
+}
+}   // namespace ns_CombatBehaviorExpression_operator_cast_bool_bool_CombatBehaviorUseCover_2
+
+// @f4 0x1411c5570
+namespace ns_CombatBehaviorUnaryExpression_operator_cast_bool_bool_CombatBehaviorUseCover {
+class CombatBehaviorTreeNode;
+class CombatBehaviorThread;
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+class CombatBehaviorContextCover
+{
+public:
+    void* pVtable;   // 0x00
+};
+
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator
+{
+public:
+    uint32_t capacity;
+    union
+    {
+        void* heap;
+        char local[N];
+    };
+};
+
+// One frame of the behaviour thread: the node and the offset of its context on the byte stack.
+struct CombatBehaviorStackFrame
+{
+    const CombatBehaviorTreeNode* pNode;   // 0x00
+    uint32_t uiStackOffset;                // 0x08
+};
+
+struct CombatBehaviorStackFrameArray : BSTSmallArrayHeapAllocator<16 * sizeof(CombatBehaviorStackFrame)>, BSTArrayBase
+{
+    const CombatBehaviorStackFrame* GetData() const
+    {
+        return (capacity & 0x80000000) ? reinterpret_cast<const CombatBehaviorStackFrame*>(local) : static_cast<const CombatBehaviorStackFrame*>(heap);
+    }
+};
+
+class CombatBehaviorStack
+{
+public:
+    uint8_t* pBuffer;        // 0x00
+    uint32_t uiBufferSize;   // 0x08
+    uint32_t uiSize;         // 0x0C
+};
+
+class CombatBehaviorThread
+{
+public:
+    struct ObjectPtr
+    {
+        CombatBehaviorThread* pThread;   // 0x00
+        uint32_t uiStackIndex;           // 0x08
+
+        template <class T>
+        T* Get() const
+        {
+            return reinterpret_cast<T*>(pThread->Stack.pBuffer + pThread->StackFrameArray.GetData()[uiStackIndex].uiStackOffset);
+        }
+    };
+
+    // The context object of the current thread's context frame.
+    template <class T>
+    static T* GetCurrentContext()
+    {
+        CombatBehaviorThread* pCurrent = CombatBehaviorController_pCurrentThread;
+        ObjectPtr kContext = pCurrent->ContextPtr;
+        return kContext.Get<T>();
+    }
+
+    CombatBehaviorStack Stack;                       // 0x000
+    CombatBehaviorStackFrameArray StackFrameArray;   // 0x010
+    uint32_t uiStackPosition;                        // 0x120
+    ObjectPtr ContextPtr;                            // 0x128
+};
+
+template <class Context, class Func>
+class CombatBehaviorMemberFunc
+{
+public:
+    bool operator()() const { return (CombatBehaviorThread::GetCurrentContext<Context>()->*pFunc)(); }
+
+    Func pFunc;   // 0x00
+};
+
+struct OpNot
+{
+};
+
+template <class Expr, class Op>
+class CombatBehaviorUnaryExpression
+{
+public:
+    template <class T>
+    operator T() const;
+
+    Expr kExpression;   // 0x00
+};
+
+typedef CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const> CoverMemberFunc;
+
+// Negates the search context member function's result.
+// src: PC_PDB_2019 0x1411c5570
+template <>
+template <>
+CombatBehaviorUnaryExpression<CoverMemberFunc, OpNot>::operator bool() const
+{
+    return !(CombatBehaviorThread::GetCurrentContext<CombatBehaviorContextCover>()->*kExpression.pFunc)();
+}
+}   // namespace ns_CombatBehaviorUnaryExpression_operator_cast_bool_bool_CombatBehaviorUseCover
+
+// @f4 0x1411c55d0
+namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorUseCover {
+struct ValueField
+{
+    float value;
+    uint8_t unknown004[4];
+};
+
+struct Value
+{
+    uint64_t unknown000;
+    ValueField value008;
+};
+
+Value* CombatBehaviorExpression_operator_cast_float(Value* object, Value* output, const float* source)
+{
+    Value result;
+    result.unknown000 = object->unknown000;
+    result.value008.value = *source;
+    output->unknown000 = result.unknown000;
+    output->value008 = result.value008;
+    return output;
+}
+}   // namespace ns_CombatBehaviorExpression_operator_cast_float_CombatBehaviorUseCover
+
+// @f4 0x1411c5600
+namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorUseCover {
+BSFixedString* BSFixedString_ctor_char(BSFixedString* str, const char* text);              // BSFixedString(const char*)
+BSFixedString* BSFixedString_operator_assign_BSFixedString_2(BSFixedString* str, const BSFixedString* other);    // BSFixedString::operator=
+void BSFixedString_dtor(BSFixedString* str);                                           // ~BSFixedString
+int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);            // sprintf_s
+
+struct CombatBehaviorConditionalNode {
+    void* vtable;        // 00
+    BSFixedString name;  // 08
+};
+
+CombatBehaviorConditionalNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_2(void* parent, bool attach);
+void CombatBehaviorTreeNode_AddChild(CombatBehaviorConditionalNode* node, void* condition);
+
+class CombatBehaviorTreeBuilder {
+public:
+    CombatBehaviorTreeBuilder* AddConditionalNode(const char* name, void* parent, void* condition);
+};
+
+void CombatBehaviorTree_AddNode(CombatBehaviorTreeBuilder* builder, const char* name, void* condition);
+
+// src: STRING "ConditionalNode - %s" (creates a named conditional node and registers it with the builder)
+CombatBehaviorTreeBuilder* CombatBehaviorTreeBuilder::AddConditionalNode(const char* name, void* parent,
+                                                                                         void* condition)
+{
+    CombatBehaviorConditionalNode* node = CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_2(parent, true);
+    char buffer[260];
+    BSsprintf_char_u_int64_char(buffer, sizeof(buffer), "ConditionalNode - %s", name);
+    BSFixedString nodeName;
+    BSFixedString_operator_assign_BSFixedString_2(&node->name, BSFixedString_ctor_char(&nodeName, buffer));
+    BSFixedString_dtor(&nodeName);
+    CombatBehaviorTreeNode_AddChild(node, condition);
+    CombatBehaviorTree_AddNode(this, name, condition);
+    return this;
+}
+}   // namespace ns_CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorUseCover
+
+// @f4 0x1411c58c0
+namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUseCover {
+void CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover(void* apThis);
+
+void* CombatBehaviorTree_AddValueNode_CombatBehaviorUseCover(void* apThis)
+{
+	CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover(apThis);
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorTree_AddValueNode_CombatBehaviorUseCover
+
+// @f4 0x1411c58e0
+namespace ns_CombatBehaviorTree_AddValueNodeF_CombatBehaviorUseCover {
+void CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover_2(void* apThis);
+
+void* CombatBehaviorTree_AddValueNodeF_CombatBehaviorUseCover(void* apThis)
+{
+	CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover_2(apThis);
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorTree_AddValueNodeF_CombatBehaviorUseCover
+
+// @f4 0x1411c5900
+namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover {
+struct Allocator {
+    uint32_t state;
+};
+
+struct FixedString {
+    const char* data;
+};
+
+struct Node {
+    void* vtable;
+    char field_08[0x20];
+    void* field_28;
+    void* field_30;
+};
+
+struct Owner {
+    char field_00[8];
+    FixedString field_08;
+};
+
+extern Allocator MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern char CombatBehaviorTreeValueNodeT_vftable_33;
+
+void MemoryManager_UpdateInitState(Allocator* allocator, int* guard);
+void* MemoryManager_Allocate(Allocator* allocator, size_t size, uint32_t alignment, bool flag);
+void CombatBehaviorTreeNode_ctor(Node* node);
+FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
+void BSFixedString_operator_assign_BSFixedString_2(FixedString* target, FixedString* source);
+void BSFixedString_dtor(FixedString* string);
+int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
+
+// Builds a node, registers the name on the owner and hands the node to the result.
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover(void* result, const char* name, void** value, Owner* owner)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    Node* memory = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false));
+    Node* node;
+    if (memory) {
+        CombatBehaviorTreeNode_ctor(memory);
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_33;
+        memory->field_28 = owner;
+        memory->field_30 = *value;
+        node = memory;
+    } else {
+        node = 0;
+    }
+    FixedString string;
+    BSFixedString_operator_assign_BSFixedString_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
+    BSFixedString_dtor(&string);
+    char buffer[0x104];
+    BSsprintf_char_u_int64_char(buffer, 0x104, "ValueNode - %s", name);
+    CombatBehaviorTree_AddNode(result, buffer, node);
+    return result;
+}
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover
+
+// @f4 0x1411c59f0
+namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover_2 {
+struct Allocator {
+    uint32_t state;
+};
+
+struct FixedString {
+    const char* data;
+};
+
+struct Node {
+    void* vtable;
+    char field_08[0x20];
+    void* field_28;
+    void* field_30;
+};
+
+struct Owner {
+    char field_00[8];
+    FixedString field_08;
+};
+
+extern Allocator MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern char CombatBehaviorTreeValueNodeT_vftable_32;
+
+void MemoryManager_UpdateInitState(Allocator* allocator, int* guard);
+void* MemoryManager_Allocate(Allocator* allocator, size_t size, uint32_t alignment, bool flag);
+void CombatBehaviorTreeNode_ctor(Node* node);
+FixedString* BSFixedString_ctor_char(FixedString* string, const char* text);
+void BSFixedString_operator_assign_BSFixedString_2(FixedString* target, FixedString* source);
+void BSFixedString_dtor(FixedString* string);
+int BSsprintf_char_u_int64_char(char* buffer, size_t size, const char* format, ...);
+void CombatBehaviorTree_AddNode(void* result, const char* text, Node* node);
+
+// Builds a node, registers the name on the owner and hands the node to the result.
+void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover_2(void* result, const char* name, void** value, Owner* owner)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    Node* memory = static_cast<Node*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false));
+    Node* node;
+    if (memory) {
+        CombatBehaviorTreeNode_ctor(memory);
+        memory->vtable = &CombatBehaviorTreeValueNodeT_vftable_32;
+        memory->field_28 = owner;
+        memory->field_30 = *value;
+        node = memory;
+    } else {
+        node = 0;
+    }
+    FixedString string;
+    BSFixedString_operator_assign_BSFixedString_2(&owner->field_08, BSFixedString_ctor_char(&string, name));
+    BSFixedString_dtor(&string);
+    char buffer[0x104];
+    BSsprintf_char_u_int64_char(buffer, 0x104, "ValueNode - %s", name);
+    CombatBehaviorTree_AddNode(result, buffer, node);
+    return result;
+}
+}   // namespace ns_CombatBehaviorTree_AddValueNodeT_CombatBehaviorUseCover_2
+
+// @f4 0x1411c5ae0
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover {
+void CombatBehaviorStack_CheckBuffer(void* object, int value);
+
+struct Object
+{
+    uint8_t unknown000[0xc];
+    int unknown00c;
+};
+
+struct Record
+{
+    Object* object;
+    int unknown008;
+};
+
+Record* CombatBehaviorStack_Allocate_void_CombatBehaviorUseCover(Object* object, Record* record)
+{
+    int nextValue = object->unknown00c + 4;
+    CombatBehaviorStack_CheckBuffer(object, nextValue);
+    int oldValue = object->unknown00c;
+    record->object = object;
+    record->unknown008 = oldValue;
+    object->unknown00c = nextValue;
+    return record;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover
+
+// @f4 0x1411c5b30
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover_2 {
+// The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
+class CombatBehaviorStack {
+public:
+    // Where an object is: the stack that holds it and its offset in the stack's buffer.  src: modding community
+    // (Buffout 4 PDB, name); layout src: reasoned (16 bytes, the stack at +0, the offset at +8)
+    class ObjectPtr {
+    public:
+        CombatBehaviorStack* stack;
+        uint32_t offset;
+    };
+
+    // CombatBehaviorStack::CheckBuffer(uint)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorStack_CheckBuffer(uint32_t needed);
+
+    template <class T>
+    ObjectPtr Allocate();
+
+    char* buffer;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+// One running behavior tree.  src: RTTI
+class CombatBehaviorThread {
+public:
+    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_SetFailed(bool failed);
+    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_Ascend_void();
+
+    // The running node's object.  src: reasoned
+    template <class T>
+    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+
+    CombatBehaviorStack stack;
+    uint8_t pad010[0x110];
+    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
+};
+
+// The behavior thread this game thread is running.  src: reasoned (thread-local)
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+// A selector that falls back to another child when one fails.  src: RTTI (name); layout src: reasoned
+// Picks which child of a node runs next.  src: modding community (Buffout 4 PDB)
+class RandomChanceChildSelector {
+};
+
+template <class Selector>
+class CombatBehaviorFallbackSelector : public Selector {
+public:
+    CombatBehaviorFallbackSelector() : count(0), child(0xFFFFFFFF) {}
+
+    // Starts the behavior.  src: reasoned
+    void Enter()
+    {
+
+    }
+
+    uint8_t unset[4];  // src: reasoned (not set by the constructor)
+    uint32_t count;
+    uint32_t child;
+};
+
+// Makes room for a CombatBehaviorFallbackSelector<RandomChanceChildSelector> on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
+// src: modding community (Buffout 4 PDB)
+template <>
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>()
+{
+    uint32_t newSize = size + ((sizeof(CombatBehaviorFallbackSelector<RandomChanceChildSelector>) + 3) & ~3u);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    ObjectPtr object = { this, size };
+    size = newSize;
+    new (buffer + object.offset) CombatBehaviorFallbackSelector<RandomChanceChildSelector>;
+    return object;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover_2
+
+// @f4 0x1411c5b90
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover {
+uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2(uint64_t);
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover(uint64_t);
+
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x20);
+    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+        return arg2;
+    }
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2((static_cast<uint64_t>(value3) + value7) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover((static_cast<uint64_t>(value3) + value7) + 0x2);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x18) = 0;
+    return arg2;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorAttackFromCover
+
+// @f4 0x1411c5c10
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover {
+uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2(uint64_t);
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover(uint64_t);
+
+uint64_t CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 0x20));
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0xc);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = (value1 + 0x20);
+    *reinterpret_cast<uint64_t*>(arg2) = arg1;
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arg1);
+    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+        return arg2;
+    }
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2((static_cast<uint64_t>(value3) + value7) + 0x1);
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover((static_cast<uint64_t>(value3) + value7) + 0x2);
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value3) + value7) + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value3) + value7) + 0x18) = 0;
+    return arg2;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorBlindFireFromCover
+
+// @f4 0x1411c5c90
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverDirection {
+// CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverDirection: appends a new 8-byte record to a byte buffer: makes room for it (CombatBehaviorStack_CheckBuffer), builds it in place
+// (two floats at the lowest finite value) and returns a handle of the buffer and the record's offset. The buffer, the record and the handle are private stand-ins in own words; the record's fields are named by
+// their offsets.
+
+struct Record
+{
+    Record() : unknown00(-FLT_MAX), unknown04(-FLT_MAX) {}
+
+    float unknown00;
+    float unknown04;
+};
+
+struct ByteBuffer;
+
+struct RecordHandle
+{
+    ByteBuffer* buffer;
+    uint32_t offset;
+};
+
+struct ByteBuffer
+{
+    RecordHandle CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverDirection();
+    void CombatBehaviorStack_CheckBuffer(uint32_t size);   // makes room for the given size
+
+    uint8_t* data;
+    uint32_t unknown008;
+    uint32_t size;
+};
+
+RecordHandle ByteBuffer::CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverDirection()
+{
+    uint32_t newSize = size + sizeof(Record);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    RecordHandle handle = { this, size };
+    size = newSize;
+    new (data + handle.offset) Record;
+    return handle;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverDirection
+
+// @f4 0x1411c5cf0
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverPosition {
+// src: reasoned (a 32-byte record placed in the buffer)
+struct Record
+{
+    Record() : unk00(NULL), unk08(NULL), minA(-FLT_MAX), minB(-FLT_MAX) {}
+
+    void*    unk00; // 0x00
+    void*    unk08; // 0x08
+    uint32_t unk10;
+    float    minA;  // 0x14
+    float    minB;  // 0x18
+    uint32_t unk1C;
+};
+
+struct Buffer;
+
+// src: reasoned (a buffer and an offset into it)
+struct BufferHandle
+{
+    BufferHandle(Buffer* b, uint32_t o) : buffer(b), offset(o) {}
+
+    Buffer* buffer; // 0x00
+    uint32_t          offset; // 0x08
+};
+
+// src: reasoned (a growable byte buffer)
+struct Buffer
+{
+    BufferHandle CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverPosition();
+    void                   CombatBehaviorStack_CheckBuffer(uint32_t size); // grows the buffer
+
+    uint8_t* data;     // 0x00
+    uint32_t capacity; // 0x08
+    uint32_t size;     // 0x0C
+};
+
+// Appends a new record to the buffer and returns its handle.
+BufferHandle Buffer::CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverPosition()
+{
+    uint32_t newSize = size + 0x20;
+    CombatBehaviorStack_CheckBuffer(newSize);
+    uint32_t offset = size;
+    BufferHandle handle(this, offset);
+    size = newSize;
+    new (data + offset) Record();
+    return handle;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverPosition
+
+// @f4 0x1411c5d50
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverStance {
+void CombatBehaviorStack_CheckBuffer(void* object, int value);
+
+struct Object
+{
+    uint8_t unknown000[0xc];
+    int unknown00c;
+};
+
+struct Record
+{
+    Object* object;
+    int unknown008;
+};
+
+Record* CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverStance(Object* object, Record* record)
+{
+    int nextValue = object->unknown00c + 4;
+    CombatBehaviorStack_CheckBuffer(object, nextValue);
+    int oldValue = object->unknown00c;
+    record->object = object;
+    record->unknown008 = oldValue;
+    object->unknown00c = nextValue;
+    return record;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorChangeCoverStance
+
+// @f4 0x1411c5da0
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextCover {
+extern "C" void* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+extern "C" void CombatBehaviorStack_CheckBuffer(void* self, uint32_t size);
+extern "C" void CombatStaticBlackboard_ctor_CombatBehaviorUseCover(void* self);
+
+struct Cls {
+    void* data;
+    uint8_t unk08[4];
+    uint32_t offset;
+};
+
+struct Node {
+    void* unk00;
+    void* unk08;
+    float unk10;
+    float unk14;
+    float unk18;
+    float unk1c;
+    uint16_t unk20;
+    uint8_t unk22;
+};
+
+extern "C" void* CombatBehaviorStack_Allocate_CombatBehaviorContextCover(Cls* self, void* out)
+{
+    void* arr = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+    uint32_t size = (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(arr) + 0x18) + 3) & 0xfffffffc;
+    size = (size + 0x28) & 0xfffffffc;
+    size += self->offset;
+    CombatBehaviorStack_CheckBuffer(self, size);
+    uint32_t old = self->offset;
+    self->offset = size;
+    *reinterpret_cast<Cls**>(out) = self;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(out) + 8) = old;
+    Node* node = reinterpret_cast<Node*>(
+        reinterpret_cast<uint8_t*>(self->data) + old);
+    if (node != nullptr) {
+        CombatStaticBlackboard_ctor_CombatBehaviorUseCover(node);
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        node->unk10 = -3.402823466e38f;
+        node->unk14 = -3.402823466e38f;
+        node->unk00 = nullptr;
+        node->unk18 = -3.402823466e38f;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        node->unk08 = nullptr;
+        node->unk1c = -3.402823466e38f;
+        node->unk20 = 0;
+        node->unk22 = 0;
+    }
+    return out;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextCover
+
+// @f4 0x1411c5e30
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverAdvance {
+// A 0x38-byte record kept inside a growable byte buffer.
+struct Record
+{
+    Record()
+        : unk00(0), unk08(0), unk10(0), unk18(0), unk28(-3.402823466e+38f), unk2C(-3.402823466e+38f), unk30(-1.0f)
+    {
+        void** slot = &unk20;
+        *slot = 0;
+    }
+
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    float unk28;
+    float unk2C;
+    float unk30;
+};
+
+struct ByteBuffer;
+
+// A record's position: the buffer and the byte offset into it.
+struct RecordHandle
+{
+    ByteBuffer* buffer;
+    uint32_t offset;
+};
+
+struct ByteBuffer
+{
+    uint8_t* data;
+    uint32_t capacity;
+    uint32_t used;
+
+    void CombatBehaviorStack_CheckBuffer(uint32_t size);
+    RecordHandle CombatBehaviorStack_Allocate_CombatBehaviorCoverAdvance();
+};
+
+// Appends a default-constructed record and returns where it lives.
+RecordHandle ByteBuffer::CombatBehaviorStack_Allocate_CombatBehaviorCoverAdvance()
+{
+    uint32_t newSize = used + sizeof(Record);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    RecordHandle handle;
+    handle.buffer = this;
+    handle.offset = used;
+    used = newSize;
+    new (data + handle.offset) Record();
+    return handle;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverAdvance
+
+// @f4 0x1411c5eb0
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverFlank {
+// The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
+class CombatBehaviorStack {
+public:
+    // Where an object is: the stack that holds it and its offset in the stack's buffer.  src: modding community
+    // (Buffout 4 PDB, name); layout src: reasoned (16 bytes, the stack at +0, the offset at +8)
+    class ObjectPtr {
+    public:
+        CombatBehaviorStack* stack;
+        uint32_t offset;
+    };
+
+    // CombatBehaviorStack::CheckBuffer(uint)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorStack_CheckBuffer(uint32_t needed);
+
+    template <class T>
+    ObjectPtr Allocate();
+
+    char* buffer;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+// One running behavior tree.  src: RTTI
+class CombatBehaviorThread {
+public:
+    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_SetFailed(bool failed);
+    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_Ascend_void();
+
+    // The running node's object.  src: reasoned
+    template <class T>
+    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+
+    CombatBehaviorStack stack;
+    uint8_t pad010[0x110];
+    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
+};
+
+// The behavior thread this game thread is running.  src: reasoned (thread-local)
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+// A time in the combat code; it starts as never.  src: reasoned
+struct CombatTime {
+    CombatTime() : time(-FLT_MAX) {}
+
+    float time;
+};
+
+// A pointer that starts empty.  src: reasoned
+struct CombatPointer {
+    CombatPointer() : object(0) {}
+
+    void* object;
+};
+
+// A behavior that flanks from cover.  src: RTTI (name); layout src: reasoned
+class CombatBehaviorCoverFlank {
+public:
+    CombatBehaviorCoverFlank() : startTime(-FLT_MAX), endTime(-FLT_MAX), distance(-1.0f) {}
+
+    // CombatBehaviorCoverFlank::Enter(void)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorCoverFlank_Enter();
+    void Enter() { CombatBehaviorCoverFlank_Enter(); }
+
+    CombatPointer first;
+    CombatPointer second;
+    CombatPointer third;
+    CombatPointer fourth;
+    CombatPointer fifth;
+    float startTime;
+    float endTime;
+    float distance;
+    uint8_t pad34[4];  // src: reasoned (not set by the constructor)
+};
+
+// Makes room for a CombatBehaviorCoverFlank on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
+// src: modding community (Buffout 4 PDB)
+template <>
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorCoverFlank>()
+{
+    uint32_t newSize = size + ((sizeof(CombatBehaviorCoverFlank) + 3) & ~3u);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    ObjectPtr object = { this, size };
+    size = newSize;
+    new (buffer + object.offset) CombatBehaviorCoverFlank;
+    return object;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverFlank
+
+// @f4 0x1411c5f30
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverPairedRush {
+// An offset into a RangeStream.
+struct RangeStreamRef {
+    struct RangeStream* stream;
+    uint32_t offset;
+};
+
+// A float range initialised to an empty (inverted) interval.
+struct RangeStreamEntry {
+    RangeStreamEntry() : link(0), min(-3.402823466e+38f), max(-3.402823466e+38f) {}
+
+    void* link;
+    float min;
+    float max;
+};
+
+// A growable byte stream that hands out offsets into its storage.
+struct RangeStream {
+    void CombatBehaviorStack_CheckBuffer(uint32_t newSize);
+    RangeStreamRef AppendEntry();
+
+    char* data;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+// src: reasoned name (appends a 16-byte range entry to the stream and returns a reference to it)
+RangeStreamRef RangeStream::AppendEntry()
+{
+    uint32_t newSize = size + sizeof(RangeStreamEntry);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    RangeStreamRef ref;
+    ref.stream = this;
+    ref.offset = size;
+    size = newSize;
+    new (data + ref.offset) RangeStreamEntry;
+    return ref;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverPairedRush
+
+// @f4 0x1411c5f90
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverRush {
+// CombatBehaviorStack_Allocate_CombatBehaviorCoverRush: appends a new 24-byte record to a byte buffer: makes room for it (CombatBehaviorStack_CheckBuffer), builds it in place
+// (two null pointers and two floats at the lowest finite value) and returns a handle of the buffer and the record's
+// offset. The buffer, the record and the handle are private stand-ins in own words; the record's fields are named by
+// their offsets.
+
+struct Record
+{
+    Record() : unknown00(0), unknown08(0), unknown10(-FLT_MAX), unknown14(-FLT_MAX) {}
+
+    void* unknown00;
+    void* unknown08;
+    float unknown10;
+    float unknown14;
+};
+
+struct ByteBuffer;
+
+struct RecordHandle
+{
+    ByteBuffer* buffer;
+    uint32_t offset;
+};
+
+struct ByteBuffer
+{
+    RecordHandle CombatBehaviorStack_Allocate_CombatBehaviorCoverRush();
+    void CombatBehaviorStack_CheckBuffer(uint32_t size);   // makes room for the given size
+
+    uint8_t* data;
+    uint32_t unknown008;
+    uint32_t size;
+};
+
+RecordHandle ByteBuffer::CombatBehaviorStack_Allocate_CombatBehaviorCoverRush()
+{
+    uint32_t newSize = size + sizeof(Record);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    RecordHandle handle = { this, size };
+    size = newSize;
+    new (data + handle.offset) Record;
+    return handle;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorCoverRush
+
+// @f4 0x1411c5ff0
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindCover {
+// The 0x38-byte record appended to the stack's data block: five pointer slots,
+// two running minima and a weight.
+struct Data {
+    void* p[5];
+    float minA;
+    float minB;
+    float weight;
+    char pad[4];
+    Data() throw()
+    {
+        minA = -3.402823466e+38f;
+        minB = -3.402823466e+38f;
+        p[0] = 0;
+        p[1] = 0;
+        p[2] = 0;
+        p[3] = 0;
+        weight = -1.0f;
+        p[4] = 0;
+    }
+};
+
+struct Stack;
+struct Ref { Stack* stack; unsigned int offset; };
+
+struct Stack {
+    char* data;
+    char pad[4];
+    unsigned int size;
+    void CombatBehaviorStack_CheckBuffer(unsigned int newSize);
+    Ref CombatBehaviorStack_Allocate_CombatBehaviorFindCover();
+};
+
+Ref Stack::CombatBehaviorStack_Allocate_CombatBehaviorFindCover()
+{
+    unsigned int newSize = size + sizeof(Data);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    Ref r;
+    unsigned int off = size;
+    r.stack = this;
+    r.offset = off;
+    size = newSize;
+    new (data + off) Data;
+    return r;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorFindCover
+
+// @f4 0x1411c6070
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover_3 {
+struct BlockBuffer;
+
+struct BlockRef {
+    BlockBuffer* buffer;
+    uint32_t offset;
+};
+
+void CombatBehaviorStack_CheckBuffer(BlockBuffer* buffer, uint32_t size);
+
+struct RangeEntry {
+    RangeEntry() {
+        minimum = -3.402823466e+38F;
+        unk00 = 0;
+        unk08 = 0;
+        unk10 = 0;
+        unk18 = 0;
+        maximum = -3.402823466e+38F;
+        unk20 = 0;
+    }
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    float minimum;
+    float maximum;
+    float value;
+    uint32_t unk34;
+};
+
+struct FloatSource {
+    float (*function)(void* argument);
+    void* argument;
+};
+
+struct BlockBuffer {
+    BlockRef CombatBehaviorStack_Allocate_CombatBehaviorUseCover(const FloatSource* source);
+
+    char* data;
+    uint32_t capacity;
+    uint32_t used;
+};
+
+// Appends a range entry initialised from source and returns a reference to it.
+BlockRef BlockBuffer::CombatBehaviorStack_Allocate_CombatBehaviorUseCover(const FloatSource* source) {
+    uint32_t newUsed = used + sizeof(RangeEntry);
+    CombatBehaviorStack_CheckBuffer(this, newUsed);
+    BlockRef ref;
+    uint32_t offset = used;
+    used = newUsed;
+    ref.buffer = this;
+    ref.offset = offset;
+    void* slot = data + offset;
+    if (slot) {
+        float initial = source->function(source->argument);
+        RangeEntry* entry = new (slot) RangeEntry();
+        entry->value = initial;
+    }
+    return ref;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover_3
+
+// @f4 0x1411c6100
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorIgnoreFailure {
+void CombatBehaviorStack_CheckBuffer(void* object, int value);
+
+struct Object
+{
+    uint8_t unknown000[0xc];
+    int unknown00c;
+};
+
+struct Record
+{
+    Object* object;
+    int unknown008;
+};
+
+Record* CombatBehaviorStack_Allocate_CombatBehaviorIgnoreFailure(Object* object, Record* record)
+{
+    int nextValue = object->unknown00c + 4;
+    CombatBehaviorStack_CheckBuffer(object, nextValue);
+    int oldValue = object->unknown00c;
+    record->object = object;
+    record->unknown008 = oldValue;
+    object->unknown00c = nextValue;
+    return record;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorIgnoreFailure
+
+// @f4 0x1411c6150
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorLoop {
+// The stack of objects a combat behavior thread works on.  src: modding community (Buffout 4 PDB)
+class CombatBehaviorStack {
+public:
+    // Where an object is: the stack that holds it and its offset in the stack's buffer.  src: modding community
+    // (Buffout 4 PDB, name); layout src: reasoned (16 bytes, the stack at +0, the offset at +8)
+    class ObjectPtr {
+    public:
+        CombatBehaviorStack* stack;
+        uint32_t offset;
+    };
+
+    // CombatBehaviorStack::CheckBuffer(uint)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorStack_CheckBuffer(uint32_t needed);
+
+    template <class T>
+    ObjectPtr Allocate();
+
+    char* buffer;
+    uint32_t capacity;
+    uint32_t size;
+};
+
+// One running behavior tree.  src: RTTI
+class CombatBehaviorThread {
+public:
+    // CombatBehaviorThread::SetFailed(bool)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_SetFailed(bool failed);
+    // CombatBehaviorThread::Descend(uint)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_Descend_u_int(uint32_t child);
+    // CombatBehaviorThread::Ascend(void)  // src: modding community (Buffout 4 PDB)
+    void CombatBehaviorThread_Ascend_void();
+
+    // The running node's object.  src: reasoned
+    template <class T>
+    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+
+    CombatBehaviorStack stack;
+    uint8_t pad010[0x110];
+    uint32_t objectOffset;  // src: reasoned (where the running node's object starts)
+};
+
+// The behavior thread this game thread is running.  src: reasoned (thread-local)
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+// A behavior that runs its children again and again.  src: RTTI (name); layout src: reasoned
+class CombatBehaviorLoop {
+public:
+    CombatBehaviorLoop() : current(0) {}
+
+    // Starts the behavior.  src: reasoned
+    void Enter()
+    {
+
+    }
+
+    uint32_t current;
+};
+
+// Makes room for a CombatBehaviorLoop on top of the stack (rounded up to 4 bytes), constructs it there and returns where it is.
+// src: modding community (Buffout 4 PDB)
+template <>
+CombatBehaviorStack::ObjectPtr CombatBehaviorStack::Allocate<CombatBehaviorLoop>()
+{
+    uint32_t newSize = size + ((sizeof(CombatBehaviorLoop) + 3) & ~3u);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    ObjectPtr object = { this, size };
+    size = newSize;
+    new (buffer + object.offset) CombatBehaviorLoop;
+    return object;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorLoop
+
+// @f4 0x1411c61a0
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorWaitBehindCover {
+// One 0x20-byte slot of the byte arena.  src: reasoned name
+struct Element {
+    char flag0;         // +0x00
+    char flag1;         // +0x01
+    char pad02[6];
+    void* field08;      // +0x08
+    void* field10;      // +0x10
+    float value18;      // +0x18
+    float limit1c;      // +0x1c
+};
+
+// A growable byte arena; used is a byte offset into data.  src: reasoned name
+struct ByteArray {
+    void* data;         // +0x00
+    uint32_t capacity;  // +0x08
+    uint32_t used;      // +0x0c
+};
+
+// A cursor into the arena: the array and the slot's byte offset.  src: reasoned name
+struct Iterator {
+    ByteArray* array;   // +0x00
+    uint32_t offset;    // +0x08
+    char pad0c[4];
+};
+
+extern "C" void CombatBehaviorStack_CheckBuffer(ByteArray* self, uint32_t size);
+extern "C" void CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3(void* member);
+extern "C" float AITimer_fTimer;
+
+// Appends one zeroed element to the arena and returns a cursor to it.
+// src: reasoned name
+Iterator& CombatBehaviorStack_Allocate_CombatBehaviorWaitBehindCover(ByteArray* self, Iterator* out)
+{
+    uint32_t offset = self->used;
+    uint32_t newUsed = offset + 0x20;
+
+    CombatBehaviorStack_CheckBuffer(self, newUsed);
+
+    uint32_t old = self->used;
+    self->used = newUsed;
+    out->array = self;
+    out->offset = old;
+
+    Element* element = (Element*)((char*)self->data + old);
+    if (element != NULL) {
+        CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3(&element->flag1);
+        element->field08 = NULL;
+        element->field10 = NULL;
+        element->value18 = AITimer_fTimer;
+        element->limit1c = -3.402823466e38f;
+    }
+
+    return *out;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorWaitBehindCover
+
+// @f4 0x1411c6210
+namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover_4 {
+// Appends a 32-byte record to the byte buffer: makes room (CombatBehaviorStack_CheckBuffer), returns a reference (buffer, offset) to
+// the new record and initialises it from the getter's current value (the getter's function applied to its object):
+// part at +1 set up by CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3, no pointers, the value at +0x1c and the default from AITimer_fTimer at +0x18.
+// Real names unknown.
+
+extern const float AITimer_fTimer;
+
+struct Getter
+{
+    float operator()() const { return function(object); }
+
+    float (*function)(void* object);   // 00
+    void* object;                      // 08
+};
+
+struct Flags
+{
+    void CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3();
+};
+
+struct Record
+{
+    void Init(const Getter& getter)
+    {
+        float current = getter();
+        flags.CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3();
+        first = 0;
+        second = 0;
+        weight = AITimer_fTimer;
+        value = current;
+    }
+
+    uint8_t unk00;          // 00
+    Flags flags;   // 01
+    char unk02[0x08 - 0x02];
+    void* first;            // 08
+    void* second;           // 10
+    float weight;           // 18
+    float value;            // 1c
+};
+
+struct ByteBuffer;
+
+struct RecordRef
+{
+    ByteBuffer* buffer;   // 00
+    uint32_t offset;               // 08
+};
+
+struct ByteBuffer
+{
+    RecordRef Append(const Getter& getter);
+    void CombatBehaviorStack_CheckBuffer(uint32_t size);   // reserves `size` bytes
+
+    char* data;         // 00
+    uint32_t unk08;     // 08
+    uint32_t size;      // 0c
+};
+
+RecordRef ByteBuffer::Append(const Getter& getter)
+{
+    uint32_t newSize = size + sizeof(Record);
+    CombatBehaviorStack_CheckBuffer(newSize);
+    uint32_t offset = size;
+    size = newSize;
+    RecordRef ref;
+    ref.buffer = this;
+    ref.offset = offset;
+    Record* record = (Record*)(data + offset);
+    if (record)
+        record->Init(getter);
+    return ref;
+}
+}   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorUseCover_4
+
+// @f4 0x1411c6310
+namespace ns_BSTArray_ConditionalRemove_lambda_4259d04d_bool {
+struct BSHandleRefObject {
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long references;
+  void release() {
+    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+      DeleteThis();
+  }
+};
+
+struct Actor {
+  char form[0x20];
+  BSHandleRefObject handleRef;
+};
+
+extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(unsigned &handle, Actor *&reference);
+
+struct HandleList;
+struct HandleIterator {
+  unsigned *entry;
+  HandleIterator(HandleList &list, unsigned index);
+  HandleIterator(const HandleIterator &other) : entry(other.entry) {}
+  ~HandleIterator() {}
+  HandleIterator &operator=(const HandleIterator &rhs) {
+    if (this != &rhs)
+      entry = rhs.entry;
+    return *this;
+  }
+  bool operator!=(const HandleIterator &other) const {
+    return entry != other.entry;
+  }
+};
+
+struct HandleList {
+  BSTArrayHeapAllocator storage;
+  unsigned *entries() const { return static_cast<unsigned *>(storage.data); }
+  BSTArrayBase count;
+};
+
+inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
+  entry = !list.count.size ? 0 : list.entries() + index;
+}
+
+enum VisitAction { Stop, Continue };
+
+struct LocationPoint {
+  float x, y, z;
+};
+struct SearchRegion {
+  char bounds[0x90];
+  BSTArrayHeapAllocator points;
+  BSTArrayBase pointCount;
+  LocationPoint *begin() const {
+    return !pointCount.size ? 0 : static_cast<LocationPoint *>(points.data);
+  }
+};
+template <unsigned RequestSize> struct ProximityQuery {
+  char request[RequestSize];
+  SearchRegion *region;
+  char settings[0x48];
+  float radius;
+};
+extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Actor *, LocationPoint *);
+// A lookup retains the actor until the visitor releases the reference.
+struct ResolvedActor {
+  Actor *retained;
+  Actor *actor;
+  explicit ResolvedActor(unsigned handle) : retained(0) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, retained);
+    actor = retained;
+  }
+  Actor *get() const { return actor; }
+};
+template <unsigned RequestSize> struct ProximityVisitor {
+  ProximityQuery<RequestSize> *query;
+  bool outside(Actor *actor) const {
+    float distanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(actor, query->region->begin());
+    return distanceSquared > query->radius * query->radius;
+  }
+  VisitAction operator()(unsigned entry, bool &remove) const {
+    ResolvedActor owner(entry);
+    Actor *actor = owner.get();
+    remove = !actor || outside(actor);
+    if (actor)
+      actor->handleRef.release();
+    return Continue;
+  }
+};
+// src: actor handle lookup, squared-distance test and array removal.
+void BSTArray_ConditionalRemove_lambda_4259d04d_bool(HandleList &list, const ProximityVisitor<0x78> &visit,
+                   bool unordered) {
+  VisitAction action = Continue;
+  HandleIterator it(list, 0u);
+  while (it != HandleIterator(list, list.count.size) && action == Continue) {
+    bool remove;
+    action = visit(*it.entry, remove);
+    if (remove) {
+      if (unordered) {
+        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        unsigned remaining = list.count.size - index - 1;
+        unsigned moved = remaining < 1u ? remaining : 1u;
+        unsigned source = list.count.size - moved;
+        list.count.MoveItems(list.entries(), index, source, moved,
+                             sizeof(unsigned));
+        --list.count.size;
+        it = HandleIterator(list, index);
+      } else {
+        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        if (list.count.size == 1) {
+          if (list.entries())
+            list.count.size = 0;
+        } else {
+          unsigned remaining = list.count.size - index - 1;
+          list.count.MoveItems(list.entries(), index, index + 1, remaining,
+                               sizeof(unsigned));
+          --list.count.size;
+        }
+        it = HandleIterator(list, index);
+      }
+    } else {
+      ++it.entry;
+    }
+  }
+}
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_4259d04d_bool
+
+// @f4 0x1411c6520
+namespace ns_BSTArray_ConditionalRemove_lambda_e359574c_bool {
+struct BSHandleRefObject {
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long references;
+  void release() {
+    if ((_InterlockedDecrement(&references) & 0x3ff) == 0)
+      DeleteThis();
+  }
+};
+
+struct Actor {
+  char form[0x20];
+  BSHandleRefObject handleRef;
+};
+
+extern bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(unsigned &handle, Actor *&reference);
+
+struct HandleList;
+struct HandleIterator {
+  unsigned *entry;
+  HandleIterator(HandleList &list, unsigned index);
+  HandleIterator(const HandleIterator &other) : entry(other.entry) {}
+  ~HandleIterator() {}
+  HandleIterator &operator=(const HandleIterator &rhs) {
+    if (this != &rhs)
+      entry = rhs.entry;
+    return *this;
+  }
+  bool operator!=(const HandleIterator &other) const {
+    return entry != other.entry;
+  }
+};
+
+struct HandleList {
+  BSTArrayHeapAllocator storage;
+  unsigned *entries() const { return static_cast<unsigned *>(storage.data); }
+  BSTArrayBase count;
+};
+
+inline HandleIterator::HandleIterator(HandleList &list, unsigned index) {
+  entry = !list.count.size ? 0 : list.entries() + index;
+}
+
+enum VisitAction { Stop, Continue };
+
+struct LocationPoint {
+  float x, y, z;
+};
+struct SearchRegion {
+  char bounds[0x90];
+  BSTArrayHeapAllocator points;
+  BSTArrayBase pointCount;
+  LocationPoint *begin() const {
+    return !pointCount.size ? 0 : static_cast<LocationPoint *>(points.data);
+  }
+};
+template <unsigned RequestSize> struct ProximityQuery {
+  char request[RequestSize];
+  SearchRegion *region;
+  char settings[0x48];
+  float radius;
+};
+extern float CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(Actor *, LocationPoint *);
+// A lookup retains the actor until the visitor releases the reference.
+struct ResolvedActor {
+  Actor *retained;
+  Actor *actor;
+  explicit ResolvedActor(unsigned handle) : retained(0) {
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(handle, retained);
+    actor = retained;
+  }
+  Actor *get() const { return actor; }
+};
+template <unsigned RequestSize> struct ProximityVisitor {
+  ProximityQuery<RequestSize> *query;
+  bool outside(Actor *actor) const {
+    float distanceSquared = CombatUtilities_CalculateDistanceSquared_TESObjectREFR_NiPoint3(actor, query->region->begin());
+    return distanceSquared > query->radius * query->radius;
+  }
+  VisitAction operator()(unsigned entry, bool &remove) const {
+    ResolvedActor owner(entry);
+    Actor *actor = owner.get();
+    remove = !actor || outside(actor);
+    if (actor)
+      actor->handleRef.release();
+    return Continue;
+  }
+};
+// src: actor handle lookup, squared-distance test and array removal.
+void BSTArray_ConditionalRemove_lambda_e359574c_bool(HandleList &list, const ProximityVisitor<0x40> &visit,
+                   bool unordered) {
+  VisitAction action = Continue;
+  HandleIterator it(list, 0u);
+  while (it != HandleIterator(list, list.count.size) && action == Continue) {
+    bool remove;
+    action = visit(*it.entry, remove);
+    if (remove) {
+      if (unordered) {
+        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        unsigned remaining = list.count.size - index - 1;
+        unsigned moved = remaining < 1u ? remaining : 1u;
+        unsigned source = list.count.size - moved;
+        list.count.MoveItems(list.entries(), index, source, moved,
+                             sizeof(unsigned));
+        --list.count.size;
+        it = HandleIterator(list, index);
+      } else {
+        unsigned index = static_cast<unsigned>(it.entry - list.entries());
+        if (list.count.size == 1) {
+          if (list.entries())
+            list.count.size = 0;
+        } else {
+          unsigned remaining = list.count.size - index - 1;
+          list.count.MoveItems(list.entries(), index, index + 1, remaining,
+                               sizeof(unsigned));
+          --list.count.size;
+        }
+        it = HandleIterator(list, index);
+      }
+    } else {
+      ++it.entry;
+    }
+  }
+}
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_e359574c_bool
+
+// @f4 0x1411c6930
+namespace ns_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover {
+// Factory: picks one of four object kinds from a type test and two flag bits,
+// allocates it on the default heap, constructs it and runs its setup virtual.
+
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
+
+struct Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover;
+
+struct Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover
+{
+	uint64_t bits;
+};
+
+struct MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover
+{
+	void* slots[21];
+	void (*Setup)(Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* self, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags); // 0xA8
+};
+
+struct Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover
+{
+	MadeVtbl_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* vtbl;
+};
+
+struct Counted_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover
+{
+	uint8_t pad00[0x30];
+	uint32_t count; // 0x30
+};
+
+struct Holder_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover
+{
+	uint8_t pad00[0x40];
+	Counted_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* counted; // 0x40
+};
+
+struct Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover
+{
+	uint8_t pad00[0x328];
+	Holder_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* holder; // 0x328
+};
+
+bool CombatPathUtilities_CheckUseCoveredPath(Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags);
+bool CombatPathUtilities_CheckUseSharedPath(Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags);
+bool TESObjectREFR_IsCellAttached(Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source);
+Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* CombatPathT_ctor_CombatBehaviorUseCover(void* memory, Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags);
+Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* CombatPathT_ctor_CombatBehaviorUseCover_5(void* memory, Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags);
+Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* CombatPathT_ctor_CombatBehaviorUseCover_3(void* memory, Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags);
+Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* CombatPathT_ctor_CombatBehaviorUseCover_7(void* memory, Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags);
+
+static void* HeapAllocate(unsigned int size)
+{
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+}
+
+Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover(Source_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* source, void* target, void* extra, Flags_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover flags)
+{
+	Made_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover* made;
+	if (CombatPathUtilities_CheckUseCoveredPath(source, flags))
+	{
+		if (CombatPathUtilities_CheckUseSharedPath(source, flags))
+		{
+			void* memory = HeapAllocate(0x108);
+			made = memory ? CombatPathT_ctor_CombatBehaviorUseCover(memory, source, target, extra, flags) : 0;
+		}
+		else
+		{
+			void* memory = HeapAllocate(0xB0);
+			made = memory ? CombatPathT_ctor_CombatBehaviorUseCover_5(memory, source, target, extra, flags) : 0;
+		}
+	}
+	else
+	{
+		if (CombatPathUtilities_CheckUseSharedPath(source, flags))
+		{
+			void* memory = HeapAllocate(0xD0);
+			made = memory ? CombatPathT_ctor_CombatBehaviorUseCover_3(memory, source, target, extra, flags) : 0;
+		}
+		else
+		{
+			void* memory = HeapAllocate(0x78);
+			made = memory ? CombatPathT_ctor_CombatBehaviorUseCover_7(memory, source, target, extra, flags) : 0;
+		}
+	}
+	made->vtbl->Setup(made, flags);
+	return made;
+}
+}   // namespace ns_CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover
+
+// @f4 0x1411c6b10
+namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
+
+// Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is CombatBehaviorTreeNode_ctor.
+class CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
+{
+public:
+    CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor() throw();
+    virtual ~CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* memory);
+
+    char pad08[0x28 - 0x8];
+};
+
+// Template names from RTTI (vtable of the conditional node).
+class CombatBehaviorContextCover
+{
+};
+struct OpLessThan;
+
+template <class Context, class Function>
+class CombatBehaviorMemberFunc
+{
+public:
+    Function function;
+};
+
+template <class Left, class Right, class Op>
+class CombatBehaviorBinaryExpression
+{
+public:
+    Left left;
+    Right right;
+};
+
+template <class Expression>
+class CombatBehaviorExpression
+{
+public:
+    Expression expression;
+};
+
+template <class Expression>
+class CombatBehaviorTreeConditionalNode : public CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
+{
+public:
+    CombatBehaviorTreeConditionalNode(const Expression& expression, bool negate) : expression(expression), negate(negate) {}
+    virtual ~CombatBehaviorTreeConditionalNode();
+
+    Expression expression;   // 0x28
+    bool negate;             // 0x38
+};
+
+typedef CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>, float, OpLessThan> > CoverExpression;
+
+// Creates the conditional node for a cover-context "member function < value" expression.
+CombatBehaviorTreeConditionalNode<CoverExpression>* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover(const CoverExpression& expression, bool negate)
+{
+    return new CombatBehaviorTreeConditionalNode<CoverExpression>(expression, negate);
+}
+}   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover
+
+// @f4 0x1411c6bb0
+namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_2 {
+// Heap that node allocations come from, and its initialisation flag.
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern char CombatBehaviorTreeConditionalNode_vftable_31;
+
+void MemoryManager_UpdateInitState(void* heap, int* guard);
+void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool clear);
+void CombatBehaviorTreeNode_ctor(void* node);
+
+// Node with a vtable, a 64-bit value and a flag byte, 0x38 bytes.
+struct TreeNode {
+    void* vtable;
+    void* field_08;
+    void* field_10;
+    void* field_18;
+    void* field_20;
+    uint64_t value;
+    bool flag;
+};
+
+static inline void* AllocateFromHeap(uint32_t size)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+}
+
+// Allocates a node, constructs its base, and stores the flag and a copy of the source value.
+TreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_2(const uint64_t* source, bool flag)
+{
+    TreeNode* node = static_cast<TreeNode*>(AllocateFromHeap(0x38));
+    if (node != 0) {
+        CombatBehaviorTreeNode_ctor(node);
+        node->vtable = &CombatBehaviorTreeConditionalNode_vftable_31;
+        node->value = *source;
+        node->flag = flag;
+        return node;
+    }
+    return 0;
+}
+}   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_2
+
+// @f4 0x1411c6c40
+namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_3 {
+// Heap that node allocations come from, and its initialisation flag.
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern char CombatBehaviorTreeConditionalNode_vftable_29;
+
+void MemoryManager_UpdateInitState(void* heap, int* guard);
+void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool clear);
+void CombatBehaviorTreeNode_ctor(void* node);
+
+// Node with a vtable, a 64-bit value and a flag byte, 0x38 bytes.
+struct TreeNode {
+    void* vtable;
+    void* field_08;
+    void* field_10;
+    void* field_18;
+    void* field_20;
+    uint64_t value;
+    bool flag;
+};
+
+static inline void* AllocateFromHeap(uint32_t size)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+}
+
+// Allocates a node, constructs its base, and stores the flag and a copy of the source value.
+TreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_3(const uint64_t* source, bool flag)
+{
+    TreeNode* node = static_cast<TreeNode*>(AllocateFromHeap(0x38));
+    if (node != 0) {
+        CombatBehaviorTreeNode_ctor(node);
+        node->vtable = &CombatBehaviorTreeConditionalNode_vftable_29;
+        node->value = *source;
+        node->flag = flag;
+        return node;
+    }
+    return 0;
+}
+}   // namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorUseCover_3
+
+// @f4 0x1411c6cd0
+namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextCover {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+
+// src: RTTI
+class CombatBehaviorContextCover;
+
+// src: RTTI
+template <class Context>
+class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeNode {
+public:
+    virtual ~CombatBehaviorTreeCreateContextNode();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node that creates the combat context)
+template <class Context>
+CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<Context>::Create()
+{
+    return new CombatBehaviorTreeCreateContextNode<Context>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehaviorContextCover>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextCover
+
+// @f4 0x1411c6e40
+namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2 {
+struct CombatPath;
+struct CombatPathBuilder;
+struct CombatTarget;
+struct FlankCoverRequest;
+struct PathingSearchPolicy;
+struct CombatPathDestinationNone {};
+
+CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_3(CombatPathBuilder* builder, const CombatTarget& target,
+                          const FlankCoverRequest& request, const CombatPathDestinationNone& destination,
+                          const PathingSearchPolicy& policy);
+
+CombatPath* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2(CombatPathBuilder* builder, const CombatTarget& target,
+                       const FlankCoverRequest& request, const PathingSearchPolicy& policy)
+{
+    CombatPathDestinationNone destination;
+    return CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_3(builder, target, request, destination, policy);
+}
+}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_2
+
+// @f4 0x1411c6e60
+namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_3 {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    void* m0; // +0x0
+    Object2* m8; // +0x8
+    float m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x8];
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+    void* m10; // +0x10
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object5
+{
+    virtual void* vf0(int);
+    int m8; // +0x8
+};
+
+struct StackObj20
+{
+    Object5* m0; // +0x0
+    void* m8; // +0x8
+    Object4* m10; // +0x10
+    float m18; // +0x18
+    uint8_t pad1c[0x4];
+    void* m20; // +0x20
+    void* m28; // +0x28
+    void* m30; // +0x30
+};
+
+
+void* CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover(float, void*, void*, void*);
+
+void* CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_3(void* apArg1, Object* apArg2, Object3* apArg3, void* apArg4, void* apArg5)
+{
+    StackObj20 tmp;
+    void* value = apArg2->m0;
+    tmp.m0 = 0;
+    tmp.m8 = value;
+    void* value3 = apArg2->m8;
+    if (apArg2->m8 != 0)
+    {
+        void* value2 = apArg2->m8;
+        _InterlockedIncrement((long*)&apArg2->m8->m8);
+        value3 = value2;
+    }
+    float value4 = apArg2->m10;
+    tmp.m10 = (Object4*)value3;
+    void* value5 = apArg3->m0;
+    tmp.m18 = value4;
+    tmp.m20 = value5;
+    tmp.m28 = apArg3->m8;
+    tmp.m30 = apArg3->m10;
+    void* result = CombatPathUtilities_CreateCombatPath_CombatBehaviorUseCover(value4, &tmp, apArg4, apArg5);
+    if (tmp.m10 != 0)
+    {
+        if (_InterlockedDecrement((long*)&tmp.m10->m8) == 0)
+        {
+            tmp.m10->vf1();
+        }
+    }
+    if (tmp.m0 != 0)
+    {
+        if (_InterlockedDecrement((long*)&tmp.m0->m8) == 0)
+        {
+            tmp.m0->vf0(1);
+        }
+    }
+    return result;
+}
+}   // namespace ns_CombatPathUtilities_CreateGenericPath_CombatBehaviorUseCover_3
+
+// @f4 0x1411c6f20
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+// src: RTTI
+class RandomChoiceChildSelector;
+// src: RTTI
+template <class Selector>
+class CombatBehaviorChildSelector;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<RandomChoiceChildSelector> >::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover
+
+// @f4 0x1411c6f90
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover_2 {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+// src: RTTI
+class RandomChanceChildSelector;
+// src: RTTI
+template <class Selector>
+class CombatBehaviorFallbackSelector;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorFallbackSelector<RandomChanceChildSelector> >::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover_2
+
+// @f4 0x1411c7000
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAttackFromCover {
+// src: RTTI vtable ??_7?$CombatBehaviorTreeNodeObject@VCombatBehaviorAttackFromCover@@@@6B@
+// The node is allocated from the combat behavior tree node memory manager, then constructed
+// in place with the attack-from-cover vtable.
+
+extern "C" {
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+extern void* CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_vftable;
+
+void MemoryManager_UpdateInitState(void* manager, int* guard);
+void* MemoryManager_Allocate(void* manager, unsigned long size, unsigned long align, unsigned long alignment);
+void* CombatBehaviorTreeNode_ctor(void* node);
+}
+
+struct AttackFromCoverNode {
+    void* vtable;
+    unsigned char rest[0x20];
+};
+
+// Creates a combat behavior tree node for attacking from cover.
+AttackFromCoverNode* CreateAttackFromCoverNode()  // src: RTTI vtable of CombatBehaviorTreeNodeObject<CombatBehaviorAttackFromCover>
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+
+    AttackFromCoverNode* node = (AttackFromCoverNode*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(AttackFromCoverNode), 0, 0);
+    if (node) {
+        CombatBehaviorTreeNode_ctor(node);
+        node->vtable = &CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_vftable;
+        return node;
+    }
+    return 0;
+}
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorAttackFromCover
+
+// @f4 0x1411c7070
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorBlindFireFromCover {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorBlindFireFromCover;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorBlindFireFromCover>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorBlindFireFromCover
+
+// @f4 0x1411c70e0
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeCoverDirection {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorChangeCoverDirection;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverDirection>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeCoverDirection
+
+// @f4 0x1411c7150
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeCoverPosition {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorChangeCoverPosition;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverPosition>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeCoverPosition
+
+// @f4 0x1411c71c0
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeCoverStance {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorChangeCoverStance;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorChangeCoverStance>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChangeCoverStance
+
+// @f4 0x1411c7230
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverAdvance {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorCoverAdvance;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorCoverAdvance>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverAdvance
+
+// @f4 0x1411c72a0
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverFlank {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorCoverFlank;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorCoverFlank>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverFlank
+
+// @f4 0x1411c7310
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverPairedRush {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorCoverPairedRush;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorCoverPairedRush>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverPairedRush
+
+// @f4 0x1411c7380
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverRush {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorCoverRush;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorCoverRush>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCoverRush
+
+// @f4 0x1411c73f0
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFindCover {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorFindCover;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorFindCover>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFindCover
+
+// @f4 0x1411c7460
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover_3 {
+extern "C" {
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+    extern uint8_t MemoryManager_Instance_cbuffer[];
+    extern const void* const CombatBehaviorTreeNodeObject1_vftable_20[];
+    void MemoryManager_UpdateInitState(void* mm, uint32_t* state);
+    void* MemoryManager_Allocate(void* mm, size_t size, uint32_t align, bool aligned);
+    void CombatBehaviorTreeNode_ctor(void* p);
+}
+
+struct NewObj {
+    const void* vtbl;
+    uint64_t pad08[4];
+    uint64_t a;
+    uint64_t b;
+};
+
+
+struct Src {
+    uint64_t a;
+    uint64_t b;
+
+    // src: reasoned name
+    void* CreateClone();
+};
+
+
+// Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
+void* Src::CreateClone()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    NewObj* obj = (NewObj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    if (obj) {
+        CombatBehaviorTreeNode_ctor(obj);
+        obj->vtbl = CombatBehaviorTreeNodeObject1_vftable_20;
+        obj->a = a;
+        obj->b = b;
+        return obj;
+    }
+    return NULL;
+}
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover_3
+
+// @f4 0x1411c74f0
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorIgnoreFailure {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorIgnoreFailure;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorIgnoreFailure>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorIgnoreFailure
+
+// @f4 0x1411c7560
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorLoop {
+extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
+extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
+
+void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
+void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
+
+// src: RTTI. Fields are set up by its out-of-line constructor.
+class __declspec(novtable) CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode() { CombatBehaviorTreeNode_ctor(this); }
+    virtual ~CombatBehaviorTreeNode();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    const char* name;              // 08 (BSFixedString)
+    CombatBehaviorTreeNode* parent; // 10
+    void* children;                 // 18
+    uint32_t childCount;            // 20
+};
+
+// src: RTTI
+template <class Behavior>
+class __declspec(novtable) CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
+};
+
+class CombatBehaviorLoop;
+
+// src: RTTI
+template <class Behavior>
+class CombatBehaviorTreeNodeObject : public CombatBehaviorTreeNodeObjectBase<Behavior> {
+public:
+    virtual ~CombatBehaviorTreeNodeObject();
+
+    static CombatBehaviorTreeNode* Create();
+};
+
+// src: reasoned name (allocates a new tree node running the behavior)
+template <class Behavior>
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<Behavior>::Create()
+{
+    return new CombatBehaviorTreeNodeObject<Behavior>();
+}
+
+template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorLoop>::Create();
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorLoop
+
+// @f4 0x1411c75d0
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorWaitBehindCover {
+struct MemoryManager;
+struct BehaviorNode
+{
+    const void* dispatch;
+    void* configuration;
+    BehaviorNode* parent;
+    const char* name;
+    uint32_t flags;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+extern const void* CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_vftable[];
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+BehaviorNode* CombatBehaviorTreeNode_ctor(BehaviorNode* node);
+
+BehaviorNode* CombatBehaviorTree_CreateObject_CombatBehaviorWaitBehindCover()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    BehaviorNode* node = static_cast<BehaviorNode*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BehaviorNode), 0, false));
+    if (node)
+    {
+        CombatBehaviorTreeNode_ctor(node);
+        node->dispatch = CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_vftable;
+        return node;
+    }
+    return 0;
+}
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorWaitBehindCover
+
+// @f4 0x1411c7640
+namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover_4 {
+struct MemoryManager;
+struct GameSetting;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+extern const void* CombatBehaviorTreeNodeObject1_vftable_19[];
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+struct WaitDurationExpression
+{
+    float (*evaluate)(GameSetting* setting);
+    GameSetting* setting;
+};
+
+struct WaitBehindCoverNode
+{
+    const void** dispatch;
+    const char* name;
+    void* parent;
+    void* children;
+    uint32_t childCount;
+    WaitDurationExpression duration;
+};
+
+void CombatBehaviorTreeNode_ctor(WaitBehindCoverNode* node);
+
+WaitBehindCoverNode* CombatBehaviorTree_CreateObject_CombatBehaviorUseCover(const WaitDurationExpression& duration)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    WaitBehindCoverNode* node = static_cast<WaitBehindCoverNode*>(
+        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(WaitBehindCoverNode), 0, false));
+
+    if (node)
+    {
+        CombatBehaviorTreeNode_ctor(node);
+        node->dispatch = CombatBehaviorTreeNodeObject1_vftable_19;
+        node->duration = duration;
+        return node;
+    }
+    return 0;
+}
+}   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorUseCover_4
+
+// @f4 0x1411c76f0
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAttackFromCover {
+struct Object
+{
+    uint8_t* data;
+    uint8_t unknown008[0x4];
+    uint32_t count;
+};
+
+void CombatBehaviorAttackFromCover_dtor(uint8_t* data);
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorAttackFromCover(Object* object)
+{
+    CombatBehaviorAttackFromCover_dtor(object->data + (object->count - 0x20));
+    object->count += -0x20;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorAttackFromCover
+
+// @f4 0x1411c7720
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorBlindFireFromCover {
+struct Object
+{
+    uint8_t* data;
+    uint8_t unknown008[0x4];
+    uint32_t count;
+};
+
+void CombatBehaviorAttackFromCover_dtor(uint8_t* data);
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorBlindFireFromCover(Object* object)
+{
+    CombatBehaviorAttackFromCover_dtor(object->data + (object->count - 0x20));
+    object->count += -0x20;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorBlindFireFromCover
+
+// @f4 0x1411c7760
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeCoverPosition {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x4];
+    int mc; // +0xc
+};
+
+struct Object2
+{
+    Object4* m0; // +0x0
+    Object3* m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorChangeCoverPosition(Object* apArg1)
+{
+    Object2* sub = (Object2*)((uint8_t*)apArg1->m0 + ((unsigned __int64)(unsigned int)(apArg1->mc - 0x20)));
+    if (sub->m8 != 0)
+    {
+        Object3* value2 = sub->m8;
+        long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
+        if (count0 == 0)
+        {
+            value2->vf1();
+        }
+    }
+    if (sub->m0 != 0)
+    {
+        Object4* value3 = sub->m0;
+        if (_InterlockedDecrement((long*)&sub->m0->m8) == 0)
+        {
+            value3->vf1();
+        }
+    }
+    apArg1->mc += -0x20;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorChangeCoverPosition
+
+// @f4 0x1411c77d0
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextCover {
+struct Buffer
+{
+    uint64_t data;
+    uint8_t unknown008[4];
+    uint32_t used;
+};
+
+struct AllocationInfo
+{
+    uint8_t unknown000[0x18];
+    uint32_t blockSize;
+};
+
+const AllocationInfo* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+
+void CombatBehaviorContextCover_dtor(uint64_t destination);
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorContextCover(Buffer* object)
+{
+    const AllocationInfo* info = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+    uint32_t block = (info->blockSize + 3) & 0xfffffffc;
+    block += 0x28;
+    uint64_t destination = object->data + (object->used - block);
+    CombatBehaviorContextCover_dtor(destination);
+    uint32_t shrink = (block + 3) & 0xfffffffc;
+    object->used -= shrink;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorContextCover
+
+// @f4 0x1411c7810
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverAdvance {
+struct Object
+{
+    uint8_t* data;
+    uint8_t unknown008[0x4];
+    uint32_t count;
+};
+
+void CombatBehaviorFindCover_dtor(uint8_t* data);
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorCoverAdvance(Object* object)
+{
+    CombatBehaviorFindCover_dtor(object->data + (object->count - 0x38));
+    object->count += -0x38;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverAdvance
+
+// @f4 0x1411c7840
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverFlank {
+struct Object
+{
+    uint8_t* data;
+    uint8_t unknown008[0x4];
+    uint32_t count;
+};
+
+void CombatBehaviorFindCover_dtor(uint8_t* data);
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorCoverFlank(Object* object)
+{
+    CombatBehaviorFindCover_dtor(object->data + (object->count - 0x38));
+    object->count += -0x38;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverFlank
+
+// @f4 0x1411c7870
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverPairedRush {
+// src: modding community (NiRefObject: the reference count at +8; DeleteThis is vtable slot 1)
+class PopStackObject {
+public:
+    virtual ~PopStackObject();
+    virtual void DeleteThis();
+
+    volatile long refCount;  // 08
+};
+
+// src: reasoned layout from this function: a 16-byte stack element, a reference-counted pointer first
+struct PopStackElement16 {
+    PopStackObject* object;  // 00
+    uint8_t unk08[8];
+
+    ~PopStackElement16() throw()
+    {
+        PopStackObject* released = object;
+        if (released && _InterlockedDecrement(&released->refCount) == 0) {
+            released->DeleteThis();
+        }
+    }
+};
+
+// src: reasoned layout from this function: a byte stack (data, capacity, used size)
+struct PopStack16 {
+    uint8_t* data;       // 00
+    uint32_t capacity;   // 08
+    uint32_t size;       // 0C
+};
+
+// src: the function's name is not known. Pops the stack's last 16-byte element: releases its pointer and shrinks the
+// size.
+void CombatBehaviorStack_Deallocate_CombatBehaviorCoverPairedRush(PopStack16* stack)
+{
+    reinterpret_cast<PopStackElement16*>(stack->data + static_cast<uint32_t>(stack->size - static_cast<uint32_t>(sizeof(PopStackElement16))))->~PopStackElement16();
+    stack->size -= sizeof(PopStackElement16);
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverPairedRush
+
+// @f4 0x1411c78a0
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverRush {
+// Atomic decrement that keeps the new count in a named local (as the engine's DecRefCount does).
+inline long AtomicDecrement(volatile long* value)
+{
+    long count = _InterlockedDecrement(value);
+    return count;
+}
+
+
+struct Obj
+{
+    virtual void v0();
+    virtual void Destroy();
+    uint32_t refCount;
+};
+
+struct Elem
+{
+    Obj* a;
+    Obj* b;
+    uint64_t extra;
+};
+
+struct Stack
+{
+    char* data;
+    uint32_t pad8;
+    uint32_t size;
+    void CombatBehaviorStack_Deallocate_CombatBehaviorCoverRush();
+};
+
+static inline void Release(Obj* o)
+{
+    if (o && AtomicDecrement((long*)&o->refCount) == 0)
+        o->Destroy();
+}
+
+void Stack::CombatBehaviorStack_Deallocate_CombatBehaviorCoverRush()
+{
+    Elem* e = (Elem*)(data + (size - 0x18));
+    Release(e->b);
+    Release(e->a);
+    size -= 0x18;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorCoverRush
+
+// @f4 0x1411c7900
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFindCover {
+struct Object
+{
+    uint8_t* data;
+    uint8_t unknown008[0x4];
+    uint32_t count;
+};
+
+void CombatBehaviorFindCover_dtor(uint8_t* data);
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorFindCover(Object* object)
+{
+    CombatBehaviorFindCover_dtor(object->data + (object->count - 0x38));
+    object->count += -0x38;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorFindCover
+
+// @f4 0x1411c7950
+namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWaitBehindCover {
+struct Object
+{
+    uint8_t* data;
+    uint8_t unknown008[0x4];
+    uint32_t count;
+};
+
+void CombatBehaviorWaitBehindCover_dtor(uint8_t* data);
+
+void CombatBehaviorStack_Deallocate_CombatBehaviorWaitBehindCover(Object* object)
+{
+    CombatBehaviorWaitBehindCover_dtor(object->data + (object->count - 0x20));
+    object->count += -0x20;
+}
+}   // namespace ns_CombatBehaviorStack_Deallocate_CombatBehaviorWaitBehindCover
+
+// @f4 0x1411c7980
+namespace ns_CombatBehaviorTree_EvaluateFunction_CombatBehaviorUseCover {
+// Base node of a behavior tree: only its vtable pointer is used here.
+struct CombatBehaviorTreeNode
+{
+    void* vtable;          // +0x00
+    char  baseFields[0x20]; // +0x08
+};
+
+// Expression that wraps a member-function pointer to evaluate.
+struct CombatBehaviorExpression
+{
+    void* Function; // +0x00
+};
+
+// Node that evaluates one expression.
+struct CombatBehaviorEvaluateFunctionNode : CombatBehaviorTreeNode
+{
+    void* Value; // +0x28
+};
+
+// src: PDB 1.10.155
+void MemoryManager_UpdateInitState(void* apInitState, unsigned int* apInitFence);
+void* MemoryManager_Allocate(void* apAllocator, unsigned int auiSize, unsigned int auiAlignment, bool abUnused);
+void CombatBehaviorTreeNode_ctor(void* apNode);
+
+extern const unsigned char CombatBehaviorTreeNodeEvaluateFunction_vftable_7[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+// src: PDB 1.10.155 - CombatBehaviorTree::EvaluateFunction<...>
+void* CombatBehaviorTree_EvaluateFunction_CombatBehaviorUseCover(CombatBehaviorExpression* arFunction)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    CombatBehaviorEvaluateFunctionNode* node =
+        (CombatBehaviorEvaluateFunctionNode*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    if (node != nullptr)
+    {
+        CombatBehaviorTreeNode_ctor(node);
+        node->vtable = (void*)CombatBehaviorTreeNodeEvaluateFunction_vftable_7;
+        node->Value = arFunction->Function;
+        return node;
+    }
+    return nullptr;
+}
+}   // namespace ns_CombatBehaviorTree_EvaluateFunction_CombatBehaviorUseCover
+
+// @f4 0x1411c7a00
+namespace ns_Find_CombatBehaviorUseCover {
+struct SearchEntry {
+    char field_00[8];
+    unsigned short key;
+    char field_0a[14];
+};
+
+struct SearchKey {
+    unsigned short key;
+};
+
+struct SearchArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    SearchEntry* entries() { return static_cast<SearchEntry*>(allocator.data); }
+};
+
+// Linear search of an array from a start index for the first entry whose key matches; -1 if none.
+int Find_CombatBehaviorUseCover(SearchArray* array, SearchKey* wanted, unsigned int start)
+{
+    int found = -1;
+    for (unsigned int index = start; index < array->base.size && found == -1; ++index) {
+        if (array->entries()[index].key == wanted->key)
+            found = index;
+    }
+    return found;
+}
+}   // namespace ns_Find_CombatBehaviorUseCover
+
+// @f4 0x1411c7a50
+namespace ns_Find_CombatBehaviorUseCover_2 {
+struct Elem
+{
+    uint64_t pad0;
+    uint16_t id;
+    uint8_t pad[14];
+};
+
+struct Array
+{
+    Elem* data;
+    uint32_t capacity;
+    uint32_t pad;
+    uint32_t size;
+};
+
+int Find_CombatBehaviorUseCover_2(Array* arr, const uint16_t* key, uint32_t start)
+{
+    int found = -1;
+    uint32_t i = start;
+    for (; i < arr->size && found == -1; ++i)
+    {
+        if (arr->data[i].id == *key)
+            found = i;
+    }
+    return found;
+}
+}   // namespace ns_Find_CombatBehaviorUseCover_2
+
+// @f4 0x1411c7aa0
+namespace ns_Find_CombatBehaviorUseCover_3 {
+struct SearchEntry {
+    char field_00[8];
+    unsigned short key;
+    char field_0a[14];
+};
+
+struct SearchKey {
+    unsigned short key;
+};
+
+struct SearchArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    SearchEntry* entries() { return static_cast<SearchEntry*>(allocator.data); }
+};
+
+// Linear search of an array from a start index for the first entry whose key matches; -1 if none.
+int Find_CombatBehaviorUseCover_3(SearchArray* array, SearchKey* wanted, unsigned int start)
+{
+    int found = -1;
+    for (unsigned int index = start; index < array->base.size && found == -1; ++index) {
+        if (array->entries()[index].key == wanted->key)
+            found = index;
+    }
+    return found;
+}
+}   // namespace ns_Find_CombatBehaviorUseCover_3
+
+// @f4 0x1411c7af0
+namespace ns_Find_CombatBehaviorUseCover_4 {
+struct SearchEntry {
+    char field_00[8];
+    unsigned short key;
+    char field_0a[14];
+};
+
+struct SearchKey {
+    unsigned short key;
+};
+
+struct SearchArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    SearchEntry* entries() { return static_cast<SearchEntry*>(allocator.data); }
+};
+
+// Linear search of an array from a start index for the first entry whose key matches; -1 if none.
+int Find_CombatBehaviorUseCover_4(SearchArray* array, SearchKey* wanted, unsigned int start)
+{
+    int found = -1;
+    for (unsigned int index = start; index < array->base.size && found == -1; ++index) {
+        if (array->entries()[index].key == wanted->key)
+            found = index;
+    }
+    return found;
+}
+}   // namespace ns_Find_CombatBehaviorUseCover_4
+
+// @f4 0x1411c7b40
+namespace ns_BSTArray_ForEach_lambda_0d7a2012 {
+namespace BSContainer {
+// What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
+enum ForEachResult {
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+namespace CombatMathUtilities {
+
+// A shape the combat code tests against: a type and flags, then the shape data.  src: modding community (Buffout 4
+// PDB, name); layout src: reasoned (0xA0 bytes, type at +2, flags at +3)
+struct GenericShape {
+    uint8_t pad00[2];
+    uint8_t type;
+    uint8_t inverted : 1;  // src: reasoned (the test passes when the result differs from this bit)
+    uint8_t flagBits : 6;
+    uint8_t disabled : 1;  // src: reasoned (skipped shapes have the top bit set)
+    uint8_t pad04[0x9C];
+};
+
+// Tests one shape against another (one function for each pair of shape types).  src: reasoned
+typedef bool (*ShapeTestFunction)(const GenericShape& a, const GenericShape& b);
+
+}
+
+// The shape test functions, indexed by the two shape types.  src: reasoned (a table of tables)
+extern CombatMathUtilities::ShapeTestFunction** CombatMathUtilities_pCheckIntersectionFunctionArray;
+
+// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
+template <uint32_t LocalSize>
+class BSTSmallArrayHeapAllocator {
+public:
+    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+
+    uint32_t capacityAndFlag;
+    union {
+        void* heapData;
+        uint8_t localData[LocalSize];
+    };
+};
+
+template <class T, class Allocator>
+class BSTArray;
+
+// _lambda_0d7a2012b669a1efeae486b1d1347a0b_: stops at the first tested shape whose test result equals its inverted bit (its type has no name in C++).
+struct ShapeTest0d7a2012b669a1efeae486b1d1347a0b {
+    const CombatMathUtilities::GenericShape& other;
+
+    BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
+    {
+        if (shape.disabled) {
+            return BSContainer::kContinue;
+        }
+        bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
+        if (hit != shape.inverted) {
+            return BSContainer::kContinue;
+        }
+        return BSContainer::kStop;
+    }
+};
+
+// BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>
+template <>
+class BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> > : public BSTSmallArrayHeapAllocator<320> {
+public:
+    typedef CombatMathUtilities::GenericShape* iterator;
+
+    iterator begin() { return size == 0 ? 0 : static_cast<iterator>(GetData()); }
+    iterator end() { return size == 0 ? 0 : static_cast<iterator>(GetData()) + size; }
+
+    // BSTArray<GenericShape, BSTSmallArrayHeapAllocator<320>>::ForEach<_lambda_0d7a2012b669a1efeae486b1d1347a0b_>
+    // src: modding community (Buffout 4 PDB)
+    template <class Functor>
+    BSContainer::ForEachResult BSTArray_ForEach_lambda_0d7a2012(Functor& functor);
+
+    uint32_t size;
+};
+
+// Calls functor on each shape until it asks to stop.
+template <>
+BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_0d7a2012<ShapeTest0d7a2012b669a1efeae486b1d1347a0b>(ShapeTest0d7a2012b669a1efeae486b1d1347a0b& functor)
+{
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    iterator it = begin();
+    iterator last = end();
+    for (; it != last; ++it) {
+        result = functor(*it);
+        if (result != BSContainer::kContinue) {
+            break;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_ForEach_lambda_0d7a2012
+
+// @f4 0x1411c7c10
+namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b {
+struct Form
+{
+    char pad00[0x1a];
+    uint8_t type;                     // 0x1a
+};
+
+struct Entry
+{
+    Form* form;             // 0x00
+    char pad08[0x10];
+    uint32_t id;                      // 0x18
+    char pad1c[0x28 - 0x1c];
+};
+
+struct Node
+{
+    char pad00[8];
+    void* target;                     // 0x08
+};
+
+struct Holder2
+{
+    Node* node;
+};
+
+struct Query
+{
+    const uint8_t* type;              // 0x00
+    Holder2** source;       // 0x08
+};
+
+struct EntryArray
+{
+    Entry* data;            // 0x00
+    char pad08[8];
+    uint32_t size;                    // 0x10
+
+    Entry* begin() { return size == 0 ? 0 : data; }
+    Entry* end() { return size == 0 ? 0 : data + size; }
+
+    int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(Query* query);
+};
+
+extern float fCombatCoverWaitReloadClipPercentage_uValue_str;
+float Actor_GetAmmoClipPercentage(void* target, uint32_t id);
+
+int EntryArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(Query* query)
+{
+    Entry* it = begin();
+    Entry* last = end();
+    int result = 1;
+    while (it != last)
+    {
+        if (it->form->type == *query->type)
+        {
+            float limit = fCombatCoverWaitReloadClipPercentage_uValue_str;
+            void* target = (*query->source)->node->target;
+            float value = Actor_GetAmmoClipPercentage(target, it->id);
+            result = !(limit > value);
+        }
+        else
+        {
+            result = 1;
+        }
+        if (result != 1)
+            break;
+        ++it;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b
+
+// @f4 0x1411c7cd0
+namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4a5b42d6 {
+// BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4a5b42d6: hands each item of an array whose object has the filter's type to lambda_06d5158c_operator_call with the filter's
+// target, stopping with that result when it is anything but 1 (continue); 1 otherwise. The array, its items and the
+// filter are private stand-ins; BSTArray's begin/end are written as the shared header's fields allow.
+
+struct TypedObject
+{
+    uint8_t unknown000[0x1a];
+    uint8_t type;
+};
+
+struct Item
+{
+    TypedObject* object;
+    uint8_t unknown008[0x20];
+};
+
+class Target;
+
+uint32_t lambda_06d5158c_operator_call(Target* target, Item* item);
+
+struct TypeFilter
+{
+    uint32_t operator()(Item& item) const
+    {
+        return item.object->type == *type ? lambda_06d5158c_operator_call(*target, &item) : 1;
+    }
+
+    const uint8_t* type;
+    Target** target;
+};
+
+struct ItemArray
+{
+    bool empty() const { return base.size == 0; }
+    Item* begin() { return empty() ? 0 : static_cast<Item*>(allocator.data); }
+    Item* end() { return empty() ? 0 : static_cast<Item*>(allocator.data) + base.size; }
+
+    uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4a5b42d6(TypeFilter& filter);
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+uint32_t ItemArray::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4a5b42d6(TypeFilter& filter)
+{
+    uint32_t result = 1;
+    for (Item& item : *this)
+    {
+        result = filter(item);
+        if (result != 1)
+            break;
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_4a5b42d6
+
+// @f4 0x1411c7d70
+namespace ns_BSTArray_ForEach_lambda_5e06a287 {
+namespace BSContainer {
+// What a for-each functor tells the loop.  src: modding community (Buffout 4 PDB)
+enum ForEachResult {
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+namespace CombatMathUtilities {
+
+// A shape the combat code tests against: a type and flags, then the shape data.  src: modding community (Buffout 4
+// PDB, name); layout src: reasoned (0xA0 bytes, type at +2, flags at +3)
+struct GenericShape {
+    uint8_t pad00[2];
+    uint8_t type;
+    uint8_t inverted : 1;  // src: reasoned (the test passes when the result differs from this bit)
+    uint8_t flagBits : 6;
+    uint8_t disabled : 1;  // src: reasoned (skipped shapes have the top bit set)
+    uint8_t pad04[0x9C];
+};
+
+// Tests one shape against another (one function for each pair of shape types).  src: reasoned
+typedef bool (*ShapeTestFunction)(const GenericShape& a, const GenericShape& b);
+
+}
+
+// The shape test functions, indexed by the two shape types.  src: reasoned (a table of tables)
+extern CombatMathUtilities::ShapeTestFunction** CombatMathUtilities_pCheckIntersectionFunctionArray;
+
+// A BSTArray block that keeps up to LocalSize bytes in the object itself.  src: RTTI
+template <uint32_t LocalSize>
+class BSTSmallArrayHeapAllocator {
+public:
+    // The items: the local storage while the flag is set, else the heap block.  src: reasoned
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+
+    uint32_t capacityAndFlag;
+    union {
+        void* heapData;
+        uint8_t localData[LocalSize];
+    };
+};
+
+template <class T, class Allocator>
+class BSTArray;
+
+// _lambda_5e06a2874019c318780fa75d56356dd9_: stops at the first flagged shape whose test result differs from its inverted bit (its type has no name in C++).
+struct ShapeTest5e06a2874019c318780fa75d56356dd9 {
+    const CombatMathUtilities::GenericShape& other;
+
+    BSContainer::ForEachResult operator()(const CombatMathUtilities::GenericShape& shape) const
+    {
+        if (!shape.disabled) {
+            return BSContainer::kContinue;
+        }
+        bool hit = CombatMathUtilities_pCheckIntersectionFunctionArray[shape.type][other.type](shape, other);
+        if (hit == shape.inverted) {
+            return BSContainer::kContinue;
+        }
+        return BSContainer::kStop;
+    }
+};
+
+// BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320>>
+template <>
+class BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> > : public BSTSmallArrayHeapAllocator<320> {
+public:
+    typedef CombatMathUtilities::GenericShape* iterator;
+
+    iterator begin() { return size == 0 ? 0 : static_cast<iterator>(GetData()); }
+    iterator end() { return size == 0 ? 0 : static_cast<iterator>(GetData()) + size; }
+
+    // BSTArray<GenericShape, BSTSmallArrayHeapAllocator<320>>::ForEach<_lambda_5e06a2874019c318780fa75d56356dd9_>
+    // src: modding community (Buffout 4 PDB)
+    template <class Functor>
+    BSContainer::ForEachResult BSTArray_ForEach_lambda_5e06a287(Functor& functor);
+
+    uint32_t size;
+};
+
+// Calls functor on each shape until it asks to stop.
+template <>
+BSContainer::ForEachResult BSTArray<CombatMathUtilities::GenericShape, BSTSmallArrayHeapAllocator<320> >::BSTArray_ForEach_lambda_5e06a287<ShapeTest5e06a2874019c318780fa75d56356dd9>(ShapeTest5e06a2874019c318780fa75d56356dd9& functor)
+{
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    iterator it = begin();
+    iterator last = end();
+    for (; it != last; ++it) {
+        result = functor(*it);
+        if (result != BSContainer::kContinue) {
+            break;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTArray_ForEach_lambda_5e06a287
+
+// @f4 0x1411c7ee0
+namespace ns_CombatGroup_ForEachActiveMemberT_lambda_8843e561 {
+struct Object
+{
+    uint8_t pad0[0x20];
+    void* m20;
+    uint8_t pad28[0x8];
+    unsigned int m30;
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    virtual void vf88();
+    virtual void vf89();
+    virtual void vf90();
+    virtual void vf91();
+    virtual void vf92();
+    virtual void vf93();
+    virtual void vf94();
+    virtual void vf95();
+    virtual void vf96();
+    virtual void vf97();
+    virtual void vf98();
+    virtual void vf99();
+    virtual void vf100();
+    virtual void vf101();
+    virtual void vf102();
+    virtual void vf103();
+    virtual void vf104();
+    virtual void vf105();
+    virtual void vf106();
+    virtual void vf107();
+    virtual void vf108();
+    virtual void vf109();
+    virtual void vf110();
+    virtual void vf111();
+    virtual void vf112();
+    virtual void vf113();
+    virtual void vf114();
+    virtual void vf115();
+    virtual void vf116();
+    virtual void vf117();
+    virtual void vf118();
+    virtual void vf119();
+    virtual void vf120();
+    virtual void vf121();
+    virtual void vf122();
+    virtual void vf123();
+    virtual void vf124();
+    virtual void vf125();
+    virtual void vf126();
+    virtual void vf127();
+    virtual void vf128();
+    virtual void vf129();
+    virtual void vf130();
+    virtual void vf131();
+    virtual void vf132();
+    virtual void vf133();
+    virtual void vf134();
+    virtual void vf135();
+    virtual void vf136();
+    virtual void vf137();
+    virtual void vf138();
+    virtual void vf139();
+    virtual void vf140();
+    virtual void vf141();
+    virtual void vf142();
+    virtual void vf143();
+    virtual void vf144();
+    virtual void vf145();
+    virtual void vf146();
+    virtual void vf147();
+    virtual void vf148();
+    virtual void vf149();
+    virtual void vf150();
+    virtual void vf151();
+    virtual void vf152();
+    virtual void vf153();
+    virtual void vf154();
+    virtual void vf155();
+    virtual void vf156();
+    virtual void vf157();
+    virtual void vf158();
+    virtual void vf159();
+    virtual void vf160();
+    virtual void vf161();
+    virtual void vf162();
+    virtual void vf163();
+    virtual void vf164();
+    virtual void vf165();
+    virtual void vf166();
+    virtual void vf167();
+    virtual void vf168();
+    virtual void vf169();
+    virtual void vf170();
+    virtual void vf171();
+    virtual void vf172();
+    virtual void vf173();
+    virtual void vf174();
+    virtual void vf175();
+    virtual void vf176();
+    virtual void vf177();
+    virtual void vf178();
+    virtual void vf179();
+    virtual void vf180();
+    virtual void vf181();
+    virtual void vf182();
+    virtual void vf183();
+    virtual void vf184();
+    virtual void vf185();
+    virtual void vf186();
+    virtual void vf187();
+    virtual void vf188();
+    virtual void vf189();
+    virtual void vf190();
+    virtual void vf191();
+    virtual unsigned char vf192(int);
+    uint8_t pad8[0x18];
+    unsigned char m20;
+    uint8_t pad21[0xaf];
+    unsigned char md0;
+};
+
+struct Actor
+{
+    void** m0;
+    int* m8;
+};
+
+struct Object6
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8;
+};
+
+struct StackObj20
+{
+    void* m0;
+    void* volatile m8;
+};
+
+extern float fCombatCoverFlankTargetAimCone_uValue_str;
+extern float DEG_1_CombatBehaviorUseCover;
+void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void*, void*);
+unsigned char Actor_IsPointInAimCone(void*, void*, float);
+unsigned char Actor_IsInActiveCombat(void*);
+
+static inline Object2* GetSmartPointer(int handle)
+{
+    StackObj20 tmp;
+    tmp.m0 = 0;
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &tmp.m0);
+    Object2* spmember = (Object2*)tmp.m0;
+    tmp.m8 = spmember;
+    return spmember;
+}
+
+int CombatGroup_ForEachActiveMemberT_lambda_8843e561(Object* arFunctor, Actor* apIgnoreMember, void* apArg1)
+{
+    unsigned int i = 0;
+    if (arFunctor->m30 > i)
+    {
+        do
+        {
+            Object2* spmember = GetSmartPointer(*(int*)((uint8_t*)arFunctor->m20 + (((unsigned __int64)i) * 3) * 8));
+            if (spmember != 0)
+            {
+                unsigned char result2 = Actor_IsInActiveCombat(spmember);
+                if (result2 != 0)
+                {
+                    unsigned char result3 = spmember->vf192(0);
+                    if (result3 == 0 && (void*)spmember != (void*)apArg1)
+                    {
+                        void* hoist0 = apIgnoreMember->m0[1];
+                        unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
+                        if (result4 != 0)
+                        {
+                            ++apIgnoreMember->m8[0];
+                        }
+                    }
+                }
+                Object6* sub = (Object6*)&spmember->m20;
+                long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+                if (((result5 - 1) & 0x3ff) == 0)
+                {
+                    sub->vf1();
+                }
+            }
+            ++i;
+        } while (i < arFunctor->m30);
+    }
+    return 1;
+}
+}   // namespace ns_CombatGroup_ForEachActiveMemberT_lambda_8843e561
+
+// @f4 0x1411c7ff0
+namespace ns_AIProcess_ForEachAimModel_lambda_e09ee06f {
+void AIProcess_ForEachEquippedItem_lambda_8f78da28(void* owner, uint8_t kind, void* argument);   // the general form
+
+// src: the function's name is not known. AIProcess_ForEachEquippedItem_lambda_8f78da28 with kind 0x2B and the address of a pointer to the second argument.
+void AIProcess_ForEachAimModel_lambda_e09ee06f(void* owner, void* value)
+{
+    void* copy = value;
+    void* pointer = &copy;
+    AIProcess_ForEachEquippedItem_lambda_8f78da28(owner, 0x2b, &pointer);
+}
+}   // namespace ns_AIProcess_ForEachAimModel_lambda_e09ee06f
+
+// @f4 0x1411c8020
+namespace ns_AIProcess_ForEachEquippedItem_lambda_559abf46 {
+// addr: 0x140d23300
+// src: public symbol name, PC_PDB_2019 0x140d23300
+// AIProcess::ForEachEquippedItem<lambda>(aeFormType, arFunctor): walks the equipped
+// items under the equip lock and calls the functor for every item of the given form type.
+
+namespace BSContainer {
+enum ForEachResult : __int32 {
+	Stop = 0x0,
+	Continue = 0x1,
+	SkipChildren = 0x2,
+};
+}
+
+struct AIProcess_140d23300;
+
+struct TESForm {
+	__int64 pad0;
+	__int64 pad8;
+	__int64 pad10;
+	unsigned __int16 pad18;
+	unsigned char ucFormType;
+};
+
+struct EquippedItem {
+	TESForm* pObject;
+	__int64 pad8;
+	__int64 pad10;
+	__int64 pad18;
+	__int64 pad20;
+};
+
+struct EquippedItemArray {
+	EquippedItem* pData;
+	unsigned int uiCapacity;
+	unsigned int pad0c;
+	unsigned int uiSize;
+};
+
+struct Lambda_1214fe9eccfa2beaaceb14232bf98925 {
+};
+
+struct Lambda_46c95da931c95f837b881d834a372dc9 {
+	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor;
+};
+
+BSSpinLock* __fastcall AIProcess_GetEquippedItemArrayLock(AIProcess_140d23300* thisPtr);
+EquippedItemArray* __fastcall AIProcess_GetEquippedItemArray(AIProcess_140d23300* thisPtr);
+
+BSContainer::ForEachResult __fastcall lambda_06d5158c_operator_call(
+	const Lambda_1214fe9eccfa2beaaceb14232bf98925* arFunctor,
+	EquippedItem* arItem);
+
+BSContainer::ForEachResult __fastcall AIProcess_ForEachEquippedItem_lambda_559abf46(
+	AIProcess_140d23300* thisPtr,
+	unsigned char aeFormType,
+	const Lambda_46c95da931c95f837b881d834a372dc9& arFunctor)
+{
+	BSSpinLock* pLock = AIProcess_GetEquippedItemArrayLock(thisPtr);
+	if (pLock) {
+		pLock->Lock();
+	}
+	EquippedItemArray* pItems = AIProcess_GetEquippedItemArray(thisPtr);
+	BSContainer::ForEachResult result;
+	if (!pItems) {
+		result = BSContainer::Continue;
+	} else {
+		result = BSContainer::Continue;
+		EquippedItem* pIter = nullptr;
+		if (pItems->uiSize) {
+			pIter = pItems->pData;
+		}
+		EquippedItem* pEnd = pItems->uiSize == 0 ? nullptr : pItems->pData + pItems->uiSize;
+		for (; pIter != pEnd; ++pIter) {
+			if (pIter->pObject->ucFormType == aeFormType) {
+				result = lambda_06d5158c_operator_call(arFunctor.arFunctor, pIter);
+			} else {
+				result = BSContainer::Continue;
+			}
+			if (result != BSContainer::Continue) {
+				break;
+			}
+		}
+	}
+	if (pLock) {
+		pLock->Unlock();
+	}
+	return result;
+}
+}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_559abf46
+
+// @f4 0x1411c8110
+namespace ns_AIProcess_ForEachEquippedItem_lambda_580d7e7f {
+struct FlagValue;
+struct PointerPair {
+    FlagValue* first;
+    void* second;
+};
+
+struct FlagValue {
+    uint8_t value;
+    FlagValue(bool flag) : value(flag ? 1 : 0) {}
+};
+
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* object);
+void* AIProcess_GetEquippedItemArray(void* object);
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name);
+uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(void* object, PointerPair* pair);
+
+uint32_t AIProcess_ForEachEquippedItem_lambda_580d7e7f(void* object, FlagValue flag, void* input)
+{
+    BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(object);
+    if (lock) {
+        BSSpinLock_Lock(lock, NULL);
+    }
+    uint32_t result;
+    void* target = AIProcess_GetEquippedItemArray(object);
+    if (target) {
+        PointerPair pair = { &flag, input };
+        result = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(target, &pair);
+    } else {
+        result = 1;
+    }
+    if (lock) {
+        uint32_t lockCount = lock->lockCount;
+        if (lockCount - 1 == 0) {
+            lock->owningThread = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange((long*)&lock->lockCount, 0, lockCount);
+        } else {
+            _InterlockedDecrement((long*)&lock->lockCount);
+        }
+    }
+    return result;
+}
+}   // namespace ns_AIProcess_ForEachEquippedItem_lambda_580d7e7f
+
+// @f4 0x1411c82c0
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_06d5158c {
+// Walks the equipped weapons of the process, calling back for the given list.
+int AIProcess_ForEachEquippedItem_lambda_559abf46(void* process, uint8_t listId, const void** callbackSlot);
+
+// Visit the equipped weapons of one list, passing the caller's callback through.
+int AIProcess_ForEachEquippedWeapon_lambda_06d5158c(void* process, const void* callback)
+{
+    const void* slot = callback;
+    return AIProcess_ForEachEquippedItem_lambda_559abf46(process, 0x2b, &slot);
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_06d5158c
+
+// @f4 0x1411c82e0
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_64589acd {
+// Stand-in (Q5 flagged until include/ has the class).
+class Rel {
+public:
+    uint32_t f00;       // +0x00
+    long refc;          // +0x04
+};
+
+extern void* AIProcess_GetEquippedItemArrayLock(void*);
+extern void BSSpinLock_Lock(void*, int);
+extern void* AIProcess_GetEquippedItemArray(void*);
+extern int BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(void*, void**);
+
+int AIProcess_ForEachEquippedWeapon_lambda_64589acd(Rel* self, void* p2)
+{
+    void* q = p2;
+    char c = '+';
+    Rel* obj = (Rel*)AIProcess_GetEquippedItemArrayLock(self);
+    if (obj) {
+        BSSpinLock_Lock(obj, 0);
+    }
+    int res;
+    void* t = AIProcess_GetEquippedItemArray(self);
+    if (t) {
+        void* pr[2] = { &c, &q };
+        res = BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_1639204b(t, pr);
+    } else {
+        res = 1;
+    }
+    if (obj) {
+        long old = obj->refc;
+        long nw = old - 1;
+        if (nw == 0) {
+            obj->f00 = 0;
+            _mm_mfence();
+            _InterlockedCompareExchange(&obj->refc, 0, old);
+        } else {
+            _InterlockedDecrement(&obj->refc);
+        }
+    }
+    return res;
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_64589acd
+
+// @f4 0x1411c8380
+namespace ns_AIProcess_ForEachEquippedWeapon_lambda_cdddbe4e {
+// Walks the equipped weapons of the process, calling back for the given list.
+int AIProcess_ForEachEquippedItem_lambda_8f78da28(void* process, uint8_t listId, const void** callbackSlot);
+
+// Visit the equipped weapons of one list, passing the caller's callback through.
+int AIProcess_ForEachEquippedWeapon_lambda_cdddbe4e(void* process, const void* callback)
+{
+    const void* slot = callback;
+    return AIProcess_ForEachEquippedItem_lambda_8f78da28(process, 0x2b, &slot);
+}
+}   // namespace ns_AIProcess_ForEachEquippedWeapon_lambda_cdddbe4e
+
+// @f4 0x1411c83c0
+namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatBehaviorUseCover {
+extern void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* hash, const char* string, int unk1, int unk2);
+// "CombatPathBuilderStandard"
+extern const char string_515[];
+extern uint32_t CombatPathBuilderStandard_GetClassType_local_static_guard;
+extern uint32_t CombatPathBuilderStandard_GetClassType_uiclassType;
+extern uint32_t CombatPathBuilderOpen_GetClassType_local_static_guard;
+extern uint32_t CombatPathBuilderOpen_GetClassType_uiclassType;
+
+// Path object flags at +0x144.  src: reasoned layout (bit tests)
+struct CombatPath {
+    uint8_t unk000[0x144];
+    union {
+        uint32_t flags;
+        uint8_t lowFlags;
+    };
+
+    inline bool IsBuilt() const { return ((flags >> 1) & 1) != 0; }
+    inline bool IsOpen() const { return (lowFlags & 1) != 0; }
+};
+
+__forceinline uint32_t GetStandardBuilderTypeId()
+{
+    if (!(CombatPathBuilderStandard_GetClassType_local_static_guard & 1)) {
+        CombatPathBuilderStandard_GetClassType_local_static_guard |= 1;
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&hash, string_515, 0, 0);
+        CombatPathBuilderStandard_GetClassType_uiclassType = hash;
+    }
+    return CombatPathBuilderStandard_GetClassType_uiclassType;
+}
+
+__forceinline uint32_t GetOpenBuilderTypeId()
+{
+    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1)) {
+        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&hash, "CombatPathBuilderOpen", 0, 0);
+        CombatPathBuilderOpen_GetClassType_uiclassType = hash;
+    }
+    return CombatPathBuilderOpen_GetClassType_uiclassType;
+}
+
+// src: reasoned name (name hash of the path builder type the path uses: standard when both flag bits are set, else open)
+uint32_t CombatPath_GetPathBuilderTypeId(CombatPath* path)
+{
+    bool built = path->IsBuilt();
+    if (built && path->IsOpen())
+        return GetStandardBuilderTypeId();
+    if (built && !path->IsOpen())
+        return GetOpenBuilderTypeId();
+    return GetOpenBuilderTypeId();
+}
+}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_CombatBehaviorUseCover
+
+// @f4 0x1411c8470
+namespace ns_CombatPathBuilderUtilities_GetBuilderType_void_CombatBehaviorUseCover {
+extern unsigned int CombatPathBuilderOpen_GetClassType_local_static_guard;
+extern unsigned int CombatPathBuilderOpen_GetClassType_uiclassType;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(unsigned int* crc, const char* text, int mode, unsigned int seed);
+
+// src: string (CRC32 of "CombatPathBuilderOpen", cached in a function-local static)
+unsigned int GetTypeCRC_CombatPathBuilderOpen()
+{
+    if (!(CombatPathBuilderOpen_GetClassType_local_static_guard & 1))
+    {
+        CombatPathBuilderOpen_GetClassType_local_static_guard |= 1;
+        unsigned int crc;
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&crc, "CombatPathBuilderOpen", 0, 0);
+        CombatPathBuilderOpen_GetClassType_uiclassType = crc;
+    }
+    return CombatPathBuilderOpen_GetClassType_uiclassType;
+}
+}   // namespace ns_CombatPathBuilderUtilities_GetBuilderType_void_CombatBehaviorUseCover
+
+// @f4 0x1411c8510
+namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindFlankCover {
+class CombatPathingTypeSink
+{
+public:
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Unknown07();
+    virtual bool WriteTypeID(uint32_t typeID);
+};
+
+extern uint32_t CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard;
+extern uint32_t CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* typeID, const char* name, void* arg3, void* arg4);
+
+// src: STRING "CombatPathingGoalPolicyFindFlankCover": hands the class's lazily registered type id to the sink
+void WriteCombatPathingGoalPolicyFindFlankCoverType(CombatPathingTypeSink* sink)
+{
+    uint32_t typeID;
+    if (!(CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard & 1)) {
+        CombatPathingGoalPolicyFindFlankCover_GetClassType_local_static_guard |= 1;
+        typeID = 0;
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&typeID, "CombatPathingGoalPolicyFindFlankCover", nullptr, nullptr);
+        CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType = typeID;
+    }
+    sink->WriteTypeID(CombatPathingGoalPolicyFindFlankCover_GetClassType_uiclassType);
+}
+}   // namespace ns_CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFindFlankCover
+
+// @f4 0x1411c87c0
+namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextCover {
+// Static blackboard member array; the member size sits at offset 0x18.
+struct CombatBlackboardMemberArray  // src: PDB 1.10.155
+{
+    char pad[0x18];
+    unsigned int uiMemberSize;
+};
+
+// BSTSingletonImplicit<CombatStaticBlackboardMemberArray<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextCover, CombatBehaviorContextBase> > >::QInstance  // src: PDB 1.10.155
+extern CombatBlackboardMemberArray* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+
+// CombatBehaviorStack::GetObjectSize<CombatBehaviorContextCover>()  // src: PDB 1.10.155
+__int64 CombatBehaviorStack_GetObjectSize_CombatBehaviorContextCover()
+{
+    CombatBlackboardMemberArray* members = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+    return ((members->uiMemberSize + 3u) & 0xFFFFFFFCu) + 40u;
+}
+}   // namespace ns_CombatBehaviorStack_GetObjectSize_CombatBehaviorContextCover
+
+// @f4 0x1411c87e0
+namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextCover {
+struct Result0;
+
+struct Result0
+{
+	char pad00[0x18];
+	unsigned int u18;
+};
+
+Result0* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+
+unsigned int CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextCover()
+{
+	Result0* r0 = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+	return ((r0->u18 + 3) & 0xfffffffc) + 0x28;
+}
+}   // namespace ns_CombatBehaviorStackUtilities_GetObjectSize_CombatBehaviorContextCover
+
+// @f4 0x1411c8c10
+namespace ns_Shuffle_CombatConnectedCoverLocation_BSTSmallArrayHeapAllocator_256 {
+namespace BSRandom {
+    uint32_t UnsignedInt(uint32_t auiMax);
+}
+
+namespace BSTArrayInternal {
+    void SwapElements(void* apFirst, void* apSecond, void* apTemp, uint32_t auiItemSize);
+}
+
+class CombatConnectedCoverLocation {
+public:
+    void* pCover;
+    uint32_t uiIndex;
+    uint32_t uiFlags;
+};
+
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator {
+public:
+    uint32_t capacity : 31;
+    uint32_t isLocal : 1;
+    union {
+        void* heap;
+        char local[N];
+    };
+
+    void* GetData() { return isLocal ? local : heap; }
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    T* GetData() { return static_cast<T*>(Allocator::GetData()); }
+    uint32_t GetSize() const { return size; }
+    T& operator[](uint32_t auiIndex) { return GetData()[auiIndex]; }
+
+    void Swap(uint32_t auiFirst, uint32_t auiSecond)
+    {
+        T temp;
+        BSTArrayInternal::SwapElements(&(*this)[auiFirst], &(*this)[auiSecond], &temp, sizeof(T));
+    }
+};
+
+template <class T, class Allocator>
+void Shuffle(BSTArray<T, Allocator>& arArray);
+
+// Shuffles the array in place: from the last element down, each one is swapped with a random element at or below it.
+// src: PC_PDB_2019 0x1411c8c10
+template <>
+void Shuffle<CombatConnectedCoverLocation, BSTSmallArrayHeapAllocator<256> >(BSTArray<CombatConnectedCoverLocation, BSTSmallArrayHeapAllocator<256> >& arArray)
+{
+    uint32_t uiSize = arArray.GetSize();
+    if (uiSize > 1) {
+        for (uint32_t i = uiSize - 1; i > 0; --i) {
+            uint32_t j = BSRandom::UnsignedInt(i + 1);
+            arArray.Swap(i, j);
+        }
+    }
+}
+}   // namespace ns_Shuffle_CombatConnectedCoverLocation_BSTSmallArrayHeapAllocator_256
+
+// @f4 0x1411c8ca0
+namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover {
+extern char AutoRegisterFactory_vftable_462;
+extern char AutoRegisterCombatObject_vftable_126;
+
+struct ObjectRegistration {
+    void* vtable;
+};
+
+struct FactoryManager {
+    char fields_0000[0x3018];
+    void* table;
+};
+
+struct FactoryRegistry {
+    void* field_0000;
+    FactoryManager manager;
+};
+
+uint32_t CombatPathT_GetClassType_CombatBehaviorUseCover();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+                   ObjectRegistration** owner, bool* inserted);
+
+// Registers the object with the factory manager, retrying until the registration is accepted.
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatBehaviorUseCover(ObjectRegistration* object)
+{
+    bool inserted;
+    uint32_t key;
+    uint32_t hash;
+    ObjectRegistration* owner;
+
+    uint32_t id = CombatPathT_GetClassType_CombatBehaviorUseCover();
+    owner = object;
+    key = id;
+    object->vtable = &AutoRegisterFactory_vftable_462;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    uint32_t bucket = hash;
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    {
+        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    }
+    object->vtable = &AutoRegisterCombatObject_vftable_126;
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c8d60
+namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_2 {
+extern char AutoRegisterFactory_vftable_461;
+extern char AutoRegisterCombatObject_vftable_125;
+
+struct ObjectRegistration {
+    void* vtable;
+};
+
+struct FactoryManager {
+    char fields_0000[0x3018];
+    void* table;
+};
+
+struct FactoryRegistry {
+    void* field_0000;
+    FactoryManager manager;
+};
+
+uint32_t CombatPathT_GetClassType_CombatBehaviorUseCover_2();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+                   ObjectRegistration** owner, bool* inserted);
+
+// Registers the object with the factory manager, retrying until the registration is accepted.
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_2(ObjectRegistration* object)
+{
+    bool inserted;
+    uint32_t key;
+    uint32_t hash;
+    ObjectRegistration* owner;
+
+    uint32_t id = CombatPathT_GetClassType_CombatBehaviorUseCover_2();
+    owner = object;
+    key = id;
+    object->vtable = &AutoRegisterFactory_vftable_461;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    uint32_t bucket = hash;
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    {
+        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    }
+    object->vtable = &AutoRegisterCombatObject_vftable_125;
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411c8e20
+namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_3 {
+extern char AutoRegisterFactory_vftable_460;
+extern char AutoRegisterCombatObject_vftable_124;
+
+struct ObjectRegistration {
+    void* vtable;
+};
+
+struct FactoryManager {
+    char fields_0000[0x3018];
+    void* table;
+};
+
+struct FactoryRegistry {
+    void* field_0000;
+    FactoryManager manager;
+};
+
+uint32_t CombatPathT_GetClassType_CombatBehaviorUseCover_3();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+                   ObjectRegistration** owner, bool* inserted);
+
+// Registers the object with the factory manager, retrying until the registration is accepted.
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_3(ObjectRegistration* object)
+{
+    bool inserted;
+    uint32_t key;
+    uint32_t hash;
+    ObjectRegistration* owner;
+
+    uint32_t id = CombatPathT_GetClassType_CombatBehaviorUseCover_3();
+    owner = object;
+    key = id;
+    object->vtable = &AutoRegisterFactory_vftable_460;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    uint32_t bucket = hash;
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    {
+        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    }
+    object->vtable = &AutoRegisterCombatObject_vftable_124;
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_3
+
+// @f4 0x1411c8ee0
+namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_4 {
+extern char AutoRegisterFactory_vftable_459;
+extern char AutoRegisterCombatObject_vftable_123;
+
+struct ObjectRegistration {
+    void* vtable;
+};
+
+struct FactoryManager {
+    char fields_0000[0x3018];
+    void* table;
+};
+
+struct FactoryRegistry {
+    void* field_0000;
+    FactoryManager manager;
+};
+
+uint32_t CombatPathT_GetClassType_CombatBehaviorUseCover_4();
+FactoryRegistry* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryManager* manager);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryManager* manager, void* table, uint32_t hash, uint32_t* key,
+                   ObjectRegistration** owner, bool* inserted);
+
+// Registers the object with the factory manager, retrying until the registration is accepted.
+ObjectRegistration* AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_4(ObjectRegistration* object)
+{
+    bool inserted;
+    uint32_t key;
+    uint32_t hash;
+    ObjectRegistration* owner;
+
+    uint32_t id = CombatPathT_GetClassType_CombatBehaviorUseCover_4();
+    owner = object;
+    key = id;
+    object->vtable = &AutoRegisterFactory_vftable_459;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, id, 0);
+    uint32_t bucket = hash;
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, bucket, &key, &owner, &inserted))
+    {
+        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    }
+    object->vtable = &AutoRegisterCombatObject_vftable_123;
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_4
+
+// @f4 0x1411c8fa0
+namespace ns_AutoRegisterCombatObject_CombatChangePositionPathController_ctor {
+struct Manager {
+    char field_0000[0x3018];
+    void* table;
+};
+
+struct Holder {
+    void* field_0000;
+    Manager manager;
+};
+
+struct Registrant {
+    void* vtable;
+};
+
+extern char AutoRegisterFactory_vftable_463;
+extern char AutoRegisterCombatObject_CombatChangePositionPathController_vftable;
+extern unsigned int CombatChangePositionPathController_GetClassType_uiclassType;
+extern unsigned int CombatChangePositionPathController_GetClassType_local_static_guard;
+
+unsigned int CombatObjectBase_GenerateClassType(const char* name);
+Holder* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* result, unsigned int key, int flag);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(Manager* manager, void* table, unsigned int handle, unsigned int* key, Registrant** object, char* extra);
+void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(Manager* manager);
+
+// Registers the object with the factory manager, retrying until it is accepted.
+Registrant* AutoRegisterCombatObject_CombatChangePositionPathController_ctor(Registrant* object)
+{
+    if ((CombatChangePositionPathController_GetClassType_local_static_guard & 1) == 0) {
+        CombatChangePositionPathController_GetClassType_local_static_guard |= 1;
+        CombatChangePositionPathController_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatChangePositionPathController");
+    }
+    unsigned int handle;
+    unsigned int id = CombatChangePositionPathController_GetClassType_uiclassType;
+    unsigned int key = id;
+    char extra;
+    Registrant* target = object;
+    object->vtable = &AutoRegisterFactory_vftable_463;
+    Manager* manager = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&handle, id, 0);
+    id = handle;
+    while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(manager, manager->table, id, &key, &target, &extra)) {
+        BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(manager);
+    }
+    object->vtable = &AutoRegisterCombatObject_CombatChangePositionPathController_vftable;
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatObject_CombatChangePositionPathController_ctor
+
+// @f4 0x1411c9090
+namespace ns_AutoRegisterCombatObject_CombatFindCoverPathSpeedController_ctor {
+struct CombatFactoryRegistration
+{
+    const void* vtable;
+};
+struct FactoryEntry
+{
+    uint32_t key;
+    CombatFactoryRegistration* creator;
+    FactoryEntry* next;
+};
+
+struct FactoryTable
+{
+    uint32_t allocationFlags;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeHint;
+    const FactoryEntry* chainEnd;
+    FactoryEntry inlineEntries[512];
+    FactoryEntry* entries;
+};
+
+struct FactoryManager
+{
+    const void* vtable;
+    FactoryTable table;
+};
+
+struct FactoryKeyPolicy {};
+
+extern const char AutoRegisterFactory_vftable_457;
+extern const char AutoRegisterCombatObject_CombatFindCoverPathSpeedController_vftable;
+extern uint32_t CombatFindCoverPathSpeedController_GetClassType_uiclassType;
+extern uint32_t CombatFindCoverPathSpeedController_GetClassType_local_static_guard;
+
+uint32_t CombatObjectBase_GenerateClassType(const char* name);
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(FactoryTable* table, FactoryEntry* entries, uint32_t hash,
+                   const uint32_t* key, CombatFactoryRegistration* const* creator, const FactoryKeyPolicy* policy);
+void BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(FactoryTable* table);
+
+CombatFactoryRegistration* AutoRegisterCombatObject_CombatFindCoverPathSpeedController_ctor(CombatFactoryRegistration* registration)
+{
+    uint32_t key;
+    if (!(CombatFindCoverPathSpeedController_GetClassType_local_static_guard & 1))
+    {
+        CombatFindCoverPathSpeedController_GetClassType_local_static_guard |= 1;
+        key = CombatObjectBase_GenerateClassType("CombatFindCoverPathSpeedController");
+        CombatFindCoverPathSpeedController_GetClassType_uiclassType = key;
+    }
+    else
+    {
+        key = CombatFindCoverPathSpeedController_GetClassType_uiclassType;
+    }
+
+    uint32_t keyEntry = key;
+    uint32_t hash;
+    CombatFactoryRegistration* creator = registration;
+    registration->vtable = &AutoRegisterFactory_vftable_457;
+    FactoryTable* table = &BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->table;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    const uint32_t creatorHash = hash;
+    FactoryKeyPolicy policy;
+    if (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(table, table->entries, creatorHash, &keyEntry, &creator, &policy))
+    {
+        do
+        {
+            BSTScatterTableBase_Rehash_CombatBehaviorChargingMovement_2(table);
+        } while (!BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement_2(table, table->entries, creatorHash, &keyEntry, &creator, &policy));
+    }
+    registration->vtable = &AutoRegisterCombatObject_CombatFindCoverPathSpeedController_vftable;
+    return registration;
+}
+}   // namespace ns_AutoRegisterCombatObject_CombatFindCoverPathSpeedController_ctor
+
+// @f4 0x1411c9180
+namespace ns_AutoRegisterCombatPathingRequestGeneric_ctor_CombatBehaviorUseCover {
+extern int CombatPathingRequestGeneric_GetClassType_CombatBehaviorUseCover();
+extern void AutoRegisterSmartPtrDerivedPathingType_ctor_CombatBehaviorUseCover(void* subobject, int value);
+extern void AutoRegisterPathBuilderFactory_ctor_CombatBehaviorUseCover(void* subobject, int value);
+extern void AutoRegisterCombatPathingRequestGenericPath_ctor_CombatBehaviorUseCover(void* subobject);
+
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_91;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_92;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_93;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_94;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_95;
+extern char AutoRegisterCombatPathingRequestGeneric_vftable_96;
+
+struct MultiBaseObject {
+    void* vtable0;
+    void* vtable1;
+    void* vtable2;
+    void* vtable3;
+    void* vtable4;
+    void* vtable5;
+};
+
+// Constructor of an object with several base sub-objects, each with its own vtable.
+MultiBaseObject* AutoRegisterCombatPathingRequestGeneric_ctor_CombatBehaviorUseCover(MultiBaseObject* object)
+{
+    AutoRegisterSmartPtrDerivedPathingType_ctor_CombatBehaviorUseCover(&object->vtable0, CombatPathingRequestGeneric_GetClassType_CombatBehaviorUseCover());
+    AutoRegisterPathBuilderFactory_ctor_CombatBehaviorUseCover(&object->vtable1, CombatPathingRequestGeneric_GetClassType_CombatBehaviorUseCover());
+    AutoRegisterCombatPathingRequestGenericPath_ctor_CombatBehaviorUseCover(&object->vtable2);
+    object->vtable0 = &AutoRegisterCombatPathingRequestGeneric_vftable_91;
+    object->vtable1 = &AutoRegisterCombatPathingRequestGeneric_vftable_92;
+    object->vtable2 = &AutoRegisterCombatPathingRequestGeneric_vftable_93;
+    object->vtable3 = &AutoRegisterCombatPathingRequestGeneric_vftable_94;
+    object->vtable4 = &AutoRegisterCombatPathingRequestGeneric_vftable_95;
+    object->vtable5 = &AutoRegisterCombatPathingRequestGeneric_vftable_96;
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatPathingRequestGeneric_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9210
+namespace ns_AutoRegisterCombatPathingRequestGenericPath_ctor_CombatBehaviorUseCover {
+struct Part {
+    void* vtable;
+};
+
+struct Request {
+    Part part_00;
+    Part part_08;
+    Part part_10;
+    Part part_18;
+};
+
+extern char AutoRegisterCombatPathingRequestGenericPath_vftable_61;
+extern char AutoRegisterCombatPathingRequestGenericPath_vftable_62;
+extern char AutoRegisterCombatPathingRequestGenericPath_vftable_63;
+extern char AutoRegisterCombatPathingRequestGenericPath_vftable_64;
+
+void AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_4(Part* part);
+void AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_3(Part* part);
+void AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_2(Part* part);
+void AutoRegisterCombatObject_ctor_CombatBehaviorUseCover(Part* part);
+
+// Constructs the four sub-objects, then installs their vtables.
+Request* AutoRegisterCombatPathingRequestGenericPath_ctor_CombatBehaviorUseCover(Request* object)
+{
+    AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_4(&object->part_00);
+    AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_3(&object->part_08);
+    AutoRegisterCombatObject_ctor_CombatBehaviorUseCover_2(&object->part_10);
+    AutoRegisterCombatObject_ctor_CombatBehaviorUseCover(&object->part_18);
+    object->part_00.vtable = &AutoRegisterCombatPathingRequestGenericPath_vftable_61;
+    object->part_08.vtable = &AutoRegisterCombatPathingRequestGenericPath_vftable_62;
+    object->part_10.vtable = &AutoRegisterCombatPathingRequestGenericPath_vftable_63;
+    object->part_18.vtable = &AutoRegisterCombatPathingRequestGenericPath_vftable_64;
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatPathingRequestGenericPath_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9290
+namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatCoveredPath;
+class CombatObjectBase;
+class CombatPathDestinationNone;
+template <class T0, class T1>
+class CombatPathRequestGeneric;
+template <class T0, class T1, class T2>
+class CombatPathT;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+template <class T0>
+class CombatSharedPathT;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<CombatObjectBase>* creator = this;
+        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c92e0
+namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_2 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatObjectBase;
+class CombatPath;
+class CombatPathDestinationNone;
+template <class T0, class T1>
+class CombatPathRequestGeneric;
+template <class T0, class T1, class T2>
+class CombatPathT;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+template <class T0>
+class CombatSharedPathT;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<CombatObjectBase>* creator = this;
+        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411c9330
+namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_3 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatCoveredPath;
+class CombatObjectBase;
+class CombatPathDestinationNone;
+template <class T0, class T1>
+class CombatPathRequestGeneric;
+template <class T0, class T1, class T2>
+class CombatPathT;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<CombatObjectBase>* creator = this;
+        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_3
+
+// @f4 0x1411c9380
+namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_4 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatObjectBase;
+class CombatPath;
+class CombatPathDestinationNone;
+template <class T0, class T1>
+class CombatPathRequestGeneric;
+template <class T0, class T1, class T2>
+class CombatPathT;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<CombatObjectBase>* creator = this;
+        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_4
+
+// @f4 0x1411c93d0
+namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_5 {
+class BSPathingRequest;
+template <class T0, uint32_t N1>
+class BSTSmartPointerPathingFactoryManager;
+class CombatPathingGoalPolicyFindFlankCover;
+template <class T0, class T1>
+class CombatPathingRequestGeneric;
+class CombatPathingSearchPolicyStandard;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, BSPathingRequest > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<BSPathingRequest>* creator = this;
+        BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_5
+
+// @f4 0x1411c9420
+namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_6 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatChangePositionPathController;
+class CombatObjectBase;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<CombatChangePositionPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatChangePositionPathController, CombatObjectBase > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<CombatObjectBase>* creator = this;
+        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<CombatChangePositionPathController, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatChangePositionPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<CombatChangePositionPathController, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<CombatChangePositionPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_6
+
+// @f4 0x1411c9470
+namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_7 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatFindCoverPathSpeedController;
+class CombatObjectBase;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<CombatFindCoverPathSpeedController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public BSTDerivedCreator<CombatFindCoverPathSpeedController, CombatObjectBase > {
+public:
+    AutoRegisterFactory(uint32_t& key)
+    {
+        IBSTCreator<CombatObjectBase>* creator = this;
+        BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<CombatFindCoverPathSpeedController, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > : public AutoRegisterFactory<BSTDerivedCreator<CombatFindCoverPathSpeedController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > > {
+public:
+    AutoRegisterCreator(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<CombatFindCoverPathSpeedController, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterCreator(uint32_t& key)
+    : AutoRegisterFactory<BSTDerivedCreator<CombatFindCoverPathSpeedController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_CombatBehaviorUseCover_7
+
+// @f4 0x1411c94c0
+namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatCoveredPath;
+class CombatObjectBase;
+class CombatPathDestinationNone;
+template <class T0, class T1>
+class CombatPathRequestGeneric;
+template <class T0, class T1, class T2>
+class CombatPathT;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+template <class T0>
+class CombatSharedPathT;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath >, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
+{
+    IBSTCreator<CombatObjectBase>* creator = this;
+    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9510
+namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_2 {
+// Template arguments of the factory (names from the RTTI of its vtable).
+class CombatPath;
+class CombatObjectBase;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+class CombatPathDestinationNone;
+template <class T> class CombatSharedPathT;
+template <class G, class S> class CombatPathRequestGeneric;
+template <class P, class R, class D> class CombatPathT;
+
+// Creates a Derived object as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator {
+};
+
+// The creator registry for one key type.  src: RTTI
+template <class Key, class Base, uint32_t N>
+class BSTCreateFactoryManager {
+public:
+    static BSTCreateFactoryManager* GetSingleton();
+
+    uint64_t unk00;
+    uint8_t factories;  // 0x08: the key -> factory map
+};
+
+typedef BSTCreateFactoryManager<uint32_t, CombatObjectBase, 0x200> CombatObjectFactoryManager;
+
+CombatObjectFactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* map, const uint32_t& key, const void* const& factory);
+
+template <>
+inline CombatObjectFactoryManager* CombatObjectFactoryManager::GetSingleton()
+{
+    return BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+}
+
+// A creator that adds itself to the factory manager when it is built.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(const uint32_t& key);
+    virtual ~AutoRegisterFactory();
+};
+
+template <class Creator, class Manager>
+AutoRegisterFactory<Creator, Manager>::AutoRegisterFactory(const uint32_t& key)
+{
+    const void* factory = this;
+    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&Manager::GetSingleton()->factories, key, factory);
+}
+
+typedef CombatPathT<CombatSharedPathT<CombatPath>,
+                    CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>,
+                    CombatPathDestinationNone> CombatPathFindFlankCover;
+
+// src: RTTI (vtable of AutoRegisterFactory<BSTDerivedCreator<CombatPathT<...FindFlankCover...>, CombatObjectBase>, ...>)
+template AutoRegisterFactory<BSTDerivedCreator<CombatPathFindFlankCover, CombatObjectBase>, CombatObjectFactoryManager>::AutoRegisterFactory(
+    const uint32_t& key);
+}   // namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411c9560
+namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_3 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatCoveredPath;
+class CombatObjectBase;
+class CombatPathDestinationNone;
+template <class T0, class T1>
+class CombatPathRequestGeneric;
+template <class T0, class T1, class T2>
+class CombatPathT;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
+{
+    IBSTCreator<CombatObjectBase>* creator = this;
+    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_3
+
+// @f4 0x1411c95b0
+namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_4 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatObjectBase;
+class CombatPath;
+class CombatPathDestinationNone;
+template <class T0, class T1>
+class CombatPathRequestGeneric;
+template <class T0, class T1, class T2>
+class CombatPathT;
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, CombatPathDestinationNone >, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
+{
+    IBSTCreator<CombatObjectBase>* creator = this;
+    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_4
+
+// @f4 0x1411c9600
+namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_5 {
+class BSPathingRequest;
+template <class T0, uint32_t N1>
+class BSTSmartPointerPathingFactoryManager;
+class CombatPathingGoalPolicyFindFlankCover;
+template <class T0, class T1>
+class CombatPathingRequestGeneric;
+class CombatPathingSearchPolicyStandard;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(uint32_t& key, IBSTCreator<BSPathingRequest>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard >, BSPathingRequest >, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64 > >::AutoRegisterFactory(uint32_t& key)
+{
+    IBSTCreator<BSPathingRequest>* creator = this;
+    BSTSingletonImplicit_QInstance_QuestPathingRequest()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSPathingRequest(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_5
+
+// @f4 0x1411c9650
+namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_6 {
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class CombatChangePositionPathController;
+class CombatObjectBase;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(uint32_t& key, IBSTCreator<CombatObjectBase>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(uint32_t& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<CombatChangePositionPathController, CombatObjectBase >, BSTCreateFactoryManager<uint32_t, CombatObjectBase, 512 > >::AutoRegisterFactory(uint32_t& key)
+{
+    IBSTCreator<CombatObjectBase>* creator = this;
+    BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement()->creators.BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_6
+
+// @f4 0x1411c96a0
+namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_7 {
+// Forward declarations for callees // src: PDB 1.10.155
+struct BSTFactoryManager { // src: PDB 1.10.155
+    char pad_0[8];
+    void* Factories; // offset 8
+};
+
+extern "C" BSTFactoryManager* __fastcall BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement(void); // QInstance // src: PDB 1.10.155
+extern "C" void __fastcall BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(void* factories, unsigned int* identifier, void** creator); // SetAtImpl // src: PDB 1.10.155
+
+extern const unsigned char AutoRegisterFactory_vftable_457[]; // vftable
+
+// AutoRegisterFactory<BSTDerivedCreator<CombatFindCoverPathSpeedController, CombatObjectBase>,
+//                     BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>> constructor // src: PDB 1.10.155
+struct AutoRegisterFactory_1411c96a0 {
+    const void* __vftable;
+};
+
+AutoRegisterFactory_1411c96a0* __fastcall AutoRegisterFactory_ctor_CombatBehaviorUseCover(
+    AutoRegisterFactory_1411c96a0* pThis,
+    unsigned int* aIdentifier) // src: PDB 1.10.155
+{
+    pThis->__vftable = (const void*)AutoRegisterFactory_vftable_457;
+    AutoRegisterFactory_1411c96a0* thisa = pThis;
+    BSTFactoryManager* pManager = BSTSingletonImplicit_QInstance_CombatBehaviorChargingMovement();
+    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_CombatObjectBase(&pManager->Factories, aIdentifier, (void**)&thisa);
+    return pThis;
+}
+}   // namespace ns_AutoRegisterFactory_ctor_CombatBehaviorUseCover_7
+
+// @f4 0x1411c96f0
+namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatBehaviorUseCover {
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+template <class T0, class T1>
+class CombatPathingRequestGeneric;
+class CombatPathingRequestBuilder;
+
+char* BSTSingletonImplicit_QInstance_QuestPathingRequest_2();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(unsigned int* hash, unsigned int key, unsigned int seed);
+bool BSTScatterTableKernel_SetAt_QuestPathingRequest_2(char* registry, void* entries, unsigned int hash, unsigned int* key, void** factory, bool* inserted);
+void BSTScatterTableBase_Rehash_QuestPathingRequest_2(char* registry);
+
+// src: RTTI (AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>)
+template <class Request, class Builder>
+class AutoRegisterPathBuilderFactory
+{
+public:
+    AutoRegisterPathBuilderFactory(unsigned int typeId);
+    virtual ~AutoRegisterPathBuilderFactory();
+    virtual void* CreateBuilder();
+};
+
+// Registers the factory under its type id, growing the registry until the
+// insert succeeds.
+template <class Request, class Builder>
+AutoRegisterPathBuilderFactory<Request, Builder>::AutoRegisterPathBuilderFactory(unsigned int typeId)
+{
+    const unsigned int key = typeId;
+    void* factory = this;
+    char* registry = BSTSingletonImplicit_QInstance_QuestPathingRequest_2() + 8;
+    unsigned int hashOut;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hashOut, key, 0);
+    const unsigned int hash = hashOut;
+    bool inserted;
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest_2(registry, *(void**)(registry + 0x618), hash, &typeId, &factory, &inserted))
+    {
+        BSTScatterTableBase_Rehash_QuestPathingRequest_2(registry);
+    }
+}
+
+template AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::AutoRegisterPathBuilderFactory(unsigned int);
+}   // namespace ns_AutoRegisterPathBuilderFactory_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c97b0
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatBehaviorUseCover {
+extern const uint8_t AutoRegisterFactory_vftable_458;
+extern const uint8_t AutoRegisterSmartPtrDerivedPathingType_vftable_37;
+
+struct Factory {
+    const void* vtable;
+};
+
+struct FactoryManager {
+    uint8_t field_0[0x618];
+    void* registry;
+};
+
+struct FactoryInstance {
+    uint64_t field_0;
+    FactoryManager manager;
+};
+
+FactoryInstance* BSTSingletonImplicit_QInstance_QuestPathingRequest();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flags);
+bool BSTScatterTableKernel_SetAt_QuestPathingRequest(FactoryManager* manager, void* registry, uint32_t hash, uint32_t* key,
+                   Factory** owner, bool* inserted);
+void BSTScatterTableBase_Rehash_QuestPathingRequest(FactoryManager* manager);
+
+// Registers the factory with the factory manager, retrying until the registration is accepted.
+Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatBehaviorUseCover(Factory* factory, uint32_t id)
+{
+    bool inserted;
+    uint32_t hash;
+    Factory* owner;
+
+    owner = factory;
+    uint32_t key = id;
+    factory->vtable = &AutoRegisterFactory_vftable_458;
+    FactoryManager* manager = &BSTSingletonImplicit_QInstance_QuestPathingRequest()->manager;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, key, 0);
+    uint32_t bucket = hash;
+    while (!BSTScatterTableKernel_SetAt_QuestPathingRequest(manager, manager->registry, bucket, &id, &owner, &inserted)) {
+        BSTScatterTableBase_Rehash_QuestPathingRequest(manager);
+    }
+    factory->vtable = &AutoRegisterSmartPtrDerivedPathingType_vftable_37;
+    return factory;
+}
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9870
+namespace ns_BSTArray_ctor_CombatBehaviorUseCover {
+void BSTArrayBase_ctor(void*);
+
+void* BSTArray_ctor_CombatBehaviorUseCover(void* apArg1)
+{
+    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
+    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
+    return apArg1;
+}
+}   // namespace ns_BSTArray_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9920
+namespace ns_BSTSmallArray_CombatConnectedCoverLocation_16_ctor {
+void BSTArrayBase_ctor(void*);
+
+void* BSTSmallArray_CombatConnectedCoverLocation_16_ctor(void* apArg1)
+{
+    *reinterpret_cast<int32_t*>(apArg1) = 0x80000000;
+    BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(apArg1) + 0x108);
+    return apArg1;
+}
+}   // namespace ns_BSTSmallArray_CombatConnectedCoverLocation_16_ctor
+
+// @f4 0x1411c9980
+namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_ctor {
+void CombatStaticBlackboard_ctor_CombatBehaviorUseCover(void* apThis);
+
+void* CombatBehaviorContext_CombatBehaviorContextCover_ctor(void* apThis)
+{
+	CombatStaticBlackboard_ctor_CombatBehaviorUseCover(apThis);
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_ctor
+
+// @f4 0x1411c99a0
+namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorUseCover {
+// src: PC_PDB_2019 0x1411c99a0 (CombatBehaviorEventSink<CombatBehaviorAttackFromCover,CombatActorHitEvent const>
+// constructor, Game/AI/Combat/CombatBehaviorUseCover.cpp)
+
+class CombatDelegateBase;
+
+class CombatEventSource
+{
+protected:
+    void Register(unsigned int auiEventID, const CombatDelegateBase& arDelegate);
+
+    template <class Behavior, class Event>
+    friend class CombatBehaviorEventSink;
+};
+
+struct CombatGroup
+{
+    char pad00[0x68];
+    CombatEventSource* pEventSource;  // 68
+};
+
+class CombatBehaviorThread
+{
+public:
+    char pad000[0x158];
+    CombatGroup* pCombatGroup;  // 158
+};
+
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;  // the running combat behavior thread
+
+class CombatPtr
+{
+public:
+    CombatPtr* CombatPtr_ctor_CombatBehaviorThread_void(CombatBehaviorThread* thread, void* object);
+
+    void* pThread;
+    void* pObject;
+};
+
+class CombatDelegateBase
+{
+public:
+    CombatPtr Ptr;  // 00
+};
+
+template <class Event>
+class CombatDelegate : public CombatDelegateBase
+{
+public:
+    void (*pFunction)(const CombatPtr&, Event&);  // 10
+};
+
+extern unsigned int CombatEventT_CombatActorHitEvent_uiEventID;  // CombatActorHitEvent's combat event ID
+
+class CombatActorHitEvent;
+
+template <class Behavior, class Event>
+class CombatBehaviorEventSink
+{
+public:
+    CombatBehaviorEventSink();
+
+    static void EvalBehaviorFunction(const CombatPtr& arPtr, const Event& arEvent);
+};
+
+class CombatBehavior
+{
+};
+
+class CombatBehaviorCover
+{
+};
+
+class CombatBehaviorAttackFromCover : public CombatBehavior, public CombatBehaviorCover,
+                                      public CombatBehaviorEventSink<CombatBehaviorAttackFromCover, const CombatActorHitEvent>
+{
+};
+
+template <class Behavior, class Event>
+CombatBehaviorEventSink<Behavior, Event>::CombatBehaviorEventSink()
+{
+    CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
+    CombatDelegate<Event> delegate;
+    delegate.Ptr.CombatPtr_ctor_CombatBehaviorThread_void(thread, static_cast<Behavior*>(this));
+    delegate.pFunction = &EvalBehaviorFunction;
+    thread->pCombatGroup->pEventSource->Register(CombatEventT_CombatActorHitEvent_uiEventID, delegate);
+}
+
+template CombatBehaviorEventSink<CombatBehaviorAttackFromCover, const CombatActorHitEvent>::CombatBehaviorEventSink();
+}   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9a20
+namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2 {
+struct Target;
+
+struct Manager {
+    char field_000[0x68];
+    Target* target;
+};
+
+struct Context {
+    char field_000[0x158];
+    Manager* manager;
+};
+
+struct Request {
+    void* field_00;
+    void* field_08;
+    void* callback;
+};
+
+extern __declspec(thread) Context* CombatBehaviorController_pCurrentThread;
+extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
+
+void CombatPtr_ctor_CombatBehaviorThread_void(Request* request, Context* context, char* item);
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorUseCover();
+void CombatEventSource_Register(Target* target, int id, Request* request);
+
+// Builds a request for an item and its context and hands it to the context's target.
+char* CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2(char* object)
+{
+    Context* context = CombatBehaviorController_pCurrentThread;
+    Request request;
+    CombatPtr_ctor_CombatBehaviorThread_void(&request, context, object ? object - 1 : 0);
+    request.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorUseCover;
+    CombatEventSource_Register(context->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &request);
+    return object;
+}
+}   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411c9aa0
+namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3 {
+struct Target;
+
+struct Manager {
+    char field_000[0x68];
+    Target* target;
+};
+
+struct Context {
+    char field_000[0x158];
+    Manager* manager;
+};
+
+struct Request {
+    void* field_00;
+    void* field_08;
+    void* callback;
+};
+
+extern __declspec(thread) Context* CombatBehaviorController_pCurrentThread;
+extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
+
+void CombatPtr_ctor_CombatBehaviorThread_void(Request* request, Context* context, char* item);
+void CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorUseCover_2();
+void CombatEventSource_Register(Target* target, int id, Request* request);
+
+// Builds a request for an item and its context and hands it to the context's target.
+char* CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3(char* object)
+{
+    Context* context = CombatBehaviorController_pCurrentThread;
+    Request request;
+    CombatPtr_ctor_CombatBehaviorThread_void(&request, context, object ? object - 1 : 0);
+    request.callback = CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorUseCover_2;
+    CombatEventSource_Register(context->manager->target, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &request);
+    return object;
+}
+}   // namespace ns_CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3
+
+// @f4 0x1411c9bd0
+namespace ns_CombatBehaviorStaticBlackboard_ctor_CombatBehaviorUseCover {
+void CombatStaticBlackboard_ctor_CombatBehaviorUseCover(void* apThis);
+
+void* CombatBehaviorStaticBlackboard_ctor_CombatBehaviorUseCover(void* apThis)
+{
+	CombatStaticBlackboard_ctor_CombatBehaviorUseCover(apThis);
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorStaticBlackboard_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9bf0
+namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x20];
+	unsigned __int64 u28;
+	unsigned __int64 u30;
+	unsigned char u38;
+};
+
+struct Arg1
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+};
+
+extern void* CombatBehaviorTreeConditionalNode_vftable_30[];
+void CombatBehaviorTreeNode_ctor();
+
+Object* CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover(Object* apThis, Arg1* apArg1, unsigned char auiArg2)
+{
+	CombatBehaviorTreeNode_ctor();
+	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_30;
+	apThis->u28 = apArg1->u0;
+	apThis->u30 = apArg1->u8;
+	apThis->u38 = (unsigned char)((unsigned char)auiArg2);
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9c40
+namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover_2 {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x20];
+	unsigned __int64 u28;
+	unsigned char u30;
+};
+
+struct Arg1
+{
+	unsigned __int64 u0;
+};
+
+extern void* CombatBehaviorTreeConditionalNode_vftable_31[];
+void CombatBehaviorTreeNode_ctor();
+
+Object* CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover_2(Object* apThis, Arg1* apArg1, unsigned char auiArg2)
+{
+	CombatBehaviorTreeNode_ctor();
+	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_31;
+	apThis->u28 = apArg1->u0;
+	apThis->u30 = (unsigned char)((unsigned char)auiArg2);
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411c9c90
+namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover_3 {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x20];
+	unsigned __int64 u28;
+	unsigned char u30;
+};
+
+struct Arg1
+{
+	unsigned __int64 u0;
+};
+
+extern void* CombatBehaviorTreeConditionalNode_vftable_29[];
+void CombatBehaviorTreeNode_ctor();
+
+Object* CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover_3(Object* apThis, Arg1* apArg1, unsigned char auiArg2)
+{
+	CombatBehaviorTreeNode_ctor();
+	apThis->pVtable = CombatBehaviorTreeConditionalNode_vftable_29;
+	apThis->u28 = apArg1->u0;
+	apThis->u30 = (unsigned char)((unsigned char)auiArg2);
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorTreeConditionalNode_ctor_CombatBehaviorUseCover_3
+
+// @f4 0x1411c9ce0
+namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_ctor
+
+// @f4 0x1411c9d10
+namespace ns_CombatBehaviorTreeNodeEvaluateFunction_ctor_CombatBehaviorUseCover {
+class CombatBehaviorContextCover {};
+
+struct CoverConditionNode;
+typedef bool (CombatBehaviorContextCover::*CoverPredicate)();
+
+struct CoverConditionNode
+{
+    const void* vtable;
+    CoverConditionNode* parent;
+    CoverConditionNode* sibling;
+    void* behavior;
+    uint64_t nodeState;
+    CoverPredicate predicate;
+
+    CoverConditionNode* CombatBehaviorTreeNodeEvaluateFunction_ctor_CombatBehaviorUseCover(const CoverPredicate& condition);
+};
+
+extern const void* const CombatBehaviorTreeNodeEvaluateFunction_vftable_7[];
+void CombatBehaviorTreeNode_ctor(CoverConditionNode* node);
+
+CoverConditionNode* CoverConditionNode::CombatBehaviorTreeNodeEvaluateFunction_ctor_CombatBehaviorUseCover(const CoverPredicate& condition)
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vtable = CombatBehaviorTreeNodeEvaluateFunction_vftable_7;
+    predicate = condition;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeEvaluateFunction_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9d50
+namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorUseCover {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x20];
+	unsigned __int64 u28;
+	unsigned __int64 u30;
+};
+
+struct Source
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+};
+
+void CombatBehaviorTreeNode_ctor(Object* apThis, Source* apOther);
+extern void* CombatBehaviorTreeNodeObject1_vftable_20[];
+
+Object* CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorUseCover(Object* apThis, Source* apOther)
+{
+	CombatBehaviorTreeNode_ctor(apThis, apOther);
+	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_20;
+	apThis->u28 = apOther->u0;
+	apThis->u30 = apOther->u8;
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9d90
+namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorUseCover_2 {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x20];
+	unsigned __int64 u28;
+	unsigned __int64 u30;
+};
+
+struct Source
+{
+	unsigned __int64 u0;
+	unsigned __int64 u8;
+};
+
+void CombatBehaviorTreeNode_ctor(Object* apThis, Source* apOther);
+extern void* CombatBehaviorTreeNodeObject1_vftable_19[];
+
+Object* CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorUseCover_2(Object* apThis, Source* apOther)
+{
+	CombatBehaviorTreeNode_ctor(apThis, apOther);
+	apThis->pVtable = CombatBehaviorTreeNodeObject1_vftable_19;
+	apThis->u28 = apOther->u0;
+	apThis->u30 = apOther->u8;
+	return apThis;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject1_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411c9dd0
+namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_vftable_23[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_vftable_23;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411c9e00
+namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover_2 {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_vftable_24[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover_2();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover_2()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_vftable_24;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411c9e30
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorAttackFromCover_ctor
+
+// @f4 0x1411c9e60
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorBlindFireFromCover_ctor
+
+// @f4 0x1411c9e90
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverDirection_ctor
+
+// @f4 0x1411c9ec0
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverPosition_ctor
+
+// @f4 0x1411c9ef0
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorChangeCoverStance_ctor
+
+// @f4 0x1411c9f20
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverAdvance_ctor
+
+// @f4 0x1411c9f50
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverFlank_ctor
+
+// @f4 0x1411c9f80
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverPairedRush_ctor
+
+// @f4 0x1411c9fb0
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCoverRush_ctor
+
+// @f4 0x1411c9fe0
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFindCover_ctor
+
+// @f4 0x1411ca010
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorIgnoreFailure_ctor
+
+// @f4 0x1411ca040
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorLoop_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorLoop_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorLoop_ctor
+
+// @f4 0x1411ca070
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorWaitBehindCover_ctor
+
+// @f4 0x1411ca0a0
+namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_39[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_vftable_39;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411ca0d0
+namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover_2 {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_42[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover_2();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover_2()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_vftable_42;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411ca100
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_ctor
+
+// @f4 0x1411ca130
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_40[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_vftable_40;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_ctor
+
+// @f4 0x1411ca160
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_41[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_vftable_41;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverDirection_ctor
+
+// @f4 0x1411ca190
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_vftable_43[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_vftable_43;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_ctor
+
+// @f4 0x1411ca1c0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_ctor
+
+// @f4 0x1411ca1f0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_ctor
+
+// @f4 0x1411ca220
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_ctor
+
+// @f4 0x1411ca250
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_ctor {
+// Stand-in for CombatBehaviorTreeCreateContextNodeBase (src: RTTI); its default constructor is CombatBehaviorTreeNode_ctor.
+class CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
+{
+public:
+    CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
+    virtual ~CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
+};
+
+class CombatBehaviorCoverPairedRush;
+
+// src: RTTI (vtable ??_7?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCoverPairedRush@@@@6B@)
+template <class Behavior>
+class CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor
+{
+public:
+    CombatBehaviorTreeNodeObjectBase();
+    virtual ~CombatBehaviorTreeNodeObjectBase();
+};
+
+template <>
+CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>::CombatBehaviorTreeNodeObjectBase()
+{
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_ctor
+
+// @f4 0x1411ca280
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_ctor
+
+// @f4 0x1411ca2b0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_ctor {
+// The base combat-behavior tree node constructor is resolved through its
+// address placeholder (it initializes the node's fields).
+namespace CombatBehaviorTreeNode_ctor {
+class CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNode();
+    virtual void Update() {}
+};
+}  // namespace CombatBehaviorTreeNode_ctor
+
+class CombatBehaviorFindCover {};
+
+// Node wrapper whose vtable identifies the combat behavior it drives.  src: RTTI
+template <class T>
+class CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode_ctor::CombatBehaviorTreeNode {
+public:
+    CombatBehaviorTreeNodeObjectBase();
+};
+
+template <class T>
+CombatBehaviorTreeNodeObjectBase<T>::CombatBehaviorTreeNodeObjectBase()
+{
+}
+
+template class CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>;
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_ctor
+
+// @f4 0x1411ca2e0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_ctor
+
+// @f4 0x1411ca310
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_ctor
+
+// @f4 0x1411ca340
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_vftable[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor();
+};
+// Base class constructor.
+void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor()
+{
+    CombatBehaviorTreeNode_ctor(this);
+    vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_vftable;
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_ctor
+
+// @f4 0x1411ca370
+namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUseCover {
+// CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
+// member-function expression.  src: RTTI
+struct CombatBehaviorExpressionMemberFunc8 {
+    void* function;
+};
+struct CombatBehaviorTreeValueNodeT_1411ca370 {
+    const void* const* vtable;
+    uint8_t node[0x20];
+    void* value;
+    CombatBehaviorExpressionMemberFunc8 expression;
+};
+
+// vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
+extern const void* const CombatBehaviorTreeValueNodeT_vftable_33[];
+// CombatBehaviorTreeNode base constructor
+void CombatBehaviorTreeNode_ctor(void* node);
+
+// src: RTTI: constructor of
+// ??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCover@@P81@EBA_NXZ@@@@@@6B@
+CombatBehaviorTreeValueNodeT_1411ca370* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT_1411ca370* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
+{
+    CombatBehaviorTreeNode_ctor(object);
+    object->value = value;
+    object->vtable = CombatBehaviorTreeValueNodeT_vftable_33;
+    object->expression = expression;
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411ca3c0
+namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUseCover_2 {
+// CombatBehaviorTreeValueNodeT<I, CombatBehaviorExpression<...>>: a behavior tree node that evaluates a bound
+// member-function expression.  src: RTTI
+struct CombatBehaviorExpressionMemberFunc8 {
+    void* function;
+};
+struct CombatBehaviorTreeValueNodeT_1411ca3c0 {
+    const void* const* vtable;
+    uint8_t node[0x20];
+    void* value;
+    CombatBehaviorExpressionMemberFunc8 expression;
+};
+
+// vtable of this CombatBehaviorTreeValueNodeT instantiation (src: RTTI)
+extern const void* const CombatBehaviorTreeValueNodeT_vftable_32[];
+// CombatBehaviorTreeNode base constructor
+void CombatBehaviorTreeNode_ctor(void* node);
+
+// src: RTTI: constructor of
+// ??_7?$CombatBehaviorTreeValueNodeT@MV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCover@@P81@EBAMXZ@@@@@@6B@
+CombatBehaviorTreeValueNodeT_1411ca3c0* ConstructCombatBehaviorTreeValueNodeT(CombatBehaviorTreeValueNodeT_1411ca3c0* object, const CombatBehaviorExpressionMemberFunc8& expression, void* value)
+{
+    CombatBehaviorTreeNode_ctor(object);
+    object->value = value;
+    object->vtable = CombatBehaviorTreeValueNodeT_vftable_32;
+    object->expression = expression;
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeValueNodeT_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411ca420
+namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorUseCover {
+struct FlankSearch;
+struct Navmesh;
+struct SearchPath;
+struct PathContext;
+
+struct PathContextDispatch
+{
+    void* precedingMethods[8];
+    bool (*prepare)(PathContext*, FlankSearch*);
+};
+
+struct PathContext
+{
+    const PathContextDispatch* dispatch;
+};
+
+struct PathContextPointer
+{
+    PathContext* context;
+};
+
+struct SearchState
+{
+    uint32_t status;
+    FlankSearch* owner;
+    SearchPath* path;
+    void Begin(FlankSearch* search);
+};
+
+struct TunnelPolicy
+{
+    FlankSearch* owner;
+    PathContext* context;
+    uint32_t flags;
+    bool allowUnreachable;
+    float clearance;
+    bool hasTunnel;
+    void Begin(FlankSearch* search);
+
+    TunnelPolicy() : owner(0), context(0), flags(0x10000), allowUnreachable(false),
+        clearance(0.0f), hasTunnel(false) {}
+};
+
+struct FlankSearch
+{
+    const void* dispatch;
+    uint8_t navmeshState[0x168];
+    PathContext* context;
+    uint8_t pathState[0x50];
+    SearchState search;
+    void* goal;
+    TunnelPolicy policy;
+
+    PathContext* Context() const { return context; }
+    FlankSearch* CombatNavmeshSearchT_ctor_CombatBehaviorUseCover(Navmesh* navmesh, const PathContextPointer& pathContext);
+};
+
+extern const char CombatNavmeshSearchT_vftable_15;
+void CombatNavmeshSearch_ctor(FlankSearch*, Navmesh*, const PathContextPointer&);
+void CombatCoverSearch_SetRequest(SearchPath*, PathContext*);
+void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(TunnelPolicy*, FlankSearch*);
+float CombatTunnelPathController_CalculateTunnelCost(PathContext*);
+
+inline void SearchState::Begin(FlankSearch* search)
+{
+    owner = search;
+    CombatCoverSearch_SetRequest(path, owner->context);
+}
+
+inline void TunnelPolicy::Begin(FlankSearch* search)
+{
+    CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(this, search);
+    FlankSearch* attached = owner;
+    PathContext* current = attached->context;
+    float distance = CombatTunnelPathController_CalculateTunnelCost(current);
+    hasTunnel = false;
+    clearance = distance;
+}
+FlankSearch* FlankSearch::CombatNavmeshSearchT_ctor_CombatBehaviorUseCover(Navmesh* navmesh, const PathContextPointer& pathContext)
+{
+    CombatNavmeshSearch_ctor(this, navmesh, pathContext);
+    search.owner = 0;
+    search.path = 0;
+    TunnelPolicy& tunnel = policy;
+    tunnel.TunnelPolicy::TunnelPolicy();
+
+    PathContext* current = context;
+    dispatch = &CombatNavmeshSearchT_vftable_15;
+    if (!current->dispatch->prepare(current, this))
+        search.status = 2;
+
+    search.Begin(this);
+    tunnel.Begin(this);
+    return this;
+}
+}   // namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411ca4e0
+namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorUseCover_2 {
+// CombatNavmeshSearchT_ctor_CombatBehaviorUseCover_2: CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover,
+// CombatPathingSearchPolicyStandard>::CombatNavmeshSearchT  // src: PDB 1.10.155
+
+extern const unsigned char CombatNavmeshSearchT_vftable_14[]; // src: PDB 1.10.155 (vftable)
+
+extern "C" void CombatNavmeshSearch_ctor(void* apThis, void* apBuilder, const void* arspRequest); // CombatNavmeshSearch ctor
+extern "C" void CombatCoverSearch_SetRequest(void* apCoverSearch, void* apRequest); // CombatCoverSearch::SetRequest
+extern "C" void CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(void* apPolicy, void* apSearch); // CombatPathingSearchPolicyStandard::Setup
+
+typedef bool (*SetupSearchFn)(void* apRequest, void* apSearch);
+
+struct RequestVtable
+{
+    char pad[0x40];
+    SetupSearchFn SetupSearch;
+};
+
+struct CombatPathingRequest
+{
+    const RequestVtable* vtable; // +0
+};
+
+// CombatPathingSearchPolicyStandard  // src: PDB 1.10.155
+struct CombatPathingSearchPolicyStandard
+{
+    void* pSearch;              // +0x00
+    void* pRequest;             // +0x08
+    bool bBackwardSearch;       // +0x10
+    bool bLargeActor;           // +0x11
+    bool bCanWalk;              // +0x12
+    bool bCanSwim;              // +0x13
+    bool bCanFloat;             // +0x14
+};
+
+// CombatNavmeshSearchT<FindFlankCover, Standard>  // src: PDB 1.10.155
+struct CombatNavmeshSearchT
+{
+    const void* vftable;            // +0x000
+    char pad0[0x168 - 0x08];
+    void* pBuilder;                 // +0x168
+    void* volatile spRequestPtr;    // +0x170
+    char pad1[0x1c8 - 0x178];
+    int eState;                     // +0x1c8
+    void* volatile goalSearch;      // +0x1d0
+    void* coverSearchObject;        // +0x1d8
+    char pad2[0x1e8 - 0x1e0];
+    CombatPathingSearchPolicyStandard standardPolicy; // +0x1e8
+};
+
+CombatNavmeshSearchT* CombatNavmeshSearchT_ctor_CombatBehaviorUseCover_2(CombatNavmeshSearchT* this_, void* apBuilder, const void* arspRequest)
+{
+    CombatNavmeshSearch_ctor(this_, apBuilder, arspRequest);
+
+    this_->goalSearch = nullptr;
+    this_->coverSearchObject = nullptr;
+    CombatPathingSearchPolicyStandard* policy = &this_->standardPolicy;
+    policy->pSearch = nullptr;
+    policy->pRequest = nullptr;
+    policy->bBackwardSearch = false;
+    policy->bLargeActor = false;
+    policy->bCanWalk = true;
+    policy->bCanSwim = false;
+    policy->bCanFloat = false;
+
+    CombatPathingRequest* pPtr = (CombatPathingRequest*)this_->spRequestPtr;
+    this_->vftable = (const void*)CombatNavmeshSearchT_vftable_14;
+    if (!pPtr->vtable->SetupSearch(pPtr, this_))
+        this_->eState = 2;
+
+    void* m_pObject = this_->coverSearchObject;
+    CombatCoverSearch_SetRequest(m_pObject, (this_->goalSearch = this_, this_->spRequestPtr));
+    CombatPathingSearchPolicyStandard_Setup_CombatNavmeshSearch(policy, this_);
+    return this_;
+}
+}   // namespace ns_CombatNavmeshSearchT_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411ca580
+namespace ns_CombatNavmeshSearchTunnel_ctor_CombatBehaviorUseCover {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatNavmeshSearchTunnel_vftable_19[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatNavmeshSearchTunnel_ctor_CombatBehaviorUseCover();
+};
+// Base class constructor.
+void CombatNavmeshSearchT_ctor_CombatBehaviorUseCover(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatNavmeshSearchTunnel_ctor_CombatBehaviorUseCover()
+{
+    CombatNavmeshSearchT_ctor_CombatBehaviorUseCover(this);
+    vftable = CombatNavmeshSearchTunnel_vftable_19;
+    return this;
+}
+}   // namespace ns_CombatNavmeshSearchTunnel_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411ca5b0
+namespace ns_CombatPathBuilderT_ctor_CombatBehaviorUseCover {
+// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+extern const void* const CombatPathBuilderT_vftable_19[];
+
+struct CombatInventoryItem {
+    const void* const* vftable;
+
+    CombatInventoryItem* CombatPathBuilderT_ctor_CombatBehaviorUseCover();
+};
+// Base class constructor.
+void CombatPathBuilderOpen_ctor(CombatInventoryItem* item);
+
+// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
+CombatInventoryItem* CombatInventoryItem::CombatPathBuilderT_ctor_CombatBehaviorUseCover()
+{
+    CombatPathBuilderOpen_ctor(this);
+    vftable = CombatPathBuilderT_vftable_19;
+    return this;
+}
+}   // namespace ns_CombatPathBuilderT_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411ca6f0
+namespace ns_CombatPathT_ctor_CombatBehaviorUseCover {
+void CombatPath_ctor(void* path, void* a, void* b) throw();
+void CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatPathRequestFlight_ctor(void* request) throw();
+void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
+
+// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
+struct CombatPathDestinationPoint {
+    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
+        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
+    float x;
+    float y;
+    float z;
+    void* data;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathDestination)
+class CombatPathDestination : public CombatPathDestinationPoint {
+public:
+    virtual ~CombatPathDestination();
+};
+
+// Offset of a reference destination.  src: reasoned
+struct CombatPathRefOffset {
+    float x;
+    float y;
+};
+
+// src: RTTI (CombatPathDestinationRef)
+class CombatPathDestinationRef : public CombatPathDestination {
+public:
+    virtual ~CombatPathDestinationRef();
+    uint32_t refHandle;
+    CombatPathRefOffset offset;
+};
+
+// src: RTTI (CombatPathDestinationActor)
+class CombatPathDestinationActor : public CombatPathDestinationRef {
+public:
+    virtual ~CombatPathDestinationActor();
+    uint32_t actorHandle;
+};
+
+// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
+class CombatPathDestinationLocation : public CombatPathDestinationPoint {
+};
+
+// src: RTTI (CombatPath)
+class __declspec(novtable) CombatPath {
+public:
+    virtual ~CombatPath();
+    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
+    char data[0x38];
+};
+
+// src: RTTI (CombatCoveredPath)
+class __declspec(novtable) CombatCoveredPath {
+public:
+    virtual ~CombatCoveredPath();
+    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(this, a, b); }
+    char data[0x70];
+};
+
+// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
+template <class Path>
+class __declspec(novtable) CombatSharedPathT {
+public:
+    virtual ~CombatSharedPathT();
+    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
+    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    char data[sizeof(Path) + 0x50];
+};
+
+// src: RTTI (CombatPathRequestStandard)
+class CombatPathRequestStandard {
+public:
+    void* request;
+    CombatPathRequestStandard() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestRotatePath)
+class CombatPathRequestRotatePath {
+public:
+    void* request;
+    CombatPathRequestRotatePath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestStraightPath)
+class CombatPathRequestStraightPath {
+public:
+    void* request;
+    CombatPathRequestStraightPath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestFlight)
+class CombatPathRequestFlight {
+public:
+    void* request;
+    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
+};
+
+// A reference-counted object held by a combat path request.  src: reasoned
+class CombatPathRefCounted {
+public:
+    virtual ~CombatPathRefCounted();
+    volatile long refCount;
+};
+
+// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
+struct CombatPathSmartPointer {
+    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
+    {
+        if (other.object) _InterlockedIncrement(&other.object->refCount);
+    }
+    CombatPathRefCounted* object;
+};
+
+// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
+struct CombatPathPolicyPointer {
+    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
+    {
+        CombatPathRefCounted* target = other.object;
+        if (target) _InterlockedIncrement(&target->refCount);
+        object = target;
+    }
+    CombatPathRefCounted* object;
+};
+
+// Search goal data, copied by its own copy constructor.  src: reasoned
+struct CombatPathSearchGoalData {
+    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
+    char data[0x50];
+};
+
+// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
+class CombatPathingGoalPolicyAvoidThreat {
+public:
+    void* owner;
+    void* threat;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindCover)
+class CombatPathingGoalPolicyFindCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
+class CombatPathingGoalPolicyFindFlankCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
+class CombatPathingGoalPolicyFindValidLocation {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    bool found;
+    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyFlee)
+class CombatPathingGoalPolicyFlee {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyRetreat)
+class CombatPathingGoalPolicyRetreat {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicySearch)
+class CombatPathingGoalPolicySearch {
+public:
+    CombatPathSearchGoalData search;
+};
+
+// src: RTTI (CombatPathingSearchPolicyStandard)
+class CombatPathingSearchPolicyStandard {
+public:
+    void* a;
+    void* b;
+    void* c;
+};
+
+// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
+template <class Goal, class Search>
+class CombatPathRequestGeneric {
+public:
+    CombatPathSmartPointer request;
+    Goal goal;
+    Search search;
+};
+
+// src: RTTI (CombatPathDestinationNone)
+class CombatPathDestinationNone {
+};
+
+// src: RTTI (CombatPathT<Path, Request, Destination>)
+template <class Path, class Request, class Destination>
+class CombatPathT : public Path, public Request, public Destination {
+public:
+    virtual ~CombatPathT();
+    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
+        : Path(a, b), Request(*request), Destination(*destination) {}
+};
+
+// src: RTTI (constructor of the CombatPathT whose vtables it stores)
+template CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
+}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411ca790
+namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_2 {
+struct Object
+{
+	void** pVtable;
+	char pad08[0xc8];
+	unsigned __int64 ud0;
+	unsigned __int64 ud8;
+	unsigned __int64 ue0;
+	char pade8[0x8];
+	unsigned __int64 uf0;
+	unsigned __int64 uf8;
+	unsigned int u100;
+	unsigned char u104;
+};
+void CombatSharedPathT_CombatCoveredPath_ctor_void(Object* apThis);
+extern void* CombatPathT_vftable_88[];
+
+Object* CombatPathT_ctor_CombatBehaviorUseCover_2(Object* apThis)
+{
+	CombatSharedPathT_CombatCoveredPath_ctor_void(apThis);
+	apThis->ud0 = 0;
+	apThis->ud8 = 0;
+	apThis->ue0 = 0;
+	apThis->uf0 = 0;
+	apThis->uf8 = 0;
+	apThis->u104 = 0;
+	apThis->u100 = 0x10000;
+	apThis->pVtable = CombatPathT_vftable_88;
+	return apThis;
+}
+}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_2
+
+// @f4 0x1411ca7f0
+namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_3 {
+void CombatPath_ctor(void* path, void* a, void* b) throw();
+void CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatPathRequestFlight_ctor(void* request) throw();
+void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
+
+// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
+struct CombatPathDestinationPoint {
+    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
+        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
+    float x;
+    float y;
+    float z;
+    void* data;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathDestination)
+class CombatPathDestination : public CombatPathDestinationPoint {
+public:
+    virtual ~CombatPathDestination();
+};
+
+// Offset of a reference destination.  src: reasoned
+struct CombatPathRefOffset {
+    float x;
+    float y;
+};
+
+// src: RTTI (CombatPathDestinationRef)
+class CombatPathDestinationRef : public CombatPathDestination {
+public:
+    virtual ~CombatPathDestinationRef();
+    uint32_t refHandle;
+    CombatPathRefOffset offset;
+};
+
+// src: RTTI (CombatPathDestinationActor)
+class CombatPathDestinationActor : public CombatPathDestinationRef {
+public:
+    virtual ~CombatPathDestinationActor();
+    uint32_t actorHandle;
+};
+
+// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
+class CombatPathDestinationLocation : public CombatPathDestinationPoint {
+};
+
+// src: RTTI (CombatPath)
+class __declspec(novtable) CombatPath {
+public:
+    virtual ~CombatPath();
+    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
+    char data[0x38];
+};
+
+// src: RTTI (CombatCoveredPath)
+class __declspec(novtable) CombatCoveredPath {
+public:
+    virtual ~CombatCoveredPath();
+    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(this, a, b); }
+    char data[0x70];
+};
+
+// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
+template <class Path>
+class __declspec(novtable) CombatSharedPathT {
+public:
+    virtual ~CombatSharedPathT();
+    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
+    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    char data[sizeof(Path) + 0x50];
+};
+
+// src: RTTI (CombatPathRequestStandard)
+class CombatPathRequestStandard {
+public:
+    void* request;
+    CombatPathRequestStandard() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestRotatePath)
+class CombatPathRequestRotatePath {
+public:
+    void* request;
+    CombatPathRequestRotatePath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestStraightPath)
+class CombatPathRequestStraightPath {
+public:
+    void* request;
+    CombatPathRequestStraightPath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestFlight)
+class CombatPathRequestFlight {
+public:
+    void* request;
+    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
+};
+
+// A reference-counted object held by a combat path request.  src: reasoned
+class CombatPathRefCounted {
+public:
+    virtual ~CombatPathRefCounted();
+    volatile long refCount;
+};
+
+// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
+struct CombatPathSmartPointer {
+    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
+    {
+        if (other.object) _InterlockedIncrement(&other.object->refCount);
+    }
+    CombatPathRefCounted* object;
+};
+
+// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
+struct CombatPathPolicyPointer {
+    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
+    {
+        CombatPathRefCounted* target = other.object;
+        if (target) _InterlockedIncrement(&target->refCount);
+        object = target;
+    }
+    CombatPathRefCounted* object;
+};
+
+// Search goal data, copied by its own copy constructor.  src: reasoned
+struct CombatPathSearchGoalData {
+    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
+    char data[0x50];
+};
+
+// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
+class CombatPathingGoalPolicyAvoidThreat {
+public:
+    void* owner;
+    void* threat;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindCover)
+class CombatPathingGoalPolicyFindCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
+class CombatPathingGoalPolicyFindFlankCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
+class CombatPathingGoalPolicyFindValidLocation {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    bool found;
+    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyFlee)
+class CombatPathingGoalPolicyFlee {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyRetreat)
+class CombatPathingGoalPolicyRetreat {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicySearch)
+class CombatPathingGoalPolicySearch {
+public:
+    CombatPathSearchGoalData search;
+};
+
+// src: RTTI (CombatPathingSearchPolicyStandard)
+class CombatPathingSearchPolicyStandard {
+public:
+    void* a;
+    void* b;
+    void* c;
+};
+
+// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
+template <class Goal, class Search>
+class CombatPathRequestGeneric {
+public:
+    CombatPathSmartPointer request;
+    Goal goal;
+    Search search;
+};
+
+// src: RTTI (CombatPathDestinationNone)
+class CombatPathDestinationNone {
+};
+
+// src: RTTI (CombatPathT<Path, Request, Destination>)
+template <class Path, class Request, class Destination>
+class CombatPathT : public Path, public Request, public Destination {
+public:
+    virtual ~CombatPathT();
+    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
+        : Path(a, b), Request(*request), Destination(*destination) {}
+};
+
+// src: RTTI (constructor of the CombatPathT whose vtables it stores)
+template CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
+}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_3
+
+// @f4 0x1411ca890
+namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_4 {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x90];
+	unsigned __int64 u98;
+	unsigned __int64 ua0;
+	unsigned __int64 ua8;
+	char padb0[0x8];
+	unsigned __int64 ub8;
+	unsigned __int64 uc0;
+	unsigned int uc8;
+	unsigned char ucc;
+};
+void CombatSharedPathT_CombatPath_ctor_void(Object* apThis);
+extern void* CombatPathT_vftable_87[];
+
+Object* CombatPathT_ctor_CombatBehaviorUseCover_4(Object* apThis)
+{
+	CombatSharedPathT_CombatPath_ctor_void(apThis);
+	apThis->u98 = 0;
+	apThis->ua0 = 0;
+	apThis->ua8 = 0;
+	apThis->ub8 = 0;
+	apThis->uc0 = 0;
+	apThis->ucc = 0;
+	apThis->uc8 = 0x10000;
+	apThis->pVtable = CombatPathT_vftable_87;
+	return apThis;
+}
+}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_4
+
+// @f4 0x1411ca8f0
+namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_5 {
+void CombatPath_ctor(void* path, void* a, void* b) throw();
+void CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatPathRequestFlight_ctor(void* request) throw();
+void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
+
+// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
+struct CombatPathDestinationPoint {
+    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
+        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
+    float x;
+    float y;
+    float z;
+    void* data;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathDestination)
+class CombatPathDestination : public CombatPathDestinationPoint {
+public:
+    virtual ~CombatPathDestination();
+};
+
+// Offset of a reference destination.  src: reasoned
+struct CombatPathRefOffset {
+    float x;
+    float y;
+};
+
+// src: RTTI (CombatPathDestinationRef)
+class CombatPathDestinationRef : public CombatPathDestination {
+public:
+    virtual ~CombatPathDestinationRef();
+    uint32_t refHandle;
+    CombatPathRefOffset offset;
+};
+
+// src: RTTI (CombatPathDestinationActor)
+class CombatPathDestinationActor : public CombatPathDestinationRef {
+public:
+    virtual ~CombatPathDestinationActor();
+    uint32_t actorHandle;
+};
+
+// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
+class CombatPathDestinationLocation : public CombatPathDestinationPoint {
+};
+
+// src: RTTI (CombatPath)
+class __declspec(novtable) CombatPath {
+public:
+    virtual ~CombatPath();
+    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
+    char data[0x38];
+};
+
+// src: RTTI (CombatCoveredPath)
+class __declspec(novtable) CombatCoveredPath {
+public:
+    virtual ~CombatCoveredPath();
+    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(this, a, b); }
+    char data[0x70];
+};
+
+// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
+template <class Path>
+class __declspec(novtable) CombatSharedPathT {
+public:
+    virtual ~CombatSharedPathT();
+    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
+    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    char data[sizeof(Path) + 0x50];
+};
+
+// src: RTTI (CombatPathRequestStandard)
+class CombatPathRequestStandard {
+public:
+    void* request;
+    CombatPathRequestStandard() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestRotatePath)
+class CombatPathRequestRotatePath {
+public:
+    void* request;
+    CombatPathRequestRotatePath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestStraightPath)
+class CombatPathRequestStraightPath {
+public:
+    void* request;
+    CombatPathRequestStraightPath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestFlight)
+class CombatPathRequestFlight {
+public:
+    void* request;
+    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
+};
+
+// A reference-counted object held by a combat path request.  src: reasoned
+class CombatPathRefCounted {
+public:
+    virtual ~CombatPathRefCounted();
+    volatile long refCount;
+};
+
+// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
+struct CombatPathSmartPointer {
+    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
+    {
+        if (other.object) _InterlockedIncrement(&other.object->refCount);
+    }
+    CombatPathRefCounted* object;
+};
+
+// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
+struct CombatPathPolicyPointer {
+    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
+    {
+        CombatPathRefCounted* target = other.object;
+        if (target) _InterlockedIncrement(&target->refCount);
+        object = target;
+    }
+    CombatPathRefCounted* object;
+};
+
+// Search goal data, copied by its own copy constructor.  src: reasoned
+struct CombatPathSearchGoalData {
+    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
+    char data[0x50];
+};
+
+// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
+class CombatPathingGoalPolicyAvoidThreat {
+public:
+    void* owner;
+    void* threat;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindCover)
+class CombatPathingGoalPolicyFindCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
+class CombatPathingGoalPolicyFindFlankCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
+class CombatPathingGoalPolicyFindValidLocation {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    bool found;
+    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyFlee)
+class CombatPathingGoalPolicyFlee {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyRetreat)
+class CombatPathingGoalPolicyRetreat {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicySearch)
+class CombatPathingGoalPolicySearch {
+public:
+    CombatPathSearchGoalData search;
+};
+
+// src: RTTI (CombatPathingSearchPolicyStandard)
+class CombatPathingSearchPolicyStandard {
+public:
+    void* a;
+    void* b;
+    void* c;
+};
+
+// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
+template <class Goal, class Search>
+class CombatPathRequestGeneric {
+public:
+    CombatPathSmartPointer request;
+    Goal goal;
+    Search search;
+};
+
+// src: RTTI (CombatPathDestinationNone)
+class CombatPathDestinationNone {
+};
+
+// src: RTTI (CombatPathT<Path, Request, Destination>)
+template <class Path, class Request, class Destination>
+class CombatPathT : public Path, public Request, public Destination {
+public:
+    virtual ~CombatPathT();
+    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
+        : Path(a, b), Request(*request), Destination(*destination) {}
+};
+
+// src: RTTI (constructor of the CombatPathT whose vtables it stores)
+template CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
+}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_5
+
+// @f4 0x1411ca990
+namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_6 {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x70];
+	unsigned __int64 u78;
+	unsigned __int64 u80;
+	unsigned __int64 u88;
+	char pad90[0x8];
+	unsigned __int64 u98;
+	unsigned __int64 ua0;
+	unsigned int ua8;
+	unsigned char uac;
+};
+void CombatCoveredPath_ctor_void(Object* apThis);
+extern void* CombatPathT_vftable_86[];
+
+Object* CombatPathT_ctor_CombatBehaviorUseCover_6(Object* apThis)
+{
+	CombatCoveredPath_ctor_void(apThis);
+	apThis->u78 = 0;
+	apThis->u80 = 0;
+	apThis->u88 = 0;
+	apThis->u98 = 0;
+	apThis->ua0 = 0;
+	apThis->uac = 0;
+	apThis->ua8 = 0x10000;
+	apThis->pVtable = CombatPathT_vftable_86;
+	return apThis;
+}
+}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_6
+
+// @f4 0x1411ca9f0
+namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_7 {
+void CombatPath_ctor(void* path, void* a, void* b) throw();
+void CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(void* path, void* a, void* b) throw();
+void CombatPathRequestFlight_ctor(void* request) throw();
+void CombatPathingGoalPolicySearch_ctor(void* data, const void* other) throw();
+
+// Position part of a combat path destination, copied member by member.  src: reasoned (layout from the copy)
+struct CombatPathDestinationPoint {
+    CombatPathDestinationPoint(const CombatPathDestinationPoint& other)
+        : x(other.x), y(other.y), z(other.z), data(other.data), flags(other.flags) {}
+    float x;
+    float y;
+    float z;
+    void* data;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathDestination)
+class CombatPathDestination : public CombatPathDestinationPoint {
+public:
+    virtual ~CombatPathDestination();
+};
+
+// Offset of a reference destination.  src: reasoned
+struct CombatPathRefOffset {
+    float x;
+    float y;
+};
+
+// src: RTTI (CombatPathDestinationRef)
+class CombatPathDestinationRef : public CombatPathDestination {
+public:
+    virtual ~CombatPathDestinationRef();
+    uint32_t refHandle;
+    CombatPathRefOffset offset;
+};
+
+// src: RTTI (CombatPathDestinationActor)
+class CombatPathDestinationActor : public CombatPathDestinationRef {
+public:
+    virtual ~CombatPathDestinationActor();
+    uint32_t actorHandle;
+};
+
+// src: RTTI (CombatPathDestinationLocation): the point only, no vtable
+class CombatPathDestinationLocation : public CombatPathDestinationPoint {
+};
+
+// src: RTTI (CombatPath)
+class __declspec(novtable) CombatPath {
+public:
+    virtual ~CombatPath();
+    CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
+    char data[0x38];
+};
+
+// src: RTTI (CombatCoveredPath)
+class __declspec(novtable) CombatCoveredPath {
+public:
+    virtual ~CombatCoveredPath();
+    CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(this, a, b); }
+    char data[0x70];
+};
+
+// src: RTTI (CombatSharedPathT<Path>: a path plus shared data; the real constructor per Path)
+template <class Path>
+class __declspec(novtable) CombatSharedPathT {
+public:
+    virtual ~CombatSharedPathT();
+    CombatSharedPathT(void* a, void* b) { Construct(this, a, b); }
+    static void Construct(CombatSharedPathT<CombatPath>* path, void* a, void* b) { CombatSharedPathT_CombatPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    static void Construct(CombatSharedPathT<CombatCoveredPath>* path, void* a, void* b) { CombatSharedPathT_CombatCoveredPath_ctor_Actor_CombatFlagsT_int64(path, a, b); }
+    char data[sizeof(Path) + 0x50];
+};
+
+// src: RTTI (CombatPathRequestStandard)
+class CombatPathRequestStandard {
+public:
+    void* request;
+    CombatPathRequestStandard() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestRotatePath)
+class CombatPathRequestRotatePath {
+public:
+    void* request;
+    CombatPathRequestRotatePath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestStraightPath)
+class CombatPathRequestStraightPath {
+public:
+    void* request;
+    CombatPathRequestStraightPath() : request(0) {}
+};
+
+// src: RTTI (CombatPathRequestFlight)
+class CombatPathRequestFlight {
+public:
+    void* request;
+    CombatPathRequestFlight() { CombatPathRequestFlight_ctor(this); }
+};
+
+// A reference-counted object held by a combat path request.  src: reasoned
+class CombatPathRefCounted {
+public:
+    virtual ~CombatPathRefCounted();
+    volatile long refCount;
+};
+
+// Smart pointer of a request: the copy takes a reference through the source pointer.  src: reasoned
+struct CombatPathSmartPointer {
+    CombatPathSmartPointer(const CombatPathSmartPointer& other) : object(other.object)
+    {
+        if (other.object) _InterlockedIncrement(&other.object->refCount);
+    }
+    CombatPathRefCounted* object;
+};
+
+// Smart pointer of a goal policy: the copy stores the pointer again after taking the reference.  src: reasoned
+struct CombatPathPolicyPointer {
+    CombatPathPolicyPointer(const CombatPathPolicyPointer& other) : object(other.object)
+    {
+        CombatPathRefCounted* target = other.object;
+        if (target) _InterlockedIncrement(&target->refCount);
+        object = target;
+    }
+    CombatPathRefCounted* object;
+};
+
+// Search goal data, copied by its own copy constructor.  src: reasoned
+struct CombatPathSearchGoalData {
+    CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
+    char data[0x50];
+};
+
+// src: RTTI (CombatPathingGoalPolicyAvoidThreat)
+class CombatPathingGoalPolicyAvoidThreat {
+public:
+    void* owner;
+    void* threat;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindCover)
+class CombatPathingGoalPolicyFindCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindFlankCover)
+class CombatPathingGoalPolicyFindFlankCover {
+public:
+    void* owner;
+    CombatPathPolicyPointer cover;
+    uint32_t flags;
+};
+
+// src: RTTI (CombatPathingGoalPolicyFindValidLocation)
+class CombatPathingGoalPolicyFindValidLocation {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    bool found;
+    CombatPathingGoalPolicyFindValidLocation(const CombatPathingGoalPolicyFindValidLocation& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), found(other.found) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyFlee)
+class CombatPathingGoalPolicyFlee {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyFlee(const CombatPathingGoalPolicyFlee& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicyRetreat)
+class CombatPathingGoalPolicyRetreat {
+public:
+    void* owner;
+    float x;
+    float y;
+    float z;
+    float distance;
+    CombatPathingGoalPolicyRetreat(const CombatPathingGoalPolicyRetreat& other)
+        : owner(other.owner), x(other.x), y(other.y), z(other.z), distance(other.distance) {}
+};
+
+// src: RTTI (CombatPathingGoalPolicySearch)
+class CombatPathingGoalPolicySearch {
+public:
+    CombatPathSearchGoalData search;
+};
+
+// src: RTTI (CombatPathingSearchPolicyStandard)
+class CombatPathingSearchPolicyStandard {
+public:
+    void* a;
+    void* b;
+    void* c;
+};
+
+// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
+template <class Goal, class Search>
+class CombatPathRequestGeneric {
+public:
+    CombatPathSmartPointer request;
+    Goal goal;
+    Search search;
+};
+
+// src: RTTI (CombatPathDestinationNone)
+class CombatPathDestinationNone {
+};
+
+// src: RTTI (CombatPathT<Path, Request, Destination>)
+template <class Path, class Request, class Destination>
+class CombatPathT : public Path, public Request, public Destination {
+public:
+    virtual ~CombatPathT();
+    CombatPathT(void* a, const Destination* destination, void* b) : Path(a, b), Request(), Destination(*destination) {}
+    CombatPathT(void* a, const Request* request, const Destination* destination, void* b)
+        : Path(a, b), Request(*request), Destination(*destination) {}
+};
+
+// src: RTTI (constructor of the CombatPathT whose vtables it stores)
+template CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>::CombatPathT(void*, const CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>*, const CombatPathDestinationNone*, void*);
+}   // namespace ns_CombatPathT_ctor_CombatBehaviorUseCover_7
+
+// @f4 0x1411caaf0
+namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover {
+extern "C" void CombatPathingRequest_ctor(void* self);
+extern "C" uint8_t CombatPathingRequestGeneric_vftable_16[];
+
+struct RefCounted {
+    uint8_t unk00[8];
+    volatile long refCount;
+};
+
+struct SourceA {
+    void* ptr00;
+    RefCounted* ptr08;
+    uint32_t val10;
+    uint32_t unk14;
+};
+
+struct SourceB {
+    void* ptr00;
+    void* ptr08;
+    void* ptr10;
+};
+
+struct Cls {
+    uint8_t unk00[0x168];
+    void* field_168;
+    RefCounted* field_170;
+    uint32_t field_178;
+    uint32_t unk17c;
+    void* field_180;
+    void* field_188;
+    void* field_190;
+};
+
+extern "C" Cls* CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover(Cls* self, SourceA* a, SourceB* b)
+{
+    CombatPathingRequest_ctor(self);
+    *reinterpret_cast<void**>(self) = CombatPathingRequestGeneric_vftable_16;
+    self->field_168 = a->ptr00;
+    self->field_170 = a->ptr08;
+    RefCounted* p = a->ptr08;
+    if (p != nullptr) {
+        _InterlockedIncrement(&p->refCount);
+    }
+    self->field_170 = p;
+    self->field_178 = a->val10;
+    self->field_180 = b->ptr00;
+    self->field_188 = b->ptr08;
+    self->field_190 = b->ptr10;
+    return self;
+}
+}   // namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411cab80
+namespace ns_CombatPathingRequestGeneric_ctor_void_CombatBehaviorUseCover {
+extern char CombatPathingRequestGeneric_vftable_16;      // ??_7?$CombatPathingRequestGeneric@...@@6B@
+extern void CombatPathingRequest_ctor(void*);
+
+// Stand-in (Q5 flagged until include/ has the class).
+class Cls {
+public:
+    void* vtbl;                 // +0x00
+    char pad1[0x160];           // Q4 debt
+    uint64_t f168;              // +0x168 zeroed
+    uint64_t f170;              // +0x170 zeroed
+    char pad2[8];               // Q4 debt (+0x178 untouched)
+    uint64_t f180;              // +0x180 zeroed
+    uint64_t f188;              // +0x188 zeroed
+    volatile uint32_t f190;              // +0x190 = 0x10000
+    volatile uint8_t f194;               // +0x194 zeroed
+
+    Cls* CombatPathingRequestGeneric_ctor_void_CombatBehaviorUseCover();
+};
+
+Cls* Cls::CombatPathingRequestGeneric_ctor_void_CombatBehaviorUseCover()
+{
+    CombatPathingRequest_ctor(this);
+    vtbl = &CombatPathingRequestGeneric_vftable_16;
+    f168 = 0;
+    f170 = 0;
+    f180 = 0;
+    f188 = 0;
+    f194 = 0;
+    f190 = 0x10000;
+    return this;
+}
+}   // namespace ns_CombatPathingRequestGeneric_ctor_void_CombatBehaviorUseCover
+
+// @f4 0x1411cabd0
+namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorUseCover {
+// src: reasoned name. One field of a data layout: it constructs its part of the block (virtual slot 3).
+class LayoutField {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Construct(void* part);  // 03 (reasoned name)
+
+    char unk08[8];
+    uint32_t offset;  // 10
+};
+
+// src: reasoned name. A data layout: its fields and the size of the block they describe.
+struct DataLayout {
+    LayoutField** fields;  // 00
+    uint32_t capacity;     // 08
+    char unk0C[4];
+    uint32_t count;        // 10
+    char unk14[4];
+    uint32_t size;         // 18
+};
+
+// src: reasoned name. An object whose data block at +0x28 is described by a layout.
+struct LayoutData40 {
+    char unk00[0x28];
+    char block[1];  // 28
+};
+
+DataLayout* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();  // the layout of the block
+
+// src: reasoned name (one instance of a template). Clears the block and lets every field of the layout construct
+// its part; returns the object.
+LayoutData40* CombatStaticBlackboard_ctor_CombatBehaviorUseCover(LayoutData40* object)
+{
+    DataLayout* layout = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+    if (layout->count) {
+        memset(object->block, 0, layout->size);
+        for (uint32_t i = 0; i < layout->count; ++i) {
+            LayoutField* field = layout->fields[i];
+            field->Construct(reinterpret_cast<char*>(object) + field->offset);
+        }
+    }
+    return object;
+}
+}   // namespace ns_CombatStaticBlackboard_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411cac50
+namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorUseCover {
+// The allocator and the count are built by their own constructors, which the
+// shared headers do not declare yet: they are called by placeholder.
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self);
+void BSTArrayBase_ctor(BSTArrayBase* self);
+
+// A record's dynamic array: the heap allocator first, its count at 0x10.
+struct RecordArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase count;
+};
+
+// Builds the allocator and the count of the array inside a record.
+RecordArray* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorUseCover(RecordArray* self)
+{
+    BSTArrayHeapAllocator_ctor(&self->allocator);
+    BSTArrayBase_ctor(&self->count);
+    return self;
+}
+}   // namespace ns_CombatStaticBlackboardMemberArray_ctor_CombatBehaviorUseCover
+
+// @f4 0x1411cac90
+namespace ns_CombatBehaviorAttackFromCover_ctor {
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2(uint64_t);
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover(uint64_t);
+
+uint64_t CombatBehaviorAttackFromCover_ctor(uint64_t arg1)
+{
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2((arg1 + 1));
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover(arg1 + 0x2);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = 0;
+    return arg1;
+}
+}   // namespace ns_CombatBehaviorAttackFromCover_ctor
+
+// @f4 0x1411cace0
+namespace ns_CombatBehaviorBlindFireFromCover_ctor {
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2(uint64_t);
+uint64_t CombatBehaviorEventSink_ctor_CombatBehaviorUseCover(uint64_t);
+
+uint64_t CombatBehaviorBlindFireFromCover_ctor(uint64_t arg1)
+{
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_2((arg1 + 1));
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover(arg1 + 0x2);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = 0xff7fffffu;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = 0xff7fffffu;
+    *reinterpret_cast<uint64_t*>(arg1 + 0x18) = 0;
+    return arg1;
+}
+}   // namespace ns_CombatBehaviorBlindFireFromCover_ctor
+
+// @f4 0x1411cae50
+namespace ns_CombatBehaviorMoveInCover_ctor {
+// The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
+struct CombatBehaviorMoveInCover {
+    const void* const* vtable;
+};
+
+// vtable of CombatBehaviorMoveInCover (src: RTTI)
+extern const void* const CombatBehaviorMoveInCover_vftable[];
+
+// CombatBehaviorTree base constructor (tree name).
+void CombatBehaviorTree_ctor(void* tree, const char* name);
+
+// src: RTTI + STRING "MoveInCover": constructor of CombatBehaviorMoveInCover
+CombatBehaviorMoveInCover* ConstructCombatBehaviorMoveInCover(CombatBehaviorMoveInCover* tree)
+{
+    CombatBehaviorTree_ctor(tree, "MoveInCover");
+    tree->vtable = CombatBehaviorMoveInCover_vftable;
+    return tree;
+}
+}   // namespace ns_CombatBehaviorMoveInCover_ctor
+
+// @f4 0x1411cae80
+namespace ns_CombatBehaviorTreeUseCover_ctor {
+// The behavior tree object constructed here; only its vtable pointer is touched directly.  src: RTTI
+struct CombatBehaviorTreeUseCover {
+    const void* const* vtable;
+};
+
+// vtable of CombatBehaviorTreeUseCover (src: RTTI)
+extern const void* const CombatBehaviorTreeUseCover_vftable[];
+
+// CombatBehaviorTree base constructor (tree name).
+void CombatBehaviorTree_ctor(void* tree, const char* name);
+
+// src: RTTI + STRING "UseCover": constructor of CombatBehaviorTreeUseCover
+CombatBehaviorTreeUseCover* ConstructCombatBehaviorTreeUseCover(CombatBehaviorTreeUseCover* tree)
+{
+    CombatBehaviorTree_ctor(tree, "UseCover");
+    tree->vtable = CombatBehaviorTreeUseCover_vftable;
+    return tree;
+}
+}   // namespace ns_CombatBehaviorTreeUseCover_ctor
+
+// @f4 0x1411caeb0
+namespace ns_CombatBehaviorWaitBehindCover_ctor {
+void CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3(void* field);
+
+extern float AITimer_fTimer;
+
+struct TimedValue
+{
+    uint8_t  unk00[1];
+    void*    unk08;
+    void*    unk10;
+    float    unk18;
+    float    unk1c;
+};
+
+TimedValue* CombatBehaviorWaitBehindCover_ctor(TimedValue* self, float value)
+{
+    CombatBehaviorEventSink_ctor_CombatBehaviorUseCover_3((uint8_t*)self + 1);
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unk18 = AITimer_fTimer;
+    self->unk1c = value;
+    return self;
+}
+}   // namespace ns_CombatBehaviorWaitBehindCover_ctor
+
+// @f4 0x1411cb190
+namespace ns_BSTArray_dtor_CombatBehaviorUseCover {
+// BSTArray_dtor_CombatBehaviorUseCover: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
+// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
+
+// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
+struct SmallArrayAllocator {
+    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
+
+    uint32_t flags;  // 00
+    uint32_t unk04;  // 04
+    union {
+        void*    heap;   // 08
+        uint64_t local;  // 08, the start of the inline buffer
+    };
+    uint64_t buffer10;  // 10
+    uint64_t buffer18;  // 18
+    uint64_t buffer20;  // 20
+    uint64_t buffer28;  // 28
+    uint64_t buffer30;  // 30
+    uint64_t buffer38;  // 38
+    uint64_t buffer40;  // 40
+    uint64_t buffer48;  // 48
+    uint64_t buffer50;  // 50
+    uint64_t buffer58;  // 58
+    uint64_t buffer60;  // 60
+    uint64_t buffer68;  // 68
+    uint64_t buffer70;  // 70
+    uint64_t buffer78;  // 78
+    uint64_t buffer80;  // 80
+    uint64_t buffer88;  // 88
+    uint64_t buffer90;  // 90
+    uint64_t buffer98;  // 98
+    uint64_t bufferA0;  // A0
+    uint64_t bufferA8;  // A8
+    uint64_t bufferB0;  // B0
+    uint64_t bufferB8;  // B8
+    uint64_t bufferC0;  // C0
+    uint64_t bufferC8;  // C8
+    uint64_t bufferD0;  // D0
+    uint64_t bufferD8;  // D8
+    uint64_t bufferE0;  // E0
+    uint64_t bufferE8;  // E8
+    uint64_t bufferF0;  // F0
+    uint64_t bufferF8;  // F8
+    uint64_t buffer100;  // 100
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
+
+struct SmallArray {
+    void BSTArray_dtor_CombatBehaviorUseCover();
+
+    SmallArrayAllocator allocator;  // 00
+    BSTArrayBase              base;       // 108
+};
+
+void SmallArray::BSTArray_dtor_CombatBehaviorUseCover()
+{
+    if (allocator.Data()) {
+        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+        base.size = 0;
+    }
+    BSTArrayBase_dtor(&base);
+}
+}   // namespace ns_BSTArray_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cb250
+namespace ns_BSTSmallArray_CombatConnectedCoverLocation_16_dtor {
+// BSTSmallArray_CombatConnectedCoverLocation_16_dtor: the destructor body of a small array: frees its block and zeroes the count if it has one, then destroys the BSTArrayBase part (BSTArrayBase_dtor).
+// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
+
+// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
+struct SmallArrayAllocator {
+    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
+
+    uint32_t flags;  // 00
+    uint32_t unk04;  // 04
+    union {
+        void*    heap;   // 08
+        uint64_t local;  // 08, the start of the inline buffer
+    };
+    uint64_t buffer10;  // 10
+    uint64_t buffer18;  // 18
+    uint64_t buffer20;  // 20
+    uint64_t buffer28;  // 28
+    uint64_t buffer30;  // 30
+    uint64_t buffer38;  // 38
+    uint64_t buffer40;  // 40
+    uint64_t buffer48;  // 48
+    uint64_t buffer50;  // 50
+    uint64_t buffer58;  // 58
+    uint64_t buffer60;  // 60
+    uint64_t buffer68;  // 68
+    uint64_t buffer70;  // 70
+    uint64_t buffer78;  // 78
+    uint64_t buffer80;  // 80
+    uint64_t buffer88;  // 88
+    uint64_t buffer90;  // 90
+    uint64_t buffer98;  // 98
+    uint64_t bufferA0;  // A0
+    uint64_t bufferA8;  // A8
+    uint64_t bufferB0;  // B0
+    uint64_t bufferB8;  // B8
+    uint64_t bufferC0;  // C0
+    uint64_t bufferC8;  // C8
+    uint64_t bufferD0;  // D0
+    uint64_t bufferD8;  // D8
+    uint64_t bufferE0;  // E0
+    uint64_t bufferE8;  // E8
+    uint64_t bufferF0;  // F0
+    uint64_t bufferF8;  // F8
+    uint64_t buffer100;  // 100
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* a_base);  // BSTArrayBase's destructor
+
+struct SmallArray {
+    void BSTSmallArray_CombatConnectedCoverLocation_16_dtor();
+
+    SmallArrayAllocator allocator;  // 00
+    BSTArrayBase              base;       // 108
+};
+
+void SmallArray::BSTSmallArray_CombatConnectedCoverLocation_16_dtor()
+{
+    if (allocator.Data()) {
+        allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+        base.size = 0;
+    }
+    BSTArrayBase_dtor(&base);
+}
+}   // namespace ns_BSTSmallArray_CombatConnectedCoverLocation_16_dtor
+
+// @f4 0x1411cb2b0
+namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_dtor {
+// Array of pointers: the heap block and the element count, in the order the engine lays them out.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// An object called through a virtual slot with its address inside the owner.
+struct ChildLink {
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4(void* target) = 0;
+
+    uint64_t field_8;
+    uint32_t offset;
+};
+
+PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover(void* object);
+
+void CombatBehaviorContext_CombatBehaviorContextCover_dtor(void* object) {
+    PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover(object);
+    if (children->base.size != 0) {
+        for (uint32_t index = 0; index < children->base.size; ++index) {
+            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
+            child->Slot4(static_cast<char*>(object) + child->offset);
+        }
+    }
+}
+}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_dtor
+
+// @f4 0x1411cb370
+namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorUseCover_2 {
+// src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
+struct ThreadState;
+
+extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+
+class EventHandler;
+
+// src: reasoned name. What the state object leads to: the event handler at +0x68.
+struct ThreadStateOwner {
+    char unk00[0x68];
+    EventHandler* handler;  // 68
+};
+
+// src: reasoned name. The part of the state object holding the owner.
+struct ThreadStateView158 {
+    char unk000[0x158];
+    ThreadStateOwner* owner;  // 158
+};
+
+// src: reasoned name. The part of the object before the one the caller holds (0x1 bytes).
+struct EventObjectFront1 {
+    char unk[0x1];
+};
+
+// src: reasoned name. The part of the object the caller holds.
+struct EventObjectBack {
+    char unk;
+};
+
+// src: reasoned name. The object the event is about, reached from the part the caller holds.
+struct EventObject1 : public EventObjectFront1, public EventObjectBack {
+};
+
+// src: reasoned name. A handle to the object, built for the event.
+struct EventObjectHandle {
+    void* value;  // 00
+    void* unk08;  // 08
+};
+
+EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread_void(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
+void CombatEventSource_Unregister(EventHandler* handler, uint32_t event, EventObjectHandle* handle);  // sends the event
+
+extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the event's id
+
+// src: reasoned name (one instance of a template). Makes a handle to the whole object with the running thread's state
+// and sends the event to that state's event handler.
+void CombatBehaviorEventSink_dtor_CombatBehaviorUseCover_2(EventObjectBack* part)
+{
+    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    EventObject1* object = static_cast<EventObject1*>(part);
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventObjectHandle handle;
+    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread_void(&handle, state, object));
+}
+}   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cb3d0
+namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorUseCover_3 {
+// src: reasoned name. The state object of the running thread (an incomplete type; views are cast per use).
+struct ThreadState;
+
+extern __declspec(thread) ThreadState* CombatBehaviorController_pCurrentThread;  // this thread's current state object
+
+class EventHandler;
+
+// src: reasoned name. What the state object leads to: the event handler at +0x68.
+struct ThreadStateOwner {
+    char unk00[0x68];
+    EventHandler* handler;  // 68
+};
+
+// src: reasoned name. The part of the state object holding the owner.
+struct ThreadStateView158 {
+    char unk000[0x158];
+    ThreadStateOwner* owner;  // 158
+};
+
+// src: reasoned name. The part of the object before the one the caller holds (0x1 bytes).
+struct EventObjectFront1 {
+    char unk[0x1];
+};
+
+// src: reasoned name. The part of the object the caller holds.
+struct EventObjectBack {
+    char unk;
+};
+
+// src: reasoned name. The object the event is about, reached from the part the caller holds.
+struct EventObject1 : public EventObjectFront1, public EventObjectBack {
+};
+
+// src: reasoned name. A handle to the object, built for the event.
+struct EventObjectHandle {
+    void* value;  // 00
+    void* unk08;  // 08
+};
+
+EventObjectHandle* CombatPtr_ctor_CombatBehaviorThread_void(EventObjectHandle* handle, ThreadState* state, void* object);  // makes the handle
+void CombatEventSource_Unregister(EventHandler* handler, uint32_t event, EventObjectHandle* handle);  // sends the event
+
+extern uint32_t CombatEventT_CombatSuppressiveFireRequest_uiEventID;  // the event's id
+
+// src: reasoned name (one instance of a template). Makes a handle to the whole object with the running thread's state
+// and sends the event to that state's event handler.
+void CombatBehaviorEventSink_dtor_CombatBehaviorUseCover_3(EventObjectBack* part)
+{
+    ThreadState* state = CombatBehaviorController_pCurrentThread;
+    EventObject1* object = static_cast<EventObject1*>(part);
+    EventHandler* handler = reinterpret_cast<ThreadStateView158*>(state)->owner->handler;
+    EventObjectHandle handle;
+    CombatEventSource_Unregister(handler, CombatEventT_CombatSuppressiveFireRequest_uiEventID, CombatPtr_ctor_CombatBehaviorThread_void(&handle, state, object));
+}
+}   // namespace ns_CombatBehaviorEventSink_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cb430
+namespace ns_CombatBehaviorStaticBlackboard_dtor_CombatBehaviorUseCover {
+// Array of pointers: the heap block and the element count, in the order the engine lays them out.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// An object called through a virtual slot with its address inside the owner.
+struct ChildLink {
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4(void* target) = 0;
+
+    uint64_t field_8;
+    uint32_t offset;
+};
+
+PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover(void* object);
+
+void CombatBehaviorStaticBlackboard_dtor_CombatBehaviorUseCover(void* object) {
+    PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover(object);
+    if (children->base.size != 0) {
+        for (uint32_t index = 0; index < children->base.size; ++index) {
+            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
+            child->Slot4(static_cast<char*>(object) + child->offset);
+        }
+    }
+}
+}   // namespace ns_CombatBehaviorStaticBlackboard_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cb700
+namespace ns_CombatNavmeshSearchT_dtor_CombatBehaviorUseCover {
+struct RefCounted
+{
+	virtual void* Dtor(unsigned int auiFlags);
+	virtual void DeleteThis();
+	long iRefCount;
+};
+
+void CombatNavmeshSearch_dtor(void* apThis);
+
+void CombatNavmeshSearchT_dtor_CombatBehaviorUseCover(char* apThis)
+{
+	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x1d8);
+	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+		pObject->DeleteThis();
+	CombatNavmeshSearch_dtor(apThis);
+}
+}   // namespace ns_CombatNavmeshSearchT_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cb730
+namespace ns_CombatNavmeshSearchT_dtor_CombatBehaviorUseCover_2 {
+struct RefCounted
+{
+	virtual void* Dtor(unsigned int auiFlags);
+	virtual void DeleteThis();
+	long iRefCount;
+};
+
+void CombatNavmeshSearch_dtor(void* apThis);
+
+void CombatNavmeshSearchT_dtor_CombatBehaviorUseCover_2(char* apThis)
+{
+	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x1d8);
+	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+		pObject->DeleteThis();
+	CombatNavmeshSearch_dtor(apThis);
+}
+}   // namespace ns_CombatNavmeshSearchT_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cb760
+namespace ns_CombatNavmeshSearchTunnel_dtor_CombatBehaviorUseCover {
+struct RefCounted
+{
+	virtual void* Dtor(unsigned int auiFlags);
+	virtual void DeleteThis();
+	long iRefCount;
+};
+
+void CombatNavmeshSearch_dtor(void* apThis);
+
+void CombatNavmeshSearchTunnel_dtor_CombatBehaviorUseCover(char* apThis)
+{
+	RefCounted* pObject = *reinterpret_cast<RefCounted**>(apThis + 0x1d8);
+	if (pObject && _InterlockedDecrement(&pObject->iRefCount) == 0)
+		pObject->DeleteThis();
+	CombatNavmeshSearch_dtor(apThis);
+}
+}   // namespace ns_CombatNavmeshSearchTunnel_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cb790
+namespace ns_CombatPathBuilderT_dtor_CombatBehaviorUseCover {
+struct Object {
+    char pad00[0x80];
+    char member[8];  // 80
+
+    void CombatPathBuilderT_dtor_CombatBehaviorUseCover();
+};
+// Destructor of the member at +0x80.
+void CombatRayCastPath_dtor(void* member);
+// Base class destructor.
+void CombatPathBuilder_dtor(Object* object);
+
+// Destructor: destroy the member at +0x80, then the base.
+void Object::CombatPathBuilderT_dtor_CombatBehaviorUseCover()
+{
+    CombatRayCastPath_dtor(member);
+    CombatPathBuilder_dtor(this);
+}
+}   // namespace ns_CombatPathBuilderT_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cb7d0
+namespace ns_CombatPathRequestGeneric_dtor_CombatBehaviorUseCover {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
+// the memory) when the count at +8 reaches zero.
+class DeletedRefObject
+{
+public:
+	virtual void* DeletingDestructor(unsigned int a_flags);
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeletingDestructor(1);
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatBehaviorUseCover releases the one at +0x10 first.
+struct PointerPaircb7d0
+{
+	NiPointer<DeletedRefObject> m_first;   // 00
+	void*                       unk08;     // 08
+	NiPointer<NiRefObject>      m_second;  // 10
+
+	void CombatPathRequestGeneric_dtor_CombatBehaviorUseCover();
+};
+
+void PointerPaircb7d0::CombatPathRequestGeneric_dtor_CombatBehaviorUseCover()
+{
+	m_second.Release();
+	m_first.Release();
+}
+}   // namespace ns_CombatPathRequestGeneric_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cb820
+namespace ns_CombatPathT_dtor_CombatBehaviorUseCover {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
+// the memory) when the count at +8 reaches zero.
+class DeletedRefObject
+{
+public:
+	virtual void* DeletingDestructor(unsigned int a_flags);
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeletingDestructor(1);
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatBehaviorUseCover releases the one at +0x10 first.
+// src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatCoveredPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
+// at CombatPathT_vftable_88, the vtable this teardown installs).
+extern const void* CombatPathT_vftable_88;
+
+// A combat path (shared covered path, flank-cover request): the shared-path base part (torn down by CombatSharedPathT_CombatCoveredPath_dtor)
+// up to +0xd0, then two reference-counted pointers of the request.
+struct CombatPathFlankCovercb820
+{
+	const void*  m_vtable;  // 00
+	uint64_t     unk08;     // 08
+	unsigned int unk10;     // 10
+	unsigned int m_state;   // 14
+	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
+	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
+	uint64_t unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8;         // 98-CF
+	NiPointer<DeletedRefObject> m_request;  // D0
+	uint64_t                    unkD8;      // D8
+	NiPointer<NiRefObject>      m_goal;     // E0
+
+	void CombatPathT_dtor_CombatBehaviorUseCover();
+	void CombatPath_Fail();
+	void CombatSharedPathT_CombatCoveredPath_dtor();
+};
+
+// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
+// pointers at +0xe0 and +0xd0, then the base part's teardown.
+void CombatPathFlankCovercb820::CombatPathT_dtor_CombatBehaviorUseCover()
+{
+	m_vtable = &CombatPathT_vftable_88;
+	if (m_state - 1 <= 3) {
+		CombatPath_Fail();
+	}
+	m_goal.Release();
+	m_request.Release();
+	CombatSharedPathT_CombatCoveredPath_dtor();
+}
+}   // namespace ns_CombatPathT_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cb890
+namespace ns_CombatPathT_dtor_CombatBehaviorUseCover_2 {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
+// the memory) when the count at +8 reaches zero.
+class DeletedRefObject
+{
+public:
+	virtual void* DeletingDestructor(unsigned int a_flags);
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeletingDestructor(1);
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatBehaviorUseCover releases the one at +0x10 first.
+// src: RTTI (??_7?$CombatPathT@V?$CombatSharedPathT@VCombatPath@@@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
+// at CombatPathT_vftable_87, the vtable this teardown installs).
+extern const void* CombatPathT_vftable_87;
+
+// A combat path (shared path, flank-cover request): the shared-path base part (torn down by CombatSharedPathT_CombatPath_dtor_void)
+// up to +0x98, then two reference-counted pointers of the request.
+struct CombatPathFlankCoverSharedcb890
+{
+	const void*  m_vtable;  // 00
+	uint64_t     unk08;     // 08
+	unsigned int unk10;     // 10
+	unsigned int m_state;   // 14
+	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
+	uint64_t unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90;  // 58-97
+	NiPointer<DeletedRefObject> m_request;  // 98
+	uint64_t                    unkA0;      // A0
+	NiPointer<NiRefObject>      m_goal;     // A8
+
+	void CombatPathT_dtor_CombatBehaviorUseCover_2();
+	void CombatPath_Fail();
+	void CombatSharedPathT_CombatPath_dtor_void();
+};
+
+// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
+// pointers at +0xa8 and +0x98, then the base part's teardown.
+void CombatPathFlankCoverSharedcb890::CombatPathT_dtor_CombatBehaviorUseCover_2()
+{
+	m_vtable = &CombatPathT_vftable_87;
+	if (m_state - 1 <= 3) {
+		CombatPath_Fail();
+	}
+	m_goal.Release();
+	m_request.Release();
+	CombatSharedPathT_CombatPath_dtor_void();
+}
+}   // namespace ns_CombatPathT_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cb900
+namespace ns_CombatPathT_dtor_CombatBehaviorUseCover_3 {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
+// the memory) when the count at +8 reaches zero.
+class DeletedRefObject
+{
+public:
+	virtual void* DeletingDestructor(unsigned int a_flags);
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeletingDestructor(1);
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatBehaviorUseCover releases the one at +0x10 first.
+// The base part's class: only its virtual destructor is used here.
+class CombatCoveredPath
+{
+public:
+	virtual ~CombatCoveredPath();
+};
+
+// src: RTTI (??_7?$CombatPathT@VCombatCoveredPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
+// at CombatPathT_vftable_86, the vtable this teardown installs).
+extern const void* CombatPathT_vftable_86;
+
+// A combat path (covered path, flank-cover request): the CombatCoveredPath base part up to +0x78, then two
+// reference-counted pointers of the request.
+struct CombatPathFlankCoverCoveredcb900
+{
+	const void*  m_vtable;  // 00
+	uint64_t     unk08;     // 08
+	unsigned int unk10;     // 10
+	unsigned int m_state;   // 14
+	uint64_t unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;  // 18-57
+	uint64_t unk58, unk60, unk68, unk70;                              // 58-77
+	NiPointer<DeletedRefObject> m_request;  // 78
+	uint64_t                    unk80;      // 80
+	NiPointer<NiRefObject>      m_goal;     // 88
+
+	void CombatPathT_dtor_CombatBehaviorUseCover_3();
+	void CombatPath_Fail();
+};
+
+// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
+// pointers at +0x88 and +0x78, then the base part's destructor.
+void CombatPathFlankCoverCoveredcb900::CombatPathT_dtor_CombatBehaviorUseCover_3()
+{
+	m_vtable = &CombatPathT_vftable_86;
+	if (m_state - 1 <= 3) {
+		CombatPath_Fail();
+	}
+	m_goal.Release();
+	m_request.Release();
+	reinterpret_cast<CombatCoveredPath*>(this)->CombatCoveredPath::~CombatCoveredPath();
+}
+}   // namespace ns_CombatPathT_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cb970
+namespace ns_CombatPathT_dtor_CombatBehaviorUseCover_4 {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
+// the memory) when the count at +8 reaches zero.
+class DeletedRefObject
+{
+public:
+	virtual void* DeletingDestructor(unsigned int a_flags);
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeletingDestructor(1);
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+// Two reference-counted pointers at +0 and +0x10; CombatPathRequestGeneric_dtor_CombatBehaviorUseCover releases the one at +0x10 first.
+// src: RTTI (??_7?$CombatPathT@VCombatPath@@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@6B@
+// at CombatPathT_vftable_85, the vtable this teardown installs).
+extern const void* CombatPathT_vftable_85;
+
+// A combat path (plain path, flank-cover request): the path base part (torn down by CombatPath_dtor)
+// up to +0x40, then two reference-counted pointers of the request.
+struct CombatPathFlankCoverPlaincb970
+{
+	const void*  m_vtable;  // 00
+	uint64_t     unk08;     // 08
+	unsigned int unk10;     // 10
+	unsigned int m_state;   // 14
+	uint64_t unk18, unk20, unk28, unk30, unk38;                       // 18-3F
+	NiPointer<DeletedRefObject> m_request;  // 40
+	uint64_t                    unk48;      // 48
+	NiPointer<NiRefObject>      m_goal;     // 50
+
+	void CombatPathT_dtor_CombatBehaviorUseCover_4();
+	void CombatPath_Fail();
+	void CombatPath_dtor();
+};
+
+// The destructor written out: installs the class's vtable, finishes the path when its state is 1 to 4, releases the
+// pointers at +0x50 and +0x40, then the base part's teardown.
+void CombatPathFlankCoverPlaincb970::CombatPathT_dtor_CombatBehaviorUseCover_4()
+{
+	m_vtable = &CombatPathT_vftable_85;
+	if (m_state - 1 <= 3) {
+		CombatPath_Fail();
+	}
+	m_goal.Release();
+	m_request.Release();
+	CombatPath_dtor();
+}
+}   // namespace ns_CombatPathT_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411cb9e0
+namespace ns_CombatPathingRequestGeneric_dtor_CombatBehaviorUseCover {
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
+};
+struct Object
+{
+	char pad00[0x170];
+	NiRefObject* p170;
+};
+void CombatPathingRequest_dtor(Object* apThis);
+
+void CombatPathingRequestGeneric_dtor_CombatBehaviorUseCover(Object* apThis)
+{
+	if (NiRefObject* p170 = apThis->p170)
+	{
+		if (_InterlockedDecrement(&p170->m_uiRefCount) == 0)
+			p170->DeleteThis();
+	}
+	CombatPathingRequest_dtor(apThis);
+}
+}   // namespace ns_CombatPathingRequestGeneric_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cba10
+namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorUseCover {
+// Array of pointers: the heap block and the element count, in the order the engine lays them out.
+struct PointerArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+// An object called through a virtual slot with its address inside the owner.
+struct ChildLink {
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4(void* target) = 0;
+
+    uint64_t field_8;
+    uint32_t offset;
+};
+
+PointerArray* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover(void* object);
+
+void CombatStaticBlackboard_dtor_CombatBehaviorUseCover(void* object) {
+    PointerArray* children = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover(object);
+    if (children->base.size != 0) {
+        for (uint32_t index = 0; index < children->base.size; ++index) {
+            ChildLink* child = static_cast<ChildLink**>(children->allocator.data)[index];
+            child->Slot4(static_cast<char*>(object) + child->offset);
+        }
+    }
+}
+}   // namespace ns_CombatStaticBlackboard_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cba70
+namespace ns_CombatStaticBlackboardMemberArray_dtor_CombatBehaviorUseCover {
+// The same machine code as BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>::~BSTArray<BGSProcedureBase::ParameterArray::Parameter,BSTArrayHeapAllocator>(void) (0x140010ad0); the declarations below are named after that copy's types.
+
+struct BGSProcedureBase_ParameterArray_Parameter;  // BGSProcedureBase::ParameterArray::Parameter
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BGSProcedureBase::ParameterArray::Parameter, BSTArrayHeapAllocator>
+struct BGSProcedureBase_ParameterArray_ParameterArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void CombatStaticBlackboardMemberArray_dtor_CombatBehaviorUseCover();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BGSProcedureBase_ParameterArray_ParameterArray::CombatStaticBlackboardMemberArray_dtor_CombatBehaviorUseCover()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_CombatStaticBlackboardMemberArray_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cbba0
+namespace ns_CombatBehaviorChangeCoverPosition_dtor {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// Two reference-counted pointers; CombatBehaviorChangeCoverPosition_dtor releases both, the second first.
+struct PointerPaircbba0
+{
+	NiPointer<NiRefObject> m_first;   // 00
+	NiPointer<NiRefObject> m_second;  // 08
+
+	void CombatBehaviorChangeCoverPosition_dtor();
+};
+
+void PointerPaircbba0::CombatBehaviorChangeCoverPosition_dtor()
+{
+	m_second.Release();
+	m_first.Release();
+}
+}   // namespace ns_CombatBehaviorChangeCoverPosition_dtor
+
+// @f4 0x1411cbbf0
+namespace ns_CombatBehaviorContextCover_dtor {
+struct RefObj
+{
+    virtual void Unknown00();
+    virtual void DeleteThis();
+    volatile long refCount;
+};
+
+struct FieldHandler
+{
+    virtual void Unknown00();
+    virtual void Unknown08();
+    virtual void Unknown10();
+    virtual void Unknown18();
+    virtual void Apply(void* field);
+    char pad08[0x8];
+    uint32_t offset;
+};
+
+struct HandlerList
+{
+    FieldHandler** data;
+    uint32_t capacity;
+    uint32_t pad0C;
+    uint32_t size;
+};
+
+HandlerList* BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+
+inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
+
+struct Holder
+{
+    RefObj* first;
+    RefObj* second;
+};
+
+void CombatBehaviorContextCover_dtor(Holder* self)
+{
+    RefObj* b = self->second;
+    if (b && AtomicDecrement(&b->refCount) == 0) b->DeleteThis();
+    RefObj* a = self->first;
+    if (a && AtomicDecrement(&a->refCount) == 0) a->DeleteThis();
+    HandlerList* handlers = BSTSingletonImplicit_QInstance_CombatBehaviorUseCover();
+    if (handlers->size)
+    {
+        for (uint32_t i = 0; i < handlers->size; ++i)
+        {
+            FieldHandler* handler = handlers->data[i];
+            handler->Apply((char*)self + handler->offset);
+        }
+    }
+}
+}   // namespace ns_CombatBehaviorContextCover_dtor
+
+// @f4 0x1411cbcb0
+namespace ns_CombatBehaviorCoverRush_dtor {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// Two reference-counted pointers; CombatBehaviorCoverRush_dtor releases both, the second first.
+struct PointerPaircbcb0
+{
+	NiPointer<NiRefObject> m_first;   // 00
+	NiPointer<NiRefObject> m_second;  // 08
+
+	void CombatBehaviorCoverRush_dtor();
+};
+
+void PointerPaircbcb0::CombatBehaviorCoverRush_dtor()
+{
+	m_second.Release();
+	m_first.Release();
+}
+}   // namespace ns_CombatBehaviorCoverRush_dtor
+
+// @f4 0x1411cbd00
+namespace ns_CombatBehaviorFindCover_dtor {
+// src: PDB 1.10.155
+struct NiRefObject
+{
+  virtual void dtr_NiRefObject(); // vtable slot 0
+  virtual void DeleteThis();     // vtable slot 1
+  volatile long m_uiRefCount;    // offset 8
+};
+
+// src: PDB 1.10.155
+struct CombatBehaviorFindCover
+{
+  NiRefObject* spPath;                     // 0x00
+  NiRefObject* spCoverSearch;              // 0x08
+  NiRefObject* spCoverSearchResult;        // 0x10
+  NiRefObject* spCoverLocation;            // 0x18
+  NiRefObject* spSuppressiveFireBehavior;  // 0x20
+
+  // CombatBehaviorFindCover::~CombatBehaviorFindCover  // src: PDB 1.10.155
+  void CombatBehaviorFindCover_dtor();
+};
+
+void CombatBehaviorFindCover::CombatBehaviorFindCover_dtor()
+{
+  NiRefObject* object;
+  long remaining;
+
+  object = spSuppressiveFireBehavior;
+  if (object != nullptr)
+  {
+    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    if (remaining == 0)
+      object->DeleteThis();
+  }
+
+  object = spCoverLocation;
+  if (object != nullptr)
+  {
+    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    if (remaining == 0)
+      object->DeleteThis();
+  }
+
+  object = spCoverSearchResult;
+  if (object != nullptr)
+  {
+    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    if (remaining == 0)
+      object->DeleteThis();
+  }
+
+  object = spCoverSearch;
+  if (object != nullptr)
+  {
+    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    if (remaining == 0)
+      object->DeleteThis();
+  }
+
+  object = spPath;
+  if (object != nullptr)
+  {
+    remaining = _InterlockedDecrement(&object->m_uiRefCount);
+    if (remaining == 0)
+      object->DeleteThis();
+  }
+}
+}   // namespace ns_CombatBehaviorFindCover_dtor
+
+// @f4 0x1411cbda0
+namespace ns_CombatBehaviorWaitBehindCover_dtor {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A heap whose first dword is the base that handles are counted from.
+struct OffsetHeap
+{
+	int m_base;  // 00
+};
+
+// A handle to an object as its offset from the heap's base; CombatPtr_ctor_CombatBehaviorThread_void builds it.
+struct OffsetHandle
+{
+	OffsetHandle* CombatPtr_ctor_CombatBehaviorThread_void(OffsetHeap* a_heap, const void* a_object);
+
+	OffsetHeap* m_heap;    // 00
+	int         m_offset;  // 08
+};
+
+struct EventQueue
+{
+	void* CombatEventSource_Unregister(int a_event, const OffsetHandle& a_handle);
+};
+
+struct EventHub
+{
+	void*       m_unk00;  // 00
+	void*       m_unk08;  // 08
+	void*       m_unk10;  // 10
+	void*       m_unk18;  // 18
+	void*       m_unk20;  // 20
+	void*       m_unk28;  // 28
+	void*       m_unk30;  // 30
+	void*       m_unk38;  // 38
+	void*       m_unk40;  // 40
+	void*       m_unk48;  // 48
+	void*       m_unk50;  // 50
+	void*       m_unk58;  // 58
+	void*       m_unk60;  // 60
+	EventQueue* m_queue;  // 68
+};
+
+// The thread's heap, with the event hub at +0x158.
+struct ThreadHeap : OffsetHeap
+{
+	void*     m_unk008;  // 008
+	void*     m_unk010;  // 010
+	void*     m_unk018;  // 018
+	void*     m_unk020;  // 020
+	void*     m_unk028;  // 028
+	void*     m_unk030;  // 030
+	void*     m_unk038;  // 038
+	void*     m_unk040;  // 040
+	void*     m_unk048;  // 048
+	void*     m_unk050;  // 050
+	void*     m_unk058;  // 058
+	void*     m_unk060;  // 060
+	void*     m_unk068;  // 068
+	void*     m_unk070;  // 070
+	void*     m_unk078;  // 078
+	void*     m_unk080;  // 080
+	void*     m_unk088;  // 088
+	void*     m_unk090;  // 090
+	void*     m_unk098;  // 098
+	void*     m_unk0A0;  // 0A0
+	void*     m_unk0A8;  // 0A8
+	void*     m_unk0B0;  // 0B0
+	void*     m_unk0B8;  // 0B8
+	void*     m_unk0C0;  // 0C0
+	void*     m_unk0C8;  // 0C8
+	void*     m_unk0D0;  // 0D0
+	void*     m_unk0D8;  // 0D8
+	void*     m_unk0E0;  // 0E0
+	void*     m_unk0E8;  // 0E8
+	void*     m_unk0F0;  // 0F0
+	void*     m_unk0F8;  // 0F8
+	void*     m_unk100;  // 100
+	void*     m_unk108;  // 108
+	void*     m_unk110;  // 110
+	void*     m_unk118;  // 118
+	void*     m_unk120;  // 120
+	void*     m_unk128;  // 128
+	void*     m_unk130;  // 130
+	void*     m_unk138;  // 138
+	void*     m_unk140;  // 140
+	void*     m_unk148;  // 148
+	void*     m_unk150;  // 150
+	EventHub* m_hub;     // 158
+};
+
+extern __declspec(thread) ThreadHeap* CombatBehaviorController_pCurrentThread;
+extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
+
+// Two empty bases: the first at +0, the second at +1; the handle is made from the object reached back from the second.
+struct EmptyTag {};
+struct EventTag {};
+
+// Releases the pointers at +0x10 and +8, then posts event CombatEventT_CombatSuppressiveFireRequest_uiEventID with a handle to itself to the thread's
+// queue and returns what the queue returns.
+struct ReleasingEventSourcecbda0 : EmptyTag, EventTag
+{
+	NiPointer<NiRefObject> m_first;   // 08
+	NiPointer<NiRefObject> m_second;  // 10
+
+	void* CombatBehaviorWaitBehindCover_dtor();
+};
+
+void* ReleasingEventSourcecbda0::CombatBehaviorWaitBehindCover_dtor()
+{
+	m_second.Release();
+	m_first.Release();
+	ThreadHeap* heap = CombatBehaviorController_pCurrentThread;
+	EventTag* tag = this;
+	ReleasingEventSourcecbda0* source = static_cast<ReleasingEventSourcecbda0*>(tag);
+	EventQueue* queue = heap->m_hub->m_queue;
+	OffsetHandle handle;
+	return queue->CombatEventSource_Unregister(CombatEventT_CombatSuppressiveFireRequest_uiEventID, *handle.CombatPtr_ctor_CombatBehaviorThread_void(heap, source));
+}
+}   // namespace ns_CombatBehaviorWaitBehindCover_dtor
+
+// @f4 0x1411cbe40
+namespace ns_CombatChangePositionPathController_dtor {
+extern "C" long _InterlockedDecrement(long* value);
+
+struct RefCounted
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    long refCount;
+};
+
+struct Owner
+{
+    uint8_t unknown000[0x10];
+    RefCounted* refCounted;
+};
+
+void CombatObjectBase_dtor(Owner* object);
+
+void CombatChangePositionPathController_dtor(Owner* object)
+{
+    RefCounted* refCounted = object->refCounted;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+        refCounted->unknown008();
+    CombatObjectBase_dtor(object);
+}
+}   // namespace ns_CombatChangePositionPathController_dtor
+
+// @f4 0x1411cbe70
+namespace ns_CombatFindCoverPathSpeedController_dtor {
+extern "C" long _InterlockedDecrement(long* value);
+
+struct RefCounted
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    long refCount;
+};
+
+struct Owner
+{
+    uint8_t unknown000[0x10];
+    RefCounted* refCounted;
+};
+
+void CombatObjectBase_dtor(Owner* object);
+
+void CombatFindCoverPathSpeedController_dtor(Owner* object)
+{
+    RefCounted* refCounted = object->refCounted;
+    if (refCounted != NULL && _InterlockedDecrement(&refCounted->refCount) == 0)
+        refCounted->unknown008();
+    CombatObjectBase_dtor(object);
+}
+}   // namespace ns_CombatFindCoverPathSpeedController_dtor
+
+// @f4 0x1411cbec0
+namespace ns_CombatPathingGoalPolicyFindFlankCover_operator_assign {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A word, a reference-counted pointer and a dword; CombatPathingGoalPolicyFindFlankCover_operator_assign copies another one into it (the copy assignment).
+struct PointerRecordcbec0
+{
+	void*                  m_key;      // 00
+	NiPointer<NiRefObject> m_object;   // 08
+	unsigned int           m_value;    // 10
+
+	PointerRecordcbec0& CombatPathingGoalPolicyFindFlankCover_operator_assign(const PointerRecordcbec0& a_other);
+};
+
+PointerRecordcbec0& PointerRecordcbec0::CombatPathingGoalPolicyFindFlankCover_operator_assign(const PointerRecordcbec0& a_other)
+{
+	m_key = a_other.m_key;
+	NiRefObject* old = m_object.m_object;
+	NiRefObject* object = a_other.m_object.m_object;
+	if (old != object) {
+		if (object) {
+			_InterlockedIncrement(&object->m_refCount);
+		}
+		m_object.m_object = object;
+		if (old) {
+			old->DecRefCount();
+		}
+	}
+	m_value = a_other.m_value;
+	return *this;
+}
+}   // namespace ns_CombatPathingGoalPolicyFindFlankCover_operator_assign
+
+// @f4 0x1411cbfb0
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc000
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_2(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_2(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cc050
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_3(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_3(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cc0a0
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_4 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_4(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_4(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411cc0f0
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_5 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_5(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_5(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_5
+
+// @f4 0x1411cc140
+namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_6 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_6(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_6(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatBehaviorUseCover_6
+
+// @f4 0x1411cc190
+namespace ns_AutoRegisterCombatPathingRequestGeneric_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern "C" {
+    extern void* IPathBuilderFactoryBase_vftable[];
+    extern void* IBSTCreator_BSPathingRequest_vftable[];
+    extern void* IBSTCreator_CombatObjectBase_vftable[];
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+    extern uint8_t MemoryManager_Instance_cbuffer[];
+    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
+    void __fastcall MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
+}
+
+struct _1411cc190_Creators {
+    void* v0;
+    void* v1;
+    void* v2;
+    void* v3;
+    void* v4;
+    void* v5;
+    // Restores factory base vtables and optionally frees object memory.
+    // src: RTTI
+    void* ScalarDtor(uint32_t flags);
+};
+
+void* _1411cc190_Creators::ScalarDtor(uint32_t flags) {
+    v5 = IBSTCreator_CombatObjectBase_vftable;
+    v4 = IBSTCreator_CombatObjectBase_vftable;
+    v3 = IBSTCreator_CombatObjectBase_vftable;
+    v2 = IBSTCreator_CombatObjectBase_vftable;
+    v1 = IPathBuilderFactoryBase_vftable;
+    v0 = IBSTCreator_BSPathingRequest_vftable;
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_AutoRegisterCombatPathingRequestGeneric_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc210
+namespace ns_AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_dtor_CombatBehaviorUseCover {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char IBSTCreator_CombatObjectBase_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct MultiBaseObject {
+    void* baseVtable0;
+    void* baseVtable1;
+    void* baseVtable2;
+    void* baseVtable3;
+};
+
+// Resets the vtable pointers of the four bases to the base vtable, then frees the object when the low flag bit is set.
+void* AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_dtor_CombatBehaviorUseCover(MultiBaseObject* object, uint32_t flags)
+{
+    object->baseVtable3 = &IBSTCreator_CombatObjectBase_vftable;
+    object->baseVtable2 = &IBSTCreator_CombatObjectBase_vftable;
+    object->baseVtable1 = &IBSTCreator_CombatObjectBase_vftable;
+    object->baseVtable0 = &IBSTCreator_CombatObjectBase_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc270
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* object, uint32_t flags)
+{
+    object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc2c0
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* object, uint32_t flags)
+{
+    object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cc310
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* object, uint32_t flags)
+{
+    object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cc360
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_4 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411cc3b0
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_5 {
+class BSPathingRequest;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<BSPathingRequest>* AutoRegisterCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_ScalarDeletingDestructor(IBSTCreator<BSPathingRequest>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_5
+
+// @f4 0x1411cc400
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_6 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<CombatChangePositionPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatChangePositionPathController_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_6
+
+// @f4 0x1411cc450
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_7 {
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+// Returns memory to the game heap, setting the heap up first if needed.
+inline void GameHeapFree(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+}
+
+class CombatObjectBase;
+
+// Factory interface that creates objects of a base type.  src: RTTI
+template <class Base>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual Base* Create() = 0;
+};
+
+// Registered creator of the cover-path speed controller (AutoRegisterCreator, RTTI).
+class CoverPathSpeedControllerCreator : public IBSTCreator<CombatObjectBase>
+{
+public:
+    CombatObjectBase* Create();
+
+    CoverPathSpeedControllerCreator* AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover(uint32_t flags);
+};
+
+// Deleting destructor: tears down to the creator interface and frees the object when asked to.
+CoverPathSpeedControllerCreator* CoverPathSpeedControllerCreator::AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover(uint32_t flags)
+{
+    this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1)
+        GameHeapFree(this);
+    return this;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatBehaviorUseCover_7
+
+// @f4 0x1411cc4a0
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc4f0
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_2(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_2(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cc540
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_3(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_3(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cc590
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_4 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_4(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_4(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411cc5e0
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_5 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class BSPathingRequest;
+
+// src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_5(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<BSPathingRequest>::AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_5(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_5
+
+// @f4 0x1411cc630
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_6 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_6(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_6(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_6
+
+// @f4 0x1411cc680
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_7 {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class CombatObjectBase;
+
+// src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_7(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_7(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatBehaviorUseCover_7
+
+// @f4 0x1411cc6d0
+namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatBehaviorUseCover {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// src: RTTI (IPathBuilderFactoryBase, vtable slot 0 is its scalar deleting destructor)
+class IPathBuilderFactoryBase
+{
+public:
+	virtual ~IPathBuilderFactoryBase() {}
+
+	void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags);
+};
+
+void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags)
+{
+	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc720
+namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatBehaviorUseCover {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class BSPathingRequest;
+
+// src: RTTI (IBSTCreator<BSPathingRequest>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<BSPathingRequest>::AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatBehaviorUseCover(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc770
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cc7c0
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cc810
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cc860
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_4 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_CombatPathDestinationNone_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411cc8b0
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_5 {
+class BSPathingRequest;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, BSPathingRequest>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<BSPathingRequest>* BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard_ScalarDeletingDestructor(IBSTCreator<BSPathingRequest>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_5
+
+// @f4 0x1411cc900
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_6 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<CombatChangePositionPathController, CombatObjectBase>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatChangePositionPathController_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_6
+
+// @f4 0x1411cc950
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_7 {
+class CombatObjectBase;
+
+// Interface for factory creators producing objects of type T.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<CombatFindCoverPathSpeedController, CombatObjectBase>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatFindCoverPathSpeedController_ScalarDeletingDestructor(IBSTCreator<CombatObjectBase>* creator, uint32_t flags)
+{
+    creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatBehaviorUseCover_7
+
+// @f4 0x1411cc9a0
+namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorUseCover {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorContextCover;
+
+struct OpLessThan;
+
+template <class T0, class T1, class T2> class CombatBehaviorBinaryExpression;
+
+template <class T> class CombatBehaviorExpression;
+
+template <class T0, class T1> class CombatBehaviorMemberFunc;
+
+template <class T> class CombatBehaviorTreeConditionalNode;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>, float, OpLessThan>>>* object);  // CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>, float, OpLessThan>>>'s destructor
+
+// src: RTTI (slot 0 of CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>, float, OpLessThan>>>'s vtable, .?AV?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCover@@P81@EBAMXZ@@MUOpLessThan@@@@@@@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorBinaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>, float, OpLessThan>>>* object, unsigned int flags)
+{
+    CombatBehaviorTreeNode_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cca00
+namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorContextCover;
+
+template <class T> class CombatBehaviorExpression;
+
+template <class T0, class T1> class CombatBehaviorMemberFunc;
+
+template <class T> class CombatBehaviorTreeConditionalNode;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>>>* object);  // CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>>>'s destructor
+
+// src: RTTI (slot 0 of CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>>>'s vtable, .?AV?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCover@@P81@EBA_NXZ@@@@@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>>>* object, unsigned int flags)
+{
+    CombatBehaviorTreeNode_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cca60
+namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorContextCover;
+
+struct OpNot;
+
+template <class T> class CombatBehaviorExpression;
+
+template <class T0, class T1> class CombatBehaviorMemberFunc;
+
+template <class T> class CombatBehaviorTreeConditionalNode;
+
+template <class T0, class T1> class CombatBehaviorUnaryExpression;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>, OpNot>>>* object);  // CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>, OpNot>>>'s destructor
+
+// src: RTTI (slot 0 of CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>, OpNot>>>'s vtable, .?AV?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorUnaryExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCover@@P81@EBA_NXZ@@UOpNot@@@@@@@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorExpression<CombatBehaviorUnaryExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)() const>, OpNot>>>* object, unsigned int flags)
+{
+    CombatBehaviorTreeNode_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411ccac0
+namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorUseCover(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411ccb20
+namespace ns_CombatBehaviorTreeNodeEvaluateFunction_scalar_deleting_dtor_CombatBehaviorUseCover {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorContextCover;
+
+template <class T> class CombatBehaviorExpression;
+
+template <class T0, class T1> class CombatBehaviorMemberFunc;
+
+template <class T> class CombatBehaviorTreeNodeEvaluateFunction;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)()>>>* object);  // CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)()>>>'s destructor
+
+// src: RTTI (slot 0 of CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)()>>>'s vtable, .?AV?$CombatBehaviorTreeNodeEvaluateFunction@V?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCover@@P81@EAA_NXZ@@@@@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatBehaviorTreeNodeEvaluateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, bool (CombatBehaviorContextCover::*)()>>>* object, unsigned int flags)
+{
+    CombatBehaviorTreeNode_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeNodeEvaluateFunction_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411ccb80
+namespace ns_CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorUseCover {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorFindCover;
+
+class GameSettingCollection;
+
+template <class T> class CombatBehaviorExpression;
+
+template <class T0, class T1> class CombatBehaviorFunc1;
+
+template <class T0, class T1> class CombatBehaviorTreeNodeObject1;
+
+template <class T> class SettingT;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNodeObject1<CombatBehaviorFindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>* object);  // CombatBehaviorTreeNodeObject1<CombatBehaviorFindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>'s destructor
+
+// src: RTTI (slot 0 of CombatBehaviorTreeNodeObject1<CombatBehaviorFindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>'s vtable, .?AV?$CombatBehaviorTreeNodeObject1@VCombatBehaviorFindCover@@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6AMPEAV?$SettingT@VGameSettingCollection@@@@@ZPEAV1@@@@@@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorFindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>* object, unsigned int flags)
+{
+    CombatBehaviorTreeNode_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411ccbe0
+namespace ns_CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorWaitBehindCover;
+
+class GameSettingCollection;
+
+template <class T> class CombatBehaviorExpression;
+
+template <class T0, class T1> class CombatBehaviorFunc1;
+
+template <class T0, class T1> class CombatBehaviorTreeNodeObject1;
+
+template <class T> class SettingT;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNodeObject1<CombatBehaviorWaitBehindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>* object);  // CombatBehaviorTreeNodeObject1<CombatBehaviorWaitBehindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>'s destructor
+
+// src: RTTI (slot 0 of CombatBehaviorTreeNodeObject1<CombatBehaviorWaitBehindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>'s vtable, .?AV?$CombatBehaviorTreeNodeObject1@VCombatBehaviorWaitBehindCover@@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6AMPEAV?$SettingT@VGameSettingCollection@@@@@ZPEAV1@@@@@@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorWaitBehindCover, CombatBehaviorExpression<CombatBehaviorFunc1<float (*)(SettingT<GameSettingCollection>*), SettingT<GameSettingCollection>*>>>* object, unsigned int flags)
+{
+    CombatBehaviorTreeNode_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411ccc40
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void CombatBehaviorTreeNode_dtor(void* node);
+void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
+void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
+
+// src: RTTI RandomChoiceChildSelector; REASONED deleting destructor for its behavior tree node.
+void* DeleteRandomChoiceChildSelectorNode(void* node, unsigned int flags) {
+    CombatBehaviorTreeNode_dtor(node);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, node, false);
+    }
+    return node;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411ccca0
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411ccd00
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_2(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411ccd60
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_4 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_3(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411ccdc0
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_5 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_4(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_5
+
+// @f4 0x1411cce20
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_6 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_5(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_6
+
+// @f4 0x1411cce80
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_7 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_6(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_7
+
+// @f4 0x1411ccee0
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_8 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_7(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_8
+
+// @f4 0x1411ccf40
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_9 {
+struct MemoryManager;
+class CombatBehaviorTreeNode;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNode* node);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_8(CombatBehaviorTreeNode* node, uint32_t destructionFlags)
+{
+    CombatBehaviorTreeNode_dtor(node);
+    if (destructionFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    }
+    return node;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_9
+
+// @f4 0x1411ccfa0
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_10 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_9(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_10
+
+// @f4 0x1411cd000
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_11 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_10(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_11
+
+// @f4 0x1411cd060
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_12 {
+class CombatBehaviorFindCoverNode;
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorFindCoverNode* node);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+CombatBehaviorFindCoverNode* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_11(CombatBehaviorFindCoverNode* node, uint32_t flags)
+{
+    CombatBehaviorTreeNode_dtor(node);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    }
+    return node;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_12
+
+// @f4 0x1411cd0c0
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_13 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_12(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_13
+
+// @f4 0x1411cd120
+namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorLoop_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_CombatBehaviorLoop_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorLoop_scalar_deleting_dtor
+
+// @f4 0x1411cd180
+namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_14 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_13(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorUseCover_14
+
+// @f4 0x1411cd1e0
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover {
+struct EffectController;
+struct MemoryManager;
+
+extern "C" {
+    extern int32_t MemoryManager_Instance_uiinitFence;
+    extern MemoryManager MemoryManager_Instance_cbuffer;
+
+    void CombatBehaviorTreeNode_dtor(EffectController*);
+    void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
+    void MemoryManager_Deallocate(MemoryManager*, void*, bool);
+}
+
+EffectController* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover(EffectController* controller, unsigned flags)
+{
+    CombatBehaviorTreeNode_dtor(controller);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, controller, false);
+    }
+    return controller;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cd240
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_2(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cd2a0
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_3(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cd300
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_4 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_4(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411cd360
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_5 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_5(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_5
+
+// @f4 0x1411cd3c0
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_6 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_6(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_6
+
+// @f4 0x1411cd420
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_7 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_7(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_7
+
+// @f4 0x1411cd480
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_8 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_8(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_8
+
+// @f4 0x1411cd4e0
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_9 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_9(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_9
+
+// @f4 0x1411cd540
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_10 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_10(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_10
+
+// @f4 0x1411cd5a0
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_11 {
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+// Returns memory to the game heap, setting the heap up first if needed.
+inline void GameHeapFree(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+}
+
+class CombatBehaviorCoverRushNode;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorCoverRushNode* object);
+
+// Behavior tree node object for CombatBehaviorCoverRush.
+class CombatBehaviorCoverRushNode
+{
+public:
+    CombatBehaviorCoverRushNode* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_11(uint32_t flags);
+};
+
+// Deleting destructor: runs the destructor and frees the object when asked to.
+CombatBehaviorCoverRushNode* CombatBehaviorCoverRushNode::CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_11(uint32_t flags)
+{
+    CombatBehaviorTreeNode_dtor(this);
+    if (flags & 1)
+        GameHeapFree(this);
+    return this;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_11
+
+// @f4 0x1411cd600
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_12 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_12(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_12
+
+// @f4 0x1411cd660
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_13 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_13(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_13
+
+// @f4 0x1411cd6c0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_scalar_deleting_dtor {
+// CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>::`scalar deleting destructor'
+// src: PDB 1.10.155
+
+extern void CombatBehaviorTreeNode_dtor(void* obj);
+extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned int* state);
+extern void MemoryManager_Deallocate(unsigned char* buffer, void* obj, bool release);
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_scalar_deleting_dtor(void* thisPtr, int flags)
+{
+    CombatBehaviorTreeNode_dtor(thisPtr);
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+    }
+    return thisPtr;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_scalar_deleting_dtor
+
+// @f4 0x1411cd720
+namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_14 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorTreeNode_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_14(void* apArg1, int apArg2)
+{
+    CombatBehaviorTreeNode_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorUseCover_14
+
+// @f4 0x1411cd780
+namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUseCover {
+struct MemoryManager;
+struct ProcedureState;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void CombatBehaviorTreeNode_dtor(ProcedureState* state);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+ProcedureState* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUseCover(ProcedureState* state, uint32_t flags)
+{
+    CombatBehaviorTreeNode_dtor(state);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, state, false);
+    }
+    return state;
+}
+}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cd7e0
+namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorContextCover;
+
+template <class T> class CombatBehaviorExpression;
+
+template <class T0, class T1> class CombatBehaviorMemberFunc;
+
+template <class T0, class T1> class CombatBehaviorTreeValueNodeT;
+
+void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeValueNodeT<float, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>>>* object);  // CombatBehaviorTreeValueNodeT<float, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>>>'s destructor
+
+// src: RTTI (slot 0 of CombatBehaviorTreeValueNodeT<float, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>>>'s vtable, .?AV?$CombatBehaviorTreeValueNodeT@MV?$CombatBehaviorExpression@V?$CombatBehaviorMemberFunc@VCombatBehaviorContextCover@@P81@EBAMXZ@@@@@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatBehaviorTreeValueNodeT<float, CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextCover, float (CombatBehaviorContextCover::*)() const>>>* object, unsigned int flags)
+{
+    CombatBehaviorTreeNode_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cd840
+namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
+};
+
+struct Object
+{
+	char pad00[0x1d8];
+	NiRefObject* p1d8;
+};
+void CombatNavmeshSearch_dtor(Object* apThis);
+
+Object* CombatNavmeshSearchT_scalar_deleting_dtor_CombatBehaviorUseCover(Object* apThis, unsigned int auiFlags)
+{
+	if (NiRefObject* p1d8 = apThis->p1d8)
+	{
+		if (_InterlockedDecrement(&p1d8->m_uiRefCount) == 0)
+			p1d8->DeleteThis();
+	}
+	CombatNavmeshSearch_dtor(apThis);
+	if (auiFlags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+	}
+	return apThis;
+}
+}   // namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cd8c0
+namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+// Reference-counted object: the standard interface header { vfptr, refCount }.
+struct RefObject {
+    void** vfptr;   // 0x00
+    int refCount;   // 0x08
+};
+
+// Owner of the reference-counted object at 0x1d8.
+struct RefHolder {
+    char pad0[0x1d8];
+    RefObject* object;   // 0x1d8
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
+typedef volatile long VolatileLong;
+
+void CombatNavmeshSearch_dtor(void* self);
+void MemoryManager_UpdateInitState(void* lock, int* state);
+void MemoryManager_Deallocate(void* heap, void* block, unsigned int alignment);
+
+// Releases the held object and the holder's own resources.
+// src: reasoned name
+void* RefHolder_DeleteThis(RefHolder* self, unsigned int flags)
+{
+    RefObject* object = self->object;
+    if (object != 0 && _InterlockedDecrement((VolatileLong*)&object->refCount) == 0)
+        ((void(__fastcall*)(RefObject*))object->vfptr[1])(object);
+    CombatNavmeshSearch_dtor(self);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+    }
+    return self;
+}
+}   // namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cd940
+namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
+};
+
+struct Object
+{
+	char pad00[0x1d8];
+	NiRefObject* p1d8;
+};
+void CombatNavmeshSearch_dtor(Object* apThis);
+
+Object* CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatBehaviorUseCover(Object* apThis, unsigned int auiFlags)
+{
+	if (NiRefObject* p1d8 = apThis->p1d8)
+	{
+		if (_InterlockedDecrement(&p1d8->m_uiRefCount) == 0)
+			p1d8->DeleteThis();
+	}
+	CombatNavmeshSearch_dtor(apThis);
+	if (auiFlags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+	}
+	return apThis;
+}
+}   // namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cd9c0
+namespace ns_CombatPathBuilderT_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
+
+struct Member80
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x80];
+	Member80 k80;
+};
+void CombatRayCastPath_dtor(void* apThis);
+void CombatPathBuilder_dtor(Object* apThis);
+
+Object* CombatPathBuilderT_scalar_deleting_dtor_CombatBehaviorUseCover(Object* apThis, unsigned int auiFlags)
+{
+	CombatRayCastPath_dtor(&apThis->k80);
+	CombatPathBuilder_dtor(apThis);
+	if (auiFlags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+	}
+	return apThis;
+}
+}   // namespace ns_CombatPathBuilderT_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cda30
+namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatPathT_dtor_CombatBehaviorUseCover(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover(void* apArg1, int apArg2)
+{
+    CombatPathT_dtor_CombatBehaviorUseCover(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cda90
+namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_2 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatPathT_dtor_CombatBehaviorUseCover_2(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_2(void* apArg1, int apArg2)
+{
+    CombatPathT_dtor_CombatBehaviorUseCover_2(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_2
+
+// @f4 0x1411cdaf0
+namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_3 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatPathT_dtor_CombatBehaviorUseCover_3(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_3(void* apArg1, int apArg2)
+{
+    CombatPathT_dtor_CombatBehaviorUseCover_3(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_3
+
+// @f4 0x1411cdb50
+namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_4 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatPathT_dtor_CombatBehaviorUseCover_4(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_4(void* apArg1, int apArg2)
+{
+    CombatPathT_dtor_CombatBehaviorUseCover_4(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorUseCover_4
+
+// @f4 0x1411cdbb0
+namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatBehaviorUseCover {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+	volatile long m_uiRefCount;
+};
+
+struct Object
+{
+	char pad00[0x170];
+	NiRefObject* p170;
+};
+void CombatPathingRequest_dtor(Object* apThis);
+
+Object* CombatPathingRequestGeneric_scalar_deleting_dtor_CombatBehaviorUseCover(Object* apThis, unsigned int auiFlags)
+{
+	if (NiRefObject* p170 = apThis->p170)
+	{
+		if (_InterlockedDecrement(&p170->m_uiRefCount) == 0)
+			p170->DeleteThis();
+	}
+	CombatPathingRequest_dtor(apThis);
+	if (auiFlags & 1)
+	{
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+	}
+	return apThis;
+}
+}   // namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatBehaviorUseCover
+
+// @f4 0x1411cdc30
+namespace ns_CombatBehaviorAttackFromCover_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorAttackFromCover_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorAttackFromCover_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    CombatBehaviorAttackFromCover_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorAttackFromCover_scalar_deleting_dtor
+
+// @f4 0x1411cdc90
+namespace ns_CombatBehaviorBlindFireFromCover_scalar_deleting_dtor {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
+
+struct PooledEntry
+{
+    void* vtable;
+};
+
+void CombatBehaviorAttackFromCover_dtor(PooledEntry* entry);
+
+// Runs the entry's destructor and releases its memory when the delete flag is set.
+PooledEntry* CombatBehaviorBlindFireFromCover_scalar_deleting_dtor(PooledEntry* entry, unsigned int flags)
+{
+    CombatBehaviorAttackFromCover_dtor(entry);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+    }
+    return entry;
+}
+}   // namespace ns_CombatBehaviorBlindFireFromCover_scalar_deleting_dtor
+
+// @f4 0x1411cdcf0
+namespace ns_CombatBehaviorChangeCoverPosition_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    Object3* m0; // +0x0
+    Object2* m8; // +0x8
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1(int);
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorChangeCoverPosition_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    if (apArg1->m8 != 0)
+    {
+        Object2* value = apArg1->m8;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        if (count0 == 0)
+        {
+            value->vf1(apArg2);
+        }
+    }
+    if (apArg1->m0 != 0)
+    {
+        Object3* value2 = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        {
+            value2->vf1();
+        }
+    }
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorChangeCoverPosition_scalar_deleting_dtor
+
+// @f4 0x1411cdd80
+namespace ns_CombatBehaviorContextCover_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorContextCover_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorContextCover_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    CombatBehaviorContextCover_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorContextCover_scalar_deleting_dtor
+
+// @f4 0x1411cdde0
+namespace ns_CombatBehaviorCoverAdvance_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorFindCover_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorCoverAdvance_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    CombatBehaviorFindCover_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorCoverAdvance_scalar_deleting_dtor
+
+// @f4 0x1411cde40
+namespace ns_CombatBehaviorCoverFlank_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorFindCover_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorCoverFlank_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    CombatBehaviorFindCover_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorCoverFlank_scalar_deleting_dtor
+
+// @f4 0x1411cdea0
+namespace ns_CombatBehaviorCoverPairedRush_scalar_deleting_dtor {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct RefCounted {
+    virtual void Destroy();
+    virtual void DeleteThis();
+    uint32_t refCount;
+};
+
+struct Holder {
+    RefCounted* object;
+};
+
+// Releases the held object, then frees the holder when the low flag bit is set.
+Holder* CombatBehaviorCoverPairedRush_scalar_deleting_dtor(Holder* holder, uint32_t flags)
+{
+    RefCounted* object = holder->object;
+    if (object) {
+        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+            object->DeleteThis();
+    }
+
+    if ((flags & 1) != 0) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+    }
+
+    return holder;
+}
+}   // namespace ns_CombatBehaviorCoverPairedRush_scalar_deleting_dtor
+
+// @f4 0x1411cdf10
+namespace ns_CombatBehaviorCoverRush_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    Object3* m0; // +0x0
+    Object2* m8; // +0x8
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1(int);
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorCoverRush_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    if (apArg1->m8 != 0)
+    {
+        Object2* value = apArg1->m8;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m8->m8);
+        if (count0 == 0)
+        {
+            value->vf1(apArg2);
+        }
+    }
+    if (apArg1->m0 != 0)
+    {
+        Object3* value2 = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        {
+            value2->vf1();
+        }
+    }
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorCoverRush_scalar_deleting_dtor
+
+// @f4 0x1411cdfa0
+namespace ns_CombatBehaviorFindCover_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorFindCover_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorFindCover_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    CombatBehaviorFindCover_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorFindCover_scalar_deleting_dtor
+
+// @f4 0x1411ce000
+namespace ns_CombatBehaviorWaitBehindCover_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void CombatBehaviorWaitBehindCover_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* CombatBehaviorWaitBehindCover_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    CombatBehaviorWaitBehindCover_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_CombatBehaviorWaitBehindCover_scalar_deleting_dtor
+
+// @f4 0x1411ce060
+namespace ns_CombatChangePositionPathController_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatFormObject;
+
+void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
+
+// src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
+class CombatChangePositionPathControllerMemberRef {
+public:
+    virtual ~CombatChangePositionPathControllerMemberRef();
+    virtual void DeleteThis();
+
+    volatile long refCount;  // 08
+};
+
+// src: RTTI (.?AVCombatChangePositionPathController@@); the reference it holds at +0x10
+struct CombatChangePositionPathControllerDtorView {
+    void* vtable;
+    void* unk08;
+    CombatChangePositionPathControllerMemberRef* member;  // 10
+};
+
+// src: RTTI (slot 0 of CombatChangePositionPathController's vtable: its scalar deleting destructor, written out). Releases the reference at
+// +0x10 (an NiPointer), runs CombatFormObject's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatChangePositionPathControllerDtorView* object, unsigned int flags)
+{
+    CombatChangePositionPathControllerMemberRef* member = object->member;
+    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+        member->DeleteThis();
+    }
+    CombatObjectBase_dtor(reinterpret_cast<CombatFormObject*>(object));
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatChangePositionPathController_scalar_deleting_dtor
+
+// @f4 0x1411ce0d0
+namespace ns_CombatFindCoverPathSpeedController_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatFormObject;
+
+void CombatObjectBase_dtor(CombatFormObject* object);  // CombatFormObject's destructor
+
+// src: modding community (NiRefObject: reference count at +8, DeleteThis is vtable slot 1)
+class CombatFindCoverPathSpeedControllerMemberRef {
+public:
+    virtual ~CombatFindCoverPathSpeedControllerMemberRef();
+    virtual void DeleteThis();
+
+    volatile long refCount;  // 08
+};
+
+// src: RTTI (.?AVCombatFindCoverPathSpeedController@@); the reference it holds at +0x10
+struct CombatFindCoverPathSpeedControllerDtorView {
+    void* vtable;
+    void* unk08;
+    CombatFindCoverPathSpeedControllerMemberRef* member;  // 10
+};
+
+// src: RTTI (slot 0 of CombatFindCoverPathSpeedController's vtable: its scalar deleting destructor, written out). Releases the reference at
+// +0x10 (an NiPointer), runs CombatFormObject's destructor, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(CombatFindCoverPathSpeedControllerDtorView* object, unsigned int flags)
+{
+    CombatFindCoverPathSpeedControllerMemberRef* member = object->member;
+    if (member && _InterlockedDecrement(&member->refCount) == 0) {
+        member->DeleteThis();
+    }
+    CombatObjectBase_dtor(reinterpret_cast<CombatFormObject*>(object));
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_CombatFindCoverPathSpeedController_scalar_deleting_dtor
+
+// @f4 0x1411ce140
+namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_Abort {
+extern "C" void CombatBehaviorContext_CombatBehaviorContextCover_Fail(void* self);
+
+// The per-thread manager slot at .tls offset 0x8f0.
+// src: reasoned name
+extern "C" __declspec(thread) void* CombatBehaviorController_pCurrentThread;
+
+// The thread's state object.
+// src: reasoned name
+struct ThreadState {
+    char pad0[0x148];
+    uint32_t mode;    // +0x148
+    char pad14c[4];
+    uint32_t flags;   // +0x150
+    char pad154[0xc];
+    ThreadState* sub;  // +0x160
+};
+
+// Clears the pending mode when the state allows it.
+// src: reasoned name
+void ClearPendingMode(void* self)
+{
+    ThreadState* state = static_cast<ThreadState*>(CombatBehaviorController_pCurrentThread);
+    if (state->mode == 2) {
+        uint32_t flags = state->flags;
+        bool pending = ((flags >> 3) & 1) != 0;
+        if (pending && (state->sub == NULL || state->sub->mode != 2)) {
+            uint32_t cleared = flags & ~8u;
+            state->mode = 0;
+            state->flags = cleared;
+        }
+    }
+    CombatBehaviorContext_CombatBehaviorContextCover_Fail(self);
+}
+}   // namespace ns_CombatBehaviorContext_CombatBehaviorContextCover_Abort
+
+// @f4 0x1411ce1b0
+namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort {
+// A combat behavior thread: its object stack and the offset of the current frame.
+struct BehaviorThread {
+    char* stack;           // 000
+    char pad008[0x118];
+    uint32_t frameOffset;  // 120
+};
+// Run the node's behavior object (CombatBehaviorGroundAttack) in the given frame.
+void CombatBehaviorContext_CombatBehaviorContextCover_Abort(void* object);
+
+// Stand-in for CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>.
+struct BehaviorTreeNode {
+    void CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* thread);
+};
+
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorGroundAttack>, virtual function slot 4:
+// forward to the behavior object in the thread's current frame.
+void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort(BehaviorThread* thread)
+{
+    CombatBehaviorContext_CombatBehaviorContextCover_Abort(thread->stack + thread->frameOffset);
+}
+}   // namespace ns_CombatBehaviorTreeCreateContextNode_CombatBehaviorContextCover_Abort
+
+// @f4 0x1411ce1c0
+namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorUseCover {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class RandomChoiceChildSelector;
+
+template <class T> class CombatBehaviorChildSelector;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector>>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChildSelector<RandomChoiceChildSelector>>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorUseCover
+
+// @f4 0x1411ce1f0
+namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorUseCover_2 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class RandomChanceChildSelector;
+
+template <class T> class CombatBehaviorFallbackSelector;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackSelector<RandomChanceChildSelector>>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorUseCover_2
+
+// @f4 0x1411ce220
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorAttackFromCover;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Abort
+
+// @f4 0x1411ce250
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorBlindFireFromCover;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorBlindFireFromCover_Abort
+
+// @f4 0x1411ce280
+namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorUseCover_3 {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorChangeCoverDirection;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_Abort_CombatBehaviorUseCover_3
+
+// @f4 0x1411ce2b0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorChangeCoverPosition;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverPosition_Abort
+
+// @f4 0x1411ce2e0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorChangeCoverStance;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorChangeCoverStance_Abort
+
+// @f4 0x1411ce310
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorCoverAdvance;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Abort
+
+// @f4 0x1411ce340
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorCoverFlank;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Abort
+
+// @f4 0x1411ce370
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorCoverPairedRush;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Abort
+
+// @f4 0x1411ce3a0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorCoverRush;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Abort
+
+// @f4 0x1411ce3d0
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorFindCover;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Abort
+
+// @f4 0x1411ce400
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorIgnoreFailure;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Abort
+
+// @f4 0x1411ce430
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorLoop;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Abort
+
+// @f4 0x1411ce460
+namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Abort {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class CombatBehaviorWaitBehindCover;
+
+template <class T> class CombatBehaviorTreeNodeObjectBase;
+
+struct CombatBehaviorThread;
+
+// src: reasoned name. The behavior-tree thread this OS thread is running, in .tls (offset 0x8f0).
+extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
+
+void CombatBehaviorThread_Ascend_void(CombatBehaviorThread* thread);  // makes the current node's parent the current node
+
+// src: RTTI (slot 5 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>'s vtable) and a reasoned name: the node is done, so the running behavior
+// thread goes back to its parent node.
+void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>* node)
+{
+    CombatBehaviorThread_Ascend_void(CombatBehaviorController_pCurrentThread);
+}
+}   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Abort
+
+// @f4 0x1411ce490
+namespace ns_BSTSmartPointerIntrusiveRefCount_Acquire_CombatBehaviorUseCover {
+extern "C" long _InterlockedIncrement(long volatile*);
+struct Obj {
+    char m_pad_0x0[0x8];
+    long m_refs;
+};
+
+Obj* BSTSmartPointerIntrusiveRefCount_Acquire_CombatBehaviorUseCover(Obj* self) { if (self) _InterlockedIncrement(&self->m_refs); return self; }
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_Acquire_CombatBehaviorUseCover
+
+// @f4 0x1411cec30
+namespace ns_CombatNavmeshSearchT_AddStartNode_CombatBehaviorUseCover {
+// src: PC_PDB_2019 0x1411cec30 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
+
+// Private stand-ins until include/ has the types.
+
+// src: PDB 1.10.155 (QNavmeshID in slot 1)
+class BSNavmesh
+{
+public:
+    virtual ~BSNavmesh();
+    virtual unsigned int QNavmeshID() const = 0;
+};
+
+// src: PDB 1.10.155 (members, the copy constructor, operator unsigned __int64)
+struct BSFastNavmeshTriHandle
+{
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle)
+        : pNavMesh(arHandle.pNavMesh), usTriangle(arHandle.usTriangle)
+    {
+    }
+
+    operator unsigned __int64() const
+    {
+        const unsigned int uiKey = (pNavMesh->QNavmeshID() << 16) | usTriangle;
+        return uiKey;
+    }
+
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;  // 08
+};
+
+// src: PDB 1.10.155 (member, the copy constructor)
+struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
+{
+    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& arLocation)
+        : BSFastNavmeshTriHandle(arLocation), Location(arLocation.Location)
+    {
+    }
+
+    NiPoint3 Location;  // 10
+};
+
+struct BSFastNavmeshEdgeHandle;
+
+// src: PDB 1.10.155 (member, the constructor, operator char)
+template <class T>
+class CombatFlagsT
+{
+public:
+    CombatFlagsT(T aFlags) : Flags(aFlags) {}
+    operator T() const { return Flags; }
+
+    T Flags;
+};
+
+// src: PDB 1.10.155 (members, FLAGS, the constructor)
+class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
+{
+public:
+    enum FLAGS
+    {
+        PROCESSED = 1,
+        GOAL = 2,
+        PREFERRED = 4
+    };
+
+    CombatNavmeshSearchNode(const BSFastNavmeshTriLocation& arLocation, float afDistance, unsigned short ausUserData,
+                            unsigned char aucGoalIndex, CombatFlagsT<char> aFlags)
+        : BSFastNavmeshTriLocation(arLocation), fDistance(afDistance), usUserData(ausUserData),
+          ucGoalIndex(aucGoalIndex), Flags(aFlags)
+    {
+    }
+
+    float fDistance;              // 20
+    unsigned short usUserData;    // 24
+    unsigned char ucGoalIndex;    // 26
+    CombatFlagsT<char> Flags;     // 27
+};
+
+// src: PDB 1.10.155 (member, operator T*, operator->)
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (CheckPreferredLocation)
+class CombatPathingSearchArea
+{
+public:
+    bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
+};
+
+// src: PDB 1.10.155 (member)
+class BSPathingActorAttributes
+{
+public:
+    float fRadius;
+    uint8_t unknown004[0x1C];
+};
+
+// src: PDB 1.10.155 (members, CheckLocationPreferred; its body follows the game's own copy of it)
+class CombatPathingRequest
+{
+public:
+    bool CheckLocationPreferred(const NiPoint3& arLocation) const
+    {
+        return spSearchArea && spSearchArea->CheckPreferredLocation(arLocation, ActorAttributes.fRadius);
+    }
+
+    uint8_t unknown000[0xC0];
+    BSPathingActorAttributes ActorAttributes;          // C0
+    uint8_t unknown0E0[0x78];
+    NiPointer<CombatPathingSearchArea> spSearchArea;   // 158
+    uint8_t unknown160[0x8];
+};
+
+template <class NodeT, class EdgeT>
+class AStarNode;
+
+template <class T, unsigned int Capacity>
+class BSTSmallArray;
+
+// src: PDB 1.10.155 (members, the destructor in slot 0, GetNodeConnections and IsGoalNode in slots 1 and 2,
+// AddStartNode, AddNode; AddStartNode's body follows the game's own copy of it)
+template <class NodeT, class EdgeT, unsigned int ConnectionCount>
+class AStarSearch
+{
+public:
+    virtual ~AStarSearch();
+    virtual bool GetNodeConnections(const AStarNode<NodeT, EdgeT>* apNode,
+                                    BSTSmallArray<AStarNode<NodeT, EdgeT>*, ConnectionCount>& arConnections) = 0;
+    virtual bool IsGoalNode(const AStarNode<NodeT, EdgeT>* apNode) = 0;
+
+    AStarNode<NodeT, EdgeT>* AddStartNode(unsigned __int64 auiKey, const NodeT& arNode, float afCost, float afHeuristic)
+    {
+        AStarNode<NodeT, EdgeT>* pNode = AddNode(auiKey, arNode, afCost, afHeuristic);
+        if (!pStartAStarNode)
+            pStartAStarNode = pNode;
+        return pNode;
+    }
+
+    AStarNode<NodeT, EdgeT>* AddNode(unsigned __int64 auiKey, const NodeT& arNode, float afCost, float afHeuristic);
+
+    uint8_t unknown008[0x118];
+    AStarNode<NodeT, EdgeT>* pStartAStarNode;  // 120
+    uint8_t unknown128[0x40];
+};
+
+typedef AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> CombatAStarSearch;
+typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> CombatAStarNode;
+
+// src: PDB 1.10.155 (members, AddStartNode in slot 3, CreateSearchNode; CreateSearchNode's body follows the game's own
+// copy of it)
+class CombatNavmeshSearch : public CombatAStarSearch
+{
+public:
+    virtual CombatAStarNode* AddStartNode(const BSFastNavmeshTriLocation& arStartNode, float afCost) = 0;
+
+    CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation& arLocation, float afDistance,
+                                             unsigned short ausUserData, unsigned char aucGoalIndex,
+                                             CombatFlagsT<char> aFlags)
+    {
+        return CombatNavmeshSearchNode(
+            arLocation, afDistance, ausUserData, aucGoalIndex,
+            aFlags | (spRequest->CheckLocationPreferred(arLocation.Location) ? CombatNavmeshSearchNode::PREFERRED : 0));
+    }
+
+    uint8_t unknown168[0x8];
+    NiPointer<CombatPathingRequest> spRequest;  // 170
+    uint8_t unknown178[0x58];
+};
+
+class CombatCoverSearch;
+
+// src: PDB 1.10.155 (member)
+class CombatPathingGoalPolicy
+{
+public:
+    CombatNavmeshSearch* pSearch;
+};
+
+// src: PDB 1.10.155 (member, GetHeuristic)
+class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
+{
+public:
+    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
+
+    NiPointer<CombatCoverSearch> spCoverSearch;  // 08
+};
+
+class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover
+{
+};
+
+// src: PDB 1.10.155 (member)
+class CombatPathingSearchPolicy
+{
+public:
+    CombatNavmeshSearch* pSearch;
+};
+
+// src: PDB 1.10.155 (members)
+class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy
+{
+public:
+    CombatPathingRequest* pRequest;  // 08
+    bool bBackwardSearch;            // 10
+    bool bLargeActor;
+    bool bCanWalk;
+    bool bCanSwim;
+    bool bCanFloat;
+};
+
+// src: PDB 1.10.155 (members)
+template <class T>
+class CombatPathingSearchPolicyTunnel : public T
+{
+public:
+    float fTunnelCost;  // 18
+    bool bTunneled;     // 1C
+};
+
+// src: PDB 1.10.155 (AddStartNode)
+template <class GoalPolicy, class SearchPolicy>
+class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy
+{
+public:
+    virtual CombatAStarNode* AddStartNode(const BSFastNavmeshTriLocation& arStartNode, float afCost);
+};
+
+// src: PC_PDB_2019 0x1411cec30
+template <>
+CombatAStarNode*
+CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyTunnel<CombatPathingSearchPolicyStandard> >::
+    AddStartNode(const BSFastNavmeshTriLocation& arStartNode, float afCost)
+{
+    CombatNavmeshSearchNode node = CreateSearchNode(arStartNode, 0.0f, 0, 0, CombatFlagsT<char>(0));
+    const unsigned __int64 uiKey = node;
+    return CombatAStarSearch::AddStartNode(uiKey, node, afCost, GetHeuristic(node));
+}
+}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatBehaviorUseCover
+
+// @f4 0x1411ced30
+namespace ns_CombatNavmeshSearchT_AddStartNode_CombatBehaviorUseCover_2 {
+// src: PC_PDB_2019 0x1411ced30 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, member, method and enumerator names, layouts)
+
+// Private stand-ins until include/ has the types.
+
+// src: PDB 1.10.155 (QNavmeshID in slot 1)
+class BSNavmesh
+{
+public:
+    virtual ~BSNavmesh();
+    virtual unsigned int QNavmeshID() const = 0;
+};
+
+// src: PDB 1.10.155 (members, the copy constructor, operator unsigned __int64)
+struct BSFastNavmeshTriHandle
+{
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arHandle)
+        : pNavMesh(arHandle.pNavMesh), usTriangle(arHandle.usTriangle)
+    {
+    }
+
+    operator unsigned __int64() const
+    {
+        const unsigned int uiKey = (pNavMesh->QNavmeshID() << 16) | usTriangle;
+        return uiKey;
+    }
+
+    BSNavmesh* pNavMesh;
+    unsigned short usTriangle;  // 08
+};
+
+// src: PDB 1.10.155 (member, the copy constructor)
+struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
+{
+    BSFastNavmeshTriLocation(const BSFastNavmeshTriLocation& arLocation)
+        : BSFastNavmeshTriHandle(arLocation), Location(arLocation.Location)
+    {
+    }
+
+    NiPoint3 Location;  // 10
+};
+
+struct BSFastNavmeshEdgeHandle;
+
+// src: PDB 1.10.155 (member, the constructor, operator char)
+template <class T>
+class CombatFlagsT
+{
+public:
+    CombatFlagsT(T aFlags) : Flags(aFlags) {}
+    operator T() const { return Flags; }
+
+    T Flags;
+};
+
+// src: PDB 1.10.155 (members, FLAGS, the constructor)
+class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation
+{
+public:
+    enum FLAGS
+    {
+        PROCESSED = 1,
+        GOAL = 2,
+        PREFERRED = 4
+    };
+
+    CombatNavmeshSearchNode(const BSFastNavmeshTriLocation& arLocation, float afDistance, unsigned short ausUserData,
+                            unsigned char aucGoalIndex, CombatFlagsT<char> aFlags)
+        : BSFastNavmeshTriLocation(arLocation), fDistance(afDistance), usUserData(ausUserData),
+          ucGoalIndex(aucGoalIndex), Flags(aFlags)
+    {
+    }
+
+    float fDistance;              // 20
+    unsigned short usUserData;    // 24
+    unsigned char ucGoalIndex;    // 26
+    CombatFlagsT<char> Flags;     // 27
+};
+
+// src: PDB 1.10.155 (member, operator T*, operator->)
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PDB 1.10.155 (CheckPreferredLocation)
+class CombatPathingSearchArea
+{
+public:
+    bool CheckPreferredLocation(const NiPoint3& arLocation, float afRadius) const;
+};
+
+// src: PDB 1.10.155 (member)
+class BSPathingActorAttributes
+{
+public:
+    float fRadius;
+    uint8_t unknown004[0x1C];
+};
+
+// src: PDB 1.10.155 (members, CheckLocationPreferred; its body follows the game's own copy of it)
+class CombatPathingRequest
+{
+public:
+    bool CheckLocationPreferred(const NiPoint3& arLocation) const
+    {
+        return spSearchArea && spSearchArea->CheckPreferredLocation(arLocation, ActorAttributes.fRadius);
+    }
+
+    uint8_t unknown000[0xC0];
+    BSPathingActorAttributes ActorAttributes;          // C0
+    uint8_t unknown0E0[0x78];
+    NiPointer<CombatPathingSearchArea> spSearchArea;   // 158
+    uint8_t unknown160[0x8];
+};
+
+template <class NodeT, class EdgeT>
+class AStarNode;
+
+template <class T, unsigned int Capacity>
+class BSTSmallArray;
+
+// src: PDB 1.10.155 (members, the destructor in slot 0, GetNodeConnections and IsGoalNode in slots 1 and 2,
+// AddStartNode, AddNode; AddStartNode's body follows the game's own copy of it)
+template <class NodeT, class EdgeT, unsigned int ConnectionCount>
+class AStarSearch
+{
+public:
+    virtual ~AStarSearch();
+    virtual bool GetNodeConnections(const AStarNode<NodeT, EdgeT>* apNode,
+                                    BSTSmallArray<AStarNode<NodeT, EdgeT>*, ConnectionCount>& arConnections) = 0;
+    virtual bool IsGoalNode(const AStarNode<NodeT, EdgeT>* apNode) = 0;
+
+    AStarNode<NodeT, EdgeT>* AddStartNode(unsigned __int64 auiKey, const NodeT& arNode, float afCost, float afHeuristic)
+    {
+        AStarNode<NodeT, EdgeT>* pNode = AddNode(auiKey, arNode, afCost, afHeuristic);
+        if (!pStartAStarNode)
+            pStartAStarNode = pNode;
+        return pNode;
+    }
+
+    AStarNode<NodeT, EdgeT>* AddNode(unsigned __int64 auiKey, const NodeT& arNode, float afCost, float afHeuristic);
+
+    uint8_t unknown008[0x118];
+    AStarNode<NodeT, EdgeT>* pStartAStarNode;  // 120
+    uint8_t unknown128[0x40];
+};
+
+typedef AStarSearch<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle, 3> CombatAStarSearch;
+typedef AStarNode<CombatNavmeshSearchNode, BSFastNavmeshEdgeHandle> CombatAStarNode;
+
+// src: PDB 1.10.155 (members, AddStartNode in slot 3, CreateSearchNode; CreateSearchNode's body follows the game's own
+// copy of it)
+class CombatNavmeshSearch : public CombatAStarSearch
+{
+public:
+    virtual CombatAStarNode* AddStartNode(const BSFastNavmeshTriLocation& arStartNode, float afCost) = 0;
+
+    CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation& arLocation, float afDistance,
+                                             unsigned short ausUserData, unsigned char aucGoalIndex,
+                                             CombatFlagsT<char> aFlags)
+    {
+        return CombatNavmeshSearchNode(
+            arLocation, afDistance, ausUserData, aucGoalIndex,
+            aFlags | (spRequest->CheckLocationPreferred(arLocation.Location) ? CombatNavmeshSearchNode::PREFERRED : 0));
+    }
+
+    uint8_t unknown168[0x8];
+    NiPointer<CombatPathingRequest> spRequest;  // 170
+    uint8_t unknown178[0x58];
+};
+
+class CombatCoverSearch;
+
+// src: PDB 1.10.155 (member)
+class CombatPathingGoalPolicy
+{
+public:
+    CombatNavmeshSearch* pSearch;
+};
+
+// src: PDB 1.10.155 (member, GetHeuristic)
+class CombatPathingGoalPolicyFindCover : public CombatPathingGoalPolicy
+{
+public:
+    float GetHeuristic(const CombatNavmeshSearchNode& arNode) const;
+
+    NiPointer<CombatCoverSearch> spCoverSearch;  // 08
+};
+
+class CombatPathingGoalPolicyFindFlankCover : public CombatPathingGoalPolicyFindCover
+{
+};
+
+// src: PDB 1.10.155 (member)
+class CombatPathingSearchPolicy
+{
+public:
+    CombatNavmeshSearch* pSearch;
+};
+
+// src: PDB 1.10.155 (members)
+class CombatPathingSearchPolicyStandard : public CombatPathingSearchPolicy
+{
+public:
+    CombatPathingRequest* pRequest;  // 08
+    bool bBackwardSearch;            // 10
+    bool bLargeActor;
+    bool bCanWalk;
+    bool bCanSwim;
+    bool bCanFloat;
+};
+
+// src: PDB 1.10.155 (AddStartNode)
+template <class GoalPolicy, class SearchPolicy>
+class CombatNavmeshSearchT : public CombatNavmeshSearch, public GoalPolicy, public SearchPolicy
+{
+public:
+    virtual CombatAStarNode* AddStartNode(const BSFastNavmeshTriLocation& arStartNode, float afCost);
+};
+
+// src: PC_PDB_2019 0x1411ced30
+template <>
+CombatAStarNode*
+CombatNavmeshSearchT<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::
+    AddStartNode(const BSFastNavmeshTriLocation& arStartNode, float afCost)
+{
+    CombatNavmeshSearchNode node = CreateSearchNode(arStartNode, 0.0f, 0, 0, CombatFlagsT<char>(0));
+    const unsigned __int64 uiKey = node;
+    return CombatAStarSearch::AddStartNode(uiKey, node, afCost, GetHeuristic(node));
+}
+}   // namespace ns_CombatNavmeshSearchT_AddStartNode_CombatBehaviorUseCover_2
+
+// @f4 0x1411cee30
+namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatBehaviorUseCover {
+struct Element {
+    uint64_t field_00;
+    uint64_t field_08;
+    uint64_t field_10;
+    uint64_t field_18;
+};
+
+struct ElementArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    Element* begin() const
+    {
+        return base.size == 0 ? 0 : static_cast<Element*>(allocator.data);
+    }
+    Element* end() const
+    {
+        return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size;
+    }
+};
+
+struct Container {
+    uint64_t field_00;
+    ElementArray elements;
+};
+
+struct Handler {
+    virtual void slot_0();
+    virtual void slot_1();
+    virtual void slot_2();
+    virtual void process(Element* element, float value);
+};
+
+// Calls a virtual function on the handler for every element of the container.
+void CombatNavmeshSearchT_AddStartNodes_CombatBehaviorUseCover(Handler* handler, Container* container)
+{
+    for (Element& element : container->elements)
+        handler->process(&element, 0.0f);
+}
+}   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatBehaviorUseCover
+
+// @f4 0x1411cee90
+namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatBehaviorUseCover_2 {
+struct Element {
+    uint64_t field_00;
+    uint64_t field_08;
+    uint64_t field_10;
+    uint64_t field_18;
+};
+
+struct ElementArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    Element* begin() const
+    {
+        return base.size == 0 ? 0 : static_cast<Element*>(allocator.data);
+    }
+    Element* end() const
+    {
+        return base.size == 0 ? 0 : static_cast<Element*>(allocator.data) + base.size;
+    }
+};
+
+struct Container {
+    uint64_t field_00;
+    ElementArray elements;
+};
+
+struct Handler {
+    virtual void slot_0();
+    virtual void slot_1();
+    virtual void slot_2();
+    virtual void process(Element* element, float value);
+};
+
+// Calls a virtual function on the handler for every element of the container.
+void CombatNavmeshSearchT_AddStartNodes_CombatBehaviorUseCover_2(Handler* handler, Container* container)
+{
+    for (Element& element : container->elements)
+        handler->process(&element, 0.0f);
+}
+}   // namespace ns_CombatNavmeshSearchT_AddStartNodes_CombatBehaviorUseCover_2
+
+// @f4 0x1411cf170
+namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover {
+// src: reasoned name
+
+void* CombatPathRequest_Build_CombatBehaviorUseCover(void*, void*);
+
+void* CombatPathT_BuildPath_CombatBehaviorUseCover(char* rcx)
+{
+    return CombatPathRequest_Build_CombatBehaviorUseCover(rcx + 208, rcx);
+}
+}   // namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover
+
+// @f4 0x1411cf180
+namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover_2 {
+// src: reasoned name
+
+void* CombatPathRequest_Build_CombatBehaviorUseCover(void*, void*);
+
+void* CombatPathT_BuildPath_CombatBehaviorUseCover_2(char* rcx)
+{
+    return CombatPathRequest_Build_CombatBehaviorUseCover(rcx + 152, rcx);
+}
+}   // namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover_2
+
+// @f4 0x1411cf190
+namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover_3 {
+// src: reasoned name
+
+void* CombatPathRequest_Build_CombatBehaviorUseCover(void*, void*);
+
+void* CombatPathT_BuildPath_CombatBehaviorUseCover_3(char* rcx)
+{
+    return CombatPathRequest_Build_CombatBehaviorUseCover(rcx + 120, rcx);
+}
+}   // namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover_3
+
+// @f4 0x1411cf1a0
+namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover_4 {
+void CombatPathRequest_Build_CombatBehaviorUseCover(void *adjusted, void *original);
+
+void CombatPathT_BuildPath_CombatBehaviorUseCover_4(void *object) {
+  CombatPathRequest_Build_CombatBehaviorUseCover(static_cast<char *>(object) + 0x40, object);
+}
+}   // namespace ns_CombatPathT_BuildPath_CombatBehaviorUseCover_4
+
+// @f4 0x1411cf1b0
+namespace ns_BSTArray_Clear_CombatBehaviorUseCover {
+// BSTArray_Clear_CombatBehaviorUseCover: empties a small array that has a block: frees the block when asked, and zeroes the count.
+// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
+
+// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
+struct SmallArrayAllocator {
+    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
+
+    uint32_t flags;  // 00
+    uint32_t unk04;  // 04
+    union {
+        void*    heap;   // 08
+        uint64_t local;  // 08, the start of the inline buffer
+    };
+    uint64_t buffer10;  // 10
+    uint64_t buffer18;  // 18
+    uint64_t buffer20;  // 20
+    uint64_t buffer28;  // 28
+    uint64_t buffer30;  // 30
+    uint64_t buffer38;  // 38
+    uint64_t buffer40;  // 40
+    uint64_t buffer48;  // 48
+    uint64_t buffer50;  // 50
+    uint64_t buffer58;  // 58
+    uint64_t buffer60;  // 60
+    uint64_t buffer68;  // 68
+    uint64_t buffer70;  // 70
+    uint64_t buffer78;  // 78
+    uint64_t buffer80;  // 80
+    uint64_t buffer88;  // 88
+    uint64_t buffer90;  // 90
+    uint64_t buffer98;  // 98
+    uint64_t bufferA0;  // A0
+    uint64_t bufferA8;  // A8
+    uint64_t bufferB0;  // B0
+    uint64_t bufferB8;  // B8
+    uint64_t bufferC0;  // C0
+    uint64_t bufferC8;  // C8
+    uint64_t bufferD0;  // D0
+    uint64_t bufferD8;  // D8
+    uint64_t bufferE0;  // E0
+    uint64_t bufferE8;  // E8
+    uint64_t bufferF0;  // F0
+    uint64_t bufferF8;  // F8
+    uint64_t buffer100;  // 100
+};
+
+struct SmallArray {
+    void BSTArray_Clear_CombatBehaviorUseCover(bool a_freeMemory);
+
+    SmallArrayAllocator allocator;  // 00
+    BSTArrayBase              base;       // 108
+};
+
+void SmallArray::BSTArray_Clear_CombatBehaviorUseCover(bool a_freeMemory)
+{
+    if (allocator.Data()) {
+        if (a_freeMemory) {
+            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+        }
+        base.size = 0;
+    }
+}
+}   // namespace ns_BSTArray_Clear_CombatBehaviorUseCover
+
+// @f4 0x1411cf1f0
+namespace ns_CombatPathRequest_CloneRequest_CombatBehaviorUseCover {
+extern char MemoryManager_Instance_cbuffer;      // the memory manager
+extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
+
+inline void* Allocate(size_t size)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+}
+
+// Stand-in for CombatPathingRequest (src: RTTI); its constructor is CombatPathingRequest_ctor.
+class CombatPathingRequest_ctor_
+{
+public:
+    CombatPathingRequest_ctor_() throw();
+    virtual ~CombatPathingRequest_ctor_();
+    virtual void Unk08();
+    virtual void CopyTo(CombatPathingRequest_ctor_* other);
+
+    void IncRef() { _InterlockedIncrement((long*)&refCount); }
+    void DecRef()
+    {
+        if (_InterlockedDecrement((long*)&refCount) == 0)
+            delete this;
+    }
+
+    uint32_t refCount;              // 0x08
+    char pad010[0x168 - 0x10];
+};
+
+// src: RTTI (class names)
+class CombatPathingGoalPolicyFindFlankCover
+{
+public:
+    CombatPathingGoalPolicyFindFlankCover() : a(0), b(0), c(0), d(0) {}
+
+    void* a;                        // 0x168
+    void* b;                        // 0x170
+    char pad178[8];
+    void* c;                        // 0x180
+    void* d;                        // 0x188
+};
+
+class CombatPathingSearchPolicyStandard
+{
+public:
+    CombatPathingSearchPolicyStandard() : flags(0x10000), flag(0) {}
+
+    uint32_t flags;                 // 0x190
+    uint8_t flag;                   // 0x194
+};
+
+// src: RTTI (vtable ??_7?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFindFlankCover@@VCombatPathingSearchPolicyStandard@@@@6B@)
+template <class GoalPolicy, class SearchPolicy>
+class CombatPathingRequestGeneric : public CombatPathingRequest_ctor_
+{
+public:
+    CombatPathingRequestGeneric() {}
+    virtual ~CombatPathingRequestGeneric();
+
+    static void* operator new(size_t size) { return Allocate(size); }
+
+    GoalPolicy goalPolicy;          // 0x168
+    SearchPolicy searchPolicy;      // 0x190
+};
+
+template <class T>
+class SmartPointer
+{
+public:
+    SmartPointer& operator=(T* const& object)
+    {
+        T* old = pointer;
+        if (object != old)
+        {
+            if (object)
+                object->IncRef();
+            pointer = object;
+            if (old)
+                old->DecRef();
+        }
+        return *this;
+    }
+
+    T* pointer;
+};
+
+typedef CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard> FlankRequest;
+
+// src: PC_PDB_2019 0x1411cf1f0
+template <class Request>
+class CombatPathRequest
+{
+public:
+    Request* CloneRequest();
+
+    SmartPointer<CombatPathingRequest_ctor_> spRequest;
+};
+
+template <class Request>
+Request* CombatPathRequest<Request>::CloneRequest()
+{
+    Request* clone = new Request();
+    spRequest.pointer->CopyTo(clone);
+    spRequest = clone;
+    return (Request*)spRequest.pointer;
+}
+
+template FlankRequest* CombatPathRequest<FlankRequest>::CloneRequest();
+}   // namespace ns_CombatPathRequest_CloneRequest_CombatBehaviorUseCover
+
+// @f4 0x1411cf2f0
+namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0xd0];
+    unsigned char md0; // +0xd0
+};
+
+void CombatPathRequest_CloneRequest_CombatBehaviorUseCover(void*);
+
+void CombatPathT_CloneRequest_CombatBehaviorUseCover(Object* apArg1)
+{
+    CombatPathRequest_CloneRequest_CombatBehaviorUseCover(&apArg1->md0);
+}
+}   // namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover
+
+// @f4 0x1411cf300
+namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover_2 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x98];
+    unsigned char m98; // +0x98
+};
+
+void CombatPathRequest_CloneRequest_CombatBehaviorUseCover(void*);
+
+void CombatPathT_CloneRequest_CombatBehaviorUseCover_2(Object* apArg1)
+{
+    CombatPathRequest_CloneRequest_CombatBehaviorUseCover(&apArg1->m98);
+}
+}   // namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover_2
+
+// @f4 0x1411cf310
+namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover_3 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x78];
+    unsigned char m78; // +0x78
+};
+
+void CombatPathRequest_CloneRequest_CombatBehaviorUseCover(void*);
+
+void CombatPathT_CloneRequest_CombatBehaviorUseCover_3(Object* apArg1)
+{
+    CombatPathRequest_CloneRequest_CombatBehaviorUseCover(&apArg1->m78);
+}
+}   // namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover_3
+
+// @f4 0x1411cf320
+namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover_4 {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x40];
+    unsigned char m40; // +0x40
+};
+
+void CombatPathRequest_CloneRequest_CombatBehaviorUseCover(void*);
+
+void CombatPathT_CloneRequest_CombatBehaviorUseCover_4(Object* apArg1)
+{
+    CombatPathRequest_CloneRequest_CombatBehaviorUseCover(&apArg1->m40);
+}
+}   // namespace ns_CombatPathT_CloneRequest_CombatBehaviorUseCover_4
+
+// @f4 0x1411cf330
+namespace ns_CombatPathingRequestGeneric_CopyTo_CombatBehaviorUseCover {
+extern "C" void CombatPathingRequest_CopyTo(void* self, void* other);
+
+struct Cls {
+    uint8_t unk00[0x168];
+    void* unk168;
+    void* unk170;
+    uint32_t unk178;
+    uint8_t unk17c[4];
+    void* unk180;
+    void* unk188;
+    void* unk190;
+};
+
+struct RefCounted {
+    volatile long refCount;
+};
+
+extern "C" void CombatPathingRequestGeneric_CopyTo_CombatBehaviorUseCover(Cls* self, Cls* other)
+{
+    CombatPathingRequest_CopyTo(self, other);
+    void* rax = self->unk168;
+    other->unk168 = rax;
+    std::atomic_signal_fence(std::memory_order_seq_cst);
+    void* rcx = other->unk170;
+    rax = self->unk170;
+    if (rcx != rax) {
+        if (rax != nullptr) {
+            _InterlockedIncrement(&reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rax) + 8)->refCount);
+        }
+        other->unk170 = rax;
+        if (rcx != nullptr) {
+            long v = _InterlockedDecrement(&reinterpret_cast<RefCounted*>(reinterpret_cast<uint8_t*>(rcx) + 8)->refCount);
+            if (v == 0) {
+                void** vtbl = *reinterpret_cast<void***>(rcx);
+                reinterpret_cast<void(*)(void*)>(vtbl[1])(rcx);
+            }
+        }
+    }
+    other->unk178 = self->unk178;
+    other->unk180 = self->unk180;
+    other->unk188 = self->unk188;
+    other->unk190 = self->unk190;
+}
+}   // namespace ns_CombatPathingRequestGeneric_CopyTo_CombatBehaviorUseCover
+
+// @f4 0x1411cf470
+namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_2 {
+// src: RTTI. BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<
+// CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>,
+// CombatObjectBase>, virtual slot 1: creates the flank-cover path object (shared-path base, request fields cleared,
+// flags 0/1).
+
+extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
+extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
+void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
+
+class CombatObjectBase;
+class CombatPath;
+
+template <class T> class __declspec(novtable) CombatSharedPathT;
+void CombatSharedPathT_CombatPath_ctor_void(CombatSharedPathT<CombatPath>* path) throw();   // CombatSharedPathT<CombatPath>()
+
+// src: RTTI (CombatSharedPathT<T>)
+template <class T>
+class __declspec(novtable) CombatSharedPathT
+{
+public:
+    CombatSharedPathT() { CombatSharedPathT_CombatPath_ctor_void(this); }
+    virtual ~CombatSharedPathT();
+
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    }
+    static void operator delete(void* block);
+
+    char unk08[0x98 - 0x08];
+};
+
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+
+// src: RTTI (CombatPathRequestGeneric<Goal, Search>)
+template <class Goal, class Search>
+class CombatPathRequestGeneric
+{
+public:
+    CombatPathRequestGeneric()
+        : target(0), targetObject(0), unk20(0), unk28(0), flagA(0), flagB(1), done(false) {}
+
+    void* target;          // +00
+    void* targetObject;    // +08
+    struct Cover { Cover() : p(0) {} void* p; } cover;   // +10
+    char unk18[0x20 - 0x18];
+    void* unk20;           // +20
+    void* unk28;           // +28
+    uint16_t flagA;        // +30
+    uint16_t flagB;        // +32
+    bool done;             // +34
+};
+
+// src: RTTI (CombatPathDestinationNone)
+class CombatPathDestinationNone
+{
+};
+
+// src: RTTI (CombatPathT<Path, Request, Destination>)
+template <class Path, class Request, class Destination>
+class CombatPathT : public Path, public Request, public Destination
+{
+public:
+    virtual ~CombatPathT();
+};
+
+class CombatObjectCreator
+{
+public:
+    virtual ~CombatObjectCreator();
+    virtual CombatObjectBase* CreateObject() = 0;
+};
+
+// src: RTTI (BSTDerivedCreator<Derived, Base>)
+template <class Derived, class Base>
+class BSTDerivedCreator : public CombatObjectCreator
+{
+public:
+    virtual Base* CreateObject();
+};
+
+template <class Derived, class Base>
+Base* BSTDerivedCreator<Derived, Base>::CreateObject()
+{
+    return (Base*)new Derived;
+}
+
+template class BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>,
+                                             CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover,
+                                                                      CombatPathingSearchPolicyStandard>,
+                                             CombatPathDestinationNone>,
+                                 CombatObjectBase>;
+}   // namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_2
+
+// @f4 0x1411cf510
+namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_3 {
+// Creates a CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<FindFlankCover,
+// Standard>, DestinationNone> through its BSTDerivedCreator virtual slot 1.
+// src: RTTI (BSTDerivedCreator for CoveredPath/FindFlankCover), virtual slot 1 (Create)
+
+extern int32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern void* CombatPathT_vftable_86;   // src: RTTI (CombatPathT FindFlankCover vtable)
+
+extern "C" void MemoryManager_UpdateInitState(void* allocator, void* state);
+extern "C" void* MemoryManager_Allocate(void* allocator, size_t bytes, uint32_t a3, uint32_t a4);
+extern "C" void CombatCoveredPath_ctor_void(void* object);
+
+struct CombatPathFlankCover {
+    void* vtable;              // 0x00
+    uint8_t reserved[0x70];    // 0x08
+    uint64_t pathNodes;        // 0x78
+    uint64_t pathPoints;       // 0x80
+    uint64_t coveredData;      // 0x88
+    uint64_t unused;           // 0x90
+    uint64_t goalData;         // 0x98
+    uint64_t searchData;       // 0xa0
+    volatile uint32_t pathFlags;        // 0xa8
+    uint8_t state;             // 0xac
+};
+
+void* CreateFindFlankCoverPath()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    void* allocated = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
+    if (allocated) {
+        CombatCoveredPath_ctor_void(allocated);
+        CombatPathFlankCover* path = (CombatPathFlankCover*)allocated;
+        path->pathNodes = 0;
+        path->pathPoints = 0;
+        path->coveredData = 0;
+        path->goalData = 0;
+        path->searchData = 0;
+        path->state = 0;
+        path->pathFlags = 0x10000;
+        path->vtable = &CombatPathT_vftable_86;
+        return path;
+    }
+    return nullptr;
+}
+}   // namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_3
+
+// @f4 0x1411cf5b0
+namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_4 {
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+
+extern long NiRefObject_ms_uiObjects;
+
+class NiRefObject {
+public:
+    NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    unsigned refCount;
+};
+
+class CombatObjectBase : public NiRefObject {
+public:
+    virtual ~CombatObjectBase();
+};
+
+class CombatObjectSaveLoadManager;
+class BGSSaveGameBuffer;
+class BGSLoadGameBuffer;
+template<class T, class Manager, class Save, class Load>
+class CombatObjectT : public CombatObjectBase {};
+class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
+
+struct AITimer {
+    float fStartTime;
+    float fTargetTime;
+    AITimer() : fStartTime(-FLT_MAX), fTargetTime(-FLT_MAX) {}
+};
+template<class T>
+class NiPointer {
+    T* ptr;
+public:
+    NiPointer() : ptr(nullptr) {}
+};
+class CombatPathController;
+class CombatPath : public CombatObject {
+    unsigned hActor, eState, eLastState, eSpeed;
+    AITimer RetryTimer, WaitTimer;
+    NiPointer<CombatPathController> spPathController;
+    unsigned Flags;
+public:
+    CombatPath() : hActor(0), Flags(0) {}
+};
+
+class CombatPathingRequest;
+class CombatPathingGoalPolicyFindFlankCover {
+public:
+    CombatPathingGoalPolicyFindFlankCover() : pRequest(0), pCover(0) {}
+    CombatPathingRequest* pRequest;
+    void* pCover;
+    unsigned char flankState[8];
+};
+class CombatPathingSearchPolicyStandard {
+public:
+    CombatPathingSearchPolicyStandard()
+        : pState(0), pRequest(0), bBackwardSearch(false), bLargeActor(false),
+          bCanWalk(true), bCanSwim(false), bCanFloat(false) {}
+    void* pState;
+    CombatPathingRequest* pRequest;
+    bool bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat;
+};
+
+template<class Goal, class Search>
+class CombatPathRequestGeneric {
+    CombatPathingRequest* pRequest;
+    Goal GoalData;
+    Search SearchData;
+public:
+    CombatPathRequestGeneric() : pRequest(nullptr) {}
+};
+class CombatPathDestinationNone {};
+
+template<class Path, class Request, class Destination>
+class CombatPathT : public Path, public Request, public Destination {
+public:
+    virtual ~CombatPathT();
+};
+typedef CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone> FlankCoverPath;
+
+template<class Base>
+class IBSTCreator {
+public:
+    virtual ~IBSTCreator();
+    virtual Base* Create() const = 0;
+};
+
+template<class Derived, class Base>
+class BSTDerivedCreator : public IBSTCreator<Base> {
+public:
+    virtual Base* Create() const;
+};
+
+template<>
+// src: PC_PDB_2019 0x1411cf5b0
+CombatObjectBase* BSTDerivedCreator<FlankCoverPath, CombatObjectBase>::Create() const {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FlankCoverPath), 0, false);
+    return new (storage) FlankCoverPath;
+}
+}   // namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_4
+
+// @f4 0x1411cf6f0
+namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_6 {
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+
+extern long NiRefObject_ms_uiObjects;
+
+class NiRefObject {
+public:
+    NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    unsigned refCount;
+};
+
+class CombatObjectBase : public NiRefObject {
+public:
+    virtual ~CombatObjectBase();
+};
+
+class CombatObjectSaveLoadManager;
+class BGSSaveGameBuffer;
+class BGSLoadGameBuffer;
+template<class T, class Manager, class Save, class Load>
+class CombatObjectT : public CombatObjectBase {};
+class CombatObject : public CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer, BGSLoadGameBuffer> {};
+
+template<class T> class NiPointer {
+    T* ptr;
+public:
+    NiPointer() : ptr(0) {}
+};
+
+class CombatPathController : public CombatObject {
+    NiPointer<NiRefObject> path;
+};
+
+class CombatChangePositionPathController : public CombatPathController {
+    unsigned flags;
+public:
+    CombatChangePositionPathController() : flags(0) {}
+    virtual ~CombatChangePositionPathController();
+};
+
+template<class Base>
+class IBSTCreator {
+public:
+    virtual ~IBSTCreator();
+    virtual Base* Create() const = 0;
+};
+
+template<class Derived, class Base>
+class BSTDerivedCreator : public IBSTCreator<Base> {
+public:
+    virtual Base* Create() const;
+};
+
+template<class Derived, class Base>
+// src: PC_PDB_2019 0x1411cf6f0
+Base* BSTDerivedCreator<Derived, Base>::Create() const {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    return new (storage) Derived;
+}
+
+template CombatObjectBase* BSTDerivedCreator<CombatChangePositionPathController, CombatObjectBase>::Create() const;
+}   // namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_6
+
+// @f4 0x1411cf760
+namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_7 {
+// vftables (src: RTTI): NiRefObject and CombatFindCoverPathSpeedController.
+extern const void* const NiRefObject_vftable[];
+extern const void* const CombatFindCoverPathSpeedController_vftable[];
+// NiRefObject::ms_uiObjects, the live object count.
+extern long NiRefObject_ms_uiObjects;
+
+// The global heap and its singleton state (2 = initialised).
+extern char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* heap, int* state);
+void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
+
+// Stand-in for CombatFindCoverPathSpeedController.
+struct MagicCasterScript {
+    MagicCasterScript()
+    {
+        refCount = 0;
+        vftable = NiRefObject_vftable;
+        _InterlockedIncrement(&NiRefObject_ms_uiObjects);
+        target = NULL;
+        vftable = CombatFindCoverPathSpeedController_vftable;
+    }
+
+    const void* const* vftable;  // 00
+    uint32_t refCount;           // 08
+    char pad0c[4];
+    void* target;                // 10
+};
+
+struct Creator {
+    MagicCasterScript* BSTDerivedCreator_Create_CombatBehaviorUseCover();
+};
+
+// src: RTTI - BSTDerivedCreator<CombatFindCoverPathSpeedController, ...>, virtual function slot 1: a new controller.
+MagicCasterScript* Creator::BSTDerivedCreator_Create_CombatBehaviorUseCover()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MagicCasterScript), 0, false);
+    return memory ? new (memory) MagicCasterScript : NULL;
+}
+}   // namespace ns_BSTDerivedCreator_Create_CombatBehaviorUseCover_7
+
+// @f4 0x1411cf7d0
+namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatBehaviorUseCover {
+class CombatPathBuilder;
+class BSPathingSolution;
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class RefCountPolicy> class BSTSmartPointer;
+typedef BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> PathingSolutionPtr;
+
+class CombatPathingGoalPolicyFindFlankCover;
+class CombatPathingSearchPolicyStandard;
+
+template <class GoalPolicy, class SearchPolicy> class CombatPathingRequestGeneric {
+public:
+    virtual CombatPathBuilder* CreateBuilder(const PathingSolutionPtr& solution);
+};
+
+typedef CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard> Request;
+
+namespace CombatPathBuilderUtilities {
+    template <class RequestType, class GoalPolicy, class SearchPolicy>
+    CombatPathBuilder* CreateBuilder(RequestType* request, const PathingSolutionPtr& solution);
+}
+
+extern "C" CombatPathBuilder* CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorUseCover_2(Request* request, const PathingSolutionPtr& solution);
+
+struct BuilderFlags {
+    unsigned int bits;
+    bool useStandardGoal() const { return (bits >> 1) & 1; }
+    bool finishedBuilding() const { return (bits & 1) != 0; }
+};
+
+// src: PC_PDB_2019 0x1411cf7d0
+template <>
+CombatPathBuilder* CombatPathingRequestGeneric<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>::CreateBuilder(
+    const PathingSolutionPtr& solution)
+{
+    const BuilderFlags& flags = *reinterpret_cast<const BuilderFlags*>(reinterpret_cast<const char*>(this) + 0x144);
+    bool standard = flags.useStandardGoal();
+    if (standard && !flags.finishedBuilding())
+        standard = false;
+    if (standard)
+        return CombatPathBuilderUtilities_CreateBuilder_CombatBehaviorUseCover_2(this, solution);
+    return CombatPathBuilderUtilities::CreateBuilder<Request, CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>(this, solution);
+}
+}   // namespace ns_CombatPathingRequestGeneric_CreateBuilder_CombatBehaviorUseCover
+
+// @f4 0x1411cf7f0
+namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover {
+// CombatPathBuilderT, virtual slot 6: makes the navmesh search for this
+// builder. Mode 0 makes the plain search; modes 1-3 make the tunnel search.
+
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+// vtable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindFlankCover, CombatPathingSearchPolicyStandard>
+extern char CombatNavmeshSearchTunnel_vftable_19;
+
+void MemoryManager_UpdateInitState(void* heap, void* initState);
+void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
+
+struct Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover
+{
+    char pad[0x144];
+    int flags;
+};
+
+struct PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover
+{
+    void* vtbl;
+    Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover* owner;
+};
+
+struct Search_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover
+{
+    void* vtbl;
+};
+
+void CombatNavmeshSearchT_ctor_CombatBehaviorUseCover(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover** owner);
+Search_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover* CombatNavmeshSearchT_ctor_CombatBehaviorUseCover_2(void* memory, PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover* builder, Owner_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover** owner);
+
+Search_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover* CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover(PathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover* self)
+{
+    switch ((self->owner->flags >> 30) & 3)
+    {
+    case 0:
+        {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x200, 0, false);
+            if (memory)
+                return CombatNavmeshSearchT_ctor_CombatBehaviorUseCover_2(memory, self, &self->owner);
+            return 0;
+        }
+    case 1:
+    case 2:
+    case 3:
+        {
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            Search_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover* search = (Search_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x208, 0, false);
+            if (search)
+            {
+                CombatNavmeshSearchT_ctor_CombatBehaviorUseCover(search, self, &self->owner);
+                search->vtbl = &CombatNavmeshSearchTunnel_vftable_19;
+                return search;
+            }
+            return 0;
+        }
+    }
+    return 0;
+}
+}   // namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatBehaviorUseCover
+
+// @f4 0x1411d0010
+namespace ns_CombatPathRequestGeneric_CreateRequest_CombatBehaviorUseCover {
+struct MemoryManager;
+struct RequestSource;
+struct RequestDestination;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+struct PathRequest
+{
+    virtual ~PathRequest();
+    long references;
+};
+
+PathRequest* CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover(void* storage, const RequestSource* source, const RequestDestination* destination);
+
+struct RequestBuilder
+{
+    PathRequest* current;
+    uint8_t sourceState[0x18];
+    uint64_t destinationState;
+
+    PathRequest* CombatPathRequestGeneric_CreateRequest_CombatBehaviorUseCover();
+};
+
+PathRequest* RequestBuilder::CombatPathRequestGeneric_CreateRequest_CombatBehaviorUseCover()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x198, 0, false);
+    PathRequest* request = storage
+        ? CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover(storage, reinterpret_cast<const RequestSource*>(sourceState),
+                        reinterpret_cast<const RequestDestination*>(&destinationState))
+        : nullptr;
+
+    PathRequest* previous = current;
+    if (request != previous)
+    {
+        if (request)
+            _InterlockedIncrement(&request->references);
+        current = request;
+        if (previous && !_InterlockedDecrement(&previous->references))
+            delete previous;
+    }
+    return current;
+}
+}   // namespace ns_CombatPathRequestGeneric_CreateRequest_CombatBehaviorUseCover
+
+// @f4 0x1411d00a0
+namespace ns_CombatPathT_CreateRequest_CombatBehaviorUseCover {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0xd0];
+    unsigned char md0; // +0xd0
+};
+
+void CombatPathRequestGeneric_CreateRequest_CombatBehaviorUseCover(void*);
+
+void CombatPathT_CreateRequest_CombatBehaviorUseCover(Object* apArg1)
+{
+    CombatPathRequestGeneric_CreateRequest_CombatBehaviorUseCover(&apArg1->md0);
+}
+}   // namespace ns_CombatPathT_CreateRequest_CombatBehaviorUseCover

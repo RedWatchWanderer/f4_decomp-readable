@@ -1,0 +1,1505 @@
+// Functions of bspathfinding/BSPathManager in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSTArray.h"
+#include <windows.h>
+#include "BSSpinLock.h"
+#include <stdint.h>
+#include <new>
+
+// @f4 0x1424a6aa0
+namespace ns_PathManagerMessage_ctor {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    Object2* m0; // +0x0
+    int m8; // +0x8
+};
+
+struct Object2
+{
+    int m0; // +0x0
+};
+
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+void* PathingTaskData_dtor(void*);
+
+void* PathManagerMessage_ctor(Object* apArg1)
+{
+    apArg1->m0 = 0;
+    (&apArg1->m8)[0] = -1;
+    void* value5 = apArg1->m0;
+    if (apArg1->m0 != 0)
+    {
+        Object2* value = apArg1->m0;
+        apArg1->m0 = 0;
+        if (_InterlockedDecrement((long*)&value->m0) == 0)
+        {
+            PathingTaskData_dtor(value);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        }
+        value5 = value;
+    }
+    return apArg1;
+}
+}   // namespace ns_PathManagerMessage_ctor
+
+// @f4 0x1424a6b70
+namespace ns_PathManagerMessage_operator_assign {
+void BSTSmartPointer_operator_assign_BSPathManager(void*, void*);
+
+void* PathManagerMessage_operator_assign(void* apArg1, void* apArg2)
+{
+    BSTSmartPointer_operator_assign_BSPathManager(apArg1, apArg2);
+    int32_t value = *(int32_t*)((uint8_t*)apArg2 + 8);
+    *(int32_t*)((uint8_t*)apArg1 + 8) = value;
+    return apArg1;
+}
+}   // namespace ns_PathManagerMessage_operator_assign
+
+// @f4 0x1424a6cd0
+namespace ns_PathManagerImpl_dtor {
+struct ScatterTable {
+    uint8_t unk00[8];
+};
+
+struct Message {
+    void* unk00;
+    uint8_t unk08[8];
+};
+
+struct TaskQueue {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+extern uint8_t BSTMessageQueue_NiPointer_NiAVObject_vftable[];
+
+struct MessageQueue {
+    void* vtable;
+    uint8_t unk008[0x2c78];
+    void* unk2c80;
+    uint8_t unk2c88[0x78];
+
+    void Destroy()
+    {
+        unk2c80 = 0;
+        vtable = BSTMessageQueue_NiPointer_NiAVObject_vftable;
+    }
+};
+
+struct Manager {
+    void* vtable;
+    uint8_t unk08[0x58];
+    HANDLE unk60;
+    HANDLE unk68;
+    uint8_t unk70[0x10];
+    TaskQueue unk80;
+    uint8_t unk98[0x68];
+    MessageQueue unk100;
+    MessageQueue unk2e00;
+    uint8_t unk5b00[0x10];
+    ScatterTable unk5b10;
+};
+
+extern uint8_t PathManagerServer_vftable[];
+
+void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void*);
+
+extern "C" {
+void BSTScatterTableBase_dtor_BSPathManager(void* table);
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+void BSThread_dtor(Manager* object);
+}
+
+// src: PC_PDB_2019 0x1424a6cd0
+void PathManagerImpl_dtor(Manager* object)
+{
+    BSTScatterTableBase_dtor_BSPathManager(&object->unk5b10);
+
+    object->unk2e00.Destroy();
+    object->unk100.Destroy();
+
+    TaskQueue* queue = &object->unk80;
+
+    Message* message = (Message*)queue->allocator.data;
+    if (message != 0) {
+        uint32_t count = queue->base.size;
+        for (uint32_t i = 0; i != count; ++i) {
+            BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(message->unk00);
+            ++message;
+        }
+        queue->allocator.Deallocate();
+        queue->base.size = 0;
+    }
+    BSTArrayBase_dtor(&queue->base);
+    BSTArrayHeapAllocator_dtor(&queue->allocator);
+
+    object->vtable = PathManagerServer_vftable;
+    CloseHandle(object->unk68);
+    CloseHandle(object->unk60);
+    BSThread_dtor(object);
+}
+}   // namespace ns_PathManagerImpl_dtor
+
+// @f4 0x1424a6db0
+namespace ns_PathManagerImpl_Initialize {
+// The dedicated pathing-server thread.  src: reasoned name
+struct PathingServer {
+    char pad00[0x68];
+    void* threadHandle;   // +0x68
+    char pad70[0x04];
+    uint8_t started;      // +0x74
+    char pad75[0x23];
+    void* pending98;      // +0x98
+    char padA0[0x08];
+    uint32_t fieldA8;     // +0xa8
+    uint8_t fieldAC;      // +0xac
+    char padAD[0x0b];
+    uint32_t fieldB8;     // +0xb8
+};
+
+void BSThread_Initialize(PathingServer* self, int stackSize, const char* name);
+void BSThread_SetThreadPriority(PathingServer* self, int priority);
+
+extern "C" __declspec(dllimport) int __stdcall ResetEvent(void* handle);
+
+// Starts the pathing server thread and resets its work state.  src: reasoned name
+bool PathManagerImpl_Initialize(PathingServer* self)
+{
+    BSThread_Initialize(self, 0x10000, "Pathing Server");
+    BSThread_SetThreadPriority(self, -1);
+
+    if (!self->started) {
+        ResetEvent(self->threadHandle);
+        self->started = 1;
+    }
+
+    self->pending98 = 0;
+    self->fieldA8 = 0;
+    self->fieldAC = 0;
+    self->fieldB8 = 0;
+    return true;
+}
+}   // namespace ns_PathManagerImpl_Initialize
+
+// @f4 0x1424a6e20
+namespace ns_PathManagerImpl_Release {
+extern "C" __declspec(dllimport) int __stdcall SetEvent(void* handle);
+extern "C" __declspec(dllimport) uint32_t __stdcall WaitForSingleObjectEx(void* handle, uint32_t milliseconds, int alertable);
+
+struct Cls {
+    uint8_t unk00[0x60];
+    void* handle60;
+    void* handle68;
+    uint8_t unk70[4];
+    uint8_t flag74;
+    uint8_t flag75;
+};
+
+extern "C" uint32_t PathManagerImpl_Release(Cls* self)
+{
+    self->flag74 = 0;
+    SetEvent(self->handle60);
+    self->flag75 = 1;
+    SetEvent(self->handle60);
+    return WaitForSingleObjectEx(self->handle68, 0xFFFFFFFFU, 0);
+}
+}   // namespace ns_PathManagerImpl_Release
+
+// @f4 0x1424a6e70
+namespace ns_PathManagerImpl_SendMessageTo {
+extern "C" {
+void BSSpinLock_Lock(BSSpinLock* lock, uint32_t arg);
+void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(void* sub, void* arg);
+}
+
+struct _1424a6e70_AutoLock {
+    BSSpinLock* lock;
+    _1424a6e70_AutoLock(BSSpinLock* l) : lock(l) { BSSpinLock_Lock(l, 0); }
+    ~_1424a6e70_AutoLock() {
+        if (lock) {
+            uint32_t old = lock->lockCount;
+            uint32_t next = old - 1;
+            if (next == 0) {
+                lock->owningThread = next;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, next, old);
+            } else {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+};
+
+struct _LockedUpdater_1424a6e70 {
+    uint8_t pad00[0x78];
+    BSSpinLock lock;
+    uint8_t sub[8];
+
+    void UpdateMember(void* arg);
+};
+
+// Acquires member spin-lock and updates subobject via BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add.
+// src: reasoned name
+void _LockedUpdater_1424a6e70::UpdateMember(void* arg) {
+    _1424a6e70_AutoLock guard(&lock);
+    BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(sub, arg);
+}
+}   // namespace ns_PathManagerImpl_SendMessageTo
+
+// @f4 0x1424ab070
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathManager {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void BSTScatterTableHeapAllocator_Deallocate_BSPathManager(void*, void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSPathManager
+
+// @f4 0x1424ab0f0
+namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_DestructItems {
+void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* object);
+
+struct Entry16
+{
+    void* object;
+    void* unk08;
+};
+
+struct Owner
+{
+    Entry16* entries;
+};
+
+void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_DestructItems(Owner* owner, uint32_t index, uint32_t count)
+{
+    Entry16* entry = &owner->entries[index];
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(entry->object);
+        ++entry;
+    }
+}
+}   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_DestructItems
+
+// @f4 0x1424ab1c0
+namespace ns_BSTScatterTableKernel_GetAt_BSPathManager_3 {
+struct TableEntry {
+    uint64_t key;
+    uint64_t value;
+    TableEntry* next;
+};
+
+struct HashTable {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    TableEntry* sentinel;
+
+    TableEntry* BSTScatterTableKernel_GetAt_BSPathManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
+};
+
+TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSPathManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
+    TableEntry* res = 0;
+    if (table) {
+        TableEntry* entry = &table[hash & (capacity - 1)];
+        if (entry && entry->next) {
+            uint64_t k = key;
+            do {
+                if (entry->key == k) {
+                    res = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return res;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_BSPathManager_3
+
+// @f4 0x1424ab220
+namespace ns_BSTScatterTableBase_GetAtImpl_BSPathManager {
+struct HashEntry {
+    uint64_t key;
+    uint64_t value;
+    HashEntry* next;
+};
+
+struct HashTable {
+    uint32_t field_00;
+    uint32_t capacity;
+    uint64_t field_08;
+    HashEntry* sentinel;
+    uint64_t field_18;
+    HashEntry* entries;
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTSmartPointer_operator_assign_BSPathManager(void* destination, void* source);
+
+// Looks up a key in a chained hash table and copies the found value to the destination.
+bool BSTScatterTableBase_GetAtImpl_BSPathManager(HashTable* table, uint64_t* key, void* destination)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+
+    HashEntry* found = 0;
+    if (table->entries) {
+        HashEntry* entry = &table->entries[hash & (table->capacity - 1)];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != table->sentinel);
+        }
+    }
+
+    bool result = found != 0;
+    if (result)
+        BSTSmartPointer_operator_assign_BSPathManager(destination, &found->value);
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSPathManager
+
+// @f4 0x1424ab2e0
+namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathManager {
+// BSTScatterTableEntry<BSPathingRequest*, BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
+struct BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry {
+    void* key;
+    void* value;
+    BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* next;
+};
+
+// BSTScatterTableKernel for keys BSPathingRequest* and values BSTSmartPointer<PathingTaskData,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
+struct BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntryKernel {
+    uint32_t pad00;
+    uint32_t capacity;   // a power of two
+    uint32_t freeCount;
+    uint32_t freeIndex;  // where the search for a free entry goes on
+
+    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
+    BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* entries);
+};
+
+// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
+BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* entries)
+{
+    BSPathingRequestBSTSmartPointerPathingTaskDataBSTSmartPointerIntrusiveRefCountEntry* entry = nullptr;
+    if (freeCount) {
+        uint32_t mask = capacity - 1;
+        do {
+            freeIndex = (freeIndex - 1) & mask;
+            if (!entries[freeIndex].next) {
+                entry = &entries[freeIndex];
+            }
+        } while (!entry);
+        --freeCount;
+    }
+    return entry;
+}
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSPathManager
+
+// @f4 0x1424ab340
+namespace ns_PathManagerServer_GetNextTask {
+// 198 B: spin-locked pop of a refcounted linked-list head with deferred release,
+// guarded unlock (mfence + xchg 0), returning whether a head existed.
+struct Node {
+    volatile long refs;
+    unsigned char pad[0x1C];
+    Node* next20;
+};
+
+struct S {
+    unsigned char pad[0x50];
+    Node* head50;
+    void* field58;
+    unsigned char pad60[0x10];
+    volatile long lock70;
+};
+
+extern "C" {
+    __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+}
+
+extern void BSTSmartPointer_operator_assign_PathingTaskData(void* a, Node* b);
+
+// src: reasoned name (spin-locked head pop with deferred release)
+bool PathManagerServer_GetNextTask(S* self, void* arg2)
+{
+    unsigned spins = 0;
+    if (_InterlockedCompareExchange(&self->lock70, 1, 0) != 0) {
+        do {
+            if (spins < 10000u) {
+                spins++;
+                Sleep(0);
+            } else {
+                Sleep(1);
+            }
+        } while (_InterlockedCompareExchange(&self->lock70, 1, 0) != 0);
+    }
+    _mm_mfence();
+    Node* head = self->head50;
+    bool had = head != 0;
+    BSTSmartPointer_operator_assign_PathingTaskData(arg2, head);
+    if (had) {
+        _InterlockedDecrement(&head->refs);
+        Node* next = head->next20;
+        if (next != 0)
+            self->head50 = next;
+        else {
+            self->head50 = 0;
+            self->field58 = &self->head50;
+        }
+    }
+    if (&self->lock70 != 0) {
+        _mm_mfence();
+        _InterlockedExchange(&self->lock70, 0);
+    }
+    return had;
+}
+}   // namespace ns_PathManagerServer_GetNextTask
+
+// @f4 0x1424ab460
+namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+
+uint32_t BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager(void* unused, const uint64_t* value)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    return hash;
+}
+}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSPathingRequest_Hash_BSPathManager
+
+// @f4 0x1424ab4f0
+namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_MoveItems {
+// src: REASONED chooses inline or heap data using the storage flag, then moves the requested elements.
+void MoveInlineArrayItemsOfSize18(uint8_t* array, uint32_t dest, uint32_t source, uint32_t count) {
+    void* items = (*reinterpret_cast<const uint32_t*>(array) & 0x80000000u)
+        ? array + 8 : *reinterpret_cast<void**>(array + 8);
+    reinterpret_cast<BSTArrayBase*>(array + 0x20)->MoveItems(items, dest, source, count, 0x18);
+}
+}   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_MoveItems
+
+// @f4 0x1424ab530
+namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next {
+struct LockFreeQueue {
+    void* items[0x200];
+    volatile long readHead;
+    uint32_t pad00;
+    uint64_t gap1_00;
+    uint64_t gap1_01;
+    uint64_t gap1_02;
+    uint64_t gap1_03;
+    uint64_t gap1_04;
+    uint64_t gap1_05;
+    uint64_t gap1_06;
+    uint64_t gap1_07;
+    uint64_t gap1_08;
+    uint64_t gap1_09;
+    uint64_t gap1_10;
+    uint64_t gap1_11;
+    uint64_t gap1_12;
+    uint64_t gap1_13;
+    uint64_t gap1_14;
+    volatile long readTail;
+    uint32_t pad01;
+    uint64_t gap2_00;
+    uint64_t gap2_01;
+    uint64_t gap2_02;
+    uint64_t gap2_03;
+    uint64_t gap2_04;
+    uint64_t gap2_05;
+    uint64_t gap2_06;
+    uint64_t gap2_07;
+    uint64_t gap2_08;
+    uint64_t gap2_09;
+    uint64_t gap2_10;
+    uint64_t gap2_11;
+    uint64_t gap2_12;
+    uint64_t gap2_13;
+    uint64_t gap2_14;
+    volatile long writeHead;
+
+    void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next();
+};
+
+// Pops the next item from a lock-free ring buffer and advances the read tail.
+// src: reasoned name
+void* LockFreeQueue::BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next() {
+    for (;;) {
+        long head = readHead;
+        if (head == writeHead) {
+            return nullptr;
+        }
+        if (_InterlockedCompareExchange(&readHead, head + 1, head) == head) {
+            void* item = items[head & 0x1ff];
+            items[head & 0x1ff] = nullptr;
+            long tail = readTail;
+            if (!items[readTail & 0x1ff]) {
+                do {
+                    if (readTail == readHead) {
+                        break;
+                    }
+                    if (_InterlockedCompareExchange(&readTail, tail + 1, tail) != tail) {
+                        break;
+                    }
+                    tail = readTail;
+                } while (!items[readTail & 0x1ff]);
+            }
+            return item;
+        }
+    }
+}
+}   // namespace ns_BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next
+
+// @f4 0x1424ab5f0
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathManager {
+// Does nothing (an empty override or callback).
+void BSTScatterTableKernel_NoOpFunctor_BSPathManager()
+{
+}
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSPathManager
+
+// @f4 0x1424ab600
+namespace ns_PathManagerServer_OpenAttach {
+void PathManagerServer_OpenAttach(void *object) {
+  char *bytes = static_cast<char *>(object);
+  if (bytes[0x74] == 0) {
+    HANDLE event = *reinterpret_cast<HANDLE *>(bytes + 0x68);
+    ResetEvent(event);
+    bytes[0x74] = 1;
+  }
+}
+}   // namespace ns_PathManagerServer_OpenAttach
+
+// @f4 0x1424ab650
+namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop {
+void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
+
+void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop(void)
+{
+    BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop();
+    return;
+}
+}   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Pop
+
+// @f4 0x1424ab660
+namespace ns_PathManagerServer_ProcessTask {
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
+
+// src: PC_PDB_2019 (BSNonReentrantSpinLock: one lock word; spins with Sleep(0), then Sleep(1) after 10000 tries)
+class BSNonReentrantSpinLock
+{
+public:
+    void Lock()
+    {
+        unsigned int uiSpinCount = 0;
+        while (_InterlockedCompareExchange(&iLock, 1, 0) != 0)
+        {
+            if (uiSpinCount < 10000)
+            {
+                ++uiSpinCount;
+                Sleep(0);
+            }
+            else
+            {
+                Sleep(1);
+            }
+        }
+        _mm_mfence();
+    }
+
+    void Unlock()
+    {
+        _mm_mfence();
+        _InterlockedExchange(&iLock, 0);
+    }
+
+    volatile long iLock;
+};
+
+// src: PC_PDB_2019 (BSIntrusiveRefCounted)
+class BSIntrusiveRefCounted
+{
+public:
+    void IncRef() { _InterlockedIncrement(&iRefCount); }
+
+    volatile long iRefCount;   // 00
+};
+
+// src: PC_PDB_2019 (PathingTaskData, reduced to the members used here)
+class PathingTaskData : public BSIntrusiveRefCounted
+{
+public:
+    void Process();
+
+    char unk04[0x1c];
+    PathingTaskData* pNextTask;   // 20: link in the server's task queue
+    char unk28[0x43];
+    bool bRequeue;                // 6b: the task wants to run again
+};
+
+// src: PC_PDB_2019 (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
+struct BSTSmartPointerIntrusiveRefCount
+{
+};
+
+template <class T, class RefCount>
+class BSTSmartPointer
+{
+public:
+    T* operator->() const { return pPtr; }
+    T* get() const { return pPtr; }
+
+    T* pPtr;   // 00
+};
+
+namespace {
+
+// src: PC_PDB_2019 (PathManagerServer, BSPathManager.cpp; reduced to the task queue)
+class PathManagerServer
+{
+public:
+    void ProcessTask(const BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>& aspTask);
+
+    void* unk00[11];
+    PathingTaskData** ppTaskQueueTail;   // 58
+    void* unk60[2];
+    BSNonReentrantSpinLock kTaskQueueLock;   // 70
+};
+
+// src: PC_PDB_2019 0x1424ab660
+// Runs a task; a task that asks to run again is appended to the queue, which keeps a reference to it.
+void PathManagerServer::ProcessTask(const BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount>& aspTask)
+{
+    aspTask->Process();
+    if (aspTask->bRequeue) {
+        BSNonReentrantSpinLock* pLock = &kTaskQueueLock;
+        pLock->Lock();
+        aspTask->IncRef();
+        aspTask->pNextTask = 0;
+        aspTask->bRequeue = false;
+        *ppTaskQueueTail = aspTask.get();
+        ppTaskQueueTail = &aspTask->pNextTask;
+        if (pLock)
+            pLock->Unlock();
+    }
+}
+
+}   // namespace
+}   // namespace ns_PathManagerServer_ProcessTask
+
+// @f4 0x1424ab740
+namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push {
+void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
+
+void BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push(void)
+{
+    BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush();
+    return;
+}
+}   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_Push
+
+// @f4 0x1424ab750
+namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_QAllocSize {
+struct Object
+{
+    uint8_t unk00[0x10];
+    uint32_t value; // 0x10
+};
+
+// Returns the 32-bit field at offset 0x10.
+uint32_t BSTArray_BSPathingNode_BSScrapArrayAllocator_QAllocSize(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_QAllocSize
+
+// @f4 0x1424ab760
+namespace ns_PathingTaskData_QAttachFailed {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint32_t unk68;
+    uint8_t unk6C;
+};
+
+unsigned int PathingTaskData_QAttachFailed(UnkObject* self) {
+    return self->unk6C;
+}
+}   // namespace ns_PathingTaskData_QAttachFailed
+
+// @f4 0x1424ab770
+namespace ns_BSTHashMapBase_QContainsKey_BSPathingRequest {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest(void*);
+
+void BSTHashMapBase_QContainsKey_BSPathingRequest(Object* apArg1)
+{
+    BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest(&apArg1->m8);
+}
+}   // namespace ns_BSTHashMapBase_QContainsKey_BSPathingRequest
+
+// @f4 0x1424ab780
+namespace ns_BSTScatterTableKernel_QContainsKey_BSPathManager {
+struct HashEntry
+{
+    unsigned long long key;     // 00
+    unsigned long long value;   // 08
+    HashEntry* next;            // 10
+};
+
+struct HashTableHeader
+{
+    unsigned int pad00;         // 00
+    unsigned int capacity;      // 04
+    unsigned long long pad08;   // 08
+    HashEntry* sentinel;        // 10
+};
+
+bool BSTScatterTableKernel_QContainsKey_BSPathManager(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
+{
+    HashEntry* found = 0;
+    if (entries) {
+        HashEntry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry) {
+                    break;
+                }
+            } while (entry != table->sentinel);
+        }
+    }
+    return found ? true : false;
+}
+}   // namespace ns_BSTScatterTableKernel_QContainsKey_BSPathManager
+
+// @f4 0x1424ab7f0
+namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[8];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+// src: reasoned name (hash-table membership test)
+bool ScatterTableContains(ScatterTable* table, const uint64_t& key)
+{
+    return table->find(key) ? true : false;
+}
+}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_BSPathingRequest
+
+// @f4 0x1424aba10
+namespace ns_BSTScatterTableBase_Rehash_BSPathManager {
+struct MemoryManager
+{
+	uint8_t unk00[0x10];
+};
+
+struct ScatterEntry
+{
+	void* key;
+	void* value;
+	ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+	uint32_t unk00;
+	uint32_t capacity;
+	uint32_t freeCount;
+	uint32_t freeOffset;
+	ScatterEntry* sentinel;
+	void* unk18;
+	ScatterEntry* entries;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+void BSTScatterTableKernel_SetAt_BSPathManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, ScatterEntry* entry);
+
+// Doubles the table (8 entries when empty) and re-inserts every used entry.
+void BSTScatterTableBase_Rehash_BSPathManager(ScatterTable* table)
+{
+	uint32_t oldCapacity = table->capacity;
+	ScatterEntry* oldEntries = table->entries;
+	uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : 8;
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	ScatterEntry* entries = static_cast<ScatterEntry*>(
+		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, newCapacity * sizeof(ScatterEntry), 0, false));
+	table->capacity = newCapacity;
+	table->freeCount = newCapacity;
+	table->entries = entries;
+	table->freeOffset = newCapacity;
+	if (entries)
+	{
+		ScatterEntry* slot = entries;
+		for (uint32_t n = newCapacity; n != 0; --n)
+		{
+			slot->next = NULL;
+			++slot;
+		}
+	}
+	if (!oldEntries)
+		return;
+	ScatterEntry* entry = oldEntries;
+	uint32_t remaining = oldCapacity;
+	while (remaining)
+	{
+		--remaining;
+		if (entry->next)
+		{
+			uint32_t hash;
+			BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, entry->key, 0);
+			BSTScatterTableKernel_SetAt_BSPathManager_2(table, table->entries, hash, entry);
+		}
+		++entry;
+	}
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldEntries, false);
+}
+}   // namespace ns_BSTScatterTableBase_Rehash_BSPathManager
+
+// @f4 0x1424abb20
+namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release {
+class MemoryManager;
+
+struct ReferencedResourceStorag {
+    volatile long referenceCount;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+void PathingTaskData_dtor(ReferencedResourceStorag* resource);
+void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
+
+// src: reasoned name from destroying and freeing the resource after its last reference.
+void ReleaseReferencedResourceStorage(ReferencedResourceStorag* resource)
+{
+    if (resource && _InterlockedDecrement(&resource->referenceCount) == 0) {
+        PathingTaskData_dtor(resource);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+    }
+}
+}   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release
+
+// @f4 0x1424abb70
+namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Remove {
+// BSTSmallArrayHeapAllocatorCore::<unnamed_type_Buffer>  // src: PDB 1.10.155
+union SmallArrayBuffer {
+    unsigned char InternalA[8];
+    void* pExternal;
+};
+
+// BSTSmallArrayHeapAllocatorCore  // src: PDB 1.10.155
+struct SmallArrayCore {
+    uint32_t uiUsingInternalBuffer;
+    SmallArrayBuffer Buffer;
+};
+
+// BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>  // src: PDB 1.10.155
+struct BSTArray_BSActorPathingMessage {
+    SmallArrayCore Core;
+    char pad[0x10];
+    BSTArrayBase Base;
+};
+
+extern "C" {
+// BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>::DestructItems  // src: PDB 1.10.155
+void BSTArray_DestructItems_BGSDeferredPathHelper(BSTArray_BSActorPathingMessage* pThis, uint32_t aiIndex, uint32_t aiHowMany);
+}
+
+// BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24>>::Remove  // src: PDB 1.10.155
+void BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Remove(BSTArray_BSActorPathingMessage* pThis, uint32_t aiIndex, uint32_t aiHowMany) {
+    uint32_t iSize = pThis->Base.size;
+    if (aiHowMany == iSize) {
+        void* pBuffer;
+        if (pThis->Core.uiUsingInternalBuffer & 0x80000000)
+            pBuffer = (void*)&pThis->Core.Buffer;
+        else
+            pBuffer = pThis->Core.Buffer.pExternal;
+
+        if (pBuffer != nullptr) {
+            BSTArray_DestructItems_BGSDeferredPathHelper(pThis, 0, iSize);
+            pThis->Base.size = 0;
+        }
+    } else {
+        BSTArray_DestructItems_BGSDeferredPathHelper(pThis, aiIndex, aiHowMany);
+        uint32_t count = pThis->Base.size - aiIndex - aiHowMany;
+        unsigned __int64 pExternal;
+        if (pThis->Core.uiUsingInternalBuffer & 0x80000000)
+            pExternal = reinterpret_cast<unsigned __int64>(&pThis->Core.Buffer);
+        else
+            pExternal = reinterpret_cast<unsigned __int64>(pThis->Core.Buffer.pExternal);
+
+        pThis->Base.MoveItems(reinterpret_cast<void*>(pExternal), aiIndex, aiIndex + aiHowMany, count, 0x18u);
+        pThis->Base.size -= aiHowMany;
+    }
+}
+}   // namespace ns_BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Remove
+
+// @f4 0x1424abc20
+namespace ns_BSTHashMapBase_Remove_BSPathManager {
+struct UnkTable
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* unk20;
+};
+
+struct UnkOwner
+{
+    uint64_t unk00;
+    UnkTable table;
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+void BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
+
+void BSTHashMapBase_Remove_BSPathManager(UnkOwner* owner, uint64_t* key)
+{
+    UnkTable* table = &owner->table;
+    uint32_t hash;
+    bool result;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager(table, table->unk20, hash, key, &result);
+}
+}   // namespace ns_BSTHashMapBase_Remove_BSPathManager
+
+// @f4 0x1424abc70
+namespace ns_BSTScatterTableKernel_Remove_BSPathManager {
+uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager(void* self, void* a, void* b, void* c, void* scratch);
+
+uintptr_t BSTScatterTableKernel_Remove_BSPathManager(void* self, void* a, void* b, void* c)
+{
+    uintptr_t scratch[1];
+    return BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager(self, a, b, c, scratch);
+}
+}   // namespace ns_BSTScatterTableKernel_Remove_BSPathManager
+
+// @f4 0x1424abc90
+namespace ns_BSTObjectArena_RemoveHeadPage_BSPathManager {
+struct QueueNode
+{
+	uint8_t unk00[0x100];
+	QueueNode* next;
+};
+
+struct NodeQueue
+{
+	void* unk00;
+	QueueNode* head;
+	QueueNode** tailLink;
+	QueueNode* tail;
+	QueueNode* freeList;
+	QueueNode* unk28;
+	QueueNode* cursor;
+};
+
+void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
+
+// Removes the head node; frees it, or keeps it on the free list for reuse.
+void BSTObjectArena_RemoveHeadPage_BSPathManager(NodeQueue* queue, bool release)
+{
+	QueueNode* node = queue->head;
+	QueueNode* next = node->next;
+	if (node == queue->tail)
+	{
+		queue->tailLink = &queue->head;
+		queue->unk28 = NULL;
+		queue->cursor = NULL;
+		queue->tail = NULL;
+	}
+	else
+	{
+		queue->cursor = next;
+	}
+	if (release)
+	{
+		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
+		queue->head = next;
+	}
+	else
+	{
+		node->next = queue->freeList;
+		QueueNode* reused = queue->head;
+		queue->head = next;
+		queue->freeList = reused;
+	}
+}
+}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPathManager
+
+// @f4 0x1424abd10
+namespace ns_BSTScatterTableBase_RemoveImpl_BSPathManager {
+struct HashMap
+{
+	uint64_t unk00;  // 00
+	uint64_t unk08;  // 08
+	uint64_t unk10;  // 10
+	uint64_t unk18;  // 18
+	void* entries;   // 20
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* a_hash, void* a_key, uint32_t a_seed);
+bool BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
+
+bool BSTScatterTableBase_RemoveImpl_BSPathManager(HashMap* a_map, void** a_key)
+{
+	uint32_t hash;
+	bool result;
+	BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *a_key, 0);
+	return BSTScatterTableKernel_ConditionalRemoveAt_BSPathManager(a_map, a_map->entries, hash, a_key, &result);
+}
+}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSPathManager
+
+// @f4 0x1424abd60
+namespace ns_BSTObjectArena_Reserve_BSPathManager {
+struct PoolBlock
+{
+    void* items[32];
+    PoolBlock* next;
+};
+
+struct BlockPool
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    PoolBlock** tailLink;
+    PoolBlock* current;
+    PoolBlock* freeList;
+    void** cursor;
+    PoolBlock* first;
+    uint32_t count;
+};
+
+void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
+
+void** BSTObjectArena_Reserve_BSPathManager(BlockPool* pool)
+{
+    if (!pool->current || pool->cursor == pool->current->items + 32) {
+        PoolBlock* block = pool->freeList;
+        if (block) {
+            pool->freeList = block->next;
+        } else {
+            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
+        }
+        if (block) {
+            block->next = 0;
+            *pool->tailLink = block;
+            pool->tailLink = &block->next;
+        }
+        pool->current = block;
+        pool->cursor = block->items;
+        if (!pool->first) {
+            pool->first = block;
+        }
+    }
+    void** slot = pool->cursor;
+    ++pool->count;
+    pool->cursor = slot + 1;
+    return slot;
+}
+}   // namespace ns_BSTObjectArena_Reserve_BSPathManager
+
+// @f4 0x1424abdf0
+namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize {
+// The scrap-heap block of an array.  src: RTTI (class key); layout: modding community
+class BSScrapArrayAllocator {
+public:
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+};
+
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    void BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize(uint32_t count);
+};
+
+void BSTArrayBase_SetAllocSize(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t capacity, uint32_t count, uint32_t itemSize);
+
+// Resizes to the count, growing through the allocator.
+void Array::BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize(uint32_t count)
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    BSTArrayBase_SetAllocSize(this, functor, oldCapacity, count, 72);
+}
+}   // namespace ns_BSTArray_BSPathingNode_BSScrapArrayAllocator_SetAllocSize
+
+// @f4 0x1424abe40
+namespace ns_BSTScatterTableKernel_SetAt_BSPathManager_2 {
+struct ScatterEntry
+{
+    uint64_t key;
+    uint64_t value;
+    ScatterEntry* next;
+};
+
+struct ScatterTable
+{
+    uint32_t unknown;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t freeCursor;
+    ScatterEntry* chainEnd;
+};
+
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSPathManager(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t key, uint32_t seed);
+
+// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
+bool BSTScatterTableKernel_SetAt_BSPathManager_2(ScatterTable* table, ScatterEntry* entries, uint32_t hash, const ScatterEntry* source)
+{
+    bool inserted = false;
+    if (entries) {
+        ScatterEntry* bucket = &entries[size_t(hash) & (table->capacity - 1)];
+        if (!bucket->next) {
+            memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+            bucket->next = table->chainEnd;
+            --table->freeCount;
+            inserted = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BSPathManager(table, entries);
+            uint32_t residentHash;
+            BSCRC32_GenerateCRC_u_int_u_int64_u_int(&residentHash, bucket->key, 0);
+            ScatterEntry* home = &entries[size_t(residentHash) & (table->capacity - 1)];
+            if (bucket == home) {
+                memcpy_s(freeEntry, sizeof(*freeEntry), source, sizeof(*source));
+                freeEntry->next = bucket->next;
+                bucket->next = freeEntry;
+            } else {
+                while (home->next != bucket) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(*freeEntry), bucket, sizeof(*bucket));
+                home->next = freeEntry;
+                memcpy_s(bucket, sizeof(*bucket), source, sizeof(*source));
+                bucket->next = table->chainEnd;
+            }
+            inserted = true;
+        }
+    }
+    return inserted;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_BSPathManager_2
+
+// @f4 0x1424abf90
+namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager_2 {
+struct HashMap
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    void* entries;  // 20
+};
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, void* key, uint32_t seed);
+bool BSTScatterTableKernel_SetAt_BSPathManager(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
+void BSTScatterTableBase_Rehash_BSPathManager(HashMap* map);
+
+void BSTScatterTableBase_SetAtImpl_BSPathManager_2(HashMap* map, void** key, void** value)
+{
+    bool result;
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+    const uint32_t keyHash = hash;
+    while (!BSTScatterTableKernel_SetAt_BSPathManager(map, map->entries, keyHash, key, value, &result))
+        BSTScatterTableBase_Rehash_BSPathManager(map);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSPathManager_2
+
+// @f4 0x1424ac020
+namespace ns_PathingTaskData_SetPathBuilder {
+// A reference-counted object released with a one-shot flag.  src: reasoned name
+struct RefObject {
+    virtual void Release(int flags);
+};
+
+// The owner of one such object.  src: reasoned name
+struct RefOwner {
+    char pad00[0x18];
+    RefObject* object;  // +0x18
+};
+
+// Replaces the owner's object, releasing the old one.  src: reasoned name
+void PathingTaskData_SetPathBuilder(RefOwner* self, RefObject* value)
+{
+    RefObject* old = self->object;
+    if (old != NULL)
+        old->Release(1);
+
+    self->object = value;
+}
+}   // namespace ns_PathingTaskData_SetPathBuilder
+
+// @f4 0x1424ac080
+namespace ns_BSPathManager_SetUpdateTime {
+struct Object;
+
+struct Object
+{
+	char pad00[0x8];
+	unsigned __int64 u8;
+	unsigned __int64 u10;
+};
+
+extern float BSPrecisionTimer_fFrequencyMS;
+unsigned __int64 BSPrecisionTimer_GetTimer();
+
+void BSPathManager_SetUpdateTime(Object* apThis, float afArg1)
+{
+	unsigned __int64 r0 = BSPrecisionTimer_GetTimer();
+	unsigned __int64 v0 = r0;
+	apThis->u8 = v0;
+	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afArg1);
+	float v2 = BSPrecisionTimer_fFrequencyMS * afArg1;
+	apThis->u10 = v1;
+}
+}   // namespace ns_BSPathManager_SetUpdateTime
+
+// @f4 0x1424ac100
+namespace ns_PathManagerServer_Shutdown {
+struct Task
+{
+    uint8_t unknown000[0x60];
+    void* event;
+    void* waitObject;
+    uint8_t unknown070[5];
+    uint8_t state;
+};
+
+uint32_t PathManagerServer_Shutdown(Task* task)
+{
+    task->state = 1;
+    SetEvent(task->event);
+    return WaitForSingleObjectEx(task->waitObject, (uint32_t)-1, FALSE);
+}
+}   // namespace ns_PathManagerServer_Shutdown
+
+// @f4 0x1424ac420
+namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+struct Object6;
+
+struct Object
+{
+    uint8_t pad0[0x2c80];
+    Object2* m2c80;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x800];
+    unsigned char m800;
+    uint8_t pad801[0x11ff];
+    unsigned char m1a00;
+};
+
+struct Object3
+{
+    Object6* m0;
+};
+
+struct Object4
+{
+    Object5* m0;
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8;
+};
+
+struct Object6
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8;
+};
+
+void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void*, Object4*);
+Object4* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(void*, void*);
+
+bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(Object* apArg1, Object3* apArg2)
+{
+    Object4* value2;
+    if (apArg1->m2c80 != 0)
+    {
+        value2 = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next((uint8_t*)apArg1->m2c80 + 0x800, apArg2);
+    }
+    else
+    {
+        value2 = 0;
+    }
+    bool value3 = value2 != 0;
+    if (value3)
+    {
+        Object6* oldValue = apArg2->m0;
+        Object5* newValue = value2->m0;
+        int refCount = -1;
+        if (oldValue != (Object6*)newValue)
+        {
+            if (newValue != 0)
+            {
+                _InterlockedIncrement((long*)&newValue->m8);
+            }
+            apArg2->m0 = (Object6 *)(newValue);
+            if (oldValue != 0)
+            {
+                int result = _InterlockedExchangeAdd((long*)&oldValue->m8, refCount);
+                if (result - 1 == 0)
+                {
+                    oldValue->vf1();
+                }
+            }
+        }
+        if (value2->m0 != 0)
+        {
+            Object5* value9 = value2->m0;
+            long count0 = _InterlockedDecrement((long*)&value2->m0->m8);
+            if (count0 == 0)
+            {
+                value9->vf1();
+            }
+        }
+        BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->m2c80 + 0x1a00, value2);
+    }
+    return value3;
+}
+}   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop
+
+// @f4 0x1424ac4e0
+namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush {
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(void* self);
+extern "C" void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(void* self, void* ptr);
+
+struct Cls {
+    uint8_t unk00[0x2c80];
+    void* unk_2c80;
+};
+
+struct RefCounted {
+    uint8_t unk00[8];
+    volatile long refCount;
+};
+
+extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(Cls* self, void** src)
+{
+    void* rax = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x1a00);
+    void* rdx = rax;
+    bool bl = (rax != nullptr);
+    if (bl) {
+        if (rax != nullptr) {
+            void* val = *src;
+            *reinterpret_cast<void**>(rdx) = val;
+            void* val2 = *src;
+            if (val2 != nullptr) {
+                _InterlockedIncrement(&reinterpret_cast<RefCounted*>(val2)->refCount);
+            }
+            *reinterpret_cast<void**>(rdx) = val2;
+        } else {
+            rdx = nullptr;
+        }
+        BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add(reinterpret_cast<uint8_t*>(self->unk_2c80) + 0x800, rdx);
+    }
+    return bl;
+}
+}   // namespace ns_BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush

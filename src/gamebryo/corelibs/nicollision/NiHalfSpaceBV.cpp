@@ -1,0 +1,387 @@
+// Functions of gamebryo/corelibs/nicollision/NiHalfSpaceBV in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stddef.h>
+#include <stdint.h>
+
+// @f4 0x141bee4c0
+namespace ns_NiHalfSpaceBV_CreateFromStream {
+class Result2;
+
+class Result2
+{
+
+public:
+	virtual void V0(unsigned __int64);
+};
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern char NiPoint3_ZERO_2[];
+extern char NiPoint3_UNIT_Y[];
+void MemoryManager_UpdateInitState(void*, void*);
+Result2* NiHalfSpaceBV_ctor_NiPoint3_NiPoint3(unsigned __int64, void*, void*);
+
+Result2* NiHalfSpaceBV_CreateFromStream(unsigned __int64 auiArg0)
+{
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+	Result2* v0;
+	if (r1)
+	{
+	Result2* r2 = NiHalfSpaceBV_ctor_NiPoint3_NiPoint3(r1, NiPoint3_ZERO_2, NiPoint3_UNIT_Y);
+	v0 = r2;
+	}
+	else
+	{
+	v0 = 0;
+	}
+	v0->V0(auiArg0);
+	return v0;
+}
+}   // namespace ns_NiHalfSpaceBV_CreateFromStream
+
+// @f4 0x141bee540
+namespace ns_NiHalfSpaceBV_LoadBinary {
+struct Stream;
+struct Point3 {
+    float x;
+    float y;
+    float z;
+};
+struct Plane {
+    Point3 normal;
+    float constant;
+};
+struct BoundingVolume {
+    const void* methods;
+};
+struct HalfSpaceVolume {
+    BoundingVolume base;
+    Plane plane;
+    Point3 center;
+
+    void NiHalfSpaceBV_LoadBinary(Stream& stream);
+};
+
+void NiBoundingVolume_LoadBinary(BoundingVolume*, Stream&);
+void NiPlane_LoadBinary(Plane*, Stream&);
+void NiPoint3_LoadBinary_NiStream(Point3*, Stream&);
+
+void HalfSpaceVolume::NiHalfSpaceBV_LoadBinary(Stream& stream)
+{
+    NiBoundingVolume_LoadBinary(&base, stream);
+    NiPlane_LoadBinary(&plane, stream);
+    return NiPoint3_LoadBinary_NiStream(&center, stream);
+}
+}   // namespace ns_NiHalfSpaceBV_LoadBinary
+
+// @f4 0x141bee580
+namespace ns_NiHalfSpaceBV_SaveBinary {
+// Reference: saved FNV NiHalfSpaceBV stream method; target base and two member bindings independently verified. Reference name is not assumed as target identity.
+struct Stream;struct Member16 {float x,y,z,w;void NiPlane_SaveBinary(Stream&);};struct Member12 {float x,y,z;void NiPoint3_SaveBinary_NiStream(Stream&);};
+struct Object {void* field0;Member16 first;Member12 second;void NiBoundingVolume_SaveBinary(Stream&);void NiHalfSpaceBV_SaveBinary(Stream&);};
+void Object::NiHalfSpaceBV_SaveBinary(Stream& stream){NiBoundingVolume_SaveBinary(stream);first.NiPlane_SaveBinary(stream);second.NiPoint3_SaveBinary_NiStream(stream);}
+}   // namespace ns_NiHalfSpaceBV_SaveBinary
+
+// @f4 0x141bee660
+namespace ns_NiHalfSpaceBV_UpdateWorldData {
+struct Point{float x,y,z;Point(){}Point(float a,float b,float c):x(a),y(b),z(c){}Point& operator=(const Point& p){x=p.x;y=p.y;z=p.z;return *this;} float Dot(const Point& p)const{return x*p.x+y*p.y+z*p.z;}};
+struct Matrix{float m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;Point operator*(const Point& p)const{return Point(p.x*m00+p.y*m10+p.z*m20,p.x*m01+p.y*m11+p.z*m21,p.x*m02+p.y*m12+p.z*m22);}};
+struct Transform{Matrix rotation;Point translation;float scale;};
+struct Plane{void* vtable;Point normal;float constant;void NiHalfSpaceBV_UpdateWorldData(const Plane&,const Transform&);};
+void Plane::NiHalfSpaceBV_UpdateWorldData(const Plane& model,const Transform& world){Point n=world.rotation*model.normal;float c=world.translation.Dot(n)+world.scale*model.constant;normal=n;constant=c;}
+}   // namespace ns_NiHalfSpaceBV_UpdateWorldData
+
+// @f4 0x141bee730
+namespace ns_NiHalfSpaceBV_Copy {
+// Whether another half-space bounding volume has the same plane as this one.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+// The plane as the NIF format names its type (src: nif.xml (NifTools), NiPlane).
+struct NiPlane
+{
+    float normal[3];
+    float constant;
+};
+
+// src: RTTI (NiHalfSpaceBV; base NiBoundingVolume); the field as the NIF format names it (src: nif.xml (NifTools),
+// HalfSpaceBV: Plane).
+class NiHalfSpaceBV
+{
+public:
+    virtual ~NiHalfSpaceBV();
+    bool Copy(const NiHalfSpaceBV& other) const;
+    bool SetPlane(const NiPlane& plane) const;   // whether a plane is this one's
+
+    NiPlane plane;   // 008
+};
+
+bool NiHalfSpaceBV::Copy(const NiHalfSpaceBV& other) const
+{
+    return SetPlane(other.plane);
+}
+}   // namespace ns_NiHalfSpaceBV_Copy
+
+// @f4 0x141bee850
+namespace ns_NiHalfSpaceBV_operator_ne {
+class Object {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual bool Slot09();
+};
+
+// src: reasoned; the negation of vtable slot 9 (a second class). Name unknown.
+bool NiHalfSpaceBV_operator_ne(Object* object)
+{
+    return !object->Slot09();
+}
+}   // namespace ns_NiHalfSpaceBV_operator_ne
+
+// @f4 0x141beec50
+namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect {
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+
+    float operator*(const NiPoint3& kPt) const { return x * kPt.x + y * kPt.y + z * kPt.z; }
+};
+
+class NiPlane
+{
+public:
+    NiPoint3 m_kNormal;
+    float m_fConstant;
+
+    const NiPoint3& GetNormal() const { return m_kNormal; }
+    float GetConstant() const { return m_fConstant; }
+};
+
+// Bounding volume bounded by a single plane (RTTI NiHalfSpaceBV).
+struct NiHalfSpaceBV
+{
+    const void* const* vtable;
+    NiPlane m_kPlane;
+
+    const NiPlane& GetPlane() const { return m_kPlane; }
+};
+
+// Tests two moving half spaces for contact within the time step: they always meet unless their
+// normals are opposite, and opposite half spaces meet when the gap closes in time.
+bool NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect(float fTime, const NiHalfSpaceBV& kBV0, const NiPoint3& kV0, const NiHalfSpaceBV& kBV1,
+    const NiPoint3& kV1)
+{
+    const NiPlane& kP0 = kBV0.GetPlane();
+    const NiPlane& kP1 = kBV1.GetPlane();
+    if (kP0.GetNormal() * kP1.GetNormal() > -0.999999f)
+        return true;
+
+    float fC1 = kP1.GetConstant();
+    float fC0 = kP0.GetConstant();
+    if (!(fC0 > -fC1))
+        return true;
+
+    NiPoint3 kV;
+    kV.z = kV1.z - kV0.z;
+    kV.y = kV1.y - kV0.y;
+    kV.x = kV1.x - kV0.x;
+    float fDot = kP0.GetNormal() * kV;
+    if (!(fDot > 0.0f))
+        return false;
+    return fDot * fTime - fC1 >= fC0;
+}
+}   // namespace ns_NiHalfSpaceBV_HalfSpaceHalfSpaceTestIntersect
+
+// @f4 0x141beed60
+namespace ns_NiHalfSpaceBV_HalfSpaceTriTestIntersect {
+struct NiPoint3 {
+    float x, y, z;
+    float operator*(const NiPoint3& p) const { return x * p.x + y * p.y + z * p.z; }
+    NiPoint3 operator-(const NiPoint3& p) const
+    {
+        NiPoint3 r = *this;
+        r.x -= p.x;
+        r.y -= p.y;
+        r.z -= p.z;
+        return r;
+    }
+};
+
+struct NiPlane {
+    NiPoint3 normal;
+    float constant;
+    float Distance(const NiPoint3& p) const { return normal * p - constant; }
+};
+
+class NiBoundingVolume {
+public:
+    virtual ~NiBoundingVolume();
+};
+
+class NiHalfSpaceBV : public NiBoundingVolume {
+public:
+    NiPlane m_kPlane;
+    NiPoint3 m_kCenter;
+
+    static bool HalfSpaceTriTestIntersect(float fTime, const NiBoundingVolume& kABV0, const NiPoint3& kV0,
+                                          const NiPoint3& kVert0, const NiPoint3& kVert1, const NiPoint3& kVert2,
+                                          const NiPoint3& kV1);
+};
+
+// src: PC_PDB_2019 0x141beed60
+bool NiHalfSpaceBV::HalfSpaceTriTestIntersect(float fTime, const NiBoundingVolume& kABV0, const NiPoint3& kV0,
+                                              const NiPoint3& kVert0, const NiPoint3& kVert1,
+                                              const NiPoint3& kVert2, const NiPoint3& kV1)
+{
+    const NiHalfSpaceBV& hs = static_cast<const NiHalfSpaceBV&>(kABV0);
+    const NiPlane& pl = hs.m_kPlane;
+    float d0 = pl.Distance(kVert0);
+    if (d0 >= 0.0f)
+        return true;
+    float d1 = pl.Distance(kVert1);
+    if (d1 >= 0.0f)
+        return true;
+    float d2 = pl.Distance(kVert2);
+    if (d2 >= 0.0f)
+        return true;
+    float rel = pl.normal * (kV1 - kV0);
+    if (!(rel > 0.0f))
+        return false;
+    float t = -(rel * fTime);
+    return d0 >= t || d1 >= t || d2 >= t;
+}
+}   // namespace ns_NiHalfSpaceBV_HalfSpaceTriTestIntersect
+
+// @f4 0x141beeed0
+namespace ns_NiHalfSpaceBV_HalfSpaceSphereFindIntersect {
+struct CollisionVector
+{
+    float x, y, z;
+    CollisionVector() {}
+    CollisionVector(float a, float b, float c) : x(a), y(b), z(c) {}
+
+    CollisionVector& operator=(const CollisionVector& v)
+    {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+        return *this;
+    }
+
+    CollisionVector& operator+=(const CollisionVector& v)
+    {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+
+    CollisionVector& operator-=(const CollisionVector& v)
+    {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+
+    CollisionVector& operator*=(float s)
+    {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+
+    float Dot(const CollisionVector& v) const
+    {
+        return x * v.x + y * v.y + z * v.z;
+    }
+};
+
+struct CollisionPlane
+{
+    CollisionVector normal;
+    float constant;
+    float Distance(const CollisionVector& point) const { return normal.Dot(point) - constant; }
+};
+
+struct CollisionVolume
+{
+    virtual ~CollisionVolume();
+};
+
+struct CollisionHalfSpace : CollisionVolume
+{
+    CollisionPlane plane;
+};
+
+struct CollisionSphere : CollisionVolume
+{
+    CollisionVector center;
+    float radius;
+};
+
+// src: reasoned from the half-space and moving sphere contact equations
+bool FindHalfSpaceSphereContact(float duration, const CollisionHalfSpace& halfSpace,
+                   const CollisionVector& planeVelocity, const CollisionSphere& sphere,
+                   const CollisionVector& sphereVelocity, float& contactTime,
+                   CollisionVector& contact, bool calcNormals,
+                   CollisionVector& planeNormal, CollisionVector& sphereNormal)
+{
+    const CollisionPlane& plane = halfSpace.plane;
+    float distance = plane.Distance(sphere.center);
+    if (distance >= -sphere.radius) {
+        contactTime = 0.0f;
+        contact = plane.normal;
+        contact *= -distance;
+        contact += sphere.center;
+        if (calcNormals) {
+            sphereNormal = plane.normal;
+            planeNormal = sphereNormal;
+            planeNormal *= -1.0f;
+        }
+        return true;
+    }
+
+    CollisionVector relative;
+    relative = sphereVelocity;
+    relative -= planeVelocity;
+    float speed = plane.normal.Dot(relative);
+    if (!(speed > 0.0f && distance + speed * duration >= -sphere.radius))
+        return false;
+    contactTime = -((sphere.radius + distance) / speed);
+    if (calcNormals) {
+        sphereNormal = plane.normal;
+        planeNormal = sphereNormal;
+        planeNormal *= -1.0f;
+    }
+    CollisionVector offset;
+    offset = sphereNormal;
+    offset *= sphere.radius;
+    contact = sphereVelocity;
+    contact *= contactTime;
+    contact += offset;
+    contact += sphere.center;
+    return true;
+}
+}   // namespace ns_NiHalfSpaceBV_HalfSpaceSphereFindIntersect

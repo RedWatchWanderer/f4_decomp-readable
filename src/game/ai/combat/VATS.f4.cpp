@@ -1,0 +1,5727 @@
+// Functions of game/ai/combat/VATS in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "TESForm.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include "BSTArray.h"
+#include "BSPointerHandle.h"
+#include "MemoryManager.h"
+#include "Setting.h"
+#include <stddef.h>
+#include <new>
+#include "BSSpinLock.h"
+#include "BSFixedString.h"
+#include "NiRefObject.h"
+
+// @f4 0x140fdffa0
+namespace ns_VATS_PredictCommandDamage {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    // A handle is copied member by member; with this constructor it is passed and returned through memory.
+    BSPointerHandle(const BSPointerHandle& arHandle) { m_handle.m_handle = arHandle.m_handle.m_handle; }
+
+    bool operator==(const BSPointerHandle& arHandle) const { return m_handle.m_handle == arHandle.m_handle.m_handle; }
+
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    BSPointerHandle<TESObjectREFR> GetHandle();   // src: PC_PDB_2019 0x140411410
+};
+
+// src: PC_PDB_2019 (Actor: its TESObjectREFR base is at 0)
+class Actor : public TESObjectREFR
+{
+public:
+    float DifficultyLevelAdjustHealthModifier(float afHealthModifier);   // src: PC_PDB_2019 0x140d8cd20
+};
+
+// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: reasoned name (owns the reference a handle lookup returned and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef : public NiPointer<T>
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : NiPointer<T>(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (this->m_pObject)
+            this->m_pObject->DecRefCount();
+    }
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x14000ab60
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
+};
+
+// src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
+struct BSTSmartPointerIntrusiveRefCount;
+
+// src: PC_PDB_2019 (BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>: the pointer at 00)
+template <class T, class RefCountPolicy>
+class BSTSmartPointer
+{
+public:
+    operator T*() const { return pPtr; }
+
+    T* pPtr;   // 00
+};
+
+// src: reasoned layout (VATSCommand: the handle of the targeted reference at 08; the start of the object is not
+// read here and is written as a virtual table pointer)
+class VATSCommand
+{
+public:
+    virtual ~VATSCommand();
+
+    BSPointerHandle<TESObjectREFR> hTarget;   // 08
+};
+
+// src: PC_PDB_2019 (HitData)
+class HitData
+{
+public:
+    // src: PC_PDB_2019 0x140fbf390
+    static float PredictVATSCommandHealthDamage(
+        const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& arspCommand);
+};
+
+// src: reasoned name (adds up the damage the commands aimed at one actor are predicted to do)
+class CommandDamageCalculator
+{
+public:
+    explicit CommandDamageCalculator(Actor* apTarget) : pTarget(apTarget), hTarget(apTarget->GetHandle()), fDamage(0.0f)
+    {
+    }
+
+    // Adds the predicted damage of a command aimed at the target, scaled by the difficulty level.
+    void operator()(const BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& arspCommand)
+    {
+        if (arspCommand && arspCommand.pPtr->hTarget == hTarget)
+            fDamage += pTarget->DifficultyLevelAdjustHealthModifier(HitData::PredictVATSCommandHealthDamage(arspCommand));
+    }
+
+    Actor* pTarget;                           // 00
+    BSPointerHandle<TESObjectREFR> hTarget;   // 08
+    float fDamage;                            // 0c
+};
+
+// src: PC_PDB_2019 (VATS)
+class VATS
+{
+public:
+    static float PredictCommandDamage(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& aspCommand);
+};
+
+// src: PC_PDB_2019 0x140fdffa0
+float VATS::PredictCommandDamage(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& aspCommand)
+{
+    float fDamage = 0.0f;
+    if (aspCommand) {
+        // Find the reference the command targets.
+        // Q14: the looked-up pointer is copied into a second holder that owns the release, declared once the lookup
+        // succeeded; a single holder handed straight to the lookup compiles to different code.
+        NiPointer<TESObjectREFR> splookup;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(aspCommand.pPtr->hTarget, splookup);
+        if (splookup) {
+            BSScopedHandleRef<TESObjectREFR> sptarget(splookup);
+            // Only an actor takes damage.
+            Actor* pActor = sptarget->cFormType == 0x41 ? static_cast<Actor*>(static_cast<TESObjectREFR*>(sptarget)) : 0;
+            if (pActor) {
+                // Add up the damage the command is predicted to do to that actor.
+                CommandDamageCalculator damageCalculator(pActor);
+                damageCalculator(aspCommand);
+                fDamage = damageCalculator.fDamage;
+            }
+        }
+    }
+    return fDamage;
+}
+}   // namespace ns_VATS_PredictCommandDamage
+
+// @f4 0x140fe03a0
+namespace ns_VATS_IsValidGoalLocation {
+// src: symbol map
+struct BSTSmartPointerIntrusiveRefCount;
+
+// src: symbol map
+template <class T, class M = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    ~BSTSmartPointer()
+    {
+        T* object = pPtr;
+        if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
+            delete object;
+        }
+    }
+
+    T* pPtr;
+};
+
+// src: RTTI
+class BSPathingLocation;
+
+// src: PC_PDB_2019 0x1424b34d0
+class BSNavmesh {
+public:
+    virtual ~BSNavmesh();  // src: PC_PDB_2019 0x1424aca20
+
+    bool ComputeNavMeshZForLocation(const NiPoint3& arLocation, float afAbove, float afBelow, float& arZ) const;  // src: PC_PDB_2019 0x1424b34d0
+
+    long uiRefCount;
+};
+
+// src: PC_PDB_2019 0x14250edb0
+class BSNavmeshInfo {
+public:
+    bool GetNavMesh(BSTSmartPointer<BSNavmesh>& arNavmesh) const;  // src: PC_PDB_2019 0x14250edb0
+};
+
+class BSPathingLocation {
+public:
+    BSPathingLocation();  // src: PC_PDB_2019 0x142488da0
+    ~BSPathingLocation();  // src: PC_PDB_2019 0x1424891c0
+
+    const BSNavmeshInfo* GetBestNavMeshInfo() const;  // src: PC_PDB_2019 0x142489760
+
+    NiPoint3 Location;
+    char unk0C[0x24];
+};
+
+// src: RTTI
+class TESObjectREFR {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
+    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
+    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44();
+    virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49();
+    virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59();
+    virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
+    virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69();
+    virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74();
+    virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+    virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89();
+    virtual bool v90() const;
+
+    char unk08[0x12];
+    unsigned char cFormType;
+    char unk1B[0xB5];
+    NiPoint3 Location;
+    char unkDC[0x34];
+};
+
+class Base110 {
+public:
+    virtual void v0();
+
+    char unk08[0x10];
+};
+
+class PathingSource {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void GetPathingLocation(BSPathingLocation& arLocation) const;
+};
+
+// src: RTTI
+class Actor : public TESObjectREFR, public Base110, public PathingSource {
+};
+
+extern float fVATSTargetMaxNavmeshZOffsetAbove_uValue_str;
+extern float fVATSTargetMaxNavmeshZOffsetBelow_uValue_str;
+
+// src: RTTI
+class VATS {
+public:
+    static bool IsValidGoalLocation(const TESObjectREFR* apTarget, float& arNavmeshZ);
+};
+
+// src: PC_PDB_2019 0x140fe03a0
+bool VATS::IsValidGoalLocation(const TESObjectREFR* apTarget, float& arNavmeshZ)
+{
+    bool result = false;
+    if (apTarget) {
+        const Actor* actor = apTarget->cFormType == 0x41 ? static_cast<const Actor*>(apTarget) : 0;
+        if (actor && actor->v90()) {
+            BSTSmartPointer<BSNavmesh> spnavmesh;
+            BSPathingLocation targetLoc;
+            actor->GetPathingLocation(targetLoc);
+            const BSNavmeshInfo* info = targetLoc.GetBestNavMeshInfo();
+            result = info && info->GetNavMesh(spnavmesh) &&
+                spnavmesh.pPtr->ComputeNavMeshZForLocation(targetLoc.Location, fVATSTargetMaxNavmeshZOffsetAbove_uValue_str, fVATSTargetMaxNavmeshZOffsetBelow_uValue_str, arNavmeshZ);
+        } else {
+            result = true;
+            arNavmeshZ = apTarget->Location.z;
+        }
+    }
+    return result;
+}
+}   // namespace ns_VATS_IsValidGoalLocation
+
+// @f4 0x140fe0e30
+namespace ns_VATS_GetQueuedTargetCountUnique {
+
+class TESObjectREFR;
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
+
+class BSTObjectArenaScrapAllocBase
+{
+public:
+    BSTObjectArenaScrapAllocBase();
+    void* pScrapHeap;
+};
+
+struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase
+{
+    void* Allocate(unsigned int auiSize) const;
+};
+
+template <class T, class Allocator, int N>
+class BSTObjectArena : public Allocator
+{
+public:
+    struct Page
+    {
+        T kItems[N];
+        Page* pNext;
+    };
+
+    struct Iterator
+    {
+        Iterator(const Iterator& aRhs) : pCurrPos(aRhs.pCurrPos), pCurrPage(aRhs.pCurrPage) {}
+
+        bool operator!=(const Iterator& aRhs) const { return pCurrPos != aRhs.pCurrPos; }
+        T& operator*() const { return *pCurrPos; }
+        Iterator& operator++()
+        {
+            ++pCurrPos;
+            if (pCurrPos >= pCurrPage->kItems + N)
+            {
+                pCurrPage = pCurrPage->pNext;
+                if (pCurrPage)
+                    pCurrPos = pCurrPage->kItems;
+            }
+            return *this;
+        }
+
+    private:
+        friend class BSTObjectArena;
+        Iterator(T* apCurrPos, Page* apCurrPage) : pCurrPos(apCurrPos), pCurrPage(apCurrPage) {}
+
+        T* pCurrPos;
+        Page* pCurrPage;
+    };
+
+    BSTObjectArena()
+        : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0)
+    {
+    }
+    ~BSTObjectArena();
+
+    Iterator begin() const
+    {
+        return (pCurrHeadPos == pCurrAddPos)
+                   ? end()
+                   : Iterator(pHead ? reinterpret_cast<T*>(pCurrHeadPos) : 0, pHead);
+    }
+
+    Iterator end() const
+    {
+        char* pPos = pCurrAddPos;
+        if (pCurr && pPos >= reinterpret_cast<char*>(pCurr->kItems + N) && pCurr->pNext)
+            pPos = reinterpret_cast<char*>(pCurr->pNext->kItems);
+        return Iterator(reinterpret_cast<T*>(pPos), 0);
+    }
+
+    int Find(const T& arVal) const
+    {
+        int iIndex = 0;
+        for (Iterator it = begin(), itEnd = end(); it != itEnd; ++iIndex, ++it)
+        {
+            if ((*it).iBits == arVal.iBits)
+                return iIndex;
+        }
+        return -1;
+    }
+
+    void push_back(const T& arVal)
+    {
+        T* pEntry = AllocateEntry();
+        if (pEntry)
+            *pEntry = arVal;
+    }
+    void AddUnique(const T& arVal)
+    {
+        if (Find(arVal) == -1)
+            push_back(arVal);
+    }
+
+    T* AllocateEntry()
+    {
+        if (!pCurr || pCurrAddPos == reinterpret_cast<char*>(pCurr->kItems + N))
+        {
+            Page* pPage;
+            if (pAvail)
+            {
+                pPage = pAvail;
+                pAvail = pPage->pNext;
+            }
+            else
+            {
+                pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
+            }
+            if (pPage)
+            {
+                pPage->pNext = 0;
+                *ppTail = pPage;
+                ppTail = &pPage->pNext;
+                pCurr = pPage;
+            }
+            else
+            {
+                pCurr = 0;
+            }
+            if (!pCurrHeadPos)
+                pCurrHeadPos = reinterpret_cast<char*>(pCurr);
+            pCurrAddPos = reinterpret_cast<char*>(pCurr);
+        }
+        ++Size;
+        T* pEntry = reinterpret_cast<T*>(pCurrAddPos);
+        pCurrAddPos += sizeof(T);
+        return pEntry;
+    }
+
+    Page* pHead;
+    Page** ppTail;
+    Page* pCurr;
+    Page* pAvail;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
+    unsigned int Size;
+};
+
+class VATSCommand;
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&m_uiRefCount) == 0)
+            DeleteThis();
+    }
+    long m_uiRefCount;
+};
+
+class HitData
+{
+public:
+    ~HitData();
+    void ClearVATSCommand();
+
+    unsigned char pad00[0x78];
+    VATSCommand* spVATSCommand;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    T* m_pObject;
+};
+
+class VATSCommand
+{
+public:
+    static void operator delete(void* p)
+    {
+        MemoryManager::Instance().Deallocate(p, false);
+    }
+
+    void DecRefCount()
+    {
+        if (uiRefCount == 2 && kHitData.spVATSCommand == this)
+            kHitData.ClearVATSCommand();
+        if (_InterlockedDecrement(&uiRefCount) == 0)
+            delete this;
+    }
+
+    long uiRefCount;
+    unsigned int uiPad04;
+    ObjectRefHandle hTarget;
+    unsigned int uiPad0c;
+    NiPointer<NiRefObject> spRefObj;
+    unsigned char pad18[0x8];
+    HitData kHitData;
+};
+
+template <class T>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer(const BSTSmartPointer& arRhs)
+    {
+        T* pPtr = arRhs.pObject;
+        pObject = pPtr;
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
+    }
+    ~BSTSmartPointer()
+    {
+        if (pObject)
+        {
+            if (pObject->uiRefCount == 2 && pObject->kHitData.spVATSCommand == pObject)
+                pObject->kHitData.ClearVATSCommand();
+            long lCount = _InterlockedDecrement(&pObject->uiRefCount);
+            if (lCount == 0)
+                delete pObject;
+        }
+    }
+    T* operator->() const { return pObject; }
+
+    T* pObject;
+};
+
+struct CmdArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    typedef BSTSmartPointer<VATSCommand> T;
+    struct const_iterator
+    {
+        const T* p;
+        const_iterator(const T* ap) : p(ap) {}
+        const_iterator(const const_iterator& o) : p(o.p) {}
+        bool operator!=(const const_iterator& o) const { return p != o.p; }
+        const T& operator*() const { return *p; }
+        const_iterator& operator++() { ++p; return *this; }
+    };
+    const_iterator begin() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data)); }
+    const_iterator end() const { return const_iterator(size == 0 ? 0 : static_cast<const T*>(data) + size); }
+};
+
+class VATS
+{
+public:
+    unsigned int GetQueuedTargetCountUnique() const;
+
+    unsigned char pad00[0x28];
+    CmdArray CommandsA;
+};
+
+// src: PC_PDB_2019 0x140fe0e30
+unsigned int VATS::GetQueuedTargetCountUnique() const
+{
+    BSTObjectArena<ObjectRefHandle, BSTObjectArenaScrapAlloc, 32> uniqueTargetsA;
+    typedef BSTSmartPointer<VATSCommand> CmdPtr;
+    for (CmdArray::const_iterator it = CommandsA.begin(), itEnd = CommandsA.end(); it != itEnd; ++it)
+    {
+        CmdPtr spCmd(*it);
+        uniqueTargetsA.AddUnique(spCmd->hTarget);
+    }
+    return uniqueTargetsA.Size;
+}
+
+}   // namespace ns_VATS_GetQueuedTargetCountUnique
+
+// @f4 0x140fe10d0
+#pragma push_macro("VPAD8")
+namespace ns_VATS_ProcessAttack {
+#define VPAD8(n) virtual void n##0() throw(); virtual void n##1() throw(); virtual void n##2() throw(); virtual void n##3() throw(); virtual void n##4() throw(); virtual void n##5() throw(); virtual void n##6() throw(); virtual void n##7() throw();
+
+class MemoryManager;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
+extern void* MemoryManager_Allocate(MemoryManager*, unsigned __int64, unsigned, bool) throw();
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject() throw();
+    virtual void DeleteThis() throw();
+    volatile long refCount;
+    void IncRef() throw() { _InterlockedIncrement(&refCount); }
+    void DecRef() throw() {
+        if (((_InterlockedExchangeAdd(&refCount, -1) - 1) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* ptr;
+    NiPointer() throw() : ptr(0) {}
+    NiPointer(T* p) throw() : ptr(p) {
+        if (ptr)
+            ptr->IncRef();
+    }
+    NiPointer(const NiPointer& o) throw() : ptr(o.ptr) {
+        if (ptr)
+            ptr->IncRef();
+    }
+    ~NiPointer() throw() {
+        if (ptr)
+            ptr->DecRef();
+    }
+    NiPointer& operator=(T* p) throw() {
+        if (ptr != p) {
+            T* old = ptr;
+            if (p)
+                p->IncRef();
+            ptr = p;
+            if (old)
+                old->DecRef();
+        }
+        return *this;
+    }
+    operator T*() const throw() { return ptr; }
+    T* operator->() const throw() { return ptr; }
+};
+
+template <unsigned IndexBits, unsigned AgeBits>
+class BSUntypedPointerHandle {
+public:
+    unsigned value;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle {
+public:
+    explicit BSPointerHandle(T* p) throw() { value = p->GetHandle().value; }
+    BSPointerHandle() throw() { value = 0; }
+    BSPointerHandle(const BSPointerHandle& h) throw() { value = h.value; }
+    operator bool() const throw() { return value != 0; }
+};
+class Actor;
+class TESForm {
+public:
+    virtual ~TESForm() throw();
+    VPAD8(form00)
+    VPAD8(form01)
+    VPAD8(form02)
+    VPAD8(form03)
+    VPAD8(form04)
+    VPAD8(form05)
+    VPAD8(form06)
+    VPAD8(form07)
+    VPAD8(form08)
+    VPAD8(form09)
+    VPAD8(form10)
+    VPAD8(form11)
+    VPAD8(form12)
+    VPAD8(form13)
+    VPAD8(form14)
+    VPAD8(form15)
+    VPAD8(form16)
+    VPAD8(form17)
+    VPAD8(form18)
+    VPAD8(form19)
+    VPAD8(form20)
+    VPAD8(form21)
+    VPAD8(form22)
+    virtual void formx0() throw();
+    virtual void formx1() throw();
+    virtual void formx2() throw();
+    virtual void formx3() throw();
+    virtual void formx4() throw();
+    virtual void formx5() throw();
+    virtual void formx6() throw();
+    virtual bool IsDeadImpl(bool abNotEssential) const throw();
+    char formData[0x12];
+    unsigned char formType;
+    char formPad[5];
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    BSPointerHandle<TESObjectREFR> GetHandle() throw();
+    Actor* AsActor() throw();
+};
+class TESObjectWEAP;
+class TBO_InstanceData {
+public:
+    virtual ~TBO_InstanceData() throw();
+    volatile long refCount;
+    void DeleteThis() throw() { delete this; }
+};
+
+template <class T>
+class BGSObjectInstanceT {
+public:
+    T* object;
+    TBO_InstanceData* instanceData;
+    ~BGSObjectInstanceT() throw() {
+        TBO_InstanceData* data = instanceData;
+        if (data && _InterlockedDecrement(&data->refCount) == 0)
+            data->DeleteThis();
+    }
+};
+
+struct BGSEquipIndex {
+    unsigned index;
+};
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+
+class MagicItem;
+class bhkCharacterController {
+public:
+    char pad[0x300];
+    unsigned flags;
+    bool HasFlag(unsigned bit) const throw() { return ((flags >> bit) & 1) != 0; }
+};
+
+class Actor : public TESObjectREFR {
+public:
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const throw();
+    bool IsDead(bool abNotEssential) const throw() { return IsDeadImpl(abNotEssential); }
+};
+inline Actor* TESObjectREFR::AsActor() throw()
+{
+    return formType == 0x41 ? static_cast<Actor*>(this) : 0;
+}
+
+class PlayerCharacter : public Actor {};
+extern PlayerCharacter* pPlayer_2;
+
+extern bool Actor_IsOnMount(const Actor*) throw();
+extern bhkCharacterController* Actor_GetCharController(const Actor*) throw();
+extern void PlayerCharacter_GetAutoAimActor(const PlayerCharacter*, NiPointer<Actor>&) throw();
+extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle<TESObjectREFR>&, TESObjectREFR*&) throw();
+extern void PlayerCharacter_UpdateAutoAimActor(PlayerCharacter*, float, bool) throw();
+extern bool Actor_IsDeferredKill(Actor*) throw();
+class BGSProjectile {
+public:
+    char pad[0xcc];
+    float range;
+};
+class ViewCasterBase {
+public:
+    BSPointerHandle<TESObjectREFR> QActivatePickRef() const throw();
+};
+extern ViewCasterBase* BSTSingletonSDMBase_pinstanceS_58;
+
+class CombatManager;
+extern CombatManager* BSTSingletonSDMBase_pinstanceS_75;
+extern unsigned CombatManager_CountCombatants(const CombatManager*, Actor*) throw();
+class VATSCommand;
+extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand*) throw();
+
+class VATSCommand {
+public:
+    volatile long refCount;
+    int eAction;
+    BSPointerHandle<TESObjectREFR> hTarget;
+    char actionData[0x114];
+    bool bPlayback;
+    unsigned char flags;
+    char pad[0xe];
+    VATSCommand() throw();
+    static __forceinline void* operator new(size_t size) throw() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+    }
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+    T* ptr;
+    BSTSmartPointer(T* p) throw() : ptr(p) {
+        if (ptr)
+            _InterlockedIncrement(&ptr->refCount);
+    }
+    ~BSTSmartPointer() throw() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptr); }
+    T* operator->() const throw() { return ptr; }
+    T& operator*() const throw() { return *ptr; }
+};
+
+extern Setting bVATSDisable_2;
+extern Setting bVATSAllowNoKill_2;
+extern Setting bVATSMultipleCombatants_2;
+extern Setting bVATSRangedSelective_2;
+extern Setting bVATSIgnoreProjectileTest_2;
+
+template <class T>
+inline T Clamp(T value, T low, T high) throw()
+{
+    return value > high ? high : (value >= low ? value : low);
+}
+
+class Projectile;
+class VATS {
+public:
+    void ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget);
+    bool CalculateProbableKillShot(Actor*) throw();
+    void DoVATSPlayback(VATSCommand& arCommand, bool abForce) throw();
+    bool DoVATSRangedKillCamera(Actor* apAttacker, Actor* apTarget, TESObjectWEAP* apWeapon) throw();
+    TESObjectREFR* PredictRangedAttackCollision(TESObjectREFR& arTarget, MagicItem* apSpell, int aeSource) throw();
+
+    bool PredictHit(TESObjectREFR* target) throw() { return target == PredictRangedAttackCollision(*target, 0, 1); }
+    char sinks[0x40];
+    int eMode;
+    char pad0[0x64];
+    Projectile* spPredictionProjectile;
+};
+
+
+class TESObjectWEAP {
+public:
+    char weaponData[0x2cf];
+    signed char type;
+};
+class TESAmmo;
+class PlayerControls;
+extern PlayerControls* BSTSingletonSDMBase_pinstanceS_85;
+extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;
+extern TESAmmo* Actor_GetCurrentAmmo(const Actor*, BGSEquipIndex) throw();
+extern BGSProjectile* TESObjectWEAP_GetProjectile(const TESObjectWEAP*, const TESAmmo*, TBO_InstanceData*) throw();
+extern bool TESObjectWEAP_IsVariablePowerWeapon(const TESObjectWEAP*, TBO_InstanceData*) throw();
+extern float CombatFormulas_CalcWeaponAnimationSpeed(const Actor*, const BGSObjectInstanceT<TESObjectWEAP>&, BGSEquipIndex) throw();
+extern float PlayerControls_GetRightAttackHeldSeconds(PlayerControls*) throw();
+extern float CombatFormulas_CalcArrowPower(float, float) throw();
+inline float GetAttackPower(const BGSObjectInstanceT<TESObjectWEAP>& weapon) throw() {
+    PlayerControls* controls = BSTSingletonSDMBase_pinstanceS_85;
+    float speed = CombatFormulas_CalcWeaponAnimationSpeed(pPlayer_2, weapon, BGSEquipIndex_DEFAULT);
+    return CombatFormulas_CalcArrowPower(PlayerControls_GetRightAttackHeldSeconds(controls), speed);
+}
+extern Actor* Actor_FindMeleeTarget(Actor*, const BGSObjectInstanceT<TESObjectWEAP>&) throw();
+extern void VATS_InitializeCommand(VATSCommand&, BSPointerHandle<TESObjectREFR>, int) throw();
+
+// src: PC_PDB_2019 0x140fe10d0
+void VATS::ProcessAttack(bool abForceVATS, TESObjectREFR* apTarget)
+{
+    if (eMode || bVATSDisable_2.uValue.b || Actor_IsOnMount(pPlayer_2))
+        return;
+    bhkCharacterController* controller = Actor_GetCharController(pPlayer_2);
+    if (!controller || !controller->HasFlag(8) || spPredictionProjectile)
+        return;
+    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    if ((!weapon.object || static_cast<unsigned int>(weapon.object->type + 1) <= 7) && !abForceVATS)
+        return;
+
+    Actor* target = 0;
+    if (!abForceVATS) {
+        NiPointer<Actor> sppickRef;
+        if (CombatManager_CountCombatants(BSTSingletonSDMBase_pinstanceS_75, pPlayer_2) <= 1 || bVATSMultipleCombatants_2.uValue.b) {
+            if (weapon.object && weapon.object->type >= 7 && weapon.object->type <= 9) {
+                bool viewPick = false;
+                PlayerCharacter_GetAutoAimActor(pPlayer_2, sppickRef);
+                if (!sppickRef) {
+                    BSPointerHandle<TESObjectREFR> hviewPickRef = BSTSingletonSDMBase_pinstanceS_58->QActivatePickRef();
+                    if (hviewPickRef) {
+                        TESObjectREFR* spviewPickRef = 0;
+                        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(hviewPickRef, spviewPickRef);
+                        sppickRef = spviewPickRef->AsActor();
+                        viewPick = sppickRef != 0;
+                        // The successful lookup owns a reference until the picked actor is retained.
+                        spviewPickRef->DecRef();
+                    }
+                    if (!sppickRef) {
+                        TESAmmo* ammo = Actor_GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+                        BGSProjectile* projectile = TESObjectWEAP_GetProjectile(weapon.object, ammo, weapon.instanceData);
+                        float distance = projectile ? Clamp(projectile->range, 0.0f, 10000.0f) : 0.0f;
+                        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, distance, true);
+                        PlayerCharacter_GetAutoAimActor(pPlayer_2, sppickRef);
+                        PlayerCharacter_UpdateAutoAimActor(pPlayer_2, 0.0f, false);
+                    }
+                }
+                if (sppickRef && !sppickRef->IsDead(false) &&
+                    (!TESObjectWEAP_IsVariablePowerWeapon(weapon.object, weapon.instanceData) ||
+                     GetAttackPower(weapon) >= 0.8f) &&
+                    ((!Actor_IsDeferredKill(sppickRef) && CalculateProbableKillShot(sppickRef->AsActor())) || bVATSAllowNoKill_2.uValue.b) &&
+                    (DoVATSRangedKillCamera(pPlayer_2, sppickRef, weapon.object) || !bVATSRangedSelective_2.uValue.b) &&
+                    (viewPick || PredictHit(sppickRef.ptr) || bVATSIgnoreProjectileTest_2.uValue.b))
+                    target = sppickRef->AsActor();
+            } else {
+                Actor* meleeTarget = Actor_FindMeleeTarget(pPlayer_2, weapon);
+                if (meleeTarget && CalculateProbableKillShot(meleeTarget))
+                    target = meleeTarget;
+            }
+        }
+    }
+
+    BSPointerHandle<TESObjectREFR> hTarget = target ? BSPointerHandle<TESObjectREFR>(target) :
+        (apTarget ? BSPointerHandle<TESObjectREFR>(apTarget) : BSUntypedPointerHandle_21_5_hNull);
+    if (hTarget) {
+        BSTSmartPointer<VATSCommand> command(new VATSCommand);
+        VATS_InitializeCommand(*command, hTarget, 12);
+        DoVATSPlayback(*command, false);
+    }
+}
+}   // namespace ns_VATS_ProcessAttack
+#pragma pop_macro("VPAD8")
+
+// @f4 0x140fe1d30
+namespace ns_VATS_DoVATSPlayback {
+class HandleManager;
+class BGSCameraPath;
+class WeaponFiredEvent;
+class ProjectileBeginUpdateEvent;
+class TESHitEvent;
+class TESDeathEvent;
+class BSTSingletonSDMOpStaticBuffer;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    T* m_pObject;
+};
+
+// src: reasoned name (owns the reference a handle lookup returned and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : spPointer(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (spPointer.m_pObject)
+            spPointer.m_pObject->DecRefCount();
+    }
+
+    operator T*() const { return spPointer.m_pObject; }
+
+    NiPointer<T> spPointer;
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x14000ab60
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
+};
+
+// src: reasoned name (looks a reference up by its handle)
+inline NiPointer<TESObjectREFR> LookupRefByHandle(BSPointerHandle<TESObjectREFR>& arHandle)
+{
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, spref);
+    return spref;
+}
+
+// src: PC_PDB_2019 (BSIntrusiveRefCounted: the count at 00)
+class BSIntrusiveRefCounted
+{
+public:
+    volatile long uiRefCount;   // 00
+};
+
+// src: PC_PDB_2019 (VATSCommand: BSIntrusiveRefCounted at 00, the handle of the targeted reference at 08)
+class VATSCommand : public BSIntrusiveRefCounted
+{
+public:
+    uint32_t eAction;                         // 04
+    BSPointerHandle<TESObjectREFR> hTarget;   // 08
+};
+
+// src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
+struct BSTSmartPointerIntrusiveRefCount;
+
+// src: PC_PDB_2019 (BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>: the pointer at 00)
+template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer(T* apPtr) : pPtr(apPtr)
+    {
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
+    }
+
+    T* pPtr;   // 00
+};
+
+// src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the allocator at 00, the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    // Appends an element built from the argument at the end of the array.
+    template <class Arg>
+    void push_back(Arg aArg)
+    {
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        uint32_t uiIndex = AddUninitialized(functor, this->capacity, sizeof(T));
+        if (uiIndex != (uint32_t)-1) {
+            T* pItem = static_cast<T*>(this->data) + uiIndex;
+            new (pItem) T(aArg);
+        }
+    }
+};
+
+// src: PC_PDB_2019 (BGSCameraPathManager)
+class BGSCameraPathManager
+{
+public:
+    // src: PC_PDB_2019 0x1404a21f0
+    BGSCameraPath* GetCameraPathToPlay(TESObjectREFR* apSource, TESObjectREFR* apTarget, float& arfMaxTime);
+};
+
+// src: reasoned name (the camera path manager)
+extern BGSCameraPathManager* pCameraPathManager;
+// src: reasoned name (the player's reference, the source of the camera path)
+extern TESObjectREFR* pPlayer_2;
+
+// src: PC_PDB_2019 (BSTEventSink<WeaponFiredEvent> and the other event sinks of VATS)
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+// src: PC_PDB_2019 (BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>, at 20)
+template <class T, class Buffer>
+class BSTSingletonSDM
+{
+public:
+    bool bInitialized;   // 00  src: reasoned name (the one byte of the singleton base)
+};
+
+// src: PC_PDB_2019 (VATS: four event sinks at 00 to 18, the singleton base at 20, CommandsA at 28)
+class VATS : public BSTEventSink<WeaponFiredEvent>, public BSTEventSink<ProjectileBeginUpdateEvent>,
+    public BSTEventSink<TESHitEvent>, public BSTEventSink<TESDeathEvent>,
+    public BSTSingletonSDM<VATS, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    // src: PC_PDB_2019 (VATS::VATS_MODE_ENUM)
+    // src: reasoned name (mode 1 plays the queued commands back)
+    enum VATS_MODE_ENUM
+    {
+        VATS_MODE_PLAYBACK = 1
+    };
+
+    // src: PC_PDB_2019 0x140fe0780
+    void SetMode(VATS_MODE_ENUM aeMode);
+    void DoVATSPlayback(VATSCommand& arCommand, bool abForce);
+
+protected:
+    // src: PC_PDB_2019 0x140fe6690
+    void KillPredictionProjectile();
+
+public:
+    BSTArray<BSTSmartPointer<VATSCommand> > CommandsA;     // 28
+};
+
+// src: PC_PDB_2019 0x140fe1d30
+void VATS::DoVATSPlayback(VATSCommand& arCommand, bool abForce)
+{
+    KillPredictionProjectile();
+
+    // Find the reference the command targets and ask for a camera path that shows the shot.
+    float fmaxtime = 0.0f;
+    // Q14: the looked-up pointer is copied into a holder that keeps it as a member and owns the release; a holder
+    // derived from the pointer, or one owning pointer handed straight to the lookup, compiles to different code.
+    BSScopedHandleRef<TESObjectREFR> sptarget(LookupRefByHandle(arCommand.hTarget));
+    if (abForce || pCameraPathManager->GetCameraPathToPlay(pPlayer_2, sptarget, fmaxtime)) {
+        // Queue the command and start playback.
+        CommandsA.push_back(&arCommand);
+        SetMode(VATS_MODE_PLAYBACK);
+    }
+}
+}   // namespace ns_VATS_DoVATSPlayback
+
+// @f4 0x140fe1e30
+namespace ns_VATS_InitPlayerDeath {
+class VATS;
+class BGSCameraShot;
+class VATSCommand;
+extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(class VATSCommand *apPtr);
+
+class VATSCommand {
+public:
+  long refCount;
+  int eAction;
+  unsigned hTarget;
+  char actionData[0x108];
+  float fFakeShotFrequency;
+  char playbackData[8];
+  unsigned char ucFireShots;
+  unsigned char bStranger : 1;
+  char shotState[14];
+  VATSCommand();
+  static void *operator new(size_t size) throw() {
+    return MemoryManager::Instance().Allocate(size, 0, false);
+  }
+};
+struct BSTSmartPointerIntrusiveRefCount {};
+template <class T, class Policy> class BSTSmartPointer {
+public:
+  T *ptr;
+  BSTSmartPointer() : ptr(0) {}
+  BSTSmartPointer(T *value) : ptr(value) { if (ptr) _InterlockedIncrement(&ptr->refCount); }
+  BSTSmartPointer(const BSTSmartPointer &rhs) : ptr(rhs.ptr) { if (ptr) _InterlockedIncrement(&ptr->refCount); }
+  ~BSTSmartPointer() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptr); }
+};
+typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>
+    CommandPtr;
+struct VATSCameraContext {
+  void *pForceCameraPath, *pCameraPath, *pCameraList;
+  BGSCameraShot *pCamera;
+};
+class VATS {
+public:
+  char eventSinks[0x28];
+  struct CommandArray : BSTArrayHeapAllocator, BSTArrayBase {
+    CommandPtr &operator[](unsigned index) const { return static_cast<CommandPtr *>(data)[index]; }
+    void Append(const CommandPtr &command) {
+      BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+      unsigned index = AddUninitialized(functor, capacity, sizeof(CommandPtr));
+      if (index != UINT32_MAX) new (&(*this)[index]) CommandPtr(command);
+    }
+  } CommandsA;
+  int eMode;
+  VATSCameraContext &rCameraContext;
+  char playbackState[0x80];
+  mutable BSSpinLock kSpinLock;
+  void InitPlayerDeath();
+};
+class PlayerCharacter {
+public:
+  char actorData[0x134];
+  unsigned actorState;
+  bool HasState(unsigned bit) const { return ((actorState >> bit) & 1) != 0; }
+};
+extern PlayerCharacter *pPlayer_2;
+class BSTimer;
+extern BSTimer appTimer_2;
+extern bool VATS_GetCurrentAction(const VATS *, void *);
+extern void VATS_ClearCommandList(VATS *);
+extern void BSTimer_SetGlobalTimeMultiplier(BSTimer *, float, bool);
+extern void BSTArray_Remove_VATS(void *, unsigned, unsigned);
+
+extern unsigned hPlayer_2;
+class PlayerCamera { public: void StartPlayerDeathCamera(); };
+extern PlayerCamera *BSTSingletonSDMBase_pinstanceS_6;
+extern void VATS_SetMode(VATS *, int);
+
+// src: PC_PDB_2019 0x140fe1e30
+void VATS::InitPlayerDeath() {
+  {
+    bool canQuit = true;
+    BSAutoLock<BSSpinLock> guard(kSpinLock);
+    if (!eMode) canQuit = false;
+    if (CommandsA.size && CommandsA[0].ptr->eAction == 9) canQuit = false;
+    if (canQuit) {
+      CommandPtr spcurrCommand;
+      if (pPlayer_2->HasState(21) ||
+          (VATS_GetCurrentAction(this, &spcurrCommand) && spcurrCommand.ptr->bStranger)) {
+        CommandPtr command;
+        bool haveAction;
+        {
+          BSAutoLock<BSSpinLock> innerLock(kSpinLock);
+          if (CommandsA.size) {
+            VATSCommand *current = CommandsA[0].ptr;
+            if (current != command.ptr) {
+              VATSCommand *old = command.ptr;
+              command.ptr = current;
+              if (current) _InterlockedIncrement(&current->refCount);
+              BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
+            }
+          }
+          haveAction = command.ptr != 0;
+        }
+        if (haveAction && command.ptr->ucFireShots > 1)
+          command.ptr->fFakeShotFrequency = 0.0f;
+        if (CommandsA.size > 1)
+          BSTArray_Remove_VATS(&CommandsA, 1, CommandsA.size - 1);
+      } else {
+        VATS_ClearCommandList(this);
+        BSTimer_SetGlobalTimeMultiplier(&appTimer_2, 1.0f, false);
+      }
+    }
+  }
+  CommandPtr deathCommand(new VATSCommand);
+  deathCommand.ptr->eAction = 9;
+  deathCommand.ptr->hTarget = hPlayer_2;
+  CommandsA.Append(deathCommand);
+  VATS_SetMode(this, 1);
+  BSTSingletonSDMBase_pinstanceS_6->StartPlayerDeathCamera();
+}
+}   // namespace ns_VATS_InitPlayerDeath
+
+// @f4 0x140fe20e0
+namespace ns_VATS_QuitVATSPlayback {
+class VATS;
+class BGSCameraShot;
+class VATSCommand;
+extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(class VATSCommand *apPtr);
+
+class VATSCommand {
+public:
+  long refCount;
+  int eAction;
+  char actionData[0x10c];
+  unsigned playbackState;
+  char playbackData[8];
+  unsigned char remainingActions, playbackFlags;
+};
+struct BSTSmartPointerIntrusiveRefCount {};
+template <class T, class Policy> class BSTSmartPointer {
+public:
+  T *ptr;
+  BSTSmartPointer() : ptr(0) {}
+  ~BSTSmartPointer() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptr); }
+};
+typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>
+    CommandPtr;
+struct VATSCameraContext {
+  void *pForceCameraPath, *pCameraPath, *pCameraList;
+  BGSCameraShot *pCamera;
+};
+class VATS {
+public:
+  char eventSinks[0x28];
+  struct {
+    CommandPtr *data;
+    unsigned __int64 capacity;
+    unsigned size;
+  } CommandsA;
+  int eMode;
+  VATSCameraContext &rCameraContext;
+  char playbackState[0x80];
+  mutable BSSpinLock kSpinLock;
+  bool GetCurrentAction(CommandPtr &aspCommand) const {
+    BSAutoLock<BSSpinLock> guard(kSpinLock);
+    if (aspCommand.ptr) {
+      VATSCommand *old = aspCommand.ptr;
+      aspCommand.ptr = 0;
+      BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
+    }
+    if (CommandsA.size) {
+      VATSCommand *command = CommandsA.data[0].ptr;
+      VATSCommand *old = aspCommand.ptr;
+      if (command != old) {
+        aspCommand.ptr = command;
+        if (command)
+          _InterlockedIncrement(&command->refCount);
+        BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
+      }
+    }
+    return aspCommand.ptr != 0;
+  }
+  void QuitVATSPlayback(bool, bool, bool);
+};
+class PlayerCharacter {
+public:
+  char actorData[0x134];
+  unsigned actorState;
+  bool HasState(unsigned bit) const { return ((actorState >> bit) & 1) != 0; }
+};
+extern PlayerCharacter *pPlayer_2;
+class BSTimer;
+extern BSTimer appTimer_2;
+extern bool VATS_GetCurrentAction(const VATS *, void *);
+extern void VATS_ClearCommandList(VATS *);
+extern void BSTimer_SetGlobalTimeMultiplier(BSTimer *, float, bool);
+extern void BSTArray_Remove_VATS(void *, unsigned, unsigned);
+
+// src: PC_PDB_2019 0x140fe20e0
+void VATS::QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback,
+                            bool abForceQuitNow) {
+  bool canQuit = true;
+  BSAutoLock<BSSpinLock> guard(kSpinLock);
+  if (!eMode)
+    canQuit = false;
+  if (!abForceQuit && CommandsA.size && CommandsA.data[0].ptr->eAction == 9)
+    canQuit = false;
+  if (canQuit) {
+    CommandPtr spcurrCommand;
+    if (abFinishCommandPlayback || pPlayer_2->HasState(21) ||
+        (VATS_GetCurrentAction(this, &spcurrCommand) &&
+         (spcurrCommand.ptr->playbackFlags & 1))) {
+      CommandPtr command;
+      if (GetCurrentAction(command) && command.ptr->remainingActions > 1) {
+        if (abForceQuitNow)
+          command.ptr->remainingActions = 0;
+        command.ptr->playbackState = 0;
+      }
+      if (CommandsA.size > 1)
+        BSTArray_Remove_VATS(&CommandsA, 1, CommandsA.size - 1);
+    } else {
+      VATS_ClearCommandList(this);
+      BSTimer_SetGlobalTimeMultiplier(&appTimer_2, 1.0f, false);
+    }
+  }
+}
+}   // namespace ns_VATS_QuitVATSPlayback
+
+// @f4 0x140fe2340
+namespace ns_VATS_GetConditionFunctionAction {
+void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
+void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* object) throw();                            // releases a reference
+
+// Holds the spin lock for its scope.
+struct BSAutoLock
+{
+    explicit BSAutoLock(BSSpinLock* lock) throw() : lock(lock) { BSSpinLock_Lock(lock, 0); }
+    ~BSAutoLock() throw()
+    {
+        if (lock)
+        {
+            uint32_t expected = lock->lockCount;
+            uint32_t count = expected - 1;
+            if (count == 0)
+            {
+                lock->owningThread = 0;
+                _mm_mfence();
+                _InterlockedCompareExchange((long*)&lock->lockCount, count, expected);
+            }
+            else
+            {
+                _InterlockedDecrement((long*)&lock->lockCount);
+            }
+        }
+    }
+
+    BSSpinLock* lock;
+};
+
+struct Object;
+
+void BSTArray_ForEach_lambda_bbf9dfaf(void* table, Object*** out);
+
+struct Owner
+{
+    bool VATS_GetConditionFunctionAction(Object** out);
+
+    char pad00[0x28];
+    char table[0xd0 - 0x28];        // 0x28
+    BSSpinLock lock;                // 0xd0
+};
+
+bool Owner::VATS_GetConditionFunctionAction(Object** out)
+{
+    bool found;
+    {
+        BSAutoLock guard(&lock);
+        Object* old = *out;
+        if (old)
+        {
+            *out = 0;
+            BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
+        }
+        Object** copy = out;
+        BSTArray_ForEach_lambda_bbf9dfaf(table, &copy);
+        found = *out != 0;
+    }
+    return found;
+}
+}   // namespace ns_VATS_GetConditionFunctionAction
+
+// @f4 0x140fe3ab0
+namespace ns_VATS_GetPlayerUpdateMult {
+extern float real_3f800000;
+extern float BSTimer_fGlobalTimeMultiplier;
+extern float BSTimer_fGlobalTimeMultiplierTarget;
+extern float fVATSReloadMinTimeMult_uValue_str;
+
+struct BGSCameraShot {
+    unsigned char unk0[0x70];
+    float unk70;
+    bool IsInitialized() const;
+};
+
+struct Unk48 {
+    unsigned char unk0[0x18];
+    BGSCameraShot* shot;
+};
+
+struct Counted {
+    unsigned int unk0;
+    int type;
+};
+
+extern void Release(Counted* p);
+
+class VATSCommand;
+template <typename T>
+struct SmartCmd {
+    Counted* ptr;
+    SmartCmd() : ptr(0) {}
+    ~SmartCmd() { Release(ptr); }
+};
+
+struct VATS;
+extern bool VATS_GetCurrentAction(const VATS* self, SmartCmd<VATSCommand>& out);
+
+struct VATS {
+    unsigned char unk0[0x40];
+    int mode40;
+    unsigned int unk44;
+    Unk48* unk48;
+    unsigned char unk50[0x34];
+    float unk84;
+    float unk88;
+    unsigned char unk8C[0x44];
+    BSSpinLock lock;
+
+    float GetPlayerUpdateMult();
+};
+
+// src: PC_PDB_2019 0x140fe3ab0
+float VATS::GetPlayerUpdateMult() {
+    float mult = real_3f800000;
+    if (mode40 == 1) {
+        BSAutoLock<BSSpinLock> guard(lock);
+        if (unk48->shot && unk48->shot->IsInitialized()) {
+            float v = unk48->shot->unk70;
+            if (v > 0.0f) {
+                mult = v;
+            }
+        }
+    }
+    if (unk84 > 0.0f) {
+        mult *= unk88 / unk84;
+    }
+    if (BSTimer_fGlobalTimeMultiplier > 0.0f) {
+        mult *= BSTimer_fGlobalTimeMultiplierTarget / BSTimer_fGlobalTimeMultiplier;
+    } else {
+        mult = 0.0f;
+    }
+    SmartCmd<VATSCommand> cmd;
+    if (mult > 0.0f && BSTimer_fGlobalTimeMultiplier > 0.0f && VATS_GetCurrentAction(this, cmd) && cmd.ptr->type == 5) {
+        float scaled = BSTimer_fGlobalTimeMultiplier * mult;
+        scaled = (scaled > fVATSReloadMinTimeMult_uValue_str) ? scaled : fVATSReloadMinTimeMult_uValue_str;
+        mult = scaled / BSTimer_fGlobalTimeMultiplier;
+    }
+    return mult;
+}
+}   // namespace ns_VATS_GetPlayerUpdateMult
+
+// @f4 0x140fe3c00
+namespace ns_VATS_GetTargetUpdateMult {
+class VATS;
+class BGSCameraShot;
+class VATSCommand;
+extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void * aHandle, void * spSmartPointerOut);
+extern float VATS_GetPlayerUpdateMult(VATS const *self);
+extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(class VATSCommand * apPtr);
+extern bool BGSCameraShot_IsInitialized(BGSCameraShot const *self);
+
+struct BSHandleRefObject {
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+    long refCount;
+    void DecRefCount() {
+        unsigned count = _InterlockedDecrement(&refCount);
+        if (!(count & 0x3ff))
+            DeleteThis();
+    }
+};
+struct TESObjectREFR {
+    char form[0x20];
+    BSHandleRefObject handleRef;
+};
+class VATSCommand {
+public:
+    long refCount;
+    int eAction;
+    unsigned hTarget;
+    char actionData[0x116];
+    unsigned char bShotFired : 1, bCriticalAttack : 1, bSyncedAnim : 1;
+};
+struct BSTSmartPointerIntrusiveRefCount {};
+template<class T, class Policy> class BSTSmartPointer {
+public:
+    T *ptr;
+    BSTSmartPointer() : ptr(0) {}
+    ~BSTSmartPointer() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptr); }
+};
+typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> CommandPtr;
+struct TargetPtr {
+    TESObjectREFR *ptr;
+    explicit TargetPtr(TESObjectREFR *p) : ptr(p) {}
+    ~TargetPtr() { if (ptr) ptr->handleRef.DecRefCount(); }
+};
+class BGSCameraShot {
+public:
+    char shotData[0x74];
+    float targetUpdateMult;
+};
+struct VATSCameraContext {
+    void *pForceCameraPath, *pCameraPath, *pCameraList;
+    BGSCameraShot *pCamera;
+};
+class VATS {
+public:
+    char eventSinks[0x28];
+    struct { CommandPtr *data; unsigned __int64 capacity; unsigned size; } CommandsA;
+    int eMode;
+    VATSCameraContext &rCameraContext;
+    char playbackState[0x80];
+    mutable BSSpinLock kSpinLock;
+    bool GetCurrentAction(CommandPtr &aspCommand) const {
+        BSAutoLock<BSSpinLock> guard(kSpinLock);
+        if (aspCommand.ptr) {
+            VATSCommand *old = aspCommand.ptr;
+            aspCommand.ptr = 0;
+            BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
+        }
+        if (CommandsA.size) {
+            VATSCommand *command = CommandsA.data[0].ptr;
+            VATSCommand *old = aspCommand.ptr;
+            if (command != old) {
+                if (command) _InterlockedIncrement(&command->refCount);
+                aspCommand.ptr = command;
+                BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
+            }
+        }
+        return aspCommand.ptr != 0;
+    }
+    float GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const;
+};
+extern float BSTimer_fGlobalTimeMultiplier, BSTimer_fGlobalTimeMultiplierTarget;
+
+// src: PC_PDB_2019 0x140fe3c00
+float VATS::GetTargetUpdateMult(const TESObjectREFR *apUpdatingRef) const
+{
+    float updateMult = 1.0f;
+    bool synced = false;
+    if (eMode == 1) {
+        BSAutoLock<BSSpinLock> guard(kSpinLock);
+        if (apUpdatingRef) {
+            CommandPtr spcommand;
+            if (GetCurrentAction(spcommand) && spcommand.ptr->bSyncedAnim) {
+                TESObjectREFR *target = 0;
+                BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&spcommand.ptr->hTarget, &target);
+                TargetPtr sptarget(target);
+                synced = sptarget.ptr == apUpdatingRef;
+                if (synced)
+                    updateMult = VATS_GetPlayerUpdateMult(this);
+            }
+        }
+        if (!synced && rCameraContext.pCamera && BGSCameraShot_IsInitialized(rCameraContext.pCamera)) {
+            float multiplier = rCameraContext.pCamera->targetUpdateMult;
+            if (multiplier > 0.0f)
+                updateMult = multiplier;
+        }
+    }
+    if (!synced) {
+        if (BSTimer_fGlobalTimeMultiplier > 0.0f)
+            updateMult *= BSTimer_fGlobalTimeMultiplierTarget / BSTimer_fGlobalTimeMultiplier;
+        else
+            return 0.0f;
+    }
+    return updateMult;
+}
+}   // namespace ns_VATS_GetTargetUpdateMult
+
+// @f4 0x140fe3f00
+namespace ns_VATS_RemoveLastCommand {
+struct LockGuard {
+    BSSpinLock* target;
+    LockGuard(BSSpinLock* lock) : target(lock) {
+        target->Lock(nullptr);
+    }
+    ~LockGuard() {
+        if (target) {
+            target->Unlock();
+        }
+    }
+};
+
+struct S_140fe3f00 {
+    uint64_t m_o0;
+    uint64_t m_o8;
+    uint64_t m_o10;
+    uint64_t m_o18;
+    uint64_t m_o20;
+    uint64_t m_o28;
+    uint64_t m_o30;
+    uint32_t m_o38;
+    uint32_t m_o3c;
+    uint64_t m_o40;
+    uint64_t m_o48;
+    uint64_t m_o50;
+    uint64_t m_o58;
+    uint64_t m_o60;
+    uint64_t m_o68;
+    uint64_t m_o70;
+    uint64_t m_o78;
+    uint64_t m_o80;
+    uint64_t m_o88;
+    uint64_t m_o90;
+    uint64_t m_o98;
+    uint64_t m_oa0;
+    uint64_t m_oa8;
+    uint64_t m_ob0;
+    uint64_t m_ob8;
+    uint64_t m_oc0;
+    uint64_t m_oc8;
+    BSSpinLock m_od0;
+};
+
+void BSTArray_DestructItems_VATS_2(void*, uint32_t, uint32_t);
+
+void VATS_RemoveLastCommand(S_140fe3f00* a1) {
+    LockGuard guard(&a1->m_od0);
+    BSTArray_DestructItems_VATS_2(&a1->m_o28, a1->m_o38 - 1, 1);
+    --a1->m_o38;
+}
+}   // namespace ns_VATS_RemoveLastCommand
+
+// @f4 0x140fe3fb0
+namespace ns_VATS_CanActivateCriticals {
+class VATSCommand
+{
+public:
+    volatile long uiRefCount;  // +0x000
+    uint8_t unk004[0x121 - 0x4];
+    uint8_t ucFlags121;        // +0x121
+    uint8_t ucFlags122;        // +0x122
+};
+
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static void Acquire(T* object) { _InterlockedIncrement(&object->uiRefCount); }
+    static void Release(T* object);
+};
+
+template <class T, template <class> class RefManager>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pObject(0) {}
+    ~BSTSmartPointer() { RefManager<T>::Release(pObject); }
+
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        if (pObject != other.pObject)
+        {
+            T* old = pObject;
+            pObject = other.pObject;
+            if (pObject)
+                RefManager<T>::Acquire(pObject);
+            RefManager<T>::Release(old);
+        }
+        return *this;
+    }
+
+    T* operator->() const { return pObject; }
+    T* get() const { return pObject; }
+
+    T* pObject;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
+};
+
+class VATS
+{
+public:
+    enum VATS_MODE_ENUM
+    {
+        VATS_MODE_NONE
+    };
+
+    virtual ~VATS();
+
+    bool CanActivateCriticals() const;
+
+    uint8_t unk08[0x28 - 0x8];
+    BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> CommandsA;  // +0x28
+    VATS_MODE_ENUM eMode;  // +0x40
+    uint8_t unk44[0xd0 - 0x44];
+    mutable BSSpinLock kSpinLock;  // +0xd0
+};
+
+// src: PC_PDB_2019 0x140fe3fb0
+bool VATS::CanActivateCriticals() const
+{
+    bool result = true;
+    BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> command;
+    bool hasCommand;
+    {
+        BSAutoLock<BSSpinLock> lock(kSpinLock);
+        if (CommandsA.size != 0)
+            command = CommandsA[0];
+        hasCommand = command.get() != 0;
+    }
+    if (hasCommand)
+    {
+        if (!(command->ucFlags121 & 1) && (!(command->ucFlags122 & 1) || CommandsA.size > 1))
+            result = true;
+        else
+            result = false;
+    }
+    return result;
+}
+}   // namespace ns_VATS_CanActivateCriticals
+
+// @f4 0x140fe55d0
+namespace ns_VATS_ProcessEvent_TESHitEvent_BSTEventSource_TESHitEvent {
+class TESForm;
+class TESObjectWEAP;
+class TESAmmo;
+class SpellItem;
+class NiAVObject;
+class Projectile;
+class BSLight;
+class TESIdleForm;
+class VATSCameraContext;
+class VATSCommand;
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteSelf();   // name is a guess
+
+    long uiRefCount;   // +0x08
+};
+
+class BSHandleRefObject : public NiRefObject
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class BSIntrusiveRefCounted
+{
+public:
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }   // name is a guess
+    long DecRef() { return _InterlockedDecrement(&uiRefCount); }   // name is a guess
+
+    volatile long uiRefCount;   // +0x00, name is a guess
+};
+
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    static void Acquire(T* apPtr) { apPtr->IncRef(); }
+    static void Release(T* apPtr);
+};
+
+template <class T>
+void BSTSmartPointerIntrusiveRefCount<T>::Release(T* apPtr)
+{
+    if (apPtr && apPtr->DecRef() == 0)
+        delete apPtr;
+}
+
+template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer
+{
+public:
+    BSTSmartPointer() : pPtr(0) {}
+    BSTSmartPointer(T* apPtr) : pPtr(apPtr)
+    {
+        if (pPtr)
+            RefManager<T>::Acquire(pPtr);
+    }
+    ~BSTSmartPointer() { RefManager<T>::Release(pPtr); }
+
+    T* operator->() const { return pPtr; }
+    T& operator*() const { return *pPtr; }
+
+    T* pPtr;
+};
+
+// The command keeps its own hit data, so its release is written in the command's unit.
+template <>
+void BSTSmartPointerIntrusiveRefCount<VATSCommand>::Release(VATSCommand* apPtr);
+
+class TBO_InstanceData : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~TBO_InstanceData();
+};
+
+class BGSObjectInstance
+{
+public:
+    BGSObjectInstance& operator=(const BGSObjectInstance& aRhs);
+
+    TESForm* pObject;
+    BSTSmartPointer<TBO_InstanceData> spInstanceData;
+};
+
+template <class T>
+class BGSObjectInstanceT : public BGSObjectInstance
+{
+};
+
+class BGSEquipIndex
+{
+public:
+    uint32_t uiIndex;   // name is a guess
+};
+
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() : uiHandle(0) {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& aRhs) : uiHandle(aRhs.uiHandle) {}
+
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+
+class TESFile;
+struct TESFileContainer { TESFile** pFiles; };
+
+class TESForm
+{
+public:
+    // Placeholders for virtual slots this function does not use (keep the slot offsets).
+    virtual void Unused000(), Unused008(), Unused010(), Unused018(), Unused020(), Unused028();
+    virtual void Unused030(), Unused038(), Unused040(), Unused048(), Unused050(), Unused058();
+    virtual void Unused060(), Unused068(), Unused070(), Unused078(), Unused080(), Unused088();
+    virtual void Unused090(), Unused098(), Unused0A0(), Unused0A8(), Unused0B0(), Unused0B8();
+    virtual void Unused0C0(), Unused0C8(), Unused0D0(), Unused0D8(), Unused0E0(), Unused0E8();
+    virtual void Unused0F0(), Unused0F8(), Unused100(), Unused108(), Unused110(), Unused118();
+    virtual void Unused120(), Unused128(), Unused130(), Unused138(), Unused140(), Unused148();
+    virtual void Unused150(), Unused158(), Unused160(), Unused168(), Unused170(), Unused178();
+    virtual void Unused180(), Unused188(), Unused190(), Unused198(), Unused1A0(), Unused1A8();
+    virtual void Unused1B0(), Unused1B8(), Unused1C0(), Unused1C8(), Unused1D0(), Unused1D8();
+    virtual void Unused1E0(), Unused1E8(), Unused1F0(), Unused1F8(), Unused200(), Unused208();
+    virtual void Unused210(), Unused218(), Unused220(), Unused228(), Unused230(), Unused238();
+    virtual void Unused240(), Unused248();
+
+    TESFileContainer SourceFiles;        // +0x08
+    unsigned int iFormFlags;             // +0x10
+    unsigned int iFormID;                // +0x14
+    unsigned short sInGameFormFlags;     // +0x18
+    unsigned char cFormType;             // +0x1A
+};
+
+class TESBoundObject : public TESForm
+{
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    // Placeholders for the TESObjectREFR virtual slots before IsDead (keep the slot offsets).
+    virtual void Unused250(), Unused258(), Unused260(), Unused268(), Unused270(), Unused278();
+    virtual void Unused280(), Unused288(), Unused290(), Unused298(), Unused2A0(), Unused2A8();
+    virtual void Unused2B0(), Unused2B8(), Unused2C0(), Unused2C8(), Unused2D0(), Unused2D8();
+    virtual void Unused2E0(), Unused2E8(), Unused2F0(), Unused2F8(), Unused300(), Unused308();
+    virtual void Unused310(), Unused318(), Unused320(), Unused328(), Unused330(), Unused338();
+    virtual void Unused340(), Unused348(), Unused350(), Unused358(), Unused360(), Unused368();
+    virtual void Unused370(), Unused378(), Unused380(), Unused388(), Unused390(), Unused398();
+    virtual void Unused3A0(), Unused3A8(), Unused3B0(), Unused3B8(), Unused3C0(), Unused3C8();
+    virtual void Unused3D0(), Unused3D8(), Unused3E0(), Unused3E8(), Unused3F0(), Unused3F8();
+    virtual void Unused400(), Unused408(), Unused410(), Unused418(), Unused420(), Unused428();
+    virtual void Unused430(), Unused438(), Unused440(), Unused448(), Unused450(), Unused458();
+    virtual void Unused460(), Unused468(), Unused470(), Unused478(), Unused480(), Unused488();
+    virtual void Unused490(), Unused498(), Unused4A0(), Unused4A8(), Unused4B0(), Unused4B8();
+    virtual void Unused4C0(), Unused4C8(), Unused4D0(), Unused4D8(), Unused4E0(), Unused4E8();
+    virtual void Unused4F0(), Unused4F8(), Unused500(), Unused508(), Unused510(), Unused518();
+    virtual void Unused520(), Unused528(), Unused530(), Unused538(), Unused540(), Unused548();
+    virtual void Unused550(), Unused558(), Unused560(), Unused568(), Unused570(), Unused578();
+    virtual void Unused580(), Unused588(), Unused590(), Unused598(), Unused5A0(), Unused5A8();
+    virtual void Unused5B0(), Unused5B8(), Unused5C0(), Unused5C8(), Unused5D0(), Unused5D8();
+    virtual void Unused5E0(), Unused5E8(), Unused5F0(), Unused5F8();
+    virtual bool IsDead(bool abNotEssential) const;   // +0x600
+
+    BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
+    BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const;
+    void ApplySpell(SpellItem* apSpell, Actor* apCaster, TESBoundObject* apSource);
+};
+
+class PlayerCharacter;
+extern PlayerCharacter* pPlayer_2;
+class PlayerCharacter : public Actor
+{
+public:
+    static PlayerCharacter* GetSingleton() { return pPlayer_2; }
+};
+
+class UI;
+extern UI* BSTSingletonSDMBase_pinstanceS_26;
+class UI
+{
+public:
+    static UI* GetSingleton() { return BSTSingletonSDMBase_pinstanceS_26; }
+    bool GetMenuOpen(const BSFixedString& arMenuName);
+};
+
+namespace InterfaceStrings
+{
+    const BSFixedString& QVATSMenu();
+}
+
+namespace ActionPoints
+{
+    enum Action
+    {
+        kActionUnknown12 = 12   // name unknown
+    };
+}
+
+// Called by its address: ActionPoints::IsMeleeAttackAction.
+bool ActionPoints_IsMeleeAttackAction(ActionPoints::Action aeAction);
+// Called by their addresses: `anonymous namespace'::IncreaseCriticalCharge and SpendCriticalCharge.
+void IncreaseCriticalCharge_void();
+void SpendCriticalCharge_void();
+
+// Three 16-byte vectors; only the layout matters here.
+struct __declspec(align(16)) ImpactVector   // name is a guess
+{
+    float x;
+    float y;
+    float z;
+    float w;
+};
+
+class bhkNPCollisionObject;
+class BGSAttackData;
+
+struct DamageImpactData
+{
+    ImpactVector unknown00;   // meaning unknown
+    ImpactVector unknown10;   // meaning unknown
+    ImpactVector unknown20;   // meaning unknown
+    NiPointer<bhkNPCollisionObject> spCollisionObject;   // +0x30, name is a guess
+};
+
+typedef int STAGGER_MAGNITUDE;
+
+namespace BGSBodyPartDefs
+{
+    typedef int LIMB_ENUM;
+}
+
+class HitData
+{
+public:
+    DamageImpactData ImpactData;                       // +0x00
+    BSPointerHandle<Actor> hAggressor;                 // +0x40
+    BSPointerHandle<Actor> hTarget;                    // +0x44
+    BSPointerHandle<TESObjectREFR> hSourceRef;         // +0x48
+    NiPointer<BGSAttackData> spAttackData;             // +0x50
+    BGSObjectInstanceT<TESObjectWEAP> Weapon;          // +0x58
+    SpellItem* pCriticalEffect;                        // +0x68
+    SpellItem* pHitEffect;                             // +0x70
+    BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spVATSCommand;   // +0x78
+    const TESAmmo* pAmmo;                              // +0x80
+    void* pDamageTypesA;                               // +0x88, BSTArray of damage types (not used here)
+    float fHealthDamage;                               // +0x90
+    float fTotalDamage;                                // +0x94
+    float fPhysicalDamage;                             // +0x98
+    float fTargetedLimbDamage;                         // +0x9C
+    float fPercentBlocked;                             // +0xA0
+    float fResistedPhysicalDamage;                     // +0xA4
+    float fResistedTypedDamage;                        // +0xA8
+    STAGGER_MAGNITUDE eStagger;                        // +0xAC
+    float fSneakAttackBonus;                           // +0xB0
+    float fBonusHealthDamageMult;                      // +0xB4
+    float fPushBack;                                   // +0xB8
+    float fReflectedDamage;                            // +0xBC
+    float fCriticalDamageMult;                         // +0xC0
+    uint32_t uiFlags;                                  // +0xC4
+    bool IsCritical() const { return (uiFlags >> 5) & 1; }
+    BGSEquipIndex EquipIndex;                          // +0xC8
+    uint32_t uiMaterial;                               // +0xCC
+    BGSBodyPartDefs::LIMB_ENUM eDamageLimb;            // +0xD0
+};
+
+class VATSCommand : public BSIntrusiveRefCounted
+{
+public:
+    VATSCommand();
+
+    ActionPoints::Action eAction;                    // +0x004
+    BSPointerHandle<TESObjectREFR> hTarget;          // +0x008
+    BGSBodyPartDefs::LIMB_ENUM eLimb;                // +0x00C
+    NiPointer<NiAVObject> spAimAtObj;                // +0x010
+    HitData hitData;                                 // +0x020
+    SpellItem* pMeleeImpactEffect;                   // +0x100
+    float fActionPointCost;                          // +0x108
+    float fMinActionTime;                            // +0x10C
+    float fActionExecuteDelay;                       // +0x110
+    float fFakeShotFrequency;                        // +0x114
+    float fDamageMult;                               // +0x118
+    unsigned int uiLoadedAmmoCount;                  // +0x11C
+    unsigned char ucFireShots;                       // +0x120
+    bool bStranger : 1;                              // +0x121
+    bool bParalyzingPalm : 1;
+    bool bLeftHandCast : 1;
+    bool bExecuteAction : 1;
+    bool bActionExecuteSuccess : 1;
+    bool bNextShotCausesCritical : 1;
+    bool bSpendCriticalCharge : 1;
+    bool bAttackChanceHit : 1;
+    bool bShotFired : 1;                             // +0x122
+    bool bCriticalAttack : 1;
+    bool bSyncedAnim : 1;
+    bool bAttemptChain : 1;
+    bool bAllowWarp : 1;
+    bool bMeleeSneakAttack : 1;
+};
+
+namespace VATSUtils
+{
+    void StopCommandAction(const VATSCommand& arCommand, Actor& arActor);
+}
+
+class TESHitEvent
+{
+public:
+    TESObjectREFR* GetTarget() const;
+    TESObjectREFR* GetCause() const;
+
+    HitData HitData;                       // +0x00
+    NiPointer<TESObjectREFR> spTarget;     // +0xE0
+    NiPointer<TESObjectREFR> spCause;      // +0xE8
+    BSFixedString Material;                // +0xF0
+    unsigned int uiSourceFormID;           // +0xF8
+    unsigned int uiProjectileFormID;       // +0xFC
+    bool bUsesHitData;                     // +0x100
+};
+
+enum BSEventNotifyControl
+{
+    BSEventNotifyControl_Continue = 0,   // names are guesses
+    BSEventNotifyControl_Stop = 1
+};
+
+template <class Event> class BSTEventSource;
+
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+    virtual BSEventNotifyControl ProcessEvent(const Event& arEvent, BSTEventSource<Event>* apSource);
+};
+
+template <class T> struct BSTSingletonSDMOpStaticBuffer {};
+template <class T, class Storage> struct BSTSDMTraits { typedef Storage Allocator; };
+template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
+template <class T, template <class> class Storage>
+struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T, Storage<T> > > {};
+
+class WeaponFiredEvent;
+class ProjectileBeginUpdateEvent;
+class TESDeathEvent;
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+extern SettingT<INISettingCollection> bVATSCriticalDeathPlayback;
+extern UI* BSTSingletonSDMBase_pinstanceS_26;                  // UI::pinstanceS (unbound in the map)
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;        // the default equip index
+extern Actor* TESObjectREFR_pPlayerRefr;               // guess: the player actor
+extern PlayerCharacter* pPlayer_2;     // the player character singleton
+
+class VATS : public BSTSingletonSDM<VATS, BSTSingletonSDMOpStaticBuffer>,
+             public BSTEventSink<WeaponFiredEvent>,
+             public BSTEventSink<ProjectileBeginUpdateEvent>,
+             public BSTEventSink<TESHitEvent>,
+             public BSTEventSink<TESDeathEvent>
+{
+public:
+    enum VATS_MODE_ENUM
+    {
+        kModeUnknown0 = 0   // values unknown
+    };
+
+    virtual BSEventNotifyControl ProcessEvent(const TESHitEvent& arEvent, BSTEventSource<TESHitEvent>*);
+
+    __declspec(noalias) bool GetCurrentAction(BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>& arspCommand) const;
+    void DoVATSPlayback(VATSCommand& arCommand, bool abStranger);
+    static void InitializeCommand(VATSCommand& arCommand, BSPointerHandle<TESObjectREFR> ahTarget, ActionPoints::Action aeAction);
+
+    BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> CommandsA;   // +0x28
+    VATS_MODE_ENUM eMode;                            // +0x40
+    VATSCameraContext* pCameraContext;               // +0x48 (a reference in the source)
+    float fCastingAfterKillDelay;                    // +0x50
+    NiPointer<Projectile> spFirstProjectile;         // +0x58
+    NiPointer<Projectile> spLastProjectile;          // +0x60
+    float fFakeShotCounter;                          // +0x68
+    TESIdleForm* pMeleeAttack;                       // +0x70
+    NiPointer<BSLight> spVATSLight;                  // +0x78
+    int iKillCount;                                  // +0x80
+    float fMagicTimeSlowdown;                        // +0x84
+    float fPlayerMagicTimeSlowdown;                  // +0x88
+    NiPointer<TESObjectREFR> spVATSTarget;           // +0x90
+    NiPointer<Actor> spVATSAttacker;                 // +0x98
+    NiPointer<Actor> spStranger;                     // +0xA0
+    NiPointer<Projectile> spPredictionProjectile;    // +0xA8
+    BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spReloadCommand;    // +0xB0
+    BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spSightedCommand;   // +0xB8
+    float fVATSPlaybackTimer;                        // +0xC0
+    float fVATSCommandTimer;                         // +0xC4
+    bool bProjectileNearTarget;                      // +0xC8
+    bool bApplyCritical;                             // +0xC9
+    bool bFirstAttackExecuted;                       // +0xCA
+    bool bFirstAttackFired;                          // +0xCB
+    bool bReadyForShutdown;                          // +0xCC
+    bool bWantsStranger;                             // +0xCD
+};
+
+// src: PC_PDB_2019 0x140fe55d0
+BSEventNotifyControl VATS::ProcessEvent(const TESHitEvent& arEvent, BSTEventSource<TESHitEvent>*)
+{
+    if (spVATSAttacker) {
+        TESObjectREFR* pCause = arEvent.GetCause();
+        if (pCause && pCause == spVATSAttacker) {
+            BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spcommand;
+            if (GetCurrentAction(spcommand) && arEvent.HitData.spVATSCommand.pPtr == spcommand.pPtr
+                && ActionPoints_IsMeleeAttackAction(spcommand->eAction)) {
+                TESObjectREFR* pTarget = arEvent.GetTarget();
+                if (pTarget && pTarget == spVATSTarget) {
+                    // A melee hit applies the command's impact spell once.
+                    if (spcommand->pMeleeImpactEffect && !spcommand->bSyncedAnim) {
+                        Actor* pTargetActor = pTarget->cFormType == 0x41 ? static_cast<Actor*>(pTarget) : 0;
+                        if (pTargetActor) {
+                            {
+                                Actor* pAttacker = spVATSAttacker;
+                                BGSObjectInstanceT<TESObjectWEAP> weapon = pAttacker->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+                                if (!weapon.pObject)
+                                    weapon = pAttacker->GetUnarmedWeapon();
+                                pTargetActor->ApplySpell(spcommand->pMeleeImpactEffect, spVATSAttacker,
+                                                         static_cast<TESBoundObject*>(weapon.pObject));
+                            }
+                            spcommand->pMeleeImpactEffect = 0;
+                        }
+                    }
+
+                    if (spVATSAttacker == TESObjectREFR_pPlayerRefr && !spcommand->bShotFired) {
+                        if (spcommand->bCriticalAttack && spcommand->bSpendCriticalCharge)
+                            SpendCriticalCharge_void();
+                        else if (!spcommand->bCriticalAttack && spcommand->bAttackChanceHit && spcommand->bActionExecuteSuccess)
+                            IncreaseCriticalCharge_void();
+                    }
+
+                    if (spcommand->ucFireShots)
+                        --spcommand->ucFireShots;
+                    spcommand->bShotFired = true;
+                    bFirstAttackFired = true;
+                    if (spcommand->ucFireShots == 0)
+                        VATSUtils::StopCommandAction(*spcommand, *spVATSAttacker);
+                }
+            }
+        }
+    } else if (bVATSCriticalDeathPlayback.uValue.b && !UI::GetSingleton()->GetMenuOpen(InterfaceStrings::QVATSMenu())
+               && arEvent.GetCause() == PlayerCharacter::GetSingleton() && arEvent.GetTarget() && arEvent.GetTarget() != PlayerCharacter::GetSingleton()
+               && !arEvent.GetTarget()->IsDead(false) && arEvent.bUsesHitData && arEvent.HitData.IsCritical()) {
+        // The player killed someone outside VATS: play the kill back as a critical shot.
+        BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> spcommand(new VATSCommand);
+        InitializeCommand(*spcommand, arEvent.GetTarget()->GetHandle(), ActionPoints::kActionUnknown12);
+        spcommand->bActionExecuteSuccess = true;
+        spcommand->bAttackChanceHit = true;
+        spcommand->bCriticalAttack = true;
+        spcommand->bExecuteAction = false;
+        spcommand->bShotFired = true;
+        DoVATSPlayback(*spcommand, true);
+    }
+    return BSEventNotifyControl_Continue;
+}
+}   // namespace ns_VATS_ProcessEvent_TESHitEvent_BSTEventSource_TESHitEvent
+
+// @f4 0x140fe5f50
+#pragma push_macro("AllocateDefaultAlignedBytes")
+#pragma push_macro("FindCommand")
+#pragma push_macro("GetCurrentAmmo")
+#pragma push_macro("GetCurrentAmmoCount")
+#pragma push_macro("GetInventoryAmmoTotal")
+#pragma push_macro("IsAttackAction")
+#pragma push_macro("IsMeleeAttackAction")
+#pragma push_macro("ReleaseCommand")
+#pragma push_macro("SetupReloadCommand")
+#pragma push_macro("SetupSightedCommand")
+namespace ns_VATS_PrepareCommandQueue {
+#define IsAttackAction ActionPoints_IsAttackAction
+#define IsMeleeAttackAction ActionPoints_IsMeleeAttackAction
+#define FindCommand Find_VATS_6
+#define GetCurrentAmmoCount Actor_GetCurrentAmmoCount
+#define GetCurrentAmmo Actor_GetCurrentAmmo
+#define GetInventoryAmmoTotal TESAmmo_GetInventoryAmmoTotal
+#define AllocateDefaultAlignedBytes operator_new
+#define SetupReloadCommand VATS_SetupReloadCommand
+#define SetupSightedCommand VATS_SetupSightedCommand
+#define ReleaseCommand BSTSmartPointerIntrusiveRefCount_VATSCommand_Release
+
+class TESObjectREFR {};
+class TESAmmo {
+public:
+  char formData[0x16c];
+  unsigned char cFlags;
+  bool IsPlayable() const { return ((cFlags >> 1) & 1) == 0; }
+};
+struct BGSEquipIndex {
+  unsigned int uiIndex;
+};
+class Actor : public TESObjectREFR {};
+extern Actor *pPlayer_2;
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+
+class ObjectRefHandle {
+public:
+  unsigned int handle;
+  ObjectRefHandle(const ObjectRefHandle &other) : handle(other.handle) {}
+};
+class NiAVObject;
+template <class T> class NiPointer {
+public:
+  T *m_pObject;
+};
+class VATSCommand {
+public:
+  VATSCommand(const VATSCommand &);
+  long uiRefCount;
+  int eAction;
+  ObjectRefHandle hTarget;
+  unsigned eLimb;
+  NiPointer<NiAVObject> spAimAtObj;
+  char hitAndEffect[0x108 - 0x18];
+  float fActionPointCost;
+  char actionSettings[0x120 - 0x10c];
+  unsigned char ucFireShots;
+  bool bStranger : 1;
+  char playbackState[14];
+};
+extern void ReleaseCommand(VATSCommand *);
+struct BSTSmartPointerIntrusiveRefCount;
+template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+  T *ptr;
+  explicit BSTSmartPointer(T *cmd) : ptr(cmd) {
+    if (cmd)
+      _InterlockedIncrement(&cmd->uiRefCount);
+  }
+  BSTSmartPointer(const BSTSmartPointer &other) : ptr(other.ptr) {
+    if (other.ptr)
+      _InterlockedIncrement(&other.ptr->uiRefCount);
+  }
+  ~BSTSmartPointer() { ReleaseCommand(ptr); }
+  BSTSmartPointer &operator=(const BSTSmartPointer &rhs) {
+    T *next = rhs.ptr;
+    T *old = ptr;
+    if (next != old) {
+      if (next)
+        _InterlockedIncrement(&next->uiRefCount);
+      ptr = next;
+      ReleaseCommand(old);
+    }
+    return *this;
+  }
+  T *operator->() const { return ptr; }
+};
+typedef BSTSmartPointer<VATSCommand> CommandPtr;
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+  bool Insert(unsigned, const T &);
+};
+// @f4-second-body 0x140fec8a0
+template <class T, class Allocator>
+bool BSTArray<T, Allocator>::Insert(unsigned index, const T &value) {
+  bool inserted =
+      this->InsertUninitialized(BSTArrayAllocatorFunctor<Allocator>(this),
+                                this->data, this->capacity, index, sizeof(T));
+  if (inserted)
+    new (static_cast<T *>(this->data) + index) T(value);
+  return inserted;
+}
+typedef BSTArray<CommandPtr, BSTArrayHeapAllocator> CommandArray;
+extern unsigned FindCommand(const CommandArray &, const CommandPtr &);
+extern bool IsAttackAction(int);
+extern bool IsMeleeAttackAction(int);
+extern unsigned GetCurrentAmmoCount(const Actor *, BGSEquipIndex);
+extern TESAmmo *GetCurrentAmmo(const Actor *, BGSEquipIndex);
+extern unsigned GetInventoryAmmoTotal(TESObjectREFR &, TESAmmo *);
+extern void *AllocateDefaultAlignedBytes(size_t);
+extern void SetupReloadCommand(const CommandPtr &, ObjectRefHandle,
+                               const NiPointer<NiAVObject> &);
+extern void SetupSightedCommand(const CommandPtr &, ObjectRefHandle,
+                                const NiPointer<NiAVObject> &);
+template <class T> inline T Minimum(T a, T b) { return a > b ? b : a; }
+class VATS {
+protected:
+  char eventSinks[0x28];
+  CommandArray CommandsA;
+  char cameraAndPlayback[0xb0 - 0x40];
+  CommandPtr spReloadCommand, spSightedCommand;
+  char timersAndFlags[16];
+  BSSpinLock kSpinLock;
+  void PrepareCommandQueue(CommandPtr &aspCommand);
+};
+
+// src: PC_PDB_2019 0x140fe5f50
+void VATS::PrepareCommandQueue(CommandPtr &aspCommand) {
+  if (!aspCommand.ptr || !IsAttackAction(aspCommand->eAction) ||
+      IsMeleeAttackAction(aspCommand->eAction) || aspCommand->bStranger)
+    return;
+  BSAutoLock<BSSpinLock> lock(kSpinLock);
+  unsigned index = FindCommand(CommandsA, aspCommand);
+  if (index == ~0u)
+    return;
+  unsigned loaded = GetCurrentAmmoCount(pPlayer_2, BGSEquipIndex_DEFAULT);
+  if (!loaded) {
+    SetupReloadCommand(spReloadCommand, aspCommand->hTarget,
+                       aspCommand->spAimAtObj);
+    CommandsA.Insert(index, spReloadCommand);
+    if (aspCommand->eAction == 4) {
+      SetupSightedCommand(spSightedCommand, aspCommand->hTarget,
+                          aspCommand->spAimAtObj);
+      CommandsA.Insert(index + 1, spSightedCommand);
+    }
+    aspCommand = spReloadCommand;
+  } else {
+    TESAmmo *ammo = GetCurrentAmmo(pPlayer_2, BGSEquipIndex_DEFAULT);
+    unsigned available = ~0u;
+    if (!ammo || ammo->IsPlayable())
+      available = GetInventoryAmmoTotal(*pPlayer_2, ammo);
+    unsigned shots =
+        ammo ? Minimum(available, unsigned(aspCommand->ucFireShots)) : 1;
+    int originalShots = aspCommand->ucFireShots;
+    float totalCost = aspCommand->fActionPointCost;
+    aspCommand->ucFireShots =
+        Minimum(static_cast<unsigned char>(loaded), aspCommand->ucFireShots);
+    float costPerShot = totalCost / originalShots;
+    aspCommand->fActionPointCost = aspCommand->ucFireShots * costPerShot;
+    if (loaded < shots) {
+      unsigned char remaining = static_cast<unsigned char>(shots - loaded);
+      void *storage = AllocateDefaultAlignedBytes(sizeof(VATSCommand));
+      CommandPtr spsplitAttack(
+          storage ? new (storage) VATSCommand(*aspCommand.ptr) : 0);
+      spsplitAttack->ucFireShots = remaining;
+      spsplitAttack->fActionPointCost = remaining * costPerShot;
+      CommandsA.Insert(index + 1, spsplitAttack);
+    }
+  }
+}
+}   // namespace ns_VATS_PrepareCommandQueue
+#pragma pop_macro("AllocateDefaultAlignedBytes")
+#pragma pop_macro("FindCommand")
+#pragma pop_macro("GetCurrentAmmo")
+#pragma pop_macro("GetCurrentAmmoCount")
+#pragma pop_macro("GetInventoryAmmoTotal")
+#pragma pop_macro("IsAttackAction")
+#pragma pop_macro("IsMeleeAttackAction")
+#pragma pop_macro("ReleaseCommand")
+#pragma pop_macro("SetupReloadCommand")
+#pragma pop_macro("SetupSightedCommand")
+
+// @f4 0x140fe6300
+namespace ns_VATS_SetupAttackerWarp {
+class HandleManager;
+class NiAVObject;
+class SpellItem;
+class VATSCameraContext;
+class Projectile;
+class BSLight;
+class TESIdleForm;
+class WeaponFiredEvent;
+class ProjectileBeginUpdateEvent;
+class TESHitEvent;
+class TESDeathEvent;
+class BSTSingletonSDMOpStaticBuffer;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: PC_PDB_2019 (TESBoundObject; 0x68 bytes)
+class TESBoundObject : public TESForm
+{
+public:
+    // src: PC_PDB_2019 (the bounds and the rest of TESBoundObject, 20 to 68)
+    uint64_t unk20;                 // 20
+    uint64_t unk28;                 // 28
+    uint64_t unk30;                 // 30
+    uint64_t unk38;                 // 38
+    uint64_t unk40;                 // 40
+    uint64_t unk48;                 // 48
+    uint64_t unk50;                 // 50
+    uint64_t unk58;                 // 58
+    uint64_t unk60;                 // 60
+};
+
+// src: PC_PDB_2019 (TESFullName; 0x10 bytes)
+class TESFullName
+{
+public:
+    virtual ~TESFullName();
+
+    void* fullName;             // 08  BSFixedString
+};
+
+// src: PC_PDB_2019 (TESModel)
+class TESModel
+{
+public:
+    virtual ~TESModel();
+};
+
+// src: PC_PDB_2019 (TESObjectWEAP: TESBoundObject at 0, TESFullName at 68, BGSModelMaterialSwap at 78)
+// src: modding-community layout (the animation type at 2cf)
+class TESObjectWEAP : public TESBoundObject, public TESFullName, public TESModel
+{
+public:
+    // src: PC_PDB_2019 (the rest of BGSModelMaterialSwap, the other base sub-objects and the weapon data, 80 to 2c8)
+    uint64_t unk80;                 // 80
+    uint64_t unk88;                 // 88
+    uint64_t unk90;                 // 90
+    uint64_t unk98;                 // 98
+    uint64_t unka0;                 // a0
+    uint64_t unka8;                 // a8
+    uint64_t unkb0;                 // b0
+    uint64_t unkb8;                 // b8
+    uint64_t unkc0;                 // c0
+    uint64_t unkc8;                 // c8
+    uint64_t unkd0;                 // d0
+    uint64_t unkd8;                 // d8
+    uint64_t unke0;                 // e0
+    uint64_t unke8;                 // e8
+    uint64_t unkf0;                 // f0
+    uint64_t unkf8;                 // f8
+    uint64_t unk100;                // 100
+    uint64_t unk108;                // 108
+    uint64_t unk110;                // 110
+    uint64_t unk118;                // 118
+    uint64_t unk120;                // 120
+    uint64_t unk128;                // 128
+    uint64_t unk130;                // 130
+    uint64_t unk138;                // 138
+    uint64_t unk140;                // 140
+    uint64_t unk148;                // 148
+    uint64_t unk150;                // 150
+    uint64_t unk158;                // 158
+    uint64_t unk160;                // 160
+    uint64_t unk168;                // 168
+    uint64_t unk170;                // 170
+    uint64_t unk178;                // 178
+    uint64_t unk180;                // 180
+    uint64_t unk188;                // 188
+    uint64_t unk190;                // 190
+    uint64_t unk198;                // 198
+    uint64_t unk1a0;                // 1a0
+    uint64_t unk1a8;                // 1a8
+    uint64_t unk1b0;                // 1b0
+    uint64_t unk1b8;                // 1b8
+    uint64_t unk1c0;                // 1c0
+    uint64_t unk1c8;                // 1c8
+    uint64_t unk1d0;                // 1d0
+    uint64_t unk1d8;                // 1d8
+    uint64_t unk1e0;                // 1e0
+    uint64_t unk1e8;                // 1e8
+    uint64_t unk1f0;                // 1f0
+    uint64_t unk1f8;                // 1f8
+    uint64_t unk200;                // 200
+    uint64_t unk208;                // 208
+    uint64_t unk210;                // 210
+    uint64_t unk218;                // 218
+    uint64_t unk220;                // 220
+    uint64_t unk228;                // 228
+    uint64_t unk230;                // 230
+    uint64_t unk238;                // 238
+    uint64_t unk240;                // 240
+    uint64_t unk248;                // 248
+    uint64_t unk250;                // 250
+    uint64_t unk258;                // 258
+    uint64_t unk260;                // 260
+    uint64_t unk268;                // 268
+    uint64_t unk270;                // 270
+    uint64_t unk278;                // 278
+    uint64_t unk280;                // 280
+    uint64_t unk288;                // 288
+    uint64_t unk290;                // 290
+    uint64_t unk298;                // 298
+    uint64_t unk2a0;                // 2a0
+    uint64_t unk2a8;                // 2a8
+    uint64_t unk2b0;                // 2b0
+    uint64_t unk2b8;                // 2b8
+    uint64_t unk2c0;                // 2c0
+    uint32_t unk2c8;                        // 2c8
+    uint16_t unk2cc;                        // 2cc
+    uint8_t unk2ce;                         // 2ce
+    int8_t animationType;                   // 2cf
+};
+
+// src: PC_PDB_2019 (BSIntrusiveRefCounted: the count at 00)
+class BSIntrusiveRefCounted
+{
+public:
+    long uiRefCount;            // 00
+};
+
+// src: PC_PDB_2019 (TBO_InstanceData, the counted instance data of an object)
+// src: modding-community layout (a virtual destructor, then its BSIntrusiveRefCounted base with the count at 08)
+class TBO_InstanceData : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~TBO_InstanceData();
+};
+
+// src: PC_PDB_2019 (BSTSmartPointer<TBO_InstanceData,BSTSmartPointerIntrusiveRefCount>: the pointer at 00)
+// Drops its reference when it goes out of scope; the last reference deletes the object.
+template <class T>
+class BSTSmartPointer
+{
+public:
+    ~BSTSmartPointer()
+    {
+        // Q14: the pointer is read into a local once; testing and deleting through the member reads it again
+        // after the count is dropped and is 20 bytes longer.
+        T* pObj = pObject;
+        if (pObj && _InterlockedDecrement(&pObj->uiRefCount) == 0)
+            delete pObj;
+    }
+
+    T* pObject;                 // 00
+};
+
+// src: PC_PDB_2019 (BGSObjectInstance: the object, then a counted pointer to its instance data)
+class BGSObjectInstance
+{
+public:
+    // src: PC_PDB_2019 0x1402f7b50
+    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
+
+    TESForm* pObject;                                   // 00
+    BSTSmartPointer<TBO_InstanceData> spInstanceData;   // 08
+};
+
+// src: PC_PDB_2019 (BGSObjectInstanceT<TESObjectWEAP>)
+template <class T>
+class BGSObjectInstanceT : public BGSObjectInstance
+{
+public:
+    BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
+};
+
+// src: PC_PDB_2019 (BGSEquipIndex)
+class BGSEquipIndex
+{
+public:
+    uint32_t uiIndex;           // 00
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: RTTI (Actor: its TESObjectREFR base is at 0)
+class Actor : public TESObjectREFR
+{
+public:
+    // src: PC_PDB_2019 0x140dffdd0
+    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) const;
+    // src: PC_PDB_2019 0x140dffd00
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
+};
+
+// src: PC_PDB_2019 (NiPointer<TESObjectREFR>, NiPointer<Actor>)
+// Holds the pointer only: the reference it stands for is dropped by its owner.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: reasoned name (drops the reference that a handle lookup added to the pointer it filled, when it goes out of
+// scope; it is made only where the lookup found the reference)
+template <class T>
+class BSScopedHandleRelease
+{
+public:
+    explicit BSScopedHandleRelease(NiPointer<T>& arspPointer) : rspPointer(arspPointer) {}
+    ~BSScopedHandleRelease() { rspPointer->DecRefCount(); }
+
+    NiPointer<T>& rspPointer;
+
+private:
+    BSScopedHandleRelease(const BSScopedHandleRelease&);
+    BSScopedHandleRelease& operator=(const BSScopedHandleRelease&);
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x14000ab60
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
+};
+
+// src: PC_PDB_2019 (ActionPoints::Action)
+namespace ActionPoints
+{
+    // The actions themselves are not used here.
+    enum Action
+    {
+    };
+}
+
+// src: PC_PDB_2019 0x140699530 (ActionPoints::IsMeleeAttackAction)
+bool ActionPoints_IsMeleeAttackAction(ActionPoints::Action aeAction);
+
+// src: PC_PDB_2019 (BGSBodyPartDefs::LIMB_ENUM)
+namespace BGSBodyPartDefs
+{
+    enum LIMB_ENUM
+    {
+        // src: reasoned name (no limb)
+        LIMB_NONE = -1
+    };
+}
+
+// src: PC_PDB_2019 (HitData; 0xe0 bytes, the size taken from the layout of VATSCommand)
+// src: reasoned layout (16-byte aligned, as its offset in VATSCommand shows; the members are not used here and
+// stand as 8-byte words)
+class __declspec(align(16)) HitData
+{
+public:
+    uint64_t unk00;       // 00
+    uint64_t unk08;       // 08
+    uint64_t unk10;       // 10
+    uint64_t unk18;       // 18
+    uint64_t unk20;       // 20
+    uint64_t unk28;       // 28
+    uint64_t unk30;       // 30
+    uint64_t unk38;       // 38
+    uint64_t unk40;       // 40
+    uint64_t unk48;       // 48
+    uint64_t unk50;       // 50
+    uint64_t unk58;       // 58
+    uint64_t unk60;       // 60
+    uint64_t unk68;       // 68
+    uint64_t unk70;       // 70
+    uint64_t unk78;       // 78
+    uint64_t unk80;       // 80
+    uint64_t unk88;       // 88
+    uint64_t unk90;       // 90
+    uint64_t unk98;       // 98
+    uint64_t unka0;       // a0
+    uint64_t unka8;       // a8
+    uint64_t unkb0;       // b0
+    uint64_t unkb8;       // b8
+    uint64_t unkc0;       // c0
+    uint64_t unkc8;       // c8
+    uint64_t unkd0;       // d0
+    uint64_t unkd8;       // d8
+};
+
+// src: PC_PDB_2019 (VATSCommand: BSIntrusiveRefCounted at 00; 0x130 bytes)
+class VATSCommand : public BSIntrusiveRefCounted
+{
+public:
+    ActionPoints::Action eAction;             // 04
+    BSPointerHandle<TESObjectREFR> hTarget;   // 08
+    BGSBodyPartDefs::LIMB_ENUM eLimb;         // 0c
+    NiAVObject* spAimAtObj;                   // 10  NiPointer<NiAVObject>
+    HitData hitData;                          // 20
+    SpellItem* pMeleeImpactEffect;            // 100
+    float fActionPointCost;                   // 108
+    float fMinActionTime;                     // 10c
+    float fActionExecuteDelay;                // 110
+    float fFakeShotFrequency;                 // 114
+    float fDamageMult;                        // 118
+    unsigned int uiLoadedAmmoCount;           // 11c
+    unsigned char ucFireShots;                // 120
+    bool bStranger : 1;                       // 121
+    bool bParalyzingPalm : 1;
+    bool bLeftHandCast : 1;
+    bool bExecuteAction : 1;
+    bool bActionExecuteSuccess : 1;
+    bool bNextShotCausesCritical : 1;
+    bool bSpendCriticalCharge : 1;
+    bool bAttackChanceHit : 1;
+    bool bShotFired : 1;                      // 122
+    bool bCriticalAttack : 1;
+    bool bSyncedAnim : 1;
+    bool bAttemptChain : 1;
+    bool bAllowWarp : 1;
+    bool bMeleeSneakAttack : 1;
+};
+
+static_assert(sizeof(VATSCommand) == 0x130, "VATSCommand is 0x130 bytes");
+
+// src: PC_PDB_2019 (CombatUtilities)
+class CombatUtilities
+{
+public:
+    // src: PC_PDB_2019 0x1410aeac0
+    static float GetWeaponReach(Actor* apActor, const BGSObjectInstanceT<TESObjectWEAP>& arWeapon);
+};
+
+// src: PC_PDB_2019 (VATSUtils)
+namespace VATSUtils
+{
+    // src: PC_PDB_2019 0x140fe7bb0
+    bool SetupDeferredPath(const NiPointer<Actor>& arspActor, const NiPointer<TESObjectREFR>& arspTarget,
+        float afDistance);
+    // src: PC_PDB_2019 0x140fe7e10
+    bool SetupDeferredClosePointPath(const NiPointer<Actor>& arspActor, const NiPointer<TESObjectREFR>& arspTarget,
+        float afMinDistance, float afMaxDistance);
+}
+
+// src: PC_PDB_2019 0x143726c10
+extern SettingT<GameSettingCollection> fVATSStrangerDistance;
+// src: PC_PDB_2019 0x143726c28
+extern SettingT<GameSettingCollection> fVATSStrangerMaxDistance;
+// src: PC_PDB_2019 0x143726ca0
+extern SettingT<GameSettingCollection> fVATSH2HWarpDistanceMult;
+// src: PC_PDB_2019 0x143726cb8
+extern SettingT<GameSettingCollection> fVATSMeleeWarpDistanceMult;
+
+// src: PC_PDB_2019 (BSTEventSink<WeaponFiredEvent> and the other event sinks of VATS)
+template <class Event>
+class BSTEventSink
+{
+public:
+    virtual ~BSTEventSink();
+};
+
+// src: PC_PDB_2019 (BSTSingletonSDM<VATS,BSTSingletonSDMOpStaticBuffer>, at 20)
+template <class T, class Buffer>
+class BSTSingletonSDM
+{
+public:
+    bool bInitialized;   // 00  src: reasoned name (the one byte of the singleton base)
+};
+
+// src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator>: the allocator at 00, the count at 10)
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+};
+
+// src: PC_PDB_2019 (VATS: four event sinks at 00 to 18, the singleton base at 20, CommandsA at 28)
+class VATS : public BSTEventSink<WeaponFiredEvent>, public BSTEventSink<ProjectileBeginUpdateEvent>,
+    public BSTEventSink<TESHitEvent>, public BSTEventSink<TESDeathEvent>,
+    public BSTSingletonSDM<VATS, BSTSingletonSDMOpStaticBuffer>
+{
+public:
+    // src: PC_PDB_2019 (VATS::VATS_MODE_ENUM)
+    // The modes themselves are not used here.
+    enum VATS_MODE_ENUM
+    {
+    };
+
+protected:
+    void SetupAttackerWarp(VATSCommand& arCommand);
+
+public:
+    BSTArray<BSTSmartPointer<VATSCommand> > CommandsA;   // 28
+    VATS_MODE_ENUM eMode;                            // 40
+    VATSCameraContext* pCameraContext;               // 48  a reference in the source
+    float fCastingAfterKillDelay;                    // 50
+    NiPointer<Projectile> spFirstProjectile;         // 58
+    NiPointer<Projectile> spLastProjectile;          // 60
+    float fFakeShotCounter;                          // 68
+    TESIdleForm* pMeleeAttack;                       // 70
+    NiPointer<BSLight> spVATSLight;                  // 78
+    int iKillCount;                                  // 80
+    float fMagicTimeSlowdown;                        // 84
+    float fPlayerMagicTimeSlowdown;                  // 88
+    NiPointer<TESObjectREFR> spVATSTarget;           // 90
+    NiPointer<Actor> spVATSAttacker;                 // 98
+    NiPointer<Actor> spStranger;                     // a0
+};
+
+// src: PC_PDB_2019 0x140fe6300
+// Sets up the path on which VATS warps the attacker for a command: the stranger goes to a point close to the
+// command's target, an attacker making a melee attack goes towards the VATS target until it is within the reach of
+// its current weapon.
+void VATS::SetupAttackerWarp(VATSCommand& arCommand)
+{
+    // Only a command that fires and is not played as a synced animation warps the attacker.
+    if (arCommand.ucFireShots && !arCommand.bSyncedAnim) {
+        // Look up the reference the command targets.
+        NiPointer<TESObjectREFR> spref;
+        BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arCommand.hTarget, spref);
+        if (spref) {
+            // Q14: the reference the lookup added is dropped through a holder that refers to spref itself and does
+            // not test it again; one owning pointer with a destructor that tests for null tests it again before the
+            // release (406 bytes), and a holder that copies the pointer keeps the copy in a stack slot of its own.
+            BSScopedHandleRelease<TESObjectREFR> sprefRelease(spref);
+            // The stranger always warps; any other attacker only for a melee attack.
+            if (spVATSAttacker && (spVATSAttacker == spStranger || ActionPoints_IsMeleeAttackAction(arCommand.eAction))) {
+                if (spVATSAttacker == spStranger) {
+                    // The stranger paths to a point near the target, between the two stranger distances.
+                    VATSUtils::SetupDeferredClosePointPath(spVATSAttacker, spref, fVATSStrangerDistance.uValue.f,
+                        fVATSStrangerMaxDistance.uValue.f);
+                } else {
+                    // The reach of the attacker's current weapon, scaled for hand to hand (no weapon) and for the
+                    // animation types -1 to 6, is how close the attacker paths to the VATS target.
+                    BGSObjectInstanceT<TESObjectWEAP> weapon = spVATSAttacker->GetCurrentWeapon(
+                        spVATSAttacker->GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)));
+                    float fReach = CombatUtilities::GetWeaponReach(spVATSAttacker, weapon);
+                    if (!weapon.pObject) {
+                        fReach *= fVATSH2HWarpDistanceMult.uValue.f;
+                    } else {
+                        // Q14: the animation type is read into an int before the range test; tested on the byte
+                        // member itself, as a range or as a switch over the same values, the test is done on the
+                        // byte and the code is one byte shorter.
+                        int iType = static_cast<TESObjectWEAP*>(weapon.pObject)->animationType;
+                        if (iType >= -1 && iType <= 6)
+                            fReach *= fVATSMeleeWarpDistanceMult.uValue.f;
+                    }
+                    VATSUtils::SetupDeferredPath(spVATSAttacker, spVATSTarget, fReach);
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_VATS_SetupAttackerWarp
+
+// @f4 0x140fe6510
+namespace ns_VATS_PredictRangedAttackCollision {
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(const NiPointer& arPointer)
+    {
+        T* pOld = m_pObject;
+        if (pOld != arPointer.m_pObject)
+        {
+            if (arPointer.m_pObject)
+                arPointer.m_pObject->IncRefCount();
+            m_pObject = arPointer.m_pObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+    T& operator*() const { return *m_pObject; }
+
+    T* m_pObject;
+};
+
+template <unsigned int IndexBits, unsigned int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() {}
+    BSUntypedPointerHandle(const BSUntypedPointerHandle& arHandle) : iBits(arHandle.iBits) {}
+    BSUntypedPointerHandle& operator=(const BSUntypedPointerHandle& arHandle) { iBits = arHandle.iBits; return *this; }
+
+    unsigned int iBits;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+public:
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& arHandle) : Handle(arHandle) {}
+    BSPointerHandle& operator=(const BSPointerHandle& arHandle) { Handle::operator=(arHandle); return *this; }
+};
+
+class MagicItem;
+namespace MagicSystem { enum CastingSource { kLeftHand = 0 }; }
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual void Unused250();
+    virtual void Unused258();
+    virtual void Unused260();
+    virtual void Unused268();
+    virtual void Unused270();
+    virtual void Unused278();
+    virtual void Unused280();
+    virtual void Unused288();
+    virtual void Unused290();
+    virtual void Unused298();
+    virtual void Unused2A0();
+    virtual void Unused2A8();
+    virtual void Unused2B0();
+    virtual void Unused2B8();
+    virtual void Unused2C0();
+    virtual void Unused2C8();
+    virtual void Unused2D0();
+    virtual void Unused2D8();
+    virtual void Unused2E0();
+    virtual void Unused2E8();
+    virtual void Unused2F0();
+    virtual void Unused2F8();
+    virtual void Unused300();
+    virtual void Unused308();
+    virtual void Unused310();
+    virtual void Unused318();
+    virtual void Unused320();
+    virtual void Unused328();
+    virtual void Unused330();
+    virtual void Unused338();
+    virtual void Unused340();
+    virtual void Unused348();
+    virtual void Unused350();
+    virtual void Unused358();
+    virtual void Unused360();
+    virtual void Unused368();
+    virtual void Unused370();
+    virtual void Unused378();
+    virtual void Unused380();
+    virtual void Unused388();
+    virtual void Unused390();
+    virtual void Unused398();
+    virtual void Unused3A0();
+    virtual void Unused3A8();
+    virtual void Unused3B0();
+    virtual void Unused3B8();
+    virtual void Unused3C0();
+    virtual void Unused3C8();
+    virtual void Unused3D0();
+    virtual void Unused3D8();
+    virtual void Unused3E0();
+    virtual void Unused3E8();
+    virtual void Unused3F0();
+    virtual void Unused3F8();
+    virtual void Unused400();
+    virtual void Unused408();
+    virtual void Unused410();
+    virtual void Unused418();
+    virtual void Unused420();
+    virtual void Unused428();
+    virtual void Unused430();
+    virtual void Unused438();
+    virtual void Unused440();
+    virtual void Unused448();
+    virtual void Unused450();
+    virtual void Unused458();
+    virtual void Unused460();
+    virtual void Unused468();
+    virtual void Unused470();
+    virtual void Unused478();
+    virtual void Unused480();
+    virtual void Unused488();
+    virtual void Unused490();
+    virtual void Unused498();
+    virtual void Unused4A0();
+    virtual void Unused4A8();
+    virtual void Unused4B0();
+    virtual void Unused4B8();
+    virtual void Unused4C0();
+    virtual void Unused4C8();
+    virtual void Unused4D0();
+    virtual void Unused4D8();
+    virtual void Unused4E0();
+    virtual void Unused4E8();
+    virtual void Unused4F0();
+    virtual void Unused4F8();
+    virtual void Unused500();
+    virtual void Unused508();
+    virtual void Unused510();
+    virtual void Unused518();
+    virtual void Unused520();
+    virtual void Unused528();
+    virtual void Unused530();
+    virtual void Unused538();
+    virtual void Unused540();
+    virtual void Unused548();
+    virtual void Unused550();
+    virtual void Unused558();
+    virtual void Unused560();
+    virtual void Unused568();
+    virtual void Unused570();
+    virtual void Unused578();
+    virtual void Unused580();
+    virtual void Unused588();
+    virtual void Unused590();
+    virtual void Unused598();
+    virtual void Unused5A0();
+    virtual void Unused5A8();
+    virtual void Unused5B0();
+    virtual void Unused5B8();
+    virtual void Unused5C0();
+    virtual void Unused5C8();
+    virtual void Unused5D0();
+    virtual void Unused5D8();
+    virtual void Unused5E0();
+    virtual void Unused5E8();
+    virtual void Unused5F0();
+    virtual void Unused5F8();
+    virtual void Unused600();
+    virtual void Unused608();
+    virtual void Unused610();
+    virtual void Unused618();
+    virtual void Unused620();
+    virtual void Unused628();
+    virtual void Unused630();
+    virtual void Unused638();
+    virtual void Unused640();
+
+    BSPointerHandle<TESObjectREFR> GetHandle();
+};
+
+class Projectile : public TESObjectREFR
+{
+public:
+    virtual bool IsMissileProjectile();   // name is a guess; slot +0x648
+
+    void AimProjectile();
+    void UpdateInstant();
+    void CalcVelocityVector();
+    void Kill();
+
+    bool IsAutoAim() const { return (uiFlags >> 21) & 1; }   // name is a guess
+    bool IsInstant() const { return (uiFlags & 1) != 0; }   // name is a guess
+
+    unsigned char pad010[0x1ac - 0x30];
+    BSPointerHandle<TESObjectREFR> hDesiredTarget;   // +0x1ac, name is a guess
+    unsigned char pad1b0[0x260 - 0x1b0];
+    unsigned __int64 uiFlags;   // +0x260
+};
+
+namespace VATSUtils
+{
+    __declspec(noalias) void CreateAttackPredictionProjectile(NiPointer<Projectile>& arspProjectile);
+    __declspec(noalias) void CreateSpellPredictionProjectile(MagicItem& arSpell, MagicSystem::CastingSource aeSource, NiPointer<Projectile>& arspProjectile);
+    __declspec(noalias) void SimulatePredictionProjectile(Projectile& arProjectile, NiPointer<TESObjectREFR>& arspCollidee);
+}
+
+namespace DeferredDeleter
+{
+    void Add(const BSPointerHandle<TESObjectREFR>& arHandle);
+}
+
+class VATS
+{
+public:
+    TESObjectREFR* PredictRangedAttackCollision(TESObjectREFR& arTarget, MagicItem* apSpell, MagicSystem::CastingSource aeSource);
+
+    unsigned char pad000[0xa8];
+    NiPointer<Projectile> spPredictionProjectile;   // +0xa8
+};
+
+// src: PC_PDB_2019 0x140fe6510
+TESObjectREFR* VATS::PredictRangedAttackCollision(TESObjectREFR& arTarget, MagicItem* apSpell, MagicSystem::CastingSource aeSource)
+{
+    NiPointer<TESObjectREFR> spcollidee;
+    NiPointer<Projectile> spdummyProj;
+    if (apSpell)
+        VATSUtils::CreateSpellPredictionProjectile(*apSpell, aeSource, spdummyProj);
+    else
+        VATSUtils::CreateAttackPredictionProjectile(spdummyProj);
+
+    if (spdummyProj)
+    {
+
+        if (spdummyProj->IsAutoAim())
+        {
+            spdummyProj->hDesiredTarget = arTarget.GetHandle();
+            spdummyProj->AimProjectile();
+        }
+        if (spdummyProj->IsInstant())
+            spdummyProj->UpdateInstant();
+        spdummyProj->CalcVelocityVector();
+        if (spdummyProj->IsMissileProjectile())
+        {
+            spPredictionProjectile = spdummyProj;
+        }
+        else
+        {
+            VATSUtils::SimulatePredictionProjectile(*spdummyProj, spcollidee);
+            spdummyProj->Kill();
+            DeferredDeleter::Add(spdummyProj->GetHandle());
+        }
+    }
+    return spcollidee;
+}
+}   // namespace ns_VATS_PredictRangedAttackCollision
+
+// @f4 0x140fe6b30
+namespace ns_VATS_SetNextAttackAsCritical {
+class TESForm;
+class TESObjectWEAP;
+class TESObjectREFR;
+
+class TBO_InstanceData {
+public:
+    virtual ~TBO_InstanceData() throw();
+    long refCount;
+};
+
+class BGSObjectInstance {
+public:
+    TESForm* object;
+    TBO_InstanceData* instanceData;
+    BGSObjectInstance& operator=(const BGSObjectInstance& arCopy) throw();
+    ~BGSObjectInstance()
+    {
+        TBO_InstanceData* p = instanceData;
+        if (p && !_InterlockedDecrement(&p->refCount))
+            delete p;
+    }
+};
+
+template <class T> class BGSObjectInstanceT : public BGSObjectInstance {};
+
+class BGSEquipIndex {
+public:
+    unsigned int index;
+};
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+
+class Actor {
+public:
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const throw();
+    BGSObjectInstanceT<TESObjectWEAP> GetUnarmedWeapon() const throw();
+};
+
+class BGSEntryPoint {
+public:
+    enum ENTRY_POINT { CALCULATE_VATS_CRITICAL = 0x9b };
+    static bool HandleEntryPoint(ENTRY_POINT aeEntryPoint, Actor* apPerkOwner, ...) throw();
+};
+
+template <class T> class NiPointer {
+public:
+    T* m_pObject;
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+};
+
+class SpellItem;
+
+class VATSCommand {
+public:
+    long refCount;
+    int eAction;
+    char actionData[0x100 - 8];
+    SpellItem* pCriticalSpell;
+    char playbackData[0x121 - 0x108];
+    unsigned char bUnk0 : 1;
+    unsigned char bHasCriticalSpell : 1;
+    unsigned char bUnk2 : 3;
+    unsigned char bCriticalFlags : 3;
+    unsigned char ucFlags;
+};
+
+extern void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(VATSCommand* apPtr) throw();
+
+struct BSTSmartPointerIntrusiveRefCount {};
+template <class T, class Policy> class BSTSmartPointer {
+public:
+    T* ptr;
+    BSTSmartPointer(T* apPtr) : ptr(apPtr) { _InterlockedIncrement(&apPtr->refCount); }
+    ~BSTSmartPointer() { BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(ptr); }
+};
+typedef BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount> CommandPtr;
+
+class VATS {
+public:
+    static bool IsValidForCritical(const VATSCommand& arCommand) throw();
+protected:
+    void ClearCurrentCamera() throw();
+    void EvaluateCommand(const CommandPtr& aspCommand) throw();
+    void SetNextAttackAsCritical();
+
+    char eventSinks[0x28];
+    struct {
+        CommandPtr* data;
+        unsigned __int64 capacity;
+        unsigned int size;
+    } CommandsA;
+    char state[0x90 - 0x40];
+    NiPointer<TESObjectREFR> spVATSTarget;
+    NiPointer<Actor> spVATSAttacker;
+    char state2[0xc9 - 0xa0];
+    bool bApplyCritical;
+};
+
+// src: PC_PDB_2019 0x140fe6b30
+void VATS::SetNextAttackAsCritical()
+{
+    bool bFound = false;
+    if (spVATSAttacker) {
+        for (unsigned int i = 0; i < CommandsA.size && !bFound; ++i) {
+            VATSCommand* pCommand = CommandsA.data[i].ptr;
+            if (IsValidForCritical(*pCommand)) {
+                if (i == 0 || (i == 1 && CommandsA.data[0].ptr->eAction == 0xb))
+                    ClearCurrentCamera();
+                pCommand->ucFlags |= 2;
+                pCommand->bCriticalFlags = 7;
+                bApplyCritical = false;
+                bFound = true;
+                if (pCommand->eAction == 0) {
+                    pCommand->pCriticalSpell = 0;
+                    Actor* pAttacker = spVATSAttacker;
+                    BGSObjectInstanceT<TESObjectWEAP> weapon = pAttacker->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+                    if (!weapon.object)
+                        weapon = pAttacker->GetUnarmedWeapon();
+                    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::CALCULATE_VATS_CRITICAL, spVATSAttacker, &weapon, &spVATSTarget, &pCommand->pCriticalSpell);
+                    pCommand->bHasCriticalSpell = pCommand->pCriticalSpell != 0;
+                }
+                EvaluateCommand(CommandPtr(pCommand));
+            }
+        }
+    }
+}
+}   // namespace ns_VATS_SetNextAttackAsCritical
+
+// @f4 0x140fe6cf0
+namespace ns_VATS_QueryCommandAction {
+class TESObjectREFR;
+template <unsigned Bits, unsigned Shift> class BSUntypedPointerHandle {};
+template <class T, class Base> class BSPointerHandle {
+public:
+  unsigned value;
+  BSPointerHandle() : value(0) {}
+  BSPointerHandle(const BSPointerHandle &other) : value(other.value) {}
+};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
+    ReferenceHandle;
+class TESObjectREFR {
+public:
+  ReferenceHandle GetHandle();
+};
+class BGSSynchronizedAnimationManager;
+extern BGSSynchronizedAnimationManager *BSTSingletonSDMBase_pinstanceS_73;
+extern bool BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(const BGSSynchronizedAnimationManager *,
+                          const ReferenceHandle &);
+extern float BSRandom_Float0To1();
+extern float fVATSMeleeChanceToSyncKill_uValue_str;
+
+template <class T> class BGSObjectInstanceT;
+class TESObjectWEAP;
+class BGSEquipIndex;
+class Actor {
+public:
+  BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex) const;
+  char referenceAndState[0x134];
+  unsigned weaponState;
+};
+class TESObjectWEAP {
+public:
+  struct InstanceData {
+    virtual ~InstanceData();
+    long refCount;
+    char weaponProperties[0x110 - 12];
+    unsigned uiFlags;
+    bool TestFlag(unsigned bit) const { return ((uiFlags >> bit) & 1) != 0; }
+    char weaponSettings[0x137 - 0x114];
+    char eType;
+  };
+  char formComponents[0x198];
+  InstanceData WeaponData;
+};
+template <class T> class BGSObjectInstanceT {
+public:
+  TESObjectWEAP *object;
+  TESObjectWEAP::InstanceData *instanceData;
+  ~BGSObjectInstanceT() {
+    TESObjectWEAP::InstanceData *held = instanceData;
+    if (held && !_InterlockedDecrement(&held->refCount))
+      delete held;
+  }
+  bool TestFlag(unsigned bit) const {
+    return instanceData ? instanceData->TestFlag(bit)
+                        : object->WeaponData.TestFlag(bit);
+  }
+};
+class BGSEquipIndex {
+public:
+  unsigned uiIndex;
+};
+extern const BGSEquipIndex BGSEquipIndex_DEFAULT;
+
+extern int ActorUtils_GetAttackAction_Actor(const Actor &);
+extern bool ActionPoints_IsAttackAction(int), ActionPoints_IsMeleeAttackAction(int);
+class BGSDefaultObjectManager {
+public:
+  char form[32];
+  void *objects[394];
+};
+extern BGSDefaultObjectManager &BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+class TESActionData {
+public:
+  struct Methods {
+    void *base[5];
+    bool (*Process)(TESActionData *);
+  } *methods;
+  TESObjectREFR *source;
+  TESObjectREFR *target;
+  void *action;
+  char output[56];
+  unsigned uiFlags;
+};
+class VATSCommand {
+public:
+  unsigned refs;
+  int eAction;
+  char targeting[32 - 8];
+  struct HitData {
+    char impact[196];
+    unsigned uiFlags;
+    char remainder[24];
+  } hitData;
+  bool HitFlag(unsigned bit) const {
+    return ((hitData.uiFlags >> bit) & 1) != 0;
+  }
+  char timing[0x120 - 0x100];
+  unsigned char ucFireShots;
+  bool bStranger : 1, bParalyzingPalm : 1, bLeftHandCast : 1,
+      bExecuteAction : 1, bActionExecuteSuccess : 1,
+      bNextShotCausesCritical : 1, bSpendCriticalCharge : 1,
+      bAttackChanceHit : 1;
+  bool bShotFired : 1, bCriticalAttack : 1, bSyncedAnim : 1;
+};
+class VATS {
+public:
+  void QueryCommandAction(Actor &, VATSCommand &, TESActionData &);
+};
+// src: PC_PDB_2019 0x140fe6cf0
+void VATS::QueryCommandAction(Actor &arActor, VATSCommand &arCommand,
+                              TESActionData &arActionData) {
+  if (!arCommand.bExecuteAction)
+    return;
+  arCommand.bSyncedAnim = false;
+  arActionData.uiFlags = 1;
+  const bool melee = ActionPoints_IsMeleeAttackAction(arCommand.eAction);
+  if (!arCommand.bActionExecuteSuccess && melee && arActionData.target) {
+    BGSSynchronizedAnimationManager *manager = BSTSingletonSDMBase_pinstanceS_73;
+
+    if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(manager, arActionData.target->GetHandle())) {
+      if (arCommand.HitFlag(5)) {
+        if (!arCommand.bCriticalAttack) {
+          float chance = fVATSMeleeChanceToSyncKill_uValue_str;
+          if (BSRandom_Float0To1() > chance)
+            goto checkSync;
+        }
+        arActionData.action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[62];
+        arCommand.bSyncedAnim = arActionData.methods->Process(&arActionData);
+      }
+    checkSync:
+      if (arCommand.bSyncedAnim) {
+        (&arCommand.hitData.uiFlags)[0] |= 32;
+        if (arCommand.ucFireShots)
+          --arCommand.ucFireShots;
+      }
+    }
+  }
+  if (arCommand.bSyncedAnim)
+    return;
+  int action;
+  if (ActionPoints_IsAttackAction(arCommand.eAction) &&
+      (arActor.weaponState & 0x3c000) != 0x10000) {
+    if (melee && arCommand.bCriticalAttack)
+      action = 59;
+    else {
+      action = ActorUtils_GetAttackAction_Actor(arActor);
+      if (action >= 394)
+        return;
+    }
+  } else if (arCommand.eAction == 5)
+    action = 108;
+  else if (arCommand.eAction == 11)
+    action = 110;
+  else
+    return;
+  BGSObjectInstanceT<TESObjectWEAP> weapon =
+      arActor.GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+  if (weapon.object) {
+    if (weapon.TestFlag(9)) {
+      if (action == 110)
+        action = 143;
+      else if (action == 114) {
+        if (weapon.TestFlag(15))
+          action = 116;
+        else if (weapon.object->WeaponData.eType == 9)
+          action = 113;
+      }
+    } else if ((weapon.TestFlag(11)) && action == 115)
+      action = 113;
+  }
+  arActionData.action = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance().objects[action];
+  arActionData.methods->Process(&arActionData);
+}
+}   // namespace ns_VATS_QueryCommandAction
+
+// @f4 0x140fe7100
+namespace ns_VATSEvents_UnregisterForModeChange {
+// Receives events of one type.  src: RTTI
+template <class Event>
+class BSTEventSink;
+
+// Sends events of one type to its sinks.  src: RTTI
+template <class Event>
+class BSTEventSource;
+
+// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+// Sets the thread's memory context for its lifetime.  src: reasoned
+struct MemoryContextScope {
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    uint32_t saved;
+};
+
+namespace VATSEvents {
+// class key unknown (no RTTI)
+class ModeChange;
+}
+
+// src: RTTI
+template <>
+class BSTEventSource<VATSEvents::ModeChange> {
+public:
+    // BSTEventSource<VATSEvents::ModeChange>::UnregisterSink  // src: modding community (Buffout 4 PDB)
+    void UnregisterSink(BSTEventSink<VATSEvents::ModeChange>* sink);
+};
+
+// `anonymous namespace'::QModeChangeSource: the event source.  src: modding community (Buffout 4 PDB)
+BSTEventSource<VATSEvents::ModeChange>* QModeChangeSource_void();
+
+namespace VATSEvents {
+
+// Removes a sink from the event source.  src: modding community (Buffout 4 PDB)
+void UnregisterForModeChange(BSTEventSink<VATSEvents::ModeChange>& sink)
+{
+    MemoryContextScope context(102);
+    QModeChangeSource_void()->UnregisterSink(&sink);
+}
+
+}
+}   // namespace ns_VATSEvents_UnregisterForModeChange
+
+// @f4 0x140fe7160
+namespace ns_VATSEvents_RegisterForCommandEvent {
+// Receives events of one type.  src: RTTI
+template <class Event>
+class BSTEventSink;
+
+// Sends events of one type to its sinks.  src: RTTI
+template <class Event>
+class BSTEventSource;
+
+// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+// Sets the thread's memory context for its lifetime.  src: reasoned
+struct MemoryContextScope {
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    uint32_t saved;
+};
+
+// class key unknown (no RTTI)
+class VATSCommand;
+
+// src: RTTI
+template <>
+class BSTEventSource<VATSCommand> {
+public:
+    // BSTEventSource<VATSCommand>::RegisterSink  // src: modding community (Buffout 4 PDB)
+    void RegisterSink(BSTEventSink<VATSCommand>* sink);
+};
+
+// `anonymous namespace'::QVATSCommandSource: the event source.  src: modding community (Buffout 4 PDB)
+BSTEventSource<VATSCommand>* QVATSCommandSource_void();
+
+namespace VATSEvents {
+
+// Adds a sink to the event source.  src: modding community (Buffout 4 PDB)
+void RegisterForCommandEvent(BSTEventSink<VATSCommand>& sink)
+{
+    MemoryContextScope context(102);
+    QVATSCommandSource_void()->RegisterSink(&sink);
+}
+
+}
+}   // namespace ns_VATSEvents_RegisterForCommandEvent
+
+// @f4 0x140fe71c0
+namespace ns_VATSEvents_UnregisterForCommandEvent {
+// Receives events of one type.  src: RTTI
+template <class Event>
+class BSTEventSink;
+
+// Sends events of one type to its sinks.  src: RTTI
+template <class Event>
+class BSTEventSource;
+
+// The thread's current memory context (which pool new allocations are counted against).  src: reasoned
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+// Sets the thread's memory context for its lifetime.  src: reasoned
+struct MemoryContextScope {
+    explicit MemoryContextScope(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    ~MemoryContextScope() { etMemContextS_2 = saved; }
+    uint32_t saved;
+};
+
+// class key unknown (no RTTI)
+class VATSCommand;
+
+// src: RTTI
+template <>
+class BSTEventSource<VATSCommand> {
+public:
+    // BSTEventSource<VATSCommand>::UnregisterSink  // src: modding community (Buffout 4 PDB)
+    void UnregisterSink(BSTEventSink<VATSCommand>* sink);
+};
+
+// `anonymous namespace'::QVATSCommandSource: the event source.  src: modding community (Buffout 4 PDB)
+BSTEventSource<VATSCommand>* QVATSCommandSource_void();
+
+namespace VATSEvents {
+
+// Removes a sink from the event source.  src: modding community (Buffout 4 PDB)
+void UnregisterForCommandEvent(BSTEventSink<VATSCommand>& sink)
+{
+    MemoryContextScope context(102);
+    QVATSCommandSource_void()->UnregisterSink(&sink);
+}
+
+}
+}   // namespace ns_VATSEvents_UnregisterForCommandEvent
+
+// @f4 0x140fe85b0
+namespace ns_VATSUtils_StopCommandAction {
+class TESForm;
+
+class TBO_InstanceData
+{
+public:
+    virtual ~TBO_InstanceData();
+
+    volatile long uiRefCount;  // +08
+};
+
+class TESObjectWEAP
+{
+public:
+    class InstanceData : public TBO_InstanceData
+    {
+    public:
+        uint64_t uiUnknown10;
+        uint64_t uiUnknown18;
+        uint64_t uiUnknown20;
+        uint64_t uiUnknown28;
+        uint64_t uiUnknown30;
+        uint64_t uiUnknown38;
+        uint64_t uiUnknown40;
+        uint64_t uiUnknown48;
+        uint64_t uiUnknown50;
+        uint64_t uiUnknown58;
+        uint64_t uiUnknown60;
+        uint64_t uiUnknown68;
+        uint64_t uiUnknown70;
+        uint64_t uiUnknown78;
+        uint64_t uiUnknown80;
+        uint64_t uiUnknown88;
+        uint64_t uiUnknown90;
+        uint64_t uiUnknown98;
+        uint64_t uiUnknownA0;
+        uint64_t uiUnknownA8;
+        uint64_t uiUnknownB0;
+        uint64_t uiUnknownB8;
+        uint64_t uiUnknownC0;
+        uint64_t uiUnknownC8;
+        uint64_t uiUnknownD0;
+        uint64_t uiUnknownD8;
+        uint64_t uiUnknownE0;
+        uint64_t uiUnknownE8;
+        uint64_t uiUnknownF0;
+        uint64_t uiUnknownF8;
+        uint64_t uiUnknown100;
+        uint64_t uiUnknown108;
+        uint32_t uiFlags;  // +110, weapon flags
+    };
+
+    // fields +00..+197: meaning unknown
+    uint64_t uiUnknown00;
+    uint64_t uiUnknown08;
+    uint64_t uiUnknown10;
+    uint64_t uiUnknown18;
+    uint64_t uiUnknown20;
+    uint64_t uiUnknown28;
+    uint64_t uiUnknown30;
+    uint64_t uiUnknown38;
+    uint64_t uiUnknown40;
+    uint64_t uiUnknown48;
+    uint64_t uiUnknown50;
+    uint64_t uiUnknown58;
+    uint64_t uiUnknown60;
+    uint64_t uiUnknown68;
+    uint64_t uiUnknown70;
+    uint64_t uiUnknown78;
+    uint64_t uiUnknown80;
+    uint64_t uiUnknown88;
+    uint64_t uiUnknown90;
+    uint64_t uiUnknown98;
+    uint64_t uiUnknownA0;
+    uint64_t uiUnknownA8;
+    uint64_t uiUnknownB0;
+    uint64_t uiUnknownB8;
+    uint64_t uiUnknownC0;
+    uint64_t uiUnknownC8;
+    uint64_t uiUnknownD0;
+    uint64_t uiUnknownD8;
+    uint64_t uiUnknownE0;
+    uint64_t uiUnknownE8;
+    uint64_t uiUnknownF0;
+    uint64_t uiUnknownF8;
+    uint64_t uiUnknown100;
+    uint64_t uiUnknown108;
+    uint64_t uiUnknown110;
+    uint64_t uiUnknown118;
+    uint64_t uiUnknown120;
+    uint64_t uiUnknown128;
+    uint64_t uiUnknown130;
+    uint64_t uiUnknown138;
+    uint64_t uiUnknown140;
+    uint64_t uiUnknown148;
+    uint64_t uiUnknown150;
+    uint64_t uiUnknown158;
+    uint64_t uiUnknown160;
+    uint64_t uiUnknown168;
+    uint64_t uiUnknown170;
+    uint64_t uiUnknown178;
+    uint64_t uiUnknown180;
+    uint64_t uiUnknown188;
+    uint64_t uiUnknown190;
+    InstanceData weaponData;  // +198, the base form's own weapon data (inferred: +198 + 110 = +2A8)
+};
+
+class BGSObjectInstance
+{
+public:
+    BGSObjectInstance(TESForm* apObject, TBO_InstanceData* apInstanceData);
+    ~BGSObjectInstance()
+    {
+        TBO_InstanceData* data = spInstanceData;
+        if (data) {
+            if (_InterlockedDecrement(&data->uiRefCount) == 0)
+                delete data;
+        }
+    }
+
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
+};
+
+template <class T>
+class BGSObjectInstanceT : public BGSObjectInstance
+{
+public:
+    BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData)
+        : BGSObjectInstance(reinterpret_cast<TESForm*>(apObject), apInstanceData) {}
+    T* GetObject() const { return reinterpret_cast<T*>(pObject); }
+};
+
+class BGSEquipIndex
+{
+public:
+    uint32_t uiIndex;
+};
+
+class NiAVObject;
+
+class BSIntrusiveRefCounted
+{
+public:
+    volatile unsigned int uiRefCount;  // +00
+};
+
+// Only the size matters here.
+struct HitData
+{
+    uint64_t uiUnknown00;
+    uint64_t uiUnknown08;
+    uint64_t uiUnknown10;
+    uint64_t uiUnknown18;
+    uint64_t uiUnknown20;
+    uint64_t uiUnknown28;
+    uint64_t uiUnknown30;
+    uint64_t uiUnknown38;
+    uint64_t uiUnknown40;
+    uint64_t uiUnknown48;
+    uint64_t uiUnknown50;
+    uint64_t uiUnknown58;
+    uint64_t uiUnknown60;
+    uint64_t uiUnknown68;
+    uint64_t uiUnknown70;
+    uint64_t uiUnknown78;
+    uint64_t uiUnknown80;
+    uint64_t uiUnknown88;
+    uint64_t uiUnknown90;
+    uint64_t uiUnknown98;
+    uint64_t uiUnknownA0;
+    uint64_t uiUnknownA8;
+    uint64_t uiUnknownB0;
+    uint64_t uiUnknownB8;
+    uint64_t uiUnknownC0;
+    uint64_t uiUnknownC8;
+    uint64_t uiUnknownD0;
+    uint64_t uiUnknownD8;
+};
+
+class VATSCommand : public BSIntrusiveRefCounted
+{
+public:
+    unsigned int eAction;                 // +004 ActionPoints::Action
+    unsigned int hTarget;                 // +008 BSPointerHandle<TESObjectREFR>
+    unsigned int eLimb;                   // +00C BGSBodyPartDefs::LIMB_ENUM
+    NiAVObject* spAimAtObj;               // +010 NiPointer<NiAVObject>
+    uint64_t uiUnknown18;                 // +018 padding before hitData
+    HitData hitData;                      // +020
+    class SpellItem* pMeleeImpactEffect;  // +100
+    float fActionPointCost;               // +108
+    float fMinActionTime;                 // +10C
+    float fActionExecuteDelay;            // +110
+    float fFakeShotFrequency;             // +114
+    float fDamageMult;                    // +118
+    unsigned int uiLoadedAmmoCount;       // +11C
+    unsigned char ucFireShots;            // +120
+    bool bStranger : 1;                   // +121
+    bool bParalyzingPalm : 1;
+    bool bLeftHandCast : 1;
+    bool bExecuteAction : 1;
+    bool bActionExecuteSuccess : 1;
+    bool bNextShotCausesCritical : 1;
+    bool bSpendCriticalCharge : 1;
+    bool bAttackChanceHit : 1;
+    bool bShotFired : 1;                  // +122
+    bool bCriticalAttack : 1;
+    bool bSyncedAnim : 1;
+    bool bAttemptChain : 1;
+    bool bAllowWarp : 1;
+    bool bMeleeSneakAttack : 1;
+};
+
+class Actor
+{
+public:
+    BGSEquipIndex GetWeaponEquipIndex(const BGSObjectInstanceT<TESObjectWEAP>& arWeapon) const;
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex aEquipIndex) const;
+    void InterruptAttack();
+};
+
+namespace VATSUtils
+{
+    void StopCommandAction(const VATSCommand& arCommand, Actor& arActor);
+}
+
+// src: PC_PDB_2019 0x140fe85b0
+void VATSUtils::StopCommandAction(const VATSCommand& arCommand, Actor& arActor)
+{
+    if (!arCommand.bActionExecuteSuccess)
+        return;
+
+    BGSObjectInstanceT<TESObjectWEAP> kWeapon = arActor.GetCurrentWeapon(arActor.GetWeaponEquipIndex(BGSObjectInstanceT<TESObjectWEAP>(0, 0)));
+    if (kWeapon.pObject) {
+        bool bInterrupt = kWeapon.spInstanceData
+            ? ((static_cast<const TESObjectWEAP::InstanceData*>(kWeapon.spInstanceData)->uiFlags & 0x8000) != 0)
+            : ((kWeapon.GetObject()->weaponData.uiFlags & 0x8000) != 0);
+        if (bInterrupt)
+            arActor.InterruptAttack();
+    }
+}
+}   // namespace ns_VATSUtils_StopCommandAction
+
+// @f4 0x140fe8750
+namespace ns_lambda_bea43af5_operator_call {
+class HandleManager;
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: PC_PDB_2019 (BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    // The copy constructor is written out, so a handle passed by value goes through a copy on the stack.
+    BSPointerHandle(const BSPointerHandle& arHandle) : m_handle(arHandle.m_handle) {}
+
+    Handle m_handle;
+};
+
+// src: RTTI (BSHandleRefObject; its NiRefObject base, which owns the virtual functions and the count, is folded in)
+// src: modding-community layout (DeleteThis in virtual slot 1, the count at 08)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    // src: reasoned name (drops one reference; the low 10 bits of the count hold the references)
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    long m_uiRefCount;          // 08
+};
+
+// src: RTTI (TESObjectREFR: TESForm at 0, BSHandleRefObject at 20)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: RTTI (Actor, a TESObjectREFR; form type 0x41)
+class Actor : public TESObjectREFR
+{
+};
+
+// src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
+// Holds the pointer only: the reference it stands for is dropped by BSScopedHandleRef below.
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+
+    T* m_pObject;
+};
+
+// src: reasoned name (owns the reference a handle lookup returned and drops it when it goes out of scope)
+template <class T>
+class BSScopedHandleRef
+{
+public:
+    explicit BSScopedHandleRef(const NiPointer<T>& arPointer) : spPointer(arPointer) {}
+    ~BSScopedHandleRef()
+    {
+        if (spPointer.m_pObject)
+            spPointer.m_pObject->DecRefCount();
+    }
+
+    operator T*() const { return spPointer.m_pObject; }
+    T* operator->() const { return spPointer.m_pObject; }
+
+    NiPointer<T> spPointer;
+
+private:
+    BSScopedHandleRef(const BSScopedHandleRef&);
+    BSScopedHandleRef& operator=(const BSScopedHandleRef&);
+};
+
+// src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR,HandleManager>)
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // src: PC_PDB_2019 0x14000ac90
+    static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
+};
+
+// src: reasoned name (looks a reference up by its handle)
+inline NiPointer<TESObjectREFR> LookupRefByHandle(const BSPointerHandle<TESObjectREFR>& arHandle)
+{
+    NiPointer<TESObjectREFR> spref;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arHandle, spref);
+    return spref;
+}
+
+// src: PC_PDB_2019 (MemoryManager)
+class MemoryManager
+{
+public:
+    // src: PC_PDB_2019 0x141b0efd0
+    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
+
+protected:
+    // src: PC_PDB_2019 0x141b0f450
+    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
+
+public:
+    // src: reasoned name (the heap, set up on first use)
+    static MemoryManager& GetHeap();
+};
+
+extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
+extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
+
+inline MemoryManager& MemoryManager::GetHeap()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+}
+
+// src: PC_PDB_2019 (BSIntrusiveRefCounted: the count at 00)
+class BSIntrusiveRefCounted
+{
+public:
+    volatile long uiRefCount;   // 00
+};
+
+// src: PC_PDB_2019 (HitData; 0xe0 bytes, the size taken from the layout of VATSCommand)
+// src: reasoned layout (16-byte aligned, as its offset in VATSCommand shows; the members are not used here and
+// stand as 8-byte words)
+class __declspec(align(16)) HitData
+{
+public:
+    uint64_t unk00;       // 00
+    uint64_t unk08;       // 08
+    uint64_t unk10;       // 10
+    uint64_t unk18;       // 18
+    uint64_t unk20;       // 20
+    uint64_t unk28;       // 28
+    uint64_t unk30;       // 30
+    uint64_t unk38;       // 38
+    uint64_t unk40;       // 40
+    uint64_t unk48;       // 48
+    uint64_t unk50;       // 50
+    uint64_t unk58;       // 58
+    uint64_t unk60;       // 60
+    uint64_t unk68;       // 68
+    uint64_t unk70;       // 70
+    uint64_t unk78;       // 78
+    uint64_t unk80;       // 80
+    uint64_t unk88;       // 88
+    uint64_t unk90;       // 90
+    uint64_t unk98;       // 98
+    uint64_t unka0;       // a0
+    uint64_t unka8;       // a8
+    uint64_t unkb0;       // b0
+    uint64_t unkb8;       // b8
+    uint64_t unkc0;       // c0
+    uint64_t unkc8;       // c8
+    uint64_t unkd0;       // d0
+    uint64_t unkd8;       // d8
+};
+
+// src: PC_PDB_2019 (ActionPoints::Action)
+namespace ActionPoints
+{
+    enum Action
+    {
+        // src: reasoned name (the action a playback of an impact uses)
+        kAction12 = 12
+    };
+}
+
+// src: PC_PDB_2019 (BGSBodyPartDefs::LIMB_ENUM)
+namespace BGSBodyPartDefs
+{
+    enum LIMB_ENUM
+    {
+        // src: reasoned name (no limb)
+        LIMB_NONE = -1
+    };
+}
+
+class NiAVObject;
+class SpellItem;
+
+// src: PC_PDB_2019 (VATSCommand: BSIntrusiveRefCounted at 00; 0x130 bytes)
+class VATSCommand : public BSIntrusiveRefCounted
+{
+public:
+    // src: PC_PDB_2019 0x140fdf800
+    VATSCommand();
+
+    // Commands are allocated from the game heap.
+    void* operator new(size_t aSize) { return MemoryManager::GetHeap().Allocate(aSize, 0, false); }
+    void operator delete(void* apMemory);
+
+    ActionPoints::Action eAction;             // 04
+    BSPointerHandle<TESObjectREFR> hTarget;   // 08
+    BGSBodyPartDefs::LIMB_ENUM eLimb;         // 0c
+    NiAVObject* spAimAtObj;                   // 10  NiPointer<NiAVObject>
+    HitData hitData;                          // 20
+    SpellItem* pMeleeImpactEffect;            // 100
+    float fActionPointCost;                   // 108
+    float fMinActionTime;                     // 10c
+    float fActionExecuteDelay;                // 110
+    float fFakeShotFrequency;                 // 114
+    float fDamageMult;                        // 118
+    unsigned int uiLoadedAmmoCount;           // 11c
+    unsigned char ucFireShots;                // 120
+    bool bStranger : 1;                       // 121
+    bool bParalyzingPalm : 1;
+    bool bLeftHandCast : 1;
+    bool bExecuteAction : 1;
+    bool bActionExecuteSuccess : 1;
+    bool bNextShotCausesCritical : 1;
+    bool bSpendCriticalCharge : 1;
+    bool bAttackChanceHit : 1;
+    bool bShotFired : 1;                      // 122
+    bool bCriticalAttack : 1;
+    bool bSyncedAnim : 1;
+    bool bAttemptChain : 1;
+    bool bAllowWarp : 1;
+    bool bMeleeSneakAttack : 1;
+};
+
+static_assert(sizeof(VATSCommand) == 0x130, "VATSCommand is 0x130 bytes");
+
+// src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount<VATSCommand>)
+template <class T>
+struct BSTSmartPointerIntrusiveRefCount
+{
+    // src: PC_PDB_2019 0x1402bfcd0
+    static void Release(T* apPtr);
+};
+
+// src: PC_PDB_2019 (BSTSmartPointer<VATSCommand,BSTSmartPointerIntrusiveRefCount>: the pointer at 00)
+template <class T>
+class BSTSmartPointer
+{
+public:
+    explicit BSTSmartPointer(T* apPtr) : pPtr(apPtr)
+    {
+        if (pPtr)
+            _InterlockedIncrement(&pPtr->uiRefCount);
+    }
+    ~BSTSmartPointer() { BSTSmartPointerIntrusiveRefCount<T>::Release(pPtr); }
+
+    T& operator*() const { return *pPtr; }
+
+    T* pPtr;   // 00
+
+private:
+    BSTSmartPointer(const BSTSmartPointer&);
+    BSTSmartPointer& operator=(const BSTSmartPointer&);
+};
+
+// src: PC_PDB_2019 (VATS)
+class VATS
+{
+public:
+    // src: PC_PDB_2019 0x140fdfef0
+    static void InitializeCommand(VATSCommand& arCommand, BSPointerHandle<TESObjectREFR> ahTarget,
+        ActionPoints::Action aeAction);
+    // src: PC_PDB_2019 0x140fe1d30
+    void DoVATSPlayback(VATSCommand& arCommand, bool abForce);
+};
+
+// src: PC_PDB_2019 (Projectile::ImpactData)
+// src: reasoned layout (the hit point and normal, the collision object, the handle of the reference hit at 20)
+class Projectile
+{
+public:
+    struct ImpactData
+    {
+        float fLocationX;                             // 00
+        float fLocationY;                             // 04
+        float fLocationZ;                             // 08
+        float fNormalX;                               // 0c
+        float fNormalY;                               // 10
+        float fNormalZ;                               // 14
+        void* pCollisionObject;                       // 18
+        BSPointerHandle<TESObjectREFR> hCollidee;     // 20
+    };
+};
+
+// src: PC_PDB_2019 (BSContainer::ForEachResult, the answer of a for-each callback)
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+// src: PC_PDB_2019 (the closure of a lambda in Game/AI/Combat/VATS.cpp; it captures the VATS object)
+struct lambda_bea43af5cffa8f74d423a1e8cbae9f91
+{
+    BSContainer::ForEachResult operator()(const Projectile::ImpactData& arImpact) const;
+
+    VATS* pVATS;   // 00
+};
+
+// src: reasoned name (the reference as an actor, or null when it is not an actor reference)
+inline Actor* AsActor(TESObjectREFR* apRef)
+{
+    return apRef->cFormType == 0x41 ? static_cast<Actor*>(apRef) : 0;
+}
+
+// src: PC_PDB_2019 0x140fe8750
+// Plays back in VATS the first impact that hit an actor; the walk over the impacts stops there.
+BSContainer::ForEachResult lambda_bea43af5cffa8f74d423a1e8cbae9f91::operator()(const Projectile::ImpactData& arImpact) const
+{
+    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    // Look up the reference the impact hit.
+    // Q14: the looked-up pointer is copied into a second holder that owns the release; one owning holder handed
+    // straight to the lookup re-reads the pointer from the stack and tests it again before the release.
+    BSScopedHandleRef<TESObjectREFR> spimpactRef(LookupRefByHandle(arImpact.hCollidee));
+    if (spimpactRef) {
+        // Q14: the actor test goes through an inline helper; written in place (conditional or if) the compiler
+        // folds it into the null test and drops the separate test of the cast pointer.
+        if (AsActor(spimpactRef)) {
+            // Build a command aimed at the reference and play it back.
+            BSTSmartPointer<VATSCommand> spCommand(new VATSCommand);
+            VATS::InitializeCommand(*spCommand, arImpact.hCollidee, ActionPoints::kAction12);
+            pVATS->DoVATSPlayback(*spCommand, false);
+            eResult = BSContainer::kStop;
+        }
+    }
+    return eResult;
+}
+}   // namespace ns_lambda_bea43af5_operator_call
+
+// @f4 0x140fe8870
+namespace ns_lambda_e0e0cb45_operator_call {
+// lambda_e0e0cb45_operator_call (Game/AI/Combat/VATS.cpp): a lambda handed to a ConditionalRemove over the queued VATS commands.
+// A melee command is dropped when its target is gone or dead, or, for commands flagged that way, when the target
+// still has more health than the threshold at iVATSStrangerMaxHP_uValue_str. Other commands are kept.
+
+// src: PC_PDB_2019 (NiRefObject, reduced: the vtable slot 1 deleter and the count)
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    volatile long m_uiRefCount;   // 08
+};
+
+// src: RTTI (BSHandleRefObject: the low 10 bits of the count are references, the rest handle bits)
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+// src: PC_PDB_2019 (TESForm, reduced: virtual slots 0-191 only keep the slot numbers)
+class TESForm
+{
+public:
+    virtual void VirtualSlot00();
+    virtual void VirtualSlot01();
+    virtual void VirtualSlot02();
+    virtual void VirtualSlot03();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot05();
+    virtual void VirtualSlot06();
+    virtual void VirtualSlot07();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot09();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot11();
+    virtual void VirtualSlot12();
+    virtual void VirtualSlot13();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot15();
+    virtual void VirtualSlot16();
+    virtual void VirtualSlot17();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot19();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot21();
+    virtual void VirtualSlot22();
+    virtual void VirtualSlot23();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot25();
+    virtual void VirtualSlot26();
+    virtual void VirtualSlot27();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot29();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot31();
+    virtual void VirtualSlot32();
+    virtual void VirtualSlot33();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot35();
+    virtual void VirtualSlot36();
+    virtual void VirtualSlot37();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot39();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot41();
+    virtual void VirtualSlot42();
+    virtual void VirtualSlot43();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot45();
+    virtual void VirtualSlot46();
+    virtual void VirtualSlot47();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot49();
+    virtual void VirtualSlot50();
+    virtual void VirtualSlot51();
+    virtual void VirtualSlot52();
+    virtual void VirtualSlot53();
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot55();
+    virtual void VirtualSlot56();
+    virtual void VirtualSlot57();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot59();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot61();
+    virtual void VirtualSlot62();
+    virtual void VirtualSlot63();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot65();
+    virtual void VirtualSlot66();
+    virtual void VirtualSlot67();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot69();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot71();
+    virtual void VirtualSlot72();
+    virtual void VirtualSlot73();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot75();
+    virtual void VirtualSlot76();
+    virtual void VirtualSlot77();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot79();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot81();
+    virtual void VirtualSlot82();
+    virtual void VirtualSlot83();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot85();
+    virtual void VirtualSlot86();
+    virtual void VirtualSlot87();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot89();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot91();
+    virtual void VirtualSlot92();
+    virtual void VirtualSlot93();
+    virtual void VirtualSlot94();
+    virtual void VirtualSlot95();
+    virtual void VirtualSlot96();
+    virtual void VirtualSlot97();
+    virtual void VirtualSlot98();
+    virtual void VirtualSlot99();
+    virtual void VirtualSlot100();
+    virtual void VirtualSlot101();
+    virtual void VirtualSlot102();
+    virtual void VirtualSlot103();
+    virtual void VirtualSlot104();
+    virtual void VirtualSlot105();
+    virtual void VirtualSlot106();
+    virtual void VirtualSlot107();
+    virtual void VirtualSlot108();
+    virtual void VirtualSlot109();
+    virtual void VirtualSlot110();
+    virtual void VirtualSlot111();
+    virtual void VirtualSlot112();
+    virtual void VirtualSlot113();
+    virtual void VirtualSlot114();
+    virtual void VirtualSlot115();
+    virtual void VirtualSlot116();
+    virtual void VirtualSlot117();
+    virtual void VirtualSlot118();
+    virtual void VirtualSlot119();
+    virtual void VirtualSlot120();
+    virtual void VirtualSlot121();
+    virtual void VirtualSlot122();
+    virtual void VirtualSlot123();
+    virtual void VirtualSlot124();
+    virtual void VirtualSlot125();
+    virtual void VirtualSlot126();
+    virtual void VirtualSlot127();
+    virtual void VirtualSlot128();
+    virtual void VirtualSlot129();
+    virtual void VirtualSlot130();
+    virtual void VirtualSlot131();
+    virtual void VirtualSlot132();
+    virtual void VirtualSlot133();
+    virtual void VirtualSlot134();
+    virtual void VirtualSlot135();
+    virtual void VirtualSlot136();
+    virtual void VirtualSlot137();
+    virtual void VirtualSlot138();
+    virtual void VirtualSlot139();
+    virtual void VirtualSlot140();
+    virtual void VirtualSlot141();
+    virtual void VirtualSlot142();
+    virtual void VirtualSlot143();
+    virtual void VirtualSlot144();
+    virtual void VirtualSlot145();
+    virtual void VirtualSlot146();
+    virtual void VirtualSlot147();
+    virtual void VirtualSlot148();
+    virtual void VirtualSlot149();
+    virtual void VirtualSlot150();
+    virtual void VirtualSlot151();
+    virtual void VirtualSlot152();
+    virtual void VirtualSlot153();
+    virtual void VirtualSlot154();
+    virtual void VirtualSlot155();
+    virtual void VirtualSlot156();
+    virtual void VirtualSlot157();
+    virtual void VirtualSlot158();
+    virtual void VirtualSlot159();
+    virtual void VirtualSlot160();
+    virtual void VirtualSlot161();
+    virtual void VirtualSlot162();
+    virtual void VirtualSlot163();
+    virtual void VirtualSlot164();
+    virtual void VirtualSlot165();
+    virtual void VirtualSlot166();
+    virtual void VirtualSlot167();
+    virtual void VirtualSlot168();
+    virtual void VirtualSlot169();
+    virtual void VirtualSlot170();
+    virtual void VirtualSlot171();
+    virtual void VirtualSlot172();
+    virtual void VirtualSlot173();
+    virtual void VirtualSlot174();
+    virtual void VirtualSlot175();
+    virtual void VirtualSlot176();
+    virtual void VirtualSlot177();
+    virtual void VirtualSlot178();
+    virtual void VirtualSlot179();
+    virtual void VirtualSlot180();
+    virtual void VirtualSlot181();
+    virtual void VirtualSlot182();
+    virtual void VirtualSlot183();
+    virtual void VirtualSlot184();
+    virtual void VirtualSlot185();
+    virtual void VirtualSlot186();
+    virtual void VirtualSlot187();
+    virtual void VirtualSlot188();
+    virtual void VirtualSlot189();
+    virtual void VirtualSlot190();
+    virtual void VirtualSlot191();
+    char m_pad08[0x20 - 0x08];
+};
+
+// src: RTTI (TESObjectREFR : TESForm, BSHandleRefObject, ...)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+public:
+    virtual bool IsDead(bool abNotEssential) const;   // slot 192, src: vtable + shared symbol map
+
+    float GetHealth() const;
+};
+
+// src: PC_PDB_2019 (NiPointer<T> over a BSHandleRefObject count)
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer() : m_pObject(0) {}
+    // Takes over a reference the caller already holds.
+    struct Adopt {};
+    NiPointer(T* apObject, Adopt) : m_pObject(apObject) {}
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    operator T*() const { return m_pObject; }
+    T* operator->() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle<21,5>, BSPointerHandle<T, Handle>)
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned int uiHandle;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle kHandle;
+};
+
+// BSPointerHandleManagerInterface<TESObjectREFR>::GetSmartPointer, with its NiPointer out-param seen as the raw
+// pointer it holds (a reference the caller then owns).
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(BSPointerHandle<TESObjectREFR>& ahHandle, TESObjectREFR*& arpObject);
+
+// The reference a handle points to, or none.
+inline NiPointer<TESObjectREFR> GetSmartPointer(BSPointerHandle<TESObjectREFR>& ahHandle)
+{
+    TESObjectREFR* pObject = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahHandle, pObject);
+    return NiPointer<TESObjectREFR>(pObject, NiPointer<TESObjectREFR>::Adopt());
+}
+
+// src: PC_PDB_2019 (ActionPoints::IsMeleeAttackAction, not bound yet)
+bool ActionPoints_IsAttackAction(unsigned int aeAction);
+
+extern int iVATSStrangerMaxHP_uValue_str;   // health threshold for flagged melee commands
+
+// Whether the target still has more health than the threshold.
+inline bool IsAboveHealthThreshold(const TESObjectREFR* apTarget)
+{
+    int iThreshold = iVATSStrangerMaxHP_uValue_str;
+    return apTarget->GetHealth() > (float)iThreshold;
+}
+
+namespace BSContainer
+{
+    // src: PC_PDB_2019
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+// src: PC_PDB_2019 (VATS command, reduced)
+struct VATSCommand
+{
+    unsigned int uiRefCount;                 // 00
+    unsigned int eAction;                    // 04
+    BSPointerHandle<TESObjectREFR> hTarget;  // 08
+    char m_pad0c[0x121 - 0x0c];
+    unsigned char ucFlags;                   // 121
+};
+
+// The lambda's closure (captures nothing used here).
+struct RemoveInvalidMeleeCommands
+{
+    BSContainer::ForEachResult lambda_e0e0cb45_operator_call(VATSCommand*& arpCommand, bool& abRemove) const throw();
+};
+
+BSContainer::ForEachResult RemoveInvalidMeleeCommands::lambda_e0e0cb45_operator_call(VATSCommand*& arpCommand, bool& abRemove) const throw()
+{
+    if (ActionPoints_IsAttackAction(arpCommand->eAction))
+    {
+        NiPointer<TESObjectREFR> spTarget(GetSmartPointer(arpCommand->hTarget));
+        abRemove = !spTarget || spTarget->IsDead(false) ||
+                   ((arpCommand->ucFlags & 1) && IsAboveHealthThreshold(spTarget));
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace ns_lambda_e0e0cb45_operator_call
+
+// @f4 0x140fe8f10
+namespace ns_VATSUtils_CreateAttackPredictionProjectile {
+// Only the bases and fields this function uses are modelled.
+
+// src: PC_PDB_2019 (class NiRefObject)
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long refCount;  // 08
+};
+
+// The low 10 bits of the count are the reference count; the rest are handle bits.  src: PC_PDB_2019 (class key)
+class BSHandleRefObject : public NiRefObject {
+public:
+    void DecRefCount()
+    {
+        uint32_t newRefCount = _InterlockedDecrement(&refCount);
+        if ((newRefCount & 0x3FF) == 0) {
+            DeleteThis();
+        }
+    }
+};
+
+// src: PC_PDB_2019 (class key)
+template <class T>
+class NiPointer {
+public:
+    NiPointer& operator=(T* object)
+    {
+        if (pObject != object) {
+            if (object) {
+                object->IncRefCount();
+            }
+            T* old = pObject;
+            pObject = object;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    T* pObject;
+};
+
+// src: PC_PDB_2019 (class key)
+class BSIntrusiveRefCounted {
+public:
+    uint32_t DecRef() { return _InterlockedDecrement(&refCount); }
+
+    long refCount;
+};
+
+// src: PC_PDB_2019 (class key)
+class TBO_InstanceData : public BSIntrusiveRefCounted {
+public:
+    // Slot 0, the deleting destructor; called with 1 to destroy and free.  src: reasoned name
+    virtual void DeleteThis(uint32_t flags);
+};
+
+// The reference-count policy of BSTSmartPointer.  src: PC_PDB_2019 (class key)
+struct BSTSmartPointerIntrusiveRefCount {
+    template <class T>
+    static void Release(T* object)
+    {
+        if (object->DecRef() == 0) {
+            object->DeleteThis(1);
+        }
+    }
+};
+
+// src: PC_PDB_2019 (class key)
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    ~BSTSmartPointer()
+    {
+        if (pObject) {
+            RefManager::Release(pObject);
+        }
+    }
+
+    T* pObject;
+};
+
+// src: PC_PDB_2019 (class key)
+class TESForm {
+public:
+    virtual ~TESForm();
+
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+};
+
+// src: PC_PDB_2019 (class key)
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    void IncRefCount();
+};
+
+class ProjectileLaunchData;
+
+// src: PC_PDB_2019 (class key)
+class Projectile : public TESObjectREFR {
+public:
+    // src: PC_PDB_2019 0x140fcada0
+    static bool SetOriginAndDirection(ProjectileLaunchData& launchData);
+};
+
+// src: PC_PDB_2019 (class key)
+class TESAmmo;
+
+// src: PC_PDB_2019 (class key)
+class TESObjectWEAP : public TESForm {
+public:
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0A0;
+    uint64_t unk0A8;
+    uint64_t unk0B0;
+    uint64_t unk0B8;
+    uint64_t unk0C0;
+    uint64_t unk0C8;
+    uint64_t unk0D0;
+    uint64_t unk0D8;
+    uint64_t unk0E0;
+    uint64_t unk0E8;
+    uint64_t unk0F0;
+    uint64_t unk0F8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1A0;
+    uint64_t unk1A8;
+    uint64_t unk1B0;
+    uint64_t unk1B8;
+    uint64_t unk1C0;
+    uint64_t unk1C8;
+    uint64_t unk1D0;
+    uint64_t unk1D8;
+    uint64_t unk1E0;
+    uint64_t unk1E8;
+    uint64_t unk1F0;
+    uint64_t unk1F8;
+    uint64_t unk200;
+    uint64_t unk208;
+    uint64_t unk210;
+    uint64_t unk218;
+    uint64_t unk220;
+    uint64_t unk228;
+    uint64_t unk230;
+    uint64_t unk238;
+    uint64_t unk240;
+    uint64_t unk248;
+    uint64_t unk250;
+    uint64_t unk258;
+    uint64_t unk260;
+    uint64_t unk268;
+    uint64_t unk270;
+    uint64_t unk278;
+    uint64_t unk280;
+    uint64_t unk288;
+    uint64_t unk290;
+    uint64_t unk298;
+    uint64_t unk2A0;
+    uint64_t unk2A8;
+    uint64_t unk2B0;
+    uint64_t unk2B8;
+    uint64_t unk2C0;
+    uint32_t unk2C8;
+    uint16_t unk2CC;
+    uint8_t unk2CE;
+    uint8_t weaponType;  // 2CF  src: reasoned name (7 to 9 are the ranged types)
+};
+
+// src: PC_PDB_2019 (class key)
+class BGSProjectile {
+public:
+    // src: PC_PDB_2019 (enum name); values: src: reasoned name
+    enum BGSProjectileFlags {
+        kTypeBeam = 0x40000,
+        kTypeArrow = 0x400000,
+        kTypeMask = 0x7F0000
+    };
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    uint32_t flags;  // C0  src: reasoned name
+};
+
+// src: PC_PDB_2019 (class key)
+class BGSObjectInstance {
+public:
+    BGSObjectInstance& operator=(const BGSObjectInstance& other);
+
+    TESForm* object;                                // 00
+    BSTSmartPointer<TBO_InstanceData> instanceData;  // 08
+};
+
+// src: PC_PDB_2019 (class key)
+template <class T>
+class BGSObjectInstanceT : public BGSObjectInstance {
+};
+
+// src: PC_PDB_2019 (class key)
+class BGSEquipIndex {
+public:
+    uint32_t index;
+};
+
+// src: PC_PDB_2019 (class key)
+class ProjectileLaunchData {
+public:
+    ProjectileLaunchData();
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    BGSProjectile* projectileBase;   // 18  src: reasoned name
+    TESObjectREFR* shooter;          // 20  src: reasoned name
+    uint64_t unk28;
+    BGSObjectInstance fromWeapon;    // 30  src: reasoned name
+    TESAmmo* fromAmmo;               // 40  src: reasoned name
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint32_t unk90;
+    uint16_t unk94;
+    bool unk96;
+    uint8_t unk97;
+    uint64_t unk98;
+};
+
+// src: PC_PDB_2019 (class key)
+class Actor : public TESObjectREFR {
+public:
+    // src: PC_PDB_2019 0x140dffd00
+    BGSObjectInstanceT<TESObjectWEAP> GetCurrentWeapon(BGSEquipIndex equipIndex) const;
+    // src: PC_PDB_2019 0x140db4ea0
+    TESAmmo* GetCurrentAmmo(BGSEquipIndex equipIndex) const;
+};
+
+// src: PC_PDB_2019 (class key)
+class PlayerCharacter : public Actor {
+};
+
+// src: PC_PDB_2019 0x14034c870
+void* ResolveOverrideWithFallbacks(const void* form, const void* fallback, const void* instanceData);
+
+extern PlayerCharacter* pPlayer_2;
+extern BGSEquipIndex BGSEquipIndex_DEFAULT;
+
+namespace VATSUtils {
+
+// src: PC_PDB_2019 0x140fe8990
+void CreatePredictionProjectile(BGSProjectile::BGSProjectileFlags type, ProjectileLaunchData& launchData, NiPointer<Projectile>& projectile);
+
+// src: PC_PDB_2019 0x140fe8f10
+void CreateAttackPredictionProjectile(NiPointer<Projectile>& projectile)
+{
+    projectile = 0;
+
+    TESAmmo* ammo = 0;
+    BGSObjectInstanceT<TESObjectWEAP> weapon = pPlayer_2->GetCurrentWeapon(BGSEquipIndex_DEFAULT);
+    if (weapon.object) {
+        TESObjectWEAP* weaponForm = static_cast<TESObjectWEAP*>(weapon.object);
+        if (weaponForm->weaponType >= 7 && weaponForm->weaponType <= 9) {
+            ammo = pPlayer_2->GetCurrentAmmo(BGSEquipIndex_DEFAULT);
+        }
+    }
+    if (weapon.object) {
+        BGSProjectile* projectileBase = static_cast<BGSProjectile*>(ResolveOverrideWithFallbacks(weapon.object, ammo, weapon.instanceData.pObject));
+        if (projectileBase) {
+            BGSProjectile::BGSProjectileFlags type = static_cast<BGSProjectile::BGSProjectileFlags>(projectileBase->flags & BGSProjectile::kTypeMask);
+            if (type == BGSProjectile::kTypeArrow || type == BGSProjectile::kTypeBeam) {
+                ProjectileLaunchData launchData;
+                launchData.shooter = pPlayer_2;
+                launchData.projectileBase = projectileBase;
+                launchData.unk96 = true;
+                launchData.fromWeapon = weapon;
+                launchData.fromAmmo = ammo;
+                Projectile::SetOriginAndDirection(launchData);
+                CreatePredictionProjectile(type, launchData, projectile);
+            }
+        }
+    }
+}
+
+}  // namespace VATSUtils
+}   // namespace ns_VATSUtils_CreateAttackPredictionProjectile
+
+// @f4 0x140fe9340
+namespace ns_VATSUtils_SimulatePredictionProjectile {
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+};
+extern const NiPoint3 NiPoint3_ZERO_2;
+extern unsigned BSUntypedPointerHandle_21_5_hNull;
+template <int Bits, int Age> class BSUntypedPointerHandle {
+public:
+  unsigned uiHandle;
+  BSUntypedPointerHandle() : uiHandle(BSUntypedPointerHandle_21_5_hNull) {}
+  BSUntypedPointerHandle(const BSUntypedPointerHandle &other)
+      : uiHandle(other.uiHandle) {}
+};
+template <class T, class H = BSUntypedPointerHandle<21, 5>>
+class BSPointerHandle : public H {};
+
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long uiRefCount;
+  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
+  void DecRefCount() throw() {
+    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
+      DeleteThis();
+  }
+};
+template <class T> class NiPointer {
+public:
+  T *pObject;
+  NiPointer() : pObject(0) {}
+  ~NiPointer() throw() {
+    if (pObject)
+      pObject->DecRefCount();
+  }
+  NiPointer &operator=(T *apObject) throw() {
+    T *pold = pObject;
+    if (pold != apObject) {
+      if (apObject)
+        apObject->IncRefCount();
+      pObject = apObject;
+      if (pold)
+        pold->DecRefCount();
+    }
+    return *this;
+  }
+  operator T *() const { return pObject; }
+  T *operator->() const { return pObject; }
+};
+
+template <class Handle> class BSPointerHandleManager {
+public:
+  struct Entry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+  };
+};
+class HandleManager
+    : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5>> {};
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry
+    BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(const BSPointerHandle<T> &aHandle,
+                              NiPointer<T> &spSmartPointerOut) throw();
+};
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
+    const BSPointerHandle<T> &aHandle,
+    NiPointer<T> &spSmartPointerOut) throw() {
+  const unsigned int iBits = aHandle.uiHandle;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    BSPointerHandleManager<BSUntypedPointerHandle<21, 5>>::Entry &rEntry =
+        BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
+        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >>
+         11) != iIndex) {
+      spSmartPointerOut = 0;
+    }
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut.pObject != 0;
+}
+
+template <class T> class BSPointerHandleSmartPointer : public NiPointer<T> {
+public:
+  BSPointerHandleSmartPointer(BSPointerHandle<T> aHandle) throw() {
+    BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(aHandle,
+                                                                       *this);
+  }
+};
+
+class TESForm {
+public:
+  virtual ~TESForm();
+  char formState[18];
+  unsigned char formType;
+  char formTail[5];
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+  char referenceState[0xd0 - 0x30];
+  NiPoint3 location;
+  char otherData[0x110 - 0xdc];
+  void SetLocationOnReference(const NiPoint3 &);
+};
+
+class BGSProjectile {
+public:
+  char formState[192];
+  unsigned typeAndFlags;
+  bool IsBeamLike() const { return (typeAndFlags & 0x7f0000) == 0x400000; }
+};
+class Projectile : public TESObjectREFR {
+public:
+  class ImpactData {
+  public:
+    NiPoint3 location;
+    char impactState[20];
+    BSPointerHandle<TESObjectREFR> collidee;
+  };
+  struct ImpactArray : BSTArrayHeapAllocator, BSTArrayBase {
+    ImpactData *first() const {
+      if (!size)
+        return 0;
+      return static_cast<ImpactData *>(data);
+    }
+  } ImpactsA;
+  char trajectory[0x1ac - 0x128];
+  BSPointerHandle<TESObjectREFR> hDesiredTarget;
+  char movement[0x220 - 0x1b0];
+  float fRange;
+  char travel[0x254 - 0x224];
+  float fDistanceMoved;
+  char state[8];
+  unsigned __int64 uiFlags;
+  BGSProjectile *GetProjectileBase() const;
+  const ImpactData *GetImpactData() const;
+  void AimAtPoint(const NiPoint3 &);
+  void Move(const NiPoint3 &, const NiPoint3 &);
+  void Move(float);
+  void RemoveImpacts();
+};
+class NiAVObject {
+public:
+  char transformData[160];
+  NiPoint3 translate;
+};
+class Actor : public TESObjectREFR {};
+extern Actor *pPlayer_2;
+extern unsigned BGSEquipIndex_DEFAULT;
+extern void CombatUtilities_CalculateAnticipatedLocation(TESObjectREFR *, float, NiPoint3 &);
+extern NiAVObject *Actor_GetFireNode(const Actor *, unsigned);
+extern int Actor_RequestLOSLocation(Actor *, Actor *, int);
+struct ActorMethods {
+  void *previous[275];
+  NiPoint3 *(*GetLOSLocation)(Actor *, NiPoint3 *, int);
+};
+namespace VATSUtils {
+// src: PC_PDB_2019 0x140fe9340
+void SimulatePredictionProjectile(Projectile &arProjectile,
+                                  NiPointer<TESObjectREFR> &aspCollidedRef) {
+  float elapsed = 0;
+  if (arProjectile.GetProjectileBase()->IsBeamLike()) {
+    NiPoint3 ptfrom = pPlayer_2->location;
+    if (!(ptfrom.z >= arProjectile.location.z))
+      ptfrom.z = arProjectile.location.z;
+    arProjectile.Move(ptfrom, arProjectile.location);
+  }
+  const Projectile::ImpactData *impact = arProjectile.ImpactsA.first();
+  if (!(arProjectile.uiFlags & 1)) {
+    while (!impact && arProjectile.fDistanceMoved <= arProjectile.fRange &&
+           !(elapsed >= 10.0f)) {
+      if (arProjectile.hDesiredTarget.uiHandle) {
+        NiPoint3 targetLoc = NiPoint3_ZERO_2;
+        BSPointerHandleSmartPointer<TESObjectREFR> sptarget(
+            arProjectile.hDesiredTarget);
+        CombatUtilities_CalculateAnticipatedLocation(sptarget.pObject, elapsed, targetLoc);
+        arProjectile.AimAtPoint(targetLoc);
+      }
+      arProjectile.Move(0.033f);
+      impact = arProjectile.GetImpactData();
+      elapsed += 0.033f;
+    }
+  }
+  if (impact) {
+    BSPointerHandleManagerInterface<
+        TESObjectREFR, HandleManager>::GetSmartPointer(impact->collidee,
+                                                       aspCollidedRef);
+    if (aspCollidedRef.pObject) {
+      arProjectile.RemoveImpacts();
+      if (arProjectile.GetProjectileBase()->IsBeamLike()) {
+        NiAVObject *node = Actor_GetFireNode(pPlayer_2, BGSEquipIndex_DEFAULT);
+        if (node) {
+          NiPoint3 testLocFrom3rdP = node->translate;
+          NiPoint3 collideeAnticipatedLoc = NiPoint3_ZERO_2;
+          Actor *actor = aspCollidedRef.pObject->formType == 65
+                             ? static_cast<Actor *>(
+                                   static_cast<TESObjectREFR *>(aspCollidedRef))
+                             : 0;
+          if (actor) {
+            NiPoint3 location;
+            int kind = Actor_RequestLOSLocation(pPlayer_2, actor, 3);
+            collideeAnticipatedLoc =
+                *(*reinterpret_cast<ActorMethods **>(actor))
+                     ->GetLOSLocation(actor, &location, kind);
+          } else
+            collideeAnticipatedLoc = impact->location;
+          arProjectile.SetLocationOnReference(testLocFrom3rdP);
+          arProjectile.Move(testLocFrom3rdP, collideeAnticipatedLoc);
+          impact = arProjectile.ImpactsA.first();
+          if (impact) {
+            NiPointer<TESObjectREFR> spcollideeFrom3rdP;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::
+                GetSmartPointer(impact->collidee, spcollideeFrom3rdP);
+            if (spcollideeFrom3rdP.pObject &&
+                spcollideeFrom3rdP.pObject != aspCollidedRef.pObject) {
+              NiPointer<TESObjectREFR> old;
+              old.pObject = aspCollidedRef.pObject;
+              if (old.pObject)
+                aspCollidedRef.pObject = 0;
+            }
+            arProjectile.RemoveImpacts();
+          }
+        }
+      }
+    }
+  }
+}
+} // namespace VATSUtils
+}   // namespace ns_VATSUtils_SimulatePredictionProjectile
+
+// @f4 0x140feb400
+namespace ns_WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call {
+namespace BSContainer
+{
+enum ForEachResult { kStop = 0, kContinue = 1 };
+}
+
+template <int INDEX_BITS, int AGE_BITS>
+class BSUntypedPointerHandle
+{
+public:
+    enum
+    {
+        INDEX_MASK = (1u << INDEX_BITS) - 1,
+        AGE_MASK = ((1u << AGE_BITS) - 1) << INDEX_BITS,
+        IN_USE_BIT = 1u << (INDEX_BITS + AGE_BITS)
+    };
+
+    uint32_t uiHandle;   // name is a guess
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle : public Handle
+{
+};
+class HandleManager;
+class MagicItem;
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    long m_uiRefCount;   // +0x08
+};
+
+// The low 10 bits of the count are references, the rest are handle data.
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3FF) == 0)
+            DeleteThis();
+    }
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer(T* apObject = 0) : m_pObject(apObject)
+    {
+        if (m_pObject)
+            m_pObject->IncRefCount();
+    }
+    ~NiPointer()
+    {
+        if (m_pObject)
+            m_pObject->DecRefCount();
+    }
+    NiPointer& operator=(T* const& apObject)
+    {
+        if (m_pObject != apObject)
+        {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class TESFile;
+struct TESFileContainer { TESFile** pFiles; };
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    TESFileContainer SourceFiles;
+    unsigned int iFormFlags;
+    unsigned int iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+};
+
+class TESObjectREFR : public TESForm, public BSHandleRefObject {};
+class Actor : public TESObjectREFR
+{
+public:
+    bool WouldSpellKill(Actor* apAttacker, MagicItem* apSpell, bool abFlag, float& arDamage, float& arDelay, bool abFlag2);
+};
+
+template <class T>
+class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
+{
+public:
+    T* Data() const { return static_cast<T*>(data); }
+};
+
+class CombatTarget;
+
+struct CombatMember
+{
+    BSPointerHandle<Actor> hActor;   // name is a guess
+    uint64_t uiUnknown8;             // meaning unknown
+    uint64_t uiUnknown10;            // meaning unknown
+};
+
+class CombatGroup
+{
+public:
+    uint32_t uiGroupID;
+    uint32_t uiGroupNum;
+    BSTArray<CombatTarget> TargetArray;
+    BSTArray<CombatMember> MemberArray;
+};
+
+// One slot of the global reference handle table (names are guesses).
+struct HandleEntry
+{
+    uint32_t uiBits;             // +0x00 age bits and the in-use bit, as in a handle
+    BSHandleRefObject* pObject;  // +0x08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];  // the handle table of HandleManager
+
+template <class T, class Manager>
+class BSPointerHandleManagerInterface
+{
+public:
+    // Inline in the engine header; the game keeps an out-of-line copy of it per type.
+    static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& aspObject)
+    {
+        typedef BSUntypedPointerHandle<21, 5> Handle;
+        uint32_t uiHandle = ahHandle.uiHandle;
+        if (uiHandle)
+        {
+            uint32_t uiIndex = uiHandle & Handle::INDEX_MASK;
+            uint32_t uiAge = uiHandle & Handle::AGE_MASK;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            aspObject = static_cast<T*>(rEntry.pObject);
+            // The handle index is kept in the upper bits of the object's reference count.
+            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
+                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                aspObject = 0;
+        }
+        else
+        {
+            aspObject = 0;
+        }
+        return aspObject != 0;
+    }
+};
+
+class PlayerCharacter : public Actor {};
+extern PlayerCharacter* pPlayer_2;   // the player
+
+namespace
+{
+class WouldKillAllCombatantsAlreadyHaveTargetFunctor
+{
+public:
+    BSContainer::ForEachResult operator()(CombatGroup* apGroup);
+
+    MagicItem* pSpell;   // name is a guess
+    bool bFlag;          // name is a guess
+    bool bResult;        // name is a guess
+};
+
+// src: PC_PDB_2019 0x140feb400
+BSContainer::ForEachResult WouldKillAllCombatantsAlreadyHaveTargetFunctor::operator()(CombatGroup* apGroup)
+{
+    BSContainer::ForEachResult result = BSContainer::kContinue;
+    for (uint32_t i = 0; i < apGroup->MemberArray.size; ++i)
+    {
+        NiPointer<Actor> spactor;
+        BSPointerHandle<Actor> hMember = apGroup->MemberArray.Data()[i].hActor;
+        BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hMember, spactor);
+        if (spactor)
+        {
+            float fdamage = 0.0f;
+            float fdelay = 0.0f;
+            if (!spactor->WouldSpellKill(pPlayer_2, pSpell, bFlag, fdamage, fdelay, true))
+            {
+                bResult = false;
+                i = apGroup->MemberArray.size;
+                result = BSContainer::kStop;
+            }
+        }
+    }
+    return result;
+}
+}
+}   // namespace ns_WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call
+
+// @f4 0x142ab6580
+namespace ns_init_bVATSAllowNoKill {
+// src: PC_PDB_2019 0x142ab6580: bVATSAllowNoKill. One definition, two functions: its dynamic initializer 0x142ab6580 and its atexit
+// destructor 0x142be9340.
+SettingT<INISettingCollection> bVATSAllowNoKill("bVATSAllowNoKill:VATS", false);
+}   // namespace ns_init_bVATSAllowNoKill
+
+// @f4 0x142ab65e0
+namespace ns_init_bVATSCriticalDeathPlayback {
+// src: PC_PDB_2019 0x142ab65e0: bVATSCriticalDeathPlayback. One definition, two functions: its dynamic initializer 0x142ab65e0 and its atexit
+// destructor 0x142be9380.
+SettingT<INISettingCollection> bVATSCriticalDeathPlayback("bVATSCriticalDeathPlayback:VATS", false);
+}   // namespace ns_init_bVATSCriticalDeathPlayback
+
+// @f4 0x142ab6640
+namespace ns_init_bVATSDisable {
+// src: PC_PDB_2019 0x142ab6640: bVATSDisable. One definition, two functions: its dynamic initializer 0x142ab6640 and its atexit
+// destructor 0x142be93c0.
+SettingT<INISettingCollection> bVATSDisable("bVATSDisable:VATS", true);
+}   // namespace ns_init_bVATSDisable
+
+// @f4 0x142ab66a0
+namespace ns_init_bVATSForceRanged {
+// src: PC_PDB_2019 0x142ab66a0: bVATSForceRanged. One definition, two functions: its dynamic initializer 0x142ab66a0 and its atexit
+// destructor 0x142be9400.
+SettingT<INISettingCollection> bVATSForceRanged("bVATSForceRanged:VATS", false);
+}   // namespace ns_init_bVATSForceRanged
+
+// @f4 0x142ab6700
+namespace ns_init_bVATSIgnoreProjectileTest {
+// src: PC_PDB_2019 0x142ab6700: bVATSIgnoreProjectileTest. One definition, two functions: its dynamic initializer 0x142ab6700 and its atexit
+// destructor 0x142be9440.
+SettingT<INISettingCollection> bVATSIgnoreProjectileTest("bVATSIgnoreProjectileTest:VATS", false);
+}   // namespace ns_init_bVATSIgnoreProjectileTest
+
+// @f4 0x142ab6760
+namespace ns_init_bVATSMultipleCombatants {
+// src: PC_PDB_2019 0x142ab6760: bVATSMultipleCombatants. One definition, two functions: its dynamic initializer 0x142ab6760 and its atexit
+// destructor 0x142be9480.
+SettingT<INISettingCollection> bVATSMultipleCombatants("bVATSMultipleCombatants:VATS", false);
+}   // namespace ns_init_bVATSMultipleCombatants
+
+// @f4 0x142ab67c0
+namespace ns_init_bVATSPlayerDeath {
+// src: PC_PDB_2019 0x142ab67c0: bVATSPlayerDeath. One definition, two functions: its dynamic initializer 0x142ab67c0 and its atexit
+// destructor 0x142be94c0.
+SettingT<INISettingCollection> bVATSPlayerDeath("bVATSPlayerDeath:VATS", true);
+}   // namespace ns_init_bVATSPlayerDeath
+
+// @f4 0x142ab6820
+namespace ns_init_bVATSRangedSelective {
+// src: PC_PDB_2019 0x142ab6820: bVATSRangedSelective. One definition, two functions: its dynamic initializer 0x142ab6820 and its atexit
+// destructor 0x142be9500.
+SettingT<INISettingCollection> bVATSRangedSelective("bVATSRangedSelective:VATS", true);
+}   // namespace ns_init_bVATSRangedSelective
+
+// @f4 0x142ab6880
+namespace ns_init_bVatsDebug {
+// src: PC_PDB_2019 0x142ab6880: bVatsDebug. One definition, two functions: its dynamic initializer 0x142ab6880 and its atexit
+// destructor 0x142be9540.
+SettingT<INISettingCollection> bVatsDebug("bVatsDebug:VATS", false);
+}   // namespace ns_init_bVatsDebug
+
+// @f4 0x142ab69f0
+namespace ns_init_fVATSCastingAfterKillDelay {
+// src: PC_PDB_2019 0x142ab69f0: fVATSCastingAfterKillDelay. One definition, two functions: its dynamic initializer 0x142ab69f0 and its atexit
+// destructor 0x142be95c0.
+SettingT<INISettingCollection> fVATSCastingAfterKillDelay("fVATSCastingAfterKillDelay:VATS", 1.2f);
+}   // namespace ns_init_fVATSCastingAfterKillDelay
+
+// @f4 0x142ab6a60
+namespace ns_init_fVATSKillMoveEnd {
+// src: PC_PDB_2019 0x142ab6a60: fVATSKillMoveEnd. One definition, two functions: its dynamic initializer 0x142ab6a60 and its atexit
+// destructor 0x142be9600.
+SettingT<INISettingCollection> fVATSKillMoveEnd("fVATSKillMoveEnd:VATS", 4.0f);
+}   // namespace ns_init_fVATSKillMoveEnd
+
+// @f4 0x142ab6ad0
+namespace ns_init_fVATSLightAngle {
+// src: PC_PDB_2019 0x142ab6ad0: fVATSLightAngle. One definition, two functions: its dynamic initializer 0x142ab6ad0 and its atexit
+// destructor 0x142be9640.
+SettingT<INISettingCollection> fVATSLightAngle("fVATSLightAngle:VATS", 0.0f);
+}   // namespace ns_init_fVATSLightAngle
+
+// @f4 0x142ab6b40
+namespace ns_init_fVATSLightDistance {
+// src: PC_PDB_2019 0x142ab6b40: fVATSLightDistance. One definition, two functions: its dynamic initializer 0x142ab6b40 and its atexit
+// destructor 0x142be9680.
+SettingT<INISettingCollection> fVATSLightDistance("fVATSLightDistance:VATS", 100.0f);
+}   // namespace ns_init_fVATSLightDistance
+
+// @f4 0x142ab6c90
+namespace ns_init_fVATSLightLevelMin {
+// src: PC_PDB_2019 0x142ab6c90: fVATSLightLevelMin. One definition, two functions: its dynamic initializer 0x142ab6c90 and its atexit
+// destructor 0x142be9740.
+SettingT<INISettingCollection> fVATSLightLevelMin("fVATSLightLevelMin:VATS", -100.0f);
+}   // namespace ns_init_fVATSLightLevelMin
+
+// @f4 0x142ab71d0
+namespace ns_init_fVatsLightColorB {
+// src: PC_PDB_2019 0x142ab71d0: fVatsLightColorB. One definition, two functions: its dynamic initializer 0x142ab71d0 and its atexit
+// destructor 0x142be9a40.
+SettingT<INISettingCollection> fVatsLightColorB("fVatsLightColorB:VATS", 0.7f);
+}   // namespace ns_init_fVatsLightColorB
+
+// @f4 0x142ab7240
+namespace ns_init_fVatsLightColorG {
+// src: PC_PDB_2019 0x142ab7240: fVatsLightColorG. One definition, two functions: its dynamic initializer 0x142ab7240 and its atexit
+// destructor 0x142be9a80.
+SettingT<INISettingCollection> fVatsLightColorG("fVatsLightColorG:VATS", 0.7f);
+}   // namespace ns_init_fVatsLightColorG
+
+// @f4 0x142be9340
+namespace ns_atexit_bVATSAllowNoKill {
+// src: PC_PDB_2019 0x142ab6580: bVATSAllowNoKill. One definition, two functions: its dynamic initializer 0x142ab6580 and its atexit
+// destructor 0x142be9340.
+SettingT<INISettingCollection> bVATSAllowNoKill("bVATSAllowNoKill:VATS", false);
+}   // namespace ns_atexit_bVATSAllowNoKill
+
+// @f4 0x142be9380
+namespace ns_atexit_bVATSCriticalDeathPlayback {
+// src: PC_PDB_2019 0x142ab65e0: bVATSCriticalDeathPlayback. One definition, two functions: its dynamic initializer 0x142ab65e0 and its atexit
+// destructor 0x142be9380.
+SettingT<INISettingCollection> bVATSCriticalDeathPlayback("bVATSCriticalDeathPlayback:VATS", false);
+}   // namespace ns_atexit_bVATSCriticalDeathPlayback
+
+// @f4 0x142be93c0
+namespace ns_atexit_bVATSDisable {
+// src: PC_PDB_2019 0x142ab6640: bVATSDisable. One definition, two functions: its dynamic initializer 0x142ab6640 and its atexit
+// destructor 0x142be93c0.
+SettingT<INISettingCollection> bVATSDisable("bVATSDisable:VATS", true);
+}   // namespace ns_atexit_bVATSDisable
+
+// @f4 0x142be9400
+namespace ns_atexit_bVATSForceRanged {
+// src: PC_PDB_2019 0x142ab66a0: bVATSForceRanged. One definition, two functions: its dynamic initializer 0x142ab66a0 and its atexit
+// destructor 0x142be9400.
+SettingT<INISettingCollection> bVATSForceRanged("bVATSForceRanged:VATS", false);
+}   // namespace ns_atexit_bVATSForceRanged
+
+// @f4 0x142be9440
+namespace ns_atexit_bVATSIgnoreProjectileTest {
+// src: PC_PDB_2019 0x142ab6700: bVATSIgnoreProjectileTest. One definition, two functions: its dynamic initializer 0x142ab6700 and its atexit
+// destructor 0x142be9440.
+SettingT<INISettingCollection> bVATSIgnoreProjectileTest("bVATSIgnoreProjectileTest:VATS", false);
+}   // namespace ns_atexit_bVATSIgnoreProjectileTest
+
+// @f4 0x142be9480
+namespace ns_atexit_bVATSMultipleCombatants {
+// src: PC_PDB_2019 0x142ab6760: bVATSMultipleCombatants. One definition, two functions: its dynamic initializer 0x142ab6760 and its atexit
+// destructor 0x142be9480.
+SettingT<INISettingCollection> bVATSMultipleCombatants("bVATSMultipleCombatants:VATS", false);
+}   // namespace ns_atexit_bVATSMultipleCombatants
+
+// @f4 0x142be94c0
+namespace ns_atexit_bVATSPlayerDeath {
+// src: PC_PDB_2019 0x142ab67c0: bVATSPlayerDeath. One definition, two functions: its dynamic initializer 0x142ab67c0 and its atexit
+// destructor 0x142be94c0.
+SettingT<INISettingCollection> bVATSPlayerDeath("bVATSPlayerDeath:VATS", true);
+}   // namespace ns_atexit_bVATSPlayerDeath
+
+// @f4 0x142be9500
+namespace ns_atexit_bVATSRangedSelective {
+// src: PC_PDB_2019 0x142ab6820: bVATSRangedSelective. One definition, two functions: its dynamic initializer 0x142ab6820 and its atexit
+// destructor 0x142be9500.
+SettingT<INISettingCollection> bVATSRangedSelective("bVATSRangedSelective:VATS", true);
+}   // namespace ns_atexit_bVATSRangedSelective
+
+// @f4 0x142be9540
+namespace ns_atexit_bVatsDebug {
+// src: PC_PDB_2019 0x142ab6880: bVatsDebug. One definition, two functions: its dynamic initializer 0x142ab6880 and its atexit
+// destructor 0x142be9540.
+SettingT<INISettingCollection> bVatsDebug("bVatsDebug:VATS", false);
+}   // namespace ns_atexit_bVatsDebug
+
+// @f4 0x142be9580
+namespace ns_atexit_fVATSAttackTimeSecMin {
+// src: PC_PDB_2019 0x142ab6980: fVATSAttackTimeSecMin. One definition, two functions: its dynamic initializer 0x142ab6980 and its atexit
+// destructor 0x142be9580.
+SettingT<INISettingCollection> fVATSAttackTimeSecMin("fVATSAttackTimeSecMin:VATS", 0.3f);
+}   // namespace ns_atexit_fVATSAttackTimeSecMin
+
+// @f4 0x142be95c0
+namespace ns_atexit_fVATSCastingAfterKillDelay {
+// src: PC_PDB_2019 0x142ab69f0: fVATSCastingAfterKillDelay. One definition, two functions: its dynamic initializer 0x142ab69f0 and its atexit
+// destructor 0x142be95c0.
+SettingT<INISettingCollection> fVATSCastingAfterKillDelay("fVATSCastingAfterKillDelay:VATS", 1.2f);
+}   // namespace ns_atexit_fVATSCastingAfterKillDelay
+
+// @f4 0x142be9600
+namespace ns_atexit_fVATSKillMoveEnd {
+// src: PC_PDB_2019 0x142ab6a60: fVATSKillMoveEnd. One definition, two functions: its dynamic initializer 0x142ab6a60 and its atexit
+// destructor 0x142be9600.
+SettingT<INISettingCollection> fVATSKillMoveEnd("fVATSKillMoveEnd:VATS", 4.0f);
+}   // namespace ns_atexit_fVATSKillMoveEnd
+
+// @f4 0x142be9640
+namespace ns_atexit_fVATSLightAngle {
+// src: PC_PDB_2019 0x142ab6ad0: fVATSLightAngle. One definition, two functions: its dynamic initializer 0x142ab6ad0 and its atexit
+// destructor 0x142be9640.
+SettingT<INISettingCollection> fVATSLightAngle("fVATSLightAngle:VATS", 0.0f);
+}   // namespace ns_atexit_fVATSLightAngle
+
+// @f4 0x142be9680
+namespace ns_atexit_fVATSLightDistance {
+// src: PC_PDB_2019 0x142ab6b40: fVATSLightDistance. One definition, two functions: its dynamic initializer 0x142ab6b40 and its atexit
+// destructor 0x142be9680.
+SettingT<INISettingCollection> fVATSLightDistance("fVATSLightDistance:VATS", 100.0f);
+}   // namespace ns_atexit_fVATSLightDistance
+
+// @f4 0x142be96c0
+namespace ns_atexit_fVATSLightElevation {
+// src: PC_PDB_2019 0x142ab6bb0: fVATSLightElevation. One definition, two functions: its dynamic initializer 0x142ab6bb0 and its atexit
+// destructor 0x142be96c0.
+SettingT<INISettingCollection> fVATSLightElevation("fVATSLightElevation:VATS", 100.0f);
+}   // namespace ns_atexit_fVATSLightElevation
+
+// @f4 0x142be9700
+namespace ns_atexit_fVATSLightLevelMax {
+// src: PC_PDB_2019 0x142ab6c20: fVATSLightLevelMax. One definition, two functions: its dynamic initializer 0x142ab6c20 and its atexit
+// destructor 0x142be9700.
+SettingT<INISettingCollection> fVATSLightLevelMax("fVATSLightLevelMax:VATS", 400.0f);
+}   // namespace ns_atexit_fVATSLightLevelMax
+
+// @f4 0x142be9740
+namespace ns_atexit_fVATSLightLevelMin {
+// src: PC_PDB_2019 0x142ab6c90: fVATSLightLevelMin. One definition, two functions: its dynamic initializer 0x142ab6c90 and its atexit
+// destructor 0x142be9740.
+SettingT<INISettingCollection> fVATSLightLevelMin("fVATSLightLevelMin:VATS", -100.0f);
+}   // namespace ns_atexit_fVATSLightLevelMin
+
+// @f4 0x142be9780
+namespace ns_atexit_fVATSPathGenTimeMax {
+// src: PC_PDB_2019 0x142ab6d00: fVATSPathGenTimeMax. One definition, two functions: its dynamic initializer 0x142ab6d00 and its atexit
+// destructor 0x142be9780.
+SettingT<INISettingCollection> fVATSPathGenTimeMax("fVATSPathGenTimeMax:VATS", 1.0f);
+}   // namespace ns_atexit_fVATSPathGenTimeMax
+
+// @f4 0x142be97c0
+namespace ns_atexit_fVATSProjectileHide3DAngleDeg {
+// src: PC_PDB_2019 0x142ab6d70: fVATSProjectileHide3DAngleDeg. One definition, two functions: its dynamic initializer 0x142ab6d70 and its atexit
+// destructor 0x142be97c0.
+SettingT<INISettingCollection> fVATSProjectileHide3DAngleDeg("fVATSProjectileHide3DAngleDeg:VATS", 20.0f);
+}   // namespace ns_atexit_fVATSProjectileHide3DAngleDeg
+
+// @f4 0x142be9800
+namespace ns_atexit_fVATSProjectileMissLimitDeg {
+// src: PC_PDB_2019 0x142ab6de0: fVATSProjectileMissLimitDeg. One definition, two functions: its dynamic initializer 0x142ab6de0 and its atexit
+// destructor 0x142be9800.
+SettingT<INISettingCollection> fVATSProjectileMissLimitDeg("fVATSProjectileMissLimitDeg:VATS", 5.0f);
+}   // namespace ns_atexit_fVATSProjectileMissLimitDeg
+
+// @f4 0x142be9840
+namespace ns_atexit_fVATSRangedLongDistance {
+// src: PC_PDB_2019 0x142ab6e50: fVATSRangedLongDistance. One definition, two functions: its dynamic initializer 0x142ab6e50 and its atexit
+// destructor 0x142be9840.
+SettingT<INISettingCollection> fVATSRangedLongDistance("fVATSRangedLongDistance:VATS", 2500.0f);
+}   // namespace ns_atexit_fVATSRangedLongDistance
+
+// @f4 0x142be9880
+namespace ns_atexit_fVATSRangedLowHealthPercent {
+// src: PC_PDB_2019 0x142ab6ec0: fVATSRangedLowHealthPercent. One definition, two functions: its dynamic initializer 0x142ab6ec0 and its atexit
+// destructor 0x142be9880.
+SettingT<INISettingCollection> fVATSRangedLowHealthPercent("fVATSRangedLowHealthPercent:VATS", 5.0f);
+}   // namespace ns_atexit_fVATSRangedLowHealthPercent
+
+// @f4 0x142be98c0
+namespace ns_atexit_fVATSRangedPercentMin {
+// src: PC_PDB_2019 0x142ab6f30: fVATSRangedPercentMin. One definition, two functions: its dynamic initializer 0x142ab6f30 and its atexit
+// destructor 0x142be98c0.
+SettingT<INISettingCollection> fVATSRangedPercentMin("fVATSRangedPercentMin:VATS", 50.0f);
+}   // namespace ns_atexit_fVATSRangedPercentMin
+
+// @f4 0x142be9900
+namespace ns_atexit_fVATSRangedPercentSneakKill {
+// src: PC_PDB_2019 0x142ab6fa0: fVATSRangedPercentSneakKill. One definition, two functions: its dynamic initializer 0x142ab6fa0 and its atexit
+// destructor 0x142be9900.
+SettingT<INISettingCollection> fVATSRangedPercentSneakKill("fVATSRangedPercentSneakKill:VATS", 20.0f);
+}   // namespace ns_atexit_fVATSRangedPercentSneakKill
+
+// @f4 0x142be9940
+namespace ns_atexit_fVATSRangedPercentTargetNoThreat {
+// src: PC_PDB_2019 0x142ab7010: fVATSRangedPercentTargetNoThreat. One definition, two functions: its dynamic initializer 0x142ab7010 and its atexit
+// destructor 0x142be9940.
+SettingT<INISettingCollection> fVATSRangedPercentTargetNoThreat("fVATSRangedPercentTargetNoThreat:VATS", 10.0f);
+}   // namespace ns_atexit_fVATSRangedPercentTargetNoThreat
+
+// @f4 0x142be9980
+namespace ns_atexit_fVATSRangedTargetLowLevelMult {
+// src: PC_PDB_2019 0x142ab7080: fVATSRangedTargetLowLevelMult. One definition, two functions: its dynamic initializer 0x142ab7080 and its atexit
+// destructor 0x142be9980.
+SettingT<INISettingCollection> fVATSRangedTargetLowLevelMult("fVATSRangedTargetLowLevelMult:VATS", 0.3f);
+}   // namespace ns_atexit_fVATSRangedTargetLowLevelMult
+
+// @f4 0x142be99c0
+namespace ns_atexit_fVATSReloadMinTimeMult {
+// src: PC_PDB_2019 0x142ab70f0: fVATSReloadMinTimeMult. One definition, two functions: its dynamic initializer 0x142ab70f0 and its atexit
+// destructor 0x142be99c0.
+SettingT<INISettingCollection> fVATSReloadMinTimeMult("fVATSReloadMinTimeMult:VATS", 0.66f);
+}   // namespace ns_atexit_fVATSReloadMinTimeMult
+
+// @f4 0x142be9a00
+namespace ns_atexit_fVATSSightedEnterSec {
+// src: PC_PDB_2019 0x142ab7160: fVATSSightedEnterSec. One definition, two functions: its dynamic initializer 0x142ab7160 and its atexit
+// destructor 0x142be9a00.
+SettingT<INISettingCollection> fVATSSightedEnterSec("fVATSSightedEnterSec:VATS", 0.5f);
+}   // namespace ns_atexit_fVATSSightedEnterSec
+
+// @f4 0x142be9a40
+namespace ns_atexit_fVatsLightColorB {
+// src: PC_PDB_2019 0x142ab71d0: fVatsLightColorB. One definition, two functions: its dynamic initializer 0x142ab71d0 and its atexit
+// destructor 0x142be9a40.
+SettingT<INISettingCollection> fVatsLightColorB("fVatsLightColorB:VATS", 0.7f);
+}   // namespace ns_atexit_fVatsLightColorB
+
+// @f4 0x142be9a80
+namespace ns_atexit_fVatsLightColorG {
+// src: PC_PDB_2019 0x142ab7240: fVatsLightColorG. One definition, two functions: its dynamic initializer 0x142ab7240 and its atexit
+// destructor 0x142be9a80.
+SettingT<INISettingCollection> fVatsLightColorG("fVatsLightColorG:VATS", 0.7f);
+}   // namespace ns_atexit_fVatsLightColorG
+
+// @f4 0x142be9ac0
+namespace ns_atexit_fVatsLightColorR {
+// src: PC_PDB_2019 0x142ab72b0: fVatsLightColorR. One definition, two functions: its dynamic initializer 0x142ab72b0 and its atexit
+// destructor 0x142be9ac0.
+SettingT<INISettingCollection> fVatsLightColorR("fVatsLightColorR:VATS", 0.7f);
+}   // namespace ns_atexit_fVatsLightColorR

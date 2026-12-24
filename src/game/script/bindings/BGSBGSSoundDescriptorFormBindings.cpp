@@ -1,0 +1,1706 @@
+// Functions of game/script/bindings/BGSBGSSoundDescriptorFormBindings in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+#include <intrin.h>
+#include <stdint.h>
+#include "NiPoint3.h"
+#include <stddef.h>
+#include <utility>
+#include <new>
+#include "TESForm.h"
+#include "BSFixedString.h"
+
+// @f4 0x14144d420
+namespace ns_lambda_3763db3e_ctor_BGSBGSSoundDescriptorFormBindings {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* lambda_3763db3e_ctor_BGSBGSSoundDescriptorFormBindings(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_lambda_3763db3e_ctor_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144d440
+namespace ns_lambda_3763db3e_operator_call_BGSBGSSoundDescriptorFormBindings {
+// An intrusive handle whose first word holds the controlled object, or null when empty.
+struct RefHandle {
+    void* object;
+};
+
+struct HandleOwner {
+    RefHandle* pending;   // offset 0
+    RefHandle* current;   // offset 8
+};
+
+// BSTSmartPointerPrivate::IfHelperDummy — the error callback installed in handles.  src: string in executable
+void BSTSmartPointerPrivate_IfHelperDummy();
+
+typedef void (*NotifyFn)();
+
+bool lambda_3763db3e_operator_call_BGSBGSSoundDescriptorFormBindings(HandleOwner* owner, RefHandle* other)
+{
+    NotifyFn otherFn = &BSTSmartPointerPrivate_IfHelperDummy;
+    NotifyFn pendingFn = otherFn;
+    if (!owner->pending->object)
+        pendingFn = nullptr;
+    if (!other->object)
+        otherFn = nullptr;
+    if (otherFn == pendingFn)
+        owner->current->object = other;
+    return owner->current->object == nullptr;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144d620
+namespace ns_GameScript_latentMem_Sound_PlayAndWait {
+// src: PC_PDB_2019 0x14144d620
+
+class BSFixedString {
+public:
+    BSFixedString() throw();
+    ~BSFixedString() throw();
+
+    void* data;
+};
+
+class NiAVObject;
+class BGSSoundDescriptorForm;
+class TESForm;
+
+class BSISoundDescriptor {
+public:
+    struct ExtraResolutionData;
+
+    virtual void d00();
+    uint8_t unk_0008[0x18];
+};
+
+class TESObjectREFR {
+public:
+    virtual void v000();
+    virtual void v001();
+    virtual void v002();
+    virtual void v003();
+    virtual void v004();
+    virtual void v005();
+    virtual void v006();
+    virtual void v007();
+    virtual void v008();
+    virtual void v009();
+    virtual void v010();
+    virtual void v011();
+    virtual void v012();
+    virtual void v013();
+    virtual void v014();
+    virtual void v015();
+    virtual void v016();
+    virtual void v017();
+    virtual void v018();
+    virtual void v019();
+    virtual void v020();
+    virtual void v021();
+    virtual void v022();
+    virtual void v023();
+    virtual void v024();
+    virtual void v025();
+    virtual void v026();
+    virtual void v027();
+    virtual void v028();
+    virtual void v029();
+    virtual void v030();
+    virtual void v031();
+    virtual void v032();
+    virtual void v033();
+    virtual void v034();
+    virtual void v035();
+    virtual void v036();
+    virtual void v037();
+    virtual void v038();
+    virtual void v039();
+    virtual void v040();
+    virtual void v041();
+    virtual void v042();
+    virtual void v043();
+    virtual void v044();
+    virtual void v045();
+    virtual void v046();
+    virtual void v047();
+    virtual void v048();
+    virtual void v049();
+    virtual void v050();
+    virtual void v051();
+    virtual void v052();
+    virtual void v053();
+    virtual void v054();
+    virtual void v055();
+    virtual void v056();
+    virtual void v057();
+    virtual void v058();
+    virtual void v059();
+    virtual void v060();
+    virtual void v061();
+    virtual void v062();
+    virtual void v063();
+    virtual void v064();
+    virtual void v065();
+    virtual void v066();
+    virtual void v067();
+    virtual void v068();
+    virtual void v069();
+    virtual void v070();
+    virtual void v071();
+    virtual void v072();
+    virtual void v073();
+    virtual void v074();
+    virtual void v075();
+    virtual void v076();
+    virtual void v077();
+    virtual void v078();
+    virtual void v079();
+    virtual void v080();
+    virtual void v081();
+    virtual void v082();
+    virtual void v083();
+    virtual void v084();
+    virtual void v085();
+    virtual void v086();
+    virtual void v087();
+    virtual void v088();
+    virtual void v089();
+    virtual void v090();
+    virtual void v091();
+    virtual void v092();
+    virtual void v093();
+    virtual void v094();
+    virtual void v095();
+    virtual void v096();
+    virtual void v097();
+    virtual void v098();
+    virtual void v099();
+    virtual void v100();
+    virtual void v101();
+    virtual void v102();
+    virtual void v103();
+    virtual void v104();
+    virtual void v105();
+    virtual void v106();
+    virtual void v107();
+    virtual void v108();
+    virtual void v109();
+    virtual void v110();
+    virtual void v111();
+    virtual void v112();
+    virtual void v113();
+    virtual void v114();
+    virtual void v115();
+    virtual void v116();
+    virtual void v117();
+    virtual void v118();
+    virtual void v119();
+    virtual void v120();
+    virtual void v121();
+    virtual void v122();
+    virtual void v123();
+    virtual void v124();
+    virtual void v125();
+    virtual void v126();
+    virtual void v127();
+    virtual void v128();
+    virtual void v129();
+    virtual void v130();
+    virtual void v131();
+    virtual void v132();
+    virtual void v133();
+    virtual void v134();
+    virtual void v135();
+    virtual void v136();
+    virtual void v137();
+    virtual void v138();
+    virtual void v139();
+    virtual NiAVObject* Get3D() const;
+
+    uint8_t unk_0008[0xc8];
+    NiPoint3 location;
+};
+
+class BSSoundHandle {
+public:
+    BSSoundHandle() : soundID(0xffffffff), assumeSuccess(false), state(0) {}
+
+    void SetObjectToFollow(NiAVObject* object) throw();
+    bool Play() throw();
+
+    uint32_t soundID;
+    bool assumeSuccess;
+    int8_t state;
+};
+
+class TESFormBase {
+public:
+    virtual void f00();
+    uint8_t unk_0008[0x18];
+};
+
+class BGSSoundDescriptorForm : public TESFormBase, public BSISoundDescriptor {
+public:
+    uint8_t unk_0050[8];
+};
+
+class BSAudioManager {
+public:
+    float GetListenerDistance(const NiPoint3& position) const throw();
+    bool GetSoundHandle(BSSoundHandle& handle, const BSISoundDescriptor& descriptor, float distance, unsigned int flags, BSISoundDescriptor::ExtraResolutionData* extra) throw();
+};
+
+namespace TESAudio {
+bool SoundDistanceTest(const BGSSoundDescriptorForm& descriptor, const TESObjectREFR& source, const NiPoint3* position) throw();
+}
+
+namespace BSScript {
+
+class ICachedErrorMessage {
+public:
+    ICachedErrorMessage() throw();
+    virtual ~ICachedErrorMessage() throw();
+};
+
+namespace Internal {
+
+template <class T>
+class CachedErrorMessageImpl : public ICachedErrorMessage {
+public:
+    CachedErrorMessageImpl(T a_message) : message(a_message) {}
+
+    T message;
+    BSFixedString string;
+};
+
+}  // namespace Internal
+
+namespace ErrorLogger {
+enum Severity {
+    kInfo,
+    kWarning,
+    kError,
+    kFatal
+};
+}  // namespace ErrorLogger
+
+enum Type {
+    kType_None,
+    kType_Object,
+    kType_String,
+    kType_Int,
+    kType_Float,
+    kType_Bool
+};
+
+class TypeInfo {
+public:
+    enum RawType {
+        kNone,
+        kObject,
+        kString,
+        kInt,
+        kFloat,
+        kBool
+    };
+
+    explicit TypeInfo(Type code) { raw = 0; value.type = code; }
+
+    RawType GetRawType() const throw();
+
+    union {
+        uint64_t raw;
+        struct {
+            uint32_t type;
+            uint32_t reserved;
+        } value;
+    };
+};
+
+class Variable {
+public:
+    Variable() : type(kType_None) { data = 0; }
+    ~Variable() throw() { Cleanup(); }
+
+    TypeInfo type;
+    uint64_t data;
+
+private:
+    void Cleanup() throw();
+};
+
+class IVirtualMachine {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void v27();
+    virtual void v28();
+    virtual void v29();
+    virtual void v30();
+    virtual void v31();
+    virtual void v32();
+    virtual void v33();
+    virtual void v34();
+    virtual void v35();
+    virtual void v36();
+    virtual void v37();
+    virtual void v38();
+    virtual void v39();
+    virtual void v40();
+    virtual void v41();
+    virtual void v42();
+    virtual void v43();
+    virtual void v44();
+    virtual void v45();
+    virtual void v46();
+    virtual void v47();
+    virtual void v48();
+    virtual void SetReturn(unsigned int stackId, const Variable& value);
+    virtual void v50();
+    virtual void v51();
+    virtual void v52();
+    virtual void v53();
+    virtual void v54();
+    virtual void v55();
+    virtual void v56();
+    virtual void v57();
+    virtual void v58();
+    virtual void v59();
+    virtual void ReportError(const ICachedErrorMessage& message, unsigned int stackId, ErrorLogger::Severity severity);
+
+    template <class T>
+    void PostErrorToLogger(T& message, unsigned int stackId, ErrorLogger::Severity severity) const throw();
+};
+
+}  // namespace BSScript
+
+namespace GameScript {
+class SoundCallbackMgr {
+public:
+    bool WaitForSoundFinished(BSSoundHandle& handle, unsigned int stackId, BSScript::IVirtualMachine* vm) throw();
+};
+}
+
+extern uint8_t GameScript_mem_Sound_Play_data;
+extern GameScript::SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_319;
+BSAudioManager* BSAudioManager_QInstance() throw();
+
+namespace GameScript {
+namespace {
+bool latentMem_Sound_PlayAndWait(BSScript::IVirtualMachine* vm, unsigned int stackId, BGSSoundDescriptorForm* self, TESObjectREFR* source) throw()
+{
+    if (source) {
+        NiAVObject* object3D = source->Get3D();
+        if (object3D) {
+            if (GameScript_mem_Sound_Play_data && TESAudio::SoundDistanceTest(*self, *source, 0)) {
+                BSSoundHandle handle;
+                float distance = BSAudioManager_QInstance()->GetListenerDistance(source->location);
+                BSAudioManager_QInstance()->GetSoundHandle(handle, *self, distance, 0x11, 0);
+                handle.SetObjectToFollow(object3D);
+                if (BSTSingletonSDMBase_pinstanceS_319->WaitForSoundFinished(handle, stackId, vm)) {
+                    handle.Play();
+                    return true;
+                }
+                vm->PostErrorToLogger("Failed to set up sound callback", stackId, BSScript::ErrorLogger::kError);
+            }
+        } else {
+            vm->PostErrorToLogger("Object reference has no 3D", stackId, BSScript::ErrorLogger::kError);
+        }
+    } else {
+        BSScript::Internal::CachedErrorMessageImpl<const char*> error("Cannot play a sound from a None object");
+        vm->ReportError(error, stackId, BSScript::ErrorLogger::kError);
+    }
+    {
+        BSScript::Variable result;
+        result.type = BSScript::TypeInfo(BSScript::kType_Bool);
+        if (result.type.GetRawType() == BSScript::TypeInfo::kBool) {
+            result.data = 0;
+        }
+        vm->SetReturn(stackId, result);
+    }
+    return true;
+}
+}
+}
+}   // namespace ns_GameScript_latentMem_Sound_PlayAndWait
+
+// @f4 0x14144d810
+namespace ns_GameScript_st_Sound_StopInstance {
+namespace BSScript {
+class IVirtualMachine;
+}
+
+struct BSSoundHandle {
+    uint32_t id;
+    uint8_t field04;
+    uint8_t field04_hi;
+};
+
+struct CachedErrorMessage {
+    const void* const* vtable;
+    const char* text;
+};
+
+extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
+extern const char string_1301[];
+
+void BSSoundHandle_Stop(BSSoundHandle* handle);
+void BSFixedString_ctor_void(void* string);
+void BSFixedString_dtor(void* string);
+void BSScript_ICachedErrorMessage_ctor(CachedErrorMessage* error);
+void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* error);
+
+namespace GameScript {
+namespace {
+// src: PC_PDB_2019 0x14144d810
+void st_Sound_StopInstance(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, unsigned int arg1)
+{
+    BSSoundHandle hsoundHandle;
+    CachedErrorMessage error;
+    void* message;
+
+    if (arg1 != 0) {
+        hsoundHandle.id = arg1;
+        hsoundHandle.field04 = 0x0; hsoundHandle.field04_hi = 0x0;
+        BSSoundHandle_Stop(&hsoundHandle);
+        return;
+    }
+
+    BSScript_ICachedErrorMessage_ctor(&error);
+    error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+    error.text = string_1301;
+    message = reinterpret_cast<uint8_t*>(&error) + 0x10;
+    BSFixedString_ctor_void(message);
+    reinterpret_cast<void(__fastcall**)(void*, CachedErrorMessage*, unsigned int, unsigned int)>(
+        *reinterpret_cast<void***>(apVM))[0x1e0 / 8](apVM, &error, auiStackID, 2);
+    BSFixedString_dtor(message);
+    BSScript_ICachedErrorMessage_dtor(&error);
+}
+}
+}
+}   // namespace ns_GameScript_st_Sound_StopInstance
+
+// @f4 0x14144d8b0
+namespace ns_GameScript_st_Sound_SetInstanceVolume {
+namespace BSScript {
+class IVirtualMachine {
+public:
+    void** vtable;
+    unsigned char pad08[8];
+};
+}
+
+extern "C" {
+
+bool BSSoundHandle_SetVolume(void* handle, float volume);
+void BSScript_ICachedErrorMessage_ctor(void* error);
+void BSScript_ICachedErrorMessage_dtor(void* error);
+void BSFixedString_ctor_void(void** str);
+void BSFixedString_dtor(void** str);
+
+}
+
+extern const void* const BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
+extern const char string_1302[];
+
+namespace GameScript {
+namespace {
+
+struct SoundHandle {
+    uint32_t handle;
+    uint8_t pad04;
+    uint8_t pad04_hi;
+};
+
+struct ErrorMessage {
+    const void* const* vtable;
+    const char* text;
+    void* message;
+};
+
+// src: PC_PDB_2019 0x14144d8b0
+void st_Sound_SetInstanceVolume(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, unsigned int arg1, float arg2)
+{
+    unsigned int stackId = auiStackID;
+    if (arg1 != 0) {
+        SoundHandle hsoundHandle;
+        hsoundHandle.handle = arg1;
+        hsoundHandle.pad04 = 0x0; hsoundHandle.pad04_hi = 0x0;
+        BSSoundHandle_SetVolume(&hsoundHandle, arg2);
+        return;
+    }
+
+    ErrorMessage error;
+    BSScript_ICachedErrorMessage_ctor(&error);
+    error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+    error.text = string_1302;
+    BSFixedString_ctor_void(&error.message);
+    reinterpret_cast<void (*)(BSScript::IVirtualMachine*, ErrorMessage*, uint32_t, uint32_t)>(apVM->vtable[60])(apVM, &error, stackId, 2);
+    BSFixedString_dtor(&error.message);
+    BSScript_ICachedErrorMessage_dtor(&error);
+}
+
+}
+}
+}   // namespace ns_GameScript_st_Sound_SetInstanceVolume
+
+// @f4 0x14144d960
+namespace ns_GameScript_BindBGSSoundDescriptorFormTypeToScript {
+// Receives named entries by id.  src: reasoned name
+struct Sink {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
+};
+
+struct Holder {
+    Sink* sink;
+};
+
+// Reports entry 132 as "Sound".  src: STRING "Sound"
+void GameScript_BindBGSSoundDescriptorFormTypeToScript(Holder* holder)
+{
+    holder->sink->Report(132, "Sound");
+}
+}   // namespace ns_GameScript_BindBGSSoundDescriptorFormTypeToScript
+
+// @f4 0x14144d980
+namespace ns_GameScript_BindBGSSoundDescriptorFormToScript {
+class BGSSoundDescriptorForm;
+class TESObjectREFR;
+struct NativeFunctionBase;
+struct NativeDispatch;
+extern const NativeDispatch BSScript_NativeLatentFunction1_vftable_4, BSScript_NativeFunction1_vftable_10, BSScript_NativeFunction2_vftable_20;
+extern void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(NativeFunctionBase *, const char *, const char *,
+                          bool, unsigned) throw();
+struct PapyrusVM;
+struct VMDispatch {
+  void (*precedingMethods[27])();
+  void (*bindNativeMethod)(PapyrusVM *, NativeFunctionBase *);
+};
+struct PapyrusVM {
+  const VMDispatch *methods;
+};
+
+struct ParameterType {
+  union TypeData {
+    uintptr_t value;
+    unsigned rawType;
+  } data;
+
+  ParameterType &operator=(const ParameterType &other) {
+    data = other.data;
+    return *this;
+  }
+  ParameterType() {}
+  ParameterType(unsigned type) {
+    data.value = 0;
+    data.rawType = type;
+  }
+};
+struct NativeParameter {
+  const char *name;
+  ParameterType type;
+};
+
+struct ParameterList {
+  NativeParameter *entries;
+  unsigned short parameterCount;
+  unsigned short totalCount;
+};
+
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern __declspec(thread) int etMemContextS_2;
+extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
+extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool) throw();
+
+namespace BSScript {
+struct StaticFunctionTag;
+}
+enum MemoryCategory { ScriptTypes = 18, NativeRegistration = 23 };
+
+class MemoryContext {
+  int previous;
+
+public:
+  MemoryContext(int category) : previous(etMemContextS_2) {
+    etMemContextS_2 = category;
+  }
+  void restore() const { etMemContextS_2 = previous; }
+};
+
+struct NativeFunctionBase {
+  const NativeDispatch *dispatch;
+  unsigned references;
+  const char *functionName;
+  const char *objectName;
+  const char *stateName;
+  ParameterType result;
+  ParameterList parameters;
+  bool isStatic;
+  bool callableFromTasklets, isLatent;
+  unsigned userFlags;
+  const char *documentation;
+  NativeFunctionBase() {}
+  static void *operator new(size_t size) throw() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+  }
+  static void operator delete(void *);
+  NativeFunctionBase(const char *name, const char *object, bool isStatic,
+                     unsigned arity) throw() {
+    BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(this, name, object, isStatic, arity);
+  }
+};
+
+namespace GameScript { class SoundCallbackMgr; }
+extern GameScript::SoundCallbackMgr BSTSingletonSDMOpStaticBuffer_cBuffer_199;
+extern GameScript::SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_319;
+extern GameScript::SoundCallbackMgr* GameScript_SoundCallbackMgr_ctor(GameScript::SoundCallbackMgr*);
+typedef unsigned (*PlayCallback)(PapyrusVM*, unsigned, BGSSoundDescriptorForm*, TESObjectREFR*);
+typedef bool (*WaitCallback)(PapyrusVM*, unsigned, BGSSoundDescriptorForm*, TESObjectREFR*);
+extern unsigned GameScript_mem_Sound_Play(PapyrusVM*, unsigned, BGSSoundDescriptorForm*, TESObjectREFR*);
+extern bool GameScript_latentMem_Sound_PlayAndWait(PapyrusVM*, unsigned, BGSSoundDescriptorForm*, TESObjectREFR*);
+extern void GameScript_st_Sound_StopInstance(PapyrusVM*, unsigned, BSScript::StaticFunctionTag*, unsigned);
+extern void GameScript_st_Sound_SetInstanceVolume(PapyrusVM*, unsigned, BSScript::StaticFunctionTag*, unsigned, float);
+extern NativeFunctionBase* BSScript_NativeFunction1_ctor_BGSBGSSoundDescriptorFormBindings(void*, const char*, const char*, PlayCallback, PapyrusVM**) throw();
+extern void BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(NativeFunctionBase*, const char*, const char*, WaitCallback, PapyrusVM**) throw();
+
+struct PlayNative : NativeFunctionBase { PlayCallback callback; };
+struct WaitNative : NativeFunctionBase {
+    WaitCallback callback;
+    WaitNative(PapyrusVM** machine) throw() {
+        BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(this, "PlayAndWait", "Sound", GameScript_latentMem_Sound_PlayAndWait, machine);
+        dispatch = &BSScript_NativeLatentFunction1_vftable_4;
+        result = ParameterType(5);
+        isLatent = true;
+    }
+};
+
+template<class Callback> struct StaticSoundNative : NativeFunctionBase {
+    Callback callback;
+    StaticSoundNative(const char* name, Callback cb, const NativeDispatch& table, unsigned arity) throw()
+        : NativeFunctionBase(name, "Sound", true, arity) {
+        dispatch = &table;
+        callback = cb;
+        MemoryContext context(ScriptTypes);
+        result = ParameterType(0);
+        parameters.entries[0].type = ParameterType(3);
+        if (arity == 2) parameters.entries[1].type = ParameterType(4);
+        context.restore();
+    }
+};
+
+void GameScript_BindBGSSoundDescriptorFormToScript(PapyrusVM** machine) {
+    MemoryContext registration(NativeRegistration);
+    if (!BSTSingletonSDMBase_pinstanceS_319)
+        BSTSingletonSDMBase_pinstanceS_319 = GameScript_SoundCallbackMgr_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_199);
+    void* storage = NativeFunctionBase::operator new(sizeof(PlayNative));
+    NativeFunctionBase* play = storage ? BSScript_NativeFunction1_ctor_BGSBGSSoundDescriptorFormBindings(storage, "Play", "Sound", GameScript_mem_Sound_Play, machine) : 0;
+    (*machine)->methods->bindNativeMethod(*machine, play);
+    (*machine)->methods->bindNativeMethod(*machine, new WaitNative(machine));
+    (*machine)->methods->bindNativeMethod(*machine,
+        new StaticSoundNative<decltype(&GameScript_st_Sound_StopInstance)>("StopInstance", GameScript_st_Sound_StopInstance, BSScript_NativeFunction1_vftable_10, 1));
+    (*machine)->methods->bindNativeMethod(*machine,
+        new StaticSoundNative<decltype(&GameScript_st_Sound_SetInstanceVolume)>("SetInstanceVolume", GameScript_st_Sound_SetInstanceVolume, BSScript_NativeFunction2_vftable_20, 2));
+    registration.restore();
+}
+}   // namespace ns_GameScript_BindBGSSoundDescriptorFormToScript
+
+// @f4 0x14144dc90
+namespace ns_GameScript_CleanupBGSSoundDescriptorFormBindings {
+// The thread's current allocation context id.  src: reasoned name
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+// Switches the thread's allocation context until Restore.  src: reasoned name
+struct AllocationContext {
+    uint32_t saved;
+
+    AllocationContext(uint32_t context) : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    void Restore() { etMemContextS_2 = saved; }
+};
+
+// A singleton destroyed at shutdown.  src: reasoned name
+struct Singleton {
+    virtual ~Singleton();
+};
+
+extern Singleton* BSTSingletonSDMBase_pinstanceS_319;
+
+// Destroys the singleton (without freeing it) in allocation context 0x17 and clears the pointer.
+void GameScript_CleanupBGSSoundDescriptorFormBindings()
+{
+    AllocationContext context(0x17);
+    if (BSTSingletonSDMBase_pinstanceS_319) {
+        BSTSingletonSDMBase_pinstanceS_319->~Singleton();
+        BSTSingletonSDMBase_pinstanceS_319 = 0;
+    }
+    context.Restore();
+}
+}   // namespace ns_GameScript_CleanupBGSSoundDescriptorFormBindings
+
+// @f4 0x14144dd00
+namespace ns_lambda_07344c47_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_07344c47_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_07344c47_operator_call
+
+// @f4 0x14144dd80
+namespace ns_lambda_3a6ba85f_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3a6ba85f_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3a6ba85f_operator_call
+
+// @f4 0x14144de10
+namespace ns_lambda_2a0b12d4_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_2a0b12d4_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_2a0b12d4_operator_call
+
+// @f4 0x14144de60
+namespace ns_lambda_2a0b12d4_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_2a0b12d4_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_2a0b12d4_helper_func_cdecl
+
+// @f4 0x14144dee0
+namespace ns_lambda_1265a8ba_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_1265a8ba_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_1265a8ba_operator_call
+
+// @f4 0x14144df00
+namespace ns_lambda_1265a8ba_helper_func_cdecl {
+// The engine-wide object the registration is sent to.
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* registry, void* item);
+
+// Registers the caller's object with the engine-wide registry and reports success.
+bool lambda_1265a8ba_helper_func_cdecl(void* item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_1265a8ba_helper_func_cdecl
+
+// @f4 0x14144e130
+namespace ns_BSScript_NativeFunction2_ctor_BGSBGSSoundDescriptorFormBindings {
+extern __declspec(thread) unsigned int etMemContextS_2;
+void BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(void* apThis, const char* apName, const char* apObject, bool abStatic, unsigned int auiParams);
+extern void* BSScript_NativeFunction2_vftable_20[];
+struct TypeInfo
+{
+	unsigned __int64 uiRaw;
+	TypeInfo(unsigned int auiType) : uiRaw(0) { *reinterpret_cast<unsigned int*>(&uiRaw) = auiType; }
+};
+struct Param
+{
+	void* pName;
+	TypeInfo kType;
+};
+struct ContextScope
+{
+	unsigned int uiSaved;
+	ContextScope(unsigned int auiContext) { uiSaved = etMemContextS_2; etMemContextS_2 = auiContext; }
+	~ContextScope() { etMemContextS_2 = uiSaved; }
+};
+struct ParamArray
+{
+	Param* pData;
+	Param& operator[](unsigned int i) { return pData[i]; }
+};
+struct NativeFunction
+{
+	void** vptr;
+	char pad08[0x20];
+	TypeInfo kReturn;
+	ParamArray kParams;
+	char pad38[0x18];
+	void* pCallback;
+};
+
+NativeFunction* BSScript_NativeFunction2_ctor_BGSBGSSoundDescriptorFormBindings(NativeFunction* apThis, const char* apName, const char* apObject, void* apCallback)
+{
+	BSScript_NF_util_NativeFunctionBase_ctor_char_char_bool_u_int(apThis, apName, apObject, true, 2);
+	apThis->pCallback = apCallback;
+	apThis->vptr = BSScript_NativeFunction2_vftable_20;
+	{
+		ContextScope kScope(0x12);
+		apThis->kReturn = TypeInfo(0);
+		ParamArray& kArray = apThis->kParams;
+		kArray[0].kType = TypeInfo(3);
+		kArray[1].kType = TypeInfo(4);
+	}
+	return apThis;
+}
+}   // namespace ns_BSScript_NativeFunction2_ctor_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e1e0
+namespace ns_BSScript_NativeLatentFunction1_ctor_BGSBGSSoundDescriptorFormBindings {
+extern const void* const BSScript_NativeLatentFunction1_vftable_4; // BSScript::NativeLatentFunction1<BGSSoundDescriptorForm, bool, TESObjectREFR*> vtable
+
+namespace BSScript {
+
+// A script variable type; the raw value holds either a basic type id or a class pointer.
+struct TypeInfo {
+    TypeInfo() {}
+    explicit TypeInfo(uint32_t type)
+    {
+        raw = 0;
+        basicType = type;
+    }
+    TypeInfo& operator=(const TypeInfo& other)
+    {
+        raw = other.raw;
+        return *this;
+    }
+    union {
+        uint64_t raw;
+        uint32_t basicType;
+    };
+};
+
+// NativeLatentFunction1<BGSSoundDescriptorForm, bool, TESObjectREFR*>: a latent native member function of BGSSoundDescriptorForm.
+class BGSSoundDescriptorFormLatentNativeFunction1
+{
+public: // members
+    typedef void* Callback;
+
+    BGSSoundDescriptorFormLatentNativeFunction1(const char* name, const char* className, Callback callback, TypeInfo extra);
+
+    const void* vtable;
+    char header[0x20];
+    TypeInfo latentReturnType;
+    char unk30[0x12];
+    bool isLatent;
+};
+}
+
+void BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(BSScript::BGSSoundDescriptorFormLatentNativeFunction1* function, const char* name, const char* className,
+                   BSScript::BGSSoundDescriptorFormLatentNativeFunction1::Callback callback, BSScript::TypeInfo extra);
+
+namespace BSScript {
+
+// src: RTTI (BSScript::NativeLatentFunction1<BGSSoundDescriptorForm, bool, TESObjectREFR*> vtable); bool is script type 5
+BGSSoundDescriptorFormLatentNativeFunction1::BGSSoundDescriptorFormLatentNativeFunction1(const char* name, const char* className, Callback callback, TypeInfo extra)
+{
+    BSScript_NativeFunction1_BGSSoundDescriptorForm_bool_TESObjectREFR_ctor(this, name, className, callback, extra);
+    vtable = &BSScript_NativeLatentFunction1_vftable_4;
+    extra = TypeInfo(5); // the forwarded argument is dead here and holds the latent return type
+    latentReturnType = extra;
+    isLatent = true;
+}
+}
+}   // namespace ns_BSScript_NativeLatentFunction1_ctor_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e280
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
+
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings(void* apArg1, int apArg2)
+{
+    BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e2e0
+namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings_2 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
+
+void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings_2(void* apArg1, int apArg2)
+{
+    BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings_2
+
+// @f4 0x14144e340
+namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+struct NativeFunction;
+void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunction* function);
+
+struct NativeFunction
+{
+    NativeFunction* BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings(uint32_t deletionFlags);
+};
+
+NativeFunction* NativeFunction::BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings(uint32_t deletionFlags)
+{
+    BSScript_NF_util_NativeFunctionBase_dtor(this);
+    if (deletionFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e3a0
+namespace ns_BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
+
+void* BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings(void* apArg1, int apArg2)
+{
+    BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e4c0
+namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings {
+union NodeHead {
+    uint64_t whole;
+    uint32_t low;
+};
+
+struct SwapNode {
+    NodeHead head;
+    uint64_t tail;
+};
+
+extern SwapNode BSScript_Variable_QNoneValue_noneVar;
+extern uint32_t BSScript_Variable_QNoneValue_local_static_guard;
+extern void BSScript_Variable_Assign(SwapNode* destination, SwapNode* source);
+extern void BSScript_Variable_Cleanup(SwapNode* node);
+extern void atexit_atonexit(void* cleanup);
+extern void atexit_BSScript_Variable_QNoneValue_noneVar_address();
+
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(void* arg1, void (*callback)(void*, int, int, int, float),
+                   int arg3, float arg4, void* arg5, int arg6, SwapNode* arg7)
+{
+    callback(arg5, arg6, 0, arg3, arg4);
+
+    if (!(BSScript_Variable_QNoneValue_local_static_guard & 1)) {
+        BSScript_Variable_QNoneValue_noneVar.head.whole = 0;
+        BSScript_Variable_QNoneValue_noneVar.head.low = 0;
+        BSScript_Variable_QNoneValue_noneVar.tail = 0;
+        BSScript_Variable_QNoneValue_local_static_guard |= 1;
+        atexit_atonexit(&atexit_BSScript_Variable_QNoneValue_noneVar_address);
+    }
+
+    SwapNode local;
+    local.head.whole = 0;
+    local.head.low = 0;
+    local.tail = 0;
+    BSScript_Variable_Assign(&local, &BSScript_Variable_QNoneValue_noneVar);
+
+    uint64_t oldFirst = arg7->head.whole;
+    arg7->head.whole = local.head.whole;
+    local.head.whole = oldFirst;
+
+    uint64_t incoming = arg7->tail;
+    uint64_t outgoing = local.tail;
+    local.tail = incoming;
+    arg7->tail = outgoing;
+
+    BSScript_Variable_Cleanup(&local);
+    return true;
+}
+}   // namespace ns_BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e570
+namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings_2 {
+// The object the native function is bound to.
+struct Self;
+// The native function's one argument; only passed on by reference here.
+struct Param;
+// The virtual machine as the native stubs see it; only passed on here.
+struct IVirtualMachine;
+struct VirtualMachine;
+
+// The unit's script variable type; only passed on by address here.
+struct Variable;
+
+// Releases whatever the script variable holds and resets it to none.
+void BSScript_Variable_Cleanup(Variable* variable);
+
+// A script variable's type word: a raw type code in the low half.
+struct TypeInfo
+{
+	TypeInfo() {}
+	explicit TypeInfo(uint32_t aeType) : uData(0) { eRawType = aeType; }
+
+	// Returns the raw type code.
+	uint32_t BSScript_TypeInfo_GetRawType() const;
+
+	union
+	{
+		uint32_t eRawType;
+		uint64_t uData;
+	};
+};
+
+// A script variable: a type word and a value word. Releases its contents when it goes out of scope.
+struct Variable_14144e570
+{
+	enum { kRawTypeBool = 5 };
+
+	// Builds a boolean variable.
+	explicit Variable_14144e570(int abValue)
+	{
+		uiValue = 0;
+		kType = TypeInfo(kRawTypeBool);
+		SetBool(static_cast<uint8_t>(abValue));
+	}
+
+	~Variable_14144e570() { BSScript_Variable_Cleanup(reinterpret_cast<Variable*>(this)); }
+
+	// Stores a boolean when the variable has the boolean type.
+	void SetBool(uint8_t abValue)
+	{
+		if (kType.BSScript_TypeInfo_GetRawType() == kRawTypeBool)
+			uiValue = abValue != 0;
+	}
+
+	// Takes over the other variable's contents by exchanging them with its own.
+	Variable_14144e570& operator=(Variable_14144e570&& arOther)
+	{
+		std::swap(arOther.kType, kType);
+		std::swap(arOther.uiValue, uiValue);
+		return *this;
+	}
+
+	TypeInfo kType;  // 00
+	uint64_t uiValue;          // 08
+};
+
+// Resolves the script variable holding the bound object to the native object, or null.
+void* BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(const void* apVariable, void* apVM);
+
+// Resolves the bound object, calls the native stub on it with the one argument and stores the boolean
+// result in arRetValue. Returns false when the object cannot be resolved.
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings_2(Variable_14144e570& arSelf,
+	bool (*apStub)(IVirtualMachine*, unsigned int, Self*, const Param&), const Param& p1,
+	VirtualMachine* apVM, unsigned int auiStackID, Variable_14144e570& arRetValue)
+{
+	Self* pSelf = static_cast<Self*>(BSScript_TypeTraits_BGSSoundDescriptorForm_ExtractFromVariable(&arSelf, apVM));
+	bool bSuccess = false;
+	if (pSelf) {
+		bSuccess = true;
+		Variable_14144e570 kResult(apStub(reinterpret_cast<IVirtualMachine*>(apVM), auiStackID, pSelf, p1));
+		arRetValue = std::move(kResult);
+	}
+	return bSuccess;
+}
+}   // namespace ns_BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings_2
+
+// @f4 0x14144e660
+namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSSoundDescriptorFormBindings {
+// Private stand-in (Q5 debt): object with an optional attached resource.
+struct Attached12ed {
+    unsigned long long f0000[10];
+    void* attached;              // 0x50
+};
+
+// True while the attached resource is live.
+bool BSScript_NativeFunction1_HasStub_BGSBGSSoundDescriptorFormBindings(Attached12ed* self)
+{
+    return self->attached != NULL;
+}
+}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e670
+namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSSoundDescriptorFormBindings_2 {
+// Private stand-in (Q5 debt): object with an optional attached resource.
+struct Attached12ed {
+    unsigned long long f0000[10];
+    void* attached;              // 0x50
+};
+
+// True while the attached resource is live.
+bool BSScript_NativeFunction1_HasStub_BGSBGSSoundDescriptorFormBindings_2(Attached12ed* self)
+{
+    return self->attached != NULL;
+}
+}   // namespace ns_BSScript_NativeFunction1_HasStub_BGSBGSSoundDescriptorFormBindings_2
+
+// @f4 0x14144e680
+namespace ns_BSScript_NativeFunction2_HasStub_BGSBGSSoundDescriptorFormBindings {
+// Private stand-in (Q5 debt): object with an optional attached resource.
+struct Attached12ed {
+    unsigned long long f0000[10];
+    void* attached;              // 0x50
+};
+
+// True while the attached resource is live.
+bool BSScript_NativeFunction2_HasStub_BGSBGSSoundDescriptorFormBindings(Attached12ed* self)
+{
+    return self->attached != NULL;
+}
+}   // namespace ns_BSScript_NativeFunction2_HasStub_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e690
+namespace ns_BSTSingletonSDM_InitSDM_BGSBGSSoundDescriptorFormBindings {
+struct Singleton;
+struct SingletonSource;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_319;
+extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_199;
+Singleton* GameScript_SoundCallbackMgr_ctor(SingletonSource* source);
+
+// Creates the global object on first use.
+void BSTSingletonSDM_InitSDM_BGSBGSSoundDescriptorFormBindings()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_319)
+        BSTSingletonSDMBase_pinstanceS_319 = GameScript_SoundCallbackMgr_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_199);
+}
+}   // namespace ns_BSTSingletonSDM_InitSDM_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e6c0
+namespace ns_BSTSingletonSDMBase_InitSDM_BGSBGSSoundDescriptorFormBindings {
+struct Singleton;
+struct SingletonSource;
+extern Singleton* BSTSingletonSDMBase_pinstanceS_319;
+extern SingletonSource BSTSingletonSDMOpStaticBuffer_cBuffer_199;
+Singleton* GameScript_SoundCallbackMgr_ctor(SingletonSource* source);
+
+// Creates the global object on first use.
+void BSTSingletonSDMBase_InitSDM_BGSBGSSoundDescriptorFormBindings()
+{
+    if (!BSTSingletonSDMBase_pinstanceS_319)
+        BSTSingletonSDMBase_pinstanceS_319 = GameScript_SoundCallbackMgr_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_199);
+}
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e700
+namespace ns_BSTSingletonSDM_KillSDM_BGSBGSSoundDescriptorFormBindings {
+// GameScript::SoundCallbackMgr: the singleton object (destroyed through its virtual destructor).
+class GameScript_SoundCallbackMgr {
+public:
+    virtual ~GameScript_SoundCallbackMgr();
+};
+
+extern GameScript_SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_319_global;  // the singleton, constructed in a static buffer
+
+// BSTSingletonSDM<GameScript::SoundCallbackMgr,BSTSingletonSDMOpStaticBuffer>
+struct GameScript_SoundCallbackMgrSDM {
+    // BSTSingletonSDM::KillSDM  // src: modding community (Buffout 4 PDB)
+    static void KillSDM();
+};
+
+// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
+void GameScript_SoundCallbackMgrSDM::KillSDM()
+{
+    if (BSTSingletonSDMBase_pinstanceS_319_global) {
+        BSTSingletonSDMBase_pinstanceS_319_global->~GameScript_SoundCallbackMgr();
+        BSTSingletonSDMBase_pinstanceS_319_global = nullptr;
+    }
+}
+}   // namespace ns_BSTSingletonSDM_KillSDM_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e730
+namespace ns_BSTSingletonSDMBase_KillSDM_BGSBGSSoundDescriptorFormBindings {
+// GameScript::SoundCallbackMgr: the singleton object (destroyed through its virtual destructor).
+class GameScript_SoundCallbackMgr {
+public:
+    virtual ~GameScript_SoundCallbackMgr();
+};
+
+extern GameScript_SoundCallbackMgr* BSTSingletonSDMBase_pinstanceS_319_global;  // the singleton, constructed in a static buffer
+
+// BSTSingletonSDMBase<BSTSDMTraits<GameScript::SoundCallbackMgr,BSTSingletonSDMOpStaticBuffer<GameScript::SoundCallbackMgr>>>
+struct GameScript_SoundCallbackMgrSDMBase {
+    // BSTSingletonSDMBase::KillSDM  // src: modding community (Buffout 4 PDB)
+    static void KillSDM();
+};
+
+// Destroys the singleton (its storage is a static buffer, so it is not freed) and forgets it.
+void GameScript_SoundCallbackMgrSDMBase::KillSDM()
+{
+    if (BSTSingletonSDMBase_pinstanceS_319_global) {
+        BSTSingletonSDMBase_pinstanceS_319_global->~GameScript_SoundCallbackMgr();
+        BSTSingletonSDMBase_pinstanceS_319_global = nullptr;
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e760
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings {
+class BGSSoundDescriptorForm;
+class TESObjectREFR;
+
+namespace BSScript {
+
+class Variable;
+class IVirtualMachine;
+class Stack;
+
+// One call's frame on a script stack.  src: modding community (CommonLibF4 BSScript::StackFrame layout)
+struct StackFrame {
+    Stack* parent;
+    StackFrame* previousFrame;
+    void* owningFunction;
+    void* owningObjectType;
+    uint32_t ip;
+    uint64_t selfType;
+    uint64_t selfValue;
+    uint32_t size;
+};
+
+// A native Papyrus function with one argument.  src: RTTI (BSScript::NativeFunction1<Base, R, A1>)
+template <class Base, class R, class A1>
+class NativeFunction1 {
+public:
+    typedef R (*Callback)(IVirtualMachine&, uint32_t, Base*, A1);
+
+    bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result,
+                             const StackFrame& frame) const;
+
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    Callback callback;
+};
+
+}  // namespace BSScript
+
+uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
+BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+TESObjectREFR* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript::Variable* variable, BSScript::IVirtualMachine& vm);
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(BSScript::Variable& baseValue, BSScript::NativeFunction1<BGSSoundDescriptorForm, unsigned int, TESObjectREFR*>::Callback callback, TESObjectREFR* arg1,
+                   BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+
+namespace BSScript {
+
+// Reads the argument from the caller's stack frame and calls the native function with it.  src: modding community
+template <class Base, class R, class A1>
+bool NativeFunction1<Base, R, A1>::MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID,
+                                                       Variable& result, const StackFrame& frame) const
+{
+    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
+    A1 arg1 = 0 < frame.size ? BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page), vm) : A1();
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(baseValue, callback, arg1, vm, stackID, result);
+}
+
+template bool NativeFunction1<BGSSoundDescriptorForm, unsigned int, TESObjectREFR*>::MarshallAndDispatch(
+    Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
+
+}  // namespace BSScript
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x14144e800
+namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings_2 {
+// BSScript::TypeTraits<TESObjectREFR *>::ExtractFromVariable  // src: PDB 1.10.155
+__int64 BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(__int64 aVariable, __int64 aVM);
+
+// BSScript::NativeFunction1<BGSSoundDescriptorForm,bool,TESObjectREFR *>::CallStub  // src: PDB 1.10.155
+bool BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings_2(__int64 aSelf, __int64 pStub, __int64 aArg, __int64 aVM, unsigned int aStackID, __int64 aRetVal);
+
+// BSScript::Stack::GetPageForFrame  // src: PDB 1.10.155
+int BSScript_Stack_GetPageForFrame(__int64 aStack, const struct StackFrame *aFrame);
+
+// BSScript::Stack::GetStackFrameVariable  // src: PDB 1.10.155
+__int64 BSScript_Stack_GetStackFrameVariable(__int64 aStack, const struct StackFrame *aFrame, int aIndex, int aPage);
+
+struct StackFrame
+{
+    __int64 rkParent;      // src: PDB 1.10.155
+    __int64 pPreviousFrame;
+    __int64 pOwningFunction;
+    __int64 pOwningObjectType;
+    unsigned int uiIP;
+    unsigned int unk24;
+    unsigned int unk28;
+    unsigned int unk2c;
+    unsigned int unk30;
+    unsigned int unk34;
+    unsigned int uiSize;
+};
+
+struct NativeFunction
+{
+    __int64 vftable;
+    unsigned int uiRefCount;
+    unsigned int unk0c;
+    __int64 sName;
+    __int64 sObjName;
+    __int64 sStateName;
+    unsigned int kRetType0;
+    unsigned int kRetType1;
+    unsigned int kRetType2;
+    unsigned int unk34;
+    unsigned int unk38;
+    unsigned int unk3c;
+    unsigned int unk40;
+    unsigned int unk44;
+    unsigned int unk48;
+    unsigned int unk4c;
+    __int64 pStub;         // src: PDB 1.10.155
+};
+
+// MarshallAndDispatch  // src: PDB 1.10.155
+bool BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings(NativeFunction *self, __int64 arSelf, __int64 arVM,
+                   unsigned int auiStackID, __int64 arRetVal, const StackFrame *frame)
+{
+    int page = BSScript_Stack_GetPageForFrame(frame->rkParent, frame);
+    __int64 refr;
+    if (frame->uiSize > 0)
+    {
+        __int64 variable = BSScript_Stack_GetStackFrameVariable(frame->rkParent, frame, 0, page);
+        refr = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(variable, arVM);
+    }
+    else
+    {
+        refr = 0;
+    }
+    return BSScript_NativeFunction1_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings_2(arSelf, self->pStub, refr, arVM, auiStackID, arRetVal);
+}
+}   // namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings_2
+
+// @f4 0x14144e8a0
+namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings {
+namespace BSScript {
+
+struct StaticFunctionTag;
+class IVirtualMachine;
+class Stack;
+
+class Variable {
+public:
+    uint64_t type;
+    union {
+        int32_t i;
+        uint32_t u;
+        float f;
+        bool b;
+        void* p;
+        uint64_t raw;
+    } value;
+};
+
+class StackFrame {
+public:
+    Stack* parent;
+    void* previousFrame;
+    void* owningFunction;
+    void* owningObjectType;
+    void* instructions;
+    uint32_t instructionCount;
+    uint32_t ip;
+    uint64_t extra;
+    uint32_t size;
+};
+
+} // namespace BSScript
+
+extern "C" {
+uint32_t BSScript_Stack_GetPageForFrame(BSScript::Stack* stack, const BSScript::StackFrame* frame);
+BSScript::Variable* BSScript_Stack_GetStackFrameVariable(BSScript::Stack* stack, const BSScript::StackFrame* frame, uint32_t index, uint32_t page);
+int32_t BSScript_TypeInfo_GetRawType(const BSScript::Variable* var);
+bool BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(BSScript::Variable& baseValue, void* callback, unsigned int arg1, float arg2, BSScript::IVirtualMachine& vm, uint32_t stackID, BSScript::Variable& result);
+}
+
+static inline float UnpackFloat(const BSScript::Variable* v) {
+    return BSScript_TypeInfo_GetRawType(v) == 4 ? v->value.f : 0.0f;
+}
+
+static inline uint32_t UnpackUInt(const BSScript::Variable* v) {
+    return BSScript_TypeInfo_GetRawType(v) == 3 ? (v->value.i < 0 ? 0 : v->value.i) : 0;
+}
+
+namespace BSScript {
+
+template <class Base, class R, class A1, class A2>
+class NativeFunction2 {
+public:
+    virtual ~NativeFunction2() {}
+    bool MarshallAndDispatch(Variable& baseValue, IVirtualMachine& vm, uint32_t stackID, Variable& result, const StackFrame& frame) const;
+
+    uint64_t vtable_placeholder[9];
+    void* callback;
+};
+
+} // namespace BSScript
+
+// src: RTTI
+bool BSScript::NativeFunction2<BSScript::StaticFunctionTag, void, unsigned int, float>::MarshallAndDispatch(
+    BSScript::Variable& baseValue,
+    BSScript::IVirtualMachine& vm,
+    uint32_t stackID,
+    BSScript::Variable& result,
+    const BSScript::StackFrame& frame) const
+{
+    uint32_t page = BSScript_Stack_GetPageForFrame(frame.parent, &frame);
+    uint32_t arg1 = 0 < frame.size ? UnpackUInt(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 0, page)) : 0u;
+    float arg2 = 1 < frame.size ? UnpackFloat(BSScript_Stack_GetStackFrameVariable(frame.parent, &frame, 1, page)) : 0.0f;
+    return BSScript_NativeFunction2_StubHandler_CallStub_BGSBGSSoundDescriptorFormBindings(baseValue, callback, arg1, arg2, vm, stackID, result);
+}
+}   // namespace ns_BSScript_NativeFunction2_MarshallAndDispatch_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x142adcfb0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings {
+extern unsigned char EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x142adcfc0
+namespace ns_init_GameScript_bScriptSoundsEnabled {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add is slot 1 after the modding community's CommonLibF4
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+};
+
+extern __declspec(thread) unsigned int etMemContextS_2;   // memory context id of the running thread
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;   // the INISettingCollection singleton
+extern Setting GameScript_bScriptSoundsEnabled;   // INISetting "bScriptSoundsEnabled:Audio"
+void SettingT_INISettingCollection_InitCollection();   // creates the INISettingCollection singleton on first use
+void atexit_GameScript_bScriptSoundsEnabled();   // the setting's atexit destructor
+int atexit_atonexit(void (*apFunc)());   // atexit
+
+// Dynamic initializer of the INISetting "bScriptSoundsEnabled:Audio": registers it with the INISettingCollection.
+// src: STRING "bScriptSoundsEnabled:Audio" (the key of the setting at GameScript_bScriptSoundsEnabled)
+void InitINISetting_bScriptSoundsEnabled_Audio()
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(&GameScript_bScriptSoundsEnabled);
+    etMemContextS_2 = uiSaved;
+    atexit_atonexit(atexit_GameScript_bScriptSoundsEnabled);
+}
+}   // namespace ns_init_GameScript_bScriptSoundsEnabled
+
+// @f4 0x142add020
+namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings {
+class BSFixedString;
+
+extern BSFixedString sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings()
+{
+    BSFixedString_ctor_char(&sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings, "ScriptObject");
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x142add050
+namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings {
+extern unsigned char string_2[];
+extern unsigned char sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings();
+
+void init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings()
+{
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x142add080
+namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings {
+class BSFixedString;
+
+extern BSFixedString sSelfVarNameC_BGSBGSSoundDescriptorFormBindings;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings()
+{
+    BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSSoundDescriptorFormBindings, "self");
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x142add0b0
+namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings {
+class BSFixedString;
+
+extern BSFixedString sStateVarNameC_BGSBGSSoundDescriptorFormBindings;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings()
+{
+    BSFixedString_ctor_char(&sStateVarNameC_BGSBGSSoundDescriptorFormBindings, "::State");
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings
+
+// @f4 0x142add0e0
+namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings {
+extern unsigned char string_2[];
+extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings();
+
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings()
+{
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings

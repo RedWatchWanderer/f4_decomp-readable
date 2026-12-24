@@ -1,0 +1,2862 @@
+// Functions of gamebryo/corelibs/nicollision/NiBoxBV in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <math.h>
+#include <float.h>
+
+// @f4 0x141be2b10
+namespace ns_NiBoxBV_BoxSphereTestIntersect {
+struct Vector3 {
+    float x;
+    float y;
+    float z;
+};
+
+// A box with a center, three unit axes and the half extent along each axis.
+struct OrientedBox {
+    Vector3 center;   // 00
+    Vector3 axes[3];  // 0C
+    float extents[3]; // 30
+};
+
+struct BoxShape {
+    void* unk00;      // 00
+    OrientedBox box;  // 08
+};
+
+struct Sphere {
+    Vector3 center;  // 00
+    float radius;    // 0C
+};
+
+struct SphereShape {
+    void* unk00;    // 00
+    Sphere sphere;  // 08
+};
+
+// A segment from origin to origin + direction.
+struct Segment {
+    Vector3 origin;
+    Vector3 direction;
+};
+
+// The zero vector.
+extern Vector3 NiPoint3_ZERO_2;
+
+// Squared distance from a point to a box; also returns the closest point's box coordinates.
+float NiSqrDistance_Compute_NiPoint3_NiBox_float_float_float(const Vector3* point, const OrientedBox* box, float* boxU, float* boxV, float* boxW);
+// Squared distance from a segment to a box; also returns the segment parameter and the box coordinates.
+float NiSqrDistance_Compute_NiSegment_NiBox_float_float_float_float(const Segment* segment, const OrientedBox* box, float* segmentT, float* boxU, float* boxV,
+                    float* boxW);
+
+// Tests a sphere against a box: true when the sphere's center lies inside the box, or when the sphere, moved by
+// fraction of the motion from start to end, passes within its radius of the box.
+bool NiBoxBV_BoxSphereTestIntersect(float fraction, BoxShape* boxShape, const Vector3* start, SphereShape* sphereShape,
+                   const Vector3* end)
+{
+    float centerX = sphereShape->sphere.center.x;
+    float centerY = sphereShape->sphere.center.y;
+    float centerZ = sphereShape->sphere.center.z;
+    float dx = centerX - boxShape->box.center.x;
+    float dy = centerY - boxShape->box.center.y;
+    float dz = centerZ - boxShape->box.center.z;
+    // Inside when the offset from the box center projects within the half extent on every axis.
+    const OrientedBox* box = &boxShape->box;
+    if (fabsf(dx * box->axes[0].x + dy * box->axes[0].y + dz * box->axes[0].z) <= box->extents[0] &&
+        fabsf(dx * box->axes[1].x + dy * box->axes[1].y + dz * box->axes[1].z) <= box->extents[1] &&
+        fabsf(dx * box->axes[2].x + dy * box->axes[2].y + dz * box->axes[2].z) <= box->extents[2]) {
+        return true;
+    }
+
+    // Otherwise compare the squared distance from the box to the center (when not moving) or to the swept segment.
+    float boxU;
+    float boxV;
+    float boxW;
+    float distanceSquared;
+    float motionX = end->x - start->x;
+    float motionY = end->y - start->y;
+    float motionZ = end->z - start->z;
+    if (motionX == NiPoint3_ZERO_2.x && motionY == NiPoint3_ZERO_2.y && motionZ == NiPoint3_ZERO_2.z) {
+        distanceSquared = NiSqrDistance_Compute_NiPoint3_NiBox_float_float_float(&sphereShape->sphere.center, box, &boxU, &boxV, &boxW);
+    } else {
+        Segment segment;
+        segment.origin.x = centerX;
+        segment.origin.y = centerY;
+        segment.origin.z = centerZ;
+        segment.direction.x = motionX * fraction;
+        segment.direction.y = motionY * fraction;
+        segment.direction.z = motionZ * fraction;
+        float segmentT;
+        distanceSquared = NiSqrDistance_Compute_NiSegment_NiBox_float_float_float_float(&segment, box, &segmentT, &boxU, &boxV, &boxW);
+    }
+    float radius = sphereShape->sphere.radius;
+    return radius * radius >= distanceSquared;
+}
+}   // namespace ns_NiBoxBV_BoxSphereTestIntersect
+
+// @f4 0x141be2d00
+namespace ns_NiBoxBV_BoxBoxTestIntersect {
+// src: PDB 1.10.155 (function name, parameter name)
+inline float NiAbs(float fValue)
+{
+    return (float)fabs(fValue);
+}
+
+// src: PDB 1.10.155 (members, copy constructor, assignment, compound operators, Dot, Cross)
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
+
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+
+    NiPoint3& operator=(const NiPoint3& other)
+    {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
+
+    NiPoint3& operator+=(const NiPoint3& other)
+    {
+        x += other.x;
+        y += other.y;
+        z += other.z;
+        return *this;
+    }
+
+    NiPoint3& operator-=(const NiPoint3& other)
+    {
+        x -= other.x;
+        y -= other.y;
+        z -= other.z;
+        return *this;
+    }
+
+    NiPoint3& operator*=(float scale)
+    {
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        return *this;
+    }
+
+    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
+
+    NiPoint3 Cross(const NiPoint3& other) const
+    {
+        return NiPoint3(y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x);
+    }
+};
+
+// src: PDB 1.10.155 (members)
+class NiBox
+{
+public:
+    NiPoint3 m_kCenter;
+    NiPoint3 m_akAxis[3];
+    float m_afExtent[3];
+};
+
+// src: PDB 1.10.155 (slot 2 is the destructor; the other slots are not used here)
+class NiBoundingVolume
+{
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual ~NiBoundingVolume();
+};
+
+// src: PC_PDB_2019 0x141be2d00 (class and function names)
+// src: PDB 1.10.155 (base, member, accessors, parameter names)
+class NiBoxBV : public NiBoundingVolume
+{
+public:
+    const NiPoint3& GetCenter() const { return m_kBox.m_kCenter; }
+    const NiPoint3* GetAxes() const { return m_kBox.m_akAxis; }
+    const float* GetExtents() const { return m_kBox.m_afExtent; }
+
+    static bool BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0,
+        const NiBoundingVolume& kBV1, const NiPoint3& kV1);
+
+    NiBox m_kBox;
+};
+
+// Do two oriented boxes touch at any time from now to fTime, each moving with its own velocity? False as soon as
+// one axis separates them over the whole time, true when none does.
+bool NiBoxBV::BoxBoxTestIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0,
+    const NiBoundingVolume& kBV1, const NiPoint3& kV1)
+{
+    const NiBoxBV& box0 = static_cast<const NiBoxBV&>(kBV0);
+    const NiBoxBV& box1 = static_cast<const NiBoxBV&>(kBV1);
+
+    const NiPoint3* axes0 = box0.GetAxes();
+    const NiPoint3* axes1 = box1.GetAxes();
+    const float* extent0 = box0.GetExtents();
+    const float* extent1 = box1.GetExtents();
+
+    NiPoint3 relativeVelocity;      // of the second box, seen from the first
+    NiPoint3 startOffset;           // from the first centre to the second, now
+    NiPoint3 endOffset;             // the same at fTime
+    float axisDot[3][3];            // each axis of the first box with each axis of the second
+    float absAxisDot[3][3];
+    float startAlong[3];            // the start offset along each axis of the first box
+    float endAlong[3];              // the end offset along each axis of the first box
+    float radius0;
+    float radius1;
+    float distance;
+    float reach;
+
+    relativeVelocity = kV1;
+    relativeVelocity -= kV0;
+    startOffset = box1.GetCenter();
+    startOffset -= box0.GetCenter();
+    endOffset = relativeVelocity;
+    endOffset *= fTime;
+    endOffset += startOffset;
+
+    // The first box's first axis.
+    axisDot[0][0] = axes0[0].Dot(axes1[0]);
+    axisDot[0][1] = axes0[0].Dot(axes1[1]);
+    axisDot[0][2] = axes0[0].Dot(axes1[2]);
+    startAlong[0] = axes0[0].Dot(startOffset);
+    endAlong[0] = axes0[0].Dot(endOffset);
+    absAxisDot[0][0] = NiAbs(axisDot[0][0]);
+    absAxisDot[0][1] = NiAbs(axisDot[0][1]);
+    absAxisDot[0][2] = NiAbs(axisDot[0][2]);
+    radius1 = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
+    reach = extent0[0] + radius1;
+    if (startAlong[0] > reach)
+    {
+        if (endAlong[0] > reach)
+            return false;
+    }
+    else if (startAlong[0] < -reach)
+    {
+        if (endAlong[0] < -reach)
+            return false;
+    }
+
+    // The first box's second axis.
+    axisDot[1][0] = axes0[1].Dot(axes1[0]);
+    axisDot[1][1] = axes0[1].Dot(axes1[1]);
+    axisDot[1][2] = axes0[1].Dot(axes1[2]);
+    startAlong[1] = axes0[1].Dot(startOffset);
+    endAlong[1] = axes0[1].Dot(endOffset);
+    absAxisDot[1][0] = NiAbs(axisDot[1][0]);
+    absAxisDot[1][1] = NiAbs(axisDot[1][1]);
+    absAxisDot[1][2] = NiAbs(axisDot[1][2]);
+    radius1 = (extent1[0] * absAxisDot[1][0]) + (extent1[1] * absAxisDot[1][1]) + (extent1[2] * absAxisDot[1][2]);
+    reach = extent0[1] + radius1;
+    if (startAlong[1] > reach)
+    {
+        if (endAlong[1] > reach)
+            return false;
+    }
+    else if (startAlong[1] < -reach)
+    {
+        if (endAlong[1] < -reach)
+            return false;
+    }
+
+    // The first box's third axis.
+    axisDot[2][0] = axes0[2].Dot(axes1[0]);
+    axisDot[2][1] = axes0[2].Dot(axes1[1]);
+    axisDot[2][2] = axes0[2].Dot(axes1[2]);
+    startAlong[2] = axes0[2].Dot(startOffset);
+    endAlong[2] = axes0[2].Dot(endOffset);
+    absAxisDot[2][0] = NiAbs(axisDot[2][0]);
+    absAxisDot[2][1] = NiAbs(axisDot[2][1]);
+    absAxisDot[2][2] = NiAbs(axisDot[2][2]);
+    radius1 = (extent1[0] * absAxisDot[2][0]) + (extent1[1] * absAxisDot[2][1]) + (extent1[2] * absAxisDot[2][2]);
+    reach = extent0[2] + radius1;
+    if (startAlong[2] > reach)
+    {
+        if (endAlong[2] > reach)
+            return false;
+    }
+    else if (startAlong[2] < -reach)
+    {
+        if (endAlong[2] < -reach)
+            return false;
+    }
+
+    // The second box's first axis. The end distance is only worked out when the start distance is outside.
+    radius0 = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
+    distance = axes1[0].Dot(startOffset);
+    reach = radius0 + extent1[0];
+    if (distance > reach)
+    {
+        if (axes1[0].Dot(endOffset) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if (axes1[0].Dot(endOffset) < -reach)
+            return false;
+    }
+
+    // The second box's second axis.
+    radius0 = (extent0[0] * absAxisDot[0][1]) + (extent0[1] * absAxisDot[1][1]) + (extent0[2] * absAxisDot[2][1]);
+    distance = axes1[1].Dot(startOffset);
+    reach = radius0 + extent1[1];
+    if (distance > reach)
+    {
+        if (axes1[1].Dot(endOffset) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if (axes1[1].Dot(endOffset) < -reach)
+            return false;
+    }
+
+    // The second box's third axis.
+    radius0 = (extent0[0] * absAxisDot[0][2]) + (extent0[1] * absAxisDot[1][2]) + (extent0[2] * absAxisDot[2][2]);
+    distance = axes1[2].Dot(startOffset);
+    reach = radius0 + extent1[2];
+    if (distance > reach)
+    {
+        if (axes1[2].Dot(endOffset) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if (axes1[2].Dot(endOffset) < -reach)
+            return false;
+    }
+
+    // The nine cross products of one axis from each box.
+    // First axis of the first box with the first axis of the second.
+    radius0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
+    radius1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
+    distance = (startAlong[2] * axisDot[1][0]) - (startAlong[1] * axisDot[2][0]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[2] * axisDot[1][0]) - (endAlong[1] * axisDot[2][0]) < -reach)
+            return false;
+    }
+
+    // First with second.
+    radius0 = (extent0[1] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[1][1]);
+    radius1 = (extent1[0] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][0]);
+    distance = (startAlong[2] * axisDot[1][1]) - (startAlong[1] * axisDot[2][1]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[2] * axisDot[1][1]) - (endAlong[1] * axisDot[2][1]) < -reach)
+            return false;
+    }
+
+    // First with third.
+    radius0 = (extent0[1] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[1][2]);
+    radius1 = (extent1[0] * absAxisDot[0][1]) + (extent1[1] * absAxisDot[0][0]);
+    distance = (startAlong[2] * axisDot[1][2]) - (startAlong[1] * axisDot[2][2]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[2] * axisDot[1][2]) - (endAlong[1] * axisDot[2][2]) < -reach)
+            return false;
+    }
+
+    // Second with first.
+    radius0 = (extent0[0] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[0][0]);
+    radius1 = (extent1[1] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][1]);
+    distance = (startAlong[0] * axisDot[2][0]) - (startAlong[2] * axisDot[0][0]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[0] * axisDot[2][0]) - (endAlong[2] * axisDot[0][0]) < -reach)
+            return false;
+    }
+
+    // Second with second.
+    radius0 = (extent0[0] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[0][1]);
+    radius1 = (extent1[0] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][0]);
+    distance = (startAlong[0] * axisDot[2][1]) - (startAlong[2] * axisDot[0][1]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[0] * axisDot[2][1]) - (endAlong[2] * axisDot[0][1]) < -reach)
+            return false;
+    }
+
+    // Second with third.
+    radius0 = (extent0[0] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[0][2]);
+    radius1 = (extent1[0] * absAxisDot[1][1]) + (extent1[1] * absAxisDot[1][0]);
+    distance = (startAlong[0] * axisDot[2][2]) - (startAlong[2] * axisDot[0][2]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[0] * axisDot[2][2]) - (endAlong[2] * axisDot[0][2]) < -reach)
+            return false;
+    }
+
+    // Third with first.
+    radius0 = (extent0[0] * absAxisDot[1][0]) + (extent0[1] * absAxisDot[0][0]);
+    radius1 = (extent1[1] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][1]);
+    distance = (startAlong[1] * axisDot[0][0]) - (startAlong[0] * axisDot[1][0]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[1] * axisDot[0][0]) - (endAlong[0] * axisDot[1][0]) < -reach)
+            return false;
+    }
+
+    // Third with second.
+    radius0 = (extent0[0] * absAxisDot[1][1]) + (extent0[1] * absAxisDot[0][1]);
+    radius1 = (extent1[0] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][0]);
+    distance = (startAlong[1] * axisDot[0][1]) - (startAlong[0] * axisDot[1][1]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[1] * axisDot[0][1]) - (endAlong[0] * axisDot[1][1]) < -reach)
+            return false;
+    }
+
+    // Third with third.
+    radius0 = (extent0[0] * absAxisDot[1][2]) + (extent0[1] * absAxisDot[0][2]);
+    radius1 = (extent1[0] * absAxisDot[2][1]) + (extent1[1] * absAxisDot[2][0]);
+    distance = (startAlong[1] * axisDot[0][2]) - (startAlong[0] * axisDot[1][2]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+    {
+        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) > reach)
+            return false;
+    }
+    else if (distance < -reach)
+    {
+        if ((endAlong[1] * axisDot[0][2]) - (endAlong[0] * axisDot[1][2]) < -reach)
+            return false;
+    }
+
+    // No fixed axis separates the boxes. Seen along the relative motion they can still pass beside each other,
+    // so test the six axes made of the velocity crossed with each box axis.
+    NiPoint3 velocityCrossOffset = relativeVelocity.Cross(startOffset);
+    float velocityAlong0[3], velocityAlong1[3];
+
+    // The velocity crossed with the first box's first axis.
+    velocityAlong0[1] = relativeVelocity.Dot(axes0[1]);
+    velocityAlong0[2] = relativeVelocity.Dot(axes0[2]);
+    distance = NiAbs(axes0[0].Dot(velocityCrossOffset));
+    radius0 = extent0[1] * NiAbs(velocityAlong0[2]) + extent0[2] * NiAbs(velocityAlong0[1]);
+    radius1 = extent1[0] * NiAbs(axisDot[1][0] * velocityAlong0[2] - axisDot[2][0] * velocityAlong0[1]) +
+        extent1[1] * NiAbs(axisDot[1][1] * velocityAlong0[2] - axisDot[2][1] * velocityAlong0[1]) +
+        extent1[2] * NiAbs(axisDot[1][2] * velocityAlong0[2] - axisDot[2][2] * velocityAlong0[1]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+        return false;
+
+    // With the first box's second axis.
+    velocityAlong0[0] = relativeVelocity.Dot(axes0[0]);
+    distance = NiAbs(axes0[1].Dot(velocityCrossOffset));
+    radius0 = extent0[2] * NiAbs(velocityAlong0[0]) + extent0[0] * NiAbs(velocityAlong0[2]);
+    radius1 = extent1[0] * NiAbs(axisDot[2][0] * velocityAlong0[0] - axisDot[0][0] * velocityAlong0[2]) +
+        extent1[1] * NiAbs(axisDot[2][1] * velocityAlong0[0] - axisDot[0][1] * velocityAlong0[2]) +
+        extent1[2] * NiAbs(axisDot[2][2] * velocityAlong0[0] - axisDot[0][2] * velocityAlong0[2]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+        return false;
+
+    // With the first box's third axis.
+    distance = NiAbs(axes0[2].Dot(velocityCrossOffset));
+    radius0 = extent0[0] * NiAbs(velocityAlong0[1]) + extent0[1] * NiAbs(velocityAlong0[0]);
+    radius1 = extent1[0] * NiAbs(axisDot[0][0] * velocityAlong0[1] - axisDot[1][0] * velocityAlong0[0]) +
+        extent1[1] * NiAbs(axisDot[0][1] * velocityAlong0[1] - axisDot[1][1] * velocityAlong0[0]) +
+        extent1[2] * NiAbs(axisDot[0][2] * velocityAlong0[1] - axisDot[1][2] * velocityAlong0[0]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+        return false;
+
+    // With the second box's first axis.
+    velocityAlong1[1] = relativeVelocity.Dot(axes1[1]);
+    velocityAlong1[2] = relativeVelocity.Dot(axes1[2]);
+    distance = NiAbs(axes1[0].Dot(velocityCrossOffset));
+    radius0 = extent0[0] * NiAbs(axisDot[0][1] * velocityAlong1[2] - axisDot[0][2] * velocityAlong1[1]) +
+        extent0[1] * NiAbs(axisDot[1][1] * velocityAlong1[2] - axisDot[1][2] * velocityAlong1[1]) +
+        extent0[2] * NiAbs(axisDot[2][1] * velocityAlong1[2] - axisDot[2][2] * velocityAlong1[1]);
+    radius1 = extent1[1] * NiAbs(velocityAlong1[2]) + extent1[2] * NiAbs(velocityAlong1[1]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+        return false;
+
+    // With the second box's second axis.
+    velocityAlong1[0] = relativeVelocity.Dot(axes1[0]);
+    distance = NiAbs(axes1[1].Dot(velocityCrossOffset));
+    radius0 = extent0[0] * NiAbs(axisDot[0][2] * velocityAlong1[0] - axisDot[0][0] * velocityAlong1[2]) +
+        extent0[1] * NiAbs(axisDot[1][2] * velocityAlong1[0] - axisDot[1][0] * velocityAlong1[2]) +
+        extent0[2] * NiAbs(axisDot[2][2] * velocityAlong1[0] - axisDot[2][0] * velocityAlong1[2]);
+    radius1 = extent1[2] * NiAbs(velocityAlong1[0]) + extent1[0] * NiAbs(velocityAlong1[2]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+        return false;
+
+    // With the second box's third axis.
+    distance = NiAbs(axes1[2].Dot(velocityCrossOffset));
+    radius0 = extent0[0] * NiAbs(axisDot[0][0] * velocityAlong1[1] - axisDot[0][1] * velocityAlong1[0]) +
+        extent0[1] * NiAbs(axisDot[1][0] * velocityAlong1[1] - axisDot[1][1] * velocityAlong1[0]) +
+        extent0[2] * NiAbs(axisDot[2][0] * velocityAlong1[1] - axisDot[2][1] * velocityAlong1[0]);
+    radius1 = extent1[0] * NiAbs(velocityAlong1[1]) + extent1[1] * NiAbs(velocityAlong1[0]);
+    reach = radius0 + radius1;
+    if (distance > reach)
+        return false;
+
+    return true;
+}
+}   // namespace ns_NiBoxBV_BoxBoxTestIntersect
+
+// @f4 0x141be40f0
+namespace ns_NiBoxBV_BoxCapsuleTestIntersect {
+extern float real_38d1b717;
+extern float real_3a83126f;
+
+static inline float AbsValue(float value)
+{
+    return value < 0.0f ? -value : value;
+}
+
+// src: PDB 1.10.155
+struct NiBoxBV {
+    void* vtable;
+    float centerX;
+    float centerY;
+    float centerZ;
+    float axis0X;
+    float axis0Y;
+    float axis0Z;
+    float axis1X;
+    float axis1Y;
+    float axis1Z;
+    float axis2X;
+    float axis2Y;
+    float axis2Z;
+    float extent0;
+    float extent1;
+    float extent2;
+};
+
+// src: PDB 1.10.155
+struct NiCapsuleBV {
+    void* vtable;
+    float centerX;
+    float centerY;
+    float centerZ;
+};
+
+struct Intersector {
+    unsigned char opaque[0x60];
+};
+
+void NiBoxCapsuleIntersector_ctor(Intersector* intersector, NiBoxBV* box,
+                   NiCapsuleBV* capsule, float fTime, float f0, float f1,
+                   unsigned int flags);
+void NiIntersector_Test(Intersector* intersector, void* pointA, void* pointB);
+int NiIntersector_GetIntersectionType(Intersector* intersector);
+void NiIntersector_dtor(Intersector* intersector);
+
+bool NiBoxBV_BoxCapsuleTestIntersect(float fTime, NiBoxBV* box, void* pointA,
+                   NiCapsuleBV* capsule, void* pointB)
+{
+    float dx = capsule->centerX - box->centerX;
+    float dy = capsule->centerY - box->centerY;
+    float dz = capsule->centerZ - box->centerZ;
+
+    if (AbsValue(dy * box->axis0Y + dx * box->axis0X + dz * box->axis0Z) <= box->extent0 &&
+        AbsValue(dy * box->axis1Y + dx * box->axis1X + dz * box->axis1Z) <= box->extent1 &&
+        AbsValue(dy * box->axis2Y + dx * box->axis2X + dz * box->axis2Z) <= box->extent2)
+    {
+        return true;
+    }
+
+    Intersector intersector;
+    NiBoxCapsuleIntersector_ctor(&intersector, box, capsule, fTime, real_3a83126f, real_38d1b717, 0x20);
+    NiIntersector_Test(&intersector, pointA, pointB);
+    bool result = NiIntersector_GetIntersectionType(&intersector) == 3 || NiIntersector_GetIntersectionType(&intersector) == 2;
+    NiIntersector_dtor(&intersector);
+    return result;
+}
+}   // namespace ns_NiBoxBV_BoxCapsuleTestIntersect
+
+// @f4 0x141be4250
+namespace ns_NiBoxBV_BoxTriTestIntersect {
+// src: PDB 1.10.155 (function name, parameter name)
+inline float NiAbs(float fValue)
+{
+    return (float)fabs(fValue);
+}
+
+// src: PDB 1.10.155 (members, copy constructor, assignment, compound operators, Dot, Cross)
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
+
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+
+    NiPoint3& operator=(const NiPoint3& other)
+    {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
+
+    NiPoint3& operator+=(const NiPoint3& other)
+    {
+        x += other.x;
+        y += other.y;
+        z += other.z;
+        return *this;
+    }
+
+    NiPoint3& operator-=(const NiPoint3& other)
+    {
+        x -= other.x;
+        y -= other.y;
+        z -= other.z;
+        return *this;
+    }
+
+    NiPoint3& operator*=(float scale)
+    {
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        return *this;
+    }
+
+    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
+
+    NiPoint3 Cross(const NiPoint3& other) const
+    {
+        return NiPoint3(y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x);
+    }
+};
+
+// src: PDB 1.10.155 (members)
+class NiBox
+{
+public:
+    NiPoint3 m_kCenter;
+    NiPoint3 m_akAxis[3];
+    float m_afExtent[3];
+};
+
+// src: PDB 1.10.155 (slot 2 is the destructor; the other slots are not used here)
+class NiBoundingVolume
+{
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual ~NiBoundingVolume();
+};
+
+// src: PC_PDB_2019 0x141be4250 (class and function names)
+// src: PDB 1.10.155 (base, member, accessors, parameter names)
+class NiBoxBV : public NiBoundingVolume
+{
+public:
+    const NiPoint3& GetCenter() const { return m_kBox.m_kCenter; }
+    const NiPoint3* GetAxes() const { return m_kBox.m_akAxis; }
+    const float* GetExtents() const { return m_kBox.m_afExtent; }
+
+    static bool BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0,
+        const NiPoint3& kVert0, const NiPoint3& kVert1, const NiPoint3& kVert2, const NiPoint3& kV1);
+
+    NiBox m_kBox;
+};
+
+// The tests are the library's test macros expanded in full, written with our own names: every parenthesis and
+// block is the expansion's.
+
+// Does the oriented box meet the triangle at any time from now to fTime, each moving with its own velocity? The
+// box is held still and the triangle moves at the difference of the velocities; false as soon as one of the
+// thirteen axes (the triangle's normal, the box's three axes, and each box axis crossed with each triangle edge)
+// separates them over the whole time, true when none does.
+bool NiBoxBV::BoxTriTestIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0,
+    const NiPoint3& kVert0, const NiPoint3& kVert1, const NiPoint3& kVert2, const NiPoint3& kV1)
+{
+    const NiBoxBV& box = static_cast<const NiBoxBV&>(kBV0);
+
+    const NiPoint3* axes = box.GetAxes();
+    const float* extents = box.GetExtents();
+
+    // the triangle's velocity as seen from the box
+    NiPoint3 relativeVelocity = kV1;
+    relativeVelocity -= kV0;
+
+    // two edges from the first corner, their normal, and the first corner seen from the box's centre
+    NiPoint3 offset;
+    NiPoint3 edges[2];
+    NiPoint3 normal;
+    edges[0] = kVert1;
+    edges[0] -= kVert0;
+    edges[1] = kVert2;
+    edges[1] -= kVert0;
+    normal = edges[0].Cross(edges[1]);
+    offset = kVert0;
+    offset -= box.GetCenter();
+
+    // the triangle's normal
+    float axis0Normal = axes[0].Dot(normal);
+    float axis1Normal = axes[1].Dot(normal);
+    float axis2Normal = axes[2].Dot(normal);
+    float radius = NiAbs(extents[0] * axis0Normal) + NiAbs(extents[1] * axis1Normal) + NiAbs(extents[2] * axis2Normal);
+    float normalOffset = normal.Dot(offset);
+    {
+        if ((normalOffset) > (radius))
+        {
+            if ((normalOffset) + ((fTime) * (normal).Dot(relativeVelocity)) > (radius))
+                return false;
+        }
+        else if ((normalOffset) < -(radius))
+        {
+            if ((normalOffset) + ((fTime) * (normal).Dot(relativeVelocity)) < -(radius))
+                return false;
+        }
+    }
+
+    // the box's axis 0
+    float axis0Offset = axes[0].Dot(offset);
+    float axis0Edge0 = axes[0].Dot(edges[0]);
+    float axis0Edge1 = axes[0].Dot(edges[1]);
+    float axis0Velocity = axes[0].Dot(relativeVelocity);
+    {
+        if ((axis0Offset) > (extents[0]))
+        {
+            float lowest;
+            if ((axis0Edge0) > 0.0f)
+            {
+                if ((axis0Edge1) >= 0.0f)
+                {
+                    if ((axis0Offset) + ((fTime) * (axis0Velocity)) > (extents[0]))
+                        return false;
+                }
+                else
+                {
+                    lowest = (axis0Offset) + (axis0Edge1);
+                    if ((lowest > (extents[0])) && (lowest + ((fTime) * (axis0Velocity)) > (extents[0])))
+                        return false;
+                }
+            }
+            else if ((axis0Edge1) <= (axis0Edge0))
+            {
+                lowest = (axis0Offset) + (axis0Edge1);
+                if ((lowest > (extents[0])) && (lowest + ((fTime) * (axis0Velocity)) > (extents[0])))
+                    return false;
+            }
+            else
+            {
+                lowest = (axis0Offset) + (axis0Edge0);
+                if ((lowest > (extents[0])) && (lowest + ((fTime) * (axis0Velocity)) > (extents[0])))
+                    return false;
+            }
+        }
+        else if ((axis0Offset) < -(extents[0]))
+        {
+            float highest;
+            if ((axis0Edge0) <= 0.0f)
+            {
+                if ((axis0Edge1) <= 0.0f)
+                {
+                    if ((axis0Offset) + ((fTime) * (axis0Velocity)) < -(extents[0]))
+                        return false;
+                }
+                else
+                {
+                    highest = (axis0Offset) + (axis0Edge1);
+                    if ((highest < -(extents[0])) && (highest + ((fTime) * (axis0Velocity)) < -(extents[0])))
+                        return false;
+                }
+            }
+            else if ((axis0Edge1) >= (axis0Edge0))
+            {
+                highest = (axis0Offset) + (axis0Edge1);
+                if ((highest < -(extents[0])) && (highest + ((fTime) * (axis0Velocity)) < -(extents[0])))
+                    return false;
+            }
+            else
+            {
+                highest = (axis0Offset) + (axis0Edge0);
+                if ((highest < -(extents[0])) && (highest + ((fTime) * (axis0Velocity)) < -(extents[0])))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 1
+    float axis1Offset = axes[1].Dot(offset);
+    float axis1Edge0 = axes[1].Dot(edges[0]);
+    float axis1Edge1 = axes[1].Dot(edges[1]);
+    float axis1Velocity = axes[1].Dot(relativeVelocity);
+    {
+        if ((axis1Offset) > (extents[1]))
+        {
+            float lowest;
+            if ((axis1Edge0) > 0.0f)
+            {
+                if ((axis1Edge1) >= 0.0f)
+                {
+                    if ((axis1Offset) + ((fTime) * (axis1Velocity)) > (extents[1]))
+                        return false;
+                }
+                else
+                {
+                    lowest = (axis1Offset) + (axis1Edge1);
+                    if ((lowest > (extents[1])) && (lowest + ((fTime) * (axis1Velocity)) > (extents[1])))
+                        return false;
+                }
+            }
+            else if ((axis1Edge1) <= (axis1Edge0))
+            {
+                lowest = (axis1Offset) + (axis1Edge1);
+                if ((lowest > (extents[1])) && (lowest + ((fTime) * (axis1Velocity)) > (extents[1])))
+                    return false;
+            }
+            else
+            {
+                lowest = (axis1Offset) + (axis1Edge0);
+                if ((lowest > (extents[1])) && (lowest + ((fTime) * (axis1Velocity)) > (extents[1])))
+                    return false;
+            }
+        }
+        else if ((axis1Offset) < -(extents[1]))
+        {
+            float highest;
+            if ((axis1Edge0) <= 0.0f)
+            {
+                if ((axis1Edge1) <= 0.0f)
+                {
+                    if ((axis1Offset) + ((fTime) * (axis1Velocity)) < -(extents[1]))
+                        return false;
+                }
+                else
+                {
+                    highest = (axis1Offset) + (axis1Edge1);
+                    if ((highest < -(extents[1])) && (highest + ((fTime) * (axis1Velocity)) < -(extents[1])))
+                        return false;
+                }
+            }
+            else if ((axis1Edge1) >= (axis1Edge0))
+            {
+                highest = (axis1Offset) + (axis1Edge1);
+                if ((highest < -(extents[1])) && (highest + ((fTime) * (axis1Velocity)) < -(extents[1])))
+                    return false;
+            }
+            else
+            {
+                highest = (axis1Offset) + (axis1Edge0);
+                if ((highest < -(extents[1])) && (highest + ((fTime) * (axis1Velocity)) < -(extents[1])))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 2
+    float axis2Offset = axes[2].Dot(offset);
+    float axis2Edge0 = axes[2].Dot(edges[0]);
+    float axis2Edge1 = axes[2].Dot(edges[1]);
+    float axis2Velocity = axes[2].Dot(relativeVelocity);
+    {
+        if ((axis2Offset) > (extents[2]))
+        {
+            float lowest;
+            if ((axis2Edge0) > 0.0f)
+            {
+                if ((axis2Edge1) >= 0.0f)
+                {
+                    if ((axis2Offset) + ((fTime) * (axis2Velocity)) > (extents[2]))
+                        return false;
+                }
+                else
+                {
+                    lowest = (axis2Offset) + (axis2Edge1);
+                    if ((lowest > (extents[2])) && (lowest + ((fTime) * (axis2Velocity)) > (extents[2])))
+                        return false;
+                }
+            }
+            else if ((axis2Edge1) <= (axis2Edge0))
+            {
+                lowest = (axis2Offset) + (axis2Edge1);
+                if ((lowest > (extents[2])) && (lowest + ((fTime) * (axis2Velocity)) > (extents[2])))
+                    return false;
+            }
+            else
+            {
+                lowest = (axis2Offset) + (axis2Edge0);
+                if ((lowest > (extents[2])) && (lowest + ((fTime) * (axis2Velocity)) > (extents[2])))
+                    return false;
+            }
+        }
+        else if ((axis2Offset) < -(extents[2]))
+        {
+            float highest;
+            if ((axis2Edge0) <= 0.0f)
+            {
+                if ((axis2Edge1) <= 0.0f)
+                {
+                    if ((axis2Offset) + ((fTime) * (axis2Velocity)) < -(extents[2]))
+                        return false;
+                }
+                else
+                {
+                    highest = (axis2Offset) + (axis2Edge1);
+                    if ((highest < -(extents[2])) && (highest + ((fTime) * (axis2Velocity)) < -(extents[2])))
+                        return false;
+                }
+            }
+            else if ((axis2Edge1) >= (axis2Edge0))
+            {
+                highest = (axis2Offset) + (axis2Edge1);
+                if ((highest < -(extents[2])) && (highest + ((fTime) * (axis2Velocity)) < -(extents[2])))
+                    return false;
+            }
+            else
+            {
+                highest = (axis2Offset) + (axis2Edge0);
+                if ((highest < -(extents[2])) && (highest + ((fTime) * (axis2Velocity)) < -(extents[2])))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 0 crossed with edge 0
+    NiPoint3 cross00;
+    cross00 = axes[0].Cross(edges[0]);
+    float cross00Offset = cross00.Dot(offset);
+    float cross00Velocity = cross00.Dot(relativeVelocity);
+    radius = NiAbs(extents[1] * axis2Edge0) + NiAbs(extents[2] * axis1Edge0);
+    {
+        if ((cross00Offset) > (radius))
+        {
+            if ((axis0Normal) >= 0.0f)
+            {
+                if ((cross00Offset) + ((fTime) * (cross00Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross00Offset) + (axis0Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross00Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross00Offset) < -(radius))
+        {
+            if ((axis0Normal) <= 0.0f)
+            {
+                if ((cross00Offset) + ((fTime) * (cross00Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross00Offset) + (axis0Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross00Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 0 crossed with edge 1
+    NiPoint3 cross01;
+    cross01 = axes[0].Cross(edges[1]);
+    float cross01Offset = cross01.Dot(offset);
+    float cross01Velocity = cross01.Dot(relativeVelocity);
+    radius = NiAbs(extents[1] * axis2Edge1) + NiAbs(extents[2] * axis1Edge1);
+    {
+        if ((cross01Offset) > (radius))
+        {
+            if ((-axis0Normal) >= 0.0f)
+            {
+                if ((cross01Offset) + ((fTime) * (cross01Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross01Offset) + (-axis0Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross01Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross01Offset) < -(radius))
+        {
+            if ((-axis0Normal) <= 0.0f)
+            {
+                if ((cross01Offset) + ((fTime) * (cross01Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross01Offset) + (-axis0Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross01Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 0 crossed with the third edge (edge 1 minus edge 0)
+    float axis1Edge2 = axis1Edge1 - axis1Edge0;
+    float axis2Edge2 = axis2Edge1 - axis2Edge0;
+    float cross02Offset = cross01Offset - cross00Offset;
+    float cross02Velocity = cross01Velocity - cross00Velocity;
+    radius = NiAbs(extents[1] * axis2Edge2) + NiAbs(extents[2] * axis1Edge2);
+    {
+        if ((cross02Offset) > (radius))
+        {
+            if ((-axis0Normal) >= 0.0f)
+            {
+                if ((cross02Offset) + ((fTime) * (cross02Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross02Offset) + (-axis0Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross02Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross02Offset) < -(radius))
+        {
+            if ((-axis0Normal) <= 0.0f)
+            {
+                if ((cross02Offset) + ((fTime) * (cross02Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross02Offset) + (-axis0Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross02Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 1 crossed with edge 0
+    NiPoint3 cross10;
+    cross10 = axes[1].Cross(edges[0]);
+    float cross10Offset = cross10.Dot(offset);
+    float cross10Velocity = cross10.Dot(relativeVelocity);
+    radius = NiAbs(extents[0] * axis2Edge0) + NiAbs(extents[2] * axis0Edge0);
+    {
+        if ((cross10Offset) > (radius))
+        {
+            if ((axis1Normal) >= 0.0f)
+            {
+                if ((cross10Offset) + ((fTime) * (cross10Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross10Offset) + (axis1Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross10Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross10Offset) < -(radius))
+        {
+            if ((axis1Normal) <= 0.0f)
+            {
+                if ((cross10Offset) + ((fTime) * (cross10Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross10Offset) + (axis1Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross10Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 1 crossed with edge 1
+    NiPoint3 cross11;
+    cross11 = axes[1].Cross(edges[1]);
+    float cross11Offset = cross11.Dot(offset);
+    float cross11Velocity = cross11.Dot(relativeVelocity);
+    radius = NiAbs(extents[0] * axis2Edge1) + NiAbs(extents[2] * axis0Edge1);
+    {
+        if ((cross11Offset) > (radius))
+        {
+            if ((-axis1Normal) >= 0.0f)
+            {
+                if ((cross11Offset) + ((fTime) * (cross11Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross11Offset) + (-axis1Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross11Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross11Offset) < -(radius))
+        {
+            if ((-axis1Normal) <= 0.0f)
+            {
+                if ((cross11Offset) + ((fTime) * (cross11Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross11Offset) + (-axis1Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross11Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 1 crossed with the third edge (edge 1 minus edge 0)
+    float axis0Edge2 = axis0Edge1 - axis0Edge0;
+    float cross12Offset = cross11Offset - cross10Offset;
+    float cross12Velocity = cross11Velocity - cross10Velocity;
+    radius = NiAbs(extents[0] * axis2Edge2) + NiAbs(extents[2] * axis0Edge2);
+    {
+        if ((cross12Offset) > (radius))
+        {
+            if ((-axis1Normal) >= 0.0f)
+            {
+                if ((cross12Offset) + ((fTime) * (cross12Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross12Offset) + (-axis1Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross12Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross12Offset) < -(radius))
+        {
+            if ((-axis1Normal) <= 0.0f)
+            {
+                if ((cross12Offset) + ((fTime) * (cross12Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross12Offset) + (-axis1Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross12Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 2 crossed with edge 0
+    NiPoint3 cross20;
+    cross20 = axes[2].Cross(edges[0]);
+    float cross20Offset = cross20.Dot(offset);
+    float cross20Velocity = cross20.Dot(relativeVelocity);
+    radius = NiAbs(extents[0] * axis1Edge0) + NiAbs(extents[1] * axis0Edge0);
+    {
+        if ((cross20Offset) > (radius))
+        {
+            if ((axis2Normal) >= 0.0f)
+            {
+                if ((cross20Offset) + ((fTime) * (cross20Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross20Offset) + (axis2Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross20Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross20Offset) < -(radius))
+        {
+            if ((axis2Normal) <= 0.0f)
+            {
+                if ((cross20Offset) + ((fTime) * (cross20Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross20Offset) + (axis2Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross20Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 2 crossed with edge 1
+    NiPoint3 cross21;
+    cross21 = axes[2].Cross(edges[1]);
+    float cross21Offset = cross21.Dot(offset);
+    float cross21Velocity = cross21.Dot(relativeVelocity);
+    radius = NiAbs(extents[0] * axis1Edge1) + NiAbs(extents[1] * axis0Edge1);
+    {
+        if ((cross21Offset) > (radius))
+        {
+            if ((-axis2Normal) >= 0.0f)
+            {
+                if ((cross21Offset) + ((fTime) * (cross21Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross21Offset) + (-axis2Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross21Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross21Offset) < -(radius))
+        {
+            if ((-axis2Normal) <= 0.0f)
+            {
+                if ((cross21Offset) + ((fTime) * (cross21Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross21Offset) + (-axis2Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross21Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    // the box's axis 2 crossed with the third edge (edge 1 minus edge 0)
+    float cross22Offset = cross21Offset - cross20Offset;
+    float cross22Velocity = cross21Velocity - cross20Velocity;
+    radius = NiAbs(extents[0] * axis1Edge2) + NiAbs(extents[1] * axis0Edge2);
+    {
+        if ((cross22Offset) > (radius))
+        {
+            if ((-axis2Normal) >= 0.0f)
+            {
+                if ((cross22Offset) + ((fTime) * (cross22Velocity)) > (radius))
+                    return false;
+            }
+            else
+            {
+                float lowest = (cross22Offset) + (-axis2Normal);
+                if ((lowest > (radius)) && (lowest + ((fTime) * (cross22Velocity)) > (radius)))
+                    return false;
+            }
+        }
+        else if ((cross22Offset) < -(radius))
+        {
+            if ((-axis2Normal) <= 0.0f)
+            {
+                if ((cross22Offset) + ((fTime) * (cross22Velocity)) < -(radius))
+                    return false;
+            }
+            else
+            {
+                float highest = (cross22Offset) + (-axis2Normal);
+                if ((highest < -(radius)) && (highest + ((fTime) * (cross22Velocity)) < -(radius)))
+                    return false;
+            }
+        }
+    }
+
+    return true;
+}
+}   // namespace ns_NiBoxBV_BoxTriTestIntersect
+
+// @f4 0x141be5540
+namespace ns_NiBoxBV_BoxBoxFindIntersect {
+// src: PDB 1.10.155 (function name, parameter name)
+inline float NiAbs(float fValue)
+{
+    return (float)fabs(fValue);
+}
+
+// src: PDB 1.10.155 (members, constructors, assignment, operators, Dot, Cross, SqrLength, Unitize, the index operator
+// and its parameter)
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float xValue, float yValue, float zValue) : x(xValue), y(yValue), z(zValue) {}
+
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+
+    NiPoint3& operator=(const NiPoint3& other)
+    {
+        x = other.x;
+        y = other.y;
+        z = other.z;
+        return *this;
+    }
+
+    // the coordinates in order, x first
+    float& operator[](int i)
+    {
+        float* first = &x;
+        return first[i];
+    }
+
+    const float& operator[](int i) const
+    {
+        const float* first = &x;
+        return first[i];
+    }
+
+    NiPoint3& operator+=(const NiPoint3& other)
+    {
+        x += other.x;
+        y += other.y;
+        z += other.z;
+        return *this;
+    }
+
+    NiPoint3& operator-=(const NiPoint3& other)
+    {
+        x -= other.x;
+        y -= other.y;
+        z -= other.z;
+        return *this;
+    }
+
+    NiPoint3& operator*=(float scale)
+    {
+        x *= scale;
+        y *= scale;
+        z *= scale;
+        return *this;
+    }
+
+    NiPoint3 operator+(const NiPoint3& other) const
+    {
+        NiPoint3 sum(*this);
+        sum += other;
+        return sum;
+    }
+
+    NiPoint3 operator-(const NiPoint3& other) const
+    {
+        NiPoint3 difference(*this);
+        difference -= other;
+        return difference;
+    }
+
+    NiPoint3 operator-() const { return NiPoint3(-x, -y, -z); }
+
+    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y + z * other.z; }
+    float SqrLength() const { return x * x + y * y + z * z; }
+    void Unitize();
+
+    NiPoint3 Cross(const NiPoint3& other) const
+    {
+        return NiPoint3(y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x);
+    }
+};
+
+inline NiPoint3 operator*(float scale, const NiPoint3& point)
+{
+    NiPoint3 scaled(point);
+    scaled *= scale;
+    return scaled;
+}
+
+// NiPoint3::UNIT_X (src: PDB 1.10.155), a static member the shared map does not name
+extern const NiPoint3 NiPoint3_UNIT_X;
+
+// src: PDB 1.10.155 (members)
+class NiBox
+{
+public:
+    NiPoint3 m_kCenter;
+    NiPoint3 m_akAxis[3];
+    float m_afExtent[3];
+};
+
+// src: PDB 1.10.155 (slot 2 is the destructor; the other slots are not used here)
+class NiBoundingVolume
+{
+public:
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual ~NiBoundingVolume();
+};
+
+// src: PC_PDB_2019 0x141be5540 (class and function names); the shared symbol map (RefinePoint)
+// src: PDB 1.10.155 (base, member, accessors, RefinePoint's and this function's parameter names)
+class NiBoxBV : public NiBoundingVolume
+{
+public:
+    const NiPoint3& GetCenter() const { return m_kBox.m_kCenter; }
+    const NiPoint3& GetAxis(int iWhich) const { return m_kBox.m_akAxis[iWhich]; }
+    const NiPoint3* GetAxes() const { return m_kBox.m_akAxis; }
+    const float* GetExtents() const { return m_kBox.m_afExtent; }
+
+    static bool BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0,
+        const NiBoundingVolume& kBV1, const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
+        NiPoint3& kNormal0, NiPoint3& kNormal1);
+
+protected:
+    static void RefinePoint(float fTime, const NiBoxBV* pkBBV0, const NiPoint3* pkV0, const NiBoxBV* pkBBV1,
+        const NiPoint3* pkV1, float& fIntrTime, NiPoint3& kIntrPt0);
+
+    NiBox m_kBox;
+};
+
+// The tests and the contact-point steps are the library's test macros expanded in full, written with our
+// own names: every parenthesis and block is the expansion's.
+
+// When do two oriented boxes, each moving with its own velocity, first touch between now and fTime, where, and with
+// which normals? The latest time any of the fifteen separating axes stops separating them is the contact time;
+// false when one axis separates them for the whole time. The contact point is then built on the face, edge or
+// corner that axis names, and refined onto the other box.
+bool NiBoxBV::BoxBoxFindIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kV0,
+    const NiBoundingVolume& kBV1, const NiPoint3& kV1, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals,
+    NiPoint3& kNormal0, NiPoint3& kNormal1)
+{
+    const float tolerance = 1e-06f;
+    const NiBoxBV& box0 = static_cast<const NiBoxBV&>(kBV0);
+    const NiBoxBV& box1 = static_cast<const NiBoxBV&>(kBV1);
+
+    const NiPoint3* axes0 = box0.GetAxes();
+    const NiPoint3* axes1 = box1.GetAxes();
+    const float* extent0 = box0.GetExtents();
+    const float* extent1 = box1.GetExtents();
+
+    NiPoint3 relativeVelocity;      // of the second box, seen from the first
+    NiPoint3 startOffset;           // from the first centre to the second, now
+    NiPoint3 endOffset;             // the same at fTime
+    float axisDot[3][3];            // each axis of the first box with each axis of the second
+    float absAxisDot[3][3];
+    float startAlong0[3];           // the start offset along each axis of the first box
+    float endAlong0[3];             // the end offset along each axis of the first box
+    float startAlong1[3];           // the same along the second box's axes
+    float endAlong1[3];
+    float radius1Along0[3];         // the second box's radius along each axis of the first
+    float radius0Along1[3];         // the first box's radius along each axis of the second
+    float radius0;
+    float radius1;
+    float distance;
+    float reach;
+
+    relativeVelocity = kV1;
+    relativeVelocity -= kV0;
+    startOffset = box1.GetCenter();
+    startOffset -= box0.GetCenter();
+    endOffset = relativeVelocity;
+    endOffset *= fTime;
+    endOffset += startOffset;
+
+    // the axis that stops separating the boxes last, and on which side
+    unsigned int hitAxis = 0;
+    int hitSide = 0;
+    fIntrTime = 0.0f;
+
+    // the first box's first axis
+    axisDot[0][0] = axes0[0].Dot(axes1[0]);
+    axisDot[0][1] = axes0[0].Dot(axes1[1]);
+    axisDot[0][2] = axes0[0].Dot(axes1[2]);
+    startAlong0[0] = axes0[0].Dot(startOffset);
+    endAlong0[0] = axes0[0].Dot(endOffset);
+    absAxisDot[0][0] = NiAbs(axisDot[0][0]);
+    absAxisDot[0][1] = NiAbs(axisDot[0][1]);
+    absAxisDot[0][2] = NiAbs(axisDot[0][2]);
+    radius1Along0[0] = (extent1[0] * absAxisDot[0][0]) + (extent1[1] * absAxisDot[0][1]) + (extent1[2] * absAxisDot[0][2]);
+    reach = extent0[0] + radius1Along0[0];
+    {
+        float crossing;
+        if ((startAlong0[0]) > (reach))
+        {
+            if ((endAlong0[0]) > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (startAlong0[0])) / ((endAlong0[0]) - (startAlong0[0]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (1);
+                (hitSide) = 1;
+            }
+        }
+        else if ((startAlong0[0]) < -(reach))
+        {
+            if ((endAlong0[0]) < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (startAlong0[0])) / ((endAlong0[0]) - (startAlong0[0]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (1);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's second axis
+    axisDot[1][0] = axes0[1].Dot(axes1[0]);
+    axisDot[1][1] = axes0[1].Dot(axes1[1]);
+    axisDot[1][2] = axes0[1].Dot(axes1[2]);
+    startAlong0[1] = axes0[1].Dot(startOffset);
+    endAlong0[1] = axes0[1].Dot(endOffset);
+    absAxisDot[1][0] = NiAbs(axisDot[1][0]);
+    absAxisDot[1][1] = NiAbs(axisDot[1][1]);
+    absAxisDot[1][2] = NiAbs(axisDot[1][2]);
+    radius1Along0[1] = (extent1[0] * absAxisDot[1][0]) + (extent1[1] * absAxisDot[1][1]) + (extent1[2] * absAxisDot[1][2]);
+    reach = extent0[1] + radius1Along0[1];
+    {
+        float crossing;
+        if ((startAlong0[1]) > (reach))
+        {
+            if ((endAlong0[1]) > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (startAlong0[1])) / ((endAlong0[1]) - (startAlong0[1]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (2);
+                (hitSide) = 1;
+            }
+        }
+        else if ((startAlong0[1]) < -(reach))
+        {
+            if ((endAlong0[1]) < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (startAlong0[1])) / ((endAlong0[1]) - (startAlong0[1]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (2);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's third axis
+    axisDot[2][0] = axes0[2].Dot(axes1[0]);
+    axisDot[2][1] = axes0[2].Dot(axes1[1]);
+    axisDot[2][2] = axes0[2].Dot(axes1[2]);
+    startAlong0[2] = axes0[2].Dot(startOffset);
+    endAlong0[2] = axes0[2].Dot(endOffset);
+    absAxisDot[2][0] = NiAbs(axisDot[2][0]);
+    absAxisDot[2][1] = NiAbs(axisDot[2][1]);
+    absAxisDot[2][2] = NiAbs(axisDot[2][2]);
+    radius1Along0[2] = (extent1[0] * absAxisDot[2][0]) + (extent1[1] * absAxisDot[2][1]) + (extent1[2] * absAxisDot[2][2]);
+    reach = extent0[2] + radius1Along0[2];
+    {
+        float crossing;
+        if ((startAlong0[2]) > (reach))
+        {
+            if ((endAlong0[2]) > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (startAlong0[2])) / ((endAlong0[2]) - (startAlong0[2]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (3);
+                (hitSide) = 1;
+            }
+        }
+        else if ((startAlong0[2]) < -(reach))
+        {
+            if ((endAlong0[2]) < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (startAlong0[2])) / ((endAlong0[2]) - (startAlong0[2]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (3);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the second box's first axis
+    startAlong1[0] = axes1[0].Dot(startOffset);
+    endAlong1[0] = axes1[0].Dot(endOffset);
+    radius0Along1[0] = (extent0[0] * absAxisDot[0][0]) + (extent0[1] * absAxisDot[1][0]) + (extent0[2] * absAxisDot[2][0]);
+    reach = radius0Along1[0] + extent1[0];
+    {
+        float crossing;
+        if ((startAlong1[0]) > (reach))
+        {
+            if ((endAlong1[0]) > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (startAlong1[0])) / ((endAlong1[0]) - (startAlong1[0]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (4);
+                (hitSide) = 1;
+            }
+        }
+        else if ((startAlong1[0]) < -(reach))
+        {
+            if ((endAlong1[0]) < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (startAlong1[0])) / ((endAlong1[0]) - (startAlong1[0]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (4);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the second box's second axis
+    startAlong1[1] = axes1[1].Dot(startOffset);
+    endAlong1[1] = axes1[1].Dot(endOffset);
+    radius0Along1[1] = (extent0[0] * absAxisDot[0][1]) + (extent0[1] * absAxisDot[1][1]) + (extent0[2] * absAxisDot[2][1]);
+    reach = radius0Along1[1] + extent1[1];
+    {
+        float crossing;
+        if ((startAlong1[1]) > (reach))
+        {
+            if ((endAlong1[1]) > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (startAlong1[1])) / ((endAlong1[1]) - (startAlong1[1]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (5);
+                (hitSide) = 1;
+            }
+        }
+        else if ((startAlong1[1]) < -(reach))
+        {
+            if ((endAlong1[1]) < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (startAlong1[1])) / ((endAlong1[1]) - (startAlong1[1]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (5);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the second box's third axis
+    startAlong1[2] = axes1[2].Dot(startOffset);
+    endAlong1[2] = axes1[2].Dot(endOffset);
+    radius0Along1[2] = (extent0[0] * absAxisDot[0][2]) + ((extent0[1] * absAxisDot[1][2])) + (extent0[2] * absAxisDot[2][2]);
+    reach = radius0Along1[2] + extent1[2];
+    {
+        float crossing;
+        if ((startAlong1[2]) > (reach))
+        {
+            if ((endAlong1[2]) > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (startAlong1[2])) / ((endAlong1[2]) - (startAlong1[2]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (6);
+                (hitSide) = 1;
+            }
+        }
+        else if ((startAlong1[2]) < -(reach))
+        {
+            if ((endAlong1[2]) < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (startAlong1[2])) / ((endAlong1[2]) - (startAlong1[2]));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (6);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's first axis crossed with the second box's first
+    radius0 = (extent0[1] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[1][0]);
+    radius1 = (extent1[1] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][1]);
+    distance = (startAlong0[2] * axisDot[1][0]) - (startAlong0[1] * axisDot[2][0]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[2]) * (axisDot[1][0])) - ((endAlong0[1]) * (axisDot[2][0]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (7);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[2]) * (axisDot[1][0])) - ((endAlong0[1]) * (axisDot[2][0]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (7);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's first axis crossed with the second box's second
+    radius0 = (extent0[1] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[1][1]);
+    radius1 = (extent1[0] * absAxisDot[0][2]) + (extent1[2] * absAxisDot[0][0]);
+    distance = (startAlong0[2] * axisDot[1][1]) - (startAlong0[1] * axisDot[2][1]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[2]) * (axisDot[1][1])) - ((endAlong0[1]) * (axisDot[2][1]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (8);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[2]) * (axisDot[1][1])) - ((endAlong0[1]) * (axisDot[2][1]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (8);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's first axis crossed with the second box's third
+    radius0 = (extent0[1] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[1][2]);
+    radius1 = (extent1[0] * absAxisDot[0][1]) + (extent1[1] * absAxisDot[0][0]);
+    distance = (startAlong0[2] * axisDot[1][2]) - (startAlong0[1] * axisDot[2][2]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[2]) * (axisDot[1][2])) - ((endAlong0[1]) * (axisDot[2][2]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (9);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[2]) * (axisDot[1][2])) - ((endAlong0[1]) * (axisDot[2][2]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (9);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's second axis crossed with the second box's first
+    radius0 = (extent0[0] * absAxisDot[2][0]) + (extent0[2] * absAxisDot[0][0]);
+    radius1 = (extent1[1] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][1]);
+    distance = (startAlong0[0] * axisDot[2][0]) - (startAlong0[2] * axisDot[0][0]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[0]) * (axisDot[2][0])) - ((endAlong0[2]) * (axisDot[0][0]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (10);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[0]) * (axisDot[2][0])) - ((endAlong0[2]) * (axisDot[0][0]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (10);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's second axis crossed with the second box's second
+    radius0 = (extent0[0] * absAxisDot[2][1]) + (extent0[2] * absAxisDot[0][1]);
+    radius1 = (extent1[0] * absAxisDot[1][2]) + (extent1[2] * absAxisDot[1][0]);
+    distance = (startAlong0[0] * axisDot[2][1]) - (startAlong0[2] * axisDot[0][1]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[0]) * (axisDot[2][1])) - ((endAlong0[2]) * (axisDot[0][1]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (11);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[0]) * (axisDot[2][1])) - ((endAlong0[2]) * (axisDot[0][1]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (11);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's second axis crossed with the second box's third
+    radius0 = (extent0[0] * absAxisDot[2][2]) + (extent0[2] * absAxisDot[0][2]);
+    radius1 = (extent1[0] * absAxisDot[1][1]) + (extent1[1] * absAxisDot[1][0]);
+    distance = (startAlong0[0] * axisDot[2][2]) - (startAlong0[2] * axisDot[0][2]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[0]) * (axisDot[2][2])) - ((endAlong0[2]) * (axisDot[0][2]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (12);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[0]) * (axisDot[2][2])) - ((endAlong0[2]) * (axisDot[0][2]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (12);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's third axis crossed with the second box's first
+    radius0 = (extent0[0] * absAxisDot[1][0]) + (extent0[1] * absAxisDot[0][0]);
+    radius1 = (extent1[1] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][1]);
+    distance = (startAlong0[1] * axisDot[0][0]) - (startAlong0[0] * axisDot[1][0]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[1]) * (axisDot[0][0])) - ((endAlong0[0]) * (axisDot[1][0]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (13);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[1]) * (axisDot[0][0])) - ((endAlong0[0]) * (axisDot[1][0]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (13);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's third axis crossed with the second box's second
+    radius0 = (extent0[0] * absAxisDot[1][1]) + (extent0[1] * absAxisDot[0][1]);
+    radius1 = (extent1[0] * absAxisDot[2][2]) + (extent1[2] * absAxisDot[2][0]);
+    distance = (startAlong0[1] * axisDot[0][1]) - (startAlong0[0] * axisDot[1][1]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[1]) * (axisDot[0][1])) - ((endAlong0[0]) * (axisDot[1][1]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (14);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[1]) * (axisDot[0][1])) - ((endAlong0[0]) * (axisDot[1][1]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (14);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the first box's third axis crossed with the second box's third
+    radius0 = (extent0[0] * absAxisDot[1][2]) + (extent0[1] * absAxisDot[0][2]);
+    radius1 = (extent1[0] * absAxisDot[2][1]) + (extent1[1] * absAxisDot[2][0]);
+    distance = (startAlong0[1] * axisDot[0][2]) - (startAlong0[0] * axisDot[1][2]);
+    reach = radius0 + radius1;
+    {
+        float endValue, crossing;
+        if ((distance) > (reach))
+        {
+            endValue = ((endAlong0[1]) * (axisDot[0][2])) - ((endAlong0[0]) * (axisDot[1][2]));
+            if (endValue > (reach))
+                return false;
+            crossing = (fTime) * ((reach) - (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (15);
+                (hitSide) = 1;
+            }
+        }
+        else if ((distance) < -(reach))
+        {
+            endValue = ((endAlong0[1]) * (axisDot[0][2])) - ((endAlong0[0]) * (axisDot[1][2]));
+            if (endValue < -(reach))
+                return false;
+            crossing = -(fTime) * ((reach) + (distance)) / (endValue - (distance));
+            if (crossing > (fIntrTime) + FLT_EPSILON)
+            {
+                (fIntrTime) = crossing;
+                (hitAxis) = (15);
+                (hitSide) = -1;
+            }
+        }
+    }
+
+    // the contact point, on the feature the last separating axis names
+    int row, column;
+    float coefficient0[3], coefficient1[3], along0, along1, denominator, term;
+    NiPoint3 offsetAtHit;
+
+    switch (hitAxis)
+    {
+        case 0:  // already touching: the middle of the centres
+        {
+            kIntrPt = box0.GetCenter();
+            kIntrPt += box1.GetCenter();
+            kIntrPt *= 0.5f;
+
+            if (bCalcNormals)
+            {
+                kNormal0 = kIntrPt;
+                kNormal0 -= box0.GetCenter();
+            }
+
+            break;
+        }
+        case 1:  // a face of the first box
+        case 2:
+        case 3:
+        {
+            row = hitAxis - 1;
+
+            {
+                if ((axisDot[row][0]) > 0.0f)
+                    (coefficient1[0]) = -(hitSide) * (extent1[0]);
+                else if ((axisDot[row][0]) < 0.0f)
+                    (coefficient1[0]) = (hitSide) * (extent1[0]);
+                else
+                    (coefficient1[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[row][1]) > 0.0f)
+                    (coefficient1[1]) = -(hitSide) * (extent1[1]);
+                else if ((axisDot[row][1]) < 0.0f)
+                    (coefficient1[1]) = (hitSide) * (extent1[1]);
+                else
+                    (coefficient1[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[row][2]) > 0.0f)
+                    (coefficient1[2]) = -(hitSide) * (extent1[2]);
+                else if ((axisDot[row][2]) < 0.0f)
+                    (coefficient1[2]) = (hitSide) * (extent1[2]);
+                else
+                    (coefficient1[2]) = 0.0f;
+            }
+
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box1).GetCenter()[k] + ((fIntrTime) * (kV1)[k]) + (coefficient1)[0] * (box1).GetAxis(0)[k] + (coefficient1)[1] * (box1).GetAxis(1)[k] + (coefficient1)[2] * (box1).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the second box; bring it onto the first too
+            RefinePoint(fTime, &box1, &kV1, &box0, &kV0, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[row];
+                else
+                    kNormal0 = axes0[row];
+                kNormal1 = -kNormal0;
+            }
+
+            return true;
+        }
+        case 4:  // a face of the second box
+        case 5:
+        case 6:
+        {
+            column = hitAxis - 4;
+
+            {
+                if ((axisDot[0][column]) > 0.0f)
+                    (coefficient0[0]) = (hitSide) * (extent0[0]);
+                else if ((axisDot[0][column]) < 0.0f)
+                    (coefficient0[0]) = -(hitSide) * (extent0[0]);
+                else
+                    (coefficient0[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][column]) > 0.0f)
+                    (coefficient0[1]) = (hitSide) * (extent0[1]);
+                else if ((axisDot[1][column]) < 0.0f)
+                    (coefficient0[1]) = -(hitSide) * (extent0[1]);
+                else
+                    (coefficient0[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[2][column]) > 0.0f)
+                    (coefficient0[2]) = (hitSide) * (extent0[2]);
+                else if ((axisDot[2][column]) < 0.0f)
+                    (coefficient0[2]) = -(hitSide) * (extent0[2]);
+                else
+                    (coefficient0[2]) = 0.0f;
+            }
+
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes1[column];
+                else
+                    kNormal0 = axes1[column];
+                kNormal1 = -kNormal0;
+            }
+
+            return true;
+        }
+        case 7:  // the first box's first axis crossed with the second box's first: an edge of each
+        {
+            {
+                if ((axisDot[2][0]) > 0.0f)
+                    (coefficient0[1]) = -(hitSide) * (extent0[1]);
+                else if ((axisDot[2][0]) < 0.0f)
+                    (coefficient0[1]) = (hitSide) * (extent0[1]);
+                else
+                    (coefficient0[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][0]) > 0.0f)
+                    (coefficient0[2]) = (hitSide) * (extent0[2]);
+                else if ((axisDot[1][0]) < 0.0f)
+                    (coefficient0[2]) = -(hitSide) * (extent0[2]);
+                else
+                    (coefficient0[2]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][2]) > 0.0f)
+                    (coefficient1[1]) = -(hitSide) * (extent1[1]);
+                else if ((axisDot[0][2]) < 0.0f)
+                    (coefficient1[1]) = (hitSide) * (extent1[1]);
+                else
+                    (coefficient1[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][1]) > 0.0f)
+                    (coefficient1[2]) = (hitSide) * (extent1[2]);
+                else if ((axisDot[0][1]) < 0.0f)
+                    (coefficient1[2]) = -(hitSide) * (extent1[2]);
+                else
+                    (coefficient1[2]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[0][0] * axisDot[0][0]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[0].Dot(offsetAtHit);
+                along1 = axes1[0].Dot(offsetAtHit);
+                term = (axisDot[1][0] * coefficient0[1]) + (axisDot[2][0] * coefficient0[2]) - along1;
+                coefficient0[0] = (along0 + (axisDot[0][0] * term) + (axisDot[0][1] * coefficient1[1]) + (axisDot[0][2] * coefficient1[2])) / denominator;
+            }
+            else
+            {
+                coefficient0[0] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[0].Cross(axes1[0]);
+                else
+                    kNormal0 = axes0[0].Cross(axes1[0]);
+            }
+
+            break;
+        }
+        case 8:  // the first box's first axis crossed with the second box's second: an edge of each
+        {
+            {
+                if ((axisDot[2][1]) > 0.0f)
+                    (coefficient0[1]) = -(hitSide) * (extent0[1]);
+                else if ((axisDot[2][1]) < 0.0f)
+                    (coefficient0[1]) = (hitSide) * (extent0[1]);
+                else
+                    (coefficient0[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][1]) > 0.0f)
+                    (coefficient0[2]) = (hitSide) * (extent0[2]);
+                else if ((axisDot[1][1]) < 0.0f)
+                    (coefficient0[2]) = -(hitSide) * (extent0[2]);
+                else
+                    (coefficient0[2]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][2]) > 0.0f)
+                    (coefficient1[0]) = (hitSide) * (extent1[0]);
+                else if ((axisDot[0][2]) < 0.0f)
+                    (coefficient1[0]) = -(hitSide) * (extent1[0]);
+                else
+                    (coefficient1[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][0]) > 0.0f)
+                    (coefficient1[2]) = -(hitSide) * (extent1[2]);
+                else if ((axisDot[0][0]) < 0.0f)
+                    (coefficient1[2]) = (hitSide) * (extent1[2]);
+                else
+                    (coefficient1[2]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[0][1] * axisDot[0][1]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[0].Dot(offsetAtHit);
+                along1 = axes1[1].Dot(offsetAtHit);
+                term = (axisDot[1][1] * coefficient0[1]) + (axisDot[2][1] * coefficient0[2]) - along1;
+                coefficient0[0] = (along0 + (axisDot[0][1] * term) + (axisDot[0][0] * coefficient1[0]) + (axisDot[0][2] * coefficient1[2])) / denominator;
+            }
+            else
+            {
+                coefficient0[0] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[0].Cross(axes1[1]);
+                else
+                    kNormal0 = axes0[0].Cross(axes1[1]);
+            }
+
+            break;
+        }
+        case 9:  // the first box's first axis crossed with the second box's third: an edge of each
+        {
+            {
+                if ((axisDot[2][2]) > 0.0f)
+                    (coefficient0[1]) = -(hitSide) * (extent0[1]);
+                else if ((axisDot[2][2]) < 0.0f)
+                    (coefficient0[1]) = (hitSide) * (extent0[1]);
+                else
+                    (coefficient0[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][2]) > 0.0f)
+                    (coefficient0[2]) = (hitSide) * (extent0[2]);
+                else if ((axisDot[1][2]) < 0.0f)
+                    (coefficient0[2]) = -(hitSide) * (extent0[2]);
+                else
+                    (coefficient0[2]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][1]) > 0.0f)
+                    (coefficient1[0]) = -(hitSide) * (extent1[0]);
+                else if ((axisDot[0][1]) < 0.0f)
+                    (coefficient1[0]) = (hitSide) * (extent1[0]);
+                else
+                    (coefficient1[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][0]) > 0.0f)
+                    (coefficient1[1]) = (hitSide) * (extent1[1]);
+                else if ((axisDot[0][0]) < 0.0f)
+                    (coefficient1[1]) = -(hitSide) * (extent1[1]);
+                else
+                    (coefficient1[1]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[0][2] * axisDot[0][2]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[0].Dot(offsetAtHit);
+                along1 = axes1[2].Dot(offsetAtHit);
+                term = (axisDot[1][2] * coefficient0[1]) + (axisDot[2][2] * coefficient0[2]) - along1;
+                coefficient0[0] = (along0 + (axisDot[0][2] * term) + (axisDot[0][0] * coefficient1[0]) + (axisDot[0][1] * coefficient1[1])) / denominator;
+            }
+            else
+            {
+                coefficient0[0] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[0].Cross(axes1[2]);
+                else
+                    kNormal0 = axes0[0].Cross(axes1[2]);
+            }
+
+            break;
+        }
+        case 10:  // the first box's second axis crossed with the second box's first: an edge of each
+        {
+            {
+                if ((axisDot[2][0]) > 0.0f)
+                    (coefficient0[0]) = (hitSide) * (extent0[0]);
+                else if ((axisDot[2][0]) < 0.0f)
+                    (coefficient0[0]) = -(hitSide) * (extent0[0]);
+                else
+                    (coefficient0[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][0]) > 0.0f)
+                    (coefficient0[2]) = -(hitSide) * (extent0[2]);
+                else if ((axisDot[0][0]) < 0.0f)
+                    (coefficient0[2]) = (hitSide) * (extent0[2]);
+                else
+                    (coefficient0[2]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][2]) > 0.0f)
+                    (coefficient1[1]) = -(hitSide) * (extent1[1]);
+                else if ((axisDot[1][2]) < 0.0f)
+                    (coefficient1[1]) = (hitSide) * (extent1[1]);
+                else
+                    (coefficient1[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][1]) > 0.0f)
+                    (coefficient1[2]) = (hitSide) * (extent1[2]);
+                else if ((axisDot[1][1]) < 0.0f)
+                    (coefficient1[2]) = -(hitSide) * (extent1[2]);
+                else
+                    (coefficient1[2]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[1][0] * axisDot[1][0]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[1].Dot(offsetAtHit);
+                along1 = axes1[0].Dot(offsetAtHit);
+                term = (axisDot[0][0] * coefficient0[0]) + (axisDot[2][0] * coefficient0[2]) - along1;
+                coefficient0[1] = (along0 + (axisDot[1][0] * term) + (axisDot[1][1] * coefficient1[1]) + (axisDot[1][2] * coefficient1[2])) / denominator;
+            }
+            else
+            {
+                coefficient0[1] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[1].Cross(axes1[0]);
+                else
+                    kNormal0 = axes0[1].Cross(axes1[0]);
+            }
+
+            break;
+        }
+        case 11:  // the first box's second axis crossed with the second box's second: an edge of each
+        {
+            {
+                if ((axisDot[2][1]) > 0.0f)
+                    (coefficient0[0]) = (hitSide) * (extent0[0]);
+                else if ((axisDot[2][1]) < 0.0f)
+                    (coefficient0[0]) = -(hitSide) * (extent0[0]);
+                else
+                    (coefficient0[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][1]) > 0.0f)
+                    (coefficient0[2]) = -(hitSide) * (extent0[2]);
+                else if ((axisDot[0][1]) < 0.0f)
+                    (coefficient0[2]) = (hitSide) * (extent0[2]);
+                else
+                    (coefficient0[2]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][2]) > 0.0f)
+                    (coefficient1[0]) = (hitSide) * (extent1[0]);
+                else if ((axisDot[1][2]) < 0.0f)
+                    (coefficient1[0]) = -(hitSide) * (extent1[0]);
+                else
+                    (coefficient1[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][0]) > 0.0f)
+                    (coefficient1[2]) = -(hitSide) * (extent1[2]);
+                else if ((axisDot[1][0]) < 0.0f)
+                    (coefficient1[2]) = (hitSide) * (extent1[2]);
+                else
+                    (coefficient1[2]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[1][1] * axisDot[1][1]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[1].Dot(offsetAtHit);
+                along1 = axes1[1].Dot(offsetAtHit);
+                term = (axisDot[0][1] * coefficient0[0]) + (axisDot[2][1] * coefficient0[2]) - along1;
+                coefficient0[1] = (along0 + (axisDot[1][1] * term) + (axisDot[1][0] * coefficient1[0]) + (axisDot[1][2] * coefficient1[2])) / denominator;
+            }
+            else
+            {
+                coefficient0[1] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[1].Cross(axes1[1]);
+                else
+                    kNormal0 = axes0[1].Cross(axes1[1]);
+            }
+
+            break;
+        }
+        case 12:  // the first box's second axis crossed with the second box's third: an edge of each
+        {
+            {
+                if ((axisDot[2][2]) > 0.0f)
+                    (coefficient0[0]) = (hitSide) * (extent0[0]);
+                else if ((axisDot[2][2]) < 0.0f)
+                    (coefficient0[0]) = -(hitSide) * (extent0[0]);
+                else
+                    (coefficient0[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][2]) > 0.0f)
+                    (coefficient0[2]) = -(hitSide) * (extent0[2]);
+                else if ((axisDot[0][2]) < 0.0f)
+                    (coefficient0[2]) = (hitSide) * (extent0[2]);
+                else
+                    (coefficient0[2]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][1]) > 0.0f)
+                    (coefficient1[0]) = -(hitSide) * (extent1[0]);
+                else if ((axisDot[1][1]) < 0.0f)
+                    (coefficient1[0]) = (hitSide) * (extent1[0]);
+                else
+                    (coefficient1[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[1][0]) > 0.0f)
+                    (coefficient1[1]) = (hitSide) * (extent1[1]);
+                else if ((axisDot[1][0]) < 0.0f)
+                    (coefficient1[1]) = -(hitSide) * (extent1[1]);
+                else
+                    (coefficient1[1]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[1][2] * axisDot[1][2]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[1].Dot(offsetAtHit);
+                along1 = axes1[2].Dot(offsetAtHit);
+                term = (axisDot[0][2] * coefficient0[0]) + (axisDot[2][2] * coefficient0[2]) - along1;
+                coefficient0[1] = (along0 + (axisDot[1][2] * term) + (axisDot[1][0] * coefficient1[0]) + (axisDot[1][1] * coefficient1[1])) / denominator;
+            }
+            else
+            {
+                coefficient0[1] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[1].Cross(axes1[2]);
+                else
+                    kNormal0 = axes0[1].Cross(axes1[2]);
+            }
+
+            break;
+        }
+        case 13:  // the first box's third axis crossed with the second box's first: an edge of each
+        {
+            {
+                if ((axisDot[1][0]) > 0.0f)
+                    (coefficient0[0]) = -(hitSide) * (extent0[0]);
+                else if ((axisDot[1][0]) < 0.0f)
+                    (coefficient0[0]) = (hitSide) * (extent0[0]);
+                else
+                    (coefficient0[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][0]) > 0.0f)
+                    (coefficient0[1]) = (hitSide) * (extent0[1]);
+                else if ((axisDot[0][0]) < 0.0f)
+                    (coefficient0[1]) = -(hitSide) * (extent0[1]);
+                else
+                    (coefficient0[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[2][2]) > 0.0f)
+                    (coefficient1[1]) = -(hitSide) * (extent1[1]);
+                else if ((axisDot[2][2]) < 0.0f)
+                    (coefficient1[1]) = (hitSide) * (extent1[1]);
+                else
+                    (coefficient1[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[2][1]) > 0.0f)
+                    (coefficient1[2]) = (hitSide) * (extent1[2]);
+                else if ((axisDot[2][1]) < 0.0f)
+                    (coefficient1[2]) = -(hitSide) * (extent1[2]);
+                else
+                    (coefficient1[2]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[2][0] * axisDot[2][0]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[2].Dot(offsetAtHit);
+                along1 = axes1[0].Dot(offsetAtHit);
+                term = (axisDot[0][0] * coefficient0[0]) + (axisDot[1][0] * coefficient0[1]) - along1;
+                coefficient0[2] = (along0 + (axisDot[2][0] * term) + (axisDot[2][1] * coefficient1[1]) + (axisDot[2][2] * coefficient1[2])) / denominator;
+            }
+            else
+            {
+                coefficient0[2] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[2].Cross(axes1[0]);
+                else
+                    kNormal0 = axes0[2].Cross(axes1[0]);
+            }
+
+            break;
+        }
+        case 14:  // the first box's third axis crossed with the second box's second: an edge of each
+        {
+            {
+                if ((axisDot[1][1]) > 0.0f)
+                    (coefficient0[0]) = -(hitSide) * (extent0[0]);
+                else if ((axisDot[1][1]) < 0.0f)
+                    (coefficient0[0]) = (hitSide) * (extent0[0]);
+                else
+                    (coefficient0[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][1]) > 0.0f)
+                    (coefficient0[1]) = (hitSide) * (extent0[1]);
+                else if ((axisDot[0][1]) < 0.0f)
+                    (coefficient0[1]) = -(hitSide) * (extent0[1]);
+                else
+                    (coefficient0[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[2][2]) > 0.0f)
+                    (coefficient1[0]) = (hitSide) * (extent1[0]);
+                else if ((axisDot[2][2]) < 0.0f)
+                    (coefficient1[0]) = -(hitSide) * (extent1[0]);
+                else
+                    (coefficient1[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[2][0]) > 0.0f)
+                    (coefficient1[2]) = -(hitSide) * (extent1[2]);
+                else if ((axisDot[2][0]) < 0.0f)
+                    (coefficient1[2]) = (hitSide) * (extent1[2]);
+                else
+                    (coefficient1[2]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[2][1] * axisDot[2][1]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[2].Dot(offsetAtHit);
+                along1 = axes1[1].Dot(offsetAtHit);
+                term = (axisDot[0][1] * coefficient0[0]) + (axisDot[1][1] * coefficient0[1]) - along1;
+                coefficient0[2] = (along0 + (axisDot[2][1] * term) + (axisDot[2][0] * coefficient1[0]) + (axisDot[2][2] * coefficient1[2])) / denominator;
+            }
+            else
+            {
+                coefficient0[2] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[2].Cross(axes1[1]);
+                else
+                    kNormal0 = axes0[2].Cross(axes1[1]);
+            }
+
+            break;
+        }
+        case 15:  // the first box's third axis crossed with the second box's third: an edge of each
+        {
+            {
+                if ((axisDot[1][2]) > 0.0f)
+                    (coefficient0[0]) = -(hitSide) * (extent0[0]);
+                else if ((axisDot[1][2]) < 0.0f)
+                    (coefficient0[0]) = (hitSide) * (extent0[0]);
+                else
+                    (coefficient0[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[0][2]) > 0.0f)
+                    (coefficient0[1]) = (hitSide) * (extent0[1]);
+                else if ((axisDot[0][2]) < 0.0f)
+                    (coefficient0[1]) = -(hitSide) * (extent0[1]);
+                else
+                    (coefficient0[1]) = 0.0f;
+            }
+            {
+                if ((axisDot[2][1]) > 0.0f)
+                    (coefficient1[0]) = -(hitSide) * (extent1[0]);
+                else if ((axisDot[2][1]) < 0.0f)
+                    (coefficient1[0]) = (hitSide) * (extent1[0]);
+                else
+                    (coefficient1[0]) = 0.0f;
+            }
+            {
+                if ((axisDot[2][0]) > 0.0f)
+                    (coefficient1[1]) = (hitSide) * (extent1[1]);
+                else if ((axisDot[2][0]) < 0.0f)
+                    (coefficient1[1]) = -(hitSide) * (extent1[1]);
+                else
+                    (coefficient1[1]) = 0.0f;
+            }
+            denominator = 1.0f - (axisDot[2][2] * axisDot[2][2]);
+            if (NiAbs(denominator) > tolerance)
+            {
+                offsetAtHit = relativeVelocity;
+                offsetAtHit *= fIntrTime;
+                offsetAtHit += startOffset;
+                along0 = axes0[2].Dot(offsetAtHit);
+                along1 = axes1[2].Dot(offsetAtHit);
+                term = (axisDot[0][2] * coefficient0[0]) + (axisDot[1][2] * coefficient0[1]) - along1;
+                coefficient0[2] = (along0 + (axisDot[2][2] * term) + (axisDot[2][0] * coefficient1[0]) + (axisDot[2][1] * coefficient1[1])) / denominator;
+            }
+            else
+            {
+                coefficient0[2] = 0.0f;
+            }
+            {
+                for (int k = 0; k < 3; k++)
+                {
+                    (kIntrPt)[k] = (box0).GetCenter()[k] + ((fIntrTime) * (kV0)[k]) + (coefficient0)[0] * (box0).GetAxis(0)[k] + (coefficient0)[1] * (box0).GetAxis(1)[k] + (coefficient0)[2] * (box0).GetAxis(2)[k];
+                }
+            }
+
+            // the point lies on the first box; bring it onto the second too
+            RefinePoint(fTime, &box0, &kV0, &box1, &kV1, fIntrTime, kIntrPt);
+
+            if (bCalcNormals)
+            {
+                if (hitSide < 0)
+                    kNormal0 = -axes0[2].Cross(axes1[2]);
+                else
+                    kNormal0 = axes0[2].Cross(axes1[2]);
+            }
+
+            break;
+        }
+    }
+
+    if (bCalcNormals)
+    {
+        // scaled to length 1 only when it is not already
+        const float squaredLength = kNormal0.SqrLength();
+        if (NiAbs(squaredLength - 1.0f) > FLT_EPSILON)
+        {
+            if (squaredLength > FLT_EPSILON)
+                kNormal0.Unitize();
+            else
+                kNormal0 = NiPoint3_UNIT_X;
+        }
+        kNormal1 = -kNormal0;
+    }
+
+    return true;
+}
+}   // namespace ns_NiBoxBV_BoxBoxFindIntersect
+
+// @f4 0x141bebd30
+namespace ns_NiBoxBV_GetNormal {
+struct NiPoint3 {
+  float x, y, z;
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+  bool operator==(const NiPoint3 &p) const {
+    return x == p.x && y == p.y && z == p.z;
+  }
+  float Dot(const NiPoint3 &p) const { return z * p.z + (y * p.y + x * p.x); }
+  NiPoint3 &operator+=(const NiPoint3 &p) {
+    x += p.x;
+    y += p.y;
+    z += p.z;
+    return *this;
+  }
+  NiPoint3 &operator-=(const NiPoint3 &p) {
+    x -= p.x;
+    y -= p.y;
+    z -= p.z;
+    return *this;
+  }
+};
+extern const NiPoint3 NiPoint3_ZERO_2;
+extern float NiPoint3_Unitize(NiPoint3 *);
+struct OrientedBox {
+  void *dispatch;
+  NiPoint3 center, axis[3];
+  NiPoint3 NiBoxBV_GetNormal(int xSide, int ySide, int zSide,
+                         const NiPoint3 &direction) const;
+};
+NiPoint3 OrientedBox::NiBoxBV_GetNormal(int xSide, int ySide, int zSide,
+                                    const NiPoint3 &direction) const {
+  NiPoint3 result(NiPoint3_ZERO_2);
+  unsigned count = 0;
+  bool all = (direction == NiPoint3_ZERO_2) != 0;
+  if (all || fabsf(axis[0].Dot(direction)) > FLT_EPSILON) {
+    if (xSide == 1) {
+      result += axis[0];
+      ++count;
+    } else if (xSide == -1) {
+      result -= axis[0];
+      ++count;
+    }
+  }
+  if (all || fabsf(axis[1].Dot(direction)) > FLT_EPSILON) {
+    if (ySide == 1) {
+      result += axis[1];
+      ++count;
+    } else if (ySide == -1) {
+      result -= axis[1];
+      ++count;
+    }
+  }
+  if (all || fabsf(axis[2].Dot(direction)) > FLT_EPSILON) {
+    if (zSide == 1) {
+      result += axis[2];
+      ++count;
+    } else if (zSide == -1) {
+      result -= axis[2];
+      ++count;
+    }
+  }
+  if (count != 1)
+    NiPoint3_Unitize(&result);
+  return result;
+}
+}   // namespace ns_NiBoxBV_GetNormal

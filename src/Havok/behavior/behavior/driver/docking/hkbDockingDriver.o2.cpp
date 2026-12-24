@@ -1,0 +1,51 @@
+// Functions of Havok/behavior/behavior/driver/docking/hkbDockingDriver in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <xmmintrin.h>
+#include <emmintrin.h>
+
+// @f4 0x141a6b510
+namespace ns_hkbDockingDriver_getError {
+class hkbBlendCurveUtils
+{
+public:
+    static float computeFractionOfRemaining(int curve, float lastBlendParam, float blendParam);
+};
+
+class hkbDockingDriver
+{
+protected:
+    void getError(const hkQsTransformf& transformA, const hkQsTransformf& transformB,
+        float blendParam, float lastBlendParam, hkQsTransformf& error);
+};
+
+// src: PC_PDB_2019 0x141a6b510
+void hkbDockingDriver::getError(const hkQsTransformf& transformA, const hkQsTransformf& transformB,
+    float blendParam, float lastBlendParam, hkQsTransformf& error)
+{
+    error.m_rotation.setMulInverse(transformB.m_rotation, transformA.m_rotation);
+    error.m_translation.setSub(transformB.m_translation, transformA.m_translation);
+    const float t = hkbBlendCurveUtils::computeFractionOfRemaining(0, lastBlendParam, blendParam);
+    if (t > 0.0f)
+    {
+        if (t >= 1.0f)
+        {
+            return;
+        }
+        hkVector4f identityPart;
+        const hkSimdFloat32 oneMinusT = hkSimdFloat32::getConstant<HK_QUADREAL_1>() - hkSimdFloat32(t);
+        const hkSimdFloat32 zero = hkSimdFloat32::getConstant<HK_QUADREAL_0>();
+        error.m_translation.mul(hkSimdFloat32(t));
+        identityPart.set(zero, zero, zero, oneMinusT);
+        const float signedT = (error.m_rotation.getReal() < 0.0f) ? -t : t;
+        hkSimdFloat32 signedTS; signedTS.setFromFloat(signedT);
+        error.m_rotation.m_vec.setAddMul(identityPart, error.m_rotation.m_vec, signedTS);
+        error.m_rotation.normalize();
+    }
+    else
+    {
+        error.m_rotation.setIdentity();
+        error.m_translation.setZero();
+    }
+}
+}   // namespace ns_hkbDockingDriver_getError

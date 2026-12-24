@@ -1,0 +1,511 @@
+// Functions of Havok/behavior/custom/generator/bsretargetbodyblend/BSRetargetBodyBlend in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+#include <intrin.h>
+#include <stdint.h>
+
+// @f4 0x141f72bf0
+namespace ns_BSRetargetBodyBlend_ctor_void {
+// Havok node type tags.  src: PC_PDB_2019 (hkbNodeType)
+enum hkbNodeType
+{
+    HKB_NODE_TYPE_GENERATOR = 0x17
+};
+
+// Per-generator partition data.  src: PC_PDB_2019
+class hkbGeneratorPartitionInfo
+{
+public:
+    hkbGeneratorPartitionInfo() throw();
+    char m_pad000[0x28];
+};
+
+// The base node.  src: PC_PDB_2019 (hkbNode)
+class hkbNode
+{
+public:
+    hkbNode(hkbNodeType eType);
+
+    virtual ~hkbNode() {}
+
+    char m_pad008[0x28];
+    uint64_t m_uFlags;      // 0x30
+    char m_pad038[0x18];
+};
+
+// A generator node.  src: PC_PDB_2019 (hkbGenerator)
+class hkbGenerator : public hkbNode
+{
+public:
+    hkbGenerator(hkbNodeType eType) : hkbNode(eType)
+    {
+        m_pSomething78 = NULL;
+        m_uFlags |= 1;
+    }
+
+    virtual ~hkbGenerator() {}
+
+    hkbGeneratorPartitionInfo m_PartitionInfo;   // 0x50
+    void* m_pSomething78;                        // 0x78
+    char m_pad080[0x10];                         // 0x80
+};
+
+// A retargeting generator.  src: PC_PDB_2019 (BSRetargetBodyBlend)
+class BSRetargetBodyBlend : public hkbGenerator
+{
+public:
+    BSRetargetBodyBlend();
+
+    virtual ~BSRetargetBodyBlend() {}
+
+    hkbGenerator* m_pDefaultGenerator;   // 0x90
+    void* m_pad098;                      // 0x98
+    hkbGenerator* m_pTargetGenerator;    // 0xa0
+    char m_pad0a8[8];
+};
+
+// src: PC_PDB_2019 0x141f72bf0
+BSRetargetBodyBlend::BSRetargetBodyBlend()
+    : hkbGenerator(HKB_NODE_TYPE_GENERATOR)
+{
+    m_pDefaultGenerator = NULL;
+    m_pTargetGenerator = NULL;
+}
+}   // namespace ns_BSRetargetBodyBlend_ctor_void
+
+// @f4 0x141f72c50
+namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag {
+// Vtables of the base and derived behaviour classes.  src: reasoned name
+extern "C" char hkbGenerator_vftable[];   // ??_7hkbGenerator@@6B@
+extern "C" char BSRetargetBodyBlend_vftable[];   // ??_7BSRetargetBodyBlend@@6B@
+
+// Base constructor.  src: reasoned name
+void hkbNode_ctor_hkFinishLoadedObjectFlag(void* self);
+
+// Constructs the generator data at +0x50.  src: reasoned name
+void hkbGeneratorPartitionInfo_ctor_void(void* data);
+
+// Options passed to the constructor.  src: reasoned name
+struct BlendOptions {
+    uint32_t value;
+};
+
+// Body-blend behaviour attached to a character.  src: reasoned name
+struct RetargetBodyBlend {
+    void** vtable;      // +0
+    char pad008[0x28];
+    uint64_t flags30;   // +0x30
+    char pad038[0xb];
+    uint8_t mode43;     // +0x43
+    char pad044[0xc];
+    char generator50[1];// +0x50
+};
+
+// Constructs the retarget body blend; the mode byte is set for non-zero flags.  src: reasoned name
+RetargetBodyBlend* BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag(RetargetBodyBlend* self, BlendOptions flags)
+{
+    hkbNode_ctor_hkFinishLoadedObjectFlag(self);
+    self->vtable = (void**)hkbGenerator_vftable;
+    hkbGeneratorPartitionInfo_ctor_void(self->generator50);
+    self->flags30 |= 1;
+    self->vtable = (void**)BSRetargetBodyBlend_vftable;
+    if (flags.value)
+        self->mode43 = 0x17;
+    return self;
+}
+}   // namespace ns_BSRetargetBodyBlend_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141f72ca0
+namespace ns_BSRetargetBodyBlend_dtor {
+struct DispatchObject { const void* dispatch; };
+extern const char BSRetargetBodyBlend_vftable[];
+void hkbGenerator_dtor(DispatchObject* self);
+
+void BSRetargetBodyBlend_dtor(DispatchObject* self)
+{
+    self->dispatch = BSRetargetBodyBlend_vftable;
+    hkbGenerator_dtor(self);
+}
+}   // namespace ns_BSRetargetBodyBlend_dtor
+
+// @f4 0x141f72cc0
+namespace ns_BSRetargetBodyBlend_getChildren {
+class Allocator;
+
+extern Allocator hkContainerHeapAllocator_s_alloc;
+
+struct HashTable {
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+
+struct HashSlot {
+    uint32_t value;
+};
+
+struct Container {
+    HashTable* table;
+};
+
+struct State {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual void unk20();
+    virtual void unk28();
+    virtual void unk30();
+    virtual void unk38();
+    virtual void unk40();
+    virtual void unk48();
+    virtual void unk50();
+    virtual int unk58();
+    uint64_t unk08_;
+    uint64_t unk10_;
+    uint64_t unk18_;
+    uint64_t unk20_;
+    uint64_t unk28_;
+    uint64_t unk30_;
+    uint64_t unk38_;
+    uint64_t unk40_;
+    uint64_t unk48_;
+    uint64_t unk50_;
+    uint64_t unk58_;
+    uint64_t unk60_;
+    uint64_t unk68_;
+    uint64_t unk70_;
+    uint64_t unk78_;
+    uint64_t unk80_;
+    uint64_t unk88_;
+    void* unk90;
+    void* unk98;
+    void* unkA0;
+};
+
+void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+void* AddChildInfo(Container* container, void* value);
+
+void* BSRetargetBodyBlend_getChildren(State* state, void* unused, Container* container)
+{
+    int capacity = state->unk58();
+    HashTable* table = container->table;
+    int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        int doubled = count * 2;
+        int adjusted = capacity < doubled ? doubled : capacity;
+        HashSlot slot;
+        hkArrayUtil_reserve(&slot, &hkContainerHeapAllocator_s_alloc, table, adjusted, 24);
+    }
+    AddChildInfo(container, state->unk90);
+    return AddChildInfo(container, state->unkA0);
+}
+}   // namespace ns_BSRetargetBodyBlend_getChildren
+
+// @f4 0x141f72d40
+namespace ns_BSRetargetBodyBlend_isValid {
+uint64_t hkStringPtr_getLength(uint64_t);
+uint64_t hkStringPtr_operator_assign_char(uint64_t, uint64_t);
+
+extern unsigned char string_2379[];
+extern unsigned char string_2378[];
+
+bool BSRetargetBodyBlend_isValid(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+{
+    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arg1 + 0x90);
+    if (!(value101 != 0)) {
+        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(string_2378));
+    }
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(arg1 + 0xa0);
+    if (!(value411 != 0)) {
+        hkStringPtr_operator_assign_char(arg3, reinterpret_cast<uintptr_t>(string_2379));
+    }
+    const uint64_t callResult691 = hkStringPtr_getLength(arg3);
+    return static_cast<uint32_t>(callResult691) == 0;
+}
+}   // namespace ns_BSRetargetBodyBlend_isValid
+
+// @f4 0x141f72da0
+namespace ns_BSRetargetBodyBlend_cloneNode {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* BSRetargetBodyBlend_ctor_BSRetargetBodyBlend(void* mem, void* arg);
+
+struct hkMemoryAllocator {
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+struct hkMemoryRouter {
+    uint64_t unk00[11];
+    hkMemoryAllocator* m_heap;
+};
+
+// src: Havok SDK (hkMemoryRouter heap alloc + construct)
+void* AllocAndConstruct(void* arg) {
+    hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* mem = router->m_heap->blockAlloc(0xb0);
+    return mem ? BSRetargetBodyBlend_ctor_BSRetargetBodyBlend(mem, arg) : 0;
+}
+}   // namespace ns_BSRetargetBodyBlend_cloneNode
+
+// @f4 0x141f72df0
+namespace ns_BSRetargetBodyBlend_generate {
+struct Arg2;
+
+struct Arg2
+{
+	unsigned __int64 u0;
+};
+
+void hkbGeneratorOutputUtils_copyGeneratorOutput(unsigned __int64, unsigned __int64);
+void BSRetargetBodyBlendUtils_generateInternal(unsigned __int64, unsigned __int64, Arg2*, unsigned __int64);
+
+void BSRetargetBodyBlend_generate(unsigned __int64 auiArg0, unsigned __int64 auiArg1, Arg2* apArg2, unsigned __int64 auiArg3)
+{
+	hkbGeneratorOutputUtils_copyGeneratorOutput(apArg2->u0, auiArg3);
+	BSRetargetBodyBlendUtils_generateInternal(auiArg1, auiArg0, apArg2, auiArg3);
+}
+}   // namespace ns_BSRetargetBodyBlend_generate
+
+// @f4 0x141f72e50
+namespace ns_BSRetargetBodyBlend_ctor_BSRetargetBodyBlend {
+struct Object;
+struct Arg1;
+
+struct Member50_Object
+{
+	char data[0x28];
+};
+
+struct Object
+{
+	void** pVtable;
+	char pad08[0x28];
+	unsigned __int64 u30;
+	char pad38[0x18];
+	Member50_Object k50;
+	unsigned __int64 u78;
+	char pad80[0x10];
+	unsigned __int64 u90;
+	char pad98[0x8];
+	unsigned __int64 ua0;
+};
+
+struct Arg1
+{
+	char pad00[0x90];
+	unsigned __int64 u90;
+	char pad98[0x8];
+	unsigned __int64 ua0;
+};
+
+extern void* hkbGenerator_vftable[];
+extern void* BSRetargetBodyBlend_vftable[];
+void hkbNode_ctor_hkbNode();
+void hkbGeneratorPartitionInfo_ctor_void(void*);
+
+Object* BSRetargetBodyBlend_ctor_BSRetargetBodyBlend(Object* apThis, Arg1* apArg1)
+{
+	hkbNode_ctor_hkbNode();
+	apThis->pVtable = hkbGenerator_vftable;
+	hkbGeneratorPartitionInfo_ctor_void(&apThis->k50);
+	apThis->pVtable = BSRetargetBodyBlend_vftable;
+	apThis->u78 = 0;
+	apThis->u90 = apArg1->u90;
+	unsigned __int64 v0 = apArg1->ua0;
+	apThis->u30 = apThis->u30 | 1;
+	apThis->ua0 = v0;
+	return apThis;
+}
+}   // namespace ns_BSRetargetBodyBlend_ctor_BSRetargetBodyBlend
+
+// @f4 0x141f72ec0
+namespace ns_AddChildInfo {
+extern uint8_t hkContainerHeapAllocator_s_alloc[];
+void hkArrayUtil_reserveMore(uint64_t, uint64_t, uint64_t);
+
+void AddChildInfo(int64_t *argument1,int64_t argument2)
+
+{
+
+  uint64_t *destination1;
+
+  int64_t *destination2;
+
+  if (argument2 != 0) {
+
+    argument1 = (int64_t *)*argument1;
+
+    if (*(uint32_t *)(argument1 + 1) == (*(uint32_t *)((int64_t)argument1 + 0xc) & 0x3fffffff)) {
+
+      hkArrayUtil_reserveMore((uint64_t)(reinterpret_cast<uintptr_t>(hkContainerHeapAllocator_s_alloc)),(uint64_t)(argument1),(uint64_t)(0x18));
+
+    }
+
+    destination1 = (uint64_t *)(*argument1 + (int64_t)(int)argument1[1] * 0x18);
+
+    if (destination1 != (uint64_t *)0x0) {
+
+      *destination1 = 0;
+
+      destination1[1] = 0;
+
+      *(uint32_t *)(destination1 + 2) = 0;
+
+    }
+
+    destination2 = (int64_t *)(*argument1 + (int64_t)(int)argument1[1] * 0x18);
+
+    *(int *)(argument1 + 1) = (int)argument1[1] + 1;
+
+    *destination2 = argument2;
+
+    *(uint8_t *)((int64_t)destination2 + 0x12) = 0;
+
+  }
+
+  return;
+
+}
+}   // namespace ns_AddChildInfo
+
+// @f4 0x141f72f40
+namespace ns_BSRetargetBodyBlend_operator_new {
+struct ThreadAllocator
+{
+    virtual void Destroy();
+    virtual void* Allocate(int32_t size);
+};
+
+struct ThreadMemoryRouter
+{
+    void* temporaryAllocator;
+    void* heapAllocator;
+    void* debugAllocator;
+    void* solverAllocator;
+    void* frameAllocator;
+    uint64_t allocationState[6];
+    ThreadAllocator* activeAllocator;
+};
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+void* BSRetargetBodyBlend_operator_new(size_t size)
+{
+    ThreadMemoryRouter* router = static_cast<ThreadMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    return router->activeAllocator->Allocate(static_cast<int32_t>(size));
+}
+}   // namespace ns_BSRetargetBodyBlend_operator_new
+
+// @f4 0x141f72f70
+namespace ns_BSRetargetBodyBlend_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
+void BSRetargetBodyBlend_operator_delete(void* p, hk_size_t nbytes)
+{
+    hkReferencedObject::operator delete(p, nbytes);
+}
+}   // namespace ns_BSRetargetBodyBlend_operator_delete
+
+// @f4 0x141f72fc0
+namespace ns_BSRetargetBodyBlend_scalar_deleting_dtor {
+void BSRetargetBodyBlend_dtor(void* object);
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
+
+// src: RTTI BSRetargetBodyBlend; REASONED destroys the object and conditionally releases its storage.
+void* DeleteBSRetargetBodyBlend(void* object, uint32_t flags) {
+    BSRetargetBodyBlend_dtor(object);
+    if (flags & 1) {
+        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
+        const uint32_t size = storedSize == 0xFFFF ? 176 : storedSize;
+        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        void* allocator = *reinterpret_cast<void**>(context + 0x58);
+        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
+        methods[2](allocator, object, size);
+    }
+    return object;
+}
+}   // namespace ns_BSRetargetBodyBlend_scalar_deleting_dtor

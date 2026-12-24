@@ -1,0 +1,330 @@
+// Functions of shared/formcomponents/TESDescription in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdlib.h>
+#include "NiRefObject.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <xmmintrin.h>
+#include <new>
+#include "BSScrapArray.h"
+#include "TESForm.h"
+#include <atomic>
+#include <ctype.h>
+#include <string.h>
+
+// @f4 0x14014fa00
+namespace ns_TESDescription_ctor {
+struct BGSLocalizedStringDL { uint32_t id; };
+extern void BGSLocalizedStringDL_ctor(BGSLocalizedStringDL *string);
+class TESDescription {
+public:
+  TESDescription();
+  virtual ~TESDescription();
+  uint32_t fileOffset;
+  uint32_t chunkOffset;
+  BGSLocalizedStringDL descriptionText;
+};
+
+// src: RTTI and modding community TESDescription layout.
+TESDescription::TESDescription() {
+  BGSLocalizedStringDL_ctor(&descriptionText);
+  fileOffset = 0;
+  chunkOffset = 0;
+}
+}   // namespace ns_TESDescription_ctor
+
+// @f4 0x14014fa40
+namespace ns_TESDescription_InitializeDataComponent {
+// AlchemyItem virtual slot 2 (RTTI). The form keeps its source-file list at
+// offset 0x08 (the pointer TESForm::GetFile walks); this override detaches the
+// form from that list by clearing the pointer.
+struct Self {
+    void* vtable;
+    void* fileList;
+};
+
+void TESDescription_InitializeDataComponent(Self* self)
+{
+    memset(&self->fileList, 0, sizeof(self->fileList));
+}
+}   // namespace ns_TESDescription_InitializeDataComponent
+
+// @f4 0x14014fa50
+namespace ns_TESDescription_ClearDataComponent {
+// Does nothing (an empty override or callback).
+void TESDescription_ClearDataComponent()
+{
+}
+}   // namespace ns_TESDescription_ClearDataComponent
+
+// @f4 0x14014faf0
+namespace ns_TESDescription_GetDescription {
+class BSString;
+struct DataLoadState {
+    char unk0000[0x1010];
+    bool loading;
+};
+extern DataLoadState* BSTSingletonSDMBase_pinstanceS_17;
+
+// A form component holding the form's description text.  src: F4SE 0.6.23 (GameFormComponents.h)
+class TESDescription {
+public:
+    virtual ~TESDescription();
+    void Get(BSString* out, TESForm* parent);
+};
+
+void TESDescription_LoadDescriptionFromFile(TESDescription* self, BSString* out, TESForm* parent);
+
+// Reads the description into `out`; the owning form is found from the component when not given.
+void TESDescription::Get(BSString* out, TESForm* parent)
+{
+    if (BSTSingletonSDMBase_pinstanceS_17->loading)
+        return;
+    if (!parent)
+        parent = dynamic_cast<TESForm*>(this);
+    TESDescription_LoadDescriptionFromFile(this, out, parent);
+}
+}   // namespace ns_TESDescription_GetDescription
+
+// @f4 0x14014fb50
+namespace ns_TESDescription_GetDescriptionFormatted {
+extern unsigned char TESForm_RTTI_Type_Descriptor[];
+extern unsigned char TESDescription_RTTI_Type_Descriptor[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned char MemoryManager_Instance_uiinitFence[];
+extern unsigned char BSTSingletonSDMBase_pinstanceS_17[];
+void TESDescription_LoadDescriptionFromFile(__int64, __int64, __int64);
+void ReplaceTagsWithText_DescriptionReplaceTagsFunc(__int64, __int64);
+void MemoryManager_Deallocate(__int64, __int64, int);
+void MemoryManager_UpdateInitState(__int64, __int64);
+__int64 RTDynamicCast(__int64, int, __int64, __int64, int);
+
+void TESDescription_GetDescriptionFormatted(__int64 a0, __int64 a1, __int64 a2, __int64 a3, __int64 a4)
+{
+    struct { __int64 q[4]; } lframe;
+    __int64 v1003;
+    __int64 v1004;
+    __int64 v1005;
+    __int64 v1006;
+    __int64 v1007;
+    __int64 v1008;
+    __int64 v1009;
+    unsigned int v1010;
+    __int64 v1011;
+    __int64 v1024;
+    __int64 v1025;
+    __int64 v1026;
+    __int64 v1040;
+    __int64 v1041;
+    __int64 v1055;
+    __int64 v1056;
+    __int64 v1057;
+    __int64 v1071;
+    unsigned int v1072;
+    __int64 v1073;
+    v1003 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_17));
+    v1004 = (__int64)((__int64)(a0));
+    v1005 = (unsigned int)((unsigned int)0);
+    v1006 = (__int64)((__int64)(a1));
+    *(__int64*)((char*)((__int64)&lframe) + 16) = (__int64)((__int64)(a2));
+    *(__int64*)((char*)((__int64)&lframe) + 24) = (__int64)((__int64)(a3));
+    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1005);
+    std::atomic_signal_fence(std::memory_order_seq_cst);
+    *(int*)((char*)((__int64)&lframe) + 8) = (int)((unsigned int)(v1005));
+    if ((unsigned char)*(unsigned char*)((char*)(v1003) + 4112) == (unsigned char)(v1005)) {
+        v1007 = (__int64)((__int64)(a4));
+        if (v1007 == (__int64)0) {
+            v1008 = (__int64)((__int64)TESForm_RTTI_Type_Descriptor);
+            v1009 = (__int64)((__int64)TESDescription_RTTI_Type_Descriptor);
+            v1010 = (unsigned int)((unsigned int)0);
+            v1011 = (__int64)(v1004);
+            v1007 = (__int64)RTDynamicCast((__int64)(v1011), (int)((int)(v1010)), (__int64)(v1009), (__int64)(v1008), (int)((int)(v1005)));
+        }
+        v1024 = (__int64)(v1007);
+        v1025 = (__int64)(v1006);
+        v1026 = (__int64)(v1004);
+        TESDescription_LoadDescriptionFromFile((__int64)(v1026), (__int64)(v1025), (__int64)(v1024));
+    }
+    v1040 = (__int64)((__int64)&lframe);
+    v1041 = (__int64)(v1006);
+    ReplaceTagsWithText_DescriptionReplaceTagsFunc((__int64)(v1041), (__int64)(v1040));
+    v1055 = (__int64)(*(__int64*)((char*)((__int64)&lframe)));
+    if (v1055 != (__int64)0) {
+        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
+            v1056 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+            v1057 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+            MemoryManager_UpdateInitState((__int64)(v1057), (__int64)(v1056));
+        }
+        v1071 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+        v1072 = (unsigned int)((unsigned int)0);
+        v1073 = (__int64)(v1055);
+        MemoryManager_Deallocate((__int64)(v1071), (__int64)(v1073), (int)((int)(v1072)));
+    }
+    return;
+}
+}   // namespace ns_TESDescription_GetDescriptionFormatted
+
+// @f4 0x14014fe60
+namespace ns_lambda_8b1b16eb_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_8b1b16eb_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_8b1b16eb_operator_call
+
+// @f4 0x14014fef0
+namespace ns_lambda_3e6a09c2_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager (the first argument is not used); always returns true.
+bool lambda_3e6a09c2_operator_call(void* context, void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_3e6a09c2_operator_call
+
+// @f4 0x14014ff10
+namespace ns_lambda_3e6a09c2_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_3e6a09c2_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_3e6a09c2_helper_func_cdecl
+
+// @f4 0x14014ff40
+namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc {
+class ScrapHeap {
+public:
+  void *Allocate(uint64_t aSize, uint64_t aAlignment);
+  void Deallocate(void *apMem);
+};
+class MemoryManager {
+public:
+  static void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
+  ScrapHeap *GetThreadScrapHeap();
+};
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager &GetMemoryManager() {
+  if (MemoryManager_Instance_uiinitFence != 2)
+    MemoryManager::MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
+}
+
+extern const char string_21[];
+extern const char string_14[];
+
+class BSString {
+public:
+  char *pString;
+  unsigned short usLen;
+  unsigned short usMaxLen;
+  bool BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *apString, uint64_t auiMaxLen);
+  BSString &BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(const char *apString);
+  uint64_t BSStringT_char_1_DynamicMemoryManagementPol_QLength() const;
+  const char *c_str() const { return pString ? pString : ""; }
+  unsigned length() const {
+    if (usLen == 0xFFFF)
+      return (unsigned)strlen(pString);
+    return usLen;
+  }
+  void SetAt(uint64_t i, char c) {
+    if (pString && i < length()) {
+      pString[i] = c;
+      if (!c)
+        usLen = (unsigned short)(i <= 0xFFFF ? i : 0xFFFF);
+    }
+  }
+};
+extern int FormatBSString(BSString *, const char *, ...);
+
+namespace {
+class DescriptionReplaceTagsFunc {
+public:
+  BSString cBuffer;
+  const char *pBeginTagFormat;
+  const char *pEndTagFormat;
+  const char *operator()(const char *apTag) {
+    cBuffer.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
+    FormatBSString(&cBuffer, "%s%s%s", pBeginTagFormat, apTag, pEndTagFormat);
+    return cBuffer.c_str();
+  }
+};
+} // namespace
+
+// src: PC_PDB_2019 0x14014ff40
+template <class F> void ReplaceTagsWithText(BSString &aInOutText, F &arReplaceFunc) {
+  if (!strchr(aInOutText.c_str(), '<'))
+    return;
+  unsigned size = aInOutText.length() + 1;
+  char *copy = (char *)GetMemoryManager().GetThreadScrapHeap()->Allocate(size, 8);
+  strcpy_s(copy, size, aInOutText.c_str());
+  aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_Set("", 0);
+  char *cursor = copy;
+  char *open = strchr(copy, '<');
+  while (open) {
+    char *close = strchr(open, '>');
+    if (close) {
+      *close = 0;
+      char *dot = strchr(open, '.');
+      if (dot && dot > close)
+        dot = 0;
+      char *eq = strchr(open, '=');
+      if (eq && eq > close)
+        eq = 0;
+      if (dot) {
+        *dot = 0;
+        ++dot;
+      }
+      if (eq)
+        *eq = 0;
+      bool capitalize = false;
+      if (dot) {
+        char *flag = strstr(dot, string_21);
+        if (flag) {
+          capitalize = true;
+          *flag = 0;
+        }
+      }
+      const unsigned char *text = (const unsigned char *)arReplaceFunc(open + 1);
+      *open = 0;
+      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
+      unsigned pos = 0;
+      if (capitalize)
+        pos = (unsigned)aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_QLength();
+      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((const char *)text);
+      if (capitalize && *text && !isupper(*text))
+        aInOutText.SetAt(pos, (char)toupper(*text));
+      cursor = close + 1;
+    } else {
+      *open = 0;
+      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
+      aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(string_14);
+      cursor = open + 1;
+    }
+    open = strchr(cursor, '<');
+  }
+  aInOutText.BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(cursor);
+  GetMemoryManager().GetThreadScrapHeap()->Deallocate(copy);
+}
+
+template void ReplaceTagsWithText<DescriptionReplaceTagsFunc>(BSString &, DescriptionReplaceTagsFunc &);
+}   // namespace ns_ReplaceTagsWithText_DescriptionReplaceTagsFunc

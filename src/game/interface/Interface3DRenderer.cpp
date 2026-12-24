@@ -1,0 +1,4938 @@
+// Functions of game/interface/Interface3DRenderer in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <string.h>
+#include "MemoryManager.h"
+#include "NiPoint3.h"
+#include "Setting.h"
+#include <math.h>
+#include <functional>
+
+// @f4 0x140ae5890
+namespace ns_Interface3D_Renderer_KillSDM {
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+    void LockForWrite();
+    void UnlockWrite();
+};
+class MemoryManager {
+public:
+    void Deallocate(void* memory, bool aligned);
+    static MemoryManager& GetSingleton();
+protected:
+    static void UpdateInitState(char* buffer, unsigned int* state);
+};
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+inline MemoryManager& MemoryManager::GetSingleton()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+namespace BSGraphics {
+class RenderTargetManager {
+public:
+    void SetRenderTargetPersistency(int target, bool persistent);
+};
+}
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    void DecRefCount()
+    {
+        unsigned int newRefCount = _InterlockedDecrement(&refCount);
+        if (newRefCount == 0)
+            DeleteThis();
+    }
+    long refCount;
+};
+namespace Interface3D {
+class Renderer {
+public:
+    static void KillSDM();
+    static void operator delete(void* ptr) { MemoryManager::GetSingleton().Deallocate(ptr, false); }
+private:
+    ~Renderer();
+};
+}
+extern BSReadWriteLock Interface3D_RenderersRWLock;
+extern int Interface3D_uiDebugModeTarget;
+extern NiRefObject* Interface3D_spOffscreenMenuDebugModeGeom;
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern BSTArrayHeapAllocator Interface3D_Renderers;
+extern unsigned int Interface3D_Renderer_Create_data;
+
+void Interface3D::Renderer::KillSDM() // src: PC_PDB_2019 0x140ae5890
+{
+    Interface3D_RenderersRWLock.LockForWrite();
+    if (Interface3D_spOffscreenMenuDebugModeGeom) {
+        BSGraphics_gRenderTargetManager.SetRenderTargetPersistency(Interface3D_uiDebugModeTarget, false);
+        NiRefObject* object = Interface3D_spOffscreenMenuDebugModeGeom;
+        if (object) {
+            Interface3D_spOffscreenMenuDebugModeGeom = 0;
+            object->DecRefCount();
+        }
+    }
+    Interface3D_RenderersRWLock.LockForRead();
+    for (unsigned int i = 0; i < Interface3D_Renderer_Create_data; ++i) {
+        Renderer* renderer = static_cast<Renderer**>(Interface3D_Renderers.data)[i];
+        delete renderer;
+    }
+    Interface3D_RenderersRWLock.UnlockRead();
+    if (Interface3D_Renderers.data) {
+        Interface3D_Renderers.Deallocate();
+        Interface3D_Renderer_Create_data = 0;
+    }
+    Interface3D_RenderersRWLock.UnlockWrite();
+}
+}   // namespace ns_Interface3D_Renderer_KillSDM
+
+// @f4 0x140ae59b0
+namespace ns_Interface3D_Renderer_Create {
+struct BSReadWriteLock {
+    uint8_t unk[8];
+};
+
+extern void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+extern void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
+
+struct ObjAe59b0 {
+    uint8_t unk00[0x74];
+    uint32_t u74;
+};
+
+struct ArrAe59b0;
+struct MsgAe59b0 {
+    void* vt;
+    ArrAe59b0* arr;
+    MsgAe59b0(void* v, ArrAe59b0* a) : vt(v), arr(a) {}
+};
+
+extern int32_t BSTArrayBase_AddUninitialized(uint32_t* pCount, MsgAe59b0* msg, uint32_t cap, uint32_t stride);
+
+struct ArrAe59b0 {
+    ObjAe59b0** data;
+    uint32_t cap;
+    uint32_t unk;
+    uint32_t count;
+    uint32_t unk14;
+};
+
+extern BSReadWriteLock Interface3D_RenderersRWLock;
+extern ArrAe59b0 Interface3D_Renderers;
+extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern void MemoryManager_UpdateInitState(void* mm, uint32_t* pId);
+extern void* MemoryManager_Allocate(void* mm, size_t sz, uint32_t align, uint8_t flag);
+extern ObjAe59b0* Interface3D_Renderer_GetByName(void* arg1);
+extern ObjAe59b0* Interface3D_Renderer_ctor(void* mem, void* arg1, float fArg3, uint8_t bArg4);
+
+// src: PC_PDB_2019 0x140ae59b0
+ObjAe59b0* fn_140ae59b0(void* arg1, uint32_t arg2, float fArg3, uint8_t bArg4) {
+    BSReadWriteLock_LockForWrite(&Interface3D_RenderersRWLock);
+    ObjAe59b0* res = Interface3D_Renderer_GetByName(arg1);
+    if (!res) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x248, 0, 0);
+        res = mem ? Interface3D_Renderer_ctor(mem, arg1, fArg3, bArg4) : 0;
+        MsgAe59b0 msg(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &Interface3D_Renderers);
+        int32_t idx = BSTArrayBase_AddUninitialized(&Interface3D_Renderers.count, &msg, Interface3D_Renderers.cap, 8);
+        if (idx != -1 && &Interface3D_Renderers.data[(uint32_t)idx]) {
+            Interface3D_Renderers.data[(uint32_t)idx] = res;
+        }
+    }
+    res->u74 = arg2;
+    BSReadWriteLock_UnlockWrite(&Interface3D_RenderersRWLock);
+    return res;
+}
+}   // namespace ns_Interface3D_Renderer_Create
+
+// @f4 0x140ae5ad0
+namespace ns_Interface3D_Renderer_Release {
+class BSReadWriteLock
+{
+public:
+    void LockForWrite();
+    void UnlockWrite();
+};
+
+extern char MemoryManager_Instance_cbuffer[];       // cbuffer
+extern unsigned MemoryManager_Instance_uiinitFence;     // uiinitFence
+
+class MemoryManager
+{
+public:
+    static MemoryManager& GetSingleton()
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
+    }
+
+    void Deallocate(void* pMemory, bool bAligned);
+
+protected:
+    static void UpdateInitState(char* pBuffer, unsigned* pFence);
+};
+
+namespace Interface3D
+{
+    class Renderer
+    {
+    public:
+        void Release();
+        void operator delete(void* pMemory)
+        {
+            MemoryManager::GetSingleton().Deallocate(pMemory, false);
+        }
+    private:
+        ~Renderer();
+    };
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void Remove(unsigned index, unsigned count)
+    {
+        if (count == size)
+        {
+            if (data)
+                size = 0;
+        }
+        else
+        {
+            MoveItems(data, index, index + count, size - index - count, sizeof(T));
+            size -= count;
+        }
+    }
+};
+
+extern BSReadWriteLock Interface3D_RenderersRWLock;
+extern BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator> Interface3D_Renderers;
+
+// src: PC_PDB_2019 0x140ae5ad0
+void Interface3D::Renderer::Release()
+{
+    Interface3D_RenderersRWLock.LockForWrite();
+    unsigned found = UINT32_MAX;
+    const unsigned count = Interface3D_Renderers.size;
+    unsigned i = 0;
+    if (count)
+    {
+        Renderer** current = static_cast<Renderer**>(Interface3D_Renderers.data);
+        do
+        {
+            if (found != UINT32_MAX)
+                break;
+            if (*current == this)
+                found = i;
+            ++i;
+            ++current;
+        } while (i < count);
+    }
+    Interface3D_Renderers.Remove(found, 1);
+    delete this;
+    Interface3D_RenderersRWLock.UnlockWrite();
+}
+}   // namespace ns_Interface3D_Renderer_Release
+
+// @f4 0x140ae5bb0
+namespace ns_Interface3D_Renderer_DisableAll {
+// mov byte ptr [rip -> Interface3D_bSystemDisabled], cl. // src: reasoned name
+
+extern "C" { extern unsigned char Interface3D_bSystemDisabled; }
+
+void Interface3D_Renderer_DisableAll(char v)
+{
+    Interface3D_bSystemDisabled = v;
+}
+}   // namespace ns_Interface3D_Renderer_DisableAll
+
+// @f4 0x140ae5bc0
+namespace ns_Interface3D_Renderer_Enable {
+// The sound start.  src: traced callee
+extern "C" void BSVisit_TraverseScenegraphGeometries_lambda_4866592b(void* p, bool* flag);
+
+// The sound object.  src: reasoned name
+struct SoundObject {
+    uint8_t m_pad000[0x4c];
+    uint8_t m_ucField4c;   // +0x4c
+    uint8_t m_pad04d[0x1f];
+    int m_iField6c;        // +0x6c
+    uint8_t m_pad070[8];
+    void* m_pField78;      // +0x78
+    void* m_pField80;      // +0x80
+};
+
+// Marks the object and starts the selected sound.  src: reasoned name
+void Interface3D_Renderer_Enable(SoundObject* self, bool a2)
+{
+    self->m_ucField4c = 1;
+    if (!a2)
+        return;
+
+    void* p = (self->m_iField6c == 1) ? self->m_pField78 : self->m_pField80;
+    bool flag;
+    memset(&flag, 0, sizeof(flag));
+    BSVisit_TraverseScenegraphGeometries_lambda_4866592b(p, &flag);
+}
+}   // namespace ns_Interface3D_Renderer_Enable
+
+// @f4 0x140ae5c10
+namespace ns_Interface3D_Renderer_Disable {
+// addr: 0x140ae5c10
+// src: public symbol name Interface3D::Renderer::Disable, PC_PDB_2019 0x140ae5c10
+struct NiAVObject
+{
+    virtual void v00();
+    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+    virtual void v09(); virtual void v0a(); virtual void v0b(); virtual void v0c();
+    virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10();
+    virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18();
+    virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c();
+    virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20();
+    virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
+    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
+    virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c();
+    virtual void SetAppCulled(bool culled);
+};
+
+struct NodeArray
+{
+    NiAVObject** data;
+    uint32_t capacity;
+    uint32_t pad0c;
+    uint32_t size;
+    NiAVObject** Edge(uint32_t index);
+};
+
+inline NiAVObject** NodeArray::Edge(uint32_t index)
+{
+    NiAVObject** result = 0;
+    if (size)
+        result = data + index;
+    return result;
+}
+
+struct Renderer_140ae5c10
+{
+    uint8_t pad00[0x4c];
+    bool enabled;
+    uint8_t pad4d;
+    bool hasNodes;
+    uint8_t pad4f[0x41];
+    NodeArray nodes;
+};
+
+void Interface3D_Renderer_DisableDisplays(Renderer_140ae5c10* self);
+
+void Interface3D_Renderer_Disable(Renderer_140ae5c10* self)
+{
+    self->enabled = false;
+    if (self->hasNodes) {
+        NiAVObject** it = self->nodes.Edge(0);
+        NiAVObject** last = self->nodes.Edge(self->nodes.size);
+        for (; it != last; ++it) {
+            (*it)->SetAppCulled(true);
+        }
+    }
+    Interface3D_Renderer_DisableDisplays(self);
+}
+}   // namespace ns_Interface3D_Renderer_Disable
+
+// @f4 0x140ae5d80
+namespace ns_Interface3D_Renderer_GetHasWorldAttached {
+extern "C" void BSReadWriteLock_LockForRead(void* self);
+extern "C" void BSReadWriteLock_UnlockRead(void* self);
+extern "C" uint8_t Interface3D_RenderersRWLock;
+extern "C" void* Interface3D_Renderers;
+extern "C" uint32_t Interface3D_Renderer_Create_data;
+
+struct Cls {
+    uint8_t unk00[0x4c];
+    uint8_t unk4c;
+    uint8_t unk4d[0x1f];
+    uint32_t unk6c;
+};
+
+extern "C" uint8_t Interface3D_Renderer_GetHasWorldAttached()
+{
+    BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
+    uint32_t r8d = Interface3D_Renderer_Create_data;
+    uint8_t bl = 0;
+    uint32_t edx = 0;
+    if (r8d != 0) {
+        Cls** rcx = static_cast<Cls**>(Interface3D_Renderers);
+        do {
+            if (bl != 0) {
+                break;
+            }
+            Cls* rax = *rcx;
+            if (rax->unk4c != 0 && rax->unk6c == 1) {
+                bl = 1;
+            } else {
+                bl = 0;
+            }
+            ++edx;
+            ++rcx;
+        } while (edx < r8d);
+    }
+    BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
+    return bl;
+}
+}   // namespace ns_Interface3D_Renderer_GetHasWorldAttached
+
+// @f4 0x140ae5e20
+namespace ns_Interface3D_Renderer_GetHasOffscreen3D {
+// Takes the engine's spin lock.  src: reasoned name
+extern "C" void BSReadWriteLock_LockForRead(BSSpinLock* lock);
+
+// Releases the engine's spin lock.  src: reasoned name
+extern "C" void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
+
+// The spin lock guarding the global table.  src: reasoned name
+extern "C" char Interface3D_RenderersRWLock[];
+// The table's element pointers.  src: reasoned name
+extern "C" void** Interface3D_Renderers;
+// The table's element count.  src: reasoned name
+extern "C" uint32_t Interface3D_Renderer_Create_data;
+
+// One table entry: two tags, two optional pointers and a flag.  src: reasoned name
+struct ScanElement {
+    char pad4c[0x4c];
+    uint8_t tagA;   // +0x4c
+    uint8_t tagB;   // +0x4d
+    char pad4e[0x88 - 0x4e];
+    void* first;    // +0x88
+    char pad90[0xb0 - 0x90];
+    void* second;   // +0xb0
+    uint8_t flag;   // +0xb8
+};
+
+// True when the table holds an entry with both tags set and one of the payloads present.
+bool Interface3D_Renderer_GetHasOffscreen3D()
+{
+    BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(Interface3D_RenderersRWLock);
+    BSReadWriteLock_LockForRead(lock);
+
+    uint32_t count = Interface3D_Renderer_Create_data;
+    bool found = false;
+    uint32_t index = 0;
+
+    while (index < count) {
+        if (found)
+            break;
+
+        ScanElement* element = reinterpret_cast<ScanElement**>(Interface3D_Renderers)[index];
+        found = element->tagA != 0 && element->tagB != 0
+                && (element->first != NULL || (element->second != NULL && element->flag != 0));
+        ++index;
+    }
+
+    BSReadWriteLock_UnlockRead(lock);
+    return found;
+}
+}   // namespace ns_Interface3D_Renderer_GetHasOffscreen3D
+
+// @f4 0x140ae5eb0
+namespace ns_Interface3D_Renderer_MainScreen_SetBackgroundMode {
+// src: reasoned name. An object with a uint32_t field at +0x5c.
+struct FieldHolder_u32_5c {
+    char unk00[0x5c];
+    uint32_t field;  // 5c
+};
+
+// src: reasoned name (one instance of a field setter). Stores the value into the field.
+void Interface3D_Renderer_MainScreen_SetBackgroundMode(FieldHolder_u32_5c* holder, uint32_t value)
+{
+    holder->field = value;
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_SetBackgroundMode
+
+// @f4 0x140ae5ec0
+namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x59];
+    unsigned char m59; // +0x59
+    uint8_t pad5a[0x26];
+    Object3* m80; // +0x80
+};
+
+struct Object2
+{
+    uint8_t pad0[0x8];
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void unk0();
+    virtual void unk8();
+    int m8; // +0x8
+};
+
+
+struct Flag
+{
+    unsigned char value;
+};
+
+void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(void*, void*);
+
+void Interface3D_Renderer_MainScreen_SetScreenAttached3D(Object* apArg1, Object2* apArg2)
+{
+    Object3* value2 = apArg1->m80;
+    if ((void*)value2 != (void*)apArg2)
+    {
+        if (apArg2 != 0)
+            _InterlockedIncrement((long*)&apArg2->m8);
+        apArg1->m80 = (Object3*)apArg2;
+        if (value2 != 0 && _InterlockedDecrement((long*)&value2->m8) == 0)
+            value2->unk8();
+    }
+    Flag tmp = Flag();
+    BSVisit_TraverseScenegraphNodes_lambda_e1396b87(apArg2, &tmp);
+    apArg1->m59 = 1;
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_SetScreenAttached3D
+
+// @f4 0x140ae5f30
+namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D {
+// A reference-counted object that frees itself.  src: reasoned name
+struct RefObject {
+    virtual void Unknown00();
+    virtual void DeleteThis() = 0;  // vtable +0x8
+    volatile long refCount;
+};
+
+// An object holding a counted pointer at +0x78.  src: reasoned name
+struct Holder {
+    char unknown000[0x78];
+    RefObject* object;
+
+    void Interface3D_Renderer_MainScreen_SetWorldAttached3D(RefObject* other);
+};
+
+// Takes a reference to the new object and releases the old one.
+void Holder::Interface3D_Renderer_MainScreen_SetWorldAttached3D(RefObject* other)
+{
+    RefObject* old = object;
+    if (old != other) {
+        if (other)
+            _InterlockedIncrement(&other->refCount);
+        object = other;
+        if (old && _InterlockedDecrement(&old->refCount) == 0)
+            old->DeleteThis();
+    }
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_SetWorldAttached3D
+
+// @f4 0x140ae5f70
+namespace ns_Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport {
+// src: reasoned name. An object with a void* field at +0xa8.
+struct FieldHolder_ptr_a8 {
+    char unk00[0xa8];
+    void* field;  // a8
+};
+
+// src: reasoned name (one instance of a field setter). Stores the value into the field.
+void Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport(FieldHolder_ptr_a8* holder, void* value)
+{
+    holder->field = value;
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_RegisterGeometryRequiringFullViewport
+
+// @f4 0x140ae5f80
+namespace ns_Interface3D_Renderer_MainScreen_AddPointLight {
+struct NiColor
+{
+    uint32_t r;
+    uint32_t g;
+    uint32_t b;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x8];
+    long refs;
+    uint8_t padc[0x54];
+    float x;
+    float y;
+    float z;
+    uint8_t pad6c[0xc0];
+    uint32_t red;
+    uint32_t green;
+    uint32_t blue;
+    float radius;
+    float linearAttenuation;
+    float quadraticAttenuation;
+    float dimmer;
+};
+
+struct Object5
+{
+    virtual void Destroy();
+    virtual void DeleteThis();
+
+    long refs;
+};
+
+struct Object6
+{
+    virtual void Destroy();
+    virtual void DeleteThis();
+
+    long refs;
+};
+
+struct LightParams
+{
+    int type;
+    uint8_t pad4[0x14];
+    Object6* otherLight;
+    Object5* pointLight;
+};
+
+struct LightArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+};
+
+Object2* NiPointLight_ctor(void*);
+uint32_t BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(LightArray*, const LightParams&);
+
+namespace Interface3D
+{
+class Renderer
+{
+public:
+    void MainScreen_AddPointLight(NiPoint3 aTranslation, NiColor aDiffuse, float aRadius, float afDimmerVal);
+};
+}
+
+void Interface3D::Renderer::MainScreen_AddPointLight(
+    NiPoint3 aTranslation, NiColor aDiffuse, float aRadius, float afDimmerVal)
+{
+    LightParams params;
+    void* memory = MemoryManager::Instance().Allocate(0x190, 0x10, true);
+    Object2* light;
+    if (memory)
+        light = NiPointLight_ctor(memory);
+    else
+        light = 0;
+
+    __m128 x = _mm_load_ss(&aTranslation.x);
+    __m128 y = _mm_load_ss(&aTranslation.y);
+    __m128 z = _mm_load_ss(&aTranslation.z);
+    params.otherLight = 0;
+    params.type = 2;
+    _mm_store_ss(&light->x, x);
+    _mm_store_ss(&light->y, y);
+    _mm_store_ss(&light->z, z);
+
+    uint32_t red = aDiffuse.r;
+    __m128 zero = _mm_setzero_ps();
+    light->red = red;
+    light->green = aDiffuse.g;
+    uint32_t blue = aDiffuse.b;
+    light->radius = aRadius;
+    _mm_store_ss(&light->linearAttenuation, zero);
+    _mm_store_ss(&light->quadraticAttenuation, zero);
+    light->blue = blue;
+    _mm_store_ss(&light->dimmer, _mm_load_ss(&afDimmerVal));
+
+    _InterlockedIncrement(&light->refs);
+    params.pointLight = reinterpret_cast<Object5*>(light);
+    LightArray* lights = reinterpret_cast<LightArray*>((uint8_t*)this + 0x1c8);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add(lights, params);
+    bool& NeedsLightSetup = *reinterpret_cast<bool*>((uint8_t*)this + 0x59);
+    NeedsLightSetup = true;
+
+    if (params.pointLight)
+    {
+        long count = _InterlockedDecrement(&params.pointLight->refs);
+        if (count == 0)
+            params.pointLight->DeleteThis();
+    }
+    if (params.otherLight)
+    {
+        long count = _InterlockedDecrement(&params.otherLight->refs);
+        if (count == 0)
+            params.otherLight->DeleteThis();
+    }
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_AddPointLight
+
+// @f4 0x140ae6290
+namespace ns_Interface3D_Renderer_MainScreen_ClearLights {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x59];
+    unsigned char m59; // +0x59
+    uint8_t pad5a[0x16e];
+    Object2* m1c8; // +0x1c8
+    uint8_t pad1d0[0x8];
+    int m1d8; // +0x1d8
+    int8_t pad1dc[0x5c];
+    void* __restrict m238; // +0x238
+};
+
+struct Object2
+{
+    char pad0[0x18];
+    uint8_t m18; // +0x18
+};
+
+struct Object3
+{
+    Object5* m0; // +0x0
+    Object4* m8; // +0x8
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void vf1();
+    uint32_t m8; // +0x8
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+void BSTArrayHeapAllocator_Deallocate(void*);
+void ShadowSceneNode_ProcessQueuedLights(void*, uint64_t);
+void ShadowSceneNode_RemoveAllLights(void*);
+
+void Interface3D_Renderer_MainScreen_ClearLights(Object* apArg1)
+{
+    Object3* value11;
+    value11 = (Object3*)apArg1->m1c8;
+    if (apArg1->m1c8)
+    {
+        Object3* value9 = (Object3*)apArg1->m1c8;
+        if (apArg1->m1d8 != 0)
+        {
+            void* value;
+            Object3* cur;
+            value = &apArg1->m1c8->m18;
+            auto t2 = apArg1->m1d8;
+            unsigned __int64 cur2 = (unsigned int)(t2);
+            cur = (Object3*)value;
+            do
+            {
+                if (0 != cur->m8)
+                {
+                    Object4* __restrict value5 = (&cur->m8)[0];
+                    int count0 = _InterlockedDecrement((long*)&cur->m8->m8);
+                    if (0 == count0)
+                    {
+                        value5->vf1();
+                    }
+                }
+                if (cur->m0 != 0)
+                {
+                    Object5* __restrict value7;
+                    value7 = cur->m0;
+                    if (_InterlockedDecrement((long*)&cur->m0->m8) == 0)
+                    {
+                        value7->vf1();
+                    }
+                }
+                cur2 = cur2 - 1;
+                cur = (Object3*)((((uint8_t*)cur)) + 0x28);
+            } while (0 != (cur2));
+            value9 = cur;
+            value11 = value9;
+        }
+        BSTArrayHeapAllocator_Deallocate(&apArg1->m1c8);
+        apArg1->m1d8 = 0;
+    }
+    if (apArg1->m238)
+    {
+        auto t3 = apArg1->m238;
+        ShadowSceneNode_RemoveAllLights(t3);
+        ShadowSceneNode_ProcessQueuedLights((&apArg1->m238)[0], 0);
+    }
+    apArg1->m59 = 1;
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_ClearLights
+
+// @f4 0x140ae6350
+namespace ns_Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking {
+// src: modding community (BSFixedString)
+class BSFixedString {
+public:
+    BSFixedString& BSFixedString_operator_shl(const char* text);  // assigns from text
+
+    void* data;
+};
+
+// src: reasoned name. An object with two names at +0x220 and +0x228.
+class NamedPair {
+public:
+    void Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(const char* first, const char* second);
+
+    char unk000[0x220];
+    BSFixedString first;   // 220
+    BSFixedString second;  // 228
+};
+
+// Sets both names.
+void NamedPair::Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking(const char* firstText, const char* secondText)
+{
+    first.BSFixedString_operator_shl(firstText);
+    second.BSFixedString_operator_shl(secondText);
+}
+}   // namespace ns_Interface3D_Renderer_MainScreen_EnableScreenAttached3DMasking
+
+// @f4 0x140ae6390
+namespace ns_Interface3D_Renderer_SupportsScreenAttached3DMasking {
+// True when either of the two entries at +0x220 and +0x228 passes BSFixedString_QLength.
+struct Entry
+{
+	void* unk00;
+};
+
+int BSFixedString_QLength(Entry* a_entry);
+
+struct EntryPair
+{
+	void* unk000;
+	void* unk008;
+	void* unk010;
+	void* unk018;
+	void* unk020;
+	void* unk028;
+	void* unk030;
+	void* unk038;
+	void* unk040;
+	void* unk048;
+	void* unk050;
+	void* unk058;
+	void* unk060;
+	void* unk068;
+	void* unk070;
+	void* unk078;
+	void* unk080;
+	void* unk088;
+	void* unk090;
+	void* unk098;
+	void* unk0A0;
+	void* unk0A8;
+	void* unk0B0;
+	void* unk0B8;
+	void* unk0C0;
+	void* unk0C8;
+	void* unk0D0;
+	void* unk0D8;
+	void* unk0E0;
+	void* unk0E8;
+	void* unk0F0;
+	void* unk0F8;
+	void* unk100;
+	void* unk108;
+	void* unk110;
+	void* unk118;
+	void* unk120;
+	void* unk128;
+	void* unk130;
+	void* unk138;
+	void* unk140;
+	void* unk148;
+	void* unk150;
+	void* unk158;
+	void* unk160;
+	void* unk168;
+	void* unk170;
+	void* unk178;
+	void* unk180;
+	void* unk188;
+	void* unk190;
+	void* unk198;
+	void* unk1A0;
+	void* unk1A8;
+	void* unk1B0;
+	void* unk1B8;
+	void* unk1C0;
+	void* unk1C8;
+	void* unk1D0;
+	void* unk1D8;
+	void* unk1E0;
+	void* unk1E8;
+	void* unk1F0;
+	void* unk1F8;
+	void* unk200;
+	void* unk208;
+	void* unk210;
+	void* unk218;
+	Entry first;
+	Entry second;
+
+	bool Interface3D_Renderer_SupportsScreenAttached3DMasking();
+};
+
+bool EntryPair::Interface3D_Renderer_SupportsScreenAttached3DMasking()
+{
+	return BSFixedString_QLength(&first) || BSFixedString_QLength(&second);
+}
+}   // namespace ns_Interface3D_Renderer_SupportsScreenAttached3DMasking
+
+// @f4 0x140ae63d0
+namespace ns_Interface3D_Renderer_Offscreen_SetRenderTargetSize {
+// src: reasoned name. An object with a uint32_t field at +0x68.
+struct FieldHolder_u32_68 {
+    char unk00[0x68];
+    uint32_t field;  // 68
+};
+
+// src: reasoned name (one instance of a field setter). Stores the value into the field.
+void Interface3D_Renderer_Offscreen_SetRenderTargetSize(FieldHolder_u32_68* holder, uint32_t value)
+{
+    holder->field = value;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_SetRenderTargetSize
+
+// @f4 0x140ae63e0
+namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetWidth {
+// src: reasoned name. An object with a 32-bit selector at +0x68.
+struct SelectorAt68 {
+    char unk00[0x68];
+    uint32_t selector;  // 68
+};
+
+extern uint32_t BSGraphics_gState_uiScreenWidth;  // the value used when the selector is set
+extern uint32_t uPipboyTargetWidth_uValue_str;  // the value used when it is clear
+
+// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+uint32_t Interface3D_Renderer_Offscreen_GetRenderTargetWidth(const SelectorAt68* object)
+{
+    return object->selector == 0 ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetWidth
+
+// @f4 0x140ae6400
+namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetHeight {
+// src: reasoned name. An object with a 32-bit selector at +0x68.
+struct SelectorAt68 {
+    char unk00[0x68];
+    uint32_t selector;  // 68
+};
+
+extern uint32_t BSGraphics_gState_uiScreenHeight;  // the value used when the selector is set
+extern uint32_t uPipboyTargetHeight_uValue_str;  // the value used when it is clear
+
+// src: reasoned name (one instance of a template). Picks one of two global values by the selector.
+uint32_t Interface3D_Renderer_Offscreen_GetRenderTargetHeight(const SelectorAt68* object)
+{
+    return object->selector == 0 ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_GetRenderTargetHeight
+
+// @f4 0x140ae6420
+namespace ns_Interface3D_Renderer_Offscreen_SetDisplayMode {
+// src: reasoned name. An object with an id at +0x6c and two strings at +0x210 and +0x218.
+struct TwoTextsWithId {
+    char unk000[0x6c];
+    uint32_t id;       // 06C
+    char unk070[0x1a0];
+    void* first;       // 210
+    void* second;      // 218
+};
+
+void BSFixedString_operator_shl(void* string, const void* text);  // assigns the string
+
+// src: reasoned name. Stores the id and assigns both strings.
+void Interface3D_Renderer_Offscreen_SetDisplayMode(TwoTextsWithId* object, uint32_t id, const void* first, const void* second)
+{
+    object->id = id;
+    BSFixedString_operator_shl(&object->first, first);
+    BSFixedString_operator_shl(&object->second, second);
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_SetDisplayMode
+
+// @f4 0x140ae6470
+namespace ns_Interface3D_Renderer_Offscreen_SetPostEffect {
+// src: reasoned name. An object with a uint32_t field at +0x60.
+struct FieldHolder_u32_60 {
+    char unk00[0x60];
+    uint32_t field;  // 60
+};
+
+// src: reasoned name (one instance of a field setter). Stores the value into the field.
+void Interface3D_Renderer_Offscreen_SetPostEffect(FieldHolder_u32_60* holder, uint32_t value)
+{
+    holder->field = value;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_SetPostEffect
+
+// @f4 0x140ae6480
+namespace ns_Interface3D_Renderer_Offscreen_Set3D {
+// addr: 0x140ae6480
+// src: PC_PDB_2019 0x140ae6480
+// src: public symbol name, PC_PDB_2019 0x140ae6480
+// Interface3D::Renderer::Offscreen_Set3D
+
+// NiAVObject (reference counted)
+struct NiAVObject_140ae6480 {
+    virtual void unk00() = 0;
+    virtual void DeleteThis() = 0;
+    long refCount;
+};
+
+// Interface3D::Renderer
+struct Renderer_140ae6480 {
+    uint8_t pad00[0x5a];
+    uint8_t offscreen3DDirty;
+    uint8_t pad5b[0x2d];
+    NiAVObject_140ae6480* offscreen3D;
+};
+
+// one byte option block, value initialized by the caller
+struct UpdateOptions {
+    uint8_t value;
+};
+
+// VatsEffectControl::ClearTargets
+void VatsEffectControl_ClearTargets();
+void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(NiAVObject_140ae6480* object, UpdateOptions* options);
+
+void Interface3D_Renderer_Offscreen_Set3D(Renderer_140ae6480* renderer, NiAVObject_140ae6480* ap3D)
+{
+    VatsEffectControl_ClearTargets();
+
+    NiAVObject_140ae6480* previous = renderer->offscreen3D;
+    if (previous != ap3D)
+    {
+        if (ap3D != 0)
+            _InterlockedIncrement(&ap3D->refCount);
+
+        renderer->offscreen3D = ap3D;
+
+        if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+            previous->DeleteThis();
+    }
+
+    UpdateOptions options = UpdateOptions();
+    BSVisit_TraverseScenegraphNodes_lambda_e1396b87(ap3D, &options);
+
+    renderer->offscreen3DDirty = 1;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_Set3D
+
+// @f4 0x140ae64f0
+namespace ns_Interface3D_Renderer_Offscreen_Clear3D {
+// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+class CountedObject {
+public:
+    virtual ~CountedObject();
+    virtual void DeleteThis();
+
+    long refCount;  // 08
+};
+
+// src: reasoned name. An object holding a counted reference at +0x88.
+struct HolderAt88 {
+    char unk00[0x88];
+    CountedObject* object;  // 88
+};
+
+// src: reasoned name (a reset, written out). Forgets the reference at +0x88 and releases it.
+void Interface3D_Renderer_Offscreen_Clear3D(HolderAt88* holder)
+{
+    CountedObject* held = holder->object;
+    if (held) {
+        holder->object = 0;
+        if (_InterlockedDecrement(&held->refCount) == 0) {
+            held->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_Clear3D
+
+// @f4 0x140ae6960
+namespace ns_Interface3D_Renderer_Offscreen_ClearLights {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x5a];
+    bool m5a; // +0x5a
+    uint8_t pad5b[0x185];
+    Object2* m1e0; // +0x1e0
+    uint8_t pad1e8[0x8];
+    int m1f0; // +0x1f0
+    int8_t pad1f4[0x4c];
+    void* m240; // +0x240
+};
+
+struct Object2
+{
+    uint8_t pad0[0x18];
+    unsigned char m18; // +0x18
+};
+
+struct Object3
+{
+    Object5* m0; // +0x0
+    Object4* m8; // +0x8
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+void BSTArrayHeapAllocator_Deallocate(void*);
+void ShadowSceneNode_ProcessQueuedLights(void*, int);
+void ShadowSceneNode_RemoveAllLights(void*);
+
+void Interface3D_Renderer_Offscreen_ClearLights(Object* apArg1)
+{
+    Object3* value11 = (Object3*)apArg1->m1e0;
+    if (apArg1->m1e0 != 0)
+    {
+        Object3* value9 = (Object3*)apArg1->m1e0;
+        if (apArg1->m1f0 != 0)
+        {
+            int value2 = apArg1->m1f0;
+            Object3* cur = (Object3*)(&apArg1->m1e0->m18);
+            unsigned __int64 cur2 = (unsigned int)value2;
+            do
+            {
+                if (cur->m8 != 0)
+                {
+                    Object4* value5 = cur->m8;
+                    long count0 = _InterlockedDecrement((long*)&cur->m8->m8);
+                    if (!count0)
+                    {
+                        value5->vf1();
+                    }
+                }
+                if (cur->m0 != 0)
+                {
+                    Object5* value7 = cur->m0;
+                    if (0 == _InterlockedDecrement((long*)&cur->m0->m8))
+                    {
+                        value7->vf1();
+                    }
+                }
+                cur2 = cur2 - 1;
+                cur = (Object3*)(((uint8_t*)cur) + 0x28);
+            } while ((cur2) != 0);
+            value9 = cur;
+        }
+        BSTArrayHeapAllocator_Deallocate(&apArg1->m1e0);
+        apArg1->m1f0 = 0;
+        value11 = value9;
+    }
+    if (apArg1->m240 != 0)
+    {
+        ShadowSceneNode_RemoveAllLights((&apArg1->m240)[0]);
+        ShadowSceneNode_ProcessQueuedLights(apArg1->m240, 0);
+    }
+    apArg1->m5a = 1;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_ClearLights
+
+// @f4 0x140ae6a40
+namespace ns_Interface3D_Renderer_Offscreen_QPipboyEffectControl {
+// src: reasoned name. An owner with an embedded member at +0xbc.
+struct MemberOwnerbc {
+    char unk00[0xbc];
+    char member[1];  // bc
+};
+
+// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
+void* Interface3D_Renderer_Offscreen_QPipboyEffectControl(MemberOwnerbc* owner)
+{
+    return owner->member;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_QPipboyEffectControl
+
+// @f4 0x140ae6a50
+namespace ns_Interface3D_Renderer_Highlight_SetElement {
+struct Renderer;
+struct VatsEffectTarget;
+
+struct Renderer
+{
+    uint8_t pad0[0x64];
+    int highlightfx;
+    uint8_t pad68[0x48];
+    void* pHighlightedElement;
+    bool bHighlightOffscreen;
+};
+
+struct VatsEffectTarget
+{
+    long refCount;
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+
+void VatsEffectControl_ClearTargets(void);
+void* VatsEffectControl_Enable(int, int);
+void VatsEffectControl_AddTarget(void**);
+void MemoryManager_UpdateInitState(void*, void*);
+void MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_Allocate(void*, int, int, int);
+VatsEffectTarget* VatsEffectTarget_ctor(VatsEffectTarget*, void*);
+void VatsEffectTarget_dtor(VatsEffectTarget*);
+
+static __forceinline void Help_1(VatsEffectTarget*& old)
+{
+        if (_InterlockedDecrement(&old->refCount) == 0)
+        {
+            VatsEffectTarget_dtor(old);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, 0);
+        }
+    }
+void Interface3D_Renderer_Highlight_SetElement(Renderer* apThis, void* ap3D, bool abOffscreen)
+{
+    void* highlightedElement = ap3D;
+    (&apThis->pHighlightedElement)[0] = ap3D;
+    (&apThis->bHighlightOffscreen)[0] = abOffscreen;
+    if ((&apThis->highlightfx)[0] != 1 || !abOffscreen)
+        return;
+
+    VatsEffectControl_ClearTargets();
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    VatsEffectTarget* target = (VatsEffectTarget*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa8, 0, 0);
+    if (nullptr != target)
+        target = VatsEffectTarget_ctor(target, highlightedElement);
+
+    {
+      VatsEffectTarget* local = target;
+      if (local != nullptr)
+          _InterlockedIncrement(&local->refCount);
+
+      VatsEffectControl_AddTarget((void **)(&local));
+
+      {
+        VatsEffectTarget* old = local;
+        if (old != nullptr)
+        {
+            Help_1(old);
+        }
+      }
+    }
+    VatsEffectControl_Enable(0, 0);
+}
+}   // namespace ns_Interface3D_Renderer_Highlight_SetElement
+
+// @f4 0x140ae6b50
+namespace ns_Interface3D_Renderer_Offscreen_QDebugMode {
+extern void* Interface3D_spOffscreenMenuDebugModeGeom;
+
+bool Interface3D_Renderer_Offscreen_QDebugMode()
+{
+    return Interface3D_spOffscreenMenuDebugModeGeom != 0;
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_QDebugMode
+
+// @f4 0x140ae6b70
+namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode {
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
+    void DecRefCount()
+    {
+        long lCount = _InterlockedDecrement(&m_uiRefCount);
+        if (lCount == 0)
+            DeleteThis();
+    }
+
+    volatile long m_uiRefCount;   // 0x08
+};
+
+class BSTriShape : public NiRefObject
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer& operator=(T* apObject)
+    {
+        T* pOld = m_pObject;
+        if (pOld != apObject)
+        {
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
+
+    operator T*() const { return m_pObject; }
+
+    T* m_pObject;
+};
+
+class ImageSpaceManager
+{
+public:
+    BSTriShape* CreatePartialScreenGeometry(unsigned int auiWidth, unsigned int auiHeight);
+};
+
+namespace BSGraphics
+{
+    struct RenderTargetProperties
+    {
+        unsigned int uiWidth;    // 0x00
+        unsigned int uiHeight;   // 0x04
+        uint64_t unk08;          // 0x08
+        uint64_t unk10;          // 0x10
+        uint64_t unk18;          // 0x18
+    };
+
+    class RenderTargetManager
+    {
+    public:
+        void SetRenderTargetPersistency(int aiTarget, bool abPersistent);
+
+        unsigned int GetWidth(int aiTarget) const { return pRenderTargetDataA[aiTarget].uiWidth; }
+        unsigned int GetHeight(int aiTarget) const { return pRenderTargetDataA[aiTarget].uiHeight; }
+
+        RenderTargetProperties pRenderTargetDataA[100];   // 0x000
+    };
+}
+
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
+extern ImageSpaceManager* ImageSpaceManager_pInstance;
+extern NiPointer<BSTriShape> Interface3D_spOffscreenMenuDebugModeGeom;
+extern unsigned int Interface3D_uiDebugModeTarget;
+
+namespace Interface3D
+{
+    class Renderer
+    {
+    public:
+        static void Offscreen_SetDebugMode(bool abOn, bool abSmall, unsigned int auiTarget);
+    };
+
+    // Shows a render target in a partial-screen debug quad (half size when small), or hides it again.
+    // src: PC_PDB_2019 0x140ae6b70
+    void Renderer::Offscreen_SetDebugMode(bool abOn, bool abSmall, unsigned int auiTarget)
+    {
+        int iTarget = auiTarget;
+        if (abOn && auiTarget < 100)
+        {
+            BSGraphics::RenderTargetManager& rManager = BSGraphics_gRenderTargetManager;
+            unsigned int uiWidth = rManager.GetWidth(iTarget);
+            unsigned int uiHeight = rManager.GetHeight(iTarget);
+            if (abSmall)
+            {
+                uiWidth >>= 1;
+                uiHeight >>= 1;
+            }
+            Interface3D_spOffscreenMenuDebugModeGeom = ImageSpaceManager_pInstance->CreatePartialScreenGeometry(uiWidth, uiHeight);
+            Interface3D_uiDebugModeTarget = auiTarget;
+            rManager.SetRenderTargetPersistency(iTarget, true);
+        }
+        else if (Interface3D_spOffscreenMenuDebugModeGeom)
+        {
+            BSGraphics_gRenderTargetManager.SetRenderTargetPersistency(Interface3D_uiDebugModeTarget, false);
+            Interface3D_spOffscreenMenuDebugModeGeom = 0;
+        }
+    }
+}
+}   // namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode
+
+// @f4 0x140ae6c60
+namespace ns_Interface3D_Renderer_RenderPreAA {
+struct UnkSwitchTarget;
+
+void Interface3D_Renderer_RenderAll(UnkSwitchTarget* target, uint32_t mode);
+
+// Hands the target on with the default mode.
+void Interface3D_Renderer_RenderPreAA(UnkSwitchTarget* target)
+{
+    Interface3D_Renderer_RenderAll(target, 0);
+}
+}   // namespace ns_Interface3D_Renderer_RenderPreAA
+
+// @f4 0x140ae6c70
+namespace ns_Interface3D_Renderer_RenderPostAA {
+extern void Interface3D_Renderer_RenderAll(void* context, bool flag);
+void Interface3D_Renderer_RenderPostAA(void* context)
+{
+    Interface3D_Renderer_RenderAll(context, true);
+}
+}   // namespace ns_Interface3D_Renderer_RenderPostAA
+
+// @f4 0x140ae6c80
+namespace ns_Interface3D_Renderer_SetViewport {
+struct TargetSize {
+    uint32_t width;
+    uint32_t height;
+    uint8_t unk08[0x18];
+};
+
+extern TargetSize BSGraphics_gRenderTargetManager[];
+
+struct ViewportDesc {
+    uint32_t targetWidth;
+    uint32_t targetHeight;
+    int32_t left;
+    int32_t top;
+    int32_t width;
+    int32_t height;
+    uint32_t unk18;
+    uint32_t unk1c;
+    uint32_t unk20;
+    uint32_t unk24;
+    uint32_t unk28;
+    float scaleX;
+    float scaleY;
+};
+
+class RenderContext {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void SetViewport(ViewportDesc* desc);
+};
+
+struct ViewRect {
+    float left;
+    float right;
+    float top;
+    float bottom;
+};
+
+class RenderTarget;
+int32_t Interface3D_Renderer_InitialOffscreenTarget(RenderTarget* target);
+
+// Sets the context's viewport to rect, given as fractions of the target's size.
+void Interface3D_Renderer_SetViewport(RenderTarget* target, RenderContext* context, const ViewRect* rect) {
+    int32_t index = Interface3D_Renderer_InitialOffscreenTarget(target);
+    uint32_t targetWidth = BSGraphics_gRenderTargetManager[index].width;
+    uint32_t targetHeight = BSGraphics_gRenderTargetManager[index].height;
+    ViewportDesc desc;
+    desc.targetWidth = targetWidth;
+    desc.targetHeight = targetHeight;
+    desc.left = static_cast<int32_t>(rect->left * static_cast<float>(targetWidth));
+    desc.top = static_cast<int32_t>(rect->top * static_cast<float>(targetHeight));
+    desc.width = static_cast<int32_t>((rect->right - rect->left) * static_cast<float>(targetWidth));
+    desc.height = static_cast<int32_t>((rect->bottom - rect->top) * static_cast<float>(targetHeight));
+    desc.scaleY = 1.0f;
+    desc.scaleX = 1.0f;
+    desc.unk28 = 0;
+    desc.unk24 = 0;
+    desc.unk20 = 0;
+    desc.unk1c = 0;
+    desc.unk18 = 0;
+    context->SetViewport(&desc);
+}
+}   // namespace ns_Interface3D_Renderer_SetViewport
+
+// @f4 0x140ae6e60
+namespace ns_Interface3D_Renderer_GetWorldPointFromScreenPoint {
+class NiPoint2
+{
+public:
+    float x;
+    float y;
+};
+
+class NiPoint3
+{
+public:
+    float x;
+    float y;
+    float z;
+
+    NiPoint3() {}
+    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
+
+    NiPoint3& operator=(const NiPoint3& arOther)
+    {
+        x = arOther.x;
+        y = arOther.y;
+        z = arOther.z;
+        return *this;
+    }
+
+    NiPoint3 operator*(float afScalar) const
+    {
+        return NiPoint3(x * afScalar, y * afScalar, z * afScalar);
+    }
+};
+
+inline NiPoint3 operator*(float afScalar, const NiPoint3& arPt)
+{
+    return NiPoint3(afScalar * arPt.x, afScalar * arPt.y, afScalar * arPt.z);
+}
+
+class NiCamera
+{
+public:
+    bool WindowPointToRay(long lWx, long lWy, NiPoint3& kOrigin, NiPoint3& kDir, float fWindowWidth, float fWindowHeight) const;
+};
+
+class NiAVObject;
+class BSShaderAccumulator;
+
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+extern uint32_t BSGraphics_gState_uiScreenWidth;
+extern uint32_t BSGraphics_gState_uiScreenHeight;
+extern uint32_t uPipboyTargetWidth_uValue_str;
+extern uint32_t uPipboyTargetHeight_uValue_str;
+
+struct RendererArrayStorage
+{
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct OldScreenEffectControlStorage
+{
+    uint32_t field00;
+    uint32_t field04;
+    uint32_t field08;
+    uint32_t field0c;
+    uint32_t field10;
+    uint32_t field14;
+    uint32_t field18;
+    uint32_t field1c;
+    uint32_t field20;
+    uint32_t field24;
+    uint32_t field28;
+    uint32_t field2c;
+    uint32_t field30;
+    uint32_t field34;
+    uint32_t field38;
+    uint32_t field3c;
+    uint32_t field40;
+    uint32_t field44;
+    uint32_t field48;
+    uint32_t field4c;
+    uint32_t field50;
+    uint32_t field54;
+    uint32_t field58;
+    uint32_t field5c;
+    uint32_t field60;
+    uint32_t field64;
+    uint32_t field68;
+    uint32_t field6c;
+};
+
+namespace Interface3D
+{
+    enum BackgroundMode { BM_NONE = 0 };
+    enum PostEffect { PE_NONE = 0 };
+    enum HighlightEffect { HE_NONE = 0 };
+    enum OffscreenMenuSize { OMS_FULLSCREEN = 0 };
+    enum ScreenMode { SM_NONE = 0 };
+    enum OffscreenMenuBlendMode { OMBM_NONE = 0 };
+
+    class Renderer
+    {
+    public:
+        void GetWorldPointFromScreenPoint(NiPoint3& arWorldPoint, NiPoint2& arScreenPoint, float afDistance, bool abAdjustForAspectRatio);
+
+    private:
+        unsigned int InitialOffscreenTarget();
+
+    public:
+        RendererArrayStorage ColorFXInfosA;
+        RendererArrayStorage BackgroundFXInfosA;
+        uint64_t CachedQuadsLock;
+        float ClearColorR;
+        float ClearColorG;
+        float ClearColorB;
+        float ClearColorA;
+        float OpacityAlpha;
+        bool bEnabled;
+        bool _Offscreen3DEnabled;
+        bool bHideScreenWhenDisabled;
+        bool bUsePremultAlpha;
+        bool bClearRenderTarget;
+        bool bClearDepthStencilMainScreen;
+        bool bClearDepthStencilOffscreen;
+        bool bPostAA;
+        bool bUseFullPremultAlpha;
+        bool AlwaysRenderWhenEnabled;
+        bool bDefRenderMainScreen;
+        bool EnableAO;
+        bool UseLongRangeCamera;
+        bool NeedsLightSetup;
+        bool NeedsLightSetupOffscreen;
+        uint8_t pad5B;
+        BackgroundMode bgmode;
+        PostEffect postfx;
+        HighlightEffect highlightfx;
+        OffscreenMenuSize omsize;
+        ScreenMode screenmode;
+        OffscreenMenuBlendMode eMenuBlend;
+        uint32_t eDepth;
+        NiPointer<NiAVObject> spWorldAttachedElementRoot;
+        NiPointer<NiAVObject> spScreenAttachedElementRoot;
+        NiPointer<NiAVObject> spOffscreenElement;
+        RendererArrayStorage spDisplayGeometryA;
+        NiAVObject* pElementRequiringFullVieport;
+        NiAVObject* pHighlightedElement;
+        bool bHighlightOffscreen;
+        uint8_t padB9;
+        uint16_t padBA;
+        OldScreenEffectControlStorage pipfx;
+        OldScreenEffectControlStorage vatsfx;
+        uint32_t pad19C;
+        NiPointer<BSShaderAccumulator> spAccum;
+        NiPointer<NiCamera> spCamera_PipboyAspect;
+        NiPointer<NiCamera> spCamera_NativeAspect;
+        NiPointer<NiCamera> spCamera_NativeAspect_LongRange;
+    };
+
+    // src: PC_PDB_2019 0x140ae6e60
+    void Renderer::GetWorldPointFromScreenPoint(NiPoint3& arWorldPoint, NiPoint2& arScreenPoint, float afDistance, bool abAdjustForAspectRatio)
+    {
+        unsigned int uiTarget = InitialOffscreenTarget();
+        NiCamera* pCamera;
+        if (uiTarget == 60 || uiTarget == 61)
+        {
+            pCamera = spCamera_PipboyAspect;
+        }
+        else
+        {
+            pCamera = UseLongRangeCamera ? spCamera_NativeAspect_LongRange : spCamera_NativeAspect;
+        }
+
+        float fWidth = static_cast<float>(omsize == OMS_FULLSCREEN ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth);
+        float fHeight = static_cast<float>(omsize == OMS_FULLSCREEN ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
+
+        NiPoint3 arOrig;
+        NiPoint3 arDir;
+        pCamera->WindowPointToRay(static_cast<long>(arScreenPoint.x), static_cast<long>(arScreenPoint.y), arOrig, arDir, fWidth, fHeight);
+
+        arWorldPoint = (abAdjustForAspectRatio ? fWidth / fHeight : 1.0f) * (arDir * afDistance);
+    }
+}
+}   // namespace ns_Interface3D_Renderer_GetWorldPointFromScreenPoint
+
+// @f4 0x140ae6fa0
+namespace ns_Interface3D_Renderer_GetUVFromScreenPoint {
+class NiRefObject
+{
+public:
+    virtual void v00();
+    virtual void DeleteThis();      // 0x08
+    volatile long refCount;         // 0x08
+};
+
+template <class T>
+struct NiPointer
+{
+    NiPointer& operator=(T* p)
+    {
+        T* old = object;
+        if (old != p)
+        {
+            if (p)
+                _InterlockedIncrement(&p->refCount);
+            object = p;
+            if (old)
+            {
+                long count = _InterlockedDecrement(&old->refCount);
+                if (count == 0)
+                    old->DeleteThis();
+            }
+        }
+        return *this;
+    }
+    T* object;
+};
+
+struct HitPoint
+{
+    float x;
+    float y;
+};
+
+#pragma pack(push, 4)
+struct PickResult
+{
+    char pad00[0x24];
+    HitPoint point;       // 0x24
+};
+#pragma pack(pop)
+
+struct PickData
+{
+    uint64_t mode;                                  // 0x00
+    uint32_t maxResults;                            // 0x08
+    uint32_t pad0c;
+    bool flags[2];                                  // 0x10
+    char pad12[0x18 - 0x12];
+    NiPointer<NiRefObject> root;    // 0x18
+    char pad20[0x28 - 0x20];
+    PickResult** results;                 // 0x28
+    char pad30[0x38 - 0x30];
+    uint32_t resultCount;                           // 0x38
+    char pad3c[0x48 - 0x3c];
+    bool options[3];                                // 0x48
+    bool sortResults;                               // 0x4b
+};
+
+struct Vector3
+{
+    float x, y, z, w;
+};
+
+class NiCamera;
+
+void NiPick_ctor(PickData* pick, uint32_t a, uint32_t b);
+void NiPick_dtor(PickData* pick);
+void NiPick_PickObjects(PickData* pick, Vector3* origin, Vector3* direction, bool append);
+void NiCamera_WindowPointToRay(NiCamera* camera, int x, int y, Vector3* origin, Vector3* direction,
+                   float width, float height);
+
+extern uint32_t BSGraphics_gState_uiScreenWidth;
+extern uint32_t BSGraphics_gState_uiScreenHeight;
+extern uint32_t uPipboyTargetWidth_uValue_str;
+extern uint32_t uPipboyTargetHeight_uValue_str;
+
+class PickHelper
+{
+public:
+    bool Interface3D_Renderer_GetUVFromScreenPoint(HitPoint* hit, const float* screenPos, NiRefObject* root);
+    int Interface3D_Renderer_InitialOffscreenTarget();
+
+    char pad000[0x58];
+    uint8_t useAltCamera;               // 0x58
+    char pad059[0x68 - 0x59];
+    uint32_t windowed;                  // 0x68
+    char pad06c[0x80 - 0x6c];
+    NiRefObject* scene;       // 0x80
+    char pad088[0x1a8 - 0x88];
+    NiCamera* menuCamera;     // 0x1a8
+    NiCamera* camera;         // 0x1b0
+    NiCamera* altCamera;      // 0x1b8
+};
+
+bool PickHelper::Interface3D_Renderer_GetUVFromScreenPoint(HitPoint* hit, const float* screenPos, NiRefObject* root)
+{
+    bool found = false;
+    PickData pick;
+    NiPick_ctor(&pick, 0, 8);
+    pick.mode = 1;
+    pick.maxResults = 1;
+    pick.flags[0] = true;
+    pick.flags[1] = true;
+    pick.options[0] = true;
+    pick.options[1] = false;
+    pick.sortResults = false;
+    if (!root)
+        root = scene;
+    pick.root = root;
+    NiCamera* cam;
+    int menuMode = Interface3D_Renderer_InitialOffscreenTarget();
+    if (menuMode == 0x3c || menuMode == 0x3d)
+        cam = menuCamera;
+    else
+        cam = *(useAltCamera ? &altCamera : &camera);
+    float size[2];
+    size[0] = (float)(!windowed ? uPipboyTargetWidth_uValue_str : BSGraphics_gState_uiScreenWidth);
+    size[1] = (float)(!windowed ? uPipboyTargetHeight_uValue_str : BSGraphics_gState_uiScreenHeight);
+    Vector3 origin;
+    Vector3 direction;
+    NiCamera_WindowPointToRay(cam, (int)screenPos[0], (int)screenPos[1], &origin, &direction, size[0], size[1]);
+    NiPick_PickObjects(&pick, &origin, &direction, false);
+    if (pick.resultCount)
+    {
+        found = true;
+        *hit = (*pick.results)->point;
+    }
+    NiPick_dtor(&pick);
+    return found;
+}
+}   // namespace ns_Interface3D_Renderer_GetUVFromScreenPoint
+
+// @f4 0x140ae7560
+namespace ns_Interface3D_Renderer_Debug_EnablePreAA {
+// mov byte ptr [rip -> Interface3D_bPreAAEnabled], cl. // src: reasoned name
+
+extern "C" { extern unsigned char Interface3D_bPreAAEnabled; }
+
+void Interface3D_Renderer_Debug_EnablePreAA(char v)
+{
+    Interface3D_bPreAAEnabled = v;
+}
+}   // namespace ns_Interface3D_Renderer_Debug_EnablePreAA
+
+// @f4 0x140ae7570
+namespace ns_Interface3D_Renderer_Debug_EnablePostAA {
+// mov byte ptr [rip -> Interface3D_bPostAAEnabled], cl. // src: reasoned name
+
+extern "C" { extern unsigned char Interface3D_bPostAAEnabled; }
+
+void Interface3D_Renderer_Debug_EnablePostAA(char v)
+{
+    Interface3D_bPostAAEnabled = v;
+}
+}   // namespace ns_Interface3D_Renderer_Debug_EnablePostAA
+
+// @f4 0x140ae7580
+namespace ns_Interface3D_Renderer_Debug_QEnablePreAA {
+extern uint8_t Interface3D_bPreAAEnabled;
+
+uint32_t Interface3D_Renderer_Debug_QEnablePreAA()
+{
+    return Interface3D_bPreAAEnabled;
+}
+}   // namespace ns_Interface3D_Renderer_Debug_QEnablePreAA
+
+// @f4 0x140ae7590
+namespace ns_Interface3D_Renderer_Debug_QEnablePostAA {
+extern uint8_t Interface3D_bPostAAEnabled;
+
+uint32_t Interface3D_Renderer_Debug_QEnablePostAA()
+{
+    return Interface3D_bPostAAEnabled;
+}
+}   // namespace ns_Interface3D_Renderer_Debug_QEnablePostAA
+
+// @f4 0x140ae7b70
+namespace ns_Interface3D_Renderer_dtor {
+struct Object2
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8;
+};
+
+struct Renderer
+{
+    void* m0;
+    uint8_t pad8[0x8];
+    int m10;
+    uint8_t pad14[0x4];
+    void* m18;
+    uint8_t pad20[0x8];
+    int m28;
+    uint8_t pad2c[0x4c];
+    Object2* spWorldAttachedElementRoot;
+    Object2* spScreenAttachedElementRoot;
+    Object2* spOffscreenElement;
+    unsigned char spDisplayGeometryA;
+    uint8_t pad91[0x10f];
+    Object2* spAccum;
+    Object2* spCamera_PipboyAspect;
+    Object2* spCamera_NativeAspect;
+    Object2* spCamera_NativeAspect_LongRange;
+    uint8_t pad1c0[0x8];
+    unsigned char m1c8;
+    uint8_t pad1c9[0x17];
+    unsigned char m1e0;
+    uint8_t pad1e1[0x27];
+    unsigned char m208;
+    uint8_t pad209[0x7];
+    unsigned char m210;
+    uint8_t pad211[0x7];
+    unsigned char m218;
+    uint8_t pad219[0x7];
+    unsigned char m220;
+    uint8_t pad221[0x7];
+    unsigned char m228;
+    uint8_t pad229[0xf];
+    Object2* m238;
+    Object2* m240;
+    void Interface3D_Renderer_dtor();
+};
+
+void* Interface3D_Renderer_Reset(void*);
+void* BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(void*);
+void* BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_dtor(void*);
+void* BSTArrayBase_dtor(void*);
+void* BSTAlignedHeapArrayAllocatorBase_Deallocate(void*);
+void* BSTAlignedHeapArrayAllocatorBase_dtor(void*);
+void* BSFixedString_dtor(void*);
+
+static inline void DecRef(Object2* p)
+{
+    if (p != 0)
+    {
+        long count = _InterlockedDecrement((long*)&p->m8);
+        if (count == 0)
+        {
+            p->vf1();
+        }
+    }
+}
+
+void Renderer::Interface3D_Renderer_dtor()
+{
+    Interface3D_Renderer_Reset(this);
+    DecRef(this->m240);
+    DecRef(this->m238);
+    BSFixedString_dtor(&this->m228);
+    BSFixedString_dtor(&this->m220);
+    BSFixedString_dtor(&this->m218);
+    BSFixedString_dtor(&this->m210);
+    BSFixedString_dtor(&this->m208);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->m1e0);
+    BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_dtor(&this->m1c8);
+    DecRef(this->spCamera_NativeAspect_LongRange);
+    DecRef(this->spCamera_NativeAspect);
+    DecRef(this->spCamera_PipboyAspect);
+    DecRef(this->spAccum);
+    BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_dtor(&this->spDisplayGeometryA);
+    DecRef(this->spOffscreenElement);
+    DecRef(this->spScreenAttachedElementRoot);
+    DecRef(this->spWorldAttachedElementRoot);
+    if (this->m18 != 0)
+    {
+        BSTAlignedHeapArrayAllocatorBase_Deallocate(&this->m18);
+        this->m28 = 0;
+    }
+    BSTArrayBase_dtor(&this->m28);
+    BSTAlignedHeapArrayAllocatorBase_dtor(&this->m18);
+    if (this->m0 != 0)
+    {
+        BSTAlignedHeapArrayAllocatorBase_Deallocate(this);
+        this->m10 = 0;
+    }
+    BSTArrayBase_dtor(&this->m10);
+    BSTAlignedHeapArrayAllocatorBase_dtor(this);
+}
+}   // namespace ns_Interface3D_Renderer_dtor
+
+// @f4 0x140ae7d20
+namespace ns_Interface3D_Renderer_Reset {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Object
+{
+    uint8_t pad0[0x4c];
+    unsigned char m4c;
+    unsigned char m4d;
+    unsigned char m4e;
+    unsigned char m4f;
+    unsigned char m50;
+    unsigned char m51;
+    unsigned char m52;
+    unsigned char m53;
+    unsigned char m54;
+    unsigned char m55;
+    unsigned char m56;
+    unsigned char m57;
+    unsigned char m58;
+    unsigned char m59;
+    unsigned char m5a;
+    uint8_t pad5b[0x1];
+    int m5c;
+    int m60;
+    int m64;
+    int m68;
+    int m6c;
+    int m70;
+    uint8_t pad74[0x4];
+    Object2* m78;
+    Object3* m80;
+    Object4* m88;
+    uint8_t pad90[0x18];
+    void* ma8;
+    void* mb0;
+    unsigned char mb8;
+    uint8_t padb9[0x107];
+    __int64 m1c0;
+    uint8_t pad1c8[0x30];
+    int m1f8;
+    int m1fc;
+    int m200;
+    int m204;
+    uint8_t pad208[0x8];
+    unsigned char m210;
+    uint8_t pad211[0x7];
+    unsigned char m218;
+    uint8_t pad219[0x7];
+    unsigned char m220;
+    uint8_t pad221[0x7];
+    unsigned char m228;
+    uint8_t pad229[0x7];
+    void* m230;
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8;
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8;
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8;
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8;
+};
+
+extern Object5* Interface3D_spOffscreenMenuDebugModeGeom;
+extern int BSFixedString_QEmptyString_local_static_guard;
+extern int Interface3D_uiDebugModeTarget;
+extern unsigned char string_2[];
+extern unsigned char BSGraphics_gRenderTargetManager[];
+extern unsigned char BSFixedString_QEmptyString_empty[];
+extern unsigned char Interface3D_bPreAAEnabled;
+extern unsigned char Interface3D_bPostAAEnabled;
+extern unsigned char atexit_BSFixedString_QEmptyString_empty[];
+
+extern "C" void VatsEffectControl_Disable(unsigned char);
+extern "C" void Interface3D_Renderer_MainScreen_ClearLights(Object*);
+extern "C" void Interface3D_Renderer_Offscreen_ClearLights(Object*);
+extern "C" void Interface3D_Renderer_DisableDisplays(Object*);
+extern "C" void BSFixedString_ctor_char(void*, void*);
+extern "C" void BSFixedString_operator_assign_BSFixedString(void*, void*);
+extern "C" void BSGraphics_RenderTargetManager_SetRenderTargetPersistency(void*, int, int);
+extern "C" int atexit(void (*)());
+
+void Interface3D_Renderer_Reset(Object* apArg1)
+{
+    Object* thisPtr = apArg1;
+    Interface3D_Renderer_DisableDisplays(thisPtr);
+    if (thisPtr->m64 == 1)
+        VatsEffectControl_Disable(1);
+    else
+    {
+        switch ((uint32_t)thisPtr->m60)
+        {
+        case 4:
+        case 5:
+        case 6:
+            VatsEffectControl_Disable(1);
+            break;
+        }
+    }
+
+    int guard1 = BSFixedString_QEmptyString_local_static_guard;
+    if ((guard1 & 1) == 0)
+    {
+        BSFixedString_QEmptyString_local_static_guard = guard1 | 1;
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
+    }
+    BSFixedString_operator_assign_BSFixedString(&thisPtr->m210, BSFixedString_QEmptyString_empty);
+
+    int guard2 = BSFixedString_QEmptyString_local_static_guard;
+    if ((guard2 & 1) == 0)
+    {
+        BSFixedString_QEmptyString_local_static_guard = guard2 | 1;
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
+    }
+    BSFixedString_operator_assign_BSFixedString(&thisPtr->m218, BSFixedString_QEmptyString_empty);
+
+    int guard3 = BSFixedString_QEmptyString_local_static_guard;
+    if ((guard3 & 1) == 0)
+    {
+        BSFixedString_QEmptyString_local_static_guard = guard3 | 1;
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
+    }
+    BSFixedString_operator_assign_BSFixedString(&thisPtr->m220, BSFixedString_QEmptyString_empty);
+
+    int guard4 = BSFixedString_QEmptyString_local_static_guard;
+    if ((guard4 & 1) == 0)
+    {
+        BSFixedString_QEmptyString_local_static_guard = guard4 | 1;
+        BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, string_2);
+        atexit((void (*)())(void*)atexit_BSFixedString_QEmptyString_empty);
+    }
+    BSFixedString_operator_assign_BSFixedString(&thisPtr->m228, BSFixedString_QEmptyString_empty);
+
+    if (thisPtr->m78 != 0)
+    {
+        Object2* value15 = thisPtr->m78;
+        (&thisPtr->m78)[0] = 0;
+        long count15 = _InterlockedDecrement((long*)&value15->m8);
+        if (count15 == 0)
+        {
+            value15->vf1();
+        }
+    }
+    if (thisPtr->m80 != 0)
+    {
+        Object3* value17 = thisPtr->m80;
+        (&thisPtr->m80)[0] = 0;
+        long count17 = _InterlockedDecrement((long*)&value17->m8);
+        if (count17 == 0)
+        {
+            value17->vf1();
+        }
+    }
+    if (thisPtr->m88 != 0)
+    {
+        Object4* value19 = thisPtr->m88;
+        (&thisPtr->m88)[0] = 0;
+        long count19 = _InterlockedDecrement((long*)&value19->m8);
+        if (count19 == 0)
+        {
+            value19->vf1();
+        }
+    }
+
+    (&thisPtr->m4d)[0] = 1;
+    (&thisPtr->ma8)[0] = 0;
+    (&thisPtr->mb0)[0] = 0;
+
+    if (Interface3D_spOffscreenMenuDebugModeGeom != 0)
+    {
+        BSGraphics_RenderTargetManager_SetRenderTargetPersistency(BSGraphics_gRenderTargetManager, Interface3D_uiDebugModeTarget, 0);
+        if (Interface3D_spOffscreenMenuDebugModeGeom != 0)
+        {
+            Object5* value22 = Interface3D_spOffscreenMenuDebugModeGeom;
+            (&Interface3D_spOffscreenMenuDebugModeGeom)[0] = 0;
+            long count22 = _InterlockedDecrement((long*)&value22->m8);
+            if (count22 == 0)
+            {
+                value22->vf1();
+            }
+        }
+    }
+
+    (&thisPtr->m68)[0] = 1;
+    (&thisPtr->m6c)[0] = 0;
+    (&thisPtr->m60)[0] = 0;
+    (&thisPtr->m64)[0] = 0;
+    (&thisPtr->m70)[0] = 0;
+    Interface3D_Renderer_MainScreen_ClearLights(thisPtr);
+    Interface3D_Renderer_Offscreen_ClearLights(thisPtr);
+
+    (&thisPtr->m1f8)[0] = 0x3f800000;
+    (&thisPtr->m1fc)[0] = 0x3f800000;
+    (&thisPtr->m200)[0] = 0x3f800000;
+    (&thisPtr->m204)[0] = 0x3f800000;
+    (&thisPtr->mb8)[0] = 0;
+    (&thisPtr->m4e)[0] = 0;
+    (&thisPtr->m4f)[0] = 1;
+    (&thisPtr->m50)[0] = 1;
+    (&thisPtr->m51)[0] = 1;
+    (&thisPtr->m52)[0] = 1;
+    (&thisPtr->m53)[0] = 0;
+    (&Interface3D_bPostAAEnabled)[0] = 1;
+    (&Interface3D_bPreAAEnabled)[0] = 1;
+    (&thisPtr->m54)[0] = 0;
+    (&thisPtr->m56)[0] = 0;
+    (&thisPtr->m57)[0] = 0;
+    (&thisPtr->m58)[0] = 0;
+    (&thisPtr->m59)[0] = 1;
+    (&thisPtr->m1c0)[0] = -1;
+    (&thisPtr->m230)[0] = 0;
+    (&thisPtr->m5a)[0] = 1;
+    Interface3D_Renderer_Offscreen_ClearLights(thisPtr);
+    Interface3D_Renderer_MainScreen_ClearLights(thisPtr);
+}
+}   // namespace ns_Interface3D_Renderer_Reset
+
+// @f4 0x140ae7fb0
+namespace ns_Interface3D_Renderer_RenderAll {
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void LockForWrite();
+    void UnlockRead();
+    void UnlockWrite();
+
+    uint32_t uiWriterThread;  // name inferred
+    uint32_t uiLockCount;     // name inferred
+};
+
+template <class T>
+struct BSAutoLockWriteLockPolicy
+{
+    static void Lock(T& lock) { lock.LockForWrite(); }
+    static void Unlock(T& lock) { lock.UnlockWrite(); }
+};
+
+namespace BSGraphics
+{
+    // Only the value this function passes is known; its name is a guess.
+    enum SetRenderTargetMode
+    {
+        SRT_MODE_3 = 3
+    };
+
+    class RenderTargetManager
+    {
+    public:
+        void SetCurrentRenderTarget(int aiIndex, int aiTarget, SetRenderTargetMode aeMode);
+        void SetCurrentDepthStencilTarget(int aiTarget, SetRenderTargetMode aeMode, int aiSlice, bool abReadOnly);
+        void SetCurrentViewportDefault();
+    };
+
+    class Renderer
+    {
+    public:
+        void Flush();
+    };
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    void clear()
+    {
+        if (data)
+            size = 0;
+    }
+};
+
+template <unsigned Alignment>
+class BSTAlignedHeapArrayAllocator
+{
+public:
+    class Allocator;
+};
+
+template <unsigned Alignment>
+class BSTAlignedHeapArrayAllocator<Alignment>::Allocator
+{
+public:
+    void* data;
+    uint32_t capacity;
+};
+
+struct UIShaderFXInfo;
+
+namespace Interface3D
+{
+    class Renderer
+    {
+    private:
+        static void RenderAll(unsigned int auiDestTarget, bool abPostAA);
+
+        static void PresortRenderers();
+        void RenderPrepassesAndMenus();
+        void RenderMain(unsigned int auiDestTarget);
+
+        BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> ColorFXInfosA;       // +0x00
+        BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> BackgroundFXInfosA;  // +0x18
+        BSReadWriteLock CachedQuadsLock;                                                           // +0x30
+        float ClearColor[4];                                                                       // +0x38 (NiColorA)
+        float OpacityAlpha;                                                                        // +0x48
+        bool bEnabled;                                                                             // +0x4C
+        bool _Offscreen3DEnabled;                                                                  // +0x4D
+        bool bHideScreenWhenDisabled;                                                              // +0x4E
+        bool bUsePremultAlpha;                                                                     // +0x4F
+        bool bClearRenderTarget;                                                                   // +0x50
+        bool bClearDepthStencilMainScreen;                                                         // +0x51
+        bool bClearDepthStencilOffscreen;                                                          // +0x52
+        bool bPostAA;                                                                              // +0x53
+    };
+}
+
+extern bool Interface3D_bPreAAEnabled;                 // renderers ready (name unknown)
+extern bool Interface3D_bSystemDisabled;                 // rendering suppressed (name unknown)
+extern BSReadWriteLock Interface3D_RenderersRWLock;      // lock of the renderer list
+extern BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator> Interface3D_Renderers;  // renderer list
+extern bool BSShaderManager_St_bMenuScreenPostAA;                 // last post-AA pass flag (name unknown)
+extern uint32_t BSShaderManager_St_uiPipboyScreenTarget;             // meaning unknown
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;  // render target manager instance
+extern BSGraphics::Renderer BSGraphics_gRenderer;             // BSGraphics::Renderer instance
+
+// src: PC_PDB_2019 0x140ae7fb0
+void Interface3D::Renderer::RenderAll(unsigned int auiDestTarget, bool abPostAA)
+{
+    BSShaderManager_St_bMenuScreenPostAA = abPostAA;
+    if (!Interface3D_bSystemDisabled && Interface3D_bPreAAEnabled)
+    {
+        PresortRenderers();
+        Interface3D_RenderersRWLock.LockForRead();
+        for (uint32_t i = 0; i < Interface3D_Renderers.size; ++i)
+        {
+            Renderer* pRenderer = static_cast<Renderer**>(Interface3D_Renderers.data)[i];
+            if (pRenderer->bEnabled && pRenderer->bPostAA == abPostAA)
+            {
+                // Re-read the entry from the list, then render it.
+                Renderer* pCurrent = static_cast<Renderer**>(Interface3D_Renderers.data)[i];
+                if (pCurrent->bEnabled)
+                {
+                    pCurrent->RenderPrepassesAndMenus();
+                    pCurrent->RenderMain(auiDestTarget);
+                }
+                BSAutoLock<BSReadWriteLock, BSAutoLockWriteLockPolicy> kLock(pCurrent->CachedQuadsLock);
+                pCurrent->ColorFXInfosA.clear();
+                pCurrent->BackgroundFXInfosA.clear();
+            }
+        }
+        Interface3D_RenderersRWLock.UnlockRead();
+        BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, auiDestTarget, BSGraphics::SRT_MODE_3);
+        BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(0, BSGraphics::SRT_MODE_3, 0, false);
+        BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
+        BSGraphics_gRenderer.Flush();
+    }
+    BSShaderManager_St_uiPipboyScreenTarget = 60;
+}
+}   // namespace ns_Interface3D_Renderer_RenderAll
+
+// @f4 0x140ae8780
+namespace ns_Interface3D_Renderer_RenderMain {
+class NiAVObject;
+class NiCamera;
+class NiDirectionalLight;
+class BSGeometry;
+class BSShaderAccumulator;
+class ShadowSceneNode;
+
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return m_pObject; }
+private:
+    T* m_pObject;
+};
+
+namespace BSStringPool
+{
+    struct Entry;
+}
+
+class BSFixedString
+{
+public:
+    unsigned int QLength() const;
+
+    BSStringPool::Entry* pData;
+};
+
+class BSReadWriteLock
+{
+public:
+    void LockForRead();
+    void UnlockRead();
+
+    uint32_t uiWriterThread;  // name is a guess
+    uint32_t uiLockCount;     // name is a guess
+};
+
+template <class T>
+struct BSAutoLockReadLockPolicy
+{
+    static void Lock(T& arLock) { arLock.LockForRead(); }
+    static void Unlock(T& arLock) { arLock.UnlockRead(); }
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    T* begin() { return size == 0 ? 0 : static_cast<T*>(Allocator::data); }
+    T* end() { return size == 0 ? 0 : static_cast<T*>(Allocator::data) + size; }
+};
+
+template <unsigned Alignment>
+class BSTAlignedHeapArrayAllocator
+{
+public:
+    class Allocator;
+};
+
+template <unsigned Alignment>
+class BSTAlignedHeapArrayAllocator<Alignment>::Allocator
+{
+public:
+    void* data;
+    uint32_t capacity;
+};
+
+template <class T>
+class NiRect
+{
+public:
+    T fLeft;    // field names are guesses
+    T fRight;
+    T fTop;
+    T fBottom;
+};
+
+class NiColorA
+{
+public:
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct UIShaderColors
+{
+    NiRect<float> kMaskRect;   // part of the quad, relative to it (guess)
+    NiColorA kColor;           // name is a guess
+    uint32_t uiUnknown20;      // meaning unknown
+    uint32_t uiUnknown24;      // meaning unknown
+    uint32_t uiUnknown28;      // meaning unknown
+    uint32_t uiUnknown2C;      // meaning unknown
+    uint32_t uiUnknown30;      // meaning unknown
+    uint32_t uiFlags;          // bit 0 in use, bit 2 mirrored (guesses)
+};
+
+struct __declspec(align(16)) UIShaderFXInfo
+{
+    NiRect<float> kRect;       // name is a guess
+    UIShaderColors kColors;    // name is a guess
+};
+
+// Layout read from OldScreenEffectControl's constructor and Update; the field names are guesses.
+class OldScreenEffectControl
+{
+public:
+    float fOffsetX;              // +0x00
+    float fOffsetY;              // +0x04
+    float fFlashOutput;          // +0x08
+    float fIntensity;            // +0x0C
+    float fScrollPos;            // +0x10
+    float fScrollSpeed;          // +0x14
+    float fNoiseAmplitude;       // +0x18
+    float fNoiseFrequency;       // +0x1C
+    float fOffTimeMin;           // +0x20
+    float fOffTimeMax;           // +0x24
+    float fOnTimeMin;            // +0x28
+    float fOnTimeMax;            // +0x2C
+    float fOnNoiseFrequency;     // +0x30
+    float fOnNoiseOffset;        // +0x34
+    float fScrollDelayMin;       // +0x38
+    float fScrollDelayMax;       // +0x3C
+    bool bEnabled;               // +0x40
+    float fFlash;                // +0x44
+    float fFlashDecayRate;       // +0x48
+    float fWobbleTime;           // +0x4C
+    float fScrollDelay;          // +0x50
+    float fToggleTimer;          // +0x54
+    float fRollPos;              // +0x58
+    float fWobbleAmplitude;      // +0x5C
+    float fWobbleDuration;       // +0x60
+    float fRollSpeed;            // +0x64
+    float fTime;                 // +0x68
+    bool bOn;                    // +0x6C
+};
+
+namespace BSGraphics
+{
+    // Only the value this function passes is known; the names are guesses.
+    enum SetRenderTargetMode
+    {
+        SRTM_DEFAULT = 3
+    };
+
+    enum ClearDepthStencilTarget
+    {
+        CLEAR_DEPTH_STENCIL_TARGET_ALL = 3
+    };
+
+    class RenderTargetManager
+    {
+    public:
+        void AcquireDepthStencil(int aiTarget);
+        void ReleaseDepthStencil(int aiTarget);
+        void SetCurrentRenderTarget(int aiIndex, int aiTarget, SetRenderTargetMode aeMode);
+        void SetCurrentDepthStencilTarget(int aiTarget, SetRenderTargetMode aeMode, int aiSlice, bool abReadOnly);
+        void SetCurrentViewportDefault();
+    };
+
+    class Renderer
+    {
+    public:
+        void Flush();
+        void ClearColor();
+        void ClearDepthStencil(ClearDepthStencilTarget aeTarget);
+    };
+}
+
+class UI;
+
+namespace Interface3D
+{
+    // Only the values this function tests are known; the names are guesses.
+    enum BackgroundMode
+    {
+        BGMODE_SOLID_COLOR = 2
+    };
+
+    enum PostEffect
+    {
+        POSTFX_FORWARD_A = 2,
+        POSTFX_FORWARD_B = 3
+    };
+
+    enum HighlightEffect {};
+    enum OffscreenMenuSize {};
+    enum ScreenMode {};
+    enum OffscreenMenuBlendMode {};
+}
+
+enum UI_DEPTH_PRIORITY {};
+
+namespace Interface3D
+{
+    class Renderer
+    {
+    public:
+        struct LightParams;
+
+    private:
+        void RenderMain(unsigned int auiDestTarget);
+        void DrawModel(NiAVObject* apModel, ShadowSceneNode* apSSN, NiCamera* apCamera, unsigned int auiDestTarget,
+                       bool abClearRenderTarget, bool abClearDepthStencil, bool abNotPostAA);
+        void DrawModelForward(NiAVObject* apModel, ShadowSceneNode* apSSN, NiCamera* apCamera, unsigned int auiDestTarget);
+
+        BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> ColorFXInfosA;       // +0x00
+        BSTArray<UIShaderFXInfo, BSTAlignedHeapArrayAllocator<16>::Allocator> BackgroundFXInfosA;  // +0x18
+        BSReadWriteLock CachedQuadsLock;                     // +0x30
+        NiColorA ClearColor;                                 // +0x38
+        float OpacityAlpha;                                  // +0x48
+        bool bEnabled;                                       // +0x4C
+        bool _Offscreen3DEnabled;                            // +0x4D
+        bool bHideScreenWhenDisabled;                        // +0x4E
+        bool bUsePremultAlpha;                               // +0x4F
+        bool bClearRenderTarget;                             // +0x50
+        bool bClearDepthStencilMainScreen;                   // +0x51
+        bool bClearDepthStencilOffscreen;                    // +0x52
+        bool bPostAA;                                        // +0x53
+        bool bUseFullPremultAlpha;                           // +0x54
+        bool AlwaysRenderWhenEnabled;                        // +0x55
+        bool bDefRenderMainScreen;                           // +0x56
+        bool EnableAO;                                       // +0x57
+        bool UseLongRangeCamera;                             // +0x58
+        bool NeedsLightSetup;                                // +0x59
+        bool NeedsLightSetupOffscreen;                       // +0x5A
+        BackgroundMode bgmode;                               // +0x5C
+        PostEffect postfx;                                   // +0x60
+        HighlightEffect highlightfx;                         // +0x64
+        OffscreenMenuSize omsize;                            // +0x68
+        ScreenMode screenmode;                               // +0x6C
+        OffscreenMenuBlendMode eMenuBlend;                   // +0x70
+        UI_DEPTH_PRIORITY eDepth;                            // +0x74
+        NiPointer<NiAVObject> spWorldAttachedElementRoot;    // +0x78
+        NiPointer<NiAVObject> spScreenAttachedElementRoot;   // +0x80
+        NiPointer<NiAVObject> spOffscreenElement;            // +0x88
+        BSTArray<NiPointer<BSGeometry>, BSTArrayHeapAllocator> spDisplayGeometryA;   // +0x90
+        NiAVObject* pElementRequiringFullVieport;            // +0xA8
+        NiAVObject* pHighlightedElement;                     // +0xB0
+        bool bHighlightOffscreen;                            // +0xB8
+        OldScreenEffectControl pipfx;                        // +0xBC
+        OldScreenEffectControl vatsfx;                       // +0x12C
+        NiPointer<BSShaderAccumulator> spAccum;              // +0x1A0
+        NiPointer<NiCamera> spCamera_PipboyAspect;           // +0x1A8
+        NiPointer<NiCamera> spCamera_NativeAspect;           // +0x1B0
+        NiPointer<NiCamera> spCamera_NativeAspect_LongRange; // +0x1B8
+        int iCustomRenderTarget;                             // +0x1C0
+        int iCustomSwapTarget;                               // +0x1C4
+        BSTArray<LightParams, BSTArrayHeapAllocator> MainLightsA;        // +0x1C8
+        BSTArray<LightParams, BSTArrayHeapAllocator> OffscreenLightsA;   // +0x1E0
+        float fMenuDiffuseIntensity;                         // +0x1F8
+        float fMenuEmitIntensity;                            // +0x1FC
+        float fMenuDiffuseIntensityWA;                       // +0x200
+        float fMenuEmitIntensityWA;                          // +0x204
+        BSFixedString strName;                               // +0x208
+        BSFixedString strScreenGeomName;                     // +0x210
+        BSFixedString strScreenMaterialName;                 // +0x218
+        BSFixedString strMaskedGeomName;                     // +0x220
+        BSFixedString strMaskedMaterialName;                 // +0x228
+        NiDirectionalLight* pDirectionalLight;               // +0x230
+        NiPointer<ShadowSceneNode> spScreenSSN;              // +0x238
+        NiPointer<ShadowSceneNode> spOffscreenSSN;           // +0x240
+    };
+}
+
+struct UIMaskQuad
+{
+    float fLeft;    // field names are guesses
+    float fTop;
+    float fRight;
+    float fBottom;
+};
+
+// A global block of shader state; its real name and most of its fields are unknown.
+struct ShaderStateGlobals
+{
+    ShadowSceneNode* pShadowSceneNode;   // +0x00 (guess, from other functions)
+    uint64_t uiUnknown08;  // meaning unknown
+    uint64_t uiUnknown10;  // meaning unknown
+    uint64_t uiUnknown18;  // meaning unknown
+    uint64_t uiUnknown20;  // meaning unknown
+    float fTimerValues[5];         // +0x28 filled by BSShaderManager::UpdateTimers
+    float fAccumulatedTime;        // +0x3C UpdateTimers adds fTimerValues[1] (guess)
+    int iTimerValue4;              // +0x40 (int)fTimerValues[4] (guess)
+    float fLoadedRangeCenterX;     // +0x44 set by BSShaderManager::SetLoadedRange (guess)
+    float fLoadedRangeCenterY;     // +0x48 (guess)
+    float fLoadedRangeHalfWidth;   // +0x4C (guess)
+    float fLoadedRangeHalfHeight;  // +0x50 (guess)
+    bool bInterior;                // +0x54 set by BSShaderManager::SetInterior
+    uint32_t uiUnknown58;  // meaning unknown
+    uint32_t uiUnknown5C;  // meaning unknown
+    uint32_t uiUnknown60;  // meaning unknown
+    uint32_t uiUnknown64;  // meaning unknown
+    uint32_t uiUnknown68;  // meaning unknown
+    uint32_t uiUnknown6C;  // meaning unknown
+    float fMenuEmitIntensity;      // +0x70 (guess)
+    float fMenuDiffuseIntensity;   // +0x74 (guess)
+    uint32_t uiUnknown78;  // meaning unknown
+    uint32_t uiUnknown7C;  // meaning unknown
+    uint32_t uiUnknown80;  // meaning unknown
+    uint32_t uiUnknown84;  // meaning unknown
+    uint32_t uiUnknown88;  // meaning unknown
+    float fFadeStartDistance;      // +0x8C read by the lighting shader (guess)
+    float fFadeEndDistance;        // +0x90 (guess)
+    uint32_t uiUnknown94;  // meaning unknown
+    uint32_t uiUnknown98;  // meaning unknown
+    uint32_t uiUnknown9C;  // meaning unknown
+    uint32_t uiUnknownA0;  // meaning unknown
+    uint32_t uiUnknownA4;  // meaning unknown
+    uint32_t uiUnknownA8;  // meaning unknown
+    uint32_t uiUnknownAC;  // meaning unknown
+    uint32_t uiUnknownB0;  // meaning unknown
+    uint32_t uiUnknownB4;  // meaning unknown
+    uint32_t uiUnknownB8;  // meaning unknown
+    uint32_t uiUnknownBC;  // meaning unknown
+    NiColorA kDirectionalAmbient[4];       // +0xC0 set by BSShaderManager::SetDirectionalAmbientColors (guess)
+    NiColorA kLocalDirectionalAmbient[4];  // +0x100 set by BSShaderManager::SetLocalDirectionalAmbientColors (guess)
+    NiColorA kAmbientColor140;     // +0x140 set with the ambient colors, meaning unknown
+    bool bAmbientFlag;             // +0x150 set with the ambient colors, meaning unknown
+    uint32_t uiUnknown154;  // meaning unknown
+    uint32_t uiUnknown158;  // meaning unknown
+    uint32_t uiUnknown15C;  // meaning unknown
+    uint32_t uiUnknown160;  // meaning unknown
+    uint32_t uiUnknown164;  // meaning unknown
+    uint32_t uiUnknown168;  // meaning unknown
+    uint32_t uiUnknown16C;  // meaning unknown
+    uint32_t uiUnknown170;  // meaning unknown
+    uint32_t uiUnknown174;  // meaning unknown
+    uint32_t uiUnknown178;  // meaning unknown
+    uint32_t uiUnknown17C;  // meaning unknown
+    uint32_t uiUnknown180;  // meaning unknown
+    uint32_t uiUnknown184;  // meaning unknown
+    uint32_t uiUnknown188;  // meaning unknown
+    float fAccumulatedTime2;       // +0x18C UpdateTimers adds fTimerValues[1] (guess)
+    uint32_t uiUnknown190;  // meaning unknown
+    uint32_t uiUnknown194;  // meaning unknown
+    uint32_t uiUnknown198;  // meaning unknown
+    uint32_t uiUnknown19C;  // meaning unknown
+    uint32_t uiUnknown1A0;  // meaning unknown
+    uint32_t uiUnknown1A4;  // meaning unknown
+    uint32_t uiUnknown1A8;  // meaning unknown
+    uint32_t uiUnknown1AC;  // meaning unknown
+    uint32_t uiUnknown1B0;  // meaning unknown
+    uint32_t uiUnknown1B4;  // meaning unknown
+    uint32_t uiUnknown1B8;  // meaning unknown
+    uint32_t uiUnknown1BC;  // meaning unknown
+    float fUIMaskQuadCount;        // +0x1C0 (guess)
+    float fUIMaskEdgeSharpness;    // +0x1C4 (guess)
+    float fUIPostAA;               // +0x1C8 1 when the renderer draws after AA (guess)
+    float fUIOpacityAlpha;         // +0x1CC (guess)
+    UIMaskQuad kUIMaskQuads[16];   // +0x1D0 (guess)
+    NiColorA kUIMaskColors[16];    // +0x2D0 (guess)
+};
+
+extern ShaderStateGlobals BSShaderManager_St;
+extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;  // the render target manager instance
+extern BSGraphics::Renderer BSGraphics_gRenderer;             // the BSGraphics::Renderer instance
+extern UI* BSTSingletonSDMBase_pinstanceS_26;                              // UI::pinstanceS
+extern SettingT<INISettingCollection> Interface3D_fUIMaskRectEdgeSharpness;   // the INI setting fUIMaskRectEdgeSharpness:Interface (unbound in the map)
+
+bool UI_CustomRenderHasMenus(UI* apUI, const BSFixedString& arName);   // UI::CustomRenderHasMenus
+
+// src: PC_PDB_2019 0x140ae8780
+void Interface3D::Renderer::RenderMain(unsigned int auiDestTarget)
+{
+    if (spScreenAttachedElementRoot)
+    {
+        BSGraphics_gRenderTargetManager.AcquireDepthStencil(3);
+
+        unsigned int uiQuadCount = 0;
+        if (strMaskedGeomName.QLength() || strMaskedMaterialName.QLength())
+        {
+            BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(CachedQuadsLock);
+            for (UIShaderFXInfo* pInfo = BackgroundFXInfosA.begin(), *pEnd = BackgroundFXInfosA.end(); pInfo != pEnd; ++pInfo)
+            {
+                if (pInfo->kColors.uiFlags & 1)
+                {
+                    float fWidth = pInfo->kRect.fRight - pInfo->kRect.fLeft;
+                    float fHeight = pInfo->kRect.fBottom - pInfo->kRect.fTop;
+                    UIMaskQuad kQuad;
+                    kQuad.fLeft = pInfo->kRect.fLeft + fWidth * pInfo->kColors.kMaskRect.fLeft;
+                    kQuad.fTop = pInfo->kRect.fTop + fHeight * pInfo->kColors.kMaskRect.fTop;
+                    kQuad.fRight = pInfo->kRect.fLeft + fWidth * pInfo->kColors.kMaskRect.fRight;
+                    kQuad.fBottom = pInfo->kRect.fTop + fHeight * pInfo->kColors.kMaskRect.fBottom;
+                    BSShaderManager_St.kUIMaskQuads[uiQuadCount] = kQuad;
+                    BSShaderManager_St.kUIMaskColors[uiQuadCount] = pInfo->kColors.kColor;
+                    if ((bool)((pInfo->kColors.uiFlags >> 2) & 1))
+                        BSShaderManager_St.kUIMaskQuads[uiQuadCount].fLeft = -BSShaderManager_St.kUIMaskQuads[uiQuadCount].fLeft;
+                    ++uiQuadCount;
+                }
+                if (uiQuadCount == 16)
+                    break;
+            }
+        }
+
+        BSShaderManager_St.fUIMaskQuadCount = (float)uiQuadCount;
+        BSShaderManager_St.fUIMaskEdgeSharpness = Interface3D_fUIMaskRectEdgeSharpness.uValue.f;
+        BSShaderManager_St.fUIPostAA = bPostAA ? 1.0f : 0.0f;
+        BSShaderManager_St.fUIOpacityAlpha = OpacityAlpha;
+
+        BSGraphics_gRenderTargetManager.SetCurrentRenderTarget(0, auiDestTarget, BSGraphics::SRTM_DEFAULT);
+        BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
+        switch (postfx)
+        {
+        case POSTFX_FORWARD_A:
+        case POSTFX_FORWARD_B:
+            BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(0, BSGraphics::SRTM_DEFAULT, 0, false);
+            break;
+        default:
+            BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(1, BSGraphics::SRTM_DEFAULT, 0, false);
+            if (bClearDepthStencilMainScreen)
+                BSGraphics_gRenderer.ClearDepthStencil(BSGraphics::CLEAR_DEPTH_STENCIL_TARGET_ALL);
+            break;
+        }
+        if (bgmode == BGMODE_SOLID_COLOR)
+            BSGraphics_gRenderer.ClearColor();
+        BSGraphics_gRenderer.Flush();
+
+        BSShaderManager_St.fMenuDiffuseIntensity = fMenuDiffuseIntensity;
+        BSShaderManager_St.fMenuEmitIntensity = fMenuEmitIntensity;
+
+        switch (postfx)
+        {
+        case POSTFX_FORWARD_A:
+        case POSTFX_FORWARD_B:
+            if (!bDefRenderMainScreen)
+            {
+                if (AlwaysRenderWhenEnabled
+                    || (_Offscreen3DEnabled && (spOffscreenElement || (pHighlightedElement && bHighlightOffscreen)))
+                    || UI_CustomRenderHasMenus(BSTSingletonSDMBase_pinstanceS_26, strName))
+                {
+                    NiCamera* pCamera;
+                    if (auiDestTarget == 60 || auiDestTarget == 61)
+                        pCamera = spCamera_PipboyAspect;
+                    else
+                        pCamera = UseLongRangeCamera ? spCamera_NativeAspect_LongRange : spCamera_NativeAspect;
+                    DrawModelForward(spScreenAttachedElementRoot, spScreenSSN, pCamera, auiDestTarget);
+                }
+                break;
+            }
+            // the main screen pass falls back to the normal draw
+        default:
+            {
+                NiCamera* pCamera;
+                if (auiDestTarget == 60 || auiDestTarget == 61)
+                    pCamera = spCamera_PipboyAspect;
+                else
+                    pCamera = UseLongRangeCamera ? spCamera_NativeAspect_LongRange : spCamera_NativeAspect;
+                DrawModel(spScreenAttachedElementRoot, spScreenSSN, pCamera, auiDestTarget, !bDefRenderMainScreen,
+                          bClearDepthStencilMainScreen, !bPostAA);
+            }
+            break;
+        }
+
+        BSGraphics_gRenderTargetManager.ReleaseDepthStencil(3);
+    }
+}
+}   // namespace ns_Interface3D_Renderer_RenderMain
+
+// @f4 0x140ae8b60
+namespace ns_Interface3D_Renderer_PresortRenderers {
+class BSReadWriteLock {
+public:
+    void LockForWrite();
+    void UnlockWrite();
+};
+
+extern BSReadWriteLock Interface3D_RenderersRWLock;
+extern char Interface3D_Renderers;
+extern unsigned int Interface3D_Renderer_Create_data;
+
+extern "C" unsigned int ArrayPartitionRecursive_Interface3DRenderer(void* apArray, bool* apLess, unsigned int auiFirst, unsigned int auiLast);
+extern "C" void ArrayQuickSortRecursive_Interface3DRenderer(void* apArray, bool* apLess, unsigned int auiFirst, unsigned int auiLast);
+
+namespace Interface3D {
+class Renderer {
+public:
+    static void PresortRenderers();
+};
+}
+
+// src: PC_PDB_2019 0x140ae8b60
+void Interface3D::Renderer::PresortRenderers()
+{
+    Interface3D_RenderersRWLock.LockForWrite();
+    {
+        bool bLess;
+        memset(&bLess, 0, sizeof bLess);
+        unsigned int uiCount = Interface3D_Renderer_Create_data;
+        if (uiCount > 1) {
+            unsigned int uiLast = uiCount - 1;
+            if (uiLast != 0) {
+                unsigned int uiPivot = ArrayPartitionRecursive_Interface3DRenderer(&Interface3D_Renderers, &bLess, 0, uiLast);
+                if (uiPivot != 0) {
+                    ArrayQuickSortRecursive_Interface3DRenderer(&Interface3D_Renderers, &bLess, 0, uiPivot - 1);
+                }
+                if (uiPivot < Interface3D_Renderer_Create_data - 1) {
+                    ArrayQuickSortRecursive_Interface3DRenderer(&Interface3D_Renderers, &bLess, uiPivot + 1, uiLast);
+                }
+            }
+        }
+    }
+    Interface3D_RenderersRWLock.UnlockWrite();
+}
+}   // namespace ns_Interface3D_Renderer_PresortRenderers
+
+// @f4 0x140ae97e0
+namespace ns_Interface3D_Renderer_DrawModelForward {
+class NiCamera;
+class ShadowSceneNode;
+class BSShaderAccumulator;
+class NiAVObject;
+
+struct NiPoint3Raw
+{
+    float x, y, z;
+};
+
+struct BSGeometryPassEntry
+{
+    void* pad00;
+    void* pad08;
+    void* pPass;
+    void* pad18;
+};
+
+class BSRenderPassOwner
+{
+public:
+    uint8_t pad000[0x168];
+    struct PassArray
+    {
+        BSGeometryPassEntry* data;
+        uint32_t capacity;
+        uint32_t pad;
+        uint32_t size;
+        BSGeometryPassEntry* begin() { return !size ? 0 : data; }
+        BSGeometryPassEntry* end() { return !size ? 0 : data + size; }
+    } Passes;
+};
+
+class NiAVObject
+{
+public:
+    virtual ~NiAVObject();
+    virtual void DeleteThis();
+    virtual void* GetRTTI();
+    virtual void* IsNode();
+    virtual void* IsSwitchNode();
+    virtual void* IsFadeNode();
+    virtual BSRenderPassOwner* IsGeometry();
+
+    bool QAppCulledFlag() const { return (uint32_t)(m_uFlags >> 14) & 1; }
+
+    uint8_t pad008[0x100];
+    uint64_t m_uFlags;
+};
+
+class NiCamera
+{
+public:
+    uint8_t pad000[0xa0];
+    NiPoint3Raw m_kWorldTranslate;
+};
+
+class BSShaderAccumulator
+{
+public:
+    uint8_t pad000[0x558];
+    ShadowSceneNode* pActiveShadowSceneNode;
+    uint32_t uiRenderMode;
+    uint32_t pad564;
+    uint8_t pad568[8];
+    NiPoint3Raw kEyePosition;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* operator->() const { return m_pObject; }
+    operator T*() const { return m_pObject; }
+    T* m_pObject;
+};
+
+extern float real_3f800000;
+extern float BSShaderManager_St_MenuScreenBlendParams_r;
+extern bool BSShaderManager_St_bMenuScreenPremultAlpha;
+extern float BSShaderManager_St_fMenuScreenAlpha;
+extern uint8_t BSGraphics_gState;
+extern uint8_t BSGraphics_gRenderTargetManager;
+extern uint8_t BSGraphics_gRenderer;
+
+void BSShaderManager_SetShadowSceneNode(int index, ShadowSceneNode* node);
+void BSGraphics_State_SetCameraData(void* state, const NiCamera* camera, bool immediate, float nearPlane, float farPlane);
+void BSShaderManager_SetCurrentAccumulator(BSShaderAccumulator* accumulator);
+void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* manager, int target, int mode, int slice, bool clear);
+void BSShaderUtil_ClearRenderPasses(NiAVObject* object);
+void BSGraphics_Renderer_ResetState(void* context);
+
+namespace Interface3D
+{
+    class Renderer;
+}
+
+struct DrawPassFunctor
+{
+    Interface3D::Renderer* pRenderer;
+    bool operator()(void* pass) const;
+};
+
+__declspec(noalias) bool lambda_3f04edbc_operator_call(const DrawPassFunctor* functor, void* pass);
+
+inline bool DrawPassFunctor::operator()(void* pass) const
+{
+    return lambda_3f04edbc_operator_call(this, pass);
+}
+
+namespace Interface3D
+{
+    class Renderer
+    {
+    public:
+        void DrawModel(NiAVObject* apRoot, ShadowSceneNode* apSSN, NiCamera* apCamera, unsigned int auiTarget, bool a, bool b, bool c);
+        void DrawModelForward(NiAVObject* apRoot, ShadowSceneNode* apSSN, NiCamera* apCamera, unsigned int auiTarget);
+
+        uint8_t pad000[0x48];
+        float OpacityAlpha;
+        bool bEnabled;
+        bool _Offscreen3DEnabled;
+        bool bHideScreenWhenDisabled;
+        bool bUsePremultAlpha;
+        uint8_t pad050[0x18];
+        uint32_t omsize;
+        uint32_t screenmode;
+        uint32_t eMenuBlend;
+        uint8_t pad074[0x12c];
+        NiPointer<BSShaderAccumulator> spAccum;
+    };
+}
+
+// src: PC_PDB_2019 0x140ae97e0
+void Interface3D::Renderer::DrawModelForward(NiAVObject* apRoot, ShadowSceneNode* apSSN, NiCamera* apCamera, unsigned int auiTarget)
+{
+    BSShaderManager_SetShadowSceneNode(4, apSSN);
+
+    BSRenderPassOwner* pGeom = 0;
+    if (apRoot->QAppCulledFlag())
+        pGeom = apRoot->IsGeometry();
+
+    if (pGeom)
+    {
+        float fBlend = 0.0f;
+        float fOne = real_3f800000;
+        BSGraphics_State_SetCameraData(&BSGraphics_gState, apCamera, false, fBlend, fOne);
+        if (eMenuBlend != 0)
+            fBlend = fOne;
+        BSShaderManager_St_MenuScreenBlendParams_r = fBlend;
+        BSShaderManager_St_bMenuScreenPremultAlpha = bUsePremultAlpha;
+        BSShaderManager_St_fMenuScreenAlpha = OpacityAlpha;
+
+        BSShaderManager_SetCurrentAccumulator(spAccum);
+        DrawPassFunctor functor = { this };
+        spAccum->pActiveShadowSceneNode = apSSN;
+        spAccum->kEyePosition = apCamera->m_kWorldTranslate;
+        spAccum->uiRenderMode = 0;
+
+        for (BSGeometryPassEntry& entry : pGeom->Passes) { if (!functor(entry.pPass)) break; }
+
+
+        if (omsize == 0)
+            BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(&BSGraphics_gRenderTargetManager, 3, 3, 0, false);
+        BSShaderUtil_ClearRenderPasses(apRoot);
+        BSGraphics_Renderer_ResetState(&BSGraphics_gRenderer);
+    }
+    else
+    {
+        DrawModel(apRoot, apSSN, apCamera, auiTarget, true, true, false);
+    }
+}
+}   // namespace ns_Interface3D_Renderer_DrawModelForward
+
+// @f4 0x140ae9b20
+namespace ns_Interface3D_Renderer_SetupCamera {
+class MemoryManager;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
+extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
+extern const float DEG_TO_RAD_Interface3DRenderer;  // degrees to radians
+
+class NiPoint3 {
+public:
+  float x, y, z;
+  NiPoint3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
+};
+template <class T> struct NiRect {
+  T left, right, top, bottom;
+  NiRect() {}
+  NiRect(T fLeft, T fRight, T fTop, T fBottom) : left(fLeft), right(fRight), top(fTop), bottom(fBottom) {}
+};
+class NiFrustum {
+public:
+  float m_fLeft, m_fRight, m_fTop, m_fBottom, m_fNear, m_fFar;
+  bool m_bOrtho;
+};
+extern void NiFrustum_ctor_bool(NiFrustum *self, bool bOrtho);
+
+class NiUpdateData {
+public:
+  float fTime;
+  void *pCamera;
+  unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
+  NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
+};
+
+class NiAVObject {
+public:
+  virtual ~NiAVObject();
+  static void *operator new(size_t size) {
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 16, true);
+  }
+  char pad08[0x120 - 8];
+};
+extern void NiAVObject_Update(NiAVObject *self, NiUpdateData &arData);
+
+class NiCamera : public NiAVObject {
+public:
+  NiCamera() throw();
+  float m_aafWorldToCam[4][4];
+  NiFrustum m_kViewFrustum;
+  float m_fMinNearPlaneDist;
+  float m_fMaxFarNearRatio;
+  NiRect<float> m_kPort;
+  float m_fLODAdjust;
+  void SetViewPort(const NiRect<float> &kPort) { m_kPort = kPort; }
+  char pad198[0x1a0 - 0x198];
+};
+extern void NiCamera_SetViewFrustum(NiCamera *self, const NiFrustum &kFrustum);
+extern bool NiCamera_LookAtWorldPoint(NiCamera *self, const NiPoint3 &kWorldPt, const NiPoint3 &kWorldUp);
+
+namespace Interface3D {
+class Renderer {
+  NiCamera *SetupCamera(float afFOV, float afAspect, float aNear, float aFar);
+};
+
+// src: PC_PDB_2019 0x140ae9b20
+NiCamera *Renderer::SetupCamera(float afFOV, float afAspect, float aNear, float aFar) {
+  NiCamera *pCamera = new NiCamera;
+  pCamera->SetViewPort(NiRect<float>(0.0f, 1.0f, 1.0f, 0.0f));
+  NiFrustum fr;
+  NiFrustum_ctor_bool(&fr, false);
+  fr.m_fNear = aNear;
+  fr.m_fFar = aFar;
+  pCamera->m_fMaxFarNearRatio = aFar / aNear;
+  float u = tanf(DEG_TO_RAD_Interface3DRenderer * afFOV * 0.15f);
+  fr.m_bOrtho = false;
+  fr.m_fLeft = -(u * afAspect);
+  fr.m_fRight = u * afAspect;
+  fr.m_fBottom = -u;
+  fr.m_fTop = u;
+  NiCamera_SetViewFrustum(pCamera, fr);
+  NiCamera_LookAtWorldPoint(pCamera, NiPoint3(0.0f, 1.0f, 0.0f), NiPoint3(0.0f, 0.0f, 1.0f));
+  pCamera->m_fMinNearPlaneDist = 1.0f;
+  NiUpdateData kData;
+  NiAVObject_Update(pCamera, kData);
+  pCamera->m_fLODAdjust = 0.0f;
+  return pCamera;
+}
+}
+}   // namespace ns_Interface3D_Renderer_SetupCamera
+
+// @f4 0x140ae9cd0
+namespace ns_Interface3D_Renderer_SetupObject {
+// An empty tag object.
+struct Tag {
+};
+void BSVisit_TraverseScenegraphNodes_lambda_e1396b87(void* b, const Tag& tag);
+
+void Interface3D_Renderer_SetupObject(void* unused, void* b)
+{
+    BSVisit_TraverseScenegraphNodes_lambda_e1396b87(b, Tag());
+}
+}   // namespace ns_Interface3D_Renderer_SetupObject
+
+// @f4 0x140ae9d00
+namespace ns_Interface3D_Renderer_InitialOffscreenTarget {
+struct ModeOwner
+{
+    const void* const* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint32_t state;
+    uint32_t unk64;
+    uint32_t kind;
+    uint32_t unk6c;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unka0;
+    uint64_t unka8;
+    void* target;
+    bool targetActive;
+    uint8_t unkB9;
+    uint16_t unkBA;
+    uint32_t unkBC;
+    uint64_t unkc0;
+    uint64_t unkc8;
+    uint64_t unkd0;
+    uint64_t unkd8;
+    uint64_t unke0;
+    uint64_t unke8;
+    uint64_t unkf0;
+    uint64_t unkf8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint64_t unk118;
+    uint64_t unk120;
+    uint64_t unk128;
+    uint64_t unk130;
+    uint64_t unk138;
+    uint64_t unk140;
+    uint64_t unk148;
+    uint64_t unk150;
+    uint64_t unk158;
+    uint64_t unk160;
+    uint64_t unk168;
+    uint64_t unk170;
+    uint64_t unk178;
+    uint64_t unk180;
+    uint64_t unk188;
+    uint64_t unk190;
+    uint64_t unk198;
+    uint64_t unk1a0;
+    uint64_t unk1a8;
+    uint64_t unk1b0;
+    uint64_t unk1b8;
+    uint32_t secondaryID;
+    uint32_t primaryID;
+
+    uint32_t SelectID(uint32_t id, uint32_t idleDefault) const
+    {
+        uint32_t result = id;
+        if (result == 0xFFFFFFFF)
+        {
+            if (state - 2 <= 1)
+                result = 0x3f;
+            else
+            {
+                switch (kind)
+                {
+                case 0:
+                    result = idleDefault;
+                    break;
+                case 1:
+                    result = 0x3f;
+                    break;
+                case 2:
+                    result = 0x40;
+                    break;
+                }
+            }
+        }
+        return result;
+    }
+
+    uint32_t Interface3D_Renderer_InitialOffscreenTarget() const;
+};
+
+uint32_t ModeOwner::Interface3D_Renderer_InitialOffscreenTarget() const
+{
+    uint32_t result = primaryID;
+    if (state == 0 || (target && targetActive))
+        result = SelectID(secondaryID, 0x3c);
+    else if (result == 0xFFFFFFFF)
+    {
+        if (state - 2 <= 1)
+            result = 0x3f;
+        else
+        {
+            switch (kind)
+            {
+            case 0:
+                result = 0x3d;
+                break;
+            case 1:
+                result = 0x3f;
+                break;
+            case 2:
+                result = 0x40;
+                break;
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_Interface3D_Renderer_InitialOffscreenTarget
+
+// @f4 0x140ae9da0
+namespace ns_Interface3D_Renderer_FinalOffscreenTarget {
+// src: reasoned name. An object with a mode at +0x60, a style at +0x68 and an override at +0x1c0 (-1 for none).
+struct ModeStyleChoice {
+    char unk000[0x60];
+    int32_t mode;      // 60
+    char unk064[4];
+    int32_t style;     // 68
+    char unk06C[0x154];
+    int32_t override;  // 1C0
+};
+
+// src: reasoned name. The override when set; else 0x3f for modes 2 and 3, else by style (0x3c, 0x3f, 0x40, or -1).
+int32_t Interface3D_Renderer_FinalOffscreenTarget(const ModeStyleChoice* choice)
+{
+    int32_t result = choice->override;
+    if (result == -1) {
+        switch (choice->mode) {
+        case 2:
+        case 3:
+            result = 0x3f;
+            break;
+        default:
+            switch (choice->style) {
+            case 0:
+                result = 0x3c;
+                break;
+            case 1:
+                result = 0x3f;
+                break;
+            case 2:
+                result = 0x40;
+                break;
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_Interface3D_Renderer_FinalOffscreenTarget
+
+// @f4 0x140ae9de0
+namespace ns_Interface3D_Renderer_PickCamera {
+// src: reasoned name. An object with three candidates and a selector byte at +0x58.
+struct ThreeWayChoice {
+    char unk000[0x58];
+    bool second;              // 58
+    char unk059[0x14f];
+    void* forSpecial;         // 1A8
+    void* normal;             // 1B0
+    void* alternate;          // 1B8
+};
+
+// src: reasoned name. The candidate for kinds 0x3c and 0x3d; otherwise the alternate when the selector is set, else
+// the normal one.
+void* Interface3D_Renderer_PickCamera(ThreeWayChoice* choice, int32_t kind)
+{
+    if ((uint32_t)(kind - 0x3c) > 1) {
+        return *(choice->second ? &choice->alternate : &choice->normal);
+    }
+    return choice->forSpecial;
+}
+}   // namespace ns_Interface3D_Renderer_PickCamera
+
+// @f4 0x140ae9e10
+namespace ns_Interface3D_Renderer_DisableDisplays {
+struct Renderer;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct Renderer
+{
+    uint8_t pad0[0x90];
+    void* m90;
+    uint8_t pad98[0x8];
+    unsigned int ma0;
+};
+
+struct Object2
+{
+    uint8_t pad0[0x138];
+    void* m138;
+};
+
+struct Object3
+{
+    void* m0;
+    uint8_t pad8[0x8];
+    int m10;
+};
+
+struct Object4
+{
+    Object5* m0;
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8;
+};
+
+void BSTArrayHeapAllocator_Deallocate(Object3*);
+void BSShaderProperty_SetFlag(void*, int, int);
+void BSShaderProperty_ClearRenderPasses(void*);
+
+void Interface3D_Renderer_DisableDisplays(Renderer* apThis)
+{
+    unsigned int i = 0;
+    while (i < apThis->ma0)
+    {
+        Object2* sub = (Object2*)((void**)apThis->m90)[i];
+        void* value3 = sub->m138;
+        BSShaderProperty_SetFlag(sub->m138, 0 + 0x3c, 0);
+        BSShaderProperty_SetFlag(value3, 0 + 0x37, 0);
+        BSShaderProperty_ClearRenderPasses(value3);
+        i = i + 1;
+    }
+    Object3* sub2 = (Object3*)&apThis->m90;
+    unsigned __int64 value13 = (unsigned __int64)apThis;
+    Object4* value14 = (Object4*)sub2->m0;
+    if (sub2->m0 != 0)
+    {
+        unsigned __int64 value11 = (unsigned __int64)apThis;
+        Object4* value12 = (Object4*)sub2->m0;
+        if (sub2->m10 != 0)
+        {
+            int value6 = sub2->m10;
+            void* value7 = sub2->m0;
+            Object4* cur2 = (Object4*)value7;
+            unsigned __int64 cur3 = (unsigned int)value6;
+            do
+            {
+                if (cur2->m0 != 0)
+                {
+                    Object5* value10 = cur2->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur2->m0->m8);
+                    if (count0 == 0)
+                    {
+                        value10->vf1();
+                    }
+                }
+                cur2 = (Object4*)((uint8_t*)cur2 + 0x8);
+                cur3 = cur3 - 1;
+            } while ((cur3) != 0);
+            value11 = cur3;
+            value12 = cur2;
+        }
+        BSTArrayHeapAllocator_Deallocate(sub2);
+        sub2->m10 = 0;
+        value13 = value11;
+        value14 = value12;
+    }
+}
+}   // namespace ns_Interface3D_Renderer_DisableDisplays
+
+// @f4 0x140ae9f00
+namespace ns_Interface3D_Renderer_ClearFXInfoArrays {
+void BSReadWriteLock_LockForWrite(void* object);
+void BSReadWriteLock_UnlockWrite(void* object);
+
+struct ScopedLock
+{
+    ScopedLock(void* lock) : held(lock)
+    {
+        BSReadWriteLock_LockForWrite(lock);
+    }
+
+    ~ScopedLock()
+    {
+        if (held != 0)
+            BSReadWriteLock_UnlockWrite(held);
+    }
+
+    void* held;
+};
+
+struct Owner
+{
+    void* data;
+    void* unk08;
+    uint32_t count;
+    uint32_t unk14;
+    void* other;
+    void* unk20;
+    uint32_t otherCount;
+    uint32_t unk2c;
+    void* unk30;
+};
+
+void Interface3D_Renderer_ClearFXInfoArrays(Owner* self)
+{
+    ScopedLock lock((void*)&self->unk30);
+
+    if (self->data != 0)
+        self->count = 0;
+    if (self->other != 0)
+        self->otherCount = 0;
+}
+}   // namespace ns_Interface3D_Renderer_ClearFXInfoArrays
+
+// @f4 0x140ae9f50
+namespace ns_Interface3D_Renderer_CloseOffScreenDebugMode {
+extern "C" void* Interface3D_spOffscreenMenuDebugModeGeom;
+extern "C" uint32_t Interface3D_uiDebugModeTarget;
+extern "C" char BSGraphics_gRenderTargetManager;
+extern "C" void BSGraphics_RenderTargetManager_SetRenderTargetPersistency(void* self, uint32_t a, uint32_t b);
+
+struct Cls {
+    void** vtable;
+    volatile long refCount;
+};
+
+extern "C" void Interface3D_Renderer_CloseOffScreenDebugMode()
+{
+    if (Interface3D_spOffscreenMenuDebugModeGeom == nullptr) {
+        return;
+    }
+    BSGraphics_RenderTargetManager_SetRenderTargetPersistency(&BSGraphics_gRenderTargetManager, Interface3D_uiDebugModeTarget, 0);
+    Cls* obj = static_cast<Cls*>(Interface3D_spOffscreenMenuDebugModeGeom);
+    if (obj == nullptr) {
+        return;
+    }
+    Interface3D_spOffscreenMenuDebugModeGeom = nullptr;
+    if (_InterlockedDecrement(&obj->refCount) == 0) {
+        void** vt = obj->vtable;
+        typedef void (*Fn)(Cls*);
+        Fn fn = reinterpret_cast<Fn>(vt[1]);
+        fn(obj);
+    }
+}
+}   // namespace ns_Interface3D_Renderer_CloseOffScreenDebugMode
+
+// @f4 0x140aea570
+namespace ns_Interface3D_EnumerateRenderers {
+typedef std::function<void(void*&)> HandlerCallback;
+
+int Interface3D_EnumerateRenderersT(HandlerCallback* callback, bool skipDisabled);
+
+// Invokes every registered handler through the callback, then destroys the
+// callback object; returns the number of handlers invoked.
+int Interface3D_EnumerateRenderers(HandlerCallback* callback, bool skipDisabled)
+{
+    int count = Interface3D_EnumerateRenderersT(callback, skipDisabled);
+    callback->~function();
+    return count;
+}
+}   // namespace ns_Interface3D_EnumerateRenderers
+
+// @f4 0x140aea610
+namespace ns_lambda_b1e03932_operator_call {
+// Allocator instance used for the block and the lock word that guards it.
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void Interface3D_Renderer_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* lockState);
+void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
+
+// Runs the finaliser and hands the block to the default allocator.
+void lambda_b1e03932_operator_call(void* unused, void* object)
+{
+    if (object == nullptr)
+        return;
+
+    Interface3D_Renderer_dtor(object);
+
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+}
+}   // namespace ns_lambda_b1e03932_operator_call
+
+// @f4 0x140aea660
+namespace ns_lambda_b1e03932_helper_func_cdecl {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+void Interface3D_Renderer_dtor(void*);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void lambda_b1e03932_helper_func_cdecl(void* object)
+{
+    if (object != 0) {
+        Interface3D_Renderer_dtor(object);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+}
+}   // namespace ns_lambda_b1e03932_helper_func_cdecl
+
+// @f4 0x140aea6c0
+namespace ns_lambda_2487eac1_ctor {
+class BSFixedString;
+
+// BSFixedString::BSFixedString(const BSFixedString&): shares the pooled string and adds a reference.
+void BSFixedString_ctor_BSFixedString(BSFixedString* string, const BSFixedString* source);
+
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& source) { BSFixedString_ctor_BSFixedString(this, &source); }
+
+    const void* data;  // 00 (string pool entry)
+};
+
+
+// src: reasoned name (an 8-byte key paired with a pooled string; owner type unknown)
+struct KeyedFixedString
+{
+    KeyedFixedString(const void* key, const BSFixedString& name);
+
+    const void* key;     // 00
+    BSFixedString name;  // 08
+};
+
+KeyedFixedString::KeyedFixedString(const void* key, const BSFixedString& name) :
+    key(key),
+    name(name)
+{
+}
+}   // namespace ns_lambda_2487eac1_ctor
+
+// @f4 0x140aea720
+namespace ns_lambda_6c82a404_operator_call {
+class HandledKeyA720;
+void Interface3D_Renderer_SetUpDisplayAndMask(HandledKeyA720* key);  // handles the key
+
+// src: reasoned name. Handles the held key with 0x140ae7310 and returns 0.
+uint32_t lambda_6c82a404_operator_call(HandledKeyA720* const* holder)
+{
+    Interface3D_Renderer_SetUpDisplayAndMask(*holder);
+    return 0;
+}
+}   // namespace ns_lambda_6c82a404_operator_call
+
+// @f4 0x140aea750
+namespace ns_lambda_3f04edbc_operator_call {
+class NiAlphaProperty;
+class BSShaderProperty;
+class BSShaderAccumulator;
+
+class BSRenderPass
+{
+public:
+    BSRenderPass() throw();
+    ~BSRenderPass() throw();
+
+    char* pCommandBuffer;
+    void* pShader;
+    BSShaderProperty* pShaderProperty;
+    void* pGeometry;
+    void* pInstanceGroupPass;
+    void* pDebrisInstanceGroupPass;
+    void* ppSceneLights;
+    BSRenderPass* pNext;
+    BSRenderPass* pPassGroupNext;
+    unsigned int uiPassEnum;
+    unsigned char eAccumulationHint;
+    unsigned char ucExtraParam;
+    unsigned char ucLODMode;
+    bool bFirstPerson;
+    unsigned char ucNumLights;
+};
+
+class BSBatchRenderer
+{
+public:
+    static bool RenderPassImmediately(BSRenderPass* apPass, unsigned int auiTechnique, bool abAlphaTest) throw();
+};
+
+struct RenderPassList
+{
+    BSRenderPass* pHead;
+};
+
+class BSGeometry
+{
+public:
+    char Pad000[0x108];
+    unsigned int uiFlags;
+    char Pad10C[0x24];
+    NiAlphaProperty* pAlphaProperty;
+    BSShaderProperty* pShaderProperty;
+};
+
+struct MaterialColor
+{
+    char Pad00[0x48];
+    float fR;
+    float fG;
+    float fB;
+    float fA;
+    char Pad58[0x2c];
+    float fScale;
+};
+
+class BSShaderProperty
+{
+public:
+    virtual void Vfn00();
+    virtual void Vfn01();
+    virtual void Vfn02();
+    virtual void Vfn03();
+    virtual void Vfn04();
+    virtual void Vfn05();
+    virtual void Vfn06();
+    virtual void Vfn07();
+    virtual void Vfn08();
+    virtual void Vfn09();
+    virtual void Vfn10();
+    virtual void Vfn11();
+    virtual void Vfn12();
+    virtual void Vfn13();
+    virtual void Vfn14();
+    virtual void Vfn15();
+    virtual void Vfn16();
+    virtual void Vfn17();
+    virtual void Vfn18();
+    virtual void Vfn19();
+    virtual void Vfn20();
+    virtual void Vfn21();
+    virtual void Vfn22();
+    virtual void Vfn23();
+    virtual void Vfn24();
+    virtual void Vfn25();
+    virtual void Vfn26();
+    virtual void Vfn27();
+    virtual void Vfn28();
+    virtual void Vfn29();
+    virtual void Vfn30();
+    virtual void Vfn31();
+    virtual void Vfn32();
+    virtual void Vfn33();
+    virtual void Vfn34();
+    virtual void Vfn35();
+    virtual void Vfn36();
+    virtual void Vfn37();
+    virtual void Vfn38();
+    virtual void Vfn39();
+    virtual void Vfn40();
+    virtual void Vfn41();
+    virtual void Vfn42();
+    virtual RenderPassList* GetRenderPasses(BSGeometry* apGeometry, unsigned int auiRenderMode, BSShaderAccumulator* apAccumulator) throw();
+
+    char Pad08[0x50];
+    MaterialColor* pMaterial;
+};
+
+class BSShader
+{
+public:
+    virtual ~BSShader();
+    void SetupGeometryAlphaBlending(const NiAlphaProperty* apAlphaProperty, BSShaderProperty* apShaderProperty) throw();
+
+    char Pad008[0x110];
+};
+
+struct NiColorA
+{
+    NiColorA(float afR, float afG, float afB, float afA) : r(afR), g(afG), b(afB), a(afA) {}
+
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+class RenderTargetSource
+{
+public:
+    virtual void Vfn00();
+    virtual void SetTarget(void* apTarget, bool abFlag) throw();
+};
+
+class AlphaBlendShader : public BSShader, public RenderTargetSource
+{
+public:
+    char Pad120[0x120];
+    NiColorA kColor;
+};
+
+struct TargetSet
+{
+    char Pad000[0xb4];
+    unsigned int uiCurrent;
+    void* pTargets[11];
+    bool bEnabled;
+};
+
+struct ShaderSet
+{
+    char Pad000[0x218];
+    TargetSet* pTargetSet;
+    char Pad220[0x458];
+    RenderTargetSource* pAlphaBlendShader;
+};
+
+struct ShaderManager
+{
+    char Pad00[0x18];
+    ShaderSet* pShaders;
+};
+
+extern ShaderManager* ImageSpaceManager_pInstance;
+
+template <class T>
+class NiPointer
+{
+public:
+    operator T*() const { return pObject; }
+
+    T* pObject;
+};
+
+class Interface3DRenderer
+{
+public:
+    char Pad000[0x1a0];
+    NiPointer<BSShaderAccumulator> spAccumulator;
+};
+
+struct RenderGeometryFunctor
+{
+    Interface3DRenderer* pRenderer;
+};
+
+// operator() of a lambda in Interface3DRenderer.cpp
+bool lambda_3f04edbc_operator_call(RenderGeometryFunctor* apFunctor, BSGeometry* apGeometry) throw()
+{
+    if (!(apGeometry->uiFlags & 1)) {
+        BSShaderProperty* pShaderProperty = apGeometry->pShaderProperty;
+        RenderPassList* pPasses = pShaderProperty->GetRenderPasses(apGeometry, 0, apFunctor->pRenderer->spAccumulator);
+        if (pPasses) {
+            BSRenderPass pass;
+            BSRenderPass* pCurrent = pPasses->pHead;
+            if (pCurrent->uiPassEnum & 0x100000) {
+                ShaderSet* pShaders = ImageSpaceManager_pInstance->pShaders;
+                RenderTargetSource* pSource = pShaders->pAlphaBlendShader;
+                TargetSet* pTargetSet = pShaders->pTargetSet;
+                AlphaBlendShader* pShader = static_cast<AlphaBlendShader*>(pSource);
+                pShader->SetupGeometryAlphaBlending(apGeometry->pAlphaProperty, pShaderProperty);
+                MaterialColor* pMaterial = pShaderProperty->pMaterial;
+                float fScale = pMaterial->fScale;
+                pShader->kColor = NiColorA(pMaterial->fR * fScale, pMaterial->fG * fScale, pMaterial->fB * fScale, pMaterial->fA);
+                void* pTarget = 0;
+                if (pTargetSet->bEnabled) {
+                    pTarget = pTargetSet->pTargets[pTargetSet->uiCurrent];
+                }
+                pShader->SetTarget(pTarget, false);
+            } else {
+                do {
+                    BSBatchRenderer::RenderPassImmediately(pCurrent, pCurrent->uiPassEnum, true);
+                    pCurrent = pCurrent->pNext;
+                } while (pCurrent);
+            }
+        }
+    }
+    return true;
+}
+}   // namespace ns_lambda_3f04edbc_operator_call
+
+// @f4 0x140aea8e0
+namespace ns_lambda_e1396b87_operator_call {
+struct Object;
+struct Object2;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual Object2* vf6(Object*);
+    uint8_t pad8[0x100];
+    unsigned __int64 m108;
+};
+
+struct Object2
+{
+    uint8_t pad0[0xbc];
+    int mbc;
+    uint8_t padc0[0x48];
+    unsigned __int64 m108;
+    uint8_t pad110[0x90];
+    int m1a0;
+};
+
+int lambda_e1396b87_operator_call(void* apArg1, Object* apArg2)
+{
+    unsigned __int64 mask = apArg2->m108 >> 0xe;
+    if (((uint8_t)mask & 1) != 0)
+    {
+        Object2* result = (Object2*)apArg2->vf6(apArg2);
+        if (result != 0)
+        {
+            result->m1a0 = 0x3f800000;
+            (&result->m108)[0] |= 0x800;
+            result->mbc = 0x3f800000;
+        }
+    }
+    return 0;
+}
+}   // namespace ns_lambda_e1396b87_operator_call
+
+// @f4 0x140aea930
+namespace ns_lambda_e1396b87_helper_func_cdecl {
+class Target
+{
+public:
+    char pad00[0xbc];
+    float scaleA;               // 0xbc
+    char pad0c0[0x108 - 0xc0];
+    uint64_t flags;             // 0x108
+    char pad110[0x1a0 - 0x110];
+    float scaleB;               // 0x1a0
+    void SetFlag(uint64_t m) { flags |= m; }
+    void Fill() { scaleB = 1.0f; flags |= 0x800; scaleA = 1.0f; }
+};
+
+class Owner
+{
+public:
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+    virtual void v4(); virtual void v5();
+    virtual Target* GetTarget();      // 0x30
+
+    int lambda_e1396b87_helper_func_cdecl();
+    bool IsX() const { return (flags >> 14) & 1; }
+
+    char pad08[0x100];
+    uint64_t flags;             // 0x108
+};
+
+int Owner::lambda_e1396b87_helper_func_cdecl()
+{
+    if (IsX())
+    {
+        Target* t = GetTarget();
+        if (t)
+        {
+            t->scaleB = 1.0f;
+            uint64_t* f = &t->flags;
+            *f |= 0x800;
+            t->scaleA = 1.0f;
+        }
+    }
+    return 0;
+}
+}   // namespace ns_lambda_e1396b87_helper_func_cdecl
+
+// @f4 0x140aea9b0
+namespace ns_lambda_a877013e_operator_call {
+struct BSReadWriteLock {
+    void UnlockWrite();
+    uint32_t threadId;
+    volatile uint32_t lockCount;
+};
+
+extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
+
+struct AutoWriteLock {
+    explicit AutoWriteLock(BSReadWriteLock* l) : target(l) {
+        BSReadWriteLock_LockForWrite(target);
+    }
+    ~AutoWriteLock() {
+        if (target) {
+            target->UnlockWrite();
+        }
+    }
+    BSReadWriteLock* target;
+};
+
+struct Arr {
+    void* data;
+    uint64_t cap;
+    uint32_t size;
+    uint32_t unk14;
+};
+
+struct Arg1 {
+    uint32_t val00;
+    uint8_t flag04;
+};
+
+struct Arg2 {
+    Arr arr00;
+    Arr arr18;
+    BSReadWriteLock lock30;
+    uint8_t unk38[0x14];
+    uint8_t flag4c;
+    uint8_t unk4d[6];
+    uint8_t flag53;
+};
+
+extern "C" {
+void Interface3D_Renderer_RenderPrepassesAndMenus(Arg2* arg2);
+void Interface3D_Renderer_RenderMain(Arg2* arg2, uint32_t val);
+}
+
+void lambda_a877013e_operator_call(Arg1* self, Arg2* arg2) {
+    if (arg2->flag53 == self->flag04) {
+        if (arg2->flag4c) {
+            Interface3D_Renderer_RenderPrepassesAndMenus(arg2);
+            Interface3D_Renderer_RenderMain(arg2, self->val00);
+        }
+        AutoWriteLock guard(&arg2->lock30);
+        if (arg2->arr00.data) {
+            arg2->arr00.size = 0;
+        }
+        if (arg2->arr18.data) {
+            arg2->arr18.size = 0;
+        }
+    }
+}
+}   // namespace ns_lambda_a877013e_operator_call
+
+// @f4 0x140aeaa20
+namespace ns_lambda_4866592b_operator_call {
+// src: reasoned name. An object whose virtual at slot 0x2d (+0x168) is called with false.
+class SlotObject45 {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Toggle(bool enable);  // slot 0x2d
+};
+
+// src: reasoned name. A visitor that switches each object off and stops after the first.
+struct DisableObjectVisitor {
+    uint32_t lambda_4866592b_operator_call(SlotObject45* object) const;
+};
+
+// Calls the object's slot 0x2d virtual with false and stops the walk (0).
+uint32_t DisableObjectVisitor::lambda_4866592b_operator_call(SlotObject45* object) const
+{
+    object->Toggle(false);
+    return 0;
+}
+}   // namespace ns_lambda_4866592b_operator_call
+
+// @f4 0x140aeaa40
+namespace ns_lambda_4866592b_helper_func_cdecl {
+// src: reasoned name. The object asked (virtual slot 45).
+class Slot45Target {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Call(uint32_t value);  // 2D (reasoned name)
+};
+
+// src: reasoned name. Calls virtual slot 45 with 0 and returns 0.
+uint32_t lambda_4866592b_helper_func_cdecl(Slot45Target* target)
+{
+    target->Call(0);
+    return 0;
+}
+}   // namespace ns_lambda_4866592b_helper_func_cdecl
+
+// @f4 0x140aeaae0
+namespace ns_AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+class Element;
+
+// A BSTArray of NiPointer<Element>: data, capacity, then the array base holding the size.
+class PointerArray
+{
+public:
+	struct Allocator
+	{
+		NiPointer<Element>* m_data;    // 00
+		unsigned int m_capacity;    // 08
+	};
+
+	Allocator m_allocator;          // 00 (the heap allocator: data and capacity, padded to 16 bytes)
+	unsigned int m_size;        // 10
+
+	unsigned int Find(const NiPointer<Element>& a_object) const
+	{
+		unsigned int result = 0xFFFFFFFF;
+		for (unsigned int i = 0; i < m_size && result == 0xFFFFFFFF; ++i) {
+			if (m_allocator.m_data[i].m_object == a_object.m_object) {
+				result = i;
+			}
+		}
+		return result;
+	}
+
+	unsigned int BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add(const NiPointer<Element>& a_object);
+	unsigned int AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator(const NiPointer<Element>& a_object);
+};
+
+// Adds the pointer unless the array already holds it; returns its index either way.
+unsigned int PointerArray::AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator(const NiPointer<Element>& a_object)
+{
+	unsigned int index = Find(a_object);
+	if (index == 0xFFFFFFFF) {
+		index = BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add(a_object);
+	}
+	return index;
+}
+}   // namespace ns_AddUnique_NiPointer_BSGeometry_BSTArrayHeapAllocator
+
+// @f4 0x140aeab40
+namespace ns_ArrayPartitionRecursive_Interface3DRenderer {
+// src: PC_PDB_2019 0x140aeab40
+
+enum UI_DEPTH_PRIORITY {
+	UI_DEPTH_PRIORITY_DEFAULT = 0
+};
+
+namespace Interface3D {
+	class Renderer {
+	public:
+		void* unk00;
+		void* unk08;
+		void* unk10;
+		void* unk18;
+		void* unk20;
+		void* unk28;
+		unsigned long long CachedQuadsLock;
+		float fClearColorR;
+		float fClearColorG;
+		float fClearColorB;
+		float fClearColorA;
+		float OpacityAlpha;
+		bool bEnabled;
+		bool bOffscreen3DEnabled;
+		bool bHideScreenWhenDisabled;
+		bool bUsePremultAlpha;
+		bool bClearRenderTarget;
+		unsigned int unk54;
+		unsigned int unk58;
+		unsigned int unk5c;
+		unsigned int unk60;
+		unsigned int highlightfx;
+		unsigned int omsize;
+		unsigned int screenmode;
+		unsigned int eMenuBlend;
+		UI_DEPTH_PRIORITY eDepth;
+	};
+}
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+	T& operator[](uint32_t aiIndex) { T* pData = static_cast<T*>(Allocator::data); return pData[aiIndex]; }
+};
+
+struct RendererDepthFunctor {
+	int operator()(Interface3D::Renderer* apLeft, Interface3D::Renderer* apRight) const
+	{
+		if (apLeft->eDepth == apRight->eDepth)
+			return 0;
+		return apLeft->eDepth < apRight->eDepth ? -1 : 1;
+	}
+};
+
+template <class T, class Functor, class Allocator>
+unsigned int ArrayPartitionRecursive(BSTArray<T, Allocator>& arArray, const Functor& arFunctor, unsigned int aiLowIndex, unsigned int aiHighIndex)
+{
+	unsigned int uiLow = aiLowIndex;
+	unsigned int uiHigh = aiHighIndex;
+	T& kPivot = arArray[aiLowIndex];
+
+	while (uiLow < uiHigh) {
+		while (uiLow < uiHigh && arFunctor(arArray[uiHigh], kPivot) > 0)
+			--uiHigh;
+		while (uiLow < uiHigh && arFunctor(arArray[uiLow], kPivot) <= 0)
+			++uiLow;
+		if (uiLow < uiHigh) {
+			T& kLeft = arArray[uiLow];
+			T& kRight = arArray[uiHigh];
+			T kTemp = kLeft;
+			kLeft = kRight;
+			kRight = kTemp;
+		}
+	}
+	T& kFirst = arArray[aiLowIndex];
+	T& kLast = arArray[uiHigh];
+	T kTemp = kFirst;
+	kFirst = kLast;
+	kLast = kTemp;
+	return uiHigh;
+}
+
+template unsigned int ArrayPartitionRecursive<Interface3D::Renderer*, RendererDepthFunctor, BSTArrayHeapAllocator>(BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>&, const RendererDepthFunctor&, unsigned int, unsigned int);
+}   // namespace ns_ArrayPartitionRecursive_Interface3DRenderer
+
+// @f4 0x140aeac30
+namespace ns_ArrayQuickSortRecursive_Interface3DRenderer {
+class SortCompare10;
+
+// src: reasoned name. A sorted array whose 32-bit count is at +0x10.
+struct SortedArray10 {
+    char unk00[0x10];
+    uint32_t count;  // 10
+};
+
+uint32_t ArrayPartitionRecursive_Interface3DRenderer(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high);  // partitions
+
+// src: reasoned name (one instance of a quicksort template). Sorts [low, high]: partitions, sorts the lower part
+// recursively and continues with the upper part in place.
+void ArrayQuickSortRecursive_Interface3DRenderer(SortedArray10* array, SortCompare10* compare, uint32_t low, uint32_t high)
+{
+    while (low < high) {
+        uint32_t pivot = ArrayPartitionRecursive_Interface3DRenderer(array, compare, low, high);
+        if (pivot > 0) {
+            ArrayQuickSortRecursive_Interface3DRenderer(array, compare, low, pivot - 1);
+        }
+        if (pivot >= array->count - 1) {
+            break;
+        }
+        low = pivot + 1;
+    }
+}
+}   // namespace ns_ArrayQuickSortRecursive_Interface3DRenderer
+
+// @f4 0x140aeae10
+namespace ns_Interface3D_EnumerateRenderersT_lambda_2487eac1 {
+struct Entry {
+    uint8_t unk00[0x4c];
+    uint8_t flag4c;
+    uint8_t unk4d[0x208 - 0x4d];
+    uint64_t key208;
+};
+
+struct Query {
+    Entry** out;
+    uint64_t key;
+};
+
+extern uint8_t Interface3D_RenderersRWLock;
+extern Entry** Interface3D_Renderers;
+extern uint32_t Interface3D_Renderer_Create_data;
+
+void BSReadWriteLock_LockForRead(void* lock);
+void BSReadWriteLock_UnlockRead(void* lock);
+
+uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* query, uint8_t skipFlagged)
+{
+    BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
+
+    uint32_t count = Interface3D_Renderer_Create_data;
+    uint32_t matched = 0;
+    for (uint32_t index = 0; index < count; ++index)
+    {
+        if (skipFlagged)
+        {
+            Entry* entry = Interface3D_Renderers[index];
+            if (entry->flag4c == 0)
+                continue;
+        }
+
+        Entry* entry = Interface3D_Renderers[index];
+        if (entry->key208 == query->key)
+        {
+            *query->out = entry;
+            count = Interface3D_Renderer_Create_data;
+        }
+        ++matched;
+    }
+
+    BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
+    return matched;
+}
+}   // namespace ns_Interface3D_EnumerateRenderersT_lambda_2487eac1
+
+// @f4 0x140aeafc0
+namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932 {
+// src: PC_PDB_2019 0x140aeafc0
+class BSReadWriteLock {
+public:
+    void LockForRead();
+    void UnlockRead();
+};
+
+class Interface3DEnumHelper;
+
+class MemoryManager {
+    friend class Interface3DEnumHelper;
+public:
+    void Deallocate(void* ptr, bool aligned);
+protected:
+    static void UpdateInitState(char* mgr, unsigned int* state);
+};
+
+namespace Interface3D {
+    class Renderer {
+        friend class Interface3DEnumHelper;
+    private:
+        ~Renderer();
+    public:
+        char unk00[0x4c];
+        unsigned char unk4c;
+    };
+}
+
+extern BSReadWriteLock Interface3D_RenderersRWLock;
+extern Interface3D::Renderer** Interface3D_Renderers;
+extern unsigned int Interface3D_Renderer_Create_data;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+
+class Interface3DEnumHelper {
+public:
+    static unsigned int Enumerate(void* unused, bool flag);
+};
+
+unsigned int Interface3DEnumHelper::Enumerate(void* unused, bool flag) {
+    Interface3D_RenderersRWLock.LockForRead();
+    unsigned int count = 0;
+    for (unsigned int i = 0; i < Interface3D_Renderer_Create_data; ++i) {
+        if (!flag || Interface3D_Renderers[i]->unk4c != 0) {
+            Interface3D::Renderer* r = Interface3D_Renderers[i];
+            if (r) {
+                r->~Renderer();
+                if (MemoryManager_Instance_uiinitFence != 2) {
+                    MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                }
+                MemoryManager_Instance_cbuffer.Deallocate(r, false);
+            }
+            ++count;
+        }
+    }
+    Interface3D_RenderersRWLock.UnlockRead();
+    return count;
+}
+}   // namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932
+
+// @f4 0x140aec010
+namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear {
+struct RefBase {
+    virtual void Delete0();
+    virtual void Destroy();
+    volatile long refCount;
+
+    void DecRefCount() {
+        long count = _InterlockedDecrement(&refCount);
+        if (count == 0) {
+            Destroy();
+        }
+    }
+};
+
+struct Elem8 {
+    RefBase* obj;
+};
+struct Elem16 {
+    RefBase* obj;
+    uint64_t unk08;
+};
+
+struct ScrapArr {
+    Elem8* data;
+    uint64_t cap;
+    uint32_t size;
+
+    void BSTArrayHeapAllocator_Deallocate();
+    void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear(bool freeMem);
+};
+
+// src: reasoned name (clear 24-byte refcounted scrap array, optionally freeing buffer)
+void ScrapArr::BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear(bool freeMem) {
+    Elem8* p = data;
+    if (p) {
+        if (size) {
+            size_t i = size;
+            do {
+                if (p->obj) {
+                    p->obj->DecRefCount();
+                }
+                ++p;
+                --i;
+            } while (i);
+        }
+        if (freeMem) {
+            BSTArrayHeapAllocator_Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Clear
+
+// @f4 0x140aec090
+namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems {
+// Does nothing (an empty override or callback).
+void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems()
+{
+}
+}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems
+
+// @f4 0x140aec0a0
+namespace ns_BSTArray_DestructItems_Interface3DRenderer {
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis() throw();
+    long refCount;
+
+    void DecRefCount() throw() {
+        if (!_InterlockedDecrement(&refCount))
+            DeleteThis();
+    }
+};
+
+class NiAVObject : public NiRefObject {};
+class NiLight : public NiAVObject {};
+
+template<class T> class NiPointer {
+    T* ptr;
+public:
+    ~NiPointer() throw() {
+        if (ptr)
+            ptr->DecRefCount();
+    }
+};
+
+namespace Interface3D {
+class Renderer {
+public:
+    struct LightParams {
+        int type;
+        float spotFOV;
+        NiPoint3 lookAtPos;
+        NiPointer<NiAVObject> lookAtObject;
+        NiPointer<NiLight> light;
+    };
+};
+}
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+};
+
+template<>
+// src: PC_PDB_2019 0x140aec0a0
+void BSTArray<Interface3D::Renderer::LightParams, BSTArrayHeapAllocator>::DestructItems(
+    unsigned aiStartIndex, unsigned aiCount)
+{
+    typedef Interface3D::Renderer::LightParams Item;
+    Item* first = static_cast<Item*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i)
+        first[i].~Item();
+}
+}   // namespace ns_BSTArray_DestructItems_Interface3DRenderer
+
+// @f4 0x140aec120
+namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems {
+// src: reasoned name. A reference-counted object (NiRefObject-style: count at +8, vtable slot 1 frees it).
+class CountedSlotObject {
+public:
+    virtual ~CountedSlotObject();
+    virtual void DeleteThis();
+
+    long refCount;  // 08
+};
+
+// src: reasoned name. A slot holding a counted reference; destroying it releases the reference.
+struct CountedSlot {
+    ~CountedSlot()
+    {
+        CountedSlotObject* held = object;
+        if (held && _InterlockedDecrement(&held->refCount) == 0) {
+            held->DeleteThis();
+        }
+    }
+
+    CountedSlotObject* object;  // 00
+};
+
+// src: reasoned name. An array of counted references whose block is at +0.
+struct CountedSlotArray {
+    CountedSlot* data;  // 00
+};
+
+// src: reasoned name (one instance of a BSTArray template: destroys count items from the index on, each one
+// releasing its reference).
+void BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems(CountedSlotArray* array, uint32_t index, uint32_t count)
+{
+    CountedSlot* slot = array->data + index;
+    if (count) {
+        uint64_t i = count;
+        do {
+            slot->~CountedSlot();
+            ++slot;
+        } while (--i);
+    }
+}
+}   // namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_DestructItems
+
+// @f4 0x140aec1f0
+namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems {
+struct Interface3D_Renderer;  // Interface3D::Renderer
+
+// BSTArray<Interface3D::Renderer*, BSTArrayHeapAllocator>
+struct Interface3D_RendererPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void Interface3D_RendererPtrArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, sizeof(Interface3D_Renderer*));
+}
+}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_MoveItems
+
+// @f4 0x140aec350
+namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove {
+void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+
+    if (count == array->elements.size) {
+        if (array->allocator.data)
+            array->elements.size = 0;
+    } else {
+        array->elements.MoveItems(array->allocator.data, first, first + count,
+                                  array->elements.size - first - count, 8);
+        array->elements.size -= count;
+    }
+}
+}   // namespace ns_BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_Remove
+
+// @f4 0x140aec4b0
+namespace ns_BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture {
+// A texture: the GPU resource first, its address mode byte at +0x3c.  src: reasoned name
+struct Texture {
+    void* resource;
+    char unknown008[0x34];
+    uint8_t addressMode;
+};
+
+// The renderer's cached pipeline state.  src: reasoned name
+struct RendererState {
+    char unknown000[0x14];
+    uint32_t dirtyTextures;
+    uint32_t dirtyAddressModes;
+    char unknown01c[0x3c4];
+    void* textures[16];
+    uint32_t addressModes[16];
+};
+
+// src: reasoned name
+struct RendererContext {
+    char unknown000[0x1b70];
+    RendererState state;
+};
+
+// The thread's renderer context, else the shared one.  src: reasoned name
+extern __declspec(thread) RendererContext* BSGraphics_pCurContext;
+extern RendererContext* BSGraphics_pDefaultContext;
+
+// src: reasoned name
+struct Renderer {
+    void SetTexture(uint32_t slot, Texture* texture);
+};
+
+// Binds a texture to a pixel-shader slot, marking the slot dirty when the resource or address mode changes.
+void Renderer::SetTexture(uint32_t slot, Texture* texture)
+{
+    void* resource = texture ? texture->resource : nullptr;
+    RendererContext* context = BSGraphics_pCurContext;
+    RendererState* state = context ? &context->state : &BSGraphics_pDefaultContext->state;
+    if (state->textures[slot] != resource) {
+        state->textures[slot] = resource;
+        uint32_t bit = 1 << slot;
+        state->dirtyTextures |= bit;
+        if (texture) {
+            uint32_t mode = texture->addressMode;
+            if (state->addressModes[slot] != mode) {
+                state->addressModes[slot] = mode;
+                state->dirtyAddressModes |= bit;
+            }
+        }
+    }
+}
+}   // namespace ns_BSGraphics_Renderer_SetTexture_u_int_BSGraphics_Texture
+
+// @f4 0x140aec530
+namespace ns_BSGraphics_RendererShadowState_SetTextureStateDirty {
+struct Object
+{
+    void BSGraphics_RendererShadowState_SetTextureStateDirty(uint32_t bit);
+
+    uint8_t  unk00[0x18];
+    uint32_t flags; // 0x18
+};
+
+// Sets the flag bit.
+void Object::BSGraphics_RendererShadowState_SetTextureStateDirty(uint32_t bit)
+{
+    flags |= 1 << bit;
+}
+}   // namespace ns_BSGraphics_RendererShadowState_SetTextureStateDirty
+
+// @f4 0x140aec550
+namespace ns_ImageSpaceEffectHUDGlass_SetUIFXInfoArrays {
+// src: reasoned name. An object with a void* field at +0x108.
+struct FieldHolder_ptr_108 {
+    char unk00[0x108];
+    void* field;  // 108
+};
+
+// src: reasoned name (one instance of a field setter). Stores the value into the field.
+void ImageSpaceEffectHUDGlass_SetUIFXInfoArrays(FieldHolder_ptr_108* holder, void* value)
+{
+    holder->field = value;
+}
+}   // namespace ns_ImageSpaceEffectHUDGlass_SetUIFXInfoArrays
+
+// @f4 0x140aec560
+namespace ns_NiCamera_SetViewPort {
+// src: REASONED copies the observed fields in order.
+void CopyDword0To184And4To188And8To18CAndCTo190(uint32_t* dest, const uint32_t* src) {
+    dest[97] = src[0];
+    dest[98] = src[1];
+    dest[99] = src[2];
+    dest[100] = src[3];
+}
+}   // namespace ns_NiCamera_SetViewPort
+
+// @f4 0x140aec590
+namespace ns_Scaleform_GFx_Movie_SetViewport {
+struct Localm48;
+class Object;
+
+struct Localm48
+{
+	unsigned int u0;
+	unsigned int u4;
+	unsigned int u8;
+	unsigned int uc;
+	unsigned int u10;
+	unsigned int u14;
+	unsigned __int64 u18;
+	unsigned __int64 u20;
+	unsigned int u28;
+	unsigned int u2c;
+	unsigned int u30;
+};
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12(void*);
+};
+
+void Scaleform_GFx_Movie_SetViewport(Object* apThis, unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3, unsigned int auiArg4, unsigned int auiArg5, unsigned int auiArg6, unsigned int auiArg7)
+{
+	Localm48 kLocalm48;
+	kLocalm48.u0 = (unsigned int)auiArg1;
+	kLocalm48.uc = (unsigned int)auiArg4;
+	kLocalm48.u4 = (unsigned int)auiArg2;
+	kLocalm48.u10 = (unsigned int)auiArg5;
+	kLocalm48.u8 = (unsigned int)auiArg3;
+	kLocalm48.u14 = (unsigned int)auiArg6;
+	kLocalm48.u30 = 0x3f800000;
+	kLocalm48.u28 = (unsigned int)auiArg7;
+	kLocalm48.u2c = 0x3f800000;
+	kLocalm48.u20 = 0;
+	kLocalm48.u18 = 0;
+	apThis->V12(&kLocalm48);
+}
+}   // namespace ns_Scaleform_GFx_Movie_SetViewport
+
+// @f4 0x142a82000
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Interface3DRenderer {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_Interface3DRenderer
+
+// @f4 0x142a82050
+namespace ns_init_Interface3D_Renderers {
+extern unsigned char Interface3D_Renderers[];
+extern unsigned char Interface3D_Renderer_Create_data[];
+void BSTArrayBase_ctor(void*);
+void BSTArrayHeapAllocator_ctor(void*);
+void atexit_atonexit(void (*)());
+void atexit_Interface3D_Renderers();
+
+void init_Interface3D_Renderers()
+{
+    BSTArrayHeapAllocator_ctor(Interface3D_Renderers);
+    BSTArrayBase_ctor(Interface3D_Renderer_Create_data);
+    atexit_atonexit(atexit_Interface3D_Renderers);
+}
+}   // namespace ns_init_Interface3D_Renderers
+
+// @f4 0x142a82080
+namespace ns_init_Interface3D_RenderersRWLock {
+extern unsigned char Interface3D_RenderersRWLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_Interface3D_RenderersRWLock()
+{
+    BSReadWriteLock_ctor(Interface3D_RenderersRWLock);
+}
+}   // namespace ns_init_Interface3D_RenderersRWLock
+
+// @f4 0x142a822c0
+namespace ns_init_Interface3D_spOffscreenMenuDebugModeGeom {
+void atexit_atonexit(void (*)());
+void atexit_Interface3D_spOffscreenMenuDebugModeGeom();
+
+void init_Interface3D_spOffscreenMenuDebugModeGeom()
+{
+    atexit_atonexit(atexit_Interface3D_spOffscreenMenuDebugModeGeom);
+}
+}   // namespace ns_init_Interface3D_spOffscreenMenuDebugModeGeom
+
+// @f4 0x142bcb550
+namespace ns_atexit_Interface3D_Renderers {
+struct ArrayEntry;
+
+struct ArrayStorage
+{
+    ArrayEntry* entries;
+    uint32_t capacity;
+    uint32_t allocatorState;
+};
+
+extern ArrayStorage Interface3D_Renderers;
+extern uint32_t Interface3D_Renderer_Create_data;
+
+void BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems(ArrayStorage* storage, uint32_t first, uint32_t count);
+void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
+void BSTArrayBase_dtor(uint32_t* count);
+void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
+
+void atexit_Interface3D_Renderers()
+{
+    if (Interface3D_Renderers.entries) {
+        BSTArray_Interface3D_Renderer_BSTArrayHeapAllocator_DestructItems(&Interface3D_Renderers, 0, Interface3D_Renderer_Create_data);
+        BSTArrayHeapAllocator_Deallocate(&Interface3D_Renderers);
+        Interface3D_Renderer_Create_data = 0;
+    }
+    BSTArrayBase_dtor(&Interface3D_Renderer_Create_data);
+    BSTArrayHeapAllocator_dtor(&Interface3D_Renderers);
+}
+}   // namespace ns_atexit_Interface3D_Renderers
+
+// @f4 0x142bcb6b0
+namespace ns_atexit_Interface3D_fUIMaskRectEdgeSharpness {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fUIMaskRectEdgeSharpness:Interface".
+extern SettingT<INISettingCollection> Interface3D_fUIMaskRectEdgeSharpness;
+
+// Exit-time destructor of the INI setting "fUIMaskRectEdgeSharpness:Interface".  src: STRING "fUIMaskRectEdgeSharpness:Interface" (the setting's key)
+void DestroyINISetting_fUIMaskRectEdgeSharpness_Interface()
+{
+    Interface3D_fUIMaskRectEdgeSharpness.~SettingT();
+}
+}   // namespace ns_atexit_Interface3D_fUIMaskRectEdgeSharpness
+
+// @f4 0x142bcb6f0
+namespace ns_atexit_Interface3D_spOffscreenMenuDebugModeGeom {
+struct RefObject
+{
+    virtual ~RefObject();
+    virtual void DeleteThis();
+    volatile long refs;
+};
+extern RefObject* Interface3D_spOffscreenMenuDebugModeGeom;
+
+void atexit_Interface3D_spOffscreenMenuDebugModeGeom()
+{
+    RefObject* object = Interface3D_spOffscreenMenuDebugModeGeom;
+    if (object && _InterlockedDecrement(&object->refs) == 0)
+        object->DeleteThis();
+}
+}   // namespace ns_atexit_Interface3D_spOffscreenMenuDebugModeGeom

@@ -1,0 +1,172 @@
+// Functions of Havok/physics/physics/classes/reflections/hknpMinMaxQuadTreeReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+
+// @f4 0x141e0a1c0
+namespace ns_hknpMinMaxQuadTree_MinMaxLevel_staticClass {
+extern unsigned char hknpMinMaxQuadTreeMinMaxLevelClass[];
+
+void* hknpMinMaxQuadTree_MinMaxLevel_staticClass()
+{
+    return hknpMinMaxQuadTreeMinMaxLevelClass;
+}
+}   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_staticClass
+
+// @f4 0x141e0a1d0
+namespace ns_hknpMinMaxQuadTree_staticClass {
+extern unsigned char hknpMinMaxQuadTreeClass[];
+
+void* hknpMinMaxQuadTree_staticClass()
+{
+    return hknpMinMaxQuadTreeClass;
+}
+}   // namespace ns_hknpMinMaxQuadTree_staticClass
+
+// @f4 0x141e0a1e0
+namespace ns_finishLoadedObjecthknpMinMaxQuadTreeMinMaxLevel {
+// Empty stub: returns immediately without touching any state.
+void finishLoadedObjecthknpMinMaxQuadTreeMinMaxLevel() {
+}
+}   // namespace ns_finishLoadedObjecthknpMinMaxQuadTreeMinMaxLevel
+
+// @f4 0x141e0a1f0
+namespace ns_cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel {
+// src: PC_PDB_2019 0x141e0a1f0
+
+// Memory allocator interface: the game's global allocator at hkContainerHeapAllocator_s_alloc is one of these.
+class hkMemoryAllocator
+{
+public:
+    virtual void slot00();
+    virtual void slot08();
+    virtual void slot10();
+    virtual void slot18();
+    virtual void blockFree(void* p, int numBytes);
+};
+
+// The allocator object itself, declared as raw storage and viewed as an allocator interface.
+extern uint8_t hkContainerHeapAllocator_s_alloc[];
+
+// An hkArray of 4-byte elements: data pointer, size, capacity with flags.
+struct MinMaxLevelArray
+{
+    void* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+void cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel(MinMaxLevelArray* p)
+{
+    p->m_size = 0;
+    if (p->m_capacityAndFlags >= 0)
+    {
+        hkMemoryAllocator& allocator = *(hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
+        allocator.blockFree(p->m_data, (p->m_capacityAndFlags & 0x3fffffff) * 4);
+    }
+    p->m_data = 0;
+    p->m_capacityAndFlags = (int)0x80000000;
+}
+}   // namespace ns_cleanupLoadedObjecthknpMinMaxQuadTreeMinMaxLevel
+
+// @f4 0x141e0a260
+namespace ns_finishLoadedObjecthknpMinMaxQuadTree {
+// Empty stub: returns immediately without touching any state.
+void finishLoadedObjecthknpMinMaxQuadTree() {
+}
+}   // namespace ns_finishLoadedObjecthknpMinMaxQuadTree
+
+// @f4 0x141e0a270
+namespace ns_cleanupLoadedObjecthknpMinMaxQuadTree {
+extern "C" void hknpMinMaxQuadTree_dtor(void* self);
+// src: PC_PDB_2019 0x141e0a270
+void cleanupLoadedObjecthknpMinMaxQuadTree(void* self) { hknpMinMaxQuadTree_dtor(self); }
+}   // namespace ns_cleanupLoadedObjecthknpMinMaxQuadTree
+
+// @f4 0x141e0a280
+namespace ns_hknpMinMaxQuadTree_MinMaxLevel_ctor {
+struct Obj
+{
+    void* hknpMinMaxQuadTree_MinMaxLevel_ctor();
+};
+
+void* Obj::hknpMinMaxQuadTree_MinMaxLevel_ctor()
+{
+    return this;
+}
+}   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_ctor
+
+// @f4 0x141e0a290
+namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_new {
+// src: PC_PDB_2019 0x141e0a290
+namespace hknpMinMaxQuadTree {
+class MinMaxLevel {
+public:
+    static void * operator new(unsigned __int64, void *);
+};
+}
+
+void * hknpMinMaxQuadTree::MinMaxLevel::operator new(unsigned __int64, void * arg1)
+{
+    return arg1;
+}
+}   // namespace ns_hknpMinMaxQuadTree_MinMaxLevel_operator_new
+
+// @f4 0x141e0a2a0
+namespace ns_hknpMinMaxQuadTree_operator_new {
+// src: PC_PDB_2019 0x141e0a2a0
+class hknpMinMaxQuadTree {
+public:
+    static void * operator new(unsigned __int64, void *);
+};
+
+void * hknpMinMaxQuadTree::operator new(unsigned __int64, void * arg1)
+{
+    return arg1;
+}
+}   // namespace ns_hknpMinMaxQuadTree_operator_new
+
+// @f4 0x141e0a2b0
+namespace ns_hknpMinMaxQuadTree_operator_delete {
+typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+
+void hknpMinMaxQuadTree_operator_delete(int64_t argument1)
+{
+  int64_t value1;
+
+  if (argument1 != 0) {
+    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x30));
+  }
+  return;
+}
+}   // namespace ns_hknpMinMaxQuadTree_operator_delete
+
+// @f4 0x141e0a2f0
+namespace ns_hknpMinMaxQuadTree_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hknpMinMaxQuadTree_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+void* target(void* self, uint32_t flags) {
+    hknpMinMaxQuadTree_dtor(self);
+    if ((flags & 1) && self) {
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, 0x30);
+    }
+    return self;
+}
+}   // namespace ns_hknpMinMaxQuadTree_scalar_deleting_dtor

@@ -1,0 +1,258 @@
+// Functions of Havok/behavior/behavior/generator/script/hkbScriptGenerator in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <xmmintrin.h>
+#include <windows.h>
+#include <new>
+
+// @f4 0x141ef2ab0
+namespace ns_hkbScriptGenerator_ctor_void {
+struct Object
+{
+    void* m0;
+    uint8_t pad8[0x48];
+    uint8_t m50;
+    uint8_t pad51[0x27];
+    void* volatile m78;
+    uint8_t pad80[0x8];
+    void* volatile m88;
+    uint8_t m90;
+    uint8_t pad91[0x7];
+    uint8_t m98;
+    uint8_t pad99[0x7];
+    uint8_t ma0;
+    uint8_t pada1[0x7];
+    uint8_t ma8;
+    uint8_t pada9[0x7];
+    uint8_t mb0;
+    uint8_t padb1[0x7];
+    int64_t mb8;
+    int64_t mc0;
+    uint32_t mc8;
+    int32_t mcc;
+};
+
+extern unsigned char hkbGenerator_vftable[];
+extern unsigned char hkbScriptGenerator_vftable[];
+void hkStringPtr_ctor_void(void*);
+void hkbGeneratorPartitionInfo_ctor_void(void*);
+void hkbNode_ctor_hkbNodeType(void*, int);
+
+void* hkbScriptGenerator_ctor_void(Object* obj)
+{
+    hkbNode_ctor_hkbNodeType(obj, 9);
+    obj->m0 = hkbGenerator_vftable;
+    hkbGeneratorPartitionInfo_ctor_void(&obj->m50);
+    obj->m0 = hkbScriptGenerator_vftable;
+    obj->m78 = 0;
+    obj->m88 = 0;
+    hkStringPtr_ctor_void(&obj->m90);
+    hkStringPtr_ctor_void(&obj->m98);
+    hkStringPtr_ctor_void(&obj->ma0);
+    hkStringPtr_ctor_void(&obj->ma8);
+    hkStringPtr_ctor_void(&obj->mb0);
+    obj->mb8 = -1;
+    obj->mc0 = -1;
+    obj->mc8 = 0xffffffff;
+    obj->mcc = 0;
+    return obj;
+}
+}   // namespace ns_hkbScriptGenerator_ctor_void
+
+// @f4 0x141ef2d70
+namespace ns_hkbScriptGenerator_getChildren {
+extern "C" {
+extern void* hkContainerHeapAllocator_s_alloc;
+void __fastcall hkArrayUtil_reserve(void* result, void* alloc, void* arr, int reqCap, int elemSize);
+}
+
+struct ChildInfo {
+    void* m_node;
+    void* m_propertyBag;
+    uint16_t m_flags;
+    uint8_t m_syncToParent;
+    uint8_t m_ignoreEvents;
+    uint32_t pad14;
+    ChildInfo() : m_node(0), m_propertyBag(0), m_flags(0), m_syncToParent(0), m_ignoreEvents(0) {}
+};
+
+__forceinline void construct(ChildInfo* p, int n) {
+    for (int i = 0; i < n; ++i) {
+        new (&p[i]) ChildInfo();
+    }
+}
+
+struct ChildInfoArray {
+    ChildInfo* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+
+    __forceinline void setSize(int n) {
+        int cap = m_capacityAndFlags & 0x3fffffff;
+        if (cap < n) {
+            int cap2 = cap + cap;
+            int newCap = (cap2 > n) ? cap2 : n;
+            int res;
+            hkArrayUtil_reserve(&res, &hkContainerHeapAllocator_s_alloc, this, newCap, (int)sizeof(ChildInfo));
+        }
+        construct(m_data + m_size, n - m_size);
+        m_size = n;
+    }
+};
+
+struct ChildrenInfo {
+    ChildInfoArray* m_childInfos;
+};
+
+struct Node {
+    uint8_t pad00[0x88];
+    void* m_child;
+
+    void getChildren(int flags, ChildrenInfo& childrenInfo);
+};
+
+// Populates the child info list with the node's single child generator.
+// src: PC_PDB_2019 0x141ef2d70
+void Node::getChildren(int flags, ChildrenInfo& childrenInfo) {
+    if (m_child != 0) {
+        childrenInfo.m_childInfos->setSize(1);
+        childrenInfo.m_childInfos->m_data[0].m_node = m_child;
+        if (flags & 1) {
+            childrenInfo.m_childInfos->m_data[0].m_syncToParent = 1;
+        }
+    }
+}
+}   // namespace ns_hkbScriptGenerator_getChildren
+
+// @f4 0x141ef2e60
+namespace ns_hkbScriptGenerator_isValid {
+extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
+
+uint8_t hkbScriptGenerator_isValid(int64_t argument1,uint64_t argument2,uint64_t argument3)
+{
+  if (*(int64_t *)(argument1 + 0x88) == 0) {
+    hkStringPtr_operator_assign_char((uint64_t)(argument3), (uint64_t)("You must specify a child generator."));
+    return 0;
+  }
+  return 1;
+}
+}   // namespace ns_hkbScriptGenerator_isValid
+
+// @f4 0x141ef2ea0
+namespace ns_hkbScriptGenerator_cloneNode {
+typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+extern void hkbScriptGenerator_ctor_hkbScriptGenerator(uint64_t, uint64_t);
+
+void hkbScriptGenerator_cloneNode(uint64_t argument1)
+{
+  int64_t value1;
+
+  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  value1 = ((Callback2R)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 8)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(0xd0));
+  if (value1 == 0) {
+    return;
+  }
+  hkbScriptGenerator_ctor_hkbScriptGenerator((uint64_t)(value1), (uint64_t)(argument1));
+  return;
+}
+}   // namespace ns_hkbScriptGenerator_cloneNode
+
+// @f4 0x141ef2ef0
+namespace ns_hkbScriptGenerator_updateSync {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+struct Object6;
+struct Object7;
+
+struct Object
+{
+    Object2* m0; // +0x0
+    void* m8; // +0x8
+};
+
+struct Object2
+{
+    uint8_t pad0[0x80];
+    void* m80; // +0x80
+};
+
+struct Object3
+{
+    uint8_t pad0[0x78];
+    Object7* m78; // +0x78
+    uint8_t pad80[0x8];
+    void* m88; // +0x88
+};
+
+struct Object4
+{
+    uint8_t pad0[0x78];
+    void* m78; // +0x78
+};
+
+struct Object5
+{
+    uint8_t pad0[0x58];
+    Object6* m58; // +0x58
+};
+
+struct Object6
+{
+    virtual void vf0();
+    virtual void* vf1(int);
+};
+
+struct Object7
+{
+    uint8_t pad0[0x8e];
+    unsigned char m8e; // +0x8e
+};
+
+extern int hkMemoryRouter_s_memoryRouter;
+void* hkString_memCpy(void*, void*, int);
+Object4* hkbBehaviorGraph_getNodeClone(void*, void*);
+void* hkbGeneratorSyncInfo_ctor_void(void*);
+extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
+
+void hkbScriptGenerator_updateSync(Object3* apArg1, Object* apArg2)
+{
+    void* value = apArg2->m8;
+    if (apArg2->m8 == 0)
+    {
+        value = apArg2->m0->m80;
+    }
+    Object4* result = (Object4*)(hkbBehaviorGraph_getNodeClone(value, apArg1->m88));
+    void* value8 = result->m78;
+    if (apArg1->m78 == 0)
+    {
+        void* value3 = result->m78;
+        Object5* result2 = (Object5*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        void* result3 = result2->m58->vf1(0xa8);
+        void* value7 = result3;
+        if (result3 != 0)
+        {
+            void* result4 = hkbGeneratorSyncInfo_ctor_void(result3);
+            value7 = result4;
+        }
+        apArg1->m78 = (Object7*)value7;
+        value8 = value3;
+    }
+    Object7* value9 = apArg1->m78;
+    hkString_memCpy(apArg1->m78, value8, 0xa8);
+    value9->m8e = 0;
+}
+}   // namespace ns_hkbScriptGenerator_updateSync
+
+// @f4 0x141ef2f80
+namespace ns_hkbScriptGenerator_canRecycleOutput {
+// Constant affirmative answer for the interior-cell world location query.
+bool hkbScriptGenerator_canRecycleOutput()
+{
+    return true;
+}
+}   // namespace ns_hkbScriptGenerator_canRecycleOutput

@@ -1,0 +1,2095 @@
+// Functions of shared/tesforms/objects/TESObjectCONT in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include <new>
+#include <stdint.h>
+#include "TESObjectREFR.h"
+#include "Setting.h"
+#include <string.h>
+#include "BaseFormComponent.h"
+#include "TESForm.h"
+#include "IKeywordFormBase.h"
+#include "NiPoint3.h"
+
+// @f4 0x140338c10
+namespace ns_lambda_3917b636_operator_call_TESObjectCONT {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3917b636_operator_call_TESObjectCONT(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_TESObjectCONT
+
+// @f4 0x140338c60
+namespace ns_lambda_4b841932_operator_call_TESObjectCONT {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_TESObjectCONT(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_TESObjectCONT
+
+// @f4 0x140338cb0
+namespace ns_TESObjectCONT_ctor {
+uint64_t TESBoundAnimObject_ctor();
+uint64_t TESContainer_ctor(uint64_t);
+uint64_t BGSLocalizedString_ctor_void(uint64_t);
+uint64_t BGSModelMaterialSwap_ctor(uint64_t);
+uint64_t TESWeightForm_ctor(uint64_t);
+uint64_t BGSDestructibleObjectForm_ctor(uint64_t);
+uint64_t BGSKeywordForm_ctor(uint64_t);
+uint64_t BGSForcedLocRefType_ctor(uint64_t);
+uint64_t BGSNativeTerminalForm_ctor(uint64_t);
+
+extern unsigned char TESFullName_vftable_2[];
+extern unsigned char BGSOpenCloseForm_vftable[];
+extern unsigned char BGSPropertySheet_vftable[];
+extern unsigned char TESObjectCONT_vftable[];
+extern unsigned char TESObjectCONT_vftable_2[];
+extern unsigned char TESObjectCONT_vftable_3[];
+extern unsigned char TESObjectCONT_vftable_4[];
+extern unsigned char TESObjectCONT_vftable_5[];
+extern unsigned char TESObjectCONT_vftable_6[];
+extern unsigned char TESObjectCONT_vftable_7[];
+extern unsigned char TESObjectCONT_vftable_8[];
+extern unsigned char TESObjectCONT_vftable_9[];
+extern unsigned char TESObjectCONT_vftable_10[];
+extern unsigned char TESObjectCONT_vftable_11[];
+extern unsigned char TESObjectCONT_vftable_12[];
+
+uint64_t TESObjectCONT_ctor(uint64_t arg1)
+{
+    TESBoundAnimObject_ctor();
+    TESContainer_ctor(arg1 + 0x68);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(TESFullName_vftable_2);
+    BGSLocalizedString_ctor_void(arg1 + 0x88);
+    BGSModelMaterialSwap_ctor(arg1 + 0x90);
+    TESWeightForm_ctor(arg1 + 0xd0);
+    BGSDestructibleObjectForm_ctor(arg1 + 0xe0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(BGSOpenCloseForm_vftable);
+    BGSKeywordForm_ctor(arg1 + 0xf8);
+    BGSForcedLocRefType_ctor(arg1 + 0x118);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = reinterpret_cast<uintptr_t>(BGSPropertySheet_vftable);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x130) = 0;
+    BGSNativeTerminalForm_ctor(arg1 + 0x138);
+    *reinterpret_cast<uint8_t*>(arg1 + 0x1a) = 0x1f;
+    *reinterpret_cast<uint8_t*>(arg1 + 0x149) = 0;
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x68) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_2);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x80) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_3);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x90) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_4);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xd0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_5);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xe0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_6);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xf0) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_7);
+    *reinterpret_cast<uint64_t*>(arg1 + 0xf8) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_8);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x100) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_9);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x118) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_10);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x128) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_11);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x138) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_12);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x150) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x158) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x160) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x168) = static_cast<uint64_t>(0);
+    return arg1;
+}
+}   // namespace ns_TESObjectCONT_ctor
+
+// @f4 0x140338e60
+namespace ns_TESObjectCONT_dtor {
+struct BaseFormComponent;
+void ConstructBaseFormComponent(BaseFormComponent *);
+void TESObjectCONT_dtor(uint8_t *self);
+
+extern uint8_t BaseFormComponent_vftable;
+extern uint8_t BGSOpenCloseForm_vftable;
+extern uint8_t TESObjectCONT_vftable;
+extern uint8_t TESObjectCONT_vftable_2;
+extern uint8_t TESObjectCONT_vftable_3;
+extern uint8_t TESObjectCONT_vftable_4;
+extern uint8_t TESObjectCONT_vftable_5;
+extern uint8_t TESObjectCONT_vftable_6;
+extern uint8_t TESObjectCONT_vftable_7;
+extern uint8_t TESObjectCONT_vftable_8;
+extern uint8_t TESObjectCONT_vftable_9;
+extern uint8_t TESObjectCONT_vftable_10;
+extern uint8_t TESObjectCONT_vftable_11;
+void BGSModelMaterialSwap_dtor(uint8_t *);
+void BGSPropertySheet_dtor(uint8_t *);
+void BGSDestructibleObjectForm_dtor(uint8_t *);
+void BGSKeywordForm_dtor(uint8_t *);
+void TESContainer_dtor(uint8_t *);
+
+void TESBoundAnimObject_dtor(uint8_t *);
+void BSFixedStringCS_dtor(uint8_t *);
+
+void TESObjectCONT_dtor(uint8_t *self)
+{
+    *(uint8_t ***)self = (uint8_t **)(&TESObjectCONT_vftable);
+    *(uint8_t ***)(self + 0x68) = (uint8_t **)(&TESObjectCONT_vftable_2);
+    *(uint8_t ***)(self + 0x80) = (uint8_t **)(&TESObjectCONT_vftable_3);
+    *(uint8_t ***)(self + 0x90) = (uint8_t **)(&TESObjectCONT_vftable_4);
+    *(uint8_t ***)(self + 0xd0) = (uint8_t **)(&TESObjectCONT_vftable_5);
+    *(uint8_t ***)(self + 0xe0) = (uint8_t **)(&TESObjectCONT_vftable_6);
+    *(uint8_t ***)(self + 0xf0) = (uint8_t **)(&TESObjectCONT_vftable_7);
+    *(uint8_t ***)(self + 0xf8) = (uint8_t **)(&TESObjectCONT_vftable_8);
+    *(uint8_t ***)(self + 0x100) = (uint8_t **)(&TESObjectCONT_vftable_9);
+    *(uint8_t ***)(self + 0x118) = (uint8_t **)(&TESObjectCONT_vftable_10);
+    *(uint8_t ***)(self + 0x128) = (uint8_t **)(&TESObjectCONT_vftable_11);
+    *(uint8_t ***)(self + 0x138) = (uint8_t **)(&BaseFormComponent_vftable);
+    BGSPropertySheet_dtor((uint8_t *)(self + 0x128));
+    *(uint8_t ***)(self + 0x118) = (uint8_t **)(&BaseFormComponent_vftable);
+    BGSKeywordForm_dtor((uint8_t *)(self + 0xf8));
+    *(uint8_t ***)(self + 0xf0) = (uint8_t **)(&BGSOpenCloseForm_vftable);
+    BGSDestructibleObjectForm_dtor((uint8_t *)(self + 0xe0));
+    ConstructBaseFormComponent((BaseFormComponent *)((uint8_t *)(self + 0xd0)));
+    BGSModelMaterialSwap_dtor((uint8_t *)(self + 0x90));
+    BSFixedStringCS_dtor((uint8_t *)(self + 0x88));
+    *(uint8_t ***)(self + 0x80) = (uint8_t **)(&BaseFormComponent_vftable);
+    TESContainer_dtor((uint8_t *)(self + 0x68));
+    TESBoundAnimObject_dtor((uint8_t *)self);
+    return;
+}
+}   // namespace ns_TESObjectCONT_dtor
+
+// @f4 0x140338fb0
+namespace ns_TESObjectCONT_InitializeData {
+// Sets a container form's data to its defaults: no container flags, no sounds, no contains-only list.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types; fields after CommonLibF4 TESBoundObjects.h and TESBoundAnimObjects.h.
+class BGSSoundDescriptorForm;
+class BGSListForm;
+
+struct CONT_DATA
+{
+    int8_t contFlags;
+};
+
+// src: RTTI (TESObjectCONT)
+class TESObjectCONT
+{
+public:
+    void InitializeData();
+
+    unsigned char unknown000[0x149];
+    CONT_DATA data;
+    unsigned char unknown14A[0x6];
+    BGSSoundDescriptorForm* openSound;
+    BGSSoundDescriptorForm* closeSound;
+    BGSSoundDescriptorForm* takeAllSound;
+    BGSListForm* containsOnlyList;
+};
+
+void TESObjectCONT::InitializeData()
+{
+    data.contFlags = 0;
+    openSound = 0;
+    closeSound = 0;
+    takeAllSound = 0;
+    containsOnlyList = 0;
+}
+}   // namespace ns_TESObjectCONT_InitializeData
+
+// @f4 0x140338fe0
+namespace ns_TESObjectCONT_Load {
+// src: RTTI (TESObjectCONT, vtable slot 9). Loads a container record from
+// the plugin file: reads every chunk, including the item list chunks.
+
+struct TESFile
+{
+    uint64_t unk000[86];
+    uint16_t version;            // +0x2b0
+    uint16_t unk2b2;
+    uint32_t unk2b4;
+    uint32_t chunkSize;          // +0x2b8
+};
+
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+struct ContextSave
+{
+    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
+    void Restore() { etMemContextS_2 = old; }
+    uint32_t old;
+};
+
+struct ScrapBuffer
+{
+    char* data;
+};
+
+struct ContainerObjectData
+{
+    uint64_t value;
+};
+
+struct ContainerItemEntry
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void*    extraData;          // +0x10
+};
+
+class ContFormPart
+{
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
+    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
+    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
+    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
+    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
+    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
+    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
+    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
+    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
+    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+
+    void TESForm_LoadData(TESFile* file, uint8_t* data, int count);
+    void TESForm_LoadVMData(TESFile* file);
+    void TESForm_LoadSoundTagComponent(TESFile* file);
+    void TESForm_LoadForm(TESFile* file);
+    void TESForm_SetInitialized(uint32_t value);
+    void* TESForm_GetFormComponent_TESForm_2(uint32_t type);
+
+    uint64_t unk08[15];
+};
+
+class ContFullName
+{
+public:
+    virtual void Unk00();
+    uint64_t name;
+};
+
+class ContModel
+{
+public:
+    virtual void Unk00();
+    uint64_t unk08[5];
+    uint64_t sound;              // +0x30
+    float    scale;              // +0x38
+    uint32_t unk3c;
+    uint64_t unk40[2];
+};
+
+class ContDestructible
+{
+public:
+    virtual void Unk00();
+    uint64_t unk08[2];
+};
+
+class ContKeywords
+{
+public:
+    virtual void Unk00();
+    void BGSKeywordForm_Load(TESFile* file);
+    uint64_t unk08[4];
+    uint64_t pickupSound;        // +0x28
+};
+
+class ContPropertySheet
+{
+public:
+    virtual void Unk00();
+    uint64_t unk08[2];
+};
+
+class TESObjectCONT : public ContFormPart, public ContFullName, public ContModel, public ContDestructible,
+                     public ContKeywords, public ContPropertySheet
+{
+public:
+    bool Load(TESFile* file);
+
+    uint64_t closeSound;         // +0x140
+    uint8_t  unk148;
+    uint8_t  data;               // +0x149
+    uint8_t  unk14a[6];
+    uint64_t openSound;          // +0x150
+    uint64_t lockSound;          // +0x158
+    uint64_t takeAllSound;       // +0x160
+    uint64_t unk168;             // +0x168
+};
+
+uint8_t TESFile_GetTESForm(TESFile* file);
+int32_t TESFile_GetTESChunk(TESFile* file);
+bool    TESFile_NextChunk(TESFile* file);
+bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+void    BGSDestructibleObjectForm_LoadChunk(ContDestructible* destructible, TESFile* file);
+void    TESFullName_LoadFullNameChunk(ContFullName* fullName, TESFile* file);
+void    TESModel_LoadModelChunk(ContModel* model, TESFile* file);
+void    BGSPropertySheet_Load(ContPropertySheet* sheet, TESFile* file);
+void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
+void    TESFile_GetChunkFormID_BGSListForm(TESFile* file, uint64_t* field);
+void    TESContainer_AllocateNewContainerArray(void* items, uint32_t count);
+ContainerItemEntry* TESContainer_AddObject_CONTAINER_OBJECT_FILE(void* items, ContainerObjectData* entry);
+void*   ContainerItemExtra_ctor(void* mem);
+void    ContainerItemExtra_Load(void* extra, TESFile* file);
+void*   AllocateDefaultAlignedBytes(uint64_t size);
+extern ContainerItemEntry* plastloaded_TESObjectCONT;
+
+bool TESObjectCONT::Load(TESFile* file)
+{
+    if (TESFile_GetTESForm(file) != 0x1f)
+        return false;
+    TESForm_LoadForm(file);
+    TESForm_SetInitialized(0);
+    int32_t chunk = TESFile_GetTESChunk(file);
+    while (chunk) {
+        switch (chunk) {
+        case 'CMAD':
+        case 'DTSD':
+        case 'TSED':
+            BGSDestructibleObjectForm_LoadChunk(static_cast<ContDestructible*>(this), file);
+            break;
+        case 'CDOM':
+            {
+                float value = 0.0f;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                static_cast<ContModel*>(this)->scale = value;
+            }
+            break;
+        case 'ATAD':
+            TESForm_LoadData(file, &data, 1);
+            break;
+        case 'DAMV':
+            TESForm_LoadVMData(file);
+            break;
+        case 'DDOM':
+        case 'LDOM':
+        case 'DSOM':
+        case 'TDOM':
+            TESModel_LoadModelChunk(static_cast<ContModel*>(this), file);
+            break;
+        case 'DEOC':
+        case 'OTNC':
+        case 'TCOC':
+            {
+                ContextSave context(0x62);
+                switch (TESFile_GetTESChunk(file)) {
+                case 'TCOC':
+                    {
+                        uint32_t count = 0;
+                        TESFile_GetChunkData_void_u_int(file, &count, 4);
+                        if (count)
+                            TESContainer_AllocateNewContainerArray(TESForm_GetFormComponent_TESForm_2('TNCC'), count);
+                    }
+                    break;
+                case 'OTNC':
+                    {
+                        ContainerObjectData entry = ContainerObjectData();
+                        TESFile_GetChunkData_void_u_int(file, &entry, 8);
+                        plastloaded_TESObjectCONT = TESContainer_AddObject_CONTAINER_OBJECT_FILE(TESForm_GetFormComponent_TESForm_2('TNCC'), &entry);
+                    }
+                    break;
+                case 'DEOC':
+                    if (plastloaded_TESObjectCONT) {
+                        void* mem = AllocateDefaultAlignedBytes(0x18);
+                        void* extra = mem ? ContainerItemExtra_ctor(mem) : 0;
+                        plastloaded_TESObjectCONT->extraData = extra;
+                        ContainerItemExtra_Load(extra, file);
+                        plastloaded_TESObjectCONT = 0;
+                    }
+                    break;
+                }
+                context.Restore();
+            }
+            break;
+        case 'DIDE':
+            {
+                ContextSave context(0x62);
+                ScrapBuffer buffer;
+                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                char* text = buffer.data;
+                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                SetFormEditorID(text);
+                MemoryManager_AutoScrapBuffer_dtor(&buffer);
+                context.Restore();
+            }
+            break;
+        case 'DNBO':
+            LoadBounds(file);
+            break;
+        case 'ETBO':
+        case 'LMBO':
+        case 'TLBO':
+            {
+                void* objectTemplate = GetObjectTemplate();
+                if (objectTemplate)
+                    BGSMod_Template_Items_Load(objectTemplate, file);
+            }
+            break;
+        case 'LLUF':
+            TESFullName_LoadFullNameChunk(static_cast<ContFullName*>(this), file);
+            break;
+        case 'MANO':
+            TESFile_GetChunkFormID_BGSListForm(file, &unk168);
+            break;
+        case 'MANQ':
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                lockSound = value;
+            }
+            break;
+        case 'MANS':
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                openSound = value;
+            }
+            break;
+        case 'MANT':
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                takeAllSound = value;
+            }
+            break;
+        case 'MRTN':
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                closeSound = value;
+            }
+            break;
+        case 'NRTP':
+            LoadPattern(file);
+            break;
+        case 'PYTF':
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                pickupSound = value;
+            }
+            break;
+        case 'PCTS':
+            TESForm_LoadSoundTagComponent(file);
+            break;
+        case 'SDOM':
+            {
+                uint32_t value = 0;
+                TESFile_GetChunkData_void_u_int(file, &value, 4);
+                static_cast<ContModel*>(this)->sound = value;
+            }
+            break;
+        case 'SPRP':
+            BGSPropertySheet_Load(static_cast<ContPropertySheet*>(this), file);
+            break;
+        case 'ZISK':
+            BGSKeywordForm_Load(file);
+            break;
+        }
+        if (!TESFile_NextChunk(file))
+            break;
+        chunk = TESFile_GetTESChunk(file);
+    }
+    return true;
+}
+}   // namespace ns_TESObjectCONT_Load
+
+// @f4 0x1403395d0
+namespace ns_TESObjectCONT_InitItemImpl {
+struct TESFile;
+struct TESForm;
+struct BGSListForm;
+struct BGSSoundDescriptorForm;
+
+struct TESObjectCONT
+{
+    void* vftable;                    // 0x0
+    unsigned char basePad[8];         // 0x8
+    union
+    {
+        unsigned int iFormFlags;               // 0x10
+        struct
+        {
+            unsigned int flagPad0 : 3;
+            unsigned int bInitialized : 1;
+            unsigned int flagPad1 : 28;
+        };
+    };
+    unsigned char formPad[0x13C];     // 0x14
+    BGSSoundDescriptorForm* pOpenSound;     // 0x150
+    BGSSoundDescriptorForm* pCloseSound;    // 0x158
+    BGSSoundDescriptorForm* pTakeAllSound;  // 0x160
+    BGSListForm* pContainsOnlyList;         // 0x168
+};
+
+extern TESFile* TESForm_GetFile(TESObjectCONT* form, int fileIndex);
+extern void TESForm_AddCompileIndex(unsigned int* formID, TESFile* file);
+extern BGSSoundDescriptorForm* BGSAudio_GetSoundDescriptor_u_int(unsigned int formID);
+extern TESForm* TESForm_GetFormByNumericID(unsigned int formID);
+extern void TESForm_SetInitialized(TESObjectCONT* form, bool initialized);
+extern unsigned char TESForm_RTTI_Type_Descriptor[];
+extern unsigned char BGSListForm_RTTI_Type_Descriptor[];
+extern __int64 RTDynamicCast(__int64 object, int vfOffset, __int64 fromType, __int64 toType, int isReference);
+
+// src: PDB 1.10.155 - TESObjectCONT::InitItemImpl
+void TESObjectCONT_InitItemImpl(TESObjectCONT* self)
+{
+    unsigned char initByte = (unsigned char)(self->iFormFlags >> 3);
+    if ((initByte & 1) == 0)
+    {
+        unsigned int tempint;
+
+        tempint = (unsigned int)self->pOpenSound;
+        if (tempint != 0)
+        {
+            TESFile* file = TESForm_GetFile(self, -1);
+            TESForm_AddCompileIndex(&tempint, file);
+            self->pOpenSound = BGSAudio_GetSoundDescriptor_u_int(tempint);
+        }
+
+        tempint = (unsigned int)self->pCloseSound;
+        if (tempint != 0)
+        {
+            TESFile* file = TESForm_GetFile(self, -1);
+            TESForm_AddCompileIndex(&tempint, file);
+            self->pCloseSound = BGSAudio_GetSoundDescriptor_u_int(tempint);
+        }
+
+        tempint = (unsigned int)self->pTakeAllSound;
+        if (tempint != 0)
+        {
+            TESFile* file = TESForm_GetFile(self, -1);
+            TESForm_AddCompileIndex(&tempint, file);
+            self->pTakeAllSound = BGSAudio_GetSoundDescriptor_u_int(tempint);
+        }
+
+        tempint = (unsigned int)self->pContainsOnlyList;
+        if (tempint != 0)
+        {
+            TESFile* file = TESForm_GetFile(self, -1);
+            TESForm_AddCompileIndex(&tempint, file);
+            TESForm* form = TESForm_GetFormByNumericID(tempint);
+            self->pContainsOnlyList = (BGSListForm*)RTDynamicCast(
+                (__int64)form, 0, (__int64)TESForm_RTTI_Type_Descriptor, (__int64)BGSListForm_RTTI_Type_Descriptor, 0);
+        }
+
+        TESForm_SetInitialized(self, true);
+    }
+}
+}   // namespace ns_TESObjectCONT_InitItemImpl
+
+// @f4 0x140339720
+namespace ns_TESObjectCONT_CanActivate {
+struct TESForm {
+    void* vtable;
+    void* sourceFiles;
+    uint32_t flags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    uint8_t formType;
+
+    TESForm* AsActor() { return formType == 0x41 ? this : 0; }
+};
+
+struct TargetData {
+    uint8_t unk00[8];
+    void* faction;
+    uint8_t flags;
+};
+
+extern TESForm* TESObjectREFR_pPlayerRefr;
+extern void* pLockpick;
+
+TargetData* TESObjectREFR_GetLock(void* target);
+bool TESObjectREFR_IsAnOwner(void* target, TESForm* actor, bool first, bool second);
+bool Actor_HasObjects(TESForm* actor, void* faction, void* unknown, int count, int mode, uint32_t* result);
+
+bool TESObjectCONT_CanActivate(void* owner, void* target, TESForm* form, bool checkPlayerFaction)
+{
+    if (!form || !form->AsActor()) {
+        return false;
+    }
+    TargetData* data = TESObjectREFR_GetLock(target);
+    if (!data || !(data->flags & 1)) {
+        return true;
+    }
+    TESForm* actor = form->AsActor();
+    if (form != TESObjectREFR_pPlayerRefr && TESObjectREFR_IsAnOwner(target, actor, true, true)) {
+        return true;
+    }
+    uint32_t result = 0;
+    if (data->faction && Actor_HasObjects(actor, data->faction, 0, 1, 0, &result)) {
+        return true;
+    }
+    if (checkPlayerFaction && Actor_HasObjects(actor, pLockpick, 0, 1, 0, &result)) {
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_TESObjectCONT_CanActivate
+
+// @f4 0x140339c60
+namespace ns_TESObjectCONT_GetActivateText {
+class Actor;
+class BGSLocalizedString;
+class ExtraLock;
+class PlayerCharacter;
+class TESForm;
+struct REFR_LOCK;
+extern class ExtraLock *TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(TESObjectREFR *self);
+extern struct REFR_LOCK *TESObjectREFR_GetLock(TESObjectREFR const *self);
+extern int REFR_LOCK_GetLockLevel(REFR_LOCK const *self, class TESObjectREFR *apOwner);
+extern int TESObjectREFR_GetInventoryCount(TESObjectREFR const *self, bool abPlayableCount,
+                         bool abEquippedCount);
+extern bool TESObjectREFR_IsCrimeToActivate(TESObjectREFR *self);
+extern class Actor *PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(PlayerCharacter *self);
+extern bool PlayerCharacter_ObjectCloseEnoughToPickUp(PlayerCharacter const *self,
+                          class TESObjectREFR const *apRef);
+extern class TESForm *TESObjectREFR_GetOwnerRawForm(TESObjectREFR const *self);
+extern char const *TESObjectREFR_GetDisplayFullName(TESObjectREFR *self);
+extern char const *TESFullName_GetFullName_TESForm(class TESForm const *apObj);
+
+extern bool TESObjectREFR_HasObjectId(TESObjectREFR const *self, unsigned int aId,
+                          bool abSkipRefHandleCheck);
+extern char const *BGSLocalizedString_QString(BGSLocalizedString const *self);
+class BGSLocalizedString {
+  const char *data;
+};
+class TESForm {
+public:
+  char record[20];
+  unsigned formID;
+};
+class Key : public TESForm {
+public:
+  char properties[88];
+  BGSLocalizedString fullName;
+};
+struct REFR_LOCK {
+  unsigned char cBaseLevel;
+  Key *pKey;
+  unsigned char cFlags;
+  bool IsLocked() const { return (cFlags & 1) != 0; }
+};
+class ExtraLock {
+public:
+  char extraData[24];
+  REFR_LOCK *lock;
+};
+class PlayerCharacter : public TESObjectREFR {};
+extern PlayerCharacter *pPlayer_2;
+extern const char *sContainerActivate_uValue_str, *sTakeAll_uValue_str, *sStealFrom_uValue_str,
+    *sUnlock_uValue_str, *sSearch_uValue_str, *sEmpty_uValue_str;
+extern Setting *pLockLevelNames[];
+class DynamicMemoryManagementPol;
+template <class T, int Max, class Policy> class BSStringT {
+public:
+  T *text;
+  int SPrintF(const char *, ...);
+  const char *c_str() const { return text ? text : ""; }
+};
+typedef BSStringT<char, -1, DynamicMemoryManagementPol> BSString;
+class TESObjectCONT {
+public:
+  virtual bool GetActivateText(TESObjectREFR *, BSString &);
+  char formState[0x141];
+  struct {
+    signed char cFlags;
+  } Data;
+};
+// src: PC_PDB_2019 0x140339c60
+bool TESObjectCONT::GetActivateText(TESObjectREFR *apItemActivated,
+                                    BSString &arstrResultString) {
+  REFR_LOCK *lock = TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)
+                        ? TESObjectREFR_GetExtraLock_TESObjectREFR_ExtraData(apItemActivated)->lock
+                        : TESObjectREFR_GetLock(apItemActivated);
+  bool locked = lock && lock->IsLocked();
+  int level = lock ? REFR_LOCK_GetLockLevel(lock, apItemActivated) : 9;
+  bool empty = TESObjectREFR_GetInventoryCount(apItemActivated, false, false) == 0;
+  bool crime = TESObjectREFR_IsCrimeToActivate(apItemActivated);
+  bool command = PlayerCharacter_GetActorDoingPlayerCommand_PlayerCharacter(pPlayer_2) &&
+                 !PlayerCharacter_ObjectCloseEnoughToPickUp(pPlayer_2, apItemActivated) && !locked &&
+                 !crime;
+  TESForm *owner = TESObjectREFR_GetOwnerRawForm(apItemActivated);
+  const char *ptargetString = TESObjectREFR_GetDisplayFullName(apItemActivated);
+  char buffer[260] = {0};
+  if (owner &&
+      (static_cast<unsigned char>(static_cast<unsigned>(Data.cFlags) >> 2) &
+       1)) {
+    const char *ownerMarker = strstr(sContainerActivate_uValue_str, "[$OWNER]");
+    const char *containerMarker = strstr(sContainerActivate_uValue_str, "[$CONTAINER]");
+    size_t length = strlen(sContainerActivate_uValue_str);
+    unsigned i = 0;
+    for (const char *cursor = sContainerActivate_uValue_str;
+         size_t(cursor - sContainerActivate_uValue_str) < length;) {
+      if (cursor == ownerMarker) {
+        const char *name = TESFullName_GetFullName_TESForm(owner);
+        strcpy_s(buffer + i, 260 - i, name);
+        i += static_cast<unsigned>(strlen(name));
+        cursor += 8;
+      } else if (cursor == containerMarker) {
+        const char *name = TESObjectREFR_GetDisplayFullName(apItemActivated);
+        strcpy_s(buffer + i, 260 - i, name);
+        i += static_cast<unsigned>(strlen(name));
+        cursor += 12;
+      } else
+        buffer[i++] = *cursor++;
+    }
+    buffer[i] = '\0';
+    ptargetString = buffer;
+  }
+  if (command)
+    arstrResultString.SPrintF("%s\n%s", ptargetString, sTakeAll_uValue_str);
+  else if (crime)
+    arstrResultString.SPrintF("%s\n%s", ptargetString, sStealFrom_uValue_str);
+  else if (locked)
+    arstrResultString.SPrintF("%s\n%s", ptargetString, sUnlock_uValue_str);
+  else
+    arstrResultString.SPrintF("%s\n%s", ptargetString, sSearch_uValue_str);
+  if (empty)
+    arstrResultString.SPrintF("%s\n%s", arstrResultString.c_str(),
+                              sEmpty_uValue_str);
+  else if (locked) {
+    const char *description =
+        lock->pKey && TESObjectREFR_HasObjectId(pPlayer_2, lock->pKey->formID, true)
+            ? BGSLocalizedString_QString(&lock->pKey->fullName)
+            : pLockLevelNames[level]->uValue.str;
+    arstrResultString.SPrintF("%s\n[%s]", arstrResultString.c_str(),
+                              description);
+  }
+  return true;
+}
+}   // namespace ns_TESObjectCONT_GetActivateText
+
+// @f4 0x140339ff0
+namespace ns_TESObjectCONT_HandleOpenStart {
+uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint64_t);
+
+uint64_t TESObjectCONT_HandleOpenStart(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    if (!(static_cast<uint8_t>(arg4) != 0)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x60);
+        if (!(value1 == 0)) {
+            if (!(arg2 == 0)) {
+                return TESObjectREFR_PlayOneShotSoundAtRef(arg2, value1, arg3, arg4);
+            }
+            return arg2;
+        }
+        return arg2;
+    }
+    return arg2;
+}
+}   // namespace ns_TESObjectCONT_HandleOpenStart
+
+// @f4 0x14033a020
+namespace ns_TESObjectCONT_HandleCloseStart {
+uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint64_t);
+
+uint64_t TESObjectCONT_HandleCloseStart(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+{
+    if (!(static_cast<uint8_t>(arg4) != 0)) {
+        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x68);
+        if (!(value1 == 0)) {
+            if (!(arg2 == 0)) {
+                return TESObjectREFR_PlayOneShotSoundAtRef(arg2, value1, arg3, arg4);
+            }
+            return arg2;
+        }
+        return arg2;
+    }
+    return arg2;
+}
+}   // namespace ns_TESObjectCONT_HandleCloseStart
+
+// @f4 0x14033a050
+namespace ns_TESObjectCONT_HandleOpenFinish {
+extern void* TESObjectREFR_pPlayerRefr;
+void BGSOpenCloseForm_AutoCloseRef(void* object);
+
+void TESObjectCONT_HandleOpenFinish(void* unused, void* first, void* second)
+{
+    if (first != NULL && second != NULL && second != TESObjectREFR_pPlayerRefr && second == first)
+    {
+        BGSOpenCloseForm_AutoCloseRef(first);
+    }
+}
+}   // namespace ns_TESObjectCONT_HandleOpenFinish
+
+// @f4 0x14033a1c0
+namespace ns_lambda_0326e7bb_operator_call {
+struct Target;
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_0326e7bb_operator_call(Target** slot)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_0326e7bb_operator_call
+
+// @f4 0x14033a1f0
+namespace ns_lambda_86400717_operator_call {
+struct Target;
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_86400717_operator_call(Target** slot)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_86400717_operator_call
+
+// @f4 0x14033a210
+namespace ns_GetComponentsCONT {
+class TESBoundObject : public TESForm
+{
+public:
+    uint64_t unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58;
+    uint64_t unk60;
+};
+
+class TESContainer : public BaseFormComponent
+{
+public:
+    uint64_t unk08, unk10;
+};
+
+class TESFullName : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSModelMaterialSwap : public BaseFormComponent
+{
+public:
+    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38;
+};
+
+class TESWeightForm : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSDestructibleObjectForm : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSOpenCloseForm
+{
+public:
+    virtual ~BGSOpenCloseForm();
+};
+
+class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
+{
+public:
+    uint64_t unk10, unk18;
+};
+
+class BGSForcedLocRefType : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSPropertySheet : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+class BGSNativeTerminalForm : public BaseFormComponent
+{
+public:
+    uint64_t unk08;
+};
+
+// The first part of the class: up to the components this function returns.
+class TESObjectCONT :
+    public TESBoundObject,
+    public TESContainer,
+    public TESFullName,
+    public BGSModelMaterialSwap,
+    public TESWeightForm,
+    public BGSDestructibleObjectForm,
+    public BGSOpenCloseForm,
+    public BGSKeywordForm,
+    public BGSForcedLocRefType,
+    public BGSPropertySheet,
+    public BGSNativeTerminalForm
+{
+};
+
+enum COMPONENT_ID
+{
+    COMPONENT_ID_CCNT = 0x544e4343,   // the container contents
+    COMPONENT_ID_CFLR = 0x524c4643,   // the forced location reference type
+    COMPONENT_ID_CNTR = 0x52544e43,   // the native terminal
+    COMPONENT_ID_CPRS = 0x53525043,   // the property sheet
+};
+
+// src: reasoned name (the callback table holds one such function per form type; its sibling for furniture is GetComponentsFURN).
+// Returns the component with the given id of a container, or null.
+BaseFormComponent* GetComponentsCONT(TESForm* form, unsigned int componentID)
+{
+    TESObjectCONT* const item = static_cast<TESObjectCONT*>(form);
+    BaseFormComponent* component = 0;
+    if (componentID == COMPONENT_ID_CCNT)
+        component = static_cast<TESContainer*>(item);
+    else if (componentID == COMPONENT_ID_CFLR)
+        component = static_cast<BGSForcedLocRefType*>(item);
+    else if (componentID == COMPONENT_ID_CNTR)
+        component = static_cast<BGSNativeTerminalForm*>(item);
+    else if (componentID == COMPONENT_ID_CPRS)
+        component = static_cast<BGSPropertySheet*>(item);
+    return component;
+}
+}   // namespace ns_GetComponentsCONT
+
+// @f4 0x14033a280
+namespace ns_lambda_df0cad45_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_df0cad45_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_df0cad45_operator_call
+
+// @f4 0x14033a300
+namespace ns_lambda_de8984bc_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_de8984bc_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_de8984bc_operator_call
+
+// @f4 0x14033a380
+namespace ns_lambda_c6e5f4f4_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_c6e5f4f4_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_c6e5f4f4_operator_call
+
+// @f4 0x14033a400
+namespace ns_lambda_b8b2a12d_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_23;
+
+void BSResource_Streamer_RescheduleEntry_TES_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_b8b2a12d_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_TES_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_23) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_b8b2a12d_operator_call
+
+// @f4 0x14033a480
+namespace ns_lambda_4873373a_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_16;
+
+void BSResource_Streamer_RescheduleEntry_TES(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_4873373a_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_TES(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_16) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_4873373a_operator_call
+
+// @f4 0x14033a530
+namespace ns_lambda_acfab972_operator_call {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+
+bool lambda_acfab972_operator_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_acfab972_operator_call
+
+// @f4 0x14033a580
+namespace ns_lambda_acfab972_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_acfab972_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_acfab972_helper_func_cdecl
+
+// @f4 0x14033a600
+namespace ns_lambda_2370a67e_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_2370a67e_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_2370a67e_operator_call
+
+// @f4 0x14033a620
+namespace ns_lambda_2370a67e_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_2370a67e_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_2370a67e_helper_func_cdecl
+
+// @f4 0x14033a650
+namespace ns_lambda_a77aeb9d_operator_call {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+
+bool lambda_a77aeb9d_operator_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_a77aeb9d_operator_call
+
+// @f4 0x14033a6a0
+namespace ns_lambda_a77aeb9d_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_a77aeb9d_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_a77aeb9d_helper_func_cdecl
+
+// @f4 0x14033a700
+namespace ns_lambda_5514300b_operator_call {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_5514300b_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    return true;
+}
+}   // namespace ns_lambda_5514300b_operator_call
+
+// @f4 0x14033a720
+namespace ns_lambda_5514300b_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_5514300b_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    return true;
+}
+}   // namespace ns_lambda_5514300b_helper_func_cdecl
+
+// @f4 0x14033a750
+namespace ns_lambda_f0ae78e4_operator_call {
+// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_f0ae78e4_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    return true;
+}
+}   // namespace ns_lambda_f0ae78e4_operator_call
+
+// @f4 0x14033a770
+namespace ns_lambda_f0ae78e4_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_f0ae78e4_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    return true;
+}
+}   // namespace ns_lambda_f0ae78e4_helper_func_cdecl
+
+// @f4 0x14033a7c0
+namespace ns_lambda_a5be97c7_operator_call {
+class TESForm;
+class FormEntryArray;
+
+struct FormEntry {
+    TESForm* form;
+};
+
+struct FormTypeCollector {
+    const uint8_t* formType;
+    FormEntryArray** output;
+};
+
+uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
+
+// src: reasoned name from comparing the form type before appending its entry.
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+{
+    const uint8_t wantedType = *collector->formType;
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    if (entryType == wantedType) {
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_a5be97c7_operator_call
+
+// @f4 0x14033a800
+namespace ns_lambda_9ffe05d8_operator_call {
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
+
+int lambda_9ffe05d8_operator_call(void* apArg1)
+{
+    apArg1 = *(void**)*(void**)(apArg1);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
+    return 1;
+}
+}   // namespace ns_lambda_9ffe05d8_operator_call
+
+// @f4 0x14033a840
+namespace ns_lambda_ab97484f_operator_call {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target*** target;
+};
+
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int lambda_ab97484f_operator_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    return 1;
+}
+}   // namespace ns_lambda_ab97484f_operator_call
+
+// @f4 0x14033a870
+namespace ns_TESFile_GetChunkFormID_BGSListForm {
+bool TESFile_GetChunkData_void_u_int(void* source, uint32_t* out, uint32_t size);
+
+bool TESFile_GetChunkFormID_BGSListForm(void* source, uint64_t* out)
+{
+    uint32_t value = 0;
+    bool ok = TESFile_GetChunkData_void_u_int(source, &value, 4);
+    if (ok)
+        *out = value;
+    return ok;
+}
+}   // namespace ns_TESFile_GetChunkFormID_BGSListForm
+
+// @f4 0x14033a8b0
+namespace ns_ConcreteFormFactory_TESObjectCONT_31_ctor {
+class TESForm;
+class TESObjectCONT;
+
+// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
+class IFormFactory {
+public:
+    IFormFactory(const char* name)
+        : name(name)
+    {
+    }
+
+    virtual TESForm* Create() = 0;
+
+    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
+    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+    const char* name;
+};
+
+// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
+void IFormFactory_dtor(IFormFactory* factory);
+
+// The factory of the forms of type FormType, which are T objects.  src: RTTI
+template <class T, int FormType>
+class ConcreteFormFactory : public IFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    virtual TESForm* Create();
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+ConcreteFormFactory<TESObjectCONT, 31>::ConcreteFormFactory(const char* name)
+    : IFormFactory(name)
+{
+    RegisterFormFactory(31, this);
+}
+}   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_ctor
+
+// @f4 0x14033a920
+namespace ns_ConcreteFormFactory_TESObjectCONT_31_dtor {
+class TESForm;
+class TESObjectCONT;
+
+// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
+class IFormFactory {
+public:
+    IFormFactory(const char* name)
+        : name(name)
+    {
+    }
+
+    virtual TESForm* Create() = 0;
+
+    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
+    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+    const char* name;
+};
+
+// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
+void IFormFactory_dtor(IFormFactory* factory);
+
+// The factory of the forms of type FormType, which are T objects.  src: RTTI
+template <class T, int FormType>
+class ConcreteFormFactory : public IFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    virtual TESForm* Create();
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+ConcreteFormFactory<TESObjectCONT, 31>::~ConcreteFormFactory()
+{
+    IFormFactory_UnregisterFormFactory(31);
+    IFormFactory_dtor(this);
+}
+}   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_dtor
+
+// @f4 0x14033aa00
+namespace ns_ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor {
+class TESObjectCONT;
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void IFormFactory_UnregisterFormFactory(uint8_t formType);
+void IFormFactory_dtor(void* factory);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+template <class Form, uint8_t FormType>
+class ConcreteFormFactory
+{
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+
+typedef ConcreteFormFactory<TESObjectCONT, 0x1f> ContainerFormFactory;
+
+ContainerFormFactory* ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor(ContainerFormFactory* factory, unsigned int flags)
+{
+    factory->ContainerFormFactory::~ContainerFormFactory();
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+    }
+    return factory;
+}
+}   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor
+
+// @f4 0x14033aa70
+#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
+namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
+extern void IFormFactory_dtor(void* factory);
+
+class TESObjectCONT;
+#ifndef CONCRETE_FORM_FACTORY_DECLARED
+#define CONCRETE_FORM_FACTORY_DECLARED
+template<class Form, int FormType>
+class ConcreteFormFactory {
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+#endif
+
+ConcreteFormFactory<TESObjectCONT, 31>* ConcreteObjectFormFactory_TESObjectCONT_31_3_3_scalar_deleting_dtor(ConcreteFormFactory<TESObjectCONT, 31>* object, unsigned int flags)
+{
+    object->ConcreteFormFactory<TESObjectCONT, 31>::~ConcreteFormFactory();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_scalar_deleting_dtor
+#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
+
+// @f4 0x14033aae0
+namespace ns_TESObjectCONT_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void TESObjectCONT_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    TESObjectCONT_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_TESObjectCONT_scalar_deleting_dtor
+
+// @f4 0x14033ab40
+namespace ns_ConcreteFormFactory_TESObjectCONT_31_Create {
+class MemoryManager;
+class TESObjectCONT;
+enum class ENUM_FORM_ID : int;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+extern TESObjectCONT* TESObjectCONT_ctor(void* storage);
+
+template <class Form, ENUM_FORM_ID FormID>
+class ConcreteFormFactory;
+
+template <>
+class ConcreteFormFactory<TESObjectCONT, static_cast<ENUM_FORM_ID>(31)> {
+public:
+    virtual ~ConcreteFormFactory();
+    virtual TESObjectCONT* DoCreate();
+};
+
+// src: RTTI identifies the factory specialization. The modding community names slot 1 DoCreate.
+TESObjectCONT* ConcreteFormFactory<TESObjectCONT, static_cast<ENUM_FORM_ID>(31)>::DoCreate()
+{
+    const int initialized = 2;
+    if (MemoryManager_Instance_uiinitFence != initialized) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+
+    const size_t formSize = 0x170;
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    if (storage) {
+        return TESObjectCONT_ctor(storage);
+    }
+    return nullptr;
+}
+}   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_Create
+
+// @f4 0x14033aba0
+namespace ns_ConcreteFormFactory_TESObjectCONT_31_GetFormID {
+class IFormFactory;
+enum class ENUM_FORM_ID;
+
+// src: TESObjectCONT factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+ENUM_FORM_ID GetTESObjectCONTFactoryFormID(const IFormFactory*)
+{
+    return static_cast<ENUM_FORM_ID>(0x1f);
+}
+}   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_GetFormID
+
+// @f4 0x14033abb0
+namespace ns_ConcreteFormFactory_TESObjectCONT_31_GetFormName {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* ConcreteFormFactory_TESObjectCONT_31_GetFormName(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace ns_ConcreteFormFactory_TESObjectCONT_31_GetFormName
+
+// @f4 0x14033abc0
+namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectCategory {
+class IFormFactory;
+enum class OBJECT_CATEGORY_TYPE;
+
+// src: TESObjectCONT factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+OBJECT_CATEGORY_TYPE GetTESObjectCONTFactoryObjectCategory(const IFormFactory*)
+{
+    return static_cast<OBJECT_CATEGORY_TYPE>(0x3);
+}
+}   // namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectCategory
+
+// @f4 0x14033abd0
+namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectName {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectName(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectName
+
+// @f4 0x14033abe0
+namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectType {
+class ContainerFormFactory
+{
+public:
+    unsigned int ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectType() const;
+};
+
+// The factory's registered object type for TESObjectCONT.
+unsigned int ContainerFormFactory::ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectType() const
+{
+    return 3;
+}
+}   // namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_GetObjectType
+
+// @f4 0x14033abf0
+namespace ns_TESObjectCONT_GetOpenSound {
+struct Obj {
+    char m_pad_0x0[0x150];
+    void* m_value;
+};
+
+void* TESObjectCONT_GetOpenSound(Obj* self) { return self->m_value; }
+}   // namespace ns_TESObjectCONT_GetOpenSound
+
+// @f4 0x14033ac00
+namespace ns_TESObjectCONT_QShowOwner {
+// Reasoned: bit 2 of the signed flag byte at 0x149.
+struct TESObjectCONT_QShowOwner_Object
+{
+    uint32_t TESObjectCONT_QShowOwner() const;
+
+    uint8_t unk000[0x149];
+    char    flags; // 0x149
+};
+
+uint32_t TESObjectCONT_QShowOwner_Object::TESObjectCONT_QShowOwner() const
+{
+    return ((uint32_t)flags & 4) >> 2;
+}
+}   // namespace ns_TESObjectCONT_QShowOwner
+
+// @f4 0x14033ac10
+namespace ns_TESObjectCONT_SetCloseSound {
+struct Obj {
+    char m_pad_0x0[0x158];
+    void* m_value;
+};
+
+void TESObjectCONT_SetCloseSound(Obj* self, void* v) { self->m_value = v; }
+}   // namespace ns_TESObjectCONT_SetCloseSound
+
+// @f4 0x14033ac20
+namespace ns_TESObjectCONT_SetOpenSound {
+class BGSVoiceType;
+
+class BGSTalkingActivator
+{
+public:
+    void TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType);
+};
+
+void BGSTalkingActivator::TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType)
+{
+    // The voice type follows the inherited activator data.
+    BGSVoiceType*& objectVoiceType =
+        *reinterpret_cast<BGSVoiceType**>(reinterpret_cast<char*>(this) + 0x150);
+    objectVoiceType = voiceType;
+}
+}   // namespace ns_TESObjectCONT_SetOpenSound
+
+// @f4 0x14033ac30
+namespace ns_TESObjectCONT_SetTakeAllSound {
+struct Obj {
+    char m_pad_0x0[0x160];
+    void* m_value;
+};
+
+void TESObjectCONT_SetTakeAllSound(Obj* self, void* v) { self->m_value = v; }
+}   // namespace ns_TESObjectCONT_SetTakeAllSound
+
+// @f4 0x1429c5a30
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT
+
+// @f4 0x1429c5a60
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCONT {
+extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+void* BSReadWriteLock_ctor(void*);
+
+void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCONT(void) {
+    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectCONT
+
+// @f4 0x1429c5a70
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCONT {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_TESObjectCONT
+
+// @f4 0x1429c5ac0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT
+
+// @f4 0x1429c5ad0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2
+
+// @f4 0x1429c5ae0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3
+
+// @f4 0x1429c5af0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4
+
+// @f4 0x1429c5b00
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5
+
+// @f4 0x1429c5b10
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6 {
+extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6;
+void* atexit_atonexit(void*);
+
+void* init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6(void) {
+    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6
+
+// @f4 0x1429c5b20
+namespace ns_init_CONTregister {
+extern unsigned char CONTregister[];
+void RegisterComponentAccessFunction_ctor(void*, unsigned char, void (*)());
+void GetComponentsCONT_TESForm_u_int();
+
+void init_CONTregister()
+{
+    RegisterComponentAccessFunction_ctor(CONTregister, 0x1f, GetComponentsCONT_TESForm_u_int);
+}
+}   // namespace ns_init_CONTregister
+
+// @f4 0x1429c5b40
+namespace ns_init_DEG_15_TESObjectCONT {
+extern float DEG_1_TESObjectCONT;
+extern float real_41700000;
+extern float DEG_15_TESObjectCONT;
+
+void init_DEG_15_TESObjectCONT()
+{
+	DEG_15_TESObjectCONT = real_41700000 * DEG_1_TESObjectCONT;
+}
+}   // namespace ns_init_DEG_15_TESObjectCONT
+
+// @f4 0x1429c5b60
+namespace ns_init_DEG_1_TESObjectCONT {
+extern float DEG_TO_RAD_TESObjectCONT;
+extern float DEG_1_TESObjectCONT;
+
+void init_DEG_1_TESObjectCONT()
+{
+    DEG_1_TESObjectCONT = DEG_TO_RAD_TESObjectCONT;
+}
+}   // namespace ns_init_DEG_1_TESObjectCONT
+
+// @f4 0x1429c5b80
+namespace ns_init_DefaultTakeAllSound {
+extern unsigned char DefaultTakeAllSound_2[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_DefaultTakeAllSound();
+
+void init_DefaultTakeAllSound()
+{
+    BGSDefaultObject_ctor(DefaultTakeAllSound_2, "DefaultTakeAllSound", 0x84, "Sound to play for TakeAll on a container if one is not hand tagged.");
+    atexit_atonexit(atexit_DefaultTakeAllSound);
+}
+}   // namespace ns_init_DefaultTakeAllSound
+
+// @f4 0x1429c5bc0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCONT {
+extern unsigned char EmptyIdentifierSC_TESObjectCONT[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCONT()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_TESObjectCONT, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_TESObjectCONT
+
+// @f4 0x1429c5bd0
+namespace ns_init_LootableChestKeyword_DO {
+extern unsigned char LootableChestKeyword_DO_2[];
+void BGSDefaultObject_ctor(void*, const char*, unsigned char, const char*);
+void atexit_atonexit(void (*)());
+void atexit_LootableChestKeyword_DO();
+
+void init_LootableChestKeyword_DO()
+{
+    BGSDefaultObject_ctor(LootableChestKeyword_DO_2, "LootableChestKeyword_DO", 4, "Keyword indicating that a container is a lootable chest and should be tracked as such.");
+    atexit_atonexit(atexit_LootableChestKeyword_DO);
+}
+}   // namespace ns_init_LootableChestKeyword_DO
+
+// @f4 0x1429c5c10
+namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCONT {
+extern float fHk2BSScaleSC_TESObjectCONT;
+extern float fBS2HkScaleSC_TESObjectCONT;
+
+float init_bhkConvert_fBS2HkScaleSC_TESObjectCONT()
+{
+    fBS2HkScaleSC_TESObjectCONT = 1.0f / fHk2BSScaleSC_TESObjectCONT;
+    return 1.0f / fHk2BSScaleSC_TESObjectCONT;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectCONT
+
+// @f4 0x1429c5c30
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCONT {
+extern float DEG_15_TESObjectCONT;
+extern float fMaxAngleToConsiderForwardC_TESObjectCONT;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCONT()
+{
+    fMaxAngleToConsiderForwardC_TESObjectCONT = DEG_15_TESObjectCONT;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_TESObjectCONT
+
+// @f4 0x1429c5c50
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectCONT {
+extern float DEG_15_TESObjectCONT;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectCONT;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectCONT()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectCONT = DEG_15_TESObjectCONT;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_TESObjectCONT
+
+// @f4 0x1429c5c70
+namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCONT {
+extern float DEG_1_TESObjectCONT;
+extern float fSmallAngleS_TESObjectCONT;
+
+void init_Movement_Constants_fSmallAngleS_TESObjectCONT()
+{
+    fSmallAngleS_TESObjectCONT = DEG_1_TESObjectCONT;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_TESObjectCONT
+
+// @f4 0x1429c5c90
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectCONT {
+extern float DEG_1_TESObjectCONT;
+extern float fSmallAngleSpeedS_TESObjectCONT;
+
+void init_Movement_Constants_fSmallAngleSpeedS_TESObjectCONT()
+{
+    fSmallAngleSpeedS_TESObjectCONT = DEG_1_TESObjectCONT;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_TESObjectCONT
+
+// @f4 0x1429c5cb0
+namespace ns_init_sContainerFactory {
+extern void* sContainerFactory;
+extern void* ConcreteObjectFormFactory_TESObjectCONT_31_3_3_vftable[];
+void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
+void atexit_sContainerFactory();
+int atexit_atonexit(void (*apFunc)());
+
+void init_sContainerFactory()
+{
+	IFormFactory_RegisterFormFactory(0x1f, &sContainerFactory);
+	sContainerFactory = ConcreteObjectFormFactory_TESObjectCONT_31_3_3_vftable;
+	atexit_atonexit(atexit_sContainerFactory);
+}
+}   // namespace ns_init_sContainerFactory
+
+// @f4 0x1429c5ce0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectCONT {
+extern float fBS2HkScaleSC_TESObjectCONT;
+extern NiPoint3 vBS2HkScaleSC_TESObjectCONT;
+
+// Sets all three components of a static point to the same value.
+void init_bhkConvert_vBS2HkScaleSC_TESObjectCONT() {
+    vBS2HkScaleSC_TESObjectCONT.x = fBS2HkScaleSC_TESObjectCONT;
+    vBS2HkScaleSC_TESObjectCONT.y = fBS2HkScaleSC_TESObjectCONT;
+    vBS2HkScaleSC_TESObjectCONT.z = fBS2HkScaleSC_TESObjectCONT;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESObjectCONT
+
+// @f4 0x1429c5d10
+namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectCONT {
+extern "C" float fHk2BSScaleSC_TESObjectCONT;
+extern "C" float vHk2BSScaleSC_TESObjectCONT;
+extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectCONT;
+extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectCONT;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_TESObjectCONT()
+{
+    float v = fHk2BSScaleSC_TESObjectCONT;
+    vHk2BSScaleSC_TESObjectCONT = v;
+    vHk2BSScaleSC_m128_f32_1_TESObjectCONT = v;
+    vHk2BSScaleSC_m128_f32_2_TESObjectCONT = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESObjectCONT
+
+// @f4 0x142b65040
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectCONT
+
+// @f4 0x142b650a0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT
+
+// @f4 0x142b650b0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_2
+
+// @f4 0x142b650c0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_3
+
+// @f4 0x142b650d0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_4
+
+// @f4 0x142b650e0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_5
+
+// @f4 0x142b650f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESObjectCONT_6
+
+// @f4 0x142b65100
+namespace ns_atexit_DefaultTakeAllSound {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char DefaultTakeAllSound_2;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_DefaultTakeAllSound() { BGSDefaultObject_dtor(&DefaultTakeAllSound_2); }
+}   // namespace ns_atexit_DefaultTakeAllSound
+
+// @f4 0x142b65110
+namespace ns_atexit_LootableChestKeyword_DO {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char LootableChestKeyword_DO_2;
+void BGSDefaultObject_dtor(void *object);
+
+void atexit_LootableChestKeyword_DO() { BGSDefaultObject_dtor(&LootableChestKeyword_DO_2); }
+}   // namespace ns_atexit_LootableChestKeyword_DO

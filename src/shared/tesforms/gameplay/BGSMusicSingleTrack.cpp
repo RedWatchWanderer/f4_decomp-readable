@@ -1,0 +1,1336 @@
+// Functions of shared/tesforms/gameplay/BGSMusicSingleTrack in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <intrin.h>
+
+// @f4 0x1404b9350
+namespace ns_BGSMusicSingleTrack_DoUpdate {
+namespace BSResource {
+    struct FileID {
+        uint32_t uiFile;
+        uint32_t uiExt;
+    };
+    struct ID : FileID {
+        uint32_t uiDir;
+    };
+}
+
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    uint32_t QSize() const { return size; }
+    // The game keeps QBuffer on BSTArrayHeapAllocator (out-of-line copy 0x140011fe0); the shared header lacks it.
+    void* QBuffer() { return data; }
+    T& operator[](uint32_t index) { return static_cast<T*>(QBuffer())[index]; }
+};
+
+class BSSoundHandle {
+public:
+    uint32_t GetPlaybackPosition() const;
+    void Seek(uint64_t position);
+    uint32_t iSoundID;
+    bool bAssumeSuccess;
+    unsigned char eState;
+};
+
+bool BSSoundHandle_IsValid(const BSSoundHandle* handle); // BSSoundHandle::GetSoundType
+void DoCrossFade_BSSoundHandle_BSSoundHandle(BSSoundHandle* track, BSSoundHandle* finale); // DoCrossFade
+namespace BSAudioUtil { uint32_t SecondsToMilliseconds(float seconds); }
+
+class BSIMusicTrack {
+protected:
+    enum Status { Playing = 1, Finishing = 3, Finished = 4 }; // inferred labels
+    virtual ~BSIMusicTrack();
+    virtual void DoUpdate();
+    virtual void UnknownVirtual10();
+    virtual void UnknownVirtual18();
+    virtual void DoFinish(bool immediate, float fade);
+    virtual void UnknownVirtual28();
+    virtual void UnknownVirtual30();
+    virtual void UnknownVirtual38();
+    virtual Status GetStatus() const; // inferred name
+    Status eStatus;
+};
+
+class TESCondition;
+class BGSMusicTrack : public BSIMusicTrack {
+    TESCondition* pConditions; // inferred from InitItem and LoadConditions
+};
+
+class BGSMusicSingleTrack : public BGSMusicTrack {
+    virtual void DoUpdate();
+    struct LoopData {
+        float fStart; // inferred names
+        float fEnd;
+    };
+    BSResource::ID TrackID;
+    BSResource::ID FinaleID;
+    BSTArray<float> CuePointsA;
+    uint32_t uiNextCuePoint;
+    uint32_t uiLoopsRemaining;
+    uint32_t uiLastKnownPlaybackPosition;
+    LoopData* pLoopData;
+    BSSoundHandle hTrackHandle;
+    BSSoundHandle hFinaleHandle;
+};
+
+// src: PC_PDB_2019 0x1404b9350
+void BGSMusicSingleTrack::DoUpdate()
+{
+    uint32_t position = hTrackHandle.GetPlaybackPosition();
+    if ((GetStatus() == Playing || GetStatus() == Finishing) &&
+        !BSSoundHandle_IsValid(&hTrackHandle) && !BSSoundHandle_IsValid(&hFinaleHandle)) {
+        eStatus = Finished;
+        uiNextCuePoint = 0;
+        uiLastKnownPlaybackPosition = 0;
+        return;
+    }
+
+    if (GetStatus() == Finishing) {
+        uint32_t lastCue = BSAudioUtil::SecondsToMilliseconds(CuePointsA[CuePointsA.QSize() - 1]);
+        if (lastCue > uiLastKnownPlaybackPosition) {
+            uint32_t nextCue = BSAudioUtil::SecondsToMilliseconds(CuePointsA[uiNextCuePoint]);
+            if (position >= nextCue || nextCue - position < 50) {
+                if (CuePointsA.QSize() && FinaleID.uiFile)
+                    DoCrossFade_BSSoundHandle_BSSoundHandle(&hTrackHandle, &hFinaleHandle);
+                else
+                    hTrackHandle.Seek(lastCue);
+                uiLastKnownPlaybackPosition = lastCue;
+            } else {
+                uiLastKnownPlaybackPosition = position;
+            }
+        }
+    } else if (GetStatus() == Playing && uiLoopsRemaining && pLoopData &&
+               uiLastKnownPlaybackPosition != hTrackHandle.GetPlaybackPosition()) {
+        uint32_t end = BSAudioUtil::SecondsToMilliseconds(pLoopData->fEnd);
+        if (position >= end || end - position < 50) {
+            hTrackHandle.Seek(BSAudioUtil::SecondsToMilliseconds(pLoopData->fStart));
+            --uiLoopsRemaining;
+            uiLastKnownPlaybackPosition = position;
+        }
+    }
+}
+}   // namespace ns_BGSMusicSingleTrack_DoUpdate
+
+// @f4 0x1404b94d0
+namespace ns_BGSMusicSingleTrack_DoPlay {
+struct AudioManager;
+struct MusicRoute { void* dispatch; };
+
+struct SoundHandle
+{
+    uint32_t id;
+    uint16_t flags;
+};
+
+struct MusicFade
+{
+    float start;
+    float end;
+    uint32_t duration;
+};
+
+struct AudioOutput
+{
+    uint8_t routingState[0x30];
+    MusicRoute musicRoute;
+};
+
+struct GameAudio
+{
+    uint8_t playbackState[0x600];
+    AudioOutput* output;
+};
+
+struct MusicTrack
+{
+    void* dispatch;
+    uint32_t state;
+    uint8_t baseTrackState[0xc];
+    const char* soundPath;
+    const char* alternatePath;
+    const char* outroPath;
+    void* cueTimes;
+    uint32_t cueCapacity;
+    uint32_t cueCount;
+    uint32_t cueIndex;
+    uint32_t cueFlags;
+    uint32_t fadeFlags;
+    uint32_t fadeDuration;
+    uint32_t lastUpdate;
+    MusicFade* fade;
+    SoundHandle sound;
+    SoundHandle alternateSound;
+};
+
+bool BSSoundHandle_IsValid(SoundHandle*);
+AudioManager* BSAudioManager_QInstance();
+void BSAudioManager_GetSoundHandleByFile(AudioManager*, SoundHandle*, const char* const*, uint32_t, uint8_t, void*);
+GameAudio* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+void BSSoundHandle_SetSoundCategory(SoundHandle*, MusicRoute*, uint16_t);
+void BSSoundHandle_Play(SoundHandle*);
+
+void BGSMusicSingleTrack_DoPlay(MusicTrack* track)
+{
+    if (!BSSoundHandle_IsValid(&track->sound))
+    {
+        BSAudioManager_GetSoundHandleByFile(BSAudioManager_QInstance(), &track->sound, &track->soundPath, 0xb2, 0x40, 0);
+        AudioOutput* output = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance()->output;
+        BSSoundHandle_SetSoundCategory(&track->sound, output ? &output->musicRoute : 0, 1000);
+    }
+
+    const MusicFade* fade = track->fade;
+    if (fade && fade->end > fade->start && fade->end > 0.0f)
+        track->fadeDuration = fade->duration;
+
+    BSSoundHandle_Play(&track->sound);
+    track->state = 1;
+}
+}   // namespace ns_BGSMusicSingleTrack_DoPlay
+
+// @f4 0x1404b9590
+namespace ns_BGSMusicSingleTrack_DoPause {
+// Sets a track value's setting.
+// src: reasoned name
+extern "C" void BSSoundHandle_FadeOutAndRelease(void* value, uint16_t setting);
+
+// Resets a track value.
+// src: reasoned name
+extern "C" void BSSoundHandle_Pause(void* value);
+
+// A music track: vtable, a state word and two values at 0x60 and 0x68.
+// src: RTTI (BGSMusicSingleTrack)
+class Track {
+public:
+    virtual void unknown00();
+    virtual void unknown08();
+    virtual void unknown10();
+    virtual void unknown18();
+    virtual void unknown20();
+    virtual void unknown28();
+    virtual void unknown30();
+    virtual void unknown38();
+    virtual int32_t GetKind(int32_t argument);  // 0x40
+
+    int32_t state;        // 0x08
+    uint8_t pad0c[0x54];  // 0x0c
+    uint8_t value60[8];   // 0x60
+    uint8_t value68[8];   // 0x68
+};
+
+// Applies the track's playback settings according to its kind.
+// src: RTTI (BGSMusicSingleTrack, virtual function slot 3)
+void BGSMusicSingleTrack_ApplySettings(Track* self, int32_t argument)
+{
+    if (self->GetKind(argument) == 3) {
+        self->state = 4;
+        BSSoundHandle_FadeOutAndRelease(self->value60, 0x1f4);
+        BSSoundHandle_FadeOutAndRelease(self->value68, 0x1f4);
+    } else {
+        self->state = 2;
+        BSSoundHandle_Pause(self->value60);
+    }
+}
+}   // namespace ns_BGSMusicSingleTrack_DoPause
+
+// @f4 0x1404b95f0
+namespace ns_BGSMusicSingleTrack_DoFinish {
+namespace BSResource {
+struct ID {
+    unsigned int file;
+    unsigned int ext;
+    unsigned int dir;
+};
+}
+
+class BSISoundCategory {
+public:
+    unsigned int categoryID;
+};
+
+class BSSoundHandle {
+public:
+    unsigned int soundID;
+    unsigned int soundState;
+    unsigned int GetPlaybackPosition() const;
+    bool FadeOutAndRelease(unsigned short fadeMs);
+    void SetSoundCategory(const BSISoundCategory* category, unsigned short fadeMs);
+};
+
+class BSAudioManager {
+public:
+    void GetSoundHandleByFile(BSSoundHandle& handle, const BSResource::ID& id, unsigned int flags, unsigned char type, const char* name);
+};
+
+class BGSDefaultObjectManager {
+public:
+    char pad[0x600];
+    struct Entry {
+        char pad[0x30];
+        BSISoundCategory category;
+    }* musicCategory;
+};
+
+namespace BSAudioUtil {
+unsigned int SecondsToMilliseconds(float seconds);
+unsigned short ClampFadeTimeSeconds(float seconds);
+}
+
+BSAudioManager* BSAudioManager_QInstance();
+BGSDefaultObjectManager* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+struct FloatArray;
+unsigned int FindClosestCuePoint(FloatArray* cuePoints, float position);
+extern const float fSecondsPerMillisecondC_BGSMusicSingleTrack;
+
+struct FloatArray : BSTArrayHeapAllocator, BSTArrayBase {
+    float& operator[](unsigned int index) { return static_cast<float*>(data)[index]; }
+};
+
+struct BGSMusicTrack {
+    virtual ~BGSMusicTrack();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void DoFinish(bool abImmediate, float afFadeTime);
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual int GetStatus();
+    unsigned int state;
+    unsigned int reserved;
+    unsigned int priority;
+    unsigned int flags;
+};
+
+struct BGSMusicSingleTrack : BGSMusicTrack {
+    void DoFinish(bool abImmediate, float afFadeTime);
+
+    BSResource::ID TrackID;
+    BSResource::ID FinaleID;
+    FloatArray CuePointsA;
+    unsigned int uiNextCuePoint;
+    unsigned int uiLoopsRemaining;
+    unsigned int uiLastKnownPlaybackPosition;
+    void* pLoopData;
+    BSSoundHandle hTrackHandle;
+    BSSoundHandle hFinaleHandle;
+};
+
+// src: PC_PDB_2019 0x1404b95f0
+void BGSMusicSingleTrack::DoFinish(bool abImmediate, float afFadeTime)
+{
+    if (!abImmediate && GetStatus() != 2 && CuePointsA.size != 0) {
+        state = 3;
+        uiLastKnownPlaybackPosition = hTrackHandle.GetPlaybackPosition();
+        unsigned int count = CuePointsA.size;
+        float* items = static_cast<float*>(CuePointsA.data);
+        unsigned int endMs = BSAudioUtil::SecondsToMilliseconds(items[count - 1]);
+        unsigned int position = uiLastKnownPlaybackPosition;
+        uiNextCuePoint = FindClosestCuePoint(&CuePointsA, position * fSecondsPerMillisecondC_BGSMusicSingleTrack);
+        if (CuePointsA.size != 0 && FinaleID.file != 0 && endMs > position) {
+            BSAudioManager* audio = BSAudioManager_QInstance();
+            audio->GetSoundHandleByFile(hFinaleHandle, FinaleID, 0xb2, 0x40, 0);
+            BGSDefaultObjectManager* mgr = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+            BGSDefaultObjectManager::Entry* entry = mgr->musicCategory;
+            hFinaleHandle.SetSoundCategory(entry ? &entry->category : 0, 1000);
+        }
+        return;
+    }
+    state = 4;
+    unsigned int fadeMs = 500;
+    hTrackHandle.FadeOutAndRelease(abImmediate ? fadeMs : BSAudioUtil::ClampFadeTimeSeconds(afFadeTime));
+    if (!abImmediate)
+        fadeMs = BSAudioUtil::ClampFadeTimeSeconds(afFadeTime);
+    hFinaleHandle.FadeOutAndRelease(fadeMs);
+}
+}   // namespace ns_BGSMusicSingleTrack_DoFinish
+
+// @f4 0x1404b9750
+namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation {
+// Sets the track's ducking: its sound fades to the ducking level over the ducking time setting, clamped to milliseconds.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+extern float fMusicDuckingSeconds_uValue_str;   // the ducking time setting, in seconds
+
+uint16_t BSAudioUtil_ClampFadeTimeSeconds(float seconds);   // a fade time in milliseconds, clamped
+
+// src: CommonLibF4 BSSoundHandle.h
+class BSSoundHandle
+{
+public:
+    bool BSSoundHandle_FadeTo(uint16_t volume, uint16_t milliseconds);   // fades the sound
+
+    uint32_t soundID;
+    bool assumeSuccess;
+    int8_t state;
+};
+
+// src: RTTI (BSIMusicTrack); trackStatus after CommonLibF4 FormComponents.h
+class BSIMusicTrack
+{
+public:
+    virtual ~BSIMusicTrack();
+
+    int32_t trackStatus;   // 08
+};
+
+// src: RTTI (BGSMusicTrack)
+class BGSMusicTrack : public BSIMusicTrack
+{
+};
+
+// src: RTTI (BGSMusicSingleTrack); the sound handle field is named in our own words
+class BGSMusicSingleTrack : public BGSMusicTrack
+{
+public:
+    void DoSetDuckingAttenuation(uint16_t ducking);   // DoSetDuckingAttenuation (src: CommonLibF4 FormComponents.h, BSIMusicTrack slot 09)
+
+    unsigned char unknown010[0x50];
+    BSSoundHandle soundHandle;   // 060
+};
+
+void BGSMusicSingleTrack::DoSetDuckingAttenuation(uint16_t ducking)
+{
+    soundHandle.BSSoundHandle_FadeTo(ducking, BSAudioUtil_ClampFadeTimeSeconds(fMusicDuckingSeconds_uValue_str));
+}
+}   // namespace ns_BGSMusicSingleTrack_DoSetDuckingAttenuation
+
+// @f4 0x1404b9790
+namespace ns_BGSMusicSingleTrack_DoClearDucking {
+extern float fMusicUnDuckingSeconds_uValue_str;
+uint16_t BSAudioUtil_ClampFadeTimeSeconds(float v);
+void BSSoundHandle_FadeTo(void* self, uint32_t a, uint32_t b);
+
+struct BGSMusicSingleTrack
+{
+    char pad[0x60];
+    char member[8];
+
+    void DoClearDucking();
+};
+
+void BGSMusicSingleTrack::DoClearDucking()
+{
+    uint16_t v = BSAudioUtil_ClampFadeTimeSeconds(fMusicUnDuckingSeconds_uValue_str);
+    BSSoundHandle_FadeTo(member, 0, v);
+}
+}   // namespace ns_BGSMusicSingleTrack_DoClearDucking
+
+// @f4 0x1404b97c0
+namespace ns_BGSMusicSingleTrack_GetDurationImpl {
+// The track's duration in seconds: its sound's duration (in milliseconds) scaled by a global factor.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+
+extern float fSecondsPerMillisecondC_BGSMusicSingleTrack;   // milliseconds to seconds
+
+// src: CommonLibF4 BSSoundHandle.h
+class BSSoundHandle
+{
+public:
+    uint64_t GetDuration() const;   // the sound's duration in milliseconds
+
+    uint32_t soundID;
+    bool assumeSuccess;
+    int8_t state;
+};
+
+// src: RTTI (BSIMusicTrack); trackStatus after CommonLibF4 FormComponents.h
+class BSIMusicTrack
+{
+public:
+    virtual ~BSIMusicTrack();
+
+    int32_t trackStatus;   // 08
+};
+
+// src: RTTI (BGSMusicTrack)
+class BGSMusicTrack : public BSIMusicTrack
+{
+};
+
+// src: RTTI (BGSMusicSingleTrack); the sound handle field is named in our own words
+class BGSMusicSingleTrack : public BGSMusicTrack
+{
+public:
+    float GetDurationImpl() const;   // GetDurationImpl (src: CommonLibF4 FormComponents.h, BSIMusicTrack slot 05)
+
+    unsigned char unknown010[0x50];
+    BSSoundHandle soundHandle;   // 060
+};
+
+float BGSMusicSingleTrack::GetDurationImpl() const
+{
+    return static_cast<float>(soundHandle.GetDuration()) * fSecondsPerMillisecondC_BGSMusicSingleTrack;
+}
+}   // namespace ns_BGSMusicSingleTrack_GetDurationImpl
+
+// @f4 0x1404b9800
+namespace ns_FindClosestCuePoint {
+struct FloatSamples
+{
+    float* values;
+    uint32_t capacity;
+    uint32_t allocationFlags;
+    uint32_t count;
+};
+
+uint32_t FindClosestCuePoint(const FloatSamples* samples, float threshold)
+{
+    uint32_t result = 0;
+    bool found = false;
+    uint32_t index = 0;
+    for (; index < samples->count; ++index)
+    {
+        if (found)
+        {
+            break;
+        }
+        if (!(threshold >= samples->values[index]))
+        {
+            result = index;
+            found = true;
+        }
+    }
+    return result;
+}
+}   // namespace ns_FindClosestCuePoint
+
+// @f4 0x1404b98a0
+namespace ns_DoCrossFade {
+extern float fMusicFinaleCrossFadeTimeIn_uValue_str;
+extern float fMusicFinaleCrossFadeTimeOut_uValue_str;
+
+void BSSoundHandle_FadeInPlay(void*, uint32_t);
+void BSSoundHandle_FadeOutAndRelease(void*, uint32_t);
+uint16_t BSAudioUtil_ClampFadeTimeSeconds(float);
+
+void DoCrossFade_BSSoundHandle_BSSoundHandle(void* object, void* object2)
+{
+    BSSoundHandle_FadeOutAndRelease(object, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeOut_uValue_str));
+    BSSoundHandle_FadeInPlay(object2, BSAudioUtil_ClampFadeTimeSeconds(fMusicFinaleCrossFadeTimeIn_uValue_str));
+}
+}   // namespace ns_DoCrossFade
+
+// @f4 0x1404b9a00
+namespace ns_ArrayQuickSortRecursive_BGSMusicSingleTrack {
+struct SortedRange {
+    char pad[0x10];
+    unsigned int count;
+};
+
+unsigned int ArrayPartitionRecursive_BGSMusicSingleTrack(SortedRange* range, void* items, unsigned int low, unsigned int high);
+
+void ArrayQuickSortRecursive_BGSMusicSingleTrack(SortedRange* range, void* items, unsigned int low, unsigned int high)
+{
+    while (low < high) {
+        unsigned int split = ArrayPartitionRecursive_BGSMusicSingleTrack(range, items, low, high);
+        if (split != 0) {
+            ArrayQuickSortRecursive_BGSMusicSingleTrack(range, items, low, split - 1);
+        }
+        if (split >= range->count - 1) {
+            break;
+        }
+        low = split + 1;
+    }
+}
+}   // namespace ns_ArrayQuickSortRecursive_BGSMusicSingleTrack
+
+// @f4 0x1404b9aa0
+namespace ns_QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator {
+// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
+struct CountedList {
+    void* field_00;
+    void* field_08;
+    uint32_t count;
+};
+
+uint32_t ArrayPartitionRecursive_BGSMusicSingleTrack(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_BGSMusicSingleTrack(CountedList* list, void* key, uint32_t first, uint32_t last);
+
+void QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator(CountedList* list, void* key) {
+    uint32_t count = list->count;
+    if (count > 1) {
+        uint32_t last = count - 1;
+        if (last != 0) {
+            uint32_t found = ArrayPartitionRecursive_BGSMusicSingleTrack(list, key, 0, last);
+            if (found != 0) {
+                ArrayQuickSortRecursive_BGSMusicSingleTrack(list, key, 0, found - 1);
+            }
+            if (found < list->count - 1) {
+                ArrayQuickSortRecursive_BGSMusicSingleTrack(list, key, found + 1, last);
+            }
+        }
+    }
+}
+}   // namespace ns_QuickSort_float_ArrayQuickSortFunctor_float_BSTArrayHeapAllocator
+
+// @f4 0x1404b9b20
+namespace ns_QuickSort_float_BSTArrayHeapAllocator {
+// The empty ordering functor passed by address.  src: reasoned name
+struct Less {};
+
+// An array sorted in place; the element count sits at +0x10.  src: reasoned name
+struct SortedArray {
+    char unknown000[0x10];
+    uint32_t size;
+
+    void QuickSort_float_BSTArrayHeapAllocator();
+};
+
+uint32_t ArrayPartitionRecursive_BGSMusicSingleTrack(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+void ArrayQuickSortRecursive_BGSMusicSingleTrack(SortedArray* array, Less* less, uint32_t low, uint32_t high);
+
+// Quick-sorts the whole array with the given ordering: partition, then sort each side.  src: reasoned name
+template <class Compare>
+inline void SortAll(SortedArray* array, Compare* compare)
+{
+    uint32_t count = array->size;
+    if (count > 1) {
+        uint32_t high = count - 1;
+        if (0 < high) {
+            uint32_t pivot = ArrayPartitionRecursive_BGSMusicSingleTrack(array, compare, 0, high);
+            if (0 < pivot)
+                ArrayQuickSortRecursive_BGSMusicSingleTrack(array, compare, 0, pivot - 1);
+            if (pivot < array->size - 1)
+                ArrayQuickSortRecursive_BGSMusicSingleTrack(array, compare, pivot + 1, high);
+        }
+    }
+}
+
+// Sorts the whole array.
+void SortedArray::QuickSort_float_BSTArrayHeapAllocator()
+{
+    SortAll(this, &Less());
+}
+}   // namespace ns_QuickSort_float_BSTArrayHeapAllocator
+
+// @f4 0x1404b9ba0
+namespace ns_AutoRegisterCreator_ctor_BGSMusicSingleTrack {
+extern const void* AutoRegisterFactory_vftable_15[]; // base music track factory vtable
+extern const void* AutoRegisterCreator_vftable_14[]; // single-track creator vtable
+
+struct MusicTrackFactory
+{
+    const void** vtable;
+};
+
+struct MusicFactoryTable {};
+
+struct MusicFactoryRegistry
+{
+    uint64_t lock;
+    MusicFactoryTable table;
+};
+
+MusicFactoryRegistry* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(MusicFactoryTable* table, const uint32_t* type, MusicTrackFactory* const* factory);
+
+MusicTrackFactory* AutoRegisterCreator_ctor_BGSMusicSingleTrack(MusicTrackFactory* factory, const uint32_t* type)
+{
+    factory->vtable = AutoRegisterFactory_vftable_15;
+    MusicTrackFactory* registration = factory;
+    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(&BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack()->table, type, &registration);
+    factory->vtable = AutoRegisterCreator_vftable_14;
+    return factory;
+}
+}   // namespace ns_AutoRegisterCreator_ctor_BGSMusicSingleTrack
+
+// @f4 0x1404b9bf0
+namespace ns_AutoRegisterFactory_ctor_BGSMusicSingleTrack {
+// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
+extern const void* const AutoRegisterFactory_vftable_15;
+
+void* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+void BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(void* creators, const unsigned int& key, const void* const* creator);
+
+// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
+// (constructor): registers the creator under its key with the BSIMusicTrack factory manager.
+const void** AutoRegisterFactory_BGSMusicSingleTrack(const void** creator, const unsigned int& key)
+{
+    *creator = &AutoRegisterFactory_vftable_15;
+    const void* self = creator;
+    BSTScatterTableBase_SetAtImpl_u_int_IBSTCreator_BSIMusicTrack(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack()) + 8, key, &self);
+    return creator;
+}
+}   // namespace ns_AutoRegisterFactory_ctor_BGSMusicSingleTrack
+
+// @f4 0x1404b9c40
+namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_u_int_u_int {
+struct UInt32HeapArray {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase elements;
+};
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* elements);
+bool BSTArrayBase_InitialReserve(BSTArrayBase* elements, BSTArrayBase::IAllocatorFunctor& allocator,
+                   uint32_t capacity, uint32_t elementSize);
+
+// src: reasoned name from initializing, reserving, and setting the size of a four-byte array.
+UInt32HeapArray* InitializeUInt32HeapArray(UInt32HeapArray* array, uint32_t reserve, uint32_t size)
+{
+    BSTArrayHeapAllocator_ctor(&array->allocator);
+    BSTArrayBase_ctor(&array->elements);
+
+    array->elements.size = 0;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
+    const uint32_t capacity = reserve > size ? reserve : size;
+    if (BSTArrayBase_InitialReserve(&array->elements, allocator, capacity, sizeof(uint32_t)) && size) {
+        array->elements.size = size;
+    }
+    return array;
+}
+}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_ctor_u_int_u_int
+
+// @f4 0x1404b9cf0
+namespace ns_BGSAudio_MusicContext_ctor {
+void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
+
+void* BGSAudio_MusicContext_ctor(char* apThis, const char* apName)
+{
+	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apName, "music\\");
+	return apThis;
+}
+}   // namespace ns_BGSAudio_MusicContext_ctor
+
+// @f4 0x1404b9d80
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMusicSingleTrack {
+class BSIMusicTrack;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<BGSMusicSingleTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicSingleTrack_BSTCreateFactoryManager_unsignedint_BSIMusicTrack_8_ScalarDeletingDestructor(IBSTCreator<BSIMusicTrack>* object, uint32_t flags)
+{
+    object->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSMusicSingleTrack
+
+// @f4 0x1404b9dd0
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSMusicSingleTrack {
+class BSIMusicTrack;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterFactory<BSTDerivedCreator<BGSMusicSingleTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<BSIMusicTrack>* AutoRegisterFactory_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_ScalarDeletingDestructor(IBSTCreator<BSIMusicTrack>* object, uint32_t flags)
+{
+    object->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSMusicSingleTrack
+
+// @f4 0x1404b9e20
+namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_scalar_deleting_dtor {
+struct MemoryManager;
+struct MusicTrackCreator
+{
+    const void* vtable;
+};
+
+extern const void* IBSTCreator_BSIMusicTrack_vftable[];
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+MusicTrackCreator* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_scalar_deleting_dtor(MusicTrackCreator* creator, unsigned int deleteFlags)
+{
+    creator->vtable = IBSTCreator_BSIMusicTrack_vftable;
+    if (deleteFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
+    }
+    return creator;
+}
+}   // namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_scalar_deleting_dtor
+
+// @f4 0x1404b9e70
+namespace ns_BGSMusicSingleTrack_scalar_deleting_dtor {
+// BGSMusicSingleTrack_scalar_deleting_dtor: deleting destructor. Runs the destructor body, then returns the object to its pool when bit 0 of
+// a_flags asks for it, setting the pool up first if that has not happened yet.
+
+struct PoolState
+{
+    int state;
+};
+
+struct InstancePool
+{
+    unsigned char pad00[0x10];
+};
+
+extern InstancePool MemoryManager_Instance_cbuffer;
+extern PoolState MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
+void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
+
+class BGSMusicSingleTrack
+{
+public:
+    virtual BGSMusicSingleTrack* BGSMusicSingleTrack_scalar_deleting_dtor(unsigned int a_flags);
+
+    void BGSMusicSingleTrack_dtor();
+};
+
+BGSMusicSingleTrack* BGSMusicSingleTrack::BGSMusicSingleTrack_scalar_deleting_dtor(unsigned int a_flags)
+{
+    BGSMusicSingleTrack_dtor();
+    if (a_flags & 1) {
+        if (MemoryManager_Instance_uiinitFence.state != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    }
+    return this;
+}
+}   // namespace ns_BGSMusicSingleTrack_scalar_deleting_dtor
+
+// @f4 0x1404b9ed0
+namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create {
+struct MemoryManager;
+struct BGSMusicSingleTrack;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+BGSMusicSingleTrack* BGSMusicSingleTrack_ctor(void* storage);
+
+BGSMusicSingleTrack* BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 0, false);
+    return storage ? BGSMusicSingleTrack_ctor(storage) : 0;
+}
+}   // namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Create
+
+// @f4 0x1404b9f20
+#pragma push_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
+namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy {
+// src: BSTDerivedCreator RTTI identifies the product's base interface.
+
+#ifndef BSIMusicTrack_DESTRUCTOR_DECLARED
+#define BSIMusicTrack_DESTRUCTOR_DECLARED
+class BSIMusicTrack {
+public:
+    virtual ~BSIMusicTrack();
+};
+#endif
+
+void BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy(void*, BSIMusicTrack* product)
+{
+    delete product;
+}
+}   // namespace ns_BSTDerivedCreator_BGSMusicSingleTrack_BSIMusicTrack_Destroy
+#pragma pop_macro("BSIMusicTrack_DESTRUCTOR_DECLARED")
+
+// @f4 0x1404b9f40
+namespace ns_BGSMusicSingleTrack_GetType {
+extern int uiSingleClassKey;
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(void*, const char*, int, int);
+
+int BGSMusicSingleTrack_GetType()
+{
+    if (uiSingleClassKey == 0)
+    {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&uiSingleClassKey, "BGSMusicSingleTrack", 0, 0);
+    }
+    return uiSingleClassKey;
+}
+}   // namespace ns_BGSMusicSingleTrack_GetType
+
+// @f4 0x1404b9f80
+namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    void BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t count);
+};
+
+void BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IAllocatorFunctor& functor, uint32_t count, uint32_t itemSize);
+
+// Reserves room for the count, growing through the allocator.
+void Array::BSTArray_float_BSTArrayHeapAllocator_InitialReserve(uint32_t count)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
+    BSTArrayBase_InitialReserve(&base, functor, count, 4);
+}
+}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialReserve
+
+// @f4 0x1404b9fc0
+namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialSetup {
+extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
+
+// src: REASONED resets the count and reserves at least the new count before restoring it on success.
+void ResetAndReserveHeapArrayFor4ByteEntries(uint8_t* fields, uint32_t minimum, uint32_t count) {
+    uint32_t capacity = minimum > count ? minimum : count;
+    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
+    entries->size = 0;
+    const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
+    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x4) && count) {
+        entries->size = count;
+    }
+}
+}   // namespace ns_BSTArray_float_BSTArrayHeapAllocator_InitialSetup
+
+// @f4 0x1429d01d0
+namespace ns_init_fMusicDuckingSeconds {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fMusicDuckingSeconds_2;
+void DestroyINISetting_fMusicDuckingSeconds_Audio();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fMusicDuckingSeconds:Audio"
+void InitINISetting_fMusicDuckingSeconds_Audio()
+{
+    INISettingCollection::Register(&fMusicDuckingSeconds_2, 6.0f);
+    atexit_atonexit(DestroyINISetting_fMusicDuckingSeconds_Audio);
+}
+}   // namespace ns_init_fMusicDuckingSeconds
+
+// @f4 0x1429d0240
+namespace ns_init_fMusicFinaleCrossFadeTimeIn {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fMusicFinaleCrossFadeTimeIn_2;
+void DestroyINISetting_fMusicFinaleCrossFadeTimeIn_Audio();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fMusicFinaleCrossFadeTimeIn:Audio"
+void InitINISetting_fMusicFinaleCrossFadeTimeIn_Audio()
+{
+    INISettingCollection::Register(&fMusicFinaleCrossFadeTimeIn_2, 3.0f);
+    atexit_atonexit(DestroyINISetting_fMusicFinaleCrossFadeTimeIn_Audio);
+}
+}   // namespace ns_init_fMusicFinaleCrossFadeTimeIn
+
+// @f4 0x1429d02b0
+namespace ns_init_fMusicFinaleCrossFadeTimeOut {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fMusicFinaleCrossFadeTimeOut_2;
+void DestroyINISetting_fMusicFinaleCrossFadeTimeOut_Audio();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fMusicFinaleCrossFadeTimeOut:Audio"
+void InitINISetting_fMusicFinaleCrossFadeTimeOut_Audio()
+{
+    INISettingCollection::Register(&fMusicFinaleCrossFadeTimeOut_2, 6.0f);
+    atexit_atonexit(DestroyINISetting_fMusicFinaleCrossFadeTimeOut_Audio);
+}
+}   // namespace ns_init_fMusicFinaleCrossFadeTimeOut
+
+// @f4 0x1429d0320
+namespace ns_init_fMusicUnDuckingSeconds {
+class Setting;
+
+extern __declspec(thread) unsigned int etMemContextS_2;
+void SettingT_INISettingCollection_InitCollection();
+
+class INISettingCollection
+{
+public:
+    virtual ~INISettingCollection();
+    virtual void Add(Setting* apSetting);
+    static void Register(Setting* apSetting, float afDefault);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+inline void INISettingCollection::Register(Setting* apSetting, float afDefault)
+{
+    unsigned int uiSaved = etMemContextS_2;
+    etMemContextS_2 = 0x63;
+    SettingT_INISettingCollection_InitCollection();
+    SettingT_INISettingCollection_pCollection->Add(apSetting);
+    etMemContextS_2 = uiSaved;
+}
+
+extern Setting fMusicUnDuckingSeconds_2;
+void DestroyINISetting_fMusicUnDuckingSeconds_Audio();
+int atexit_atonexit(void (*apFunc)());
+
+// src: STRING "fMusicUnDuckingSeconds:Audio"
+void InitINISetting_fMusicUnDuckingSeconds_Audio()
+{
+    INISettingCollection::Register(&fMusicUnDuckingSeconds_2, 8.0f);
+    atexit_atonexit(DestroyINISetting_fMusicUnDuckingSeconds_Audio);
+}
+}   // namespace ns_init_fMusicUnDuckingSeconds
+
+// @f4 0x1429d0390
+namespace ns_init_registerBGSMusicSingleTrackTrack {
+extern uint32_t uiSingleClassKey;
+extern void* registerBGSMusicSingleTrackTrack;
+extern char AutoRegisterFactory_vftable_15;
+extern char AutoRegisterCreator_vftable_14;
+extern char atexit_registerBGSMusicSingleTrackTrack;
+
+struct Registry {
+    uint8_t pad_00[0xd8];
+    void* table;
+};
+
+void BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(uint32_t* id, const char* name, int flag_a, int flag_b);
+void* BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack();
+void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* result, uint32_t id, int flag);
+bool BSTScatterTableKernel_SetAt_BGSMusicPaletteTrack(Registry* registry, void* table, uint32_t key, uint32_t* id, void** factory, void* result);
+void BSTScatterTableBase_Rehash_BGSMusicPaletteTrack(Registry* registry);
+int atexit_atonexit(void* function);
+
+// Registers a creator with the factory manager during static initialisation.
+int init_registerBGSMusicSingleTrackTrack() {
+    if (uiSingleClassKey == 0) {
+        BSCRC32_GenerateCRC_u_int_char_BSCRC32_ForceCaseMode_u_int(&uiSingleClassKey, "BGSMusicSingleTrack", 0, 0);
+    }
+    {
+        uint8_t result;
+        uint32_t id = uiSingleClassKey;
+        registerBGSMusicSingleTrackTrack = &AutoRegisterFactory_vftable_15;
+        void* factory = &registerBGSMusicSingleTrackTrack;
+        Registry* registry = reinterpret_cast<Registry*>(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSMusicPaletteTrack()) + 8);
+        uint32_t key;
+        BSCRC32_GenerateCRC_u_int_u_int_u_int(&key, id, 0);
+        uint32_t hash = key;
+        while (!BSTScatterTableKernel_SetAt_BGSMusicPaletteTrack(registry, registry->table, hash, &id, &factory, &result)) {
+            BSTScatterTableBase_Rehash_BGSMusicPaletteTrack(registry);
+        }
+    }
+    registerBGSMusicSingleTrackTrack = &AutoRegisterCreator_vftable_14;
+    return atexit_atonexit(&atexit_registerBGSMusicSingleTrackTrack);
+}
+}   // namespace ns_init_registerBGSMusicSingleTrackTrack
+
+// @f4 0x142b6bc80
+namespace ns_atexit_fMusicDuckingSeconds {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fMusicDuckingSeconds:Audio".
+extern SettingT<INISettingCollection> fMusicDuckingSeconds_2;
+
+// Exit-time destructor of the INI setting "fMusicDuckingSeconds:Audio".  src: STRING "fMusicDuckingSeconds:Audio" (the setting's key)
+void DestroyINISetting_fMusicDuckingSeconds_Audio()
+{
+    fMusicDuckingSeconds_2.~SettingT();
+}
+}   // namespace ns_atexit_fMusicDuckingSeconds
+
+// @f4 0x142b6bcc0
+namespace ns_atexit_fMusicFinaleCrossFadeTimeIn {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fMusicFinaleCrossFadeTimeIn:Audio".
+extern SettingT<INISettingCollection> fMusicFinaleCrossFadeTimeIn_2;
+
+// Exit-time destructor of the INI setting "fMusicFinaleCrossFadeTimeIn:Audio".  src: STRING "fMusicFinaleCrossFadeTimeIn:Audio" (the setting's key)
+void DestroyINISetting_fMusicFinaleCrossFadeTimeIn_Audio()
+{
+    fMusicFinaleCrossFadeTimeIn_2.~SettingT();
+}
+}   // namespace ns_atexit_fMusicFinaleCrossFadeTimeIn
+
+// @f4 0x142b6bd00
+namespace ns_atexit_fMusicFinaleCrossFadeTimeOut {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fMusicFinaleCrossFadeTimeOut:Audio".
+extern SettingT<INISettingCollection> fMusicFinaleCrossFadeTimeOut_2;
+
+// Exit-time destructor of the INI setting "fMusicFinaleCrossFadeTimeOut:Audio".  src: STRING "fMusicFinaleCrossFadeTimeOut:Audio" (the setting's key)
+void DestroyINISetting_fMusicFinaleCrossFadeTimeOut_Audio()
+{
+    fMusicFinaleCrossFadeTimeOut_2.~SettingT();
+}
+}   // namespace ns_atexit_fMusicFinaleCrossFadeTimeOut
+
+// @f4 0x142b6bd40
+namespace ns_atexit_fMusicUnDuckingSeconds {
+class Setting;
+
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(Setting* setting);
+
+// The base of every game setting.  src: RTTI
+class Setting {
+public:
+    virtual bool IsPrefSetting();
+
+    void* value;
+    const char* name;
+};
+
+// The collection INI settings register with.  src: RTTI; virtual order: modding community
+class INISettingCollection {
+public:
+    virtual ~INISettingCollection();
+    virtual void InsertSetting(Setting* setting);
+    virtual void RemoveSetting(Setting* setting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+
+// A setting owned by one collection type.  src: RTTI
+template <class Collection>
+class SettingT : public Setting {
+public:
+    virtual ~SettingT()
+    {
+        SettingT_INISettingCollection_InitCollection();
+        SettingT_INISettingCollection_pCollection->RemoveSetting(this);
+        Setting_dtor(this);
+    }
+};
+
+// The INI setting "fMusicUnDuckingSeconds:Audio".
+extern SettingT<INISettingCollection> fMusicUnDuckingSeconds_2;
+
+// Exit-time destructor of the INI setting "fMusicUnDuckingSeconds:Audio".  src: STRING "fMusicUnDuckingSeconds:Audio" (the setting's key)
+void DestroyINISetting_fMusicUnDuckingSeconds_Audio()
+{
+    fMusicUnDuckingSeconds_2.~SettingT();
+}
+}   // namespace ns_atexit_fMusicUnDuckingSeconds
+
+// @f4 0x142b6bd80
+namespace ns_atexit_registerBGSMusicSingleTrackTrack {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_BSIMusicTrack_vftable;
+extern void* registerBGSMusicSingleTrackTrack;
+
+void atexit_registerBGSMusicSingleTrackTrack()
+{
+    registerBGSMusicSingleTrackTrack = &IBSTCreator_BSIMusicTrack_vftable;
+}
+}   // namespace ns_atexit_registerBGSMusicSingleTrackTrack

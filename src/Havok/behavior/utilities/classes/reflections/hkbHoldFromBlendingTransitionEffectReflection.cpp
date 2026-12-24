@@ -1,0 +1,173 @@
+// Functions of Havok/behavior/utilities/classes/reflections/hkbHoldFromBlendingTransitionEffectReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <cstdint>
+#include <intrin.h>
+#include <windows.h>
+#include <new>
+
+// @f4 0x141dee600
+namespace ns_finishLoadedObjecthkbHoldFromBlendingTransitionEffect {
+extern uint8_t hkbHoldFromBlendingTransitionEffect_vftable[];
+extern void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void);
+
+void finishLoadedObjecthkbHoldFromBlendingTransitionEffect(uint64_t *argument1)
+{
+  if (argument1 != (uint64_t *)0x0) {
+    hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag();
+    *argument1 = reinterpret_cast<uint64_t>(hkbHoldFromBlendingTransitionEffect_vftable);
+  }
+  return;
+}
+}   // namespace ns_finishLoadedObjecthkbHoldFromBlendingTransitionEffect
+
+// @f4 0x141dee630
+namespace ns_cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjecthkbHoldFromBlendingTransitionEffect
+
+// @f4 0x141dee640
+namespace ns_getVtablehkbHoldFromBlendingTransitionEffect {
+// src: PC_PDB_2019 0x141dee640
+
+// The flag a Havok object is built with when it is created from loaded data.
+class hkFinishLoadedObjectFlag
+{
+public:
+    hkFinishLoadedObjectFlag() : m_flag(0) {}
+
+    int m_flag;
+};
+
+// The constraint data base; its constructor is external.
+class hkbBlendingTransitionEffect
+{
+public:
+    hkbBlendingTransitionEffect(hkFinishLoadedObjectFlag flag);
+
+    virtual void Slot0();
+};
+
+// A wheel constraint's data block, 0xd8 bytes.
+class hkbHoldFromBlendingTransitionEffect : public hkbBlendingTransitionEffect
+{
+public:
+    hkbHoldFromBlendingTransitionEffect(hkFinishLoadedObjectFlag flag) : hkbBlendingTransitionEffect(flag) {}
+
+    virtual void Slot1();
+
+private:
+    uint8_t m_body[0x180];
+};
+
+// src: PC_PDB_2019 0x141dee640
+const void* getVtablehkbHoldFromBlendingTransitionEffect()
+{
+    hkbHoldFromBlendingTransitionEffect u((hkFinishLoadedObjectFlag()));
+    return *reinterpret_cast<void**>(&u);
+}
+}   // namespace ns_getVtablehkbHoldFromBlendingTransitionEffect
+
+// @f4 0x141dee670
+namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
+void hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(void*);
+
+void* hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(Object* apArg1)
+{
+    hkbBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag(apArg1);
+    apArg1->m0 = hkbHoldFromBlendingTransitionEffect_vftable;
+    return apArg1;
+}
+}   // namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_hkFinishLoadedObjectFlag
+
+// @f4 0x141dee6c0
+namespace ns_hkbHoldFromBlendingTransitionEffect_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct GameObject
+{
+    uint8_t unknown000[0xa];
+    uint16_t storedIndex;
+};
+
+struct Handler;
+
+struct ThreadData
+{
+    uint8_t unknown000[0x58];
+    Handler* handler;
+};
+
+struct Handler
+{
+    virtual void unknown000();
+    virtual void unknown008();
+    virtual void unknown010(GameObject* object, unsigned int index);
+};
+
+void hkbHoldFromBlendingTransitionEffect_operator_delete(GameObject* object, uint64_t index)
+{
+    uint16_t stored = object->storedIndex;
+    if (stored != 0xffff)
+        index = stored;
+    ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Handler* handler = data->handler;
+    handler->unknown010(object, (unsigned int)index);
+}
+}   // namespace ns_hkbHoldFromBlendingTransitionEffect_operator_delete
+
+// @f4 0x141dee710
+namespace ns_hkbHoldFromBlendingTransitionEffect_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void hkbBlendingTransitionEffect_dtor(void* self);
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    hkbBlendingTransitionEffect_dtor(self);
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x190 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hkbHoldFromBlendingTransitionEffect_scalar_deleting_dtor

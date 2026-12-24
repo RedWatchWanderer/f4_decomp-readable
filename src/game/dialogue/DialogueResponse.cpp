@@ -1,0 +1,703 @@
+// Functions of game/dialogue/DialogueResponse in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include "BSTArray.h"
+#include "TESForm.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include "NiRefObject.h"
+#include <float.h>
+#include <new>
+
+// @f4 0x140ca1b00
+namespace ns_lambda_3917b636_operator_call_DialogueResponse {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_DialogueResponse(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_DialogueResponse
+
+// @f4 0x140ca1b50
+namespace ns_lambda_4b841932_operator_call_DialogueResponse {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_4b841932_operator_call_DialogueResponse(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_DialogueResponse
+
+// @f4 0x140ca1ba0
+namespace ns_DialogueResponse_ctor_void {
+extern "C" void BSFixedStringCS_ctor_void(void* self);
+extern "C" void BSFixedString_ctor_void(void* self);
+
+struct Cls {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint16_t unk10;
+    uint16_t unk12;
+    uint32_t unk14;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint8_t unk38;
+    uint8_t unk39;
+};
+
+extern "C" Cls* DialogueResponse_ctor_void(Cls* self)
+{
+    BSFixedStringCS_ctor_void(self);
+    self->unk08 = 0;
+    self->unk10 = 0;
+    BSFixedString_ctor_void(&self->unk18);
+    self->unk20 = 0;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    self->unk39 = 0;
+    return self;
+}
+}   // namespace ns_DialogueResponse_ctor_void
+
+// @f4 0x140ca1e80
+namespace ns_DialogueResponse_SaveGame {
+// src: PC_PDB_2019
+class TESIdleForm : public TESForm
+{
+};
+
+// src: PC_PDB_2019
+class BGSSoundDescriptorForm : public TESForm
+{
+};
+
+// src: PC_PDB_2019
+class BGSKeyword : public TESForm
+{
+};
+
+// src: PC_PDB_2019
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(const TESForm* apForm, uint32_t auiFlags);
+    void SaveString(const char* apString, uint32_t auiFlags);
+    void SaveDataEndian(const void* apData, uint32_t auiSize, uint32_t auiElementSize, uint32_t auiFlags);
+
+    // writes count copies of a value; values wider than 16 bytes go through SaveDataEndian
+    template <class T>
+    __forceinline void Write(const T& aValue, uint32_t auiCount = 1)
+    {
+        for (uint32_t i = 0; i < auiCount; ++i) {
+            if (sizeof(T) > 16) {
+                SaveDataEndian(&aValue, sizeof(T), sizeof(T), 0);
+            } else {
+                WriteValue(aValue);
+            }
+        }
+    }
+
+    // copies one value into the buffer
+    template <class T>
+    void WriteValue(T aValue)
+    {
+        const uint32_t uiSize = m_size + sizeof(T);
+        if (uiSize > m_capacity)
+            ExpandBuffer(uiSize);
+        *(T*)(m_buffer + m_size) = aValue;
+        m_size = uiSize;
+    }
+
+protected:
+    void ExpandBuffer(uint32_t auiSize);
+
+public:
+    char* m_buffer;         // 08
+    uint32_t m_capacity;    // 10
+    uint32_t m_size;        // 14
+};
+
+// src: PC_PDB_2019
+class BSFixedString
+{
+public:
+    const char* QString() const;
+
+    void* pString;
+};
+
+// src: PC_PDB_2019
+class BSFixedStringCS
+{
+public:
+    const char* QString() const;
+
+    void* pString;
+};
+
+// src: PC_PDB_2019
+class DialogueResponse
+{
+public:
+    void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+
+    BSFixedStringCS cText;                  // 00
+    BGSKeyword* pAnimFaceArchType;          // 08
+    uint16_t uiPercent;                     // 10
+    BSFixedString strVoice;                 // 18
+    TESIdleForm* pSpeakerIdle;              // 20
+    TESIdleForm* pListenIdle;               // 28
+    BGSSoundDescriptorForm* pVoiceSound;    // 30
+    bool bUseEmotion;                       // 38
+    bool bSoundLip;                         // 39
+    bool bEndonSceneEnd;                    // 3a
+};
+
+// src: PC_PDB_2019 0x140ca1e80
+void DialogueResponse::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+{
+    apSaveGameBuffer->SaveString(cText.QString(), 0);
+    apSaveGameBuffer->SaveString(strVoice.QString(), 0);
+    apSaveGameBuffer->Write(bUseEmotion);
+    apSaveGameBuffer->SaveFormID(pSpeakerIdle, 0);
+    apSaveGameBuffer->SaveFormID(pListenIdle, 0);
+    apSaveGameBuffer->SaveFormID(pVoiceSound, 0);
+    apSaveGameBuffer->Write(bSoundLip);
+    apSaveGameBuffer->Write(uiPercent);
+    apSaveGameBuffer->SaveFormID(pAnimFaceArchType, 0);
+    apSaveGameBuffer->Write(bEndonSceneEnd);
+}
+}   // namespace ns_DialogueResponse_SaveGame
+
+// @f4 0x140ca1fc0
+namespace ns_DialogueResponse_LoadGame {
+// src: PC_PDB_2019
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    static TESForm* GetFormByNumericID(uint32_t auiFormID);
+};
+
+// src: PC_PDB_2019
+class TESIdleForm : public TESForm
+{
+};
+
+// src: PC_PDB_2019
+class BGSSoundDescriptorForm : public TESForm
+{
+};
+
+// src: PC_PDB_2019
+class BGSKeyword : public TESForm
+{
+};
+
+// src: PC_PDB_2019
+class BGSLoadGameBuffer
+{
+public:
+    char* LoadStringA(char* apString);
+    bool LoadFormID(uint32_t& arFormID);
+    void LoadDataEndian(void* apData, uint32_t auiSize, uint32_t auiElementSize);
+};
+
+// src: symbol map (AssignStringHandle)
+void** AssignStringHandle(void** apHandle, const char* apString);
+
+// src: PC_PDB_2019
+class BSFixedString
+{
+public:
+    BSFixedString& operator=(const char* apString);
+
+    void* pString;
+};
+
+// src: PC_PDB_2019
+class BSFixedStringCS
+{
+public:
+    BSFixedStringCS& operator=(const char* apString)
+    {
+        AssignStringHandle(&pString, apString);
+        return *this;
+    }
+
+    void* pString;
+};
+
+// src: PC_PDB_2019
+class DialogueResponse
+{
+public:
+    void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer);
+
+    BSFixedStringCS cText;                  // 00
+    BGSKeyword* pAnimFaceArchType;          // 08
+    uint16_t uiPercent;                     // 10
+    BSFixedString strVoice;                 // 18
+    TESIdleForm* pSpeakerIdle;              // 20
+    TESIdleForm* pListenIdle;               // 28
+    BGSSoundDescriptorForm* pVoiceSound;    // 30
+    bool bUseEmotion;                       // 38
+    bool bSoundLip;                         // 39
+    bool bEndonSceneEnd;                    // 3a
+};
+
+// src: PC_PDB_2019 0x140ca1fc0
+void DialogueResponse::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
+{
+    char pstring[1000];
+    apLoadGameBuffer->LoadStringA(pstring);
+    cText = pstring;
+    apLoadGameBuffer->LoadStringA(pstring);
+    strVoice = pstring;
+    apLoadGameBuffer->LoadDataEndian(&bUseEmotion, sizeof(bool), sizeof(bool));
+    uint32_t uiFormID = 0;
+    apLoadGameBuffer->LoadFormID(uiFormID);
+    pSpeakerIdle = dynamic_cast<TESIdleForm*>(TESForm::GetFormByNumericID(uiFormID));
+    uiFormID = 0;
+    apLoadGameBuffer->LoadFormID(uiFormID);
+    pListenIdle = dynamic_cast<TESIdleForm*>(TESForm::GetFormByNumericID(uiFormID));
+    uiFormID = 0;
+    apLoadGameBuffer->LoadFormID(uiFormID);
+    pVoiceSound = dynamic_cast<BGSSoundDescriptorForm*>(TESForm::GetFormByNumericID(uiFormID));
+    apLoadGameBuffer->LoadDataEndian(&bSoundLip, sizeof(bool), sizeof(bool));
+    apLoadGameBuffer->LoadDataEndian(&uiPercent, sizeof(uint16_t), sizeof(uint16_t));
+    uiFormID = 0;
+    apLoadGameBuffer->LoadFormID(uiFormID);
+    pAnimFaceArchType = dynamic_cast<BGSKeyword*>(TESForm::GetFormByNumericID(uiFormID));
+    apLoadGameBuffer->LoadDataEndian(&bEndonSceneEnd, sizeof(bool), sizeof(bool));
+}
+}   // namespace ns_DialogueResponse_LoadGame
+
+// @f4 0x140ca2190
+namespace ns_lambda_d57affb0_operator_call {
+struct Owner6 {
+    virtual void Slot0() = 0;
+    virtual void Slot1() = 0;
+    virtual void Slot2() = 0;
+    virtual void Slot3() = 0;
+    virtual void Slot4() = 0;
+    virtual void Slot5() = 0;
+    virtual void Notify() = 0;
+};
+
+// lambda_d57affb0_operator_call: notify the optional object, then report success.
+int lambda_d57affb0_operator_call(void* self, Owner6* obj)
+{
+    if (obj) obj->Notify();
+    return 1;
+}
+}   // namespace ns_lambda_d57affb0_operator_call
+
+// @f4 0x140ca21c0
+namespace ns_lambda_d57affb0_helper_func_cdecl {
+// Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
+struct Closable221 {
+    virtual void open();
+    virtual void close0();
+    virtual void sync0();
+    virtual void query0();
+    virtual void scan0();
+    virtual void mark0();
+    virtual void close();          // 0x30
+};
+
+// Closes the object when it exists; always reports success.
+int lambda_d57affb0_helper_func_cdecl(Closable221* self)
+{
+    if (self != NULL) {
+        self->close();
+    }
+    return 1;
+}
+}   // namespace ns_lambda_d57affb0_helper_func_cdecl
+
+// @f4 0x140ca2200
+namespace ns_lambda_d4c65ae5_operator_call {
+struct Manager {
+    char pad000[0x200];
+    char handles[8];  // 200
+};
+extern Manager* BSTSingletonSDMBase_pinstanceS_2;
+// Register (id, object) in the manager's handle table.
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* handles, void* object, uint32_t id);
+
+// Visitor: register each object under the visitor's id; always continue (returns 0 = keep going).
+struct Visitor140ca2200 {
+    uint32_t id;
+
+    bool lambda_d4c65ae5_operator_call(void* const* object);
+};
+
+bool Visitor140ca2200::lambda_d4c65ae5_operator_call(void* const* object)
+{
+    if (*object != NULL)
+    {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->handles, *object, id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_d4c65ae5_operator_call
+
+// @f4 0x140ca2280
+namespace ns_lambda_4c85a39d_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_4c85a39d_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_4c85a39d_operator_call
+
+// @f4 0x140ca2310
+namespace ns_lambda_5256f215_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_5256f215_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_5256f215_operator_call
+
+// @f4 0x140ca2330
+namespace ns_lambda_5256f215_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* apManager, void* apArg);
+
+bool lambda_5256f215_helper_func_cdecl(void* apArg)
+{
+	BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, apArg);
+	return true;
+}
+}   // namespace ns_lambda_5256f215_helper_func_cdecl
+
+// @f4 0x140ca2380
+namespace ns_lambda_0b94f968_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_0b94f968_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_0b94f968_operator_call
+
+// @f4 0x140ca23d0
+namespace ns_lambda_0b94f968_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_0b94f968_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_0b94f968_helper_func_cdecl
+
+// @f4 0x142a9a890
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse
+
+// @f4 0x142a9a8c0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueResponse {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueResponse()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_DialogueResponse
+
+// @f4 0x142a9a8d0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse
+
+// @f4 0x142a9a8e0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2
+
+// @f4 0x142a9a8f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3
+
+// @f4 0x142a9a900
+namespace ns_init_DEG_15_DialogueResponse {
+extern float DEG_1_DialogueResponse;
+extern float real_41700000;
+extern float DEG_15_DialogueResponse;
+
+void init_DEG_15_DialogueResponse()
+{
+	DEG_15_DialogueResponse = real_41700000 * DEG_1_DialogueResponse;
+}
+}   // namespace ns_init_DEG_15_DialogueResponse
+
+// @f4 0x142a9a920
+namespace ns_init_DEG_1_DialogueResponse {
+extern float DEG_TO_RAD_DialogueResponse;
+extern float DEG_1_DialogueResponse;
+
+void init_DEG_1_DialogueResponse()
+{
+    DEG_1_DialogueResponse = DEG_TO_RAD_DialogueResponse;
+}
+}   // namespace ns_init_DEG_1_DialogueResponse
+
+// @f4 0x142a9a940
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse {
+extern unsigned char EmptyIdentifierSC_DialogueResponse[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_DialogueResponse, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_DialogueResponse
+
+// @f4 0x142a9a950
+namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueResponse {
+extern float fHk2BSScaleSC_DialogueResponse;
+extern float fBS2HkScaleSC_DialogueResponse;
+
+float init_bhkConvert_fBS2HkScaleSC_DialogueResponse()
+{
+    fBS2HkScaleSC_DialogueResponse = 1.0f / fHk2BSScaleSC_DialogueResponse;
+    return 1.0f / fHk2BSScaleSC_DialogueResponse;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueResponse
+
+// @f4 0x142a9a970
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueResponse {
+extern float DEG_15_DialogueResponse;
+extern float fMaxAngleToConsiderForwardC_DialogueResponse;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueResponse()
+{
+    fMaxAngleToConsiderForwardC_DialogueResponse = DEG_15_DialogueResponse;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_DialogueResponse
+
+// @f4 0x142a9a990
+namespace ns_init_Movement_Constants_fSmallAngleS_DialogueResponse {
+extern float DEG_1_DialogueResponse;
+extern float fSmallAngleS_DialogueResponse;
+
+void init_Movement_Constants_fSmallAngleS_DialogueResponse()
+{
+    fSmallAngleS_DialogueResponse = DEG_1_DialogueResponse;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_DialogueResponse
+
+// @f4 0x142a9a9b0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialogueResponse {
+extern float DEG_1_DialogueResponse;
+extern float fSmallAngleSpeedS_DialogueResponse;
+
+void init_Movement_Constants_fSmallAngleSpeedS_DialogueResponse()
+{
+    fSmallAngleSpeedS_DialogueResponse = DEG_1_DialogueResponse;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_DialogueResponse
+
+// @f4 0x142a9a9d0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_DialogueResponse {
+extern float fBS2HkScaleSC_DialogueResponse;
+extern float vBS2HkScaleSC_DialogueResponse;
+extern float vBS2HkScaleSC_m128_f32_1_DialogueResponse;
+extern float vBS2HkScaleSC_m128_f32_2_DialogueResponse;
+
+void init_bhkConvert_vBS2HkScaleSC_DialogueResponse()
+{
+	vBS2HkScaleSC_DialogueResponse = fBS2HkScaleSC_DialogueResponse;
+	vBS2HkScaleSC_m128_f32_1_DialogueResponse = fBS2HkScaleSC_DialogueResponse;
+	vBS2HkScaleSC_m128_f32_2_DialogueResponse = fBS2HkScaleSC_DialogueResponse;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_DialogueResponse
+
+// @f4 0x142a9aa00
+namespace ns_init_bhkConvert_vHk2BSScaleSC_DialogueResponse {
+extern float fHk2BSScaleSC_DialogueResponse;
+extern float vHk2BSScaleSC_DialogueResponse;
+extern float vHk2BSScaleSC_m128_f32_1_DialogueResponse;
+extern float vHk2BSScaleSC_m128_f32_2_DialogueResponse;
+
+void init_bhkConvert_vHk2BSScaleSC_DialogueResponse()
+{
+	vHk2BSScaleSC_DialogueResponse = fHk2BSScaleSC_DialogueResponse;
+	vHk2BSScaleSC_m128_f32_1_DialogueResponse = fHk2BSScaleSC_DialogueResponse;
+	vHk2BSScaleSC_m128_f32_2_DialogueResponse = fHk2BSScaleSC_DialogueResponse;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_DialogueResponse
+
+// @f4 0x142bd7210
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse
+
+// @f4 0x142bd7270
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse
+
+// @f4 0x142bd7280
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_2
+
+// @f4 0x142bd7290
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_DialogueResponse_3

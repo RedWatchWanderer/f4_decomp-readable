@@ -1,0 +1,826 @@
+// Functions of game/ai/EyeTracking in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "NiObject.h"
+#include "Setting.h"
+#include "NiRefObject.h"
+#include "BSNonReentrantSpinLock.h"
+#include <math.h>
+
+// @f4 0x1409bdf80
+namespace ns_GetSinAndReciprocalFromSetting {
+extern "C" float sinf_2(float x);
+extern "C" float DEG_TO_RAD_EyeTracking;
+extern "C" float real_3f800000;
+
+extern "C" void GetSinAndReciprocalFromSetting(void* self, float* outSin, float* outCsc)
+{
+    float angle = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float s = sinf_2(DEG_TO_RAD_EyeTracking * angle);
+    *outSin = s;
+    float csc = 0.0f;
+    if (s != 0.0f) {
+        csc = real_3f800000 / s;
+    }
+    *outCsc = csc;
+}
+}   // namespace ns_GetSinAndReciprocalFromSetting
+
+// @f4 0x1409bdfd0
+namespace ns_UpdateEyeUpMaximumAngleConstants {
+extern "C" float sinf_2(float x);
+
+extern "C" float DEG_TO_RAD_EyeTracking;
+extern "C" float fSinEyeUpMaximumAngle;
+extern "C" float real_3f800000;
+extern "C" float fSinEyeUpMaximumAngleRecip;
+
+extern "C" void UpdateEyeUpMaximumAngleConstants(void* self)
+{
+    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float s = sinf_2(angle);
+    fSinEyeUpMaximumAngle = s;
+    if (s != 0.0f) {
+        fSinEyeUpMaximumAngleRecip = real_3f800000 / s;
+    } else {
+        fSinEyeUpMaximumAngleRecip = 0.0f;
+    }
+}
+}   // namespace ns_UpdateEyeUpMaximumAngleConstants
+
+// @f4 0x1409be030
+namespace ns_UpdateEyeDownMaximumAngleConstants {
+extern "C" float sinf_2(float x);
+
+extern "C" float DEG_TO_RAD_EyeTracking;
+extern "C" float fSinEyeDownMaximumAngle;
+extern "C" float real_3f800000;
+extern "C" float fSinEyeDownMaximumAngleRecip;
+
+extern "C" void UpdateEyeDownMaximumAngleConstants_Setting(void* self)
+{
+    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float s = sinf_2(angle);
+    fSinEyeDownMaximumAngle = s;
+    if (s != 0.0f) {
+        fSinEyeDownMaximumAngleRecip = real_3f800000 / s;
+    } else {
+        fSinEyeDownMaximumAngleRecip = 0.0f;
+    }
+}
+}   // namespace ns_UpdateEyeDownMaximumAngleConstants
+
+// @f4 0x1409be090
+namespace ns_UpdateEyeLeftRightMaximumAngleConstants {
+extern "C" float sinf_2(float x);
+
+extern "C" float DEG_TO_RAD_EyeTracking;
+extern "C" float fSinEyeLeftRightMaximumAngle;
+extern "C" float real_3f800000;
+extern "C" float fSinEyeLeftRightMaximumAngleRecip;
+
+extern "C" void UpdateEyeLeftRightMaximumAngleConstants(void* self)
+{
+    float angle = DEG_TO_RAD_EyeTracking * *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 8);
+    float s = sinf_2(angle);
+    fSinEyeLeftRightMaximumAngle = s;
+    if (s != 0.0f) {
+        fSinEyeLeftRightMaximumAngleRecip = real_3f800000 / s;
+    } else {
+        fSinEyeLeftRightMaximumAngleRecip = 0.0f;
+    }
+}
+}   // namespace ns_UpdateEyeLeftRightMaximumAngleConstants
+
+// @f4 0x1409be130
+namespace ns_UpdateMinTimeOnTargetBeforeSaccade {
+extern SettingT<GameSettingCollection> fEyeMaxTimeOnTargetBeforeSaccade;
+extern float fRandomFromTargetTransitionTimesA[32];    // times on the target before a saccade, from shortest to longest
+
+// src: reasoned name (the handler installed for the setting fEyeMinTimeOnTargetBeforeSaccade, as UpdateEyeDownMaximumAngleConstants is for its own)
+void UpdateEyeMinTimeOnTargetBeforeSaccadeConstants(const Setting& setting)
+{
+    const float first = setting.uValue.f;
+    const float step = (fEyeMaxTimeOnTargetBeforeSaccade.uValue.f - first) / 31.0f;
+    float value = first;
+    float* entry = fRandomFromTargetTransitionTimesA;
+    for (uint32_t index = 0; index < 32; ++index) {
+        *entry++ = value;
+        value += step;
+    }
+}
+}   // namespace ns_UpdateMinTimeOnTargetBeforeSaccade
+
+// @f4 0x1409be180
+namespace ns_UpdateMaxTimeOnTargetBeforeSaccade {
+extern SettingT<GameSettingCollection> fEyeMinTimeOnTargetBeforeSaccade;
+extern float fRandomFromTargetTransitionTimesA[32];    // times on the target before a saccade, from shortest to longest
+
+// src: reasoned name (the handler installed for the setting fEyeMaxTimeOnTargetBeforeSaccade, as UpdateEyeDownMaximumAngleConstants is for its own)
+void UpdateEyeMaxTimeOnTargetBeforeSaccadeConstants(const Setting& setting)
+{
+    const float first = fEyeMinTimeOnTargetBeforeSaccade.uValue.f;
+    const float step = (setting.uValue.f - first) / 31.0f;
+    float value = first;
+    float* entry = fRandomFromTargetTransitionTimesA;
+    for (uint32_t index = 0; index < 32; ++index) {
+        *entry++ = value;
+        value += step;
+    }
+}
+}   // namespace ns_UpdateMaxTimeOnTargetBeforeSaccade
+
+// @f4 0x1409be1d0
+namespace ns_UpdateMinTimeOnSaccadeBeforeTransition {
+extern SettingT<GameSettingCollection> fEyeMaxTimeOnSaccadeBeforeTransition;
+extern float fRandomFromSaccadeTransitionTimesA[32];    // times on a saccade before the transition, from shortest to longest
+
+// src: reasoned name (the handler installed for the setting fEyeMinTimeOnSaccadeBeforeTransition, as UpdateEyeDownMaximumAngleConstants is for its own)
+void UpdateEyeMinTimeOnSaccadeBeforeTransitionConstants(const Setting& setting)
+{
+    const float first = setting.uValue.f;
+    const float step = (fEyeMaxTimeOnSaccadeBeforeTransition.uValue.f - first) / 31.0f;
+    float value = first;
+    float* entry = fRandomFromSaccadeTransitionTimesA;
+    for (uint32_t index = 0; index < 32; ++index) {
+        *entry++ = value;
+        value += step;
+    }
+}
+}   // namespace ns_UpdateMinTimeOnSaccadeBeforeTransition
+
+// @f4 0x1409be220
+namespace ns_UpdateMaxTimeOnSaccadeBeforeTransition {
+extern SettingT<GameSettingCollection> fEyeMinTimeOnSaccadeBeforeTransition;
+extern float fRandomFromSaccadeTransitionTimesA[32];    // times on a saccade before the transition, from shortest to longest
+
+// src: reasoned name (the handler installed for the setting fEyeMaxTimeOnSaccadeBeforeTransition, as UpdateEyeDownMaximumAngleConstants is for its own)
+void UpdateEyeMaxTimeOnSaccadeBeforeTransitionConstants(const Setting& setting)
+{
+    const float first = fEyeMinTimeOnSaccadeBeforeTransition.uValue.f;
+    const float step = (setting.uValue.f - first) / 31.0f;
+    float value = first;
+    float* entry = fRandomFromSaccadeTransitionTimesA;
+    for (uint32_t index = 0; index < 32; ++index) {
+        *entry++ = value;
+        value += step;
+    }
+}
+}   // namespace ns_UpdateMaxTimeOnSaccadeBeforeTransition
+
+// @f4 0x1409be270
+namespace ns_UpdateLeftRightEyeSaccadePositions {
+extern float fRandomLeftRightPositionsA[16];    // sideways offsets of a saccade, from smallest to largest
+
+// src: reasoned name (the handler installed for the setting fEyeLeftRightMaximumSaccadeCoordOffset, as UpdateEyeDownMaximumAngleConstants is for its own)
+void UpdateEyeLeftRightMaximumSaccadeCoordOffsetConstants(const Setting& setting)
+{
+    const float first = setting.uValue.f / 15.0f;
+    const float step = (setting.uValue.f - first) / 15.0f;
+    float value = first;
+    float* entry = fRandomLeftRightPositionsA;
+    for (uint32_t index = 0; index < 16; ++index) {
+        *entry++ = value;
+        value += step;
+    }
+}
+}   // namespace ns_UpdateLeftRightEyeSaccadePositions
+
+// @f4 0x1409be2c0
+namespace ns_UpdateUpDownEyeSaccadePositions {
+extern SettingT<GameSettingCollection> fEyeUpMaximumSaccadeCoordOffset;
+extern SettingT<GameSettingCollection> fEyeDownMaximumSaccadeCoordOffset;
+extern float fRandomUpDownPositionsA[16];    // vertical offsets of a saccade, from lowest to highest
+
+// src: reasoned name (the handler installed for both fEyeUpMaximumSaccadeCoordOffset and fEyeDownMaximumSaccadeCoordOffset)
+void UpdateEyeUpDownMaximumSaccadeCoordOffsetConstants(const Setting&)
+{
+    const float step = (fEyeUpMaximumSaccadeCoordOffset.uValue.f - fEyeDownMaximumSaccadeCoordOffset.uValue.f) / 15.0f;
+    float value = fEyeDownMaximumSaccadeCoordOffset.uValue.f;
+    float* entry = fRandomUpDownPositionsA;
+    for (uint32_t index = 0; index < 16; ++index) {
+        *entry++ = value;
+        value += step;
+    }
+}
+}   // namespace ns_UpdateUpDownEyeSaccadePositions
+
+// @f4 0x1409becb0
+namespace ns_UpdateCurrentToAllowed {
+// src: PC_PDB_2019 0x1409becb0 (function name, parameter and local names)
+// src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
+// and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
+// member names are gaps named by their offset)
+// src: PDB 1.10.155 (the global)
+extern SettingT<GameSettingCollection> fEyeUpDownOffsetAtNeutralTexCoords;
+
+extern unsigned int BSShaderManager_St_uiTextureTransformCurrentBuffer;   // BSShaderManager::St.uiTextureTransformCurrentBuffer (src: PDB 1.10.155)
+extern float NiPoint2_ZERO;   // NiPoint2::ZERO.x (src: PDB 1.10.155)
+extern float NiPoint2_ZERO_y;   // NiPoint2::ZERO.y (src: PDB 1.10.155)
+class BSShaderProperty;
+
+// src: PDB 1.10.155 (the constructors, parameter names, members at their offsets, static members, the size, 0x8)
+class NiPoint2
+{
+public:
+    NiPoint2(float fX, float fY) : x(fX), y(fY) {}
+    NiPoint2() {}
+
+
+    static const NiPoint2 ZERO;
+    static const NiPoint2 UNIT_X;
+    static const NiPoint2 UNIT_Y;
+
+    float x;
+    float y;
+};
+
+// src: PDB 1.10.155 (the destructor, the constructors, the copy assignment, members at their offsets, the size, 0x4)
+struct BSIntrusiveRefCounted
+{
+    BSIntrusiveRefCounted(const BSIntrusiveRefCounted&);
+    BSIntrusiveRefCounted();
+    ~BSIntrusiveRefCounted();
+    BSIntrusiveRefCounted& operator=(const BSIntrusiveRefCounted&);
+
+    unsigned int uiRefCount;
+};
+
+// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 1 to 8 (overload groups in descending slot order), parameter names, members at their offsets, static members, the size, 0x38)
+class BSShaderMaterial : public BSIntrusiveRefCounted
+{
+public:
+    BSShaderMaterial();
+
+    virtual ~BSShaderMaterial();
+    virtual BSShaderMaterial* Create() const;
+    virtual void CopyMembers(const BSShaderMaterial* apSource);
+    virtual unsigned int ComputeCRC32(unsigned int auiUnique, bool) const;
+    virtual BSShaderMaterial* GetDefault() const;
+    virtual unsigned int GetFeature() const;
+    virtual unsigned int GetType() const;
+    virtual void ReceiveValuesFromRootMaterial(BSShaderProperty* apProp);
+    virtual bool DoIsCopy(const BSShaderMaterial*) const;
+
+    static BSShaderMaterial* pDefault;
+
+    NiPoint2 kTexCoordOffset[2];
+    NiPoint2 kTexCoordScale[2];
+    unsigned int uiHashKey;
+    unsigned int uiUniqueCode;
+};
+
+// src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
+// and template arguments of the stand-in types; template parameter names (T0, I0, ...) are ours; bytes with no
+// member names are gaps named by their offset)
+class BSDynamicTriShape;
+class BSEffectShaderData;
+class BSFadeNode;
+class BSFixedString;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSRenderPass;
+class BSSegmentedTriShape;
+class BSShaderAccumulator;
+class BSShaderMaterial;
+class BSShaderProperty;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiControllerManager;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObjectGroup;
+class NiObjectNET;
+class NiParticleSystem;
+class NiParticles;
+class NiProperty;
+class NiRTTI;
+class NiShadeProperty;
+class NiStream;
+class NiSwitchNode;
+class NiTexture;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+class NiUpdateData;
+class bhkBlendCollisionObject;   // no PDB type record: the class key is not known
+class bhkLimitedHingeConstraint;   // no PDB type record: the class key is not known
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;   // no PDB type record: the class key is not known
+class bhkRigidBody;   // no PDB type record: the class key is not known
+template <class T0> class NiPointer;
+
+// src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 2 to 39 (overload groups in descending slot order), static members, the size, 0x10)
+// src: PDB 1.10.155 (base, the destructor, the constructor, static members, the size, 0x28, gaps named by their offset)
+class NiObjectNET : public NiObject
+{
+public:
+    enum CopyType;
+
+protected:
+    NiObjectNET();
+
+public:
+    virtual ~NiObjectNET();
+
+    static const NiRTTI ms_RTTI;
+    static NiObjectNET::CopyType ms_eCopyType;
+    static char ms_cAppendCharacter;
+
+    unsigned char unknown010[0x18];
+};
+
+// src: PDB 1.10.155 (base, the constructor, virtual slots 40 to 41 (overload groups in descending slot order), static members, the size, 0x28)
+class NiProperty : public NiObjectNET
+{
+public:
+    NiProperty();
+
+    virtual int Type() const = 0;
+    virtual void Update(NiUpdateData& UpdateData);
+
+    static const NiRTTI ms_RTTI;
+};
+
+// src: PDB 1.10.155 (base, the constructor, virtual slot 42, the overrides declared, static members, the size, 0x28)
+class NiShadeProperty : public NiProperty
+{
+public:
+    NiShadeProperty();
+
+    virtual bool SetupGeometry(BSGeometry*);
+    virtual int Type() const;
+
+    static const NiRTTI ms_RTTI;
+    static NiPointer<NiShadeProperty> ms_spDefault;
+};
+
+// src: PDB 1.10.155 (base, the destructor, the constructor, virtual slots 43 to 63 (overload groups in descending slot order), methods RenderPassArray, parameter names, members at their offsets, static members, the size, 0x70)
+class BSShaderProperty : public NiShadeProperty
+{
+public:
+    class ForEachVisitor;
+
+    // src: PDB 1.10.155 (the destructor, the constructor, members at their offsets, the size, 0x8)
+    class RenderPassArray
+    {
+    public:
+        RenderPassArray();
+        ~RenderPassArray();
+
+        BSRenderPass* pPassList;
+    };
+
+    BSShaderProperty();
+    void SetTexCoordOffset(const NiPoint2& aOffset);
+
+    virtual ~BSShaderProperty();
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses(BSGeometry*, unsigned int, BSShaderAccumulator*) = 0;
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_ShadowMapOrMask(BSGeometry*, unsigned int, BSShaderAccumulator*);
+    virtual BSShaderProperty::RenderPassArray* GetRenderPasses_LocalMap(BSGeometry*, unsigned int, BSShaderAccumulator*);
+    virtual BSRenderPass* CreateVatsMaskRenderPass(BSGeometry*);
+    virtual unsigned short GetNumberofPasses(BSGeometry* apGeom);
+    virtual BSRenderPass* GetRenderDepthPass(BSGeometry*);
+    virtual bool CanMerge(const BSShaderProperty* apProp) const;
+    virtual void SetMaterialAlpha(float);
+    virtual float QMaterialAlpha() const;
+    virtual const BSFixedString& GetRootName() const;
+    virtual int ForEachTexture(BSShaderProperty::ForEachVisitor&);
+    virtual int QShader() const;
+    virtual void ClearUnusedMaterialValues();
+    virtual BSShaderProperty* ClarifyShader(BSGeometry*, bool, bool);
+    virtual NiTexture* GetBaseTexture() const;
+    virtual BSShaderProperty::RenderPassArray* GetWaterFogPassList(BSGeometry*);
+    virtual bool AcceptsEffectData() const;
+    virtual void PrecacheTextures();
+    virtual unsigned int DetermineUtilityShaderDecl() const;
+    virtual unsigned int GetMaterialType() const;
+    virtual void DoClearRenderPasses();
+
+    static const NiRTTI ms_RTTI;
+    static BSFadeNode* pIsolateFadeNode;
+    static float fDepthBiasUnit;
+    static const int CLEAR_RENDER_PASS_STATE;
+
+    float fAlpha;
+    int iLastRenderPassState;
+    unsigned __int64 ulFlags;
+    BSShaderProperty::RenderPassArray kRenderPassList;
+    BSShaderProperty::RenderPassArray kDebugRenderPassList;
+    BSFadeNode* pFadeNode;
+    BSEffectShaderData* pEffectData;
+    BSShaderMaterial* pMaterial;
+    unsigned int uiLastAccumTime;
+    float fLODFade;
+    BSNonReentrantSpinLock ClearRenderPassesLock;
+};
+
+// src: PC_PDB_2019 0x1409c0fd0 (method and parameter name)
+inline void BSShaderProperty::SetTexCoordOffset(const NiPoint2& aOffset)
+{
+    if (NiPoint2_ZERO == pMaterial->kTexCoordOffset[0].x &&
+        NiPoint2_ZERO_y == pMaterial->kTexCoordOffset[0].y &&
+        NiPoint2_ZERO == pMaterial->kTexCoordOffset[1].x &&
+        NiPoint2_ZERO_y == pMaterial->kTexCoordOffset[1].y &&
+        (aOffset.x != NiPoint2_ZERO || aOffset.y != NiPoint2_ZERO_y))
+    {
+        iLastRenderPassState = 0x7fffffff;
+    }
+    pMaterial->kTexCoordOffset[0] = aOffset;
+    pMaterial->kTexCoordOffset[1] = aOffset;
+}
+
+namespace
+{
+    void UpdateCurrentToAllowed(BSShaderProperty** apShaderPropertiesA, float* apYCoordsA, NiPoint2* apMaxDistancesA, const NiPoint2* apTargetTexCoordsA, bool* apHitTargetA, unsigned int auiNumToUpdate)
+    {
+        for (unsigned int uiIndex = 0; uiIndex < auiNumToUpdate; ++uiIndex)
+        {
+            NiPoint2 val = apShaderPropertiesA[uiIndex]->pMaterial->kTexCoordOffset[BSShaderManager_St_uiTextureTransformCurrentBuffer];
+            float fDeltaX = apTargetTexCoordsA[uiIndex].x - val.x;  // Q14: float delta x, kept for the bytes (the PDB lists no such local)
+            float fDeltaY = fEyeUpDownOffsetAtNeutralTexCoords.uValue.f + apTargetTexCoordsA[uiIndex].y - val.y;  // Q14: float delta y, kept for the bytes (the PDB lists no such local)
+            float fAbsDeltaX = fabsf(fDeltaX);
+            float fAbsDeltaY = fabsf(fDeltaY);  // Q14: float fabs(delta y), kept for the bytes (the PDB lists no such local)
+            if (fAbsDeltaX <= apMaxDistancesA[uiIndex].x && fAbsDeltaY <= apMaxDistancesA[uiIndex].y)
+            {
+                NiPoint2 offsetPoint(apTargetTexCoordsA[uiIndex].x, fEyeUpDownOffsetAtNeutralTexCoords.uValue.f + apTargetTexCoordsA[uiIndex].y);  // Q14: the inside point passed to SetTexCoordOffset, kept for the bytes (the PDB lists no such local)
+                apShaderPropertiesA[uiIndex]->SetTexCoordOffset(offsetPoint);
+                apYCoordsA[uiIndex] = offsetPoint.y;
+                apHitTargetA[uiIndex] = true;
+            }
+            else
+            {
+                float fScaleX = apMaxDistancesA[uiIndex].x / fAbsDeltaX;
+                float fScaleY = apMaxDistancesA[uiIndex].y / fAbsDeltaY;
+                float fScale = fScaleX < fScaleY ? fScaleX : fScaleY;  // Q14: float clamp scale, kept for the bytes (the PDB lists no such local)
+                NiPoint2 clamped;  // Q14: the clamped point, kept for the bytes (the PDB lists no such local)
+                clamped.y = val.y + fScale * fDeltaY;
+                clamped.x = val.x + fScale * fDeltaX;
+                apShaderPropertiesA[uiIndex]->SetTexCoordOffset(clamped);
+                apYCoordsA[uiIndex] = clamped.y;
+                apHitTargetA[uiIndex] = false;
+            }
+        }
+    }
+}
+}   // namespace ns_UpdateCurrentToAllowed
+
+// @f4 0x1409beee0
+namespace ns_GenerateSmallSaccade {
+extern uint32_t BSRandom_UnsignedInt_void();
+extern float fRandomLeftRightPositionsA[16];
+extern float fRandomUpDownPositionsA[16];
+extern float fEyeLeftRightMaximumSaccadeCoordOffset_uValue_str;
+extern float fEyeDownMaximumSaccadeCoordOffset_uValue_str;
+extern float fEyeUpMaximumSaccadeCoordOffset_uValue_str;
+
+struct NiPoint2 {
+    float x;
+    float y;
+};
+
+// src: reasoned (computes next eye saccade coordinate using fEyeLeftRightMaximumSaccadeCoordOffset,
+// fEyeDownMaximumSaccadeCoordOffset, and fEyeUpMaximumSaccadeCoordOffset)
+void ComputeEyeSaccadeCoord(const NiPoint2& currentCoord, NiPoint2& outCoord) {
+    NiPoint2 result;
+    result.x = fRandomLeftRightPositionsA[BSRandom_UnsignedInt_void() % 16];
+    result.y = fRandomUpDownPositionsA[BSRandom_UnsignedInt_void() % 16];
+
+    if (fabsf(currentCoord.x) > fEyeLeftRightMaximumSaccadeCoordOffset_uValue_str) {
+        if (currentCoord.x > 0.0f) {
+            result.x = currentCoord.x - result.x;
+        } else {
+            result.x += currentCoord.x;
+        }
+    } else {
+        if (BSRandom_UnsignedInt_void() >= 0x7FFFFFFFu) {
+            result.x = -result.x;
+        }
+        result.x += currentCoord.x;
+    }
+
+    if (currentCoord.y < fEyeDownMaximumSaccadeCoordOffset_uValue_str) {
+        if (result.y > 0.0f) {
+            result.y += currentCoord.y;
+        } else {
+            result.y = currentCoord.y - result.y;
+        }
+    } else if (currentCoord.y > fEyeUpMaximumSaccadeCoordOffset_uValue_str) {
+        if (result.y > 0.0f) {
+            result.y = currentCoord.y - result.y;
+        } else {
+            result.y += currentCoord.y;
+        }
+    } else {
+        result.y += currentCoord.y;
+    }
+
+    outCoord = result;
+}
+}   // namespace ns_GenerateSmallSaccade
+
+// @f4 0x1409beff0
+namespace ns_UpdateExtentsDiscomfort {
+// Eye texture coordinate limits and the timers of the discomfort state.  src: PDB 1.10.155
+extern float fEyeLeftRightMaximumTexCoordOffset_uValue_str;   // fEyeLeftRightMaximumTexCoordOffset
+extern float fEyeDownMaximumTexCoordOffset_uValue_str;   // fEyeDownMaximumTexCoordOffset
+extern float fEyeUpMaximumTexCoordOffset_uValue_str;   // fEyeUpMaximumTexCoordOffset
+extern float fEyeUpDownOffsetAtNeutralTexCoords_uValue_str;   // fEyeUpDownOffsetAtNeutralTexCoords
+extern float fEyeTrackTimeToDiscomfort_uValue_str;   // fEyeTrackTimeToDiscomfort
+extern float fEyeTrackTimeToRestAfterDiscomfort_uValue_str;   // fEyeTrackTimeToRestAfterDiscomfort
+
+// Target texture coordinate pair in eye space.  src: PDB 1.10.155
+struct NiPoint2
+{
+    float x;
+    float y;
+};
+
+namespace
+{
+// Grows the time-at-extents timer of every tracked eye that reached the target
+// extents, sets the discomfort bit once the eye stayed at the left/right/down/up
+// limit for the discomfort time, and clears it again after the eye rested in the
+// neutral position for the rest time.  src: PDB 1.10.155
+void UpdateExtentsDiscomfort(const NiPoint2* apTargetTexCoordsA, const bool* apReachedTargetA, float afTime,
+                             unsigned short* apEyeTrackingStateA, float* apTimeAtExtentsA,
+                             unsigned int auicurrentNumberTracking)
+{
+    if (auicurrentNumberTracking == 0)
+        return;
+
+    float* pTimeAtExtents = apTimeAtExtentsA;
+    const float* pEyeCoordY = &apTargetTexCoordsA->y;
+    unsigned __int64 remaining = auicurrentNumberTracking;
+    do
+    {
+        if (*apReachedTargetA)
+        {
+            if ((*apEyeTrackingStateA & 0x200) == 0)
+            {
+                if (fabsf(*(pEyeCoordY - 1)) == fEyeLeftRightMaximumTexCoordOffset_uValue_str || *pEyeCoordY == fEyeDownMaximumTexCoordOffset_uValue_str
+                    || *pEyeCoordY == fEyeUpMaximumTexCoordOffset_uValue_str)
+                {
+                    float timeAtExtents = afTime + *pTimeAtExtents;
+                    if (timeAtExtents >= fEyeTrackTimeToDiscomfort_uValue_str)
+                    {
+                        *apEyeTrackingStateA |= 0x200;
+                        *pTimeAtExtents = 0.0f;
+                    }
+                    else
+                    {
+                        *pTimeAtExtents = timeAtExtents;
+                    }
+                }
+                else
+                {
+                    *pTimeAtExtents = 0.0f;
+                }
+            }
+            else if (*(pEyeCoordY - 1) == 0.0f && fEyeUpDownOffsetAtNeutralTexCoords_uValue_str == *pEyeCoordY)
+            {
+                float timeAtExtents = afTime + *pTimeAtExtents;
+                if (timeAtExtents >= fEyeTrackTimeToRestAfterDiscomfort_uValue_str)
+                {
+                    *pTimeAtExtents = 0.0f;
+                    *apEyeTrackingStateA &= ~0x200;
+                }
+                else
+                {
+                    *pTimeAtExtents = timeAtExtents;
+                }
+            }
+        }
+        else
+        {
+            *pTimeAtExtents = 0.0f;
+        }
+
+        ++apReachedTargetA;
+        pEyeCoordY += 2;
+        ++apEyeTrackingStateA;
+        ++pTimeAtExtents;
+    } while (--remaining != 0);
+}
+} // namespace
+}   // namespace ns_UpdateExtentsDiscomfort
+
+// @f4 0x1409bf0e0
+namespace ns_UpdateState {
+struct NiPoint2 {
+    float x;
+    float y;
+};
+
+class NiPoint3 {
+public:
+    NiPoint3() {}
+    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
+
+    NiPoint3 operator+(const NiPoint3& arPoint) const { return NiPoint3(x + arPoint.x, y + arPoint.y, z + arPoint.z); }
+    NiPoint3& operator=(const NiPoint3& arPoint) {
+        x = arPoint.x;
+        y = arPoint.y;
+        z = arPoint.z;
+        return *this;
+    }
+
+    float x;
+    float y;
+    float z;
+};
+
+class NiMatrix3 {
+public:
+    float m_pEntry[3][4];
+};
+
+// Multiplies a row vector by the matrix.
+inline NiPoint3 operator*(const NiPoint3& arPoint, const NiMatrix3& arMatrix) {
+    return NiPoint3(arPoint.x * arMatrix.m_pEntry[0][0] + arPoint.y * arMatrix.m_pEntry[1][0] +
+                        arPoint.z * arMatrix.m_pEntry[2][0],
+                    arPoint.x * arMatrix.m_pEntry[0][1] + arPoint.y * arMatrix.m_pEntry[1][1] +
+                        arPoint.z * arMatrix.m_pEntry[2][1],
+                    arPoint.x * arMatrix.m_pEntry[0][2] + arPoint.y * arMatrix.m_pEntry[1][2] +
+                        arPoint.z * arMatrix.m_pEntry[2][2]);
+}
+
+class NiTransform {
+public:
+    NiMatrix3 m_Rotate;
+    NiPoint3 m_Translate;
+    float m_fScale;
+};
+
+// The per-face UV data of a head part.
+class EyeUVData {
+public:
+    uint8_t pad00[0xC];
+    NiPoint2 kUVA[1];
+};
+
+class EyeGeometry {
+public:
+    uint8_t pad00[0x58];
+    EyeUVData* pUVData;
+};
+
+class NiAVObject {
+public:
+    uint8_t pad00[0x70];
+    NiTransform m_kWorld;
+    uint8_t padB0[0x88];
+    EyeGeometry* pGeometry;
+};
+
+// The eye controller of one tracked actor.
+class EyeTrackingTarget {
+public:
+    uint8_t pad000[0x2A8];
+    int32_t iLockCount;
+    float fLockTime;
+};
+
+namespace BSRandom {
+uint32_t UnsignedInt();
+}
+
+void ComputeEyeSaccadeCoord(const NiPoint2& arTarget, NiPoint2& arSaccade);
+
+// The saccade targets in eye space and in world space.
+extern NiPoint2 SaccadeTargets[];
+extern NiPoint3 WorldSaccadeTargets[];
+// The eye and head nodes of the tracked actors.
+extern NiAVObject* EyeRotationParents[];
+extern NiAVObject* EyesTracking[];
+extern EyeTrackingTarget* FaceAnimationDatas_2[];
+// The current UV set.
+extern uint32_t BSShaderManager_St_uiTextureTransformCurrentBuffer;
+// Random state durations.
+extern float fRandomFromSaccadeTransitionTimesA[32];
+extern float fRandomFromTargetTransitionTimesA[32];
+// NiPoint3::ZERO
+extern const NiPoint3 NiPoint3_ZERO_2;
+// Eye-tracking tuning constants.
+extern const float fEyeProjectionDistance_uValue_str;
+extern const float fEyeForceBlinkMaxTime_uValue_str;
+extern const float fEyeForceBlinkMinTexCoordOffset_uValue_str;
+extern const float fEyeUpDownOffsetAtNeutralTexCoords_uValue_str;
+
+// src: PC_PDB_2019 0x1409bf0e0
+// Steps the eye-saccade state machine of every tracked actor.
+void UpdateState_float_bool_NiPoint2_u_short_float_NiPoint2_NiPoint3_u_int(float afTime, const bool* apHitTargetA, const NiPoint2* apCurrentTargetsA, uint16_t* apCurrentStateA,
+                   float* apTransitionTimesA, NiPoint2* apSaccadeTargetsA, NiPoint3* apWorldSaccadeTargetsA,
+                   uint32_t auiNumToUpdate) {
+    uint8_t transitionsFromReachedSaccade[4] = {0x80, 0x20, 0x80, 0x80};
+    uint16_t pnewStatesA[30];
+    memcpy_s(pnewStatesA, sizeof(pnewStatesA), apCurrentStateA, sizeof(pnewStatesA));
+    for (uint32_t i = 0; i < auiNumToUpdate; ++i) {
+        if (apCurrentStateA[i] & 0x400) {
+            continue;
+        }
+        switch (apCurrentStateA[i] & 0xF0) {
+        case 0x10: {
+            WorldSaccadeTargets[i] = NiPoint3_ZERO_2;
+            EyeTrackingTarget* pTarget = FaceAnimationDatas_2[i];
+            if (pTarget->iLockCount == 0 && pTarget->fLockTime <= fEyeForceBlinkMaxTime_uValue_str) {
+                NiPoint2 uvPos = EyesTracking[i]->pGeometry->pUVData->kUVA[BSShaderManager_St_uiTextureTransformCurrentBuffer];
+                if (fabsf(apCurrentTargetsA[i].x - uvPos.x) >= fEyeForceBlinkMinTexCoordOffset_uValue_str ||
+                    fabsf(fEyeUpDownOffsetAtNeutralTexCoords_uValue_str + apCurrentTargetsA[i].y - uvPos.y) >= fEyeForceBlinkMinTexCoordOffset_uValue_str) {
+                    pTarget->fLockTime = 0.0f;
+                }
+            }
+            if (apHitTargetA[i]) {
+                if (!(apTransitionTimesA[i] >= 0.0f)) {
+                    pnewStatesA[i] = (apCurrentStateA[i] & 0xFF00) | 0x20;
+                    apTransitionTimesA[i] = fRandomFromTargetTransitionTimesA[BSRandom::UnsignedInt() & 0x1F];
+                } else {
+                    apTransitionTimesA[i] -= afTime;
+                }
+            }
+            break;
+        }
+        case 0x20:
+            if (!(apTransitionTimesA[i] >= afTime)) {
+                uint16_t usSub = apCurrentStateA[i] & 0xF;
+                if (usSub <= 1) {
+                    usSub = 2;
+                }
+                pnewStatesA[i] = (apCurrentStateA[i] & 0xFF00) | usSub | 0x40;
+                ComputeEyeSaccadeCoord(apCurrentTargetsA[i], apSaccadeTargetsA[i]);
+                NiPoint3 kLocal(fEyeProjectionDistance_uValue_str * SaccadeTargets[i].x, fEyeProjectionDistance_uValue_str, fEyeProjectionDistance_uValue_str * SaccadeTargets[i].y);
+                apWorldSaccadeTargetsA[i] =
+                    kLocal * EyeRotationParents[i]->m_kWorld.m_Rotate + EyesTracking[i]->m_kWorld.m_Translate;
+            } else {
+                apTransitionTimesA[i] -= afTime;
+            }
+            break;
+        case 0x40:
+            if (apHitTargetA[i]) {
+                apTransitionTimesA[i] = fRandomFromSaccadeTransitionTimesA[BSRandom::UnsignedInt() & 0x1F];
+                uint8_t ucSub = apCurrentStateA[i] & 0xF;
+                if (ucSub <= 4) {
+                    uint32_t uiTransition = BSRandom::UnsignedInt() & (ucSub - 1);
+                    pnewStatesA[i] =
+                        transitionsFromReachedSaccade[uiTransition] | (ucSub << 1) | (apCurrentStateA[i] & 0xFF00);
+                } else {
+                    pnewStatesA[i] = (apCurrentStateA[i] & 0xFF00) | 0x80;
+                }
+            }
+            break;
+        case 0x80:
+            if (!(apTransitionTimesA[i] >= afTime)) {
+                pnewStatesA[i] = (apCurrentStateA[i] & 0xFF00) | 0x10;
+                apTransitionTimesA[i] = -1.0f;
+            } else {
+                apTransitionTimesA[i] -= afTime;
+            }
+            break;
+        }
+    }
+    memcpy_s(apCurrentStateA, 30, pnewStatesA, 30);
+}
+}   // namespace ns_UpdateState
+
+// @f4 0x1409c0fd0
+namespace ns_BSShaderProperty_SetTexCoordOffset {
+struct FloatPair
+{
+    float x;
+    float y;
+};
+
+struct StoredData
+{
+    uint8_t unknown000[0xc];
+    FloatPair field00c;
+    FloatPair field014;
+};
+
+struct Target
+{
+    uint8_t unknown000[0x2c];
+    int field02c;
+    uint8_t unknown030[0x28];
+    StoredData* field058;
+};
+
+extern float NiPoint2_ZERO;
+extern float NiPoint2_ZERO_y;
+
+void BSShaderProperty_SetTexCoordOffset(Target* object, const FloatPair& value)
+{
+    if (NiPoint2_ZERO == object->field058->field00c.x &&
+        NiPoint2_ZERO_y == object->field058->field00c.y &&
+        NiPoint2_ZERO == object->field058->field014.x &&
+        NiPoint2_ZERO_y == object->field058->field014.y &&
+        !(NiPoint2_ZERO == value.x && NiPoint2_ZERO_y == value.y))
+    {
+        object->field02c = 0x7fffffff;
+    }
+    object->field058->field00c = value;
+    object->field058->field014 = value;
+}
+}   // namespace ns_BSShaderProperty_SetTexCoordOffset

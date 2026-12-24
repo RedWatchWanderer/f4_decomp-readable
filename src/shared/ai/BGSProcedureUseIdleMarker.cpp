@@ -1,0 +1,3433 @@
+// Functions of shared/ai/BGSProcedureUseIdleMarker in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include <intrin.h>
+#include <atomic>
+#include <stdint.h>
+#include "TESForm.h"
+#include "BSScrapArray.h"
+#include <math.h>
+
+// @f4 0x140709450
+namespace ns_lambda_3917b636_operator_call_BGSProcedureUseIdleMarker {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_3917b636_operator_call_BGSProcedureUseIdleMarker(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(&BSTSingletonSDMBase_pinstanceS_4->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_BGSProcedureUseIdleMarker
+
+// @f4 0x1407094a0
+namespace ns_lambda_4b841932_operator_call_BGSProcedureUseIdleMarker {
+// A record whose top flag bits give its kind.
+struct Record {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+// Receiver at 0x100 inside the dispatcher.
+struct DispatchSink {
+    uint32_t unk00;
+};
+
+// Global dispatcher; only the sink at 0x100 is used here.
+struct Dispatcher {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    uint64_t unk68;
+    uint64_t unk70;
+    uint64_t unk78;
+    uint64_t unk80;
+    uint64_t unk88;
+    uint64_t unk90;
+    uint64_t unk98;
+    uint64_t unkA0;
+    uint64_t unkA8;
+    uint64_t unkB0;
+    uint64_t unkB8;
+    uint64_t unkC0;
+    uint64_t unkC8;
+    uint64_t unkD0;
+    uint64_t unkD8;
+    uint64_t unkE0;
+    uint64_t unkE8;
+    uint64_t unkF0;
+    uint64_t unkF8;
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+
+// Passes a record of kind 0x10000000 or 0x20000000 to the dispatcher's sink; always reports success.
+bool lambda_4b841932_operator_call_BGSProcedureUseIdleMarker(void* unused, Record** recordSlot)
+{
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_BGSProcedureUseIdleMarker
+
+// @f4 0x1407094f0
+namespace ns_BGSProcedureUseIdleMarker_GetNumParamsExpected {
+// src: RTTI .?AVBGSProcedureUseIdleMarker@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
+// are not known yet, and parameters the bodies do not use are left out.
+class BGSProcedureUseIdleMarker {
+public:
+    virtual uint32_t GetNumParamsExpected();  // vtable slot 17
+};
+
+// Returns the constant 1 for this class.
+uint32_t BGSProcedureUseIdleMarker::GetNumParamsExpected()
+{
+    return 1;
+}
+}   // namespace ns_BGSProcedureUseIdleMarker_GetNumParamsExpected
+
+// @f4 0x140709500
+namespace ns_BGSProcedureUseIdleMarker_InitExecState {
+// src: PC_PDB_2019 0x140709500
+// virtual void BGSProcedureUseIdleMarker::InitExecState(BGSProcessContext& arContext) const
+// (Shared/AI/BGSProcedureUseIdleMarker.cpp): when the execution state holds no valid idle marker yet, asks the
+// procedure's target parameter (parameter 0) for it; fails the node when there is no target parameter.
+
+// src: PC_PDB_2019 (BSHandleRefObject, reduced: the handle index lives above bit 11 of the count word)
+class BSHandleRefObject
+{
+public:
+    void* vtable;           // 00
+    uint32_t uiRefCount;    // 08
+};
+
+// src: PC_PDB_2019 (HandleManager entry: in-use bit 26, age bits 21-25, next-free index bits 0-20)
+struct HandleEntry
+{
+    uint32_t uiFlags;               // 00
+    BSHandleRefObject* pPointer;    // 08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];     // the reference handle table
+
+// src: PC_PDB_2019 (BSUntypedPointerHandle / ObjectRefHandle)
+struct ObjectRefHandle
+{
+    enum
+    {
+        INDEX_MASK = 0x1fffff,
+        AGE_MASK = 0x3e00000,
+        ACTIVE_BIT = 26,
+        INDEX_SHIFT = 11
+    };
+
+    ObjectRefHandle() : uiHandle(0) {}
+
+    bool IsValid() const
+    {
+        uint32_t index = uiHandle & INDEX_MASK;
+        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        if ((entry.uiFlags & (1 << ACTIVE_BIT)) && !((uiHandle ^ entry.uiFlags) & AGE_MASK))
+            return (entry.pPointer->uiRefCount >> INDEX_SHIFT) == index;
+        return false;
+    }
+
+    uint32_t uiHandle;
+};
+
+class Actor;
+class TESPackage;
+
+// src: PC_PDB_2019 (BGSProcessParams, reduced)
+struct BGSProcessParams
+{
+    Actor* pActor;          // 00
+    void* pPackageData;     // 08
+    TESPackage* pPackage;   // 10
+};
+
+// src: PC_PDB_2019 (IProcedureTreeExecState)
+class IProcedureTreeExecState
+{
+public:
+    virtual ~IProcedureTreeExecState();
+};
+
+// Reasoned: the execution state of a use-idle-marker procedure, holding the marker it uses.
+class BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState
+{
+public:
+    char unk08[0x18 - 0x08];
+    ObjectRefHandle hIdleMarker;    // 18
+};
+
+// src: PC_PDB_2019 (BGSProcessContext)
+struct BGSProcessContext
+{
+    void SetNodeFailed();
+
+    BGSProcessParams& rParams;              // 00
+    IProcedureTreeExecState& rExecState;    // 08
+    bool bNodeDone;                         // 10
+    bool bNodeSucceeded;                    // 11
+    bool bSuccessCompletesPackage;          // 12
+};
+
+// src: PC_PDB_2019 (BGSProcedureBase::ParameterArray::GetParam, bound under this name)
+void* PackageDataArray_GetAt(void* apArray, unsigned int auiIndex, void* apPackage);
+
+// src: PC_PDB_2019 (IPackageData, reduced: the package data interface the parameter array stores)
+class IPackageData
+{
+public:
+    virtual ~IPackageData();
+};
+
+// Reasoned: the context a target is evaluated in (the acting actor and its package data).
+struct AITargetContext
+{
+    AITargetContext(Actor* apActor, void* apPackageData) : pActor(apActor), pPackageData(apPackageData) {}
+
+    Actor* pActor;          // 00
+    void* pPackageData;     // 08
+};
+
+// src: PC_PDB_2019 (IAITarget, reduced; IPackageData sits at +8)
+class IAITargetBase
+{
+public:
+    virtual ~IAITargetBase();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    // Reasoned: the reference the target resolves to in the given context (virtual slot 4).
+    virtual ObjectRefHandle GetTargetRef(const AITargetContext& arContext) const;
+};
+
+class IAITarget : public IAITargetBase, public IPackageData
+{
+};
+
+// src: PC_PDB_2019 (BGSProcedureBase, reduced)
+class BGSProcedureBase
+{
+public:
+    virtual ~BGSProcedureBase();
+
+    // src: PC_PDB_2019 (BGSProcedureBase::ParameterArray)
+    struct ParameterArray
+    {
+        IPackageData* GetParam(unsigned int auiIndex, BGSProcessParams& arParams) const
+        {
+            return (IPackageData*)PackageDataArray_GetAt((void*)this, auiIndex, arParams.pPackage);
+        }
+        IPackageData* GetParam(unsigned int auiIndex, TESPackage* apPackage) const
+        {
+            return (IPackageData*)PackageDataArray_GetAt((void*)this, auiIndex, apPackage);
+        }
+
+        char unk00[0x10];
+    };
+
+    template <class T>
+    T* GetParam(BGSProcessContext& arContext, unsigned int auiIndex) const
+    {
+        return static_cast<T*>(Params.GetParam(auiIndex, arContext.rParams.pPackage));
+    }
+
+    ParameterArray Params;  // 08
+};
+
+// src: PC_PDB_2019 (BGSProcedureUseIdleMarker)
+class BGSProcedureUseIdleMarker : public BGSProcedureBase
+{
+public:
+    virtual void InitExecState(BGSProcessContext& arContext) const;
+};
+
+void BGSProcedureUseIdleMarker::InitExecState(BGSProcessContext& arContext) const
+{
+    BGSProcedureUseIdleMarkerExecState& rState = static_cast<BGSProcedureUseIdleMarkerExecState&>(arContext.rExecState);
+    if (!rState.hIdleMarker.IsValid()) {
+        IAITarget* pTarget = GetParam<IAITarget>(arContext, 0);
+        if (pTarget) {
+            AITargetContext targContext(arContext.rParams.pActor, arContext.rParams.pPackageData);
+            rState.hIdleMarker = pTarget->GetTargetRef(targContext);
+        } else {
+            arContext.SetNodeFailed();
+        }
+    }
+}
+}   // namespace ns_BGSProcedureUseIdleMarker_InitExecState
+
+// @f4 0x1407095d0
+namespace ns_BGSProcedureUseIdleMarker_InitActorLocation {
+extern "C" void* BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(void* self, uint64_t key, void* arg);
+extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(void* self, void* arg);
+
+extern "C" void BGSProcedureUseIdleMarker_InitActorLocation(void* self, void* keyPtr, void* out)
+{
+    void* vtable = *reinterpret_cast<void**>(keyPtr);
+    void* arg = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(vtable) + 0x10);
+    void* result = BGSProcedureBase_ParameterArray_GetParam_BGSProcedure_2(reinterpret_cast<uint8_t*>(self) + 8, 0, arg);
+    if (result != nullptr) {
+        void* obj = reinterpret_cast<uint8_t*>(result) - 8;
+        if (obj != nullptr) {
+            BGSVisitProceduresInitActorLocation_SetInitialTarget(out, obj);
+        }
+    }
+}
+}   // namespace ns_BGSProcedureUseIdleMarker_InitActorLocation
+
+// @f4 0x140709620
+namespace ns_BGSProcedureUseIdleMarker_Process {
+struct HandleObject
+{
+    const void* const* vtable;  // 00
+    uint32_t handleAndRefCount;  // 08
+};
+
+struct HandleEntry
+{
+    uint32_t state;  // 00
+    HandleObject* object;  // 08
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+// True when the handle's slot is in use, its age bits agree and the slot's object points back at it.
+inline bool IsHandleValid(const uint32_t& handle)
+{
+    uint32_t index = handle & 0x1fffff;
+    HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+    uint32_t state = entry.state;
+    if ((state & 0x4000000) && ((handle ^ state) & 0x3e00000) == 0)
+        return (entry.object->handleAndRefCount >> 11) == index;
+    return false;
+}
+
+struct UseIdleMarkerExecState
+{
+    const void* const* vtable;  // 00
+    void* unk08;  // 08
+    uint32_t unk10;  // 10
+    uint32_t unk14;  // 14
+    uint32_t markerHandle;  // 18
+};
+
+struct ProcedureContext
+{
+    void* actor;  // 00
+    UseIdleMarkerExecState* state;  // 08
+    bool failed;  // 10
+};
+
+void BGSProcedureUseIdleMarkerExecState_Process(UseIdleMarkerExecState* state, ProcedureContext* context);
+void BGSProcessContext_SetNodeFailed(ProcedureContext* context);
+
+class BGSProcedureUseIdleMarker  // src: RTTI
+{
+public:
+    virtual ~BGSProcedureUseIdleMarker();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void BGSProcedureUseIdleMarker_InitExecState(ProcedureContext* context);
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Process(ProcedureContext* context);
+};
+
+// Uses the idle marker once its handle is valid (refreshing it once if needed), otherwise marks the procedure failed.
+void BGSProcedureUseIdleMarker::Process(ProcedureContext* context)
+{
+    UseIdleMarkerExecState* state = context->state;
+    if (IsHandleValid(state->markerHandle))
+    {
+        BGSProcedureUseIdleMarkerExecState_Process(state, context);
+        return;
+    }
+    BGSProcedureUseIdleMarker_InitExecState(context);
+    if (IsHandleValid(state->markerHandle))
+        BGSProcedureUseIdleMarkerExecState_Process(state, context);
+    else
+        BGSProcessContext_SetNodeFailed(context);
+}
+}   // namespace ns_BGSProcedureUseIdleMarker_Process
+
+// @f4 0x140709700
+namespace ns_BGSProcedureUseIdleMarker_InitSDM {
+class BGSProcedureUseIdleMarker; // src: RTTI
+class IProcedure;                // src: RTTI
+
+class BSFixedString // src: RTTI
+{
+public:
+    uint64_t data;
+
+    void Assign( const char* text );
+};
+
+template <class Derived, class Base>
+struct BSTDerivedCreator {}; // src: RTTI
+
+struct ProcedureFactoryTable; // src: reasoned
+
+extern "C" BSFixedString* BSFixedString_ctor_char( BSFixedString* outStr, const char* text );
+extern "C" void           BSFixedString_operator_assign_BSFixedString_2( BSFixedString* dst, const BSFixedString* src );
+extern "C" void           BSFixedString_dtor( BSFixedString* str );
+extern "C" void           BSCRC32_GenerateCRC_u_int_u_int64_u_int( uint32_t* outHash, uint64_t key, uint32_t seed );
+extern "C" bool           BSTScatterTableKernel_SetAt_BGSProcedureHeadtrack(
+    ProcedureFactoryTable* table,
+    void*                  entries,
+    uint32_t               hash,
+    const BSFixedString*   key,
+    void* const*           value,
+    bool*                  existingOut );
+extern "C" void BSTScatterTableBase_Rehash_BGSProcedureHeadtrack( ProcedureFactoryTable* table );
+extern "C" int  atexit_atonexit( void ( *func )() );
+
+inline void BSFixedString::Assign( const char* text )
+{
+    BSFixedString temp;
+    BSFixedString_operator_assign_BSFixedString_2( this, BSFixedString_ctor_char( &temp, text ) );
+    BSFixedString_dtor( &temp );
+}
+
+struct ProcedureFactoryTable // src: reasoned
+{
+    uint8_t headerBytes[0x1818];
+    void*   entries;
+};
+
+template <class Key, class Base, unsigned int Capacity>
+class BSTCreateFactoryManager // src: RTTI
+{
+public:
+    uint64_t              headerWord00;
+    ProcedureFactoryTable table;
+};
+
+typedef BSTCreateFactoryManager<BSFixedString, IProcedure, 256> ProcedureFactoryManager;
+typedef BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure>
+    ProcedureUseIdleMarkerCreator;
+
+extern "C" ProcedureFactoryManager* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+
+extern "C" BSFixedString BGSProcedureTyped_ProcedureTypeName_33;
+extern "C" uint64_t      autoRegBGSProcedureUseIdleMarker;
+extern "C" uint32_t      S14_BGSProcedureUseIdleMarker;
+extern "C" void          atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker();
+
+template <class Creator, class FactoryManager>
+class AutoRegisterFactory // src: RTTI
+{
+public:
+    AutoRegisterFactory() {}
+    virtual void Create() {}
+};
+
+template <class Product, class FactoryManager>
+class AutoRegisterCreator // src: RTTI
+    : public AutoRegisterFactory<BSTDerivedCreator<Product, IProcedure>, FactoryManager>
+{
+public:
+    AutoRegisterCreator() {}
+};
+
+void RegisterProcedureUseIdleMarkerFactory() // src: RTTI
+{
+    BGSProcedureTyped_ProcedureTypeName_33.Assign( "UseIdleMarker" );
+
+    if ( ( S14_BGSProcedureUseIdleMarker & 1 ) == 0 )
+    {
+        S14_BGSProcedureUseIdleMarker |= 1;
+        void* self = new ( &autoRegBGSProcedureUseIdleMarker )
+            AutoRegisterFactory<ProcedureUseIdleMarkerCreator, ProcedureFactoryManager>();
+        ProcedureFactoryTable* table = &BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack()->table;
+        uint32_t               crc;
+        BSCRC32_GenerateCRC_u_int_u_int64_u_int( &crc, BGSProcedureTyped_ProcedureTypeName_33.data, 0 );
+        uint32_t hash = crc;
+        bool     existing;
+        while ( !BSTScatterTableKernel_SetAt_BGSProcedureHeadtrack( table, table->entries, hash, &BGSProcedureTyped_ProcedureTypeName_33, &self, &existing ) )
+        {
+            BSTScatterTableBase_Rehash_BGSProcedureHeadtrack( table );
+        }
+        new ( &autoRegBGSProcedureUseIdleMarker )
+            AutoRegisterCreator<BGSProcedureUseIdleMarker, ProcedureFactoryManager>();
+        atexit_atonexit( &atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker );
+    }
+}
+}   // namespace ns_BGSProcedureUseIdleMarker_InitSDM
+
+// @f4 0x1407098a0
+namespace ns_BGSProcedureUseIdleMarkerExecState_Init {
+class BSIntrusiveRefCounted
+{
+public:
+    virtual void DeleteThis(int aiFlags);
+    volatile long uiRefCount;
+};
+
+template <class T> struct BSTSmartPointer
+{
+    void reset()
+    {
+        if (pObject)
+        {
+            T* pOld = pObject;
+            pObject = 0;
+            if (_InterlockedDecrement(&pOld->uiRefCount) == 0)
+                pOld->DeleteThis(1);
+        }
+    }
+    T* pObject;
+};
+
+struct ObjectHandle { uint32_t uiHandle; };
+
+class BGSProcedureUseIdleMarkerExecState
+{
+public:
+    void Init(const ObjectHandle& ahTarget, bool abSkipMovement);
+
+    char pad0[0x10];
+    bool bInitialized;
+    char pad11[7];
+    ObjectHandle hTarget;
+    uint32_t pad1c;
+    struct MarkerRef
+    {
+        void* pMarker;
+        int32_t iIndex;
+        void Clear() { iIndex = -1; pMarker = 0; }
+    } kMarker;
+    BSTSmartPointer<BSIntrusiveRefCounted> spIdle;
+    uint32_t pad38;
+    uint32_t uiState;
+    bool bSkipMovement;
+};
+
+// src: PC_PDB_2019 0x1407098a0
+void BGSProcedureUseIdleMarkerExecState::Init(const ObjectHandle& ahTarget, bool abSkipMovement)
+{
+    bInitialized = true;
+    hTarget = ahTarget;
+    kMarker.Clear();
+    spIdle.reset();
+    uiState = 0;
+    bSkipMovement = abSkipMovement;
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_Init
+
+// @f4 0x140709910
+namespace ns_BGSProcedureUseIdleMarkerExecState_dtor {
+uint64_t TESObjectREFR_Events_UnregisterForPickNewIdleEvent(uint64_t);
+class DispatchInterface_42 {
+public:
+
+    virtual uint64_t Invoke(uint32_t) = 0;
+};
+
+extern unsigned char BGSProcedureUseIdleMarkerExecState_vftable[];
+extern unsigned char BGSProcedureUseIdleMarkerExecState_vftable_2[];
+extern unsigned char BSTEventSink_TESPickNewIdleEvent_vftable[];
+extern unsigned char IProcedureTreeExecState_vftable[];
+
+uint64_t BGSProcedureUseIdleMarkerExecState_dtor(uint64_t arg1)
+{
+    *reinterpret_cast<uint64_t*>((arg1 + 8) - 0x8) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable);
+    *reinterpret_cast<uint64_t*>((arg1 + 8)) = reinterpret_cast<uintptr_t>(BGSProcedureUseIdleMarkerExecState_vftable_2);
+    TESObjectREFR_Events_UnregisterForPickNewIdleEvent((arg1 + 8));
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+    if (value4 == 0) {
+        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
+        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+        return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+    }
+    const uint32_t atomicValue5 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1);
+    if (atomicValue5 != 0) {
+        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
+        *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+        return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+    }
+    reinterpret_cast<DispatchInterface_42*>(value4)->Invoke(1);
+    *reinterpret_cast<uint64_t*>(arg1 + 0x8) = reinterpret_cast<uintptr_t>(BSTEventSink_TESPickNewIdleEvent_vftable);
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+    return reinterpret_cast<uintptr_t>(IProcedureTreeExecState_vftable);
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_dtor
+
+// @f4 0x140709980
+namespace ns_BGSProcedureUseIdleMarkerExecState_Process {
+template <uint32_t Bits, uint32_t Age>
+class BSUntypedPointerHandle
+{
+public:
+    BSUntypedPointerHandle() throw() : handle(0) {}
+    uint32_t handle;
+};
+
+template <class T, class U>
+class BSPointerHandle : public U
+{
+};
+
+class TESObjectREFR
+{
+public:
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > GetHandle() throw();
+};
+
+class Actor : public TESObjectREFR
+{
+public:
+    char pad00[0x300];
+    void* process;                      // 0x300
+};
+
+class BGSProcessParams
+{
+public:
+    Actor* actor;                       // 0x00
+};
+
+class BGSProcessContext
+{
+public:
+    BGSProcessParams* params;           // 0x00
+};
+
+class BGSProcedureUseIdleMarkerExecState;
+int Actor_GetProcessLevel(Actor* actor) throw();
+void BGSProcedureUseIdleMarkerExecState_ProcessHigh(BGSProcedureUseIdleMarkerExecState* self, BGSProcessContext& context);   // ProcessHigh
+void BGSProcedureUseIdleMarkerExecState_ProcessLow(BGSProcedureUseIdleMarkerExecState* self, BGSProcessContext& context);   // ProcessLow
+
+class BGSProcedureUseIdleMarkerExecState
+{
+public:
+    char pad00[0x14];
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActorRef;   // 0x14
+
+    // src: PC_PDB_2019 0x140709980
+    void Process(BGSProcessContext& arContext);
+};
+
+void BGSProcedureUseIdleMarkerExecState::Process(BGSProcessContext& arContext)
+{
+    Actor* actor = arContext.params->actor;
+    hActorRef = actor->GetHandle();
+    if (actor->process)
+    {
+        switch (Actor_GetProcessLevel(actor))
+        {
+        case 0:
+        case 1:
+            BGSProcedureUseIdleMarkerExecState_ProcessHigh(this, arContext);
+            break;
+        case 2:
+        case 3:
+            BGSProcedureUseIdleMarkerExecState_ProcessLow(this, arContext);
+            break;
+        }
+    }
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_Process
+
+// @f4 0x140709a10
+namespace ns_BGSProcedureUseIdleMarkerExecState_CleanUp {
+extern "C" void AIProcess_StopCurrentIdle(void* self, void* obj, uint32_t flags, uint8_t flag);
+extern "C" void AIProcess_SetIdleTarget(void* self, uint32_t* value);
+extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
+
+extern "C" void BGSProcedureUseIdleMarkerExecState_CleanUp(void* self, void** objPtr)
+{
+    void* obj = *objPtr;
+    void* handle = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300);
+    if (handle != nullptr) {
+        AIProcess_StopCurrentIdle(handle, obj, 0, 1);
+        uint32_t value = BSUntypedPointerHandle_21_5_hNull;
+        handle = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x300);
+        AIProcess_SetIdleTarget(handle, &value);
+    }
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_CleanUp
+
+// @f4 0x140709a60
+namespace ns_BGSProcedureUseIdleMarkerExecState_RecycleChildren {
+// src: RTTI .?AVBGSProcedureUseIdleMarkerExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
+// are not known yet, and parameters the bodies do not use are left out.
+class BGSProcedureUseIdleMarkerExecState {
+public:
+    virtual void RecycleChildren();  // vtable slot 2
+    virtual void InitLoadGame();  // vtable slot 8
+};
+
+// Does nothing in this class.
+void BGSProcedureUseIdleMarkerExecState::RecycleChildren()
+{
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_RecycleChildren
+
+// @f4 0x140709a70
+namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessEvent {
+struct HandleRef
+{
+    virtual void V0();
+    virtual void DeleteThis();
+    long refCount;
+
+    void Release() throw()
+    {
+        if (!(_InterlockedDecrement(&refCount) & 0x3ff))
+            DeleteThis();
+    }
+};
+
+struct Process
+{
+    char pad00[0xd0];
+    float delay;            // 0xd0
+};
+
+struct Reference
+{
+    char pad00[0x1a];
+    uint8_t formType;       // 0x1a
+    char pad1b[0x20 - 0x1b];
+    HandleRef handle;     // 0x20
+    char pad30[0xe0 - 0x30];
+    Process* process;     // 0xe0
+};
+
+struct RefPtr
+{
+    RefPtr() throw() : ptr(0) {}
+    ~RefPtr() throw()
+    {
+        if (ptr)
+            ptr->handle.Release();
+    }
+    Reference* ptr;
+};
+
+bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const uint32_t* handle, RefPtr* out) throw();
+
+extern "C" float real_ff7fffff;
+extern "C" float AITimer_fTimer;     // current game time
+extern "C" float real_bf800000;
+
+struct Event
+{
+    Reference* ref;
+};
+
+class IExecState
+{
+public:
+    virtual void V0();
+    virtual int ProcessEvent(Event* ev, void* __formal);
+};
+
+// src: PC_PDB_2019 0x140709a70
+class BGSProcedureUseIdleMarkerExecState : public IExecState
+{
+public:
+    virtual int ProcessEvent(Event* ev, void* __formal);
+
+    uint32_t pad08;
+    uint32_t markerHandle;      // 0x0c
+    uint32_t actorHandle;       // 0x10
+    uint32_t pad14;
+    uint64_t pending;           // 0x18
+    char pad20[0x10];
+    float nextTime;             // 0x30
+};
+
+int BGSProcedureUseIdleMarkerExecState::ProcessEvent(Event* ev, void* __formal)
+{
+    RefPtr marker;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&markerHandle, &marker);
+    Reference* markerRef = marker.ptr;
+    if (markerRef)
+    {
+        if (markerRef == ev->ref)
+        {
+            RefPtr actor;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&actorHandle, &actor);
+            float gameTime;
+                    if (actor.ptr && nextTime > real_ff7fffff && !(nextTime - (gameTime = _mm_cvtss_f32(_mm_load_ss(&AITimer_fTimer))) > 0.0f))
+            {
+                Reference* furniture = markerRef->formType == 0x41 ? markerRef : 0;
+                if (furniture)
+                {
+                    float delay = actor.ptr->process ? actor.ptr->process->delay : 0.0f;
+                    std::atomic_signal_fence(std::memory_order_seq_cst);
+                    nextTime = (delay > 0.0f ? delay : real_bf800000) + gameTime;
+                }
+            }
+            pending = 0;
+        }
+    }
+    return 0;
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessEvent
+
+// @f4 0x140709b90
+namespace ns_BGSProcedureUseIdleMarkerExecState_SaveGame {
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    uint8_t pad08[0x20 - 0x08];
+};
+
+// stand-in: BSHandleRefObject (the refcount of a reference)
+class BSHandleRefObject
+{
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();          // 08
+
+    void DecRefHandle()
+    {
+        if ((_InterlockedDecrement(&m_refCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+
+    volatile long m_refCount;           // 08
+};
+
+// src: RTTI (TESObjectREFR)
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// src: symbol map (BSPointerHandle<TESObjectREFR>)
+struct ObjectRefHandle
+{
+    uint32_t m_handle;
+};
+
+// src: symbol map (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
+bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ObjectRefHandle& handle, TESObjectREFR*& ref);
+
+// src: reasoned name (counted reference pointer returned by a handle lookup)
+struct ObjectRefPointer
+{
+    TESObjectREFR* m_pointer;
+};
+
+// src: reasoned name (resolves a reference handle to a counted pointer)
+inline ObjectRefPointer LookupRef(const ObjectRefHandle& h)
+{
+    ObjectRefHandle handle = h;
+    ObjectRefPointer ref;
+    ref.m_pointer = 0;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(handle, ref.m_pointer);
+    return ref;
+}
+
+
+// src: symbol map (BSFixedString)
+class BSFixedString
+{
+public:
+    const char* QString() const;
+
+    const char* m_data;
+};
+
+// src: symbol map (BGSSaveGameBuffer)
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(const TESForm* form, uint32_t flags);
+    void SaveString(const char* string, uint32_t flags);
+    void SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
+
+    // writes count copies of value; values wider than 8 bytes go through SaveDataEndian
+    template <class T>
+    void Write(const T& value, uint32_t count = 1)
+    {
+        for (uint32_t i = 0; i < count; ++i) {
+            if (sizeof(T) > 8) {
+                SaveDataEndian(&value, sizeof(T), sizeof(T), 0);
+            } else {
+                const T copy = value;
+                const uint32_t size = m_size + sizeof(T);
+                if (size > m_capacity)
+                    ExpandBuffer(size);
+                *(T*)(m_buffer + m_size) = copy;
+                m_size = size;
+            }
+        }
+    }
+
+protected:
+    void ExpandBuffer(uint32_t size);
+
+public:
+    char* m_buffer;         // 08
+    uint32_t m_capacity;    // 10
+    uint32_t m_size;        // 14
+};
+
+// src: PC_PDB_2019 (BGSSaveFormBuffer)
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+public:
+    uint8_t pad18[0x30 - 0x18];
+};
+
+class CustomActorPackageData;
+
+// src: RTTI (BSPathingRequest)
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+
+    volatile long m_refCount;   // 08
+};
+
+// src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
+template <class T>
+struct BSTSmartPointer
+{
+    BSTSmartPointer(const BSTSmartPointer& other) : m_pointer(other.m_pointer)
+    {
+        if (m_pointer)
+            _InterlockedIncrement(&m_pointer->m_refCount);
+    }
+
+    T* m_pointer;
+};
+
+// src: RTTI (BSPathingStreamWrite)
+class BSPathingStreamWrite
+{
+public:
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf0a();
+    virtual void vf0b();
+    // src: reasoned name (slot 12, writes a pathing request smart pointer)
+    virtual void WriteRequest(const BSTSmartPointer<BSPathingRequest>& request);
+};
+
+// src: symbol map (PathingStreamSaveGame); constructor and destructor are out of line
+struct PathingStreamSaveGame
+{
+    void PathingStreamSaveGame_ctor(BGSSaveGameBuffer* buffer);                // constructor
+    void PathingStreamSaveGame_dtor();                                         // destructor
+
+    BSPathingStreamWrite& Stream() { return *reinterpret_cast<BSPathingStreamWrite*>(this); }
+
+    void* m_vtable;                 // 00
+    BGSSaveGameBuffer* m_buffer;    // 08
+};
+
+// src: RTTI (IAIWorldLocation)
+class IAIWorldLocation
+{
+public:
+    virtual ~IAIWorldLocation();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf0a();
+    virtual void vf0b();
+    virtual void vf0c();
+    virtual void vf0d();
+    virtual void vf0e();
+    virtual void vf0f();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    // src: reasoned name (slot 23, the type name saved before the location)
+    virtual const BSFixedString& GetSaveTypeName() const;
+    virtual void SaveGame(BGSSaveFormBuffer* buffer) const;       // slot 24
+};
+
+// src: RTTI (IPackageData)
+class IPackageData
+{
+public:
+    virtual ~IPackageData();
+};
+
+// src: PC_PDB_2019 (IProcedureTreeExecState)
+class IProcedureTreeExecState
+{
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);   // slot 6
+};
+
+// src: PC_PDB_2019 (AITimeStamp)
+struct AITimeStamp
+{
+    void SaveGame(BGSSaveGameBuffer* buffer) const;
+
+    float m_time;
+};
+
+// src: RTTI (TESIdleForm)
+class TESIdleForm : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (BSTEventSink<TESPickNewIdleEvent>)
+class TESPickNewIdleEventSink
+{
+public:
+    virtual ~TESPickNewIdleEventSink();
+};
+
+// src: PC_PDB_2019 (BGSProcedureUseIdleMarkerExecState)
+class BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState, public TESPickNewIdleEventSink
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);
+
+    bool bNewPackage;                                           // 10
+    ObjectRefHandle hActorRef;                                  // 14
+    ObjectRefHandle hTarget;                                    // 18
+    TESIdleForm* pCurrentIdle;                                  // 20
+    int32_t iPackageIdleNumber;                                 // 28
+    BSTSmartPointer<BSPathingRequest> spPathRequest;            // 30
+    AITimeStamp AllowIdleTimer;                                 // 38
+    int32_t PathingFailedCounter;                               // 3c
+    bool bSkipMovement;                                         // 40
+};
+
+// src: PC_PDB_2019 0x140709b90
+void BGSProcedureUseIdleMarkerExecState::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, CustomActorPackageData*)
+{
+    apSaveGameBuffer->Write(bNewPackage);
+    ObjectRefPointer target = LookupRef(hTarget);
+    apSaveGameBuffer->SaveFormID(target.m_pointer, 0);
+    if (target.m_pointer)
+        target.m_pointer->DecRefHandle();
+    apSaveGameBuffer->SaveFormID(pCurrentIdle, 0);
+    apSaveGameBuffer->Write(iPackageIdleNumber);
+    AllowIdleTimer.SaveGame(apSaveGameBuffer);
+    PathingStreamSaveGame stream;
+    stream.PathingStreamSaveGame_ctor(apSaveGameBuffer);
+    BSTSmartPointer<BSPathingRequest> sprequest(spPathRequest);
+    stream.Stream().WriteRequest(sprequest);
+    apSaveGameBuffer->Write(bSkipMovement);
+    BSPathingRequest* request = sprequest.m_pointer;
+    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+        delete request;
+    stream.PathingStreamSaveGame_dtor();
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_SaveGame
+
+// @f4 0x140709d00
+namespace ns_BGSProcedureUseIdleMarkerExecState_LoadGame {
+// src: symbol map (BSFixedString); constructor and destructor are out of line
+class BSFixedString
+{
+public:
+    void BSFixedString_ctor_void();       // constructor (empty string)
+    void BSFixedString_dtor();       // destructor
+
+    const char* m_data;
+};
+
+// src: symbol map (BSCRC32::GenerateCRC)
+namespace BSCRC32
+{
+    void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
+}
+
+// src: symbol map (BSUntypedPointerHandle<21, 5>)
+template <int IndexBits, int AgeBits>
+class BSUntypedPointerHandle
+{
+public:
+    uint32_t m_handle;
+};
+
+// src: symbol map (BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >)
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
+class BSPointerHandle
+{
+public:
+    Handle m_handle;
+};
+
+class TESObjectREFR;
+
+// src: symbol map (BSTArray<T, BSTArrayHeapAllocator>::SetSize)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    bool SetSize(uint32_t size);
+
+    T& operator[](uint32_t index) const { return static_cast<T*>(data)[index]; }
+};
+
+// src: symbol map (BGSLoadGameBuffer)
+class BGSLoadGameBuffer
+{
+public:
+    virtual ~BGSLoadGameBuffer();
+    // src: reasoned name (slot 1, the save version being loaded)
+    virtual uint8_t GetVersion() const;
+
+    void LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);
+    uint32_t LoadVariableSizedValue();
+    template <class T, class Handle>
+    bool LoadFormID(BSPointerHandle<T, Handle>& handle);
+    bool LoadFormID(uint32_t& formID);
+    void BGSLoadGameBuffer_LoadStringA_BSFixedString(BSFixedString& string);                     // loads a pooled string
+};
+
+// src: PC_PDB_2019 (BGSLoadFormBuffer)
+class BGSLoadFormBuffer : public BGSLoadGameBuffer
+{
+};
+
+// src: RTTI (IPackageData)
+class IPackageData
+{
+public:
+    virtual ~IPackageData();
+};
+
+// stand-in: the base of IPackageDataAIWorldLocationHandle ahead of its IPackageData part
+class IPackageDataAIWorldLocationHandleBase
+{
+public:
+    virtual ~IPackageDataAIWorldLocationHandleBase();
+};
+
+// src: RTTI (IPackageDataAIWorldLocationHandle)
+class IPackageDataAIWorldLocationHandle : public IPackageDataAIWorldLocationHandleBase, public IPackageData
+{
+};
+
+// src: PC_PDB_2019 (BGSPackageDataList)
+class BGSPackageDataList
+{
+public:
+    IPackageData* GetByUID(uint8_t uid) const;
+
+    uint8_t pad00[0x18];
+};
+
+// src: PC_PDB_2019 (CustomActorPackageData)
+class CustomActorPackageData
+{
+public:
+    void* m_vtable;                     // 00 (ActorPackageData)
+    BGSPackageDataList PackageData;     // 08
+    void* pProcedureExecState;          // 20
+};
+
+// src: RTTI (IAIWorldLocation)
+class IAIWorldLocation
+{
+public:
+    virtual ~IAIWorldLocation();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf0a();
+    virtual void vf0b();
+    virtual void vf0c();
+    virtual void vf0d();
+    virtual void vf0e();
+    virtual void vf0f();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    // src: reasoned name (slot 25, reads the location back)
+    virtual void LoadGame(BGSLoadFormBuffer* buffer);
+};
+
+// src: symbol map (IBSTCreator<IAIWorldLocation>)
+template <class T>
+struct IBSTCreator
+{
+    virtual ~IBSTCreator();
+    virtual T* Create() const;          // slot 1
+};
+
+// src: symbol map (BSTFactoryManager<BSFixedString, IBSTCreator<T>, 16, BSTSingletonImplicit>)
+template <class Key, class Creator, int N, template <class> class Singleton>
+class BSTFactoryManager
+{
+public:
+    // src: reasoned name (an entry of the creator table)
+    struct Entry
+    {
+        Key key;            // 00
+        Creator* value;     // 08
+        Entry* next;        // 10
+    };
+
+    // src: reasoned name (finds the entry of a key in the creator table)
+    Entry* Find(const Key& key) const
+    {
+        uint32_t hash;
+        BSCRC32::GenerateCRC(hash, (uint64_t)key.m_data, 0);
+        Entry* result = 0;
+        if (m_entries) {
+            Entry* entry = &m_entries[hash & (m_capacity - 1)];
+            if (entry && entry->next) {
+                do {
+                    if (entry->key.m_data == key.m_data) {
+                        result = entry;
+                        break;
+                    }
+                    entry = entry->next;
+                } while (entry && entry != m_sentinel);
+            }
+        }
+        return result;
+    }
+
+    // src: reasoned name (the creator registered for a type name)
+    Creator* GetCreator(const Key& key) const
+    {
+        Entry* entry = Find(key);
+        return entry ? entry->value : 0;
+    }
+
+    uint8_t pad00[0x0c];
+    uint32_t m_capacity;        // 0c
+    uint8_t pad10[0x18 - 0x10];
+    Entry* m_sentinel;          // 18
+    Entry m_storage[N];         // 20
+    Entry* m_entries;           // 1a0
+};
+
+// src: symbol map (BSTSingletonImplicit<T>::QInstance)
+template <class T>
+class BSTSingletonImplicit
+{
+public:
+    static T& QInstance();
+};
+
+typedef BSTFactoryManager<BSFixedString, IBSTCreator<IAIWorldLocation>, 16, BSTSingletonImplicit> AIWorldLocationFactory;
+
+// src: RTTI (BSPathingRequest)
+class BSPathingRequest
+{
+public:
+    virtual ~BSPathingRequest();
+
+    volatile long m_refCount;   // 08
+};
+
+// src: symbol map (BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>)
+template <class T>
+struct BSTSmartPointer
+{
+    BSTSmartPointer() : m_pointer(0) {}
+
+    BSTSmartPointer& operator=(const BSTSmartPointer& other)
+    {
+        T* pointer = other.m_pointer;
+        T* old = m_pointer;
+        if (pointer != old) {
+            if (pointer)
+                _InterlockedIncrement(&pointer->m_refCount);
+            m_pointer = pointer;
+            if (old && _InterlockedDecrement(&old->m_refCount) == 0)
+                delete old;
+        }
+        return *this;
+    }
+
+    T* m_pointer;
+};
+
+// src: RTTI (BSPathingStreamRead)
+class BSPathingStreamRead
+{
+public:
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf0a();
+    virtual void vf0b();
+    virtual void vf0c();
+    // src: reasoned name (slot 13, reads a pathing request smart pointer)
+    virtual void ReadRequest(BSTSmartPointer<BSPathingRequest>& request);
+};
+
+// src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
+struct PathingStreamLoadGame
+{
+    void PathingStreamLoadGame_ctor(BGSLoadGameBuffer* buffer);                // constructor
+    void PathingStreamLoadGame_dtor();                                         // destructor
+
+    BSPathingStreamRead& Stream() { return *reinterpret_cast<BSPathingStreamRead*>(this); }
+
+    void* m_vtable;                 // 00
+    BGSLoadGameBuffer* m_buffer;    // 08
+};
+
+// src: PC_PDB_2019 (AITimeStamp)
+struct AITimeStamp
+{
+    void LoadGame(BGSLoadGameBuffer* buffer);
+
+    float m_time;
+};
+
+// src: PC_PDB_2019 (IProcedureTreeExecState)
+class IProcedureTreeExecState
+{
+public:
+    virtual ~IProcedureTreeExecState();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);   // slot 7
+};
+
+// src: RTTI (TESForm)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    static TESForm* GetFormByNumericID(uint32_t formID);
+
+    uint8_t pad08[0x20 - 0x08];
+};
+
+// src: RTTI (TESIdleForm)
+class TESIdleForm : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (BSTEventSink<TESPickNewIdleEvent>)
+class TESPickNewIdleEventSink
+{
+public:
+    virtual ~TESPickNewIdleEventSink();
+};
+
+// src: PC_PDB_2019 (BGSProcedureUseIdleMarkerExecState)
+class BGSProcedureUseIdleMarkerExecState : public IProcedureTreeExecState, public TESPickNewIdleEventSink
+{
+public:
+    virtual void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData* apCustomData);
+
+    bool bNewPackage;                                           // 10
+    BSPointerHandle<TESObjectREFR> hActorRef;                   // 14
+    BSPointerHandle<TESObjectREFR> hTarget;                     // 18
+    TESIdleForm* pCurrentIdle;                                  // 20
+    int32_t iPackageIdleNumber;                                 // 28
+    BSTSmartPointer<BSPathingRequest> spPathRequest;            // 30
+    AITimeStamp AllowIdleTimer;                                 // 38
+    int32_t PathingFailedCounter;                               // 3c
+    bool bSkipMovement;                                         // 40
+};
+
+// src: PC_PDB_2019 0x140709d00
+void BGSProcedureUseIdleMarkerExecState::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer, CustomActorPackageData*)
+{
+    apLoadGameBuffer->LoadDataEndian(&bNewPackage, sizeof(bNewPackage), sizeof(bNewPackage));
+    apLoadGameBuffer->LoadFormID(hTarget);
+    uint32_t formID = 0;
+    apLoadGameBuffer->LoadFormID(formID);
+    pCurrentIdle = dynamic_cast<TESIdleForm*>(TESForm::GetFormByNumericID(formID));
+    apLoadGameBuffer->LoadDataEndian(&iPackageIdleNumber, sizeof(iPackageIdleNumber), sizeof(iPackageIdleNumber));
+    AllowIdleTimer.LoadGame(apLoadGameBuffer);
+    PathingStreamLoadGame stream;
+    stream.PathingStreamLoadGame_ctor(apLoadGameBuffer);
+    BSTSmartPointer<BSPathingRequest> sprequest;
+    stream.Stream().ReadRequest(sprequest);
+    spPathRequest = sprequest;
+    apLoadGameBuffer->LoadDataEndian(&bSkipMovement, sizeof(bSkipMovement), sizeof(bSkipMovement));
+    PathingFailedCounter = 0;
+    BSPathingRequest* request = sprequest.m_pointer;
+    if (request && _InterlockedDecrement(&request->m_refCount) == 0)
+        delete request;
+    stream.PathingStreamLoadGame_dtor();
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_LoadGame
+
+// @f4 0x140709e40
+namespace ns_BGSProcedureUseIdleMarkerExecState_InitLoadGame {
+// src: RTTI .?AVBGSProcedureUseIdleMarkerExecState@@; the functions below are the slots of its vtable that this class implements trivially. Their real names
+// are not known yet, and parameters the bodies do not use are left out.
+class BGSProcedureUseIdleMarkerExecState {
+public:
+    virtual void RecycleChildren();  // vtable slot 2
+    virtual void InitLoadGame();  // vtable slot 8
+};
+
+// Does nothing in this class.
+void BGSProcedureUseIdleMarkerExecState::InitLoadGame()
+{
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_InitLoadGame
+
+// @f4 0x140709e50
+namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessHigh {
+class Actor;
+class TESObjectREFR;
+
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject() throw();
+    virtual void DeleteThis() throw();
+    long refCount;
+    void DecRefCount() throw() {
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
+            DeleteThis();
+    }
+};
+template<unsigned Bits, unsigned Age> class BSUntypedPointerHandle {
+public:
+    unsigned value;
+};
+template<class T, class Base> class BSPointerHandle : public Base {
+public:
+    BSPointerHandle() throw() { this->value = 0; }
+    BSPointerHandle(const BSPointerHandle& other) throw() { this->value = other.value; }
+};
+typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectHandle;
+
+class TESForm {
+public:
+    virtual ~TESForm() throw();
+    char formData[8];
+    unsigned formFlags, formID;
+    char formState[2];
+    unsigned char formType;
+    char formEnd[5];
+};
+class TESBoundObject : public TESForm {};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    char referenceData[0xe0 - 0x30];
+    TESBoundObject* pObjectReference;       // 0xe0
+};
+
+template <class T> class NiPointer {
+public:
+    T* ptr;
+    NiPointer() throw() : ptr(0) {}
+    ~NiPointer() throw() { if (ptr) ptr->DecRefCount(); }
+};
+
+class HandleManager;
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& spSmartPointerOut) throw();
+};
+
+struct BSTSmartPointerIntrusiveRefCount;
+class BSIntrusiveRefCounted {
+public:
+    virtual void DeleteThis(unsigned int auiFlags) throw();
+    long refCount;
+};
+class BSPathingSolution : public BSIntrusiveRefCounted {};
+class PathingRequest : public BSIntrusiveRefCounted {};
+
+template <class T, class Policy>
+class BSTSmartPointer {
+public:
+    T* ptr;
+    BSTSmartPointer() throw() : ptr(0) {}
+    ~BSTSmartPointer() throw() {
+        T* p = ptr;
+        if (p && _InterlockedDecrement(&p->refCount) == 0)
+            p->DeleteThis(1);
+    }
+    void Reset() throw() {
+        T* old = ptr;
+        if (old) {
+            ptr = 0;
+            if (_InterlockedDecrement(&old->refCount) == 0)
+                old->DeleteThis(1);
+        }
+    }
+};
+
+class AIProcess {
+public:
+    void SetTarget(Actor* apActor, ObjectHandle ahRef) throw();
+};
+
+class Actor : public TESObjectREFR {
+public:
+    char actorData[0x2d0 - 0xe8];
+    unsigned uiFlags2d0;                    // 0x2d0
+    char pad2d4[0x300 - 0x2d4];
+    AIProcess* currentProcess;              // 0x300
+};
+
+extern bool Actor_GetCurrentPathingRequest(const Actor* self, BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount>& aspRetPathingSolution) throw();
+extern bool Actor_DidPathingFail(const Actor* self) throw();
+extern bool Actor_IsPathing(const Actor* self) throw();
+extern bool Actor_IsPathingComplete(const Actor* self) throw();
+
+class BGSProcessContext {
+public:
+    struct Data { Actor* pActor; }* pData;
+    void SetNodeFailed() throw();
+};
+
+class AITimeStamp { public: float fTime; };
+class TESIdleForm;
+
+class BGSProcedureUseIdleMarkerExecState {
+public:
+    void* vtbl;
+    void* sinkVtbl;
+    bool bNewPackage;                       // 0x10
+    ObjectHandle hActorRef;                 // 0x14
+    ObjectHandle hTarget;                   // 0x18
+    TESIdleForm* pCurrentIdle;              // 0x20
+    int iPackageIdleNumber;                 // 0x28
+    BSTSmartPointer<PathingRequest, BSTSmartPointerIntrusiveRefCount> spPathRequest;  // 0x30
+    AITimeStamp AllowIdleTimer;             // 0x38
+    int PathingFailedCounter;               // 0x3c
+    bool bSkipMovement;                     // 0x40
+protected:
+    void ProcessHigh(BGSProcessContext& arContext);
+    void UpdateAtTarget(BGSProcessContext& arContext) throw();
+    void UpdateMovingToTarget(BGSProcessContext& arContext) throw();
+    void StartMoving(BGSProcessContext& arContext) throw();
+};
+
+// src: PC_PDB_2019 0x140709e50
+void BGSProcedureUseIdleMarkerExecState::ProcessHigh(BGSProcessContext& arContext)
+{
+    Actor* pActor = arContext.pData->pActor;
+    pActor->uiFlags2d0 &= ~0x400000u;
+    if (bNewPackage)
+        bNewPackage = false;
+    AIProcess* pProcess = pActor->currentProcess;
+    if (!pProcess) {
+        arContext.SetNodeFailed();
+        return;
+    }
+    NiPointer<TESObjectREFR> sptarget;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
+    if (sptarget.ptr && sptarget.ptr->pObjectReference && sptarget.ptr->pObjectReference->formType == 0x31) {
+        pProcess->SetTarget(pActor, hTarget);
+        BSTSmartPointer<BSPathingSolution, BSTSmartPointerIntrusiveRefCount> spactorCurrentRequest;
+        Actor_GetCurrentPathingRequest(pActor, spactorCurrentRequest);
+        if ((void*)spPathRequest.ptr != (void*)spactorCurrentRequest.ptr)
+            spPathRequest.Reset();
+        if (spPathRequest.ptr && Actor_DidPathingFail(pActor) && PathingFailedCounter < 60) {
+            ++PathingFailedCounter;
+            arContext.SetNodeFailed();
+        } else {
+            PathingFailedCounter = 0;
+            if (bSkipMovement)
+                UpdateAtTarget(arContext);
+            else if (spPathRequest.ptr) {
+                if (Actor_IsPathing(pActor))
+                    UpdateMovingToTarget(arContext);
+                else if (Actor_IsPathingComplete(pActor))
+                    UpdateAtTarget(arContext);
+                else
+                    StartMoving(arContext);
+            } else
+                StartMoving(arContext);
+        }
+    } else
+        arContext.SetNodeFailed();
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_ProcessHigh
+
+// @f4 0x14070aaa0
+namespace ns_lambda_dfe311b7_operator_call {
+struct Target;
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_dfe311b7_operator_call(Target** slot)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_dfe311b7_operator_call
+
+// @f4 0x14070aad0
+namespace ns_lambda_6dba9fb1_operator_call {
+struct Target;
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target);
+
+// Visits the target held by an iterator slot; tells the caller to continue.
+int lambda_6dba9fb1_operator_call(Target** slot)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*slot);
+    return 1;
+}
+}   // namespace ns_lambda_6dba9fb1_operator_call
+
+// @f4 0x14070aaf0
+namespace ns_UnitTestBGSProcedureUseIdleMarker {
+struct BSFixedString {
+    const char* data;
+};
+
+struct _Obj_14070aaf0 {
+    void** vtbl;
+    void Destroy() {
+        typedef void (__fastcall *Fn)(void*, int);
+        ((Fn)vtbl[0])(this, 1);
+    }
+};
+
+struct _Val_14070aaf0 {
+    void** vtbl;
+    _Obj_14070aaf0* GetObj() {
+        typedef _Obj_14070aaf0* (__fastcall *Fn)(void*);
+        return ((Fn)vtbl[1])(this);
+    }
+};
+
+struct _Entry_14070aaf0 {
+    const char* key;
+    _Val_14070aaf0* val;
+    _Entry_14070aaf0* next;
+};
+
+extern "C" {
+    extern BSFixedString BGSProcedureTyped_ProcedureTypeName_33;
+    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, const char* key, uint32_t seed);
+}
+
+struct _Table_14070aaf0 {
+    uint8_t unk00[0x0c];
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t sentinelIdx;
+    _Entry_14070aaf0* sentinel;
+    uint8_t unk20[0x1820 - 0x20];
+    _Entry_14070aaf0* entries;
+
+    _Entry_14070aaf0* Find(uint32_t h, const BSFixedString& key) {
+        _Entry_14070aaf0* res = 0;
+        if (entries) {
+            _Entry_14070aaf0* cur = &entries[h & (capacity - 1)];
+            if (cur && cur->next) {
+                do {
+                    if (cur->key == key.data) {
+                        res = cur;
+                        break;
+                    }
+                    cur = cur->next;
+                } while (cur && cur != sentinel);
+            }
+        }
+        return res;
+    }
+};
+
+extern "C" _Table_14070aaf0* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+
+// Looks up a named entry in the scatter table and destroys its bound object.
+// src: reasoned name
+void DestroyNamedEntry() {
+    _Table_14070aaf0* tbl = BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+    const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_33;
+    uint32_t h;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, k.data, 0);
+    _Entry_14070aaf0* found = tbl->Find(h, k);
+    if (found && found->val) {
+        _Obj_14070aaf0* obj = found->val->GetObj();
+        if (obj) {
+            obj->Destroy();
+        }
+    }
+}
+}   // namespace ns_UnitTestBGSProcedureUseIdleMarker
+
+// @f4 0x14070abb0
+namespace ns_lambda_fe16c2ac_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_fe16c2ac_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_fe16c2ac_operator_call
+
+// @f4 0x14070ac30
+namespace ns_lambda_57df57c8_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_57df57c8_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_57df57c8_operator_call
+
+// @f4 0x14070ace0
+namespace ns_lambda_fdd39f85_operator_call {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_fdd39f85_operator_call(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_fdd39f85_operator_call
+
+// @f4 0x14070ad30
+namespace ns_lambda_fdd39f85_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_fdd39f85_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_fdd39f85_helper_func_cdecl
+
+// @f4 0x14070adb0
+namespace ns_lambda_8f6aa29f_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_8f6aa29f_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_8f6aa29f_operator_call
+
+// @f4 0x14070add0
+namespace ns_lambda_8f6aa29f_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_8f6aa29f_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_8f6aa29f_helper_func_cdecl
+
+// @f4 0x14070ae20
+namespace ns_lambda_f1740ad7_operator_call {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target** target;
+};
+
+void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int lambda_f1740ad7_operator_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*matcher->target, slot);
+    return 1;
+}
+}   // namespace ns_lambda_f1740ad7_operator_call
+
+// @f4 0x14070ae60
+namespace ns_lambda_dd72e9b4_operator_call {
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* apArg1);
+
+int lambda_dd72e9b4_operator_call(void* apArg1)
+{
+    apArg1 = *(void**)*(void**)(apArg1);
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(apArg1);
+    return 1;
+}
+}   // namespace ns_lambda_dd72e9b4_operator_call
+
+// @f4 0x14070aea0
+namespace ns_lambda_af51ae24_operator_call {
+// The form type byte lives at +0x1a.  src: modding community (TESForm::formType)
+struct Form {
+    char unknown000[0x1a];
+    uint8_t formType;
+};
+
+struct Target;
+
+// A callback's captured state: the wanted type and where the result goes.  src: reasoned name
+struct TypeMatcher {
+    const uint8_t* type;
+    Target*** target;
+};
+
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(Target* target, Form** slot);
+
+// Passes the form to the target when it has the wanted type; always continues.
+int lambda_af51ae24_operator_call(TypeMatcher* matcher, Form** slot)
+{
+    if ((*slot)->formType == *matcher->type)
+        BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(**matcher->target, slot);
+    return 1;
+}
+}   // namespace ns_lambda_af51ae24_operator_call
+
+// @f4 0x14070aed0
+namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker {
+class TESIdleForm : public TESForm
+{
+public:
+	virtual ~TESIdleForm();
+};
+
+bool BGSLoadGameBuffer_LoadFormID(void* a_stream, uint32_t* a_formID);
+TESForm* TESForm_GetFormByNumericID(uint32_t a_formID);
+
+bool BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker(void* a_stream, TESIdleForm** a_spell)
+{
+	uint32_t formID = 0;
+	bool result = BGSLoadGameBuffer_LoadFormID(a_stream, &formID);
+	*a_spell = dynamic_cast<TESIdleForm*>(TESForm_GetFormByNumericID(formID));
+	return result;
+}
+}   // namespace ns_BGSLoadGameBuffer_LoadFormID_TESIdleForm_BGSProcedureUseIdleMarker
+
+// @f4 0x14070af30
+namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseIdleMarker {
+class BGSProcedureUseIdleMarker;
+class BSFixedString;
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class IProcedure;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(BSFixedString& key, IBSTCreator<IProcedure>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(BSFixedString& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure > {
+public:
+    AutoRegisterFactory(BSFixedString& key)
+    {
+        IBSTCreator<IProcedure>* creator = this;
+        BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > : public AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > > {
+public:
+    AutoRegisterCreator(BSFixedString& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >::AutoRegisterCreator(BSFixedString& key)
+    : AutoRegisterFactory<BSTDerivedCreator<BGSProcedureUseIdleMarker, IProcedure >, BSTCreateFactoryManager<BSFixedString, IProcedure, 256 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070af80
+namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker {
+// Constructs an auto-registering factory object: stores its vtable, runs the base
+// initialiser, then registers the object's subobject with the manager passed in.
+// Returns the object.
+
+extern void* AutoRegisterFactory_vftable_99;
+
+struct FactoryBase {
+    void* field_00;
+    void* field_08;
+};
+
+struct AutoRegisterFactory {
+    void* vtable;
+};
+
+FactoryBase* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack(AutoRegisterFactory* object);
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(void* subobject, void* manager, AutoRegisterFactory** owner);
+
+AutoRegisterFactory* AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker(AutoRegisterFactory* object, void* manager) {
+    object->vtable = &AutoRegisterFactory_vftable_99;
+    AutoRegisterFactory* self = object;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack(object);
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(&base->field_08, manager, &self);
+    return object;
+}
+}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070afd0
+namespace ns_BGSProcedureTyped_ctor_BGSProcedureUseIdleMarker {
+// The constructor of BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>: builds the procedure base
+// (an empty parameter array, a cleared flag and two cleared fields), then sets its own vtable.
+// src: RTTI (the two vtables it stores and the template arguments in their names)
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);  // BSTArrayHeapAllocator's constructor
+void BSTArrayBase_ctor(BSTArrayBase* a_base);                 // BSTArrayBase's constructor
+
+struct BGSProcedureParamInfo;  // src: RTTI (the template argument's type)
+extern const BGSProcedureParamInfo kProcedureUseIdleMarkerParamTypes[];  // src: RTTI (the template argument)
+
+// One BSTArray: its heap block, then its count.
+struct ParamArray {
+    ParamArray()
+    {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+    }
+    ~ParamArray();
+
+    BSTArrayHeapAllocator allocator;  // 00
+    BSTArrayBase          base;       // 10
+};
+
+// The procedure's parameters and whether they are set.
+struct ParamList {
+    ParamList() { flag = false; }
+
+    ParamArray array;  // 00
+    bool                 flag;   // 18
+};
+
+// The base of every AI procedure.  src: RTTI
+class BGSProcedureBase {
+public:
+    BGSProcedureBase() : unk28(0), unk30(0) {}
+    virtual ~BGSProcedureBase();
+
+    ParamList  params;  // 08
+    uint32_t             unk28;   // 28
+    uint64_t             unk30;   // 30
+};
+
+// A procedure with a fixed table of parameter types.  src: RTTI
+template <class Base, const BGSProcedureParamInfo* PARAMS>
+class BGSProcedureTyped : public Base {
+public:
+    BGSProcedureTyped();
+    virtual ~BGSProcedureTyped();
+};
+
+template <class Base, const BGSProcedureParamInfo* PARAMS>
+BGSProcedureTyped<Base, PARAMS>::BGSProcedureTyped()
+{
+}
+
+template BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>::BGSProcedureTyped();
+}   // namespace ns_BGSProcedureTyped_ctor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b030
+namespace ns_BSScrapArray_TESIdleForm_ctor_u_int_u_int {
+void BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_u_int_u_int(void* apThis);
+
+void* BSScrapArray_TESIdleForm_ctor_u_int_u_int(void* apThis)
+{
+	BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_u_int_u_int(apThis);
+	return apThis;
+}
+}   // namespace ns_BSScrapArray_TESIdleForm_ctor_u_int_u_int
+
+// @f4 0x14070b050
+namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_u_int_u_int {
+// The scrap-heap array allocator (src: RTTI, ??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@).
+class BSScrapArrayAllocator
+{
+public:
+    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
+
+    void* heap;                 // 0x00
+    void* data;                 // 0x08
+    uint32_t capacity;          // 0x10
+};
+
+// Stand-in for the array base; its default constructor is BSTArrayBase_ctor (listed in BSTArray.h).
+class ArrayBase_BSTArrayBase_ctor
+{
+public:
+    ArrayBase_BSTArrayBase_ctor();
+
+    uint32_t size;
+};
+
+bool BSTArrayBase_InitialReserve(ArrayBase_BSTArrayBase_ctor* base, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
+
+class ScrapArray : public BSScrapArrayAllocator
+{
+public:
+    ScrapArray(uint32_t a, uint32_t count);
+
+    ArrayBase_BSTArrayBase_ctor base;   // 0x18
+};
+
+ScrapArray::ScrapArray(uint32_t a, uint32_t count)
+{
+    base.size = 0;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
+    if (BSTArrayBase_InitialReserve(&base, functor, a > count ? a : count, 8) && count)
+        base.size = count;
+}
+}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_ctor_u_int_u_int
+
+// @f4 0x14070b0f0
+namespace ns_BGSProcedureUseIdleMarker_ctor {
+// src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseIdleMarker)
+
+struct BGSProcedureParamInfo
+{
+    const char* name;
+    uint32_t type;
+};
+
+
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+struct BGSProcedureBaseArray
+{
+    BGSProcedureBaseArray()
+    {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&base);
+    }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct BGSProcedureBaseUnknown28
+{
+    BGSProcedureBaseUnknown28() : count(0), data(0) {}
+
+    uint32_t count;
+    void* data;
+};
+
+class BGSProcedureBase
+{
+public:
+    BGSProcedureBase() : unknown20(false)
+    {
+    }
+    virtual ~BGSProcedureBase();
+
+    BGSProcedureBaseArray unknown08;
+    bool unknown20;
+    BGSProcedureBaseUnknown28 unknown28;
+};
+
+// src: RTTI
+class BGSProcedureUseIdleMarker : public BGSProcedureBase
+{
+public:
+    BGSProcedureUseIdleMarker();
+};
+
+BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker()
+{
+}
+}   // namespace ns_BGSProcedureUseIdleMarker_ctor
+
+// @f4 0x14070b180
+namespace ns_BSScrapArray_TESIdleForm_dtor_BGSProcedureUseIdleMarker {
+struct TESIdleForm;  // TESIdleForm
+class ScrapHeap;
+
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+
+// BSTArray<TESIdleForm*, BSScrapArrayAllocator>
+struct TESIdleFormPtrArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
+    void BSScrapArray_TESIdleForm_dtor_BGSProcedureUseIdleMarker();  // BSScrapArray::~BSScrapArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructor.
+void TESIdleFormPtrArrayScrap::BSScrapArray_TESIdleForm_dtor_BGSProcedureUseIdleMarker()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+}
+}   // namespace ns_BSScrapArray_TESIdleForm_dtor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b1b0
+namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
+};
+
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
+
+    void BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker();
+};
+
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
+
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker()
+{
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_dtor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b220
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
+class IProcedure;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   AutoRegisterCreator<BGSProcedureUseIdleMarker, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<IProcedure>* AutoRegisterCreator_BGSProcedureUseIdleMarker_BSTCreateFactoryManager_BSFixedString_IProcedure_256_ScalarDeletingDestructor(IBSTCreator<IProcedure>* object, uint32_t flags)
+{
+    object->IBSTCreator<IProcedure>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b270
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
+class IProcedure;
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
+
+inline void ReleaseMemory(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+}
+
+// Creator base for IProcedure factories: the virtual destructor releases the object when the delete flag is set.
+template <class T>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+
+    IBSTCreator* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker(uint8_t deleteFlags)
+    {
+        this->IBSTCreator::~IBSTCreator();
+        if (deleteFlags & 1)
+        {
+            ReleaseMemory(this);
+        }
+        return this;
+    }
+};
+
+template class IBSTCreator<IProcedure>;
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b2c0
+namespace ns_BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void BGSProcedureBase_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureUseIdleMarker(void* apArg1, int apArg2)
+{
+    BGSProcedureBase_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b320
+namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char IProcedureTreeExecState_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarker(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &IProcedureTreeExecState_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b370
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern char IBSTCreator_IProcedure_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
+
+struct PolymorphicObject {
+    void* vtable;
+};
+
+// Stores the base class vtable, then frees the object when the low flag bit is set.
+void* BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker(PolymorphicObject* object, uint32_t flags)
+{
+    object->vtable = &IBSTCreator_IProcedure_vftable;
+
+    if ((flags & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+
+    return object;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b3c0
+namespace ns_BGSProcedureUseIdleMarker_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// The base class destructor, called on this object.
+void BGSProcedureBase_dtor(void* object);
+
+// src: RTTI (BGSProcedureUseIdleMarker, vtable slot 0 is its scalar deleting destructor)
+class BGSProcedureUseIdleMarker
+{
+public:
+	virtual ~BGSProcedureUseIdleMarker() { BGSProcedureBase_dtor(this); }
+
+	void* BGSProcedureUseIdleMarker_scalar_deleting_dtor(unsigned int flags);
+};
+
+void* BGSProcedureUseIdleMarker::BGSProcedureUseIdleMarker_scalar_deleting_dtor(unsigned int flags)
+{
+	this->BGSProcedureUseIdleMarker::~BGSProcedureUseIdleMarker();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_BGSProcedureUseIdleMarker_scalar_deleting_dtor
+
+// @f4 0x14070b420
+namespace ns_BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+    uint8_t pad10[0x20];
+    Object3* m30; // +0x30
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+struct Object3
+{
+    virtual void* vf0(int);
+    int m8; // +0x8
+};
+
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char IProcedureTreeExecState_vftable[];
+extern unsigned char BSTEventSink_TESPickNewIdleEvent_vftable[];
+extern unsigned char BGSProcedureUseIdleMarkerExecState_vftable[];
+extern unsigned char BGSProcedureUseIdleMarkerExecState_vftable_2[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* TESObjectREFR_Events_UnregisterForPickNewIdleEvent(Object2*, int);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+
+void* BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    apArg1->m0 = BGSProcedureUseIdleMarkerExecState_vftable;
+    Object2* sub = (Object2*)&apArg1->m8;
+    sub->m0 = BGSProcedureUseIdleMarkerExecState_vftable_2;
+    TESObjectREFR_Events_UnregisterForPickNewIdleEvent(sub, apArg2);
+    if (apArg1->m30 != 0)
+    {
+        Object3* value3 = apArg1->m30;
+        if (_InterlockedDecrement((long*)&apArg1->m30->m8) == 0)
+        {
+            value3->vf0(1);
+        }
+    }
+    apArg1->m8 = BSTEventSink_TESPickNewIdleEvent_vftable;
+    apArg1->m0 = IProcedureTreeExecState_vftable;
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BGSProcedureUseIdleMarkerExecState_scalar_deleting_dtor
+
+// @f4 0x14070b4d0
+namespace ns_BSAngleWrap {
+// src: PC_PDB_2019 0x14070b4d0
+float BSAngleWrap(float angle)
+{
+    if (angle > 3.1415927f) {
+        return fmodf(angle - -3.1415927f, 6.2831855f) - 3.1415927f;
+    } else if (!(angle >= -3.1415927f)) {
+        return fmodf(angle - -3.1415927f, 6.2831855f) + 3.1415927f;
+    }
+    return angle;
+}
+}   // namespace ns_BSAngleWrap
+
+// @f4 0x14070b5a0
+namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker {
+class NiAVObject {
+public:
+    uint8_t pad0[0x8];
+    void* unk08;
+};
+
+void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+
+class NiCamera : public NiAVObject {
+public:
+    void BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker(bool enable);
+};
+
+void NiCamera::BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker(bool enable)
+{
+    if (unk08) {
+        if (enable) {
+            BSScrapArrayAllocator_Deallocate(this);
+        }
+        *((uint32_t*)this + 6) = 0;
+    }
+}
+}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_Clear_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b680
+#pragma push_macro("IProcedure_DESTRUCTOR_DECLARED")
+namespace ns_BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy {
+// src: BSTDerivedCreator RTTI identifies the product's base interface.
+
+#ifndef IProcedure_DESTRUCTOR_DECLARED
+#define IProcedure_DESTRUCTOR_DECLARED
+class IProcedure {
+public:
+    virtual ~IProcedure();
+};
+#endif
+
+void BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy(void*, IProcedure* product)
+{
+    delete product;
+}
+}   // namespace ns_BSTDerivedCreator_BGSProcedureUseIdleMarker_IProcedure_Destroy
+#pragma pop_macro("IProcedure_DESTRUCTOR_DECLARED")
+
+// @f4 0x14070b6a0
+namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems {
+// Does nothing (an empty override or callback).
+void BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems()
+{
+}
+}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_DestructItems
+
+// @f4 0x14070b6b0
+namespace ns_BGSIdleCollection_GetDoOnce {
+struct Object
+{
+    uint32_t BGSIdleCollection_GetDoOnce() const;
+
+    uint8_t unk00[0x8];
+    uint8_t unkBits : 2; // 0x08
+    uint8_t flag : 1;    // bit 2
+};
+
+// Returns flag bit 2.
+uint32_t Object::BGSIdleCollection_GetDoOnce() const
+{
+    return flag;
+}
+}   // namespace ns_BGSIdleCollection_GetDoOnce
+
+// @f4 0x14070b6c0
+namespace ns_BGSProcedureTyped_GetParamRequired_BGSProcedureUseIdleMarker {
+struct Entry18b
+{
+	unsigned char ucValue;
+	char acPad[23];
+};
+extern Entry18b kProcedureUseIdleMarkerParamTypes_0_bRequired[];
+
+unsigned char BGSProcedureTyped_GetParamRequired_BGSProcedureUseIdleMarker(void* apThis, unsigned int auiIndex)
+{
+	return kProcedureUseIdleMarkerParamTypes_0_bRequired[auiIndex].ucValue;
+}
+}   // namespace ns_BGSProcedureTyped_GetParamRequired_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b6e0
+namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSProcedureUseIdleMarker {
+// Reserve the first block through the allocator functor.
+bool BSTArrayBase_InitialReserve(BSTArrayBase* array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t itemSize);
+
+// A BSScrapArray of pointers: the allocator, then the element count.
+struct ScrapPointerArray {
+    BSScrapArrayAllocator allocator;  // 00
+    BSTArrayBase base;                // 18
+
+    bool BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSProcedureUseIdleMarker(uint32_t capacity);
+};
+
+// Reserve room for `capacity` pointers.
+bool ScrapPointerArray::BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSProcedureUseIdleMarker(uint32_t capacity)
+{
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&allocator);
+    return BSTArrayBase_InitialReserve(&base, functor, capacity, sizeof(void*));
+}
+}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialReserve_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b720
+namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialSetup {
+extern const void* const BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
+
+// src: REASONED resets the count and reserves at least the new count before restoring it on success.
+void ResetAndReserveScrapArrayFor8ByteEntries(uint8_t* fields, uint32_t minimum, uint32_t count) {
+    uint32_t capacity = minimum > count ? minimum : count;
+    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x18);
+    entries->size = 0;
+    const void* callback[] = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, fields};
+    if (BSTArrayBase_InitialReserve(entries, callback, capacity, 0x8) && count) {
+        entries->size = count;
+    }
+}
+}   // namespace ns_BSTArray_TESIdleForm_BSScrapArrayAllocator_InitialSetup
+
+// @f4 0x14070b790
+namespace ns_BGSProcedureTyped_QExpectedParamName_BGSProcedureUseIdleMarker {
+extern "C" {
+    extern void* kProcedureUseIdleMarkerParamTypes_2[];
+}
+
+extern "C" void* BGSProcedureTyped_QExpectedParamName_BGSProcedureUseIdleMarker(void* unused_rcx, uint32_t edx) {
+    uint64_t index = (uint64_t)edx * 3;
+    return kProcedureUseIdleMarkerParamTypes_2[index];
+}
+}   // namespace ns_BGSProcedureTyped_QExpectedParamName_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b7b0
+namespace ns_BGSProcedureTyped_QExpectedParamType_BGSProcedureUseIdleMarker {
+extern "C" {
+    extern void* kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[];
+}
+
+extern "C" void* BGSProcedureTyped_QExpectedParamType_BGSProcedureUseIdleMarker(void* unused_rcx, uint32_t edx) {
+    uint64_t index = (uint64_t)edx * 3;
+    return kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[index];
+}
+}   // namespace ns_BGSProcedureTyped_QExpectedParamType_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b7d0
+namespace ns_BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureUseIdleMarker {
+// BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureUseIdleMarker: calls virtual function 1 of the object in entry a_index of the table kProcedureUseIdleMarkerParamTypes_0_pTypeCheck.
+// src: reasoned (name unknown)
+class Inner {
+public:
+    virtual void Unk00();
+    virtual void Unk01();  // 08
+};
+
+struct Entry {
+    Inner* object;  // 00
+    uint64_t unk08;  // 08
+    uint64_t unk10;  // 10
+};
+
+extern Entry kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[];
+
+struct Object {
+    uint64_t unk00;  // 00
+
+    void BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureUseIdleMarker(uint32_t a_index);
+};
+
+void Object::BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureUseIdleMarker(uint32_t a_index)
+{
+    kProcedureUseIdleMarkerParamTypes_0_pTypeCheck[a_index].object->Unk01();
+}
+}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b7f0
+namespace ns_BGSIdleCollection_QTimerCheckForIdle {
+struct Self {
+    void* f000; void* f008; void* f010;
+    float value;
+};
+
+// src: reasoned - field accessor at offset 0x18
+float BGSIdleCollection_QTimerCheckForIdle(Self* self)
+{
+    return self->value;
+}
+}   // namespace ns_BGSIdleCollection_QTimerCheckForIdle
+
+// @f4 0x14070b800
+namespace ns_BGSProcedureTyped_QType_BGSProcedureUseIdleMarker {
+class BSFixedString;
+extern BSFixedString BGSProcedureTyped_ProcedureTypeName_33;
+
+class BGSProcedureBase;
+struct BGSProcedureParamInfo;
+extern const BGSProcedureParamInfo kProcedureUseIdleMarkerParamTypes[];
+
+template <class Base, const BGSProcedureParamInfo* Params>
+class BGSProcedureTyped;
+
+template <>
+class BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes> {
+public:
+    virtual const BSFixedString& QType() const;
+};
+
+const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureUseIdleMarkerParamTypes>::QType() const
+{
+    return BGSProcedureTyped_ProcedureTypeName_33;
+}
+}   // namespace ns_BGSProcedureTyped_QType_BGSProcedureUseIdleMarker
+
+// @f4 0x14070b810
+namespace ns_BGSTypedItem_QType_BGSProcedureUseIdleMarker {
+class BSFixedString;
+extern BSFixedString BGSTypedItem_TypeName_24;
+
+class BGSProcedureUseIdleMarkerExecState;
+class IProcedureTreeExecState;
+
+template <class Child, class Parent>
+class BGSTypedItem;
+
+template <>
+class BGSTypedItem<BGSProcedureUseIdleMarkerExecState, IProcedureTreeExecState> {
+public:
+    virtual const BSFixedString& QType() const;
+};
+
+const BSFixedString& BGSTypedItem<BGSProcedureUseIdleMarkerExecState, IProcedureTreeExecState>::QType() const
+{
+    return BGSTypedItem_TypeName_24;
+}
+}   // namespace ns_BGSTypedItem_QType_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60750
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60780
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureUseIdleMarker {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureUseIdleMarker()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60790
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker
+
+// @f4 0x142a607a0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2
+
+// @f4 0x142a607b0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3
+
+// @f4 0x142a607c0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4
+
+// @f4 0x142a607d0
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker {
+struct GlobalObject;
+extern GlobalObject BGSProcedureTyped_ProcedureTypeName;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker()
+{
+    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName);
+    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142a607f0
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2 {
+struct GlobalObject;
+extern GlobalObject BGSProcedureTyped_ProcedureTypeName_33;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2()
+{
+    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName_33);
+    return atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2);
+}
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2
+
+// @f4 0x142a60810
+namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
+    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60830
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_TypeName;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60850
+namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
+    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60870
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2 {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_TypeName_6;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_6);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2
+
+// @f4 0x142a60890
+namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
+    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142a608b0
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3 {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_TypeName_2;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_2);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3
+
+// @f4 0x142a608d0
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4 {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_TypeName_4;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_4);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4
+
+// @f4 0x142a608f0
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5 {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_TypeName_5;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_5);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5
+
+// @f4 0x142a60910
+namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
+    return atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60930
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6 {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_TypeName_3;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_3);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6
+
+// @f4 0x142a60950
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7 {
+struct GlobalObject;
+extern GlobalObject BGSTypedItem_TypeName_24;
+void BSFixedString_ctor_void(GlobalObject* object);
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7();
+int atexit_atonexit(void (*function)());
+
+// Constructs a global object and schedules its destruction.
+int init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7()
+{
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_24);
+    return atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7
+
+// @f4 0x142a60970
+namespace ns_init_DEG_15_BGSProcedureUseIdleMarker {
+extern float DEG_1_BGSProcedureUseIdleMarker;
+extern float DEG_15_BGSProcedureUseIdleMarker;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_BGSProcedureUseIdleMarker()
+{
+    DEG_15_BGSProcedureUseIdleMarker = DEG_1_BGSProcedureUseIdleMarker * 15.0f;
+}
+}   // namespace ns_init_DEG_15_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60990
+namespace ns_init_DEG_1_BGSProcedureUseIdleMarker {
+extern float DEG_TO_RAD_BGSProcedureUseIdleMarker;
+extern float DEG_1_BGSProcedureUseIdleMarker;
+
+void init_DEG_1_BGSProcedureUseIdleMarker()
+{
+    DEG_1_BGSProcedureUseIdleMarker = DEG_TO_RAD_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_DEG_1_BGSProcedureUseIdleMarker
+
+// @f4 0x142a609b0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseIdleMarker {
+extern unsigned char EmptyIdentifierSC_BGSProcedureUseIdleMarker[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseIdleMarker()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSProcedureUseIdleMarker, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureUseIdleMarker
+
+// @f4 0x142a609c0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseIdleMarker {
+extern float fHk2BSScaleSC_BGSProcedureUseIdleMarker;
+extern float fBS2HkScaleSC_BGSProcedureUseIdleMarker;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseIdleMarker()
+{
+    fBS2HkScaleSC_BGSProcedureUseIdleMarker = 1.0f / fHk2BSScaleSC_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureUseIdleMarker
+
+// @f4 0x142a609e0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker {
+extern float DEG_15_BGSProcedureUseIdleMarker;
+extern float fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker()
+{
+    fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker = DEG_15_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60a00
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureUseIdleMarker {
+extern float DEG_15_BGSProcedureUseIdleMarker;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureUseIdleMarker;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureUseIdleMarker()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureUseIdleMarker = DEG_15_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60a20
+namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureUseIdleMarker {
+extern float DEG_1_BGSProcedureUseIdleMarker;
+extern float fSmallAngleS_BGSProcedureUseIdleMarker;
+
+void init_Movement_Constants_fSmallAngleS_BGSProcedureUseIdleMarker()
+{
+    fSmallAngleS_BGSProcedureUseIdleMarker = DEG_1_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60a40
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureUseIdleMarker {
+extern float DEG_1_BGSProcedureUseIdleMarker;
+extern float fSmallAngleSpeedS_BGSProcedureUseIdleMarker;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureUseIdleMarker()
+{
+    fSmallAngleSpeedS_BGSProcedureUseIdleMarker = DEG_1_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60a60
+namespace ns_init_kProcedureUseIdleMarkerParamTypes {
+extern int BGSPackageDataTypeCheck_local_static_guard;
+extern unsigned char BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_vftable[];
+extern unsigned char kProcedureUseIdleMarkerParamTypes_0_bRequired;
+extern void* kProcedureUseIdleMarkerParamTypes_0_pTypeCheck;
+extern void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
+void* atexit_atonexit(void (*)());
+void atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack_3();
+
+void* init_kProcedureUseIdleMarkerParamTypes()
+{
+    if ((BGSPackageDataTypeCheck_local_static_guard & 1) == 0)
+    {
+        BGSPackageDataTypeCheck_local_static_guard = BGSPackageDataTypeCheck_local_static_guard | 1;
+        BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance = BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_vftable;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack_3);
+    }
+    kProcedureUseIdleMarkerParamTypes_0_bRequired = 1;
+    kProcedureUseIdleMarkerParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
+    return &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataRef_QInstanceS_Instance;
+}
+}   // namespace ns_init_kProcedureUseIdleMarkerParamTypes
+
+// @f4 0x142a60ab0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcedureUseIdleMarker {
+extern float fBS2HkScaleSC_BGSProcedureUseIdleMarker;
+extern float vBS2HkScaleSC_BGSProcedureUseIdleMarker;
+extern float vBS2HkScaleSC_m128_f32_1_BGSProcedureUseIdleMarker;
+extern float vBS2HkScaleSC_m128_f32_2_BGSProcedureUseIdleMarker;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_BGSProcedureUseIdleMarker()
+{
+    vBS2HkScaleSC_BGSProcedureUseIdleMarker = fBS2HkScaleSC_BGSProcedureUseIdleMarker;
+    vBS2HkScaleSC_m128_f32_1_BGSProcedureUseIdleMarker = fBS2HkScaleSC_BGSProcedureUseIdleMarker;
+    vBS2HkScaleSC_m128_f32_2_BGSProcedureUseIdleMarker = fBS2HkScaleSC_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcedureUseIdleMarker
+
+// @f4 0x142a60ae0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseIdleMarker {
+extern float fHk2BSScaleSC_BGSProcedureUseIdleMarker;
+extern float vHk2BSScaleSC_BGSProcedureUseIdleMarker;
+extern float vHk2BSScaleSC_m128_f32_1_BGSProcedureUseIdleMarker;
+extern float vHk2BSScaleSC_m128_f32_2_BGSProcedureUseIdleMarker;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseIdleMarker()
+{
+    vHk2BSScaleSC_BGSProcedureUseIdleMarker = fHk2BSScaleSC_BGSProcedureUseIdleMarker;
+    vHk2BSScaleSC_m128_f32_1_BGSProcedureUseIdleMarker = fHk2BSScaleSC_BGSProcedureUseIdleMarker;
+    vHk2BSScaleSC_m128_f32_2_BGSProcedureUseIdleMarker = fHk2BSScaleSC_BGSProcedureUseIdleMarker;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbee0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker {
+class BSHandleRefObject {
+public:
+    virtual ~BSHandleRefObject();
+    virtual void DeleteThis();
+
+    volatile long referenceCountAndFlags;
+};
+
+struct ObjectHandleSlot {
+    BSHandleRefObject* object;
+    uint64_t handleState;
+};
+
+const int objectHandleSlotCount = 1 << 21;
+extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
+
+// src: reasoned name from releasing every object reference in the global handle table.
+void ReleaseObjectHandleTable()
+{
+    const long referenceCountMask = 0x3ff;
+    int remaining = objectHandleSlotCount - 1;
+    ObjectHandleSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + objectHandleSlotCount;
+    do {
+        BSHandleRefObject* object = (--slot)->object;
+        if (object && (_InterlockedDecrement(&object->referenceCountAndFlags) & referenceCountMask) == 0) {
+            object->DeleteThis();
+        }
+    } while (--remaining >= 0);
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbf40
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbf50
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_2
+
+// @f4 0x142bbbf60
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_3
+
+// @f4 0x142bbbf70
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureUseIdleMarker_4
+
+// @f4 0x142bbbf80
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSProcedureTyped_ProcedureTypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbf90
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSProcedureTyped_ProcedureTypeName_33;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_33); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureUseIdleMarker_2
+
+// @f4 0x142bbbfa0
+namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbfb0
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbfc0
+namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbfd0
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_6;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2() { BSFixedString_dtor(&BGSTypedItem_TypeName_6); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_2
+
+// @f4 0x142bbbfe0
+namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbbff0
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_2;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_3
+
+// @f4 0x142bbc000
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_4;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4() { BSFixedString_dtor(&BGSTypedItem_TypeName_4); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_4
+
+// @f4 0x142bbc010
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_5;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5() { BSFixedString_dtor(&BGSTypedItem_TypeName_5); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_5
+
+// @f4 0x142bbc020
+namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureUseIdleMarker
+
+// @f4 0x142bbc030
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_3;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_6
+
+// @f4 0x142bbc040
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_24;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7() { BSFixedString_dtor(&BGSTypedItem_TypeName_24); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarker_7
+
+// @f4 0x142bbc050
+namespace ns_atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_IProcedure_vftable;
+extern void* autoRegBGSProcedureUseIdleMarker;
+
+void atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker()
+{
+    autoRegBGSProcedureUseIdleMarker = &IBSTCreator_IProcedure_vftable;
+}
+}   // namespace ns_atexit_BGSProcedureUseIdleMarker_InitSDM_autoRegBGSProcedureUseIdleMarker

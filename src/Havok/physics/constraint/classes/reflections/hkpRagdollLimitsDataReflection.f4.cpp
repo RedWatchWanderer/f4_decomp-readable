@@ -1,0 +1,47 @@
+// Functions of Havok/physics/constraint/classes/reflections/hkpRagdollLimitsDataReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+
+// @f4 0x141df3050
+namespace ns_hkpRagdollLimitsData_ctor_hkFinishLoadedObjectFlag {
+class hkFinishLoadedObjectFlag
+{
+public:
+    int m_finishing;
+};
+
+class hkBool
+{
+public:
+    hkBool(bool b) : m_bool(b) {}
+    char m_bool;
+};
+
+class hkpConstraintData
+{
+public:
+    hkpConstraintData(hkFinishLoadedObjectFlag f);
+    virtual ~hkpConstraintData();
+
+    char pad08[0x20 - 8];
+};
+
+// src: PC_PDB_2019 0x141df3050
+class hkpRagdollLimitsData : public hkpConstraintData
+{
+public:
+    hkpRagdollLimitsData(hkFinishLoadedObjectFlag f);
+    void setConeLimitStabilization(hkBool enable);
+
+    char pad020[0xb6 - 0x20];
+    char m_coneLimitStabilization;      // 0xb6 placeholder
+    char pad0b7[0xf0 - 0xb7];
+};
+
+hkpRagdollLimitsData::hkpRagdollLimitsData(hkFinishLoadedObjectFlag f)
+    : hkpConstraintData(f)
+{
+    if (f.m_finishing && m_coneLimitStabilization)
+        setConeLimitStabilization(true);
+}
+}   // namespace ns_hkpRagdollLimitsData_ctor_hkFinishLoadedObjectFlag

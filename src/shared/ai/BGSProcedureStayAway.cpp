@@ -1,0 +1,2419 @@
+// Functions of shared/ai/BGSProcedureStayAway in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <stdint.h>
+#include <new>
+#include <intrin.h>
+
+// @f4 0x140028060
+namespace ns_BGSProcedureStayAwayExecState_InitLoadGame {
+// Does nothing (an empty override or callback).
+void BGSProcedureStayAwayExecState_InitLoadGame()
+{
+}
+}   // namespace ns_BGSProcedureStayAwayExecState_InitLoadGame
+
+// @f4 0x140028260
+namespace ns_BGSProcedureStayAwayExecState_AddAvoidedRef {
+void BGSProcedureStayAwayExecState_AddAvoidedRef(void* self, const uint32_t* value)
+{
+    BSTArrayHeapAllocator* allocator =
+        reinterpret_cast<BSTArrayHeapAllocator*>(static_cast<unsigned char*>(self) + 0x20);
+    BSTArrayBase* array = reinterpret_cast<BSTArrayBase*>(allocator + 1);
+
+    const uint32_t invalidIndex = static_cast<uint32_t>(-1);
+    uint32_t index = invalidIndex;
+    for (uint32_t i = 0; i < array->size && index == invalidIndex; ++i) {
+        if (static_cast<const uint32_t*>(allocator->data)[i] == *value)
+            index = i;
+    }
+
+    if (index == invalidIndex) {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(allocator);
+        index = array->AddUninitialized(functor, allocator->capacity, sizeof(uint32_t));
+        if (index != invalidIndex) {
+            uint32_t* item = static_cast<uint32_t*>(allocator->data) + index;
+            if (item)
+                *item = *value;
+        }
+    }
+}
+}   // namespace ns_BGSProcedureStayAwayExecState_AddAvoidedRef
+
+// @f4 0x140028300
+namespace ns_BGSProcedureStayAwayExecState_RemoveAvoidedRef {
+// Array of 32-bit IDs.
+struct IDArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    uint32_t* items() { return (uint32_t*)data; }
+
+    uint32_t Find(const uint32_t& id)
+    {
+        uint32_t index = 0xffffffff;
+        for (uint32_t i = 0; i < size && index == 0xffffffff; ++i)
+        {
+            if (items()[i] == id)
+                index = i;
+        }
+        return index;
+    }
+
+    void RemoveFast(uint32_t index, uint32_t count)
+    {
+        uint32_t tailCount = size - index - count;
+        uint32_t moveCount = count;
+        if (tailCount < count)
+            moveCount = tailCount;
+        MoveItems(data, index, size - moveCount, moveCount, 4);
+        size -= count;
+    }
+};
+
+struct IDList
+{
+    uint8_t pad00[0x20];
+    IDArray ids;  // 0x20
+
+    void BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& id);
+};
+
+// Removes the first occurrence of the ID, filling its slot from the end of the array.
+void IDList::BGSProcedureStayAwayExecState_RemoveAvoidedRef(const uint32_t& id)
+{
+    uint32_t index = ids.Find(id);
+    if (index < ids.size)
+        ids.RemoveFast(index, 1);
+}
+}   // namespace ns_BGSProcedureStayAwayExecState_RemoveAvoidedRef
+
+// @f4 0x140028730
+namespace ns_lambda_0593fafb_operator_call {
+extern "C" void BSTArray_EquippedItem_BSScrapArrayAllocator_Add(void*);
+int lambda_0593fafb_operator_call(void** a1)
+{
+    BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*a1);
+    return 1;
+}
+}   // namespace ns_lambda_0593fafb_operator_call
+
+// @f4 0x140028760
+namespace ns_lambda_91a42b29_operator_call {
+extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
+int lambda_91a42b29_operator_call(void** a1)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*a1);
+    return 1;
+}
+}   // namespace ns_lambda_91a42b29_operator_call
+
+// @f4 0x140028780
+namespace ns_UnitTestBGSProcedureStayAway {
+struct BSFixedString {
+    const char* data;
+};
+
+struct _Obj_140028780 {
+    void** vtbl;
+    void Destroy() {
+        typedef void (__fastcall *Fn)(void*, int);
+        ((Fn)vtbl[0])(this, 1);
+    }
+};
+
+struct _Val_140028780 {
+    void** vtbl;
+    _Obj_140028780* GetObj() {
+        typedef _Obj_140028780* (__fastcall *Fn)(void*);
+        return ((Fn)vtbl[1])(this);
+    }
+};
+
+struct _Entry_140028780 {
+    const char* key;
+    _Val_140028780* val;
+    _Entry_140028780* next;
+};
+
+extern "C" {
+    extern BSFixedString BGSProcedureTyped_ProcedureTypeName_5;
+    void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, const char* key, uint32_t seed);
+}
+
+struct _Table_140028780 {
+    uint8_t unk00[0x0c];
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t sentinelIdx;
+    _Entry_140028780* sentinel;
+    uint8_t unk20[0x1820 - 0x20];
+    _Entry_140028780* entries;
+
+    _Entry_140028780* Find(uint32_t h, const BSFixedString& key) {
+        _Entry_140028780* res = 0;
+        if (entries) {
+            _Entry_140028780* cur = &entries[h & (capacity - 1)];
+            if (cur && cur->next) {
+                do {
+                    if (cur->key == key.data) {
+                        res = cur;
+                        break;
+                    }
+                    cur = cur->next;
+                } while (cur && cur != sentinel);
+            }
+        }
+        return res;
+    }
+};
+
+extern "C" _Table_140028780* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+
+// Looks up a named entry in the scatter table and destroys its bound object.
+// src: reasoned name
+void DestroyNamedEntry() {
+    _Table_140028780* tbl = BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+    const BSFixedString& k = BGSProcedureTyped_ProcedureTypeName_5;
+    uint32_t h;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&h, k.data, 0);
+    _Entry_140028780* found = tbl->Find(h, k);
+    if (found && found->val) {
+        _Obj_140028780* obj = found->val->GetObj();
+        if (obj) {
+            obj->Destroy();
+        }
+    }
+}
+}   // namespace ns_UnitTestBGSProcedureStayAway
+
+// @f4 0x140028840
+namespace ns_lambda_bf8f52c9_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_bf8f52c9_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_bf8f52c9_operator_call
+
+// @f4 0x1400288c0
+namespace ns_lambda_19c585d7_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_19c585d7_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_19c585d7_operator_call
+
+// @f4 0x140028970
+namespace ns_lambda_3316f5d2_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3316f5d2_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3316f5d2_operator_call
+
+// @f4 0x1400289c0
+namespace ns_lambda_3316f5d2_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3316f5d2_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3316f5d2_helper_func_cdecl
+
+// @f4 0x140028a40
+namespace ns_lambda_326c8701_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager (the first argument is not used); always returns true.
+bool lambda_326c8701_operator_call(void* context, void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_326c8701_operator_call
+
+// @f4 0x140028a60
+namespace ns_lambda_326c8701_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_326c8701_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_326c8701_helper_func_cdecl
+
+// @f4 0x140028af0
+namespace ns_lambda_29b9aa74_operator_call {
+class TESForm;
+class FormEntryArray;
+
+struct FormEntry {
+    TESForm* form;
+};
+
+struct FormTypeCollector {
+    const uint8_t* formType;
+    FormEntryArray** output;
+};
+
+uint32_t BSTArray_EquippedItem_BSScrapArrayAllocator_Add(FormEntryArray* output, const FormEntry* entry);
+
+// src: reasoned name from comparing the form type before appending its entry.
+int CollectMatchingFormType(FormTypeCollector* collector, const FormEntry& entry)
+{
+    const uint8_t wantedType = *collector->formType;
+    const uint8_t entryType = reinterpret_cast<const uint8_t*>(entry.form)[0x1a];
+    if (entryType == wantedType) {
+        BSTArray_EquippedItem_BSScrapArrayAllocator_Add(*collector->output, &entry);
+    }
+    return 1;
+}
+}   // namespace ns_lambda_29b9aa74_operator_call
+
+// @f4 0x140028b30
+namespace ns_lambda_1158f7be_operator_call {
+extern "C" void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void*);
+
+int lambda_1158f7be_operator_call(void** a)
+{
+    BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(*(void**)*a);
+    return 1;
+}
+}   // namespace ns_lambda_1158f7be_operator_call
+
+// @f4 0x140028b70
+namespace ns_lambda_fb5cd639_operator_call {
+struct Form
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint16_t unk18;
+    uint8_t formType;
+};
+
+struct Collector
+{
+    void* unk00;
+};
+
+void BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add(void* collector, Form** form);
+
+struct Functor
+{
+    const uint8_t* formType;
+    Collector** collector;
+
+    uint32_t operator()(Form** form) const
+    {
+        if ((*form)->formType == *formType)
+            BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add((*collector)->unk00, form);
+        return 1;
+    }
+};
+
+uint32_t lambda_fb5cd639_operator_call(Functor* self, Form** form)
+{
+    return (*self)(form);
+}
+}   // namespace ns_lambda_fb5cd639_operator_call
+
+// @f4 0x140028bd0
+namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingAvoidNode {
+// src: PC_PDB_2019 0x140028bd0
+// BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructItems<BSPathingAvoidNode const&>
+// (Shared/AI/BGSProcedureStayAway.cpp)
+
+struct NiPoint3 {
+    float x, y, z;
+    NiPoint3() {}
+    NiPoint3(const NiPoint3& o) : x(o.x), y(o.y), z(o.z) {}
+};
+
+class BSPathingAvoidNode {
+public:
+    NiPoint3 Point1;
+    NiPoint3 Point2;
+    float fRadius;
+    float fCost;
+    unsigned int eType;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+private:
+    template <class A0>
+    void ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0);
+};
+
+template <class T, class Allocator>
+template <class A0>
+void BSTArray<T, Allocator>::ConstructItems(unsigned int aiStartIndex, unsigned int aiCount, A0 aP0)
+{
+    T* p = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned int i = 0; i < aiCount; ++i) {
+        ::new (p) T(aP0);
+        ++p;
+    }
+}
+
+template void BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::ConstructItems<const BSPathingAvoidNode&>(unsigned int, unsigned int, const BSPathingAvoidNode&);
+}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_BSPathingAvoidNode
+
+// @f4 0x140028da0
+namespace ns_Find_BGSProcedureStayAway {
+// Linear search of a dynamic array for a 32-bit key, returning its index or -1.
+// src: reasoned name (shape found on 530 template instantiations)
+
+struct Arr : BSTArrayHeapAllocator, BSTArrayBase {};
+
+int Find_BGSProcedureStayAway(const Arr* self, const uint32_t* key, uint32_t start)
+{
+    int index = -1;
+    for (uint32_t i = start; i < self->size && index == -1; ++i) {
+        if (((const uint32_t*)self->data)[i] == *key)
+            index = i;
+    }
+    return index;
+}
+}   // namespace ns_Find_BGSProcedureStayAway
+
+// @f4 0x140028df0
+namespace ns_Find_BGSProcedureStayAway_2 {
+struct FormIdArray
+{
+    uint32_t* entries;
+    uint32_t capacity;
+    uint32_t allocatorFlags;
+    uint32_t count;
+
+    uint32_t Find_BGSProcedureStayAway_2(const uint32_t& formId) const;
+};
+
+uint32_t FormIdArray::Find_BGSProcedureStayAway_2(const uint32_t& formId) const
+{
+    uint32_t found = UINT32_MAX;
+    for (uint32_t index = 0; index < count; ++index)
+    {
+        if (found != UINT32_MAX)
+            break;
+        if (entries[index] == formId)
+            found = index;
+    }
+    return found;
+}
+}   // namespace ns_Find_BGSProcedureStayAway_2
+
+// @f4 0x140028e40
+namespace ns_IsInArray_BGSProcedureStayAway {
+struct IntArray {
+    int* data;
+    char pad[8];
+    int count;
+};
+
+bool IsInArray_BGSProcedureStayAway(IntArray* arr, int* key)
+{
+    unsigned int count = (unsigned int)arr->count;
+    int found = -1;
+    unsigned int i = 0;
+    if (count != 0) {
+        do {
+            if (found != -1) break;
+            if (arr->data[i] == *key) found = (int)i;
+            i++;
+        } while (i < count);
+    }
+    return found != -1;
+}
+}   // namespace ns_IsInArray_BGSProcedureStayAway
+
+// @f4 0x140028ea0
+namespace ns_IsInArray_BGSProcedureStayAway_2 {
+struct IntArray {
+    int* data;
+    char pad[8];
+    int count;
+};
+
+bool IsInArray_BGSProcedureStayAway_2(IntArray* arr, int* key)
+{
+    unsigned int count = (unsigned int)arr->count;
+    int found = -1;
+    unsigned int i = 0;
+    if (count != 0) {
+        do {
+            if (found != -1) break;
+            if (arr->data[i] == *key) found = (int)i;
+            i++;
+        } while (i < count);
+    }
+    return found != -1;
+}
+}   // namespace ns_IsInArray_BGSProcedureStayAway_2
+
+// @f4 0x140028f00
+namespace ns_AutoRegisterCreator_ctor_BGSProcedureStayAway {
+// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
+extern const void* const AutoRegisterFactory_vftable_4;
+// vtable of AutoRegisterCreator<BGSProcedureStayAway, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
+extern const void* const AutoRegisterCreator_vftable_4;
+
+class BSFixedString;
+
+void* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(void* creators, const BSFixedString& key, const void* const* creator);
+
+// src: RTTI AutoRegisterCreator<BGSProcedureStayAway, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
+// (constructor): the AutoRegisterFactory base registers the creator under its key with the IProcedure
+// factory manager, then the derived vtable is installed.
+const void** AutoRegisterCreator_BGSProcedureStayAway(const void** creator, const BSFixedString& key)
+{
+    *creator = &AutoRegisterFactory_vftable_4;
+    const void* self = creator;
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack()) + 8, key, &self);
+    *creator = &AutoRegisterCreator_vftable_4;
+    return creator;
+}
+}   // namespace ns_AutoRegisterCreator_ctor_BGSProcedureStayAway
+
+// @f4 0x140028f50
+namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAway {
+// vtable of AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
+extern const void* const AutoRegisterFactory_vftable_4;
+
+class BSFixedString;
+
+void* BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack();
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(void* creators, const BSFixedString& key, const void* const* creator);
+
+// src: RTTI AutoRegisterFactory<BSTDerivedCreator<BGSProcedureStayAway, IProcedure>, BSTCreateFactoryManager<BSFixedString, IProcedure, 256>>
+// (constructor): registers the creator under its key with the IProcedure factory manager.
+const void** AutoRegisterFactory_BGSProcedureStayAway(const void** creator, const BSFixedString& key)
+{
+    *creator = &AutoRegisterFactory_vftable_4;
+    const void* self = creator;
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_IProcedure(static_cast<char*>(BSTSingletonImplicit_QInstance_BGSProcedureHeadtrack()) + 8, key, &self);
+    return creator;
+}
+}   // namespace ns_AutoRegisterFactory_ctor_BGSProcedureStayAway
+
+// @f4 0x140028fb0
+namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_ctor {
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+extern void BSTArrayBase_ctor(BSTArrayBase* array);
+
+struct ProcedureArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase elements;
+
+    ProcedureArrayStorage() {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&elements);
+    }
+};
+
+struct ProcedureRuntimeState {
+    ProcedureRuntimeState() : state(0), target(0) {}
+    uint32_t state;
+    void* target;
+};
+
+class BGSProcedureBase {
+public:
+    BGSProcedureBase() : enabled(false) {}
+    virtual ~BGSProcedureBase();
+
+    ProcedureArrayStorage storage;
+    bool enabled;
+    ProcedureRuntimeState runtime;
+};
+
+struct BGSProcedureParamInfo;
+extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
+
+template <class Procedure, const BGSProcedureParamInfo* Parameters>
+class BGSProcedureTyped : public Procedure {
+public:
+    BGSProcedureTyped();
+};
+
+// src: RTTI typed procedure and its StayAway parameter table.
+template <>
+BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::BGSProcedureTyped() {}
+}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_ctor
+
+// @f4 0x140029010
+namespace ns_BSTArray_ctor_BGSProcedureStayAway {
+struct IntegerArrayStorage
+{
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+extern void BSTArrayBase_ctor(BSTArrayBase* array);
+extern void BSTArrayBase_InitialReserve(BSTArrayBase* array,
+                        BSTArrayBase::IAllocatorFunctor* allocator,
+                        unsigned int count, unsigned int itemSize);
+
+// src: reasoned name; initializes a heap-backed array and reserves four-byte elements.
+IntegerArrayStorage* InitializeIntegerArrayWithCapacity(
+    IntegerArrayStorage* array, unsigned int capacity)
+{
+    BSTArrayHeapAllocator_ctor(&array->allocator);
+    BSTArrayBase_ctor(&array->base);
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(&array->allocator);
+    BSTArrayBase_InitialReserve(&array->base, &allocator, capacity, 4);
+    return array;
+}
+}   // namespace ns_BSTArray_ctor_BGSProcedureStayAway
+
+// @f4 0x140029070
+namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor
+
+// @f4 0x1400290b0
+namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor {
+extern "C" void BSTArrayHeapAllocator_ctor(void*);
+extern "C" void BSTArrayBase_ctor(void*);
+
+struct S_1400290b0 { char pad[0x10]; char pad2[8]; int field18; };
+
+S_1400290b0* BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor(S_1400290b0* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor((char*)self + 0x10);
+    self->field18 = 0;
+    return self;
+}
+}   // namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140029110
+namespace ns_BGSProcedureStayAway_ctor {
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+extern void BSTArrayBase_ctor(BSTArrayBase* array);
+
+struct ProcedureArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase elements;
+
+    ProcedureArrayStorage() {
+        BSTArrayHeapAllocator_ctor(&allocator);
+        BSTArrayBase_ctor(&elements);
+    }
+};
+
+struct ProcedureRuntimeState {
+    ProcedureRuntimeState() : state(0), target(0) {}
+    uint32_t state;
+    void* target;
+};
+
+class BGSProcedureBase {
+public:
+    BGSProcedureBase() : enabled(false) {}
+    virtual ~BGSProcedureBase();
+
+    ProcedureArrayStorage storage;
+    bool enabled;
+    ProcedureRuntimeState runtime;
+};
+
+struct BGSProcedureParamInfo;
+extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
+
+template <class Procedure, const BGSProcedureParamInfo* Parameters>
+class BGSProcedureTyped : public Procedure {
+public:
+    BGSProcedureTyped() {}
+};
+
+class BGSProcedureStayAway : public BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes> {
+public:
+    BGSProcedureStayAway();
+};
+
+// src: RTTI StayAway procedure and its typed procedure base.
+BGSProcedureStayAway::BGSProcedureStayAway() {}
+}   // namespace ns_BGSProcedureStayAway_ctor
+
+// @f4 0x1400291d0
+namespace ns_BSPathingAvoidNodeArray_ctor {
+extern "C" void BSTArrayHeapAllocator_ctor(void*);
+extern "C" void BSTArrayBase_ctor(void*);
+struct A { char pad[0x18]; uint32_t f18; };
+void* BSPathingAvoidNodeArray_ctor(A* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor((char*)self + 0x10);
+    self->f18 = 0;
+    return self;
+}
+}   // namespace ns_BSPathingAvoidNodeArray_ctor
+
+// @f4 0x140029250
+namespace ns_BSTArray_dtor_BGSProcedureStayAway {
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_BGSProcedureStayAway();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::BSTArray_dtor_BGSProcedureStayAway()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_dtor_BGSProcedureStayAway
+
+// @f4 0x140029290
+namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor {
+struct BSPathingAvoidNode;  // BSPathingAvoidNode
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
+struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BSPathingAvoidNodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor
+
+// @f4 0x140029310
+namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor {
+struct ArrayStorage
+{
+    void* entries;
+    uint32_t capacity;
+};
+
+struct ArrayLength
+{
+    uint32_t count;
+};
+
+struct Array
+{
+    ArrayStorage storage;
+    ArrayLength length;
+
+    void BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor();
+};
+
+void BSTArrayHeapAllocator_Deallocate(ArrayStorage* storage);
+void BSTArrayBase_dtor(ArrayLength* length);
+void BSTArrayHeapAllocator_dtor(ArrayStorage* storage);
+
+void Array::BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor()
+{
+    if (storage.entries)
+    {
+        BSTArrayHeapAllocator_Deallocate(&storage);
+        length.count = 0;
+    }
+    if (storage.entries)
+    {
+        BSTArrayHeapAllocator_Deallocate(&storage);
+        length.count = 0;
+    }
+    BSTArrayBase_dtor(&length);
+    return BSTArrayHeapAllocator_dtor(&storage);
+}
+}   // namespace ns_BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor
+
+// @f4 0x140029410
+#pragma push_macro("IBST_CREATOR_DECLARED")
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAway {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+
+class IProcedure;
+#ifndef IBST_CREATOR_DECLARED
+#define IBST_CREATOR_DECLARED
+template<class Product>
+class IBSTCreator {
+public:
+    virtual ~IBSTCreator() {}
+};
+#endif
+
+IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAway(IBSTCreator<IProcedure>* object, unsigned int flags)
+{
+    object->IBSTCreator<IProcedure>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAway
+#pragma pop_macro("IBST_CREATOR_DECLARED")
+
+// @f4 0x140029460
+#pragma push_macro("IBST_CREATOR_DECLARED")
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAway {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+
+class IProcedure;
+#ifndef IBST_CREATOR_DECLARED
+#define IBST_CREATOR_DECLARED
+template<class Product>
+class IBSTCreator {
+public:
+    virtual ~IBSTCreator() {}
+};
+#endif
+
+IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAway(IBSTCreator<IProcedure>* object, unsigned int flags)
+{
+    object->IBSTCreator<IProcedure>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAway
+#pragma pop_macro("IBST_CREATOR_DECLARED")
+
+// @f4 0x1400294b0
+#pragma push_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
+namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSProcedureStayAway {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+
+#ifndef IPackageDataTypeCheck_DESTRUCTOR_DECLARED
+#define IPackageDataTypeCheck_DESTRUCTOR_DECLARED
+class IPackageDataTypeCheck {
+public:
+    virtual ~IPackageDataTypeCheck() {}
+};
+#endif
+
+IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSProcedureStayAway(IPackageDataTypeCheck* object, unsigned int flags)
+{
+    object->IPackageDataTypeCheck::~IPackageDataTypeCheck();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_BGSProcedureStayAway
+#pragma pop_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
+
+// @f4 0x140029500
+namespace ns_BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureStayAway {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void BGSProcedureBase_dtor(void* object);
+
+void* BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureStayAway(void* object, unsigned int flags)
+{
+    BGSProcedureBase_dtor(object);
+    if (flags & 1u) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_BGSProcedureTyped_scalar_deleting_dtor_BGSProcedureStayAway
+
+// @f4 0x140029560
+#pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAway {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+
+#ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
+#define IProcedureTreeExecState_DESTRUCTOR_DECLARED
+class IProcedureTreeExecState {
+public:
+    virtual ~IProcedureTreeExecState() {}
+};
+#endif
+
+IProcedureTreeExecState* BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAway(IProcedureTreeExecState* object, unsigned int flags)
+{
+    object->IProcedureTreeExecState::~IProcedureTreeExecState();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAway
+#pragma pop_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
+
+// @f4 0x1400295b0
+#pragma push_macro("IBST_CREATOR_DECLARED")
+namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+
+class IProcedure;
+#ifndef IBST_CREATOR_DECLARED
+#define IBST_CREATOR_DECLARED
+template<class Product>
+class IBSTCreator {
+public:
+    virtual ~IBSTCreator() {}
+};
+#endif
+
+IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scalar_deleting_dtor(IBSTCreator<IProcedure>* object, unsigned int flags)
+{
+    object->IBSTCreator<IProcedure>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scalar_deleting_dtor
+#pragma pop_macro("IBST_CREATOR_DECLARED")
+
+// @f4 0x140029600
+namespace ns_BGSProcedureStayAway_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// The base class destructor, called on this object.
+void BGSProcedureBase_dtor(void* object);
+
+// src: RTTI (BGSProcedureStayAway, vtable slot 0 is its scalar deleting destructor)
+class BGSProcedureStayAway
+{
+public:
+	virtual ~BGSProcedureStayAway() { BGSProcedureBase_dtor(this); }
+
+	void* BGSProcedureStayAway_scalar_deleting_dtor(unsigned int flags);
+};
+
+void* BGSProcedureStayAway::BGSProcedureStayAway_scalar_deleting_dtor(unsigned int flags)
+{
+	this->BGSProcedureStayAway::~BGSProcedureStayAway();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_BGSProcedureStayAway_scalar_deleting_dtor
+
+// @f4 0x140029660
+namespace ns_BGSProcedureStayAwayExecState_scalar_deleting_dtor {
+class BGSProcedureStayAwayExecState {
+public:
+    void* BGSProcedureStayAwayExecState_scalar_deleting_dtor(unsigned int flags);
+};
+
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void BGSProcedureStayAwayExecState_dtor(void* object);
+
+void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleting_dtor(unsigned int flags)
+{
+    BGSProcedureStayAwayExecState_dtor(this);
+    if (flags & 1u) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_BGSProcedureStayAwayExecState_scalar_deleting_dtor
+
+// @f4 0x1400296c0
+namespace ns_BSTArray_Add_BGSProcedureStayAway {
+// A growable array of 32-bit values: the heap block plus the element count.
+struct UInt32Array
+{
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+
+    inline uint32_t PushBack(const uint32_t& item)
+    {
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&allocator);
+        uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(uint32_t));
+        if (index != 0xFFFFFFFF)
+            new (&static_cast<uint32_t*>(allocator.data)[index]) uint32_t(item);
+        return index;
+    }
+};
+
+// Appends one value to the array, growing it through the heap allocator when it is full.
+uint32_t BSTArray_Add_BGSProcedureStayAway(UInt32Array* array, const uint32_t* value)
+{
+    return array->PushBack(*value);
+}
+}   // namespace ns_BSTArray_Add_BGSProcedureStayAway
+
+// @f4 0x140029720
+namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway {
+class NiPoint3
+{
+public:
+    NiPoint3(const NiPoint3& other) : x(other.x), y(other.y), z(other.z) {}
+    float x;
+    float y;
+    float z;
+};
+
+class BSPathingAvoidNode
+{
+public:
+    enum AVOID_NODE_TYPE
+    {
+        AVOID_NODE_TYPE_DEFAULT = 0
+    };
+
+    NiPoint3 Point1;          // 00
+    NiPoint3 Point2;          // 0C
+    float fRadius;            // 18
+    float fCost;              // 1C
+    AVOID_NODE_TYPE eType;    // 20
+
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+
+    unsigned int Add(const T& aValue);
+};
+
+// src: PC_PDB_2019 0x140029720
+template <>
+unsigned int BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>::Add(const BSPathingAvoidNode& aValue)
+{
+    unsigned int currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    unsigned int index = AddUninitialized(functor, currentCapacity, sizeof(BSPathingAvoidNode));
+    if (index != 0xFFFFFFFF)
+        new (static_cast<BSPathingAvoidNode*>(data) + index) BSPathingAvoidNode(aValue);
+    return index;
+}
+}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Add_BGSProcedureStayAway
+
+// @f4 0x1400297c0
+namespace ns_BSTArray_AddUninitialized_BGSProcedureStayAway {
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
+
+// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
+}
+}   // namespace ns_BSTArray_AddUninitialized_BGSProcedureStayAway
+
+// @f4 0x140029800
+namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized {
+struct BSPathingAvoidNode;  // BSPathingAvoidNode
+
+// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
+struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSPathingAvoidNodeArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 36  /* sizeof(BSPathingAvoidNode) */);
+}
+}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_AddUninitialized
+
+// @f4 0x140029840
+namespace ns_BSTArray_Clear_BGSProcedureStayAway {
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
+
+// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_Clear_BGSProcedureStayAway
+
+// @f4 0x140029870
+namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear {
+struct BSPathingAvoidNode;  // BSPathingAvoidNode
+
+// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
+struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool freeMemory);  // BSTArray::Clear  // src: modding community (Buffout 4 PDB)
+};
+
+// Empties the array (the items need no destructor); frees the block too when freeMemory is set.
+void BSPathingAvoidNodeArray::Clear(bool freeMemory)
+{
+    if (data) {
+        if (freeMemory) {
+            Deallocate();
+        }
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_Clear
+
+// @f4 0x140029970
+namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy {
+class BGSProcedureStayAway;
+
+class IProcedure {
+public:
+    virtual ~IProcedure();
+};
+
+template <class Derived, class Base>
+struct BSTDerivedCreator;
+
+template <>
+struct BSTDerivedCreator<BGSProcedureStayAway, IProcedure> {
+    virtual ~BSTDerivedCreator();
+    virtual BGSProcedureStayAway* Create();
+    virtual void Destroy(IProcedure* object);
+};
+
+// src: RTTI identifies the creator specialization. Destroy is named for the virtual deletion.
+void BSTDerivedCreator<BGSProcedureStayAway, IProcedure>::Destroy(IProcedure* object)
+{
+    delete object;
+}
+}   // namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_Destroy
+
+// @f4 0x140029990
+namespace ns_BSTArray_DestructItems_BGSProcedureStayAway {
+// Does nothing (an empty override or callback).
+void BSTArray_DestructItems_BGSProcedureStayAway()
+{
+}
+}   // namespace ns_BSTArray_DestructItems_BGSProcedureStayAway
+
+// @f4 0x1400299a0
+namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_DestructItems {
+// Does nothing (an empty override or callback).
+void BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_DestructItems()
+{
+}
+}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_DestructItems
+
+// @f4 0x1400299b0
+namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSProcedureStayAway {
+// Static data object of the package data type check.
+extern uint8_t kPackageDataObjectListTypeName[];
+
+// src: RTTI (BGSPackageDataTypeCheck<IAITarget, BGSPackageDataObjectList>, virtual slot 2)
+struct BGSPackageDataTypeCheck1400299b0 {
+    void* BGSPackageDataTypeCheck_GetDefaultTypeName_BGSProcedureStayAway();
+};
+
+// Returns the address of the static type data.
+void* BGSPackageDataTypeCheck1400299b0::BGSPackageDataTypeCheck_GetDefaultTypeName_BGSProcedureStayAway()
+{
+    return kPackageDataObjectListTypeName;
+}
+}   // namespace ns_BGSPackageDataTypeCheck_GetDefaultTypeName_BGSProcedureStayAway
+
+// @f4 0x1400299c0
+namespace ns_BGSProcedureTyped_GetParamRequired_BGSProcedureStayAway {
+// One procedure parameter: its type and description.
+struct BGSProcedureParamInfo
+{
+    uint8_t type;
+    uint8_t pad01[7];
+    const char* name;   // 0x08
+    uint64_t flags;     // 0x10
+};
+
+// kProcedureStayAwayParamTypes
+extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes_0_bRequired[];
+
+// BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>.
+class StayAwayProcedure
+{
+public:
+    uint8_t BGSProcedureTyped_GetParamRequired_BGSProcedureStayAway(uint32_t index) const;
+};
+
+// Type of the given parameter of the stay-away procedure.
+uint8_t StayAwayProcedure::BGSProcedureTyped_GetParamRequired_BGSProcedureStayAway(uint32_t index) const
+{
+    return kProcedureStayAwayParamTypes_0_bRequired[index].type;
+}
+}   // namespace ns_BGSProcedureTyped_GetParamRequired_BGSProcedureStayAway
+
+// @f4 0x1400299e0
+namespace ns_TESPackage_GetProcedureType {
+struct C {
+    long long unk00;
+    long long unk08;
+    long long unk10;
+    long long unk18;
+    long long unk20;
+    long long unk28;
+    long long unk30;
+    long long unk38;
+    long long unk40;
+    long long unk48;
+    long long unk50;
+    long long unk58;
+    long long unk60;
+    long long unk68;
+    long long unk70;
+    long long unk78;
+    long long unk80;
+    long long unk88;
+    long long unk90;
+    long long unk98;
+    long long unka0;
+    long long unka8;
+    long long unkb0;
+    long long unkb8;
+    unsigned int unkc0;
+};
+
+unsigned int TESPackage_GetProcedureType(C* self)
+{
+    return self->unkc0;
+}
+}   // namespace ns_TESPackage_GetProcedureType
+
+// @f4 0x1400299f0
+namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName {
+extern int IAITarget_QTypeS_local_static_guard;
+extern unsigned char IAITarget_QTypeS_str[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_IAITarget_QTypeS_str();
+
+void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName()
+{
+    if ((IAITarget_QTypeS_local_static_guard & 1) == 0)
+    {
+        IAITarget_QTypeS_local_static_guard = IAITarget_QTypeS_local_static_guard | 1;
+        BSFixedString_ctor_char(IAITarget_QTypeS_str, "Target");
+        atexit_atonexit(atexit_IAITarget_QTypeS_str);
+    }
+    return IAITarget_QTypeS_str;
+}
+}   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_GetTypeName
+
+// @f4 0x140029a50
+namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway {
+void BSTArrayBase_InitialReserve(void*, void*, uint32_t, uint32_t);
+
+void BSTArray_InitialReserve_BGSProcedureStayAway(char* self, uint32_t count)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> f((BSTArrayHeapAllocator*)self);
+    BSTArrayBase_InitialReserve(self + 0x10, &f, count, 4);
+}
+}   // namespace ns_BSTArray_InitialReserve_BGSProcedureStayAway
+
+// @f4 0x140029a90
+namespace ns_BSTArray_MoveItems_BGSProcedureStayAway {
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
+
+// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
+}
+}   // namespace ns_BSTArray_MoveItems_BGSProcedureStayAway
+
+// @f4 0x140029ac0
+namespace ns_BGSProcedureTyped_QExpectedParamName_BGSProcedureStayAway {
+struct Entry
+{
+    void* unknown000;
+    uint8_t unknown008[0x10];
+};
+
+extern Entry kProcedureStayAwayParamTypes_2[];
+
+void* BGSProcedureTyped_QExpectedParamName_BGSProcedureStayAway(void* object, uint32_t index)
+{
+    return kProcedureStayAwayParamTypes_2[index].unknown000;
+}
+}   // namespace ns_BGSProcedureTyped_QExpectedParamName_BGSProcedureStayAway
+
+// @f4 0x140029ae0
+namespace ns_BGSProcedureTyped_QExpectedParamType_BGSProcedureStayAway {
+extern "C" char kProcedureStayAwayParamTypes_0_pTypeCheck[];
+
+void* BGSProcedureTyped_QExpectedParamType_BGSProcedureStayAway(void* self, unsigned i) { return *(void**)(kProcedureStayAwayParamTypes_0_pTypeCheck + (unsigned __int64)i * 24); }
+}   // namespace ns_BGSProcedureTyped_QExpectedParamType_BGSProcedureStayAway
+
+// @f4 0x140029b00
+namespace ns_BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureStayAway {
+struct Object
+{
+    virtual void unknown000();
+    virtual void unknown008(uint32_t index);
+};
+
+struct Entry
+{
+    Object* object;
+    uint8_t unknown008[0x10];
+};
+
+extern Entry kProcedureStayAwayParamTypes_0_pTypeCheck[];
+
+void BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureStayAway(void* context, uint32_t index)
+{
+    Object* object = kProcedureStayAwayParamTypes_0_pTypeCheck[index].object;
+    object->unknown008(index);
+}
+}   // namespace ns_BGSProcedureTyped_QExpectedParamTypeName_BGSProcedureStayAway
+
+// @f4 0x140029b20
+namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_QInstanceS {
+extern uint32_t BGSPackageDataTypeCheck_local_static_guard_6;
+extern void* BGSPackageDataTypeCheck_Instance_5;
+extern void* BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_vftable;
+extern char atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureStayAway;
+void atexit_atonexit(void*);
+
+void** BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_QInstanceS()
+{
+    if (!(BGSPackageDataTypeCheck_local_static_guard_6 & 1)) {
+        BGSPackageDataTypeCheck_local_static_guard_6 |= 1;
+        BGSPackageDataTypeCheck_Instance_5 = &BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_vftable;
+        atexit_atonexit(&atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureStayAway);
+    }
+    return &BGSPackageDataTypeCheck_Instance_5;
+}
+}   // namespace ns_BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_QInstanceS
+
+// @f4 0x140029b60
+namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QType {
+class BSFixedString;
+extern BSFixedString BGSProcedureTyped_ProcedureTypeName_5;
+
+class BGSProcedureBase;
+struct BGSProcedureParamInfo;
+extern const BGSProcedureParamInfo kProcedureStayAwayParamTypes[];
+
+template <class Base, const BGSProcedureParamInfo* Params>
+class BGSProcedureTyped;
+
+template <>
+class BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes> {
+public:
+    virtual const BSFixedString& QType() const;
+};
+
+const BSFixedString& BGSProcedureTyped<BGSProcedureBase, kProcedureStayAwayParamTypes>::QType() const
+{
+    return BGSProcedureTyped_ProcedureTypeName_5;
+}
+}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QType
+
+// @f4 0x140029b70
+namespace ns_BGSTypedItem_BGSProcedureStayAwayExecState_IProcedureTreeExecState_QType {
+class BSFixedString;
+extern BSFixedString BGSTypedItem_TypeName_9;
+
+class BGSProcedureStayAwayExecState;
+class IProcedureTreeExecState;
+
+template <class Child, class Parent>
+class BGSTypedItem;
+
+template <>
+class BGSTypedItem<BGSProcedureStayAwayExecState, IProcedureTreeExecState> {
+public:
+    virtual const BSFixedString& QType() const;
+};
+
+const BSFixedString& BGSTypedItem<BGSProcedureStayAwayExecState, IProcedureTreeExecState>::QType() const
+{
+    return BGSTypedItem_TypeName_9;
+}
+}   // namespace ns_BGSTypedItem_BGSProcedureStayAwayExecState_IProcedureTreeExecState_QType
+
+// @f4 0x140029b80
+namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QTypeS {
+extern unsigned char BGSProcedureTyped_ProcedureTypeName_5[];
+
+// Hands out the address of the shared scratch block.
+void* BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QTypeS()
+{
+    return BGSProcedureTyped_ProcedureTypeName_5;
+}
+}   // namespace ns_BGSProcedureTyped_BGSProcedureBase_kProcedureStayAwayParamTypes_QTypeS
+
+// @f4 0x140029b90
+namespace ns_BGSPackageDataObjectList_QTypeS {
+extern unsigned char kPackageDataObjectListTypeName[];
+
+// Hands out the address of the registry block.
+void* BGSPackageDataObjectList_QTypeS()
+{
+    return kPackageDataObjectListTypeName;
+}
+}   // namespace ns_BGSPackageDataObjectList_QTypeS
+
+// @f4 0x140029ba0
+namespace ns_BSTArray_Remove_BGSProcedureStayAway {
+void BSTArray_Remove_BGSProcedureStayAway(void* storage, uint32_t first, uint32_t count)
+{
+    struct ArrayStorage {
+        BSTArrayHeapAllocator allocator;
+        BSTArrayBase elements;
+    };
+    ArrayStorage* array = static_cast<ArrayStorage*>(storage);
+
+    if (count == array->elements.size) {
+        if (array->allocator.data)
+            array->elements.size = 0;
+    } else {
+        array->elements.MoveItems(array->allocator.data, first, first + count,
+                                  array->elements.size - first - count, 4);
+        array->elements.size -= count;
+    }
+}
+}   // namespace ns_BSTArray_Remove_BGSProcedureStayAway
+
+// @f4 0x140029c00
+namespace ns_BSTArray_RemoveFast_BGSProcedureStayAway {
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215;  // BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>
+
+// BSTArray<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTArrayHeapAllocator>
+struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_RemoveFast_BGSProcedureStayAway(uint32_t index, uint32_t count);  // RemoveFast  // src: modding community (Buffout 4 PDB)
+};
+
+// Removes count items at index by moving the last items into the gap; the order is not kept.
+void BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Array::BSTArray_RemoveFast_BGSProcedureStayAway(uint32_t index, uint32_t count)
+{
+    uint32_t remaining = size - index - count;
+    uint32_t moveCount = remaining < count ? remaining : count;
+    MoveItems(data, index, size - moveCount, moveCount, 4  /* sizeof(BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>) */);
+    size -= count;
+}
+}   // namespace ns_BSTArray_RemoveFast_BGSProcedureStayAway
+
+// @f4 0x140029c60
+namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize {
+struct BSPathingAvoidNode;  // BSPathingAvoidNode
+// BSTArrayBase::SetAllocSize  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_SetAllocSize(BSTArrayBase& array, BSTArrayBase::IAllocatorFunctor& allocator, uint32_t capacity, uint32_t newSize, uint32_t itemSize);
+
+// BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
+struct BSPathingAvoidNodeArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void SetAllocSize(uint32_t newSize);  // BSTArray::SetAllocSize  // src: modding community (Buffout 4 PDB)
+};
+
+// Grows or shrinks the block to room for newSize items.
+void BSPathingAvoidNodeArray::SetAllocSize(uint32_t newSize)
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    BSTArrayBase_SetAllocSize(*this, allocator, currentCapacity, newSize, 36  /* sizeof(BSPathingAvoidNode) */);
+}
+}   // namespace ns_BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_SetAllocSize
+
+// @f4 0x140029ca0
+namespace ns_BSTArray_SetSize_BGSProcedureStayAway {
+struct Array : BSTArrayHeapAllocator, BSTArrayBase {
+    void clear() {
+        if (data) {
+            size = 0;
+        }
+    }
+
+    // src: reasoned name
+    bool __fastcall Resize(uint32_t a_newSize);
+};
+
+extern "C" {
+    bool __fastcall BSTArrayHeapAllocator_Allocate(void* a_alloc, uint32_t a_cap, uint32_t a_elemSz);
+    bool __fastcall BSTArrayHeapAllocator_Reallocate(void* a_alloc, uint32_t a_cap, uint32_t a_oldSize, uint32_t a_copyIdx, uint32_t a_zero, uint32_t a_elemSz);
+}
+
+static __forceinline void ConstructRange(uint32_t* a_start, uint32_t a_count) {
+    if (a_count != 0) {
+        size_t i = a_count;
+        do {
+            new (a_start) uint32_t();
+            ++a_start;
+        } while (--i);
+    }
+}
+
+bool __fastcall Array::Resize(uint32_t a_newSize) {
+    bool ok = true;
+    if (a_newSize == 0) {
+        clear();
+    } else if (a_newSize == size) {
+        ok = true;
+    } else if (a_newSize > capacity) {
+        if (capacity == 0) {
+            ok = BSTArrayHeapAllocator_Allocate(this, a_newSize, sizeof(uint32_t));
+        } else {
+            ok = BSTArrayHeapAllocator_Reallocate(this, a_newSize, size, 0, 0, sizeof(uint32_t));
+        }
+        if (ok) {
+            ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+        }
+    } else if (a_newSize >= size) {
+        ConstructRange(reinterpret_cast<uint32_t*>(data) + size, a_newSize - size);
+    }
+    if (ok) {
+        size = a_newSize;
+    }
+    return ok;
+}
+}   // namespace ns_BSTArray_SetSize_BGSProcedureStayAway
+
+// @f4 0x1429a1b10
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway
+
+// @f4 0x1429a1b40
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureStayAway {
+extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+void* BSReadWriteLock_ctor(void*);
+
+void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureStayAway(void) {
+    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSProcedureStayAway
+
+// @f4 0x1429a1b50
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway
+
+// @f4 0x1429a1b60
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2
+
+// @f4 0x1429a1b70
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3
+
+// @f4 0x1429a1b80
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4
+
+// @f4 0x1429a1b90
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5
+
+// @f4 0x1429a1ba0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6();
+int atexit_atonexit(void (*fn)());
+
+// Registers an exit-time cleanup routine.
+int init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6()
+{
+    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6
+
+// @f4 0x1429a1bb0
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway();
+extern uint64_t BGSProcedureTyped_ProcedureTypeName;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway() {
+    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway
+
+// @f4 0x1429a1bd0
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2();
+extern uint64_t BGSProcedureTyped_ProcedureTypeName_5;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2() {
+    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName_5);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2);
+}
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2
+
+// @f4 0x1429a1bf0
+namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3();
+extern uint64_t BGSProcedureTyped_ProcedureTypeName_6;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3() {
+    BSFixedString_ctor_void(&BGSProcedureTyped_ProcedureTypeName_6);
+    atexit_atonexit(atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3);
+}
+}   // namespace ns_init_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3
+
+// @f4 0x1429a1c10
+namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway();
+extern uint64_t BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway() {
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway
+
+// @f4 0x1429a1c30
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway();
+extern uint64_t BGSTypedItem_TypeName_9;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_9);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway
+
+// @f4 0x1429a1c50
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_2 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_2();
+extern uint64_t BGSTypedItem_TypeName_10;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway_2() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_10);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_2);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_2
+
+// @f4 0x1429a1c70
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_3 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_3();
+extern uint64_t BGSTypedItem_TypeName;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway_3() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_3);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_3
+
+// @f4 0x1429a1c90
+namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway();
+extern uint64_t BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway() {
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway
+
+// @f4 0x1429a1cb0
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_4 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_4();
+extern uint64_t BGSTypedItem_TypeName_6;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway_4() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_6);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_4);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_4
+
+// @f4 0x1429a1cd0
+namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway();
+extern uint64_t BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway() {
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway
+
+// @f4 0x1429a1cf0
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_5 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_5();
+extern uint64_t BGSTypedItem_TypeName_2;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway_5() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_2);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_5);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_5
+
+// @f4 0x1429a1d10
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_6 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_6();
+extern uint64_t BGSTypedItem_TypeName_4;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway_6() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_4);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_6);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_6
+
+// @f4 0x1429a1d30
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_7 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_7();
+extern uint64_t BGSTypedItem_TypeName_5;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway_7() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_5);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_7);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_7
+
+// @f4 0x1429a1d50
+namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway();
+extern uint64_t BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway() {
+    BSFixedString_ctor_void(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName);
+    atexit_atonexit(atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway);
+}
+}   // namespace ns_init_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway
+
+// @f4 0x1429a1d70
+namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_8 {
+void BSFixedString_ctor_void(void* object);
+void atexit_atonexit(void (*callback)());
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_8();
+extern uint64_t BGSTypedItem_TypeName_3;
+
+// Runs the setup routine on the static object, then hands the completion
+// callback to the registrar.
+void init_BGSTypedItem_TypeName_BGSProcedureStayAway_8() {
+    BSFixedString_ctor_void(&BGSTypedItem_TypeName_3);
+    atexit_atonexit(atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_8);
+}
+}   // namespace ns_init_BGSTypedItem_TypeName_BGSProcedureStayAway_8
+
+// @f4 0x1429a1d90
+namespace ns_init_DEG_15_BGSProcedureStayAway {
+extern float DEG_1_BGSProcedureStayAway;
+extern float DEG_15_BGSProcedureStayAway;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_BGSProcedureStayAway()
+{
+    DEG_15_BGSProcedureStayAway = DEG_1_BGSProcedureStayAway * 15.0f;
+}
+}   // namespace ns_init_DEG_15_BGSProcedureStayAway
+
+// @f4 0x1429a1db0
+namespace ns_init_DEG_1_BGSProcedureStayAway {
+extern float DEG_TO_RAD_BGSProcedureStayAway;
+extern float DEG_1_BGSProcedureStayAway;
+
+void init_DEG_1_BGSProcedureStayAway()
+{
+    DEG_1_BGSProcedureStayAway = DEG_TO_RAD_BGSProcedureStayAway;
+}
+}   // namespace ns_init_DEG_1_BGSProcedureStayAway
+
+// @f4 0x1429a1dd0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureStayAway {
+extern unsigned char EmptyIdentifierSC_BGSProcedureStayAway[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureStayAway()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSProcedureStayAway, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSProcedureStayAway
+
+// @f4 0x1429a1de0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureStayAway {
+extern float fHk2BSScaleSC_BGSProcedureStayAway;
+extern float fBS2HkScaleSC_BGSProcedureStayAway;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_BGSProcedureStayAway()
+{
+    fBS2HkScaleSC_BGSProcedureStayAway = 1.0f / fHk2BSScaleSC_BGSProcedureStayAway;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSProcedureStayAway
+
+// @f4 0x1429a1e00
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureStayAway {
+extern float DEG_15_BGSProcedureStayAway;
+extern float fMaxAngleToConsiderForwardC_BGSProcedureStayAway;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureStayAway()
+{
+    fMaxAngleToConsiderForwardC_BGSProcedureStayAway = DEG_15_BGSProcedureStayAway;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSProcedureStayAway
+
+// @f4 0x1429a1e20
+namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureStayAway {
+extern float DEG_15_BGSProcedureStayAway;
+extern float fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureStayAway;
+
+void init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureStayAway()
+{
+    fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureStayAway = DEG_15_BGSProcedureStayAway;
+}
+}   // namespace ns_init_AnimationSpeedInformationConstants_fMaxDirectionAngleDifferenceToDetermineAlignedSC_BGSProcedureStayAway
+
+// @f4 0x1429a1e40
+namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureStayAway {
+extern float DEG_1_BGSProcedureStayAway;
+extern float fSmallAngleS_BGSProcedureStayAway;
+
+void init_Movement_Constants_fSmallAngleS_BGSProcedureStayAway()
+{
+    fSmallAngleS_BGSProcedureStayAway = DEG_1_BGSProcedureStayAway;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSProcedureStayAway
+
+// @f4 0x1429a1e60
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureStayAway {
+extern float DEG_1_BGSProcedureStayAway;
+extern float fSmallAngleSpeedS_BGSProcedureStayAway;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureStayAway()
+{
+    fSmallAngleSpeedS_BGSProcedureStayAway = DEG_1_BGSProcedureStayAway;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSProcedureStayAway
+
+// @f4 0x1429a1e80
+namespace ns_init_kProcedureStayAwayParamTypes {
+extern const char* kProcedureStayAwayParamTypes_1_pParamName;
+extern const char* kProcedureStayAwayParamTypes_2_pParamName;
+extern const char* kProcedureStayAwayParamTypes_3_pParamName;
+extern const char* kProcedureStayAwayParamTypes_4_pParamName;
+extern const char* kProcedureStayAwayParamTypes_5_pParamName;
+extern int BGSPackageDataTypeCheck_local_static_guard_2;
+extern int BGSPackageDataTypeCheck_local_static_guard_3;
+extern int BGSPackageDataTypeCheck_local_static_guard_6;
+extern unsigned char BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable[];
+extern unsigned char BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable[];
+extern unsigned char BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_vftable[];
+extern unsigned char kProcedureStayAwayParamTypes_0_bRequired;
+extern unsigned char kProcedureStayAwayParamTypes_1_bRequired;
+extern unsigned char kProcedureStayAwayParamTypes_2_bRequired;
+extern unsigned char kProcedureStayAwayParamTypes_3_bRequired;
+extern unsigned char kProcedureStayAwayParamTypes_4_bRequired;
+extern unsigned char kProcedureStayAwayParamTypes_5_bRequired;
+extern void* kProcedureStayAwayParamTypes_0_pTypeCheck;
+extern void* kProcedureStayAwayParamTypes_1_pTypeCheck;
+extern void* kProcedureStayAwayParamTypes_2_pTypeCheck;
+extern void* kProcedureStayAwayParamTypes_3_pTypeCheck;
+extern void* kProcedureStayAwayParamTypes_4_pTypeCheck;
+extern void* kProcedureStayAwayParamTypes_5_pTypeCheck;
+extern void* BGSPackageDataTypeCheck_Instance;
+extern void* BGSPackageDataTypeCheck_Instance_2;
+extern void* BGSPackageDataTypeCheck_Instance_5;
+void* atexit_atonexit(void (*)());
+void atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack();
+void atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack_2();
+void atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureStayAway();
+
+void init_kProcedureStayAwayParamTypes()
+{
+    if ((BGSPackageDataTypeCheck_local_static_guard_6 & 1) == 0)
+    {
+        BGSPackageDataTypeCheck_local_static_guard_6 = BGSPackageDataTypeCheck_local_static_guard_6 | 1;
+        BGSPackageDataTypeCheck_Instance_5 = BGSPackageDataTypeCheck_IAITarget_BGSPackageDataObjectList_vftable;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureStayAway);
+    }
+    kProcedureStayAwayParamTypes_0_bRequired = 0;
+    kProcedureStayAwayParamTypes_0_pTypeCheck = &BGSPackageDataTypeCheck_Instance_5;
+    kProcedureStayAwayParamTypes_1_pParamName = "StayAwayDist";
+    if ((BGSPackageDataTypeCheck_local_static_guard_3 & 1) == 0)
+    {
+        BGSPackageDataTypeCheck_Instance_2 = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
+        BGSPackageDataTypeCheck_local_static_guard_3 = BGSPackageDataTypeCheck_local_static_guard_3 | 1;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack_2);
+    }
+    kProcedureStayAwayParamTypes_1_bRequired = 1;
+    kProcedureStayAwayParamTypes_1_pTypeCheck = &BGSPackageDataTypeCheck_Instance_2;
+    kProcedureStayAwayParamTypes_2_pParamName = "PathGoalRadius";
+    if ((BGSPackageDataTypeCheck_local_static_guard_3 & 1) == 0)
+    {
+        BGSPackageDataTypeCheck_Instance_2 = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
+        BGSPackageDataTypeCheck_local_static_guard_3 = BGSPackageDataTypeCheck_local_static_guard_3 | 1;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack_2);
+    }
+    kProcedureStayAwayParamTypes_2_pTypeCheck = &BGSPackageDataTypeCheck_Instance_2;
+    kProcedureStayAwayParamTypes_2_bRequired = 1;
+    kProcedureStayAwayParamTypes_3_pParamName = "AvoidNodeRadius";
+    if ((BGSPackageDataTypeCheck_local_static_guard_3 & 1) == 0)
+    {
+        BGSPackageDataTypeCheck_Instance_2 = BGSPackageDataTypeCheck_BGSPackageDataFloat_BGSPackageDataFloat_vftable;
+        BGSPackageDataTypeCheck_local_static_guard_3 = BGSPackageDataTypeCheck_local_static_guard_3 | 1;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack_2);
+    }
+    kProcedureStayAwayParamTypes_3_pTypeCheck = &BGSPackageDataTypeCheck_Instance_2;
+    kProcedureStayAwayParamTypes_3_bRequired = 1;
+    kProcedureStayAwayParamTypes_4_pParamName = "Quiet";
+    if ((BGSPackageDataTypeCheck_local_static_guard_2 & 1) == 0)
+    {
+        BGSPackageDataTypeCheck_Instance = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
+        BGSPackageDataTypeCheck_local_static_guard_2 = BGSPackageDataTypeCheck_local_static_guard_2 | 1;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack);
+    }
+    kProcedureStayAwayParamTypes_4_bRequired = 0;
+    kProcedureStayAwayParamTypes_4_pTypeCheck = &BGSPackageDataTypeCheck_Instance;
+    kProcedureStayAwayParamTypes_5_pParamName = "FaceTarget";
+    if ((BGSPackageDataTypeCheck_local_static_guard_2 & 1) == 0)
+    {
+        BGSPackageDataTypeCheck_Instance = BGSPackageDataTypeCheck_BGSPackageDataBool_BGSPackageDataBool_vftable;
+        BGSPackageDataTypeCheck_local_static_guard_2 = BGSPackageDataTypeCheck_local_static_guard_2 | 1;
+        atexit_atonexit(atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureHeadtrack);
+    }
+    kProcedureStayAwayParamTypes_5_pTypeCheck = &BGSPackageDataTypeCheck_Instance;
+    kProcedureStayAwayParamTypes_5_bRequired = 0;
+}
+}   // namespace ns_init_kProcedureStayAwayParamTypes
+
+// @f4 0x1429a2040
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcedureStayAway {
+extern "C" float fBS2HkScaleSC_BGSProcedureStayAway;
+extern "C" float vBS2HkScaleSC_BGSProcedureStayAway;
+extern "C" float vBS2HkScaleSC_m128_f32_1_BGSProcedureStayAway;
+extern "C" float vBS2HkScaleSC_m128_f32_2_BGSProcedureStayAway;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vBS2HkScaleSC_BGSProcedureStayAway()
+{
+    float v = fBS2HkScaleSC_BGSProcedureStayAway;
+    vBS2HkScaleSC_BGSProcedureStayAway = v;
+    vBS2HkScaleSC_m128_f32_1_BGSProcedureStayAway = v;
+    vBS2HkScaleSC_m128_f32_2_BGSProcedureStayAway = v;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSProcedureStayAway
+
+// @f4 0x1429a2070
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureStayAway {
+extern "C" float fHk2BSScaleSC_BGSProcedureStayAway;
+extern "C" float vHk2BSScaleSC_BGSProcedureStayAway;
+extern "C" float vHk2BSScaleSC_m128_f32_1_BGSProcedureStayAway;
+extern "C" float vHk2BSScaleSC_m128_f32_2_BGSProcedureStayAway;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_BGSProcedureStayAway()
+{
+    float v = fHk2BSScaleSC_BGSProcedureStayAway;
+    vHk2BSScaleSC_BGSProcedureStayAway = v;
+    vHk2BSScaleSC_m128_f32_1_BGSProcedureStayAway = v;
+    vHk2BSScaleSC_m128_f32_2_BGSProcedureStayAway = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSProcedureStayAway
+
+// @f4 0x142b52280
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway {
+struct Resource
+{
+    virtual void Detach() = 0;
+    virtual void DeleteThis() = 0;
+
+    long referenceFlags;
+};
+
+struct ResourceSlot
+{
+    Resource* resource;
+    uint64_t key;
+};
+
+extern ResourceSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway()
+{
+    int32_t remaining = 0x1fffff;
+    ResourceSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    do
+    {
+        Resource* resource = (--slot)->resource;
+        if (resource && ((_InterlockedExchangeAdd(&resource->referenceFlags, -1) - 1) & 0x3ff) == 0)
+            resource->DeleteThis();
+    } while (--remaining >= 0);
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSProcedureStayAway
+
+// @f4 0x142b522e0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway
+
+// @f4 0x142b522f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_2
+
+// @f4 0x142b52300
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_3
+
+// @f4 0x142b52310
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_4
+
+// @f4 0x142b52320
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_5
+
+// @f4 0x142b52330
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSProcedureStayAway_6
+
+// @f4 0x142b52340
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSProcedureTyped_ProcedureTypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway
+
+// @f4 0x142b52350
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSProcedureTyped_ProcedureTypeName_5;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_5); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_2
+
+// @f4 0x142b52360
+namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSProcedureTyped_ProcedureTypeName_6;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3() { BSFixedString_dtor(&BGSProcedureTyped_ProcedureTypeName_6); }
+}   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_BGSProcedureStayAway_3
+
+// @f4 0x142b52370
+namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedureStayAway
+
+// @f4 0x142b52380
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_9;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway() { BSFixedString_dtor(&BGSTypedItem_TypeName_9); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway
+
+// @f4 0x142b52390
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_2 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_10;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_2() { BSFixedString_dtor(&BGSTypedItem_TypeName_10); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_2
+
+// @f4 0x142b523a0
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_3 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_3() { BSFixedString_dtor(&BGSTypedItem_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_3
+
+// @f4 0x142b523b0
+namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway
+
+// @f4 0x142b523c0
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_4 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_6;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_4() { BSFixedString_dtor(&BGSTypedItem_TypeName_6); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_4
+
+// @f4 0x142b523d0
+namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway
+
+// @f4 0x142b523e0
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_5 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_2;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_5() { BSFixedString_dtor(&BGSTypedItem_TypeName_2); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_5
+
+// @f4 0x142b523f0
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_6 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_4;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_6() { BSFixedString_dtor(&BGSTypedItem_TypeName_4); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_6
+
+// @f4 0x142b52400
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_7 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_5;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_7() { BSFixedString_dtor(&BGSTypedItem_TypeName_5); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_7
+
+// @f4 0x142b52410
+namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway() { BSFixedString_dtor(&BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName); }
+}   // namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_BGSProcedureStayAway
+
+// @f4 0x142b52420
+namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_8 {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BGSTypedItem_TypeName_3;
+void BSFixedString_dtor(void *object);
+
+void atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_8() { BSFixedString_dtor(&BGSTypedItem_TypeName_3); }
+}   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureStayAway_8
+
+// @f4 0x142b52430
+namespace ns_atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureStayAway {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IPackageDataTypeCheck_vftable;
+extern void* BGSPackageDataTypeCheck_Instance_5;
+
+void atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureStayAway()
+{
+    BGSPackageDataTypeCheck_Instance_5 = &IPackageDataTypeCheck_vftable;
+}
+}   // namespace ns_atexit_BGSPackageDataTypeCheck_Instance_BGSProcedureStayAway
+
+// @f4 0x142b52440
+namespace ns_atexit_BGSProcedureStayAway_InitSDM_autoRegBGSProcedureStayAway {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_IProcedure_vftable;
+extern void* autoRegBGSProcedureStayAway;
+
+void atexit_BGSProcedureStayAway_InitSDM_autoRegBGSProcedureStayAway()
+{
+    autoRegBGSProcedureStayAway = &IBSTCreator_IProcedure_vftable;
+}
+}   // namespace ns_atexit_BGSProcedureStayAway_InitSDM_autoRegBGSProcedureStayAway

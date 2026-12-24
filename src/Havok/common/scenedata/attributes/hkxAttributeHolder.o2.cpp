@@ -1,0 +1,169 @@
+// Functions of Havok/common/scenedata/attributes/hkxAttributeHolder in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "hkPlanarPrelude.h"
+#include "havok_base.h"
+
+// @f4 0x141a87980
+namespace ns_hkxAttributeHolder_findAttributeGroupByName {
+extern uint64_t hkString_strCasecmp(uint64_t, uint64_t);
+
+uint64_t * hkxAttributeHolder_findAttributeGroupByName(int64_t argument1,int64_t argument2)
+{
+  int value1;
+  uint64_t value2;
+  int value3;
+  int64_t value4;
+  uint64_t *value5;
+
+  if (argument2 == 0) {
+    return (uint64_t *)0x0;
+  }
+  value3 = 0;
+  if (0 < *(int *)(argument1 + 0x18)) {
+    value4 = 0;
+    do {
+      value5 = (uint64_t *)(*(int64_t *)(argument1 + 0x10) + value4);
+      value2 = *value5 & 0xfffffffffffffffe;
+      if ((value2 != 0) && (value1 = (int)hkString_strCasecmp((uint64_t)(value2), (uint64_t)(argument2)), value1 == 0)) {
+        return value5;
+      }
+      value3 = value3 + 1;
+      value4 = value4 + 0x18;
+    } while (value3 < *(int *)(argument1 + 0x18));
+  }
+  return (uint64_t *)0x0;
+}
+}   // namespace ns_hkxAttributeHolder_findAttributeGroupByName
+
+// @f4 0x141a87cc0
+namespace ns_hkxAttributeGroup_ctor_hkxAttributeGroup {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* m8; // +0x8
+    int m10; // +0x10
+    unsigned int m14; // +0x14
+};
+
+void hkStringPtr_ctor_void(void*, void*);
+void hkxAttributeGroup_operator_assign(void*, void*);
+
+void* hkxAttributeGroup_ctor_hkxAttributeGroup(Object* apArg1, void* apArg2)
+{
+    hkStringPtr_ctor_void(apArg1, apArg2);
+    apArg1->m8 = 0;
+    apArg1->m10 = 0;
+    apArg1->m14 = 0x80000000;
+    hkxAttributeGroup_operator_assign(apArg1, apArg2);
+    return apArg1;
+}
+}   // namespace ns_hkxAttributeGroup_ctor_hkxAttributeGroup
+
+// @f4 0x141a87d00
+namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assign {
+// src: PC_PDB_2019 0x141a87d00
+// Havok array copy assignment for one attribute group per element.
+
+extern "C" {
+void hkStringPtr_ctor_void(void* apStringPtr);
+void hkxAttributeGroup_dtor(void* apGroup);
+void hkxAttributeGroup_operator_assign(void* apDest, const void* apSource);
+}
+
+class hkxAttributeGroup
+{
+public:
+    void* mName;                        // 0x00 (a string pointer)
+    void* mAttributes;                  // 0x08
+    int mCount;                         // 0x10
+    int mFlags;                         // 0x14
+
+    hkxAttributeGroup(const hkxAttributeGroup& a)
+    {
+        hkStringPtr_ctor_void(this);
+        mAttributes = 0;
+        mCount = 0;
+        mFlags = 0x80000000u;
+        hkxAttributeGroup_operator_assign(this, &a);
+    }
+
+    hkxAttributeGroup& operator=(const hkxAttributeGroup& a)
+    {
+        hkxAttributeGroup_operator_assign(this, &a);
+        return *this;
+    }
+
+    ~hkxAttributeGroup()
+    {
+        hkxAttributeGroup_dtor(this);
+    }
+};
+
+typedef hkArray<hkxAttributeGroup, hkContainerHeapAllocator> AttributeArray;
+
+AttributeArray* hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assign(AttributeArray* pThis, const AttributeArray& a)
+{
+    *pThis = a;
+    return pThis;
+}
+}   // namespace ns_hkArray_hkxAttributeGroup_hkContainerHeapAllocator_operator_assign
+
+// @f4 0x141a87e50
+namespace ns_hkArrayBase_hkxAttributeGroup_reserve {
+struct HashSlot;
+struct HashTable;
+
+struct HashSlot_141a87e50
+{
+    uint32_t value;
+};
+
+struct HashTable_141a87e50
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+void hkArrayUtil_reserve(HashSlot*, void*, HashTable*, int, int);
+
+HashSlot_141a87e50* hkArrayBase_hkxAttributeGroup_reserve(HashTable_141a87e50* table, HashSlot_141a87e50* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve(reinterpret_cast<HashSlot*>(slot), key, reinterpret_cast<HashTable*>(table), capacity, 0x18);
+    }
+    else
+    {
+        slot->value = 0;
+    }
+    return slot;
+}
+}   // namespace ns_hkArrayBase_hkxAttributeGroup_reserve
+
+// @f4 0x141a87ea0
+namespace ns_hkArrayBase_hkxAttributeGroup_copy {
+void hkxAttributeGroup_operator_assign(unsigned __int64, unsigned __int64);
+
+void hkArrayBase_hkxAttributeGroup_copy(unsigned __int64 apArg1, unsigned __int64 apArg2, int apArg3)
+{
+    if (apArg3 > 0)
+    {
+        unsigned __int64 cur = apArg1;
+        unsigned __int64 cur2 = (unsigned int)apArg3;
+        do
+        {
+            hkxAttributeGroup_operator_assign(cur, (apArg2 - apArg1) + cur);
+            cur = cur + 0x18;
+            cur2 = cur2 - 1;
+        } while ((cur2) != 0);
+    }
+}
+}   // namespace ns_hkArrayBase_hkxAttributeGroup_copy

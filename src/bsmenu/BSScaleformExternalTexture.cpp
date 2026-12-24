@@ -1,0 +1,380 @@
+// Functions of bsmenu/BSScaleformExternalTexture in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <stdint.h>
+#include "BSFixedString.h"
+#include <atomic>
+#include <new>
+#include "Setting.h"
+#include <string.h>
+
+// @f4 0x142114320
+namespace ns_BSScaleformExternalTexture_ctor {
+void BSFixedString_ctor_void(void*);
+
+void* BSScaleformExternalTexture_ctor(void* apArg1)
+{
+    *(uintptr_t*)((uint8_t*)apArg1 + 0) = 0;
+    *(int*)((uint8_t*)apArg1 + 8) = 0;
+    BSFixedString_ctor_void((uint8_t*)apArg1 + 0x10);
+    return apArg1;
+}
+}   // namespace ns_BSScaleformExternalTexture_ctor
+
+// @f4 0x142114350
+namespace ns_BSScaleformExternalTexture_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    Object3* m0; // +0x0
+    uint8_t pad8[0x8];
+    unsigned char m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x28];
+    void* m28; // +0x28
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+
+extern Object2* BSTSingletonSDMBase_pinstanceS_52;
+void* BSFixedString_dtor(void*);
+void* BSFixedString_operator_shl(void*, int);
+int BSFixedString_QLength(void*);
+void* BSScaleformImageLoader_RemoveTexture(void*, Object*);
+
+void BSScaleformExternalTexture_dtor(Object* apArg1)
+{
+    int result;
+    void* result2;
+    Object3* value3;
+    void* result3;
+    void* result4;
+    void* result5;
+    Object3* value7;
+    void* result6;
+    if (apArg1->m0 == 0)
+    {
+        result = BSFixedString_QLength(&apArg1->m10);
+        if (result == 0)
+        {
+            goto L_38;
+        }
+    }
+    result2 = BSScaleformImageLoader_RemoveTexture(BSTSingletonSDMBase_pinstanceS_52->m28, apArg1);
+    L_38: ;
+    if (apArg1->m0 != 0)
+    {
+        value3 = apArg1->m0;
+        apArg1->m0 = 0;
+        long count0 = _InterlockedDecrement((long*)&value3->m8);
+        if (count0 == 0)
+        {
+            result3 = value3->vf1();
+        }
+    }
+    result4 = BSFixedString_operator_shl(&apArg1->m10, 0);
+    result5 = BSFixedString_dtor(&apArg1->m10);
+    if (apArg1->m0 != 0)
+    {
+        value7 = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        {
+            result6 = value7->vf1();
+        }
+    }
+}
+}   // namespace ns_BSScaleformExternalTexture_dtor
+
+// @f4 0x1421143f0
+namespace ns_BSScaleformExternalTexture_ReleaseTexture {
+extern "C" int BSFixedString_QLength(void* self);
+extern "C" void BSScaleformImageLoader_RemoveTexture(void* globalData, void* self);
+extern "C" void BSFixedString_operator_shl(void* self, const char* str);
+extern "C" void* BSTSingletonSDMBase_pinstanceS_52;
+
+struct RefObj {
+    void** vtable;
+    volatile long refCount;
+};
+
+struct Cls {
+    RefObj* ptr;
+    uint8_t unk08[8];
+    uint8_t bsfixedstring[0x10];
+};
+
+extern "C" void BSScaleformExternalTexture_ReleaseTexture(Cls* self)
+{
+    if (self->ptr == nullptr) {
+        if (BSFixedString_QLength(&self->bsfixedstring) == 0) {
+            goto cleanup;
+        }
+    }
+    {
+        void* global = BSTSingletonSDMBase_pinstanceS_52;
+        BSScaleformImageLoader_RemoveTexture(*reinterpret_cast<void**>(static_cast<uint8_t*>(global) + 0x28), self);
+    }
+cleanup:
+    {
+        RefObj* obj = self->ptr;
+        if (obj != nullptr) {
+            self->ptr = nullptr;
+            if (_InterlockedDecrement(&obj->refCount) == 0) {
+                typedef void (*DtorFn)(RefObj*);
+                DtorFn dtor = reinterpret_cast<DtorFn>(obj->vtable[1]);
+                dtor(obj);
+            }
+        }
+    }
+    BSFixedString_operator_shl(&self->bsfixedstring, nullptr);
+}
+}   // namespace ns_BSScaleformExternalTexture_ReleaseTexture
+
+// @f4 0x142114450
+namespace ns_BSScaleformExternalTexture_SetTexture {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct Object
+{
+    Object3* m0; // +0x0
+    uint8_t pad8[0x8];
+    unsigned char m10; // +0x10
+};
+
+struct Object2
+{
+    uint8_t pad0[0x28];
+    void* m28; // +0x28
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object4
+{
+    uint8_t pad0[0x8];
+    int m8; // +0x8
+};
+
+
+extern Object2* BSTSingletonSDMBase_pinstanceS_52;
+void* BSFixedString_operator_shl(void*, int);
+int BSFixedString_QLength(void*);
+bool BSScaleformImageLoader_AddTexture(void*, Object*);
+void* BSScaleformImageLoader_RemoveTexture(void*, Object*);
+
+bool BSScaleformExternalTexture_SetTexture(Object* apArg1, Object4* apArg2)
+{
+    int result;
+    void* __restrict result2;
+    Object3* value3;
+    long result3;
+    void* result4;
+    void* result5;
+    void* value7;
+    Object3* value8;
+    void* result6;
+    if ((void*)apArg1->m0 != (void*)apArg2)
+    {
+        if (apArg1->m0 == 0)
+        {
+            result = BSFixedString_QLength(&apArg1->m10);
+            if (0 == result)
+            {
+                goto L_46;
+            }
+        }
+        result2 = BSScaleformImageLoader_RemoveTexture(BSTSingletonSDMBase_pinstanceS_52->m28, apArg1);
+        L_46: ;
+        if (apArg1->m0 != 0)
+        {
+            value3 = apArg1->m0;
+            apArg1->m0 = 0;
+            result3 = _InterlockedExchangeAdd((long*)&value3->m8, -1);
+            if ((result3 - 1) == 0)
+            {
+                result4 = value3->vf1();
+            }
+        }
+        result5 = BSFixedString_operator_shl(&apArg1->m10, 0);
+        if ((void*)apArg1->m0 != (void*)apArg2)
+        {
+            value8 = apArg1->m0;
+            if (0 != apArg2)
+            {
+                value7 = apArg1->m0;
+                _InterlockedIncrement((long*)&apArg2->m8);
+                value8 = (Object3*)value7;
+            }
+            (&apArg1->m0)[0] = (Object3*)apArg2;
+            if (0 != value8)
+            {
+                long count0;
+                count0 = _InterlockedDecrement((long*)&value8->m8);
+                if (count0 == 0)
+                {
+                    result6 = value8->vf1();
+                }
+            }
+        }
+        if (apArg1->m0 != 0)
+        {
+            auto t1 = BSTSingletonSDMBase_pinstanceS_52->m28;
+            return BSScaleformImageLoader_AddTexture(t1, apArg1);
+        }
+    }
+    return false;
+}
+}   // namespace ns_BSScaleformExternalTexture_SetTexture
+
+// @f4 0x142114530
+namespace ns_BSScaleformExternalTexture_SetTextureRenderTarget {
+uint64_t BSFixedString_operator_assign_BSFixedString(uint64_t);
+uint64_t BSScaleformImageLoader_AddTexture(uint64_t, uint64_t);
+
+extern uint64_t BSTSingletonSDMBase_pinstanceS_52;
+
+uint64_t BSScaleformExternalTexture_SetTextureRenderTarget(uint64_t arg1, uint64_t arg2, uint64_t arg3)
+{
+    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = static_cast<uint32_t>(arg3);
+    BSFixedString_operator_assign_BSFixedString((arg1 + 16));
+    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_52;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x28);
+    return BSScaleformImageLoader_AddTexture(value4, arg1);
+}
+}   // namespace ns_BSScaleformExternalTexture_SetTextureRenderTarget
+
+// @f4 0x142114570
+namespace ns_BSScaleformExternalTexture_QGamebryoTexture {
+struct Object
+{
+    uint64_t value; // 0x00
+};
+
+// Returns the 64-bit field at offset 0x0.
+uint64_t BSScaleformExternalTexture_QGamebryoTexture(const Object* object)
+{
+    return object->value;
+}
+}   // namespace ns_BSScaleformExternalTexture_QGamebryoTexture
+
+// @f4 0x142114580
+namespace ns_BSScaleformExternalTexture_LoadPNG {
+struct NiTexture;
+
+struct NiTextureVtbl
+{
+    void* unk00;
+    void (*Release)(NiTexture* texture);
+};
+
+struct NiTexture
+{
+    NiTextureVtbl* vtbl;
+    long refCount;
+};
+
+class BSScaleformExternalTexture
+{
+public:
+    bool LoadPNG(BSFixedString const& arTexturePath);
+
+    NiTexture* spGamebryoTexture;
+    uint32_t uiRenderTarget;
+    BSFixedString TexturePath;
+};
+
+class BSScaleformImageLoader
+{
+public:
+    void RemoveTexture(BSScaleformExternalTexture& texture);
+    bool AddTexture(BSScaleformExternalTexture& texture);
+};
+
+struct BSScaleformImageLoaderHolder
+{
+    uint8_t pad00[0x28];
+    BSScaleformImageLoader* loader;
+};
+
+extern BSScaleformImageLoaderHolder* BSTSingletonSDMBase_pinstanceS_52;
+
+uint32_t BSFixedString_QLength(const BSFixedString* str);
+BSFixedString& BSFixedString_operator_shl(BSFixedString* str, const char* text);
+BSFixedString& BSFixedString_operator_assign_BSFixedString(BSFixedString* str, const BSFixedString& other);
+
+// src: PC_PDB_2019 0x142114580
+bool BSScaleformExternalTexture::LoadPNG(BSFixedString const& arTexturePath)
+{
+    if (spGamebryoTexture != nullptr || BSFixedString_QLength(&TexturePath) != 0)
+        BSTSingletonSDMBase_pinstanceS_52->loader->RemoveTexture(*this);
+
+    NiTexture* texture = spGamebryoTexture;
+    if (texture != nullptr)
+    {
+        spGamebryoTexture = nullptr;
+        long count0 = _InterlockedDecrement(&texture->refCount);
+        if (count0 == 0)
+            texture->vtbl->Release(texture);
+    }
+
+    BSFixedString_operator_shl(&TexturePath, nullptr);
+    BSFixedString_operator_assign_BSFixedString(&TexturePath, arTexturePath);
+
+    BSScaleformImageLoaderHolder* holder = BSTSingletonSDMBase_pinstanceS_52;
+    BSScaleformImageLoader* loader = holder->loader;
+    return loader->AddTexture(*this);
+}
+}   // namespace ns_BSScaleformExternalTexture_LoadPNG
+
+// @f4 0x142114620
+namespace ns_BSScaleformExternalTexture_GetTextureName {
+extern "C" {
+    extern void BSFixedString_QString(void* rcx);
+}
+
+extern "C" void BSScaleformExternalTexture_GetTextureName(void* rcx)
+{
+    void* vtable = *(void**)rcx;
+
+    if (vtable != nullptr)
+    {
+        void* adjusted_ptr = (uint8_t*)vtable + 0x10;
+        BSFixedString_QString(adjusted_ptr);
+    }
+    else
+    {
+        void* fallback_ptr = (uint8_t*)rcx + 0x10;
+        BSFixedString_QString(fallback_ptr);
+    }
+}
+}   // namespace ns_BSScaleformExternalTexture_GetTextureName
+
+// @f4 0x142114640
+namespace ns_BSScaleformManager_QImageLoader {
+// mov rax, qword ptr [rcx + 0x28]. // src: reasoned name
+
+void* BSScaleformManager_QImageLoader(void* self, void* a2)
+{
+    return *(void**)((char*)self + 0x28);
+}
+}   // namespace ns_BSScaleformManager_QImageLoader

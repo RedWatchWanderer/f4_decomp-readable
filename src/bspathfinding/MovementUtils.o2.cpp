@@ -1,0 +1,266 @@
+// Functions of bspathfinding/MovementUtils in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include <intrin.h>
+#include <math.h>
+#include <stdint.h>
+#include <float.h>
+
+// @f4 0x1424e9ac0
+namespace ns_MovementUtils_ComputeRotationFromDelta_float_float {
+extern float real_40490fdb;     // upper bound of the principal range
+extern float real_c0490fdb;     // lower bound
+extern float real_40c90fdb;     // full period
+
+// Wraps angle into the principal range, then divides by duration; 0 when duration <= 0.
+float MovementUtils_ComputeRotationFromDelta_float_float(float angle, float duration)
+{
+    if (duration > 0.0f)
+    {
+        if (angle > real_40490fdb)
+            angle = fmodf(angle - real_c0490fdb, real_40c90fdb) - real_40490fdb;
+        else if (!(angle >= real_c0490fdb))
+            angle = fmodf(angle - real_c0490fdb, real_40c90fdb) + real_40490fdb;
+        return angle / duration;
+    }
+    return 0.0f;
+}
+}   // namespace ns_MovementUtils_ComputeRotationFromDelta_float_float
+
+// @f4 0x1424e9b50
+namespace ns_MovementUtils_ComputeDirectionFromEulerAngles {
+extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float x, float y, float z, void* out);
+
+extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(const float* src, float* dst)
+{
+    float x = src[2];
+    float y = src[0];
+    float z = src[1];
+    uint8_t out[0x30];
+    MovementUtils_ComputeRotationFromEulerAngles(x, y, z, out);
+    float* result = reinterpret_cast<float*>(out + 0x10);
+    dst[0] = result[0];
+    dst[1] = result[1];
+    dst[2] = result[2];
+}
+}   // namespace ns_MovementUtils_ComputeDirectionFromEulerAngles
+
+// @f4 0x1424e9ba0
+namespace ns_MovementUtils_ComputeEulerAnglesFromDirection {
+struct Rotation {
+    float entry[3][3];
+};
+
+void MovementUtils_ComputeRotationFromDirection(void* object, Rotation* rotation);
+void NiMatrix3_ToEulerAnglesZXY(const Rotation* rotation, float* third, float* first, float* second);
+
+// Builds the object's rotation with MovementUtils_ComputeRotationFromDirection and converts it into the three angles of `angles` (NiMatrix3_ToEulerAnglesZXY).
+void MovementUtils_ComputeEulerAnglesFromDirection(void* object, float* angles)
+{
+    Rotation rotation;
+    MovementUtils_ComputeRotationFromDirection(object, &rotation);
+    NiMatrix3_ToEulerAnglesZXY(&rotation, angles + 2, angles, angles + 1);
+}
+}   // namespace ns_MovementUtils_ComputeEulerAnglesFromDirection
+
+// @f4 0x1424e9fa0
+namespace ns_MovementUtils_ComputeHeadingFromVector {
+// src: reasoned - atan2f(self[0], self[1])
+float MovementUtils_ComputeHeadingFromVector(float* self)
+{
+    return atan2f(self[0], self[1]);
+}
+}   // namespace ns_MovementUtils_ComputeHeadingFromVector
+
+// @f4 0x1424ea160
+namespace ns_MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds {
+void MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds_float_float(void* object, void* context, uint32_t* first, uint32_t* second);
+
+// Calls MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds_float_float with two scratch outputs whose values are not used.
+void MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds(void* object, void* context)
+{
+    uint32_t first;
+    uint32_t second;
+    MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds_float_float(object, context, &first, &second);
+}
+}   // namespace ns_MovementUtils_ComputeCurrentSpeedForNormalizedDirection_NiPoint3_Movement_MaxSpeeds
+
+// @f4 0x1424ea5a0
+namespace ns_MovementUtils_CanStrafe {
+extern const float real_40a00000;  // a float threshold
+
+// Answers whether both values of the first pair (+0x4, +0x8) or both values of the second pair (+0x14, +0x18) reach
+// the threshold real_40a00000.
+bool MovementUtils_CanStrafe(const float* object)
+{
+    float limit = real_40a00000;
+    return (!(limit > object[1]) && !(limit > object[2])) || (!(limit > object[5]) && !(limit > object[6]));
+}
+}   // namespace ns_MovementUtils_CanStrafe
+
+// @f4 0x1424eb130
+namespace ns_MovementUtils_DenormalizeSpeed {
+float MovementUtils_DenormalizeSpeed(float arg1, uint64_t arg2, uint64_t arg3)
+{
+    if (!(static_cast<uint8_t>(arg3) == 0)) {
+        const float value51 = 1.99000001f;
+        if (!(!(arg1 >= value51))) {
+            const float value141 = *reinterpret_cast<const float*>(arg2 + 0x2c);
+            return value141;
+        } else {
+            const float value201 = 1.0f;
+            if (!(arg1 > value201)) {
+                const float value331 = *reinterpret_cast<const float*>(arg2 + 0x24);
+                return (arg1 * value331);
+            } else {
+                const float value391 = 2.0f;
+                if (!(arg1 > value391)) {
+                    const float value601 = *reinterpret_cast<const float*>(arg2 + 0x28);
+                    const float value651 = *reinterpret_cast<const float*>(arg2 + 0x24);
+                    return (((value391 - arg1) * value651) + ((arg1 - value201) * value601));
+                } else {
+                    const float value821 = *reinterpret_cast<const float*>(arg2 + 0x28);
+                    return ((arg1 - value201) * value821);
+                }
+            }
+        }
+    } else {
+        const float value201 = 1.0f;
+        if (!(arg1 > value201)) {
+            const float value331 = *reinterpret_cast<const float*>(arg2 + 0x24);
+            return (arg1 * value331);
+        } else {
+            const float value391 = 2.0f;
+            if (!(arg1 > value391)) {
+                const float value601 = *reinterpret_cast<const float*>(arg2 + 0x28);
+                const float value651 = *reinterpret_cast<const float*>(arg2 + 0x24);
+                return (((value391 - arg1) * value651) + ((arg1 - value201) * value601));
+            } else {
+                const float value821 = *reinterpret_cast<const float*>(arg2 + 0x28);
+                return ((arg1 - value201) * value821);
+            }
+        }
+    }
+}
+}   // namespace ns_MovementUtils_DenormalizeSpeed
+
+// @f4 0x1424eb280
+namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed {
+extern float real_3f800000;
+extern float real_40000000;
+
+void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float arg1, uint64_t arg2, uint64_t arg3)
+{
+    const float value1 = real_3f800000;
+    if (!(arg1 > value1)) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2 + 0x44);
+        *reinterpret_cast<uint32_t*>(arg3) = value2;
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
+        *reinterpret_cast<uint32_t*>(arg3 + 0x4) = value4;
+        const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg2 + 0x64);
+        *reinterpret_cast<uint32_t*>(arg3 + 0x8) = value6;
+        return;
+    }
+    const float value2 = real_40000000;
+    if (!(arg1 > value2)) {
+        const float value3 = *reinterpret_cast<const float*>(arg2 + 0x44);
+        const float value4 = *reinterpret_cast<const float*>(arg2 + 0x48);
+        *reinterpret_cast<float*>(arg3) = (((arg1 - value1) * value4) + ((value2 - arg1) * value3));
+        const float value6 = *reinterpret_cast<const float*>(arg2 + 0x58);
+        const float value7 = *reinterpret_cast<const float*>(arg2 + 0x54);
+        *reinterpret_cast<float*>(arg3 + 0x4) = (((arg1 - value1) * value6) + ((value2 - arg1) * value7));
+        const float value9 = *reinterpret_cast<const float*>(arg2 + 0x68);
+        const float value10 = *reinterpret_cast<const float*>(arg2 + 0x64);
+        *reinterpret_cast<float*>(arg3 + 0x8) = (((arg1 - value1) * value9) + ((value2 - arg1) * value10));
+        return;
+    }
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
+    *reinterpret_cast<uint32_t*>(arg3) = value3;
+    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x58);
+    *reinterpret_cast<uint32_t*>(arg3 + 0x4) = value5;
+    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0x68);
+    *reinterpret_cast<uint32_t*>(arg3 + 0x8) = value7;
+    return;
+}
+}   // namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed
+
+// @f4 0x1424eb320
+namespace ns_MovementUtils_DenormalizeAcceleration {
+struct S1424eb320 { int f00; int f04; int f08; int f0c; int f10; int f14;
+                  int f18; int f1c; int f20; int f24; float value28; };
+float MovementUtils_DenormalizeAcceleration(float lhs, S1424eb320* other) { return lhs * other->value28; }
+}   // namespace ns_MovementUtils_DenormalizeAcceleration
+
+// @f4 0x1424ebe50
+namespace ns_MovementUtils_ComputeTimeAndDistanceToStop {
+bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRatio, float* outValue)
+{
+    float t = -a;
+    if (b > 0.0f) {
+        float ratio = (t < 0.0f ? -t : t) / b;
+        *outRatio = ratio;
+        *outValue = (t * 0.5f + a) * ratio;
+        return true;
+    }
+    *outRatio = FLT_MAX;
+    *outValue = FLT_MAX;
+    return false;
+}
+}   // namespace ns_MovementUtils_ComputeTimeAndDistanceToStop
+
+// @f4 0x142b397a0
+namespace ns_init_DEG_15_MovementUtils {
+extern float DEG_1_MovementUtils;
+extern float real_41700000;
+extern float DEG_15_MovementUtils;
+
+void init_DEG_15_MovementUtils()
+{
+	DEG_15_MovementUtils = real_41700000 * DEG_1_MovementUtils;
+}
+}   // namespace ns_init_DEG_15_MovementUtils
+
+// @f4 0x142b397c0
+namespace ns_init_DEG_1_MovementUtils {
+extern float DEG_TO_RAD_MovementUtils;
+extern float DEG_1_MovementUtils;
+
+void init_DEG_1_MovementUtils()
+{
+    DEG_1_MovementUtils = DEG_TO_RAD_MovementUtils;
+}
+}   // namespace ns_init_DEG_1_MovementUtils
+
+// @f4 0x142b397e0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementUtils {
+extern float DEG_15_MovementUtils;
+extern float fMaxAngleToConsiderForwardC_MovementUtils;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementUtils()
+{
+    fMaxAngleToConsiderForwardC_MovementUtils = DEG_15_MovementUtils;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementUtils
+
+// @f4 0x142b39800
+namespace ns_init_Movement_Constants_fSmallAngleS_MovementUtils {
+extern float DEG_1_MovementUtils;
+extern float fSmallAngleS_MovementUtils;
+
+void init_Movement_Constants_fSmallAngleS_MovementUtils()
+{
+    fSmallAngleS_MovementUtils = DEG_1_MovementUtils;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementUtils
+
+// @f4 0x142b39820
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementUtils {
+extern float DEG_1_MovementUtils;
+extern float fSmallAngleSpeedS_MovementUtils;
+
+void init_Movement_Constants_fSmallAngleSpeedS_MovementUtils()
+{
+    fSmallAngleSpeedS_MovementUtils = DEG_1_MovementUtils;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementUtils

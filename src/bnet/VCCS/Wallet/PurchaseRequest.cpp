@@ -1,0 +1,110 @@
+// Functions of bnet/VCCS/Wallet/PurchaseRequest in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <memory>
+#include <stdint.h>
+#include <intrin.h>
+#include <vector>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+
+// @f4 0x142685f00
+namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor {
+extern unsigned char string_2809[];
+extern unsigned char str_mtx_purchase[];
+extern unsigned char bnet_VCCS_Wallet_PurchaseRequest_vftable[];
+extern unsigned char string_2962[];
+void bnet_impl_JsonBuilder_ObjectBegin_void(__int64);
+void bnet_impl_JsonBuilder_ObjectEnd(__int64);
+void bnet_BaseHttpRequest_AddBNETKey(__int64);
+void bnet_BaseHttpRequest_AddContentType(__int64, __int64);
+void bnet_BaseHttpRequest_AddFingerprint(__int64);
+void bnet_BaseHttpRequest_AddUserToken_bnet_User(__int64, __int64);
+void bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(__int64, __int64, int);
+void bnet_HttpRequest_ctor_8(__int64, int, __int64, __int64, int, __int64, unsigned char);
+
+struct M0_bnet_HttpRequest_dtor_2 { __int64 d[1]; M0_bnet_HttpRequest_dtor_2(int p0, __int64 p1, __int64 p2, int p3, __int64 p4, unsigned char p5) { bnet_HttpRequest_ctor_8((__int64)this, p0, p1, p2, p3, p4, p5); } ~M0_bnet_HttpRequest_dtor_2(); };
+struct C_142685f00 {
+    M0_bnet_HttpRequest_dtor_2 m0;
+    C_142685f00(__int64 value, __int64 arg2, int value2, __int64 arg4);
+};
+C_142685f00::C_142685f00(__int64 value, __int64 arg2, int value2, __int64 arg4)
+    : m0(10, arg2, (__int64)str_mtx_purchase, 1, arg4, 0)
+{
+    __int64 self = (__int64)this;
+    *(__int64*)self = (__int64)bnet_VCCS_Wallet_PurchaseRequest_vftable;
+    bnet_BaseHttpRequest_AddBNETKey(self);
+    bnet_BaseHttpRequest_AddUserToken_bnet_User(self, value);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)string_2809);
+    bnet_BaseHttpRequest_AddFingerprint(self);
+    bnet_impl_JsonBuilder_ObjectBegin_void(self + 136664);
+    bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(self + 136664, (__int64)string_2962, (unsigned int)value2);
+    bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
+}
+}   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor
+
+// @f4 0x142685fd0
+namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor_2 {
+extern unsigned char string_2809[];
+extern unsigned char str_mtx_purchase[];
+extern unsigned char bnet_VCCS_Wallet_PurchaseRequest_vftable[];
+extern unsigned char string_2962[];
+extern unsigned char string_2963[];
+void bnet_impl_JsonBuilder_AddKeyValue_char(__int64, __int64, __int64);
+void bnet_impl_JsonBuilder_ObjectBegin_void(__int64);
+void bnet_impl_JsonBuilder_ObjectEnd(__int64);
+void bnet_BaseHttpRequest_AddBNETKey(__int64);
+void bnet_BaseHttpRequest_AddContentType(__int64, __int64);
+void bnet_BaseHttpRequest_AddFingerprint(__int64);
+void bnet_BaseHttpRequest_AddUserToken_bnet_User(__int64, __int64);
+void bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(__int64, __int64, int);
+void bnet_HttpRequest_ctor_8(__int64, int, __int64, __int64, int, __int64, unsigned char);
+
+struct M0_bnet_HttpRequest_dtor_2 { __int64 d[1]; M0_bnet_HttpRequest_dtor_2(int p0, __int64 p1, __int64 p2, int p3, __int64 p4, unsigned char p5) { bnet_HttpRequest_ctor_8((__int64)this, p0, p1, p2, p3, p4, p5); } ~M0_bnet_HttpRequest_dtor_2(); };
+struct C_142685fd0 {
+    M0_bnet_HttpRequest_dtor_2 m0;
+    C_142685fd0(__int64 value, __int64 arg2, int value2, __int64 value3, __int64 arg5);
+};
+C_142685fd0::C_142685fd0(__int64 value, __int64 arg2, int value2, __int64 value3, __int64 arg5)
+    : m0(10, arg2, (__int64)str_mtx_purchase, 1, arg5, 0)
+{
+    __int64 self = (__int64)this;
+    *(__int64*)self = (__int64)bnet_VCCS_Wallet_PurchaseRequest_vftable;
+    bnet_BaseHttpRequest_AddBNETKey(self);
+    bnet_BaseHttpRequest_AddUserToken_bnet_User(self, value);
+    bnet_BaseHttpRequest_AddContentType(self, (__int64)string_2809);
+    bnet_BaseHttpRequest_AddFingerprint(self);
+    bnet_impl_JsonBuilder_ObjectBegin_void(self + 136664);
+    bnet_impl_JsonBuilder_AddKeyValue_bnet_VCCS_Price_Id(self + 136664, (__int64)string_2962, (unsigned int)value2);
+    bnet_impl_JsonBuilder_AddKeyValue_char(self + 136664, (__int64)string_2963, value3);
+    bnet_impl_JsonBuilder_ObjectEnd(self + 136664);
+}
+}   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_ctor_2
+
+// @f4 0x1426861f0
+namespace ns_bnet_VCCS_Wallet_PurchaseRequest_dtor {
+struct Member {
+    ~Member();   // 0x14260c2a0
+};
+
+struct Base {
+    virtual ~Base();   // 0x14260c030
+};
+
+struct HttpRequest : public Base {
+    char unk08[0x215d0];
+    Member m_member;
+    char unk_215d9[0x106f];
+    void* m_cb_ctx;
+    void (*m_cb_fn)(void*);
+
+    virtual ~HttpRequest();
+};
+
+// src: PDB 1.10.155
+HttpRequest::~HttpRequest() {
+    if (m_cb_fn) {
+        m_cb_fn(m_cb_ctx);
+    }
+    m_cb_ctx = 0;
+}
+}   // namespace ns_bnet_VCCS_Wallet_PurchaseRequest_dtor

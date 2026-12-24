@@ -1,0 +1,1832 @@
+// Functions of shared/tesforms/world/BGSEncounterZone in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <emmintrin.h>
+#include <string.h>
+#include <stdint.h>
+#include "TESForm.h"
+#include <new>
+
+// @f4 0x1403726a0
+namespace ns_lambda_3763db3e_ctor_BGSEncounterZone {
+// Private stand-in (Q5 debt): a two-pointer record.
+struct PairB220 {
+    void* first;
+    void* second;
+};
+
+// Initializes the record from the two arguments and returns it.
+PairB220* lambda_3763db3e_ctor_BGSEncounterZone(PairB220* self, void* first, void* second)
+{
+    self->first = first;
+    self->second = second;
+    return self;
+}
+}   // namespace ns_lambda_3763db3e_ctor_BGSEncounterZone
+
+// @f4 0x1403726c0
+namespace ns_lambda_3763db3e_operator_call_BGSEncounterZone {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool lambda_3763db3e_operator_call_BGSEncounterZone(void **item);
+};
+
+bool HolderStub::lambda_3763db3e_operator_call_BGSEncounterZone(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_BGSEncounterZone
+
+// @f4 0x140372700
+namespace ns_lambda_3917b636_ctor_BGSEncounterZone {
+// Copies the tracked counter into this cell and returns the cell.
+unsigned int* lambda_3917b636_ctor_BGSEncounterZone(unsigned int* self, const unsigned int* source)
+{
+    *self = *source;
+    return self;
+}
+}   // namespace ns_lambda_3917b636_ctor_BGSEncounterZone
+
+// @f4 0x140372710
+namespace ns_lambda_3917b636_operator_call_BGSEncounterZone {
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3917b636_operator_call_BGSEncounterZone(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_BGSEncounterZone
+
+// @f4 0x140372760
+namespace ns_lambda_4b841932_operator_call_BGSEncounterZone {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(DispatchSink* sink, Record* record);
+
+bool lambda_4b841932_operator_call_BGSEncounterZone(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_4;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_BGSEncounterZone
+
+// @f4 0x1403727d0
+namespace ns_lambda_b4f61d57_operator_call_BGSEncounterZone {
+struct MaskResponder14b5 {
+    virtual void open();
+    virtual void close();
+    virtual void sync();
+    virtual unsigned char consult(void* arg);   // 0x18
+};
+
+struct FlagHolder14b5 {
+    unsigned char* flags;            // 0x00
+    MaskResponder14b5* consulted;    // 0x08
+};
+
+int lambda_b4f61d57_operator_call_BGSEncounterZone(FlagHolder14b5* self, void* unused, void* arg)
+{
+    if (arg != NULL) {
+        void* a = arg;
+        MaskResponder14b5* responder = self->consulted;
+        unsigned char* flags = self->flags;
+        unsigned char answer = responder->consult(a);
+        *flags &= answer;
+    }
+    return true;
+}
+}   // namespace ns_lambda_b4f61d57_operator_call_BGSEncounterZone
+
+// @f4 0x140372830
+namespace ns_lambda_8070c6ed_operator_call_BGSEncounterZone {
+struct Item;
+struct Unused;
+// Tests items.  src: reasoned name
+struct Checker {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual bool Check(Item* item) = 0;  // vtable +0x20
+};
+
+// A callback's captured state: where the combined answer goes, and the checker.  src: reasoned name
+struct CheckAll {
+    bool* result;
+    Checker* checker;
+};
+
+// Folds the checker's answer for the item into the result; always continues.
+int lambda_8070c6ed_operator_call_BGSEncounterZone(CheckAll* state, Unused* unused, Item* item)
+{
+    if (item)
+        *state->result &= state->checker->Check(item);
+    return 1;
+}
+}   // namespace ns_lambda_8070c6ed_operator_call_BGSEncounterZone
+
+// @f4 0x140372950
+namespace ns_BGSEncounterZone_ctor {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x12];
+	volatile unsigned char u1a;
+	char pad1b[0x5];
+	volatile unsigned __int64 u20;
+	volatile unsigned __int64 u28;
+	volatile unsigned __int64 u30;
+	volatile unsigned __int64 u38;
+	volatile unsigned __int64 u40;
+};
+void TESForm_ctor(Object* apThis);
+extern void* BGSEncounterZone_vftable[];
+
+Object* BGSEncounterZone_ctor(Object* apThis)
+{
+	TESForm_ctor(apThis);
+	apThis->u1a = 0x6a;
+	apThis->pVtable = BGSEncounterZone_vftable;
+	apThis->u20 = 0;
+	apThis->u28 = 0;
+	apThis->u30 = 0;
+	apThis->u38 = 0;
+	apThis->u40 = 0;
+	return apThis;
+}
+}   // namespace ns_BGSEncounterZone_ctor
+
+// @f4 0x1403729c0
+namespace ns_BGSEncounterZone_InitializeData {
+// Gives a new encounter zone its default data: its zone data and its game data zeroed.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+class TESForm;
+class BGSLocation;
+
+// Private stand-ins until include/ has the types; fields after CommonLibF4 TESForms.h.
+struct ENCOUNTER_ZONE_DATA
+{
+    TESForm* zoneOwner;
+    BGSLocation* location;
+    int8_t ownerRank;
+    int8_t minLevel;
+    uint8_t flags;
+    int8_t maxLevel;
+};
+
+struct ENCOUNTER_ZONE_GAME_DATA
+{
+    uint32_t detachTime;
+    uint32_t attachTime;
+    uint32_t resetTime;
+    uint16_t zoneLevel;
+};
+
+// src: RTTI (BGSEncounterZone)
+class BGSEncounterZone
+{
+public:
+    virtual ~BGSEncounterZone();
+    void InitializeData();   // InitializeData (src: CommonLibF4 TESForms.h, slot 0x07)
+
+    unsigned char unknown008[0x18];
+    ENCOUNTER_ZONE_DATA data;
+    ENCOUNTER_ZONE_GAME_DATA gameData;
+};
+
+void BGSEncounterZone::InitializeData()
+{
+    memset(&data, 0, sizeof(data));
+    memset(&gameData, 0, sizeof(gameData));
+}
+}   // namespace ns_BGSEncounterZone_InitializeData
+
+// @f4 0x1403729e0
+namespace ns_BGSEncounterZone_Load {
+struct PluginFile
+{
+    int32_t lastError;
+    PluginFile* parent;
+    unsigned long long map00,map08,map10,map18,map20,map28;
+    void* pageCache;
+    void* lockedFile;
+    void* file;
+    void* formUserDataBits;
+    void* formVersionBits;
+    void* formIDBits;
+    char filename[260];
+    char directory[260];
+    char* buffer;
+    uint32_t bufferCapacity;
+    uint32_t firstCellOffset;
+    uint32_t currentCellOffset;
+    void* currentCell;
+    uint32_t currentReferenceOffset;
+    uint32_t formType;
+    uint32_t formSize;
+    uint32_t formFlags;
+    uint32_t formID;
+    uint32_t versionControl;
+    uint16_t formVersion;
+    uint16_t versionControlRevision;
+    uint32_t chunkType;
+    uint32_t chunkSize;
+};
+
+
+extern __declspec(thread) int etMemContextS_2;
+struct AllocationContext{int previous;void Enter(int n){previous=etMemContextS_2;etMemContextS_2=n;}void Leave(){etMemContextS_2=previous;}};
+struct ScratchChunk{void* data;};void MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScratchChunk*,uint64_t,uint64_t);void MemoryManager_AutoScrapBuffer_dtor(ScratchChunk*);
+struct ZoneData{void* owner;void* location;unsigned char rank,minimum,flags,maximum;};
+struct Zone{void** dispatch;unsigned long long unk08,unk10,unk18;ZoneData data;bool BGSEncounterZone_Load(PluginFile*);};
+unsigned char TESFile_GetTESForm(PluginFile*);void TESForm_LoadForm(Zone*,PluginFile*);void TESForm_SetInitialized(Zone*,bool);int TESFile_GetTESChunk(PluginFile*);bool TESFile_NextChunk(PluginFile*);bool TESFile_GetChunkData_void_u_int(PluginFile*,void*,unsigned);void TESForm_LoadVMData(Zone*,PluginFile*);void TESForm_LoadSoundTagComponent(Zone*,PluginFile*);void TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(PluginFile*,ZoneData*);void BGSMod_Template_Items_Load(void*,PluginFile*);
+// src: PC_PDB_2019 0x1403729e0
+bool Zone::BGSEncounterZone_Load(PluginFile* file){
+ if(TESFile_GetTESForm(file)!=0x6a)return false;TESForm_LoadForm(this,file);TESForm_SetInitialized(this,false);int chunk=TESFile_GetTESChunk(file);
+ typedef void(*Read)(Zone*,PluginFile*);typedef void(*Name)(Zone*,const char*);typedef void*(*Template)(Zone*);
+ while(chunk){switch(chunk){
+ case 0x44414d56:TESForm_LoadVMData(this,file);break;
+ case 0x444e424f:reinterpret_cast<Read>(dispatch[43])(this,file);break;
+ case 0x44494445:{AllocationContext context;context.Enter(98);ScratchChunk text;MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&text,file->chunkSize,8);char* name=(char*)text.data;TESFile_GetChunkData_void_u_int(file,name,file->chunkSize);reinterpret_cast<Name>(dispatch[59])(this,name);MemoryManager_AutoScrapBuffer_dtor(&text);context.Leave();break;}
+ case 0x41544144:TESFile_GetChunkDataStructStream_ENCOUNTER_ZONE_DATA(file,&data);if(file->formVersion<39)data.maximum=0;break;
+ case 0x4554424f:case 0x4c4d424f:case 0x544c424f:{void* t=reinterpret_cast<Template>(dispatch[68])(this);if(t)BGSMod_Template_Items_Load(t,file);break;}
+ case 0x50435453:TESForm_LoadSoundTagComponent(this,file);break;
+ case 0x4e525450:reinterpret_cast<Read>(dispatch[45])(this,file);break;
+ }if(!TESFile_NextChunk(file))break;chunk=TESFile_GetTESChunk(file);}return true;
+}
+}   // namespace ns_BGSEncounterZone_Load
+
+// @f4 0x140372bd0
+namespace ns_BGSEncounterZone_InitItemImpl {
+// Finishes initializing an encounter zone the first time: unless form flag bit 3 is already set, turns the form
+// IDs stored in its owner and location slots into the forms they name, points the location back at this zone, then
+// calls the form step that sets that flag.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+class TESFile;
+
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    bool TestFlag(uint32_t bit) const { return ((formFlags >> bit) & 1) != 0; }
+    TESFile* GetFile(int index);                                    // name from the shared symbol map
+    static void AddCompileIndex(unsigned int& formID, TESFile* file);   // name from the shared symbol map
+    static TESForm* GetFormByNumericID(uint32_t formID);
+    void TESForm_SetInitialized(bool value);
+
+    unsigned char unknown008[0x8];
+    uint32_t formFlags;                  // src: CommonLibF4 TESForms.h
+    unsigned char unknown014[0xC];
+};
+
+class BGSEncounterZone;
+
+// src: RTTI (BGSLocation); zone after CommonLibF4 TESForms.h.
+class BGSLocation : public TESForm
+{
+public:
+    unsigned char unknown020[0x48];
+    BGSEncounterZone* zone;
+};
+
+// src: CommonLibF4 TESForms.h
+struct ENCOUNTER_ZONE_DATA
+{
+    TESForm* zoneOwner;
+    BGSLocation* location;
+};
+
+// src: RTTI (BGSEncounterZone)
+class BGSEncounterZone : public TESForm
+{
+public:
+    void InitItemImpl();
+
+    ENCOUNTER_ZONE_DATA data;
+};
+
+void BGSEncounterZone::InitItemImpl()
+{
+    if (!TestFlag(3))
+    {
+        uint32_t formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data.zoneOwner));
+        if (formID)
+        {
+            TESForm::AddCompileIndex(formID, GetFile(-1));
+            data.zoneOwner = TESForm::GetFormByNumericID(formID);
+        }
+        formID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(data.location));
+        if (formID)
+        {
+            TESForm::AddCompileIndex(formID, GetFile(-1));
+            data.location = dynamic_cast<BGSLocation*>(TESForm::GetFormByNumericID(formID));
+        }
+        if (data.location)
+            data.location->zone = this;
+        TESForm_SetInitialized(true);
+    }
+}
+}   // namespace ns_BGSEncounterZone_InitItemImpl
+
+// @f4 0x140372c90
+namespace ns_BGSEncounterZone_SetDetachTime {
+class Object;
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13(unsigned int);
+	char pad08[0x30];
+	unsigned int u38;
+};
+
+void BGSEncounterZone_SetDetachTime(Object* apThis, unsigned int auiArg1)
+{
+	apThis->u38 = (unsigned int)auiArg1;
+	apThis->V13(0x80000000);
+}
+}   // namespace ns_BGSEncounterZone_SetDetachTime
+
+// @f4 0x140372cb0
+namespace ns_BGSEncounterZone_SetAttachTime {
+struct DisplayState;
+
+struct DisplayStateVTable
+{
+    uint64_t unidentified00;
+    uint64_t unidentified08;
+    uint64_t unidentified10;
+    uint64_t unidentified18;
+    uint64_t unidentified20;
+    uint64_t unidentified28;
+    uint64_t unidentified30;
+    uint64_t unidentified38;
+    uint64_t unidentified40;
+    uint64_t unidentified48;
+    uint64_t unidentified50;
+    uint64_t unidentified58;
+    uint64_t unidentified60;
+    void (*refresh)(DisplayState* display, uint32_t changes);
+};
+
+struct DisplaySource
+{
+    uint64_t unidentified00;
+    uint64_t unidentified08;
+    uint64_t unidentified10;
+    uint64_t unidentified18;
+    uint64_t unidentified20;
+    uint64_t unidentified28;
+    uint64_t unidentified30;
+    uint64_t unidentified38;
+    uint64_t unidentified40;
+    uint64_t unidentified48;
+    uint64_t unidentified50;
+    uint64_t unidentified58;
+    uint64_t unidentified60;
+    uint64_t unidentified68;
+    uint64_t unidentified70;
+    uint64_t unidentified78;
+    uint64_t unidentified80;
+    uint64_t unidentified88;
+    uint64_t unidentified90;
+    uint64_t unidentified98;
+    uint64_t unidentifieda0;
+    uint64_t unidentifieda8;
+    uint64_t unidentifiedb0;
+    uint64_t unidentifiedb8;
+    uint64_t unidentifiedc0;
+    uint64_t unidentifiedc8;
+    uint64_t unidentifiedd0;
+    uint64_t unidentifiedd8;
+    uint64_t unidentifiede0;
+    uint64_t unidentifiede8;
+    uint64_t unidentifiedf0;
+    uint64_t unidentifiedf8;
+    uint64_t unidentified100;
+    uint64_t unidentified108;
+    uint64_t unidentified110;
+    uint64_t unidentified118;
+    uint64_t unidentified120;
+    uint64_t unidentified128;
+    uint32_t unidentified130;
+    uint8_t mode;
+};
+
+struct DisplayState
+{
+    DisplayStateVTable* vtable;
+    uint64_t unidentified08;
+    uint64_t unidentified10;
+    uint64_t unidentified18;
+    uint64_t unidentified20;
+    DisplaySource* source;
+    uint64_t unidentified30;
+    uint32_t previousValue;
+    uint32_t requestedValue;
+    uint32_t acceptedValue;
+};
+
+
+bool TESObjectCELL_CheckShouldReset(uint32_t requested, uint32_t previous, uint32_t mode);
+
+void BGSEncounterZone_SetAttachTime(DisplayState* display, uint32_t value)
+{
+    DisplaySource* source = display->source;
+    display->requestedValue = value;
+    if (TESObjectCELL_CheckShouldReset(value, display->previousValue, source ? source->mode : 0))
+    {
+        display->acceptedValue = value;
+    }
+    return display->vtable->refresh(display, 0x80000000u);
+}
+}   // namespace ns_BGSEncounterZone_SetAttachTime
+
+// @f4 0x140372d10
+namespace ns_BGSEncounterZone_ShouldCellRecalc {
+uint64_t TESObjectCELL_GetDetachTime(uint64_t);
+
+bool BGSEncounterZone_ShouldCellRecalc(uint64_t arg1, uint64_t arg2)
+{
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
+    if (!(value1 != 0)) {
+        return static_cast<bool>(0);
+    }
+    const uint64_t callResult1 = TESObjectCELL_GetDetachTime(arg2);
+    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x40);
+    return static_cast<uint32_t>(callResult1) < value3;
+}
+}   // namespace ns_BGSEncounterZone_ShouldCellRecalc
+
+// @f4 0x140372d50
+namespace ns_BGSEncounterZone_SetZoneLevel {
+class Object;
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13(unsigned int);
+	char pad08[0x3c];
+	unsigned short u44;
+};
+
+void BGSEncounterZone_SetZoneLevel(Object* apThis, unsigned short auiArg1)
+{
+	apThis->u44 = (unsigned short)auiArg1;
+	apThis->V13(0x80000000);
+}
+}   // namespace ns_BGSEncounterZone_SetZoneLevel
+
+// @f4 0x140372d70
+namespace ns_BGSEncounterZone_GetCalcedZoneLevel {
+class Actor {
+public:
+    uint16_t GetLevel() const;
+};
+
+extern Actor* pPlayer_2;
+extern float fLevelScalingMult_uValue_str;
+
+class TESForm {
+public:
+    virtual ~TESForm();
+private:
+    void* sourceFiles;
+    uint32_t formFlags, formID;
+    uint16_t changeFlags;
+    uint8_t formType, pad1B;
+};
+
+struct ENCOUNTER_ZONE_DATA {
+    TESForm* owner;
+    TESForm* location;
+    int8_t rank;
+    uint8_t minLevel;
+    int8_t flags;
+    uint8_t maxLevel;
+
+    bool MatchesPlayerBelowMinimum() const { return (flags & 2) != 0; }
+};
+
+struct ENCOUNTER_ZONE_GAME_DATA {
+    uint32_t detachTime, attachTime, resetTime;
+    uint16_t level;
+};
+
+class BGSEncounterZone : public TESForm {
+    ENCOUNTER_ZONE_DATA Data;
+    ENCOUNTER_ZONE_GAME_DATA GameData;
+public:
+    uint16_t GetCalcedZoneLevel();
+};
+
+// src: PC_PDB_2019 0x140372d70
+uint16_t BGSEncounterZone::GetCalcedZoneLevel() {
+    uint16_t level = pPlayer_2->GetLevel();
+    const uint16_t minimum = Data.minLevel;
+    if (level < minimum) {
+        if (!Data.MatchesPlayerBelowMinimum())
+            level = minimum;
+    } else {
+        level = static_cast<uint16_t>(minimum + (level - minimum) * fLevelScalingMult_uValue_str);
+    }
+    if (Data.maxLevel) {
+        const uint16_t maximum = Data.maxLevel;
+        level = maximum < level ? maximum : level;
+    }
+    return level;
+}
+}   // namespace ns_BGSEncounterZone_GetCalcedZoneLevel
+
+// @f4 0x140372df0
+namespace ns_BGSEncounterZone_DetermineLevel {
+extern "C" uint16_t BGSEncounterZone_GetCalcedZoneLevel(void* self);
+
+extern "C" void BGSEncounterZone_DetermineLevel(void* self)
+{
+    uint8_t* p = reinterpret_cast<uint8_t*>(self);
+    if (*reinterpret_cast<uint16_t*>(p + 0x44) == 0) {
+        uint16_t value = BGSEncounterZone_GetCalcedZoneLevel(self);
+        *reinterpret_cast<uint16_t*>(p + 0x44) = value;
+        void** vtable = *reinterpret_cast<void***>(self);
+        typedef void (*Func)(void*, uint32_t);
+        Func func = reinterpret_cast<Func>(vtable[0x68 / 8]);
+        func(self, 0x80000000U);
+    }
+}
+}   // namespace ns_BGSEncounterZone_DetermineLevel
+
+// @f4 0x140372e30
+namespace ns_BGSEncounterZone_ShouldReset {
+struct OwnerData
+{
+    uint8_t unk000[0x134];
+    uint8_t unk134;
+};
+
+struct TrackedEntry
+{
+    uint8_t unk00[0x28];
+    OwnerData* owner;
+    uint8_t unk30[2];
+    uint8_t flags;
+    uint8_t unk33[5];
+    uint32_t unk38;
+    uint8_t unk3C[8];
+    uint16_t unk44;
+};
+
+struct EntryContext;
+
+extern TrackedEntry* BGSEncounterZone_pNoZone;
+extern EntryContext* BSTSingletonSDMBase_pinstanceS_34;
+
+uint32_t Calendar_GetHoursPassed(EntryContext* context);
+bool TESObjectCELL_CheckShouldReset(uint32_t key, uint32_t value, uint8_t ownerValue);
+
+bool BGSEncounterZone_ShouldReset(TrackedEntry* entry)
+{
+    if (entry != BGSEncounterZone_pNoZone)
+    {
+        if (entry->flags & 1)
+            return false;
+        if (entry->unk44 != 0)
+        {
+            uint32_t ownerValue = entry->owner ? entry->owner->unk134 : 0;
+            uint32_t value = entry->unk38;
+            return TESObjectCELL_CheckShouldReset(Calendar_GetHoursPassed(BSTSingletonSDMBase_pinstanceS_34), value, static_cast<uint8_t>(ownerValue));
+        }
+    }
+    return true;
+}
+}   // namespace ns_BGSEncounterZone_ShouldReset
+
+// @f4 0x140372ed0
+namespace ns_BGSEncounterZone_SaveGame {
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    uint8_t* pBuffer;
+    uint32_t uiSize;
+    uint32_t uiPosition;
+
+    void SaveDataEndian(const void* apData, uint32_t auiBytes, uint32_t auiCount, uint32_t auiOffset);
+
+    template <typename T>
+    void SaveData(T aValue)
+    {
+        uint32_t uiNewPos = uiPosition + sizeof(T);
+        if (uiNewPos > uiSize)
+            ExpandBuffer(uiNewPos);
+        *reinterpret_cast<T*>(pBuffer + uiPosition) = aValue;
+        uiPosition = uiNewPos;
+    }
+
+    void SaveData(const void* apData, uint32_t auiBytes)
+    {
+        if (auiBytes == 1)
+            SaveData(*reinterpret_cast<const uint8_t*>(apData));
+        else
+            SaveDataEndian(apData, auiBytes, 1, 0);
+    }
+
+protected:
+    void ExpandBuffer(uint32_t auiMinSize);
+};
+
+class TESForm;
+
+class BGSSaveFormBuffer : public BGSSaveGameBuffer
+{
+public:
+    uint8_t unk18[3];
+    uint8_t changeFlagsBytes[4];
+    uint8_t unk1F[9];
+    TESForm* pForm;
+
+    uint32_t GetChangeFlags() const
+    {
+        return *reinterpret_cast<const uint32_t*>(changeFlagsBytes);
+    }
+
+    bool HasFlagBit1() const { return ((GetChangeFlags() >> 1) & 1) != 0; }
+};
+
+class TESForm
+{
+public:
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+    uint8_t unk08[0x18];
+};
+
+struct ENCOUNTER_ZONE_DATA
+{
+    uint8_t unk00[0x12];
+    uint8_t cFlags;
+    uint8_t unk13[5];
+};
+
+struct ENCOUNTER_ZONE_GAME_DATA
+{
+    uint32_t uiDetachTime;
+    uint32_t uiAttachTime;
+    uint32_t uiResetTime;
+    uint16_t usZoneLevel;
+    uint16_t usPad0E;
+};
+
+class BGSEncounterZone : public TESForm
+{
+public:
+    ENCOUNTER_ZONE_DATA Data;
+    ENCOUNTER_ZONE_GAME_DATA GameData;
+
+    virtual void SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
+};
+
+// src: PC_PDB_2019 0x140372ed0
+void BGSEncounterZone::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
+{
+    TESForm::SaveGame(apSaveGameBuffer);
+
+    uint8_t ctempFlags;
+    if (apSaveGameBuffer->HasFlagBit1())
+    {
+        ctempFlags = Data.cFlags & 1;
+        apSaveGameBuffer->SaveData(&ctempFlags, sizeof(ctempFlags));
+    }
+
+    if (apSaveGameBuffer->GetChangeFlags() & 0x80000000)
+    {
+        apSaveGameBuffer->SaveDataEndian(&GameData, sizeof(GameData), 1, 0);
+    }
+}
+}   // namespace ns_BGSEncounterZone_SaveGame
+
+// @f4 0x140372f70
+namespace ns_BGSEncounterZone_LoadGame {
+// Loads an encounter zone from a save game: the form's own data; then, when changed, the zone flags (read and
+// dropped) and the zone's game data.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types; the change flags after CommonLibF4 TESForms.h (CHANGE_TYPE), the
+// game data after CommonLibF4 TESForms.h.
+class BGSLoadFormBuffer
+{
+public:
+    void BGSLoadGameBuffer_LoadDataEndian(void* data, uint32_t size, uint32_t elementSize);   // reads data from the save game
+
+    bool IsChangeBitSet(uint32_t bit) const { return ((changeFlags >> bit) & 1) != 0; }
+
+    unsigned char unknown000[0x40];
+    uint32_t changeFlags;   // the form's change flags in this save
+};
+
+struct ENCOUNTER_ZONE_GAME_DATA
+{
+    uint32_t detachTime;
+    uint32_t attachTime;
+    uint32_t resetTime;
+    uint16_t zoneLevel;
+};
+
+// src: RTTI (TESForm)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    void LoadGame(BGSLoadFormBuffer* buffer);   // TESForm::LoadGame (src: CommonLibF4 TESForms.h, slot 0x12)
+
+    unsigned char unknown008[0x18];
+};
+
+// src: RTTI (BGSEncounterZone)
+class BGSEncounterZone : public TESForm
+{
+public:
+    enum
+    {
+        kEncounterZoneFlags = 1u << 1,
+        kEncounterZoneGameData = 1u << 31
+    };
+
+    void LoadGame(BGSLoadFormBuffer* buffer);   // LoadGame (src: CommonLibF4 TESForms.h, slot 0x12)
+
+    unsigned char unknown020[0x18];
+    ENCOUNTER_ZONE_GAME_DATA gameData;
+};
+
+void BGSEncounterZone::LoadGame(BGSLoadFormBuffer* buffer)
+{
+    TESForm::LoadGame(buffer);
+    if (buffer->IsChangeBitSet(1))   // kEncounterZoneFlags
+    {
+        uint8_t zoneFlags = 0;
+        buffer->BGSLoadGameBuffer_LoadDataEndian(&zoneFlags, sizeof(zoneFlags), 1);
+    }
+    if (buffer->changeFlags & kEncounterZoneGameData)
+        buffer->BGSLoadGameBuffer_LoadDataEndian(&gameData, sizeof(gameData), 1);
+}
+}   // namespace ns_BGSEncounterZone_LoadGame
+
+// @f4 0x140372fe0
+namespace ns_BGSEncounterZone_Revert {
+// Reverts the form: the base form's revert; when the game-data change is among the changes reverted, the game
+// data goes back to zero.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types; the change type and the game data after CommonLibF4 TESForms.h.
+class BGSLoadFormBuffer
+{
+public:
+    unsigned char unknown000[0x44];
+    uint32_t revertedChangeFlags;   // the change flags this revert undoes
+};
+
+struct ENCOUNTER_ZONE_GAME_DATA
+{
+    uint32_t detachTime;
+    uint32_t attachTime;
+    uint32_t resetTime;
+    uint16_t zoneLevel;
+};
+
+// src: RTTI (TESForm)
+class TESForm
+{
+public:
+    virtual ~TESForm();
+    void Revert(BGSLoadFormBuffer* buffer);   // TESForm::Revert (src: CommonLibF4 TESForms.h, slot 0x15)
+
+    unsigned char unknown008[0x18];
+};
+
+// src: RTTI (BGSEncounterZone)
+class BGSEncounterZone : public TESForm
+{
+public:
+    enum
+    {
+        kEncounterZoneGameData = 1u << 31   // CHANGE_TYPE
+    };
+
+    void Revert(BGSLoadFormBuffer* buffer);   // Revert (src: CommonLibF4 TESForms.h, slot 0x15)
+
+    unsigned char unknown020[0x18];
+    ENCOUNTER_ZONE_GAME_DATA gameData;
+};
+
+void BGSEncounterZone::Revert(BGSLoadFormBuffer* buffer)
+{
+    TESForm::Revert(buffer);
+    if (buffer->revertedChangeFlags & kEncounterZoneGameData)
+        memset(&gameData, 0, sizeof(gameData));
+}
+}   // namespace ns_BGSEncounterZone_Revert
+
+// @f4 0x140373130
+namespace ns_lambda_3daa95ec_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_3daa95ec_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3daa95ec_operator_call
+
+// @f4 0x1403731b0
+namespace ns_lambda_7a72c3aa_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_7a72c3aa_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(static_cast<char*>(BSTSingletonSDMBase_pinstanceS) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_7a72c3aa_operator_call
+
+// @f4 0x140373280
+namespace ns_lambda_1ba51813_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_1ba51813_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_1ba51813_operator_call
+
+// @f4 0x1403732a0
+namespace ns_lambda_1ba51813_helper_func_cdecl {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_1ba51813_helper_func_cdecl(void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_1ba51813_helper_func_cdecl
+
+// @f4 0x1403732f0
+namespace ns_lambda_a3d59ce8_operator_call {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+
+bool lambda_a3d59ce8_operator_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_a3d59ce8_operator_call
+
+// @f4 0x140373340
+namespace ns_lambda_a3d59ce8_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_a3d59ce8_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_a3d59ce8_helper_func_cdecl
+
+// @f4 0x140373520
+#pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma push_macro("F4_FORM_REFERENCE_BGSLocation_DEFINED")
+namespace ns_TESForm_InitItemTT_BGSLocation_TESForm_DefaultFormIDResolver_BGSLocation {
+class TESFile;
+#ifndef F4_FORM_REFERENCE_BASE_DEFINED
+#define F4_FORM_REFERENCE_BASE_DEFINED
+template <class T>
+union FormReference {
+    uint32_t id;
+    T* form;
+};
+#endif
+
+#ifndef F4_FORM_REFERENCE_BGSLocation_DEFINED
+#define F4_FORM_REFERENCE_BGSLocation_DEFINED
+class BGSLocation : public TESForm {};
+#endif
+
+extern TESFile* TESForm_GetFile(TESForm* owner, int index);
+extern void TESForm_AddCompileIndex(uint32_t& id, TESFile* file);
+extern TESForm* TESForm_GetFormByNumericID(uint32_t id);
+
+bool TESForm_InitItemTT_BGSLocation_TESForm_DefaultFormIDResolver_BGSLocation(FormReference<BGSLocation>& reference, uint32_t& id, TESForm* owner)
+{
+    bool resolved = true;
+    id = reference.id;
+    if (id && owner) {
+        TESForm_AddCompileIndex(id, TESForm_GetFile(owner, -1));
+        TESForm* form = TESForm_GetFormByNumericID(id);
+        reference.form = dynamic_cast<BGSLocation*>(form);
+        resolved = reference.form != 0;
+    }
+    return resolved;
+}
+}   // namespace ns_TESForm_InitItemTT_BGSLocation_TESForm_DefaultFormIDResolver_BGSLocation
+#pragma pop_macro("F4_FORM_REFERENCE_BASE_DEFINED")
+#pragma pop_macro("F4_FORM_REFERENCE_BGSLocation_DEFINED")
+
+// @f4 0x1403735a0
+namespace ns_ConcreteFormFactory_BGSEncounterZone_106_ctor {
+class TESForm;
+class BGSEncounterZone;
+
+// Makes the forms of one type; the factories are kept in a table by form type.  src: RTTI
+class IFormFactory {
+public:
+    IFormFactory(const char* name)
+        : name(name)
+    {
+    }
+
+    virtual TESForm* Create() = 0;
+
+    // IFormFactory::RegisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void RegisterFormFactory(uint8_t formType, IFormFactory* factory);
+    // IFormFactory::UnregisterFormFactory  // src: modding community (Buffout 4 PDB)
+    static void IFormFactory_UnregisterFormFactory(uint8_t formType);
+
+    const char* name;
+};
+
+// IFormFactory::~IFormFactory  // src: modding community (Buffout 4 PDB)
+void IFormFactory_dtor(IFormFactory* factory);
+
+// The factory of the forms of type FormType, which are T objects.  src: RTTI
+template <class T, int FormType>
+class ConcreteFormFactory : public IFormFactory {
+public:
+    ConcreteFormFactory(const char* name);
+    virtual ~ConcreteFormFactory();
+    virtual TESForm* Create();
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+ConcreteFormFactory<BGSEncounterZone, 106>::ConcreteFormFactory(const char* name)
+    : IFormFactory(name)
+{
+    RegisterFormFactory(106, this);
+}
+}   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_ctor
+
+// @f4 0x140373680
+namespace ns_TESForm_DefaultFormIDResolver_BGSLocation_operator_call {
+// src: RTTI
+class BGSLocation : public TESForm {
+};
+
+struct Context;
+TESForm* TESForm_GetFormByNumericID(uint32_t formID);
+
+// Looks the form id up and returns it only if it is a BGSLocation.
+BGSLocation* TESForm_DefaultFormIDResolver_BGSLocation_operator_call(Context* context, const uint32_t* formID)
+{
+    return dynamic_cast<BGSLocation*>(TESForm_GetFormByNumericID(*formID));
+}
+}   // namespace ns_TESForm_DefaultFormIDResolver_BGSLocation_operator_call
+
+// @f4 0x1403736b0
+#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
+namespace ns_ConcreteFormFactory_BGSEncounterZone_106_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
+extern void IFormFactory_dtor(void* factory);
+
+class BGSEncounterZone;
+#ifndef CONCRETE_FORM_FACTORY_DECLARED
+#define CONCRETE_FORM_FACTORY_DECLARED
+template<class Form, int FormType>
+class ConcreteFormFactory {
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+#endif
+
+ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteFormFactory_BGSEncounterZone_106_scalar_deleting_dtor(ConcreteFormFactory<BGSEncounterZone, 106>* object, unsigned int flags)
+{
+    object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_scalar_deleting_dtor
+#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
+
+// @f4 0x140373720
+#pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
+namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_scalar_deleting_dtor {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
+extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
+extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
+extern void IFormFactory_dtor(void* factory);
+
+class BGSEncounterZone;
+#ifndef CONCRETE_FORM_FACTORY_DECLARED
+#define CONCRETE_FORM_FACTORY_DECLARED
+template<class Form, int FormType>
+class ConcreteFormFactory {
+public:
+    virtual ~ConcreteFormFactory()
+    {
+        IFormFactory_UnregisterFormFactory(FormType);
+        IFormFactory_dtor(this);
+    }
+};
+#endif
+
+ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_scalar_deleting_dtor(ConcreteFormFactory<BGSEncounterZone, 106>* object, unsigned int flags)
+{
+    object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+    }
+    return object;
+}
+}   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_scalar_deleting_dtor
+#pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
+
+// @f4 0x140373790
+namespace ns_BGSEncounterZone_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// The base class destructor, called on this object.
+void TESForm_dtor(void* object);
+
+// src: RTTI (BGSEncounterZone, vtable slot 0 is its scalar deleting destructor)
+class BGSEncounterZone
+{
+public:
+	virtual ~BGSEncounterZone() { TESForm_dtor(this); }
+
+	void* BGSEncounterZone_scalar_deleting_dtor(unsigned int flags);
+};
+
+void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_dtor(unsigned int flags)
+{
+	this->BGSEncounterZone::~BGSEncounterZone();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_BGSEncounterZone_scalar_deleting_dtor
+
+// @f4 0x140373800
+namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create {
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
+extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
+class TESForm;
+extern void TESForm_ctor(TESForm*) throw();
+class TESFileArray;
+struct TESFileContainer { const TESFileArray* array; };
+class __declspec(novtable) TESForm {
+public:
+    virtual ~TESForm() throw();
+    TESFileContainer SourceFiles;
+    unsigned iFormFlags, iFormID;
+    unsigned short sInGameFormFlags;
+    unsigned char cFormType;
+    TESForm() { TESForm_ctor(this); }
+};
+
+class BGSLocation;
+struct ENCOUNTER_ZONE_DATA {
+    TESForm* zoneOwner;
+    BGSLocation* location;
+    signed char ownerRank, minLevel;
+    unsigned char flags;
+    signed char maxLevel;
+    ENCOUNTER_ZONE_DATA() : zoneOwner(0), location(0), ownerRank(0), minLevel(0), flags(0), maxLevel(0) {}
+};
+struct ENCOUNTER_ZONE_GAME_DATA {
+    unsigned detachTime, attachTime, resetTime;
+    unsigned short zoneLevel;
+};
+class BGSEncounterZone : public TESForm {
+public:
+    virtual ~BGSEncounterZone() throw();
+    ENCOUNTER_ZONE_DATA Data;
+    ENCOUNTER_ZONE_GAME_DATA GameData;
+    BGSEncounterZone() {
+        cFormType = 106;
+        memset(&Data, 0, sizeof(Data));
+        memset(&GameData, 0, sizeof(GameData));
+    }
+};
+class IFormFactory {
+public:
+    virtual TESForm* Create() = 0;
+};
+template<class T, int FormID>
+class ConcreteFormFactory : public IFormFactory {
+    const char* pName;
+public:
+    virtual TESForm* Create();
+};
+template<>
+// src: PC_PDB_2019 0x140373800
+TESForm* ConcreteFormFactory<BGSEncounterZone, 106>::Create() {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSEncounterZone), 0, false);
+    return new (storage) BGSEncounterZone;
+}
+}   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create
+
+// @f4 0x1403738a0
+namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormID {
+class IFormFactory;
+enum class ENUM_FORM_ID;
+
+// src: BGSEncounterZone factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+ENUM_FORM_ID GetBGSEncounterZoneFactoryFormID(const IFormFactory*)
+{
+    return static_cast<ENUM_FORM_ID>(0x6a);
+}
+}   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormID
+
+// @f4 0x1403738b0
+namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormName {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* ConcreteFormFactory_BGSEncounterZone_106_GetFormName(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_GetFormName
+
+// @f4 0x1403738c0
+namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectCategory {
+class IFormFactory;
+enum class OBJECT_CATEGORY_TYPE;
+
+// src: BGSEncounterZone factory RTTI and the CommonLibF4 IFormFactory virtual interface.
+OBJECT_CATEGORY_TYPE GetBGSEncounterZoneFactoryObjectCategory(const IFormFactory*)
+{
+    return static_cast<OBJECT_CATEGORY_TYPE>(0x7);
+}
+}   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectCategory
+
+// @f4 0x1403738d0
+namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void* ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName(UnkObject* self) {
+    return self->unk08;
+}
+}   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectName
+
+// @f4 0x1403738e0
+namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectType {
+class EncounterZoneFormFactory
+{
+public:
+    unsigned int ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectType() const;
+};
+
+// The factory's registered object type for BGSEncounterZone.
+unsigned int EncounterZoneFormFactory::ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectType() const
+{
+    return 61;
+}
+}   // namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_GetObjectType
+
+// @f4 0x1403738f0
+namespace ns_BGSEncounterZone_QDetachTime {
+// Stand-in for the pointed-to type until include/ defines it.
+struct Owner {
+    uint8_t unknown0[56];
+    int value;
+};
+
+// Reads the value through argument 1.
+int BGSEncounterZone_QDetachTime(Owner* p) { return p->value; }
+}   // namespace ns_BGSEncounterZone_QDetachTime
+
+// @f4 0x140373900
+namespace ns_BGSLocation_QLocationCleared {
+// movzx eax, byte ptr [rcx + 0x134]. // src: reasoned name
+
+unsigned char BGSLocation_QLocationCleared(void* self, void* a2)
+{
+    return *(unsigned char*)((char*)self + 0x134);
+}
+}   // namespace ns_BGSLocation_QLocationCleared
+
+// @f4 0x140373910
+namespace ns_BGSEncounterZone_QMatchPCBelowMin {
+struct Record
+{
+    unsigned __int64 field00, field08, field10, field18, field20, field28;
+    unsigned short field30;
+    signed char flags;
+};
+
+// src: reasoned - extracts the second bit of the signed flag byte.
+unsigned char GetSecondFlagBit(const Record* record)
+{
+    unsigned char bits = static_cast<unsigned char>(static_cast<unsigned int>(record->flags) >> 1);
+    return static_cast<unsigned char>(bits & 1ULL);
+}
+}   // namespace ns_BGSEncounterZone_QMatchPCBelowMin
+
+// @f4 0x140373920
+namespace ns_BGSEncounterZone_QMaxLevel {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint16_t unk30;
+    uint8_t unk32;
+    uint8_t unk33;
+};
+
+unsigned int BGSEncounterZone_QMaxLevel(UnkObject* self) {
+    return self->unk33;
+}
+}   // namespace ns_BGSEncounterZone_QMaxLevel
+
+// @f4 0x140373930
+namespace ns_BGSEncounterZone_QMinLevel {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint8_t unk30;
+    uint8_t unk31;
+};
+
+unsigned int BGSEncounterZone_QMinLevel(UnkObject* self) {
+    return self->unk31;
+}
+}   // namespace ns_BGSEncounterZone_QMinLevel
+
+// @f4 0x140373940
+namespace ns_BGSEncounterZone_QNeverReset {
+struct Record
+{
+    unsigned char unk00;
+    unsigned char unk01;
+    unsigned char unk02;
+    unsigned char unk03;
+    unsigned char unk04;
+    unsigned char unk05;
+    unsigned char unk06;
+    unsigned char unk07;
+    unsigned char unk08;
+    unsigned char unk09;
+    unsigned char unk0a;
+    unsigned char unk0b;
+    unsigned char unk0c;
+    unsigned char unk0d;
+    unsigned char unk0e;
+    unsigned char unk0f;
+    unsigned char unk10;
+    unsigned char unk11;
+    unsigned char unk12;
+    unsigned char unk13;
+    unsigned char unk14;
+    unsigned char unk15;
+    unsigned char unk16;
+    unsigned char unk17;
+    unsigned char unk18;
+    unsigned char unk19;
+    unsigned char unk1a;
+    unsigned char unk1b;
+    unsigned char unk1c;
+    unsigned char unk1d;
+    unsigned char unk1e;
+    unsigned char unk1f;
+    unsigned char unk20;
+    unsigned char unk21;
+    unsigned char unk22;
+    unsigned char unk23;
+    unsigned char unk24;
+    unsigned char unk25;
+    unsigned char unk26;
+    unsigned char unk27;
+    unsigned char unk28;
+    unsigned char unk29;
+    unsigned char unk2a;
+    unsigned char unk2b;
+    unsigned char unk2c;
+    unsigned char unk2d;
+    unsigned char unk2e;
+    unsigned char unk2f;
+    unsigned char unk30;
+    unsigned char unk31;
+    bool flag : 1;
+};
+bool BGSEncounterZone_QNeverReset(const Record* record)
+{
+    return record->flag;
+}
+}   // namespace ns_BGSEncounterZone_QNeverReset
+
+// @f4 0x140373950
+namespace ns_BGSLocation_SetEncounterZone {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint64_t unk50;
+    uint64_t unk58;
+    uint64_t unk60;
+    void* unk68;
+};
+
+void BGSLocation_SetEncounterZone(UnkObject* self, void* value) {
+    self->unk68 = value;
+}
+}   // namespace ns_BGSLocation_SetEncounterZone
+
+// @f4 0x1429ca8b0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone
+
+// @f4 0x1429ca8e0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEncounterZone {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEncounterZone()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSEncounterZone
+
+// @f4 0x1429ca8f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone
+
+// @f4 0x1429ca900
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2
+
+// @f4 0x1429ca910
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3
+
+// @f4 0x1429ca920
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4
+
+// @f4 0x1429ca930
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5
+
+// @f4 0x1429ca940
+namespace ns_init_DEG_15_BGSEncounterZone {
+extern float DEG_1_BGSEncounterZone;
+extern float real_41700000;
+extern float DEG_15_BGSEncounterZone;
+
+void init_DEG_15_BGSEncounterZone()
+{
+	DEG_15_BGSEncounterZone = real_41700000 * DEG_1_BGSEncounterZone;
+}
+}   // namespace ns_init_DEG_15_BGSEncounterZone
+
+// @f4 0x1429ca960
+namespace ns_init_DEG_1_BGSEncounterZone {
+extern float DEG_TO_RAD_BGSEncounterZone;
+extern float DEG_1_BGSEncounterZone;
+
+void init_DEG_1_BGSEncounterZone()
+{
+    DEG_1_BGSEncounterZone = DEG_TO_RAD_BGSEncounterZone;
+}
+}   // namespace ns_init_DEG_1_BGSEncounterZone
+
+// @f4 0x1429ca980
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone {
+extern unsigned char EmptyIdentifierSC_BGSEncounterZone[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_BGSEncounterZone, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_BGSEncounterZone
+
+// @f4 0x1429ca990
+namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone {
+extern float real_3f800000;
+extern float fHk2BSScaleSC_BGSEncounterZone;
+extern float fBS2HkScaleSC_BGSEncounterZone;
+
+// Splits the stored amount by the divisor constant.
+void init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone()
+{
+    fBS2HkScaleSC_BGSEncounterZone = real_3f800000 / fHk2BSScaleSC_BGSEncounterZone;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSEncounterZone
+
+// @f4 0x1429caa20
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone {
+extern float DEG_15_BGSEncounterZone;
+extern float fMaxAngleToConsiderForwardC_BGSEncounterZone;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone()
+{
+    fMaxAngleToConsiderForwardC_BGSEncounterZone = DEG_15_BGSEncounterZone;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_BGSEncounterZone
+
+// @f4 0x1429caa40
+namespace ns_init_Movement_Constants_fSmallAngleS_BGSEncounterZone {
+extern float DEG_1_BGSEncounterZone;
+extern float fSmallAngleS_BGSEncounterZone;
+
+void init_Movement_Constants_fSmallAngleS_BGSEncounterZone()
+{
+    fSmallAngleS_BGSEncounterZone = DEG_1_BGSEncounterZone;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_BGSEncounterZone
+
+// @f4 0x1429caa60
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEncounterZone {
+extern float DEG_1_BGSEncounterZone;
+extern float fSmallAngleSpeedS_BGSEncounterZone;
+
+void init_Movement_Constants_fSmallAngleSpeedS_BGSEncounterZone()
+{
+    fSmallAngleSpeedS_BGSEncounterZone = DEG_1_BGSEncounterZone;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_BGSEncounterZone
+
+// @f4 0x1429caa80
+namespace ns_init_sEncounterZoneFactory {
+extern void* sEncounterZoneFactory;
+extern void* ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_vftable[];
+void IFormFactory_RegisterFormFactory(unsigned char aucType, void* apFactory);
+void atexit_sEncounterZoneFactory();
+int atexit_atonexit(void (*apFunc)());
+
+void init_sEncounterZoneFactory()
+{
+	IFormFactory_RegisterFormFactory(0x6a, &sEncounterZoneFactory);
+	sEncounterZoneFactory = ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_vftable;
+	atexit_atonexit(atexit_sEncounterZoneFactory);
+}
+}   // namespace ns_init_sEncounterZoneFactory
+
+// @f4 0x1429caab0
+namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEncounterZone {
+extern "C" float fBS2HkScaleSC_BGSEncounterZone;
+extern "C" float vBS2HkScaleSC_BGSEncounterZone;
+extern "C" float vBS2HkScaleSC_m128_f32_1_BGSEncounterZone;
+extern "C" float vBS2HkScaleSC_m128_f32_2_BGSEncounterZone;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vBS2HkScaleSC_BGSEncounterZone()
+{
+    float v = fBS2HkScaleSC_BGSEncounterZone;
+    vBS2HkScaleSC_BGSEncounterZone = v;
+    vBS2HkScaleSC_m128_f32_1_BGSEncounterZone = v;
+    vBS2HkScaleSC_m128_f32_2_BGSEncounterZone = v;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_BGSEncounterZone
+
+// @f4 0x1429caae0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSEncounterZone {
+extern "C" float fHk2BSScaleSC_BGSEncounterZone;
+extern "C" float vHk2BSScaleSC_BGSEncounterZone;
+extern "C" float vHk2BSScaleSC_m128_f32_1_BGSEncounterZone;
+extern "C" float vHk2BSScaleSC_m128_f32_2_BGSEncounterZone;
+
+// src: reasoned name - copies the source float into the three component globals.
+void init_bhkConvert_vHk2BSScaleSC_BGSEncounterZone()
+{
+    float v = fHk2BSScaleSC_BGSEncounterZone;
+    vHk2BSScaleSC_BGSEncounterZone = v;
+    vHk2BSScaleSC_m128_f32_1_BGSEncounterZone = v;
+    vHk2BSScaleSC_m128_f32_2_BGSEncounterZone = v;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSEncounterZone
+
+// @f4 0x142b67ee0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone {
+// atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone: exit-time teardown of the global handle table. Walks the 0x200000 entries from
+// last to first and drops each entry's reference.
+
+class HandleRefCounted
+{
+public:
+    virtual ~HandleRefCounted();
+    virtual void DeleteThis();
+
+    volatile long refCountAndFlags;
+};
+
+struct HandleEntry
+{
+    ~HandleEntry()
+    {
+        HandleRefCounted* counted = object;
+        if (counted && (_InterlockedDecrement(&counted->refCountAndFlags) & 0x3ff) == 0) {
+            counted->DeleteThis();
+        }
+    }
+
+    HandleRefCounted* object;
+    unsigned __int64 unk08;
+};
+
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone()
+{
+    int remaining = 0x1fffff;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; remaining >= 0; --remaining) {
+        --entry;
+        entry->~HandleEntry();
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSEncounterZone
+
+// @f4 0x142b67f40
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone
+
+// @f4 0x142b67f50
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_2
+
+// @f4 0x142b67f60
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_3
+
+// @f4 0x142b67f70
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_4
+
+// @f4 0x142b67f80
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEncounterZone_5

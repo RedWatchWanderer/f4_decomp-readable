@@ -1,0 +1,1296 @@
+// Functions of bspathfinding/MovementPostUpdateArbiter in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <new>
+#include <intrin.h>
+#include <type_traits>
+#include <string.h>
+#include "BSTArray.h"
+
+// @f4 0x1425391d0
+namespace ns_IMovementQueryDeltas_dtor {
+struct DispatchObject { const void* dispatch; };
+extern const char IMovementQueryDeltas_vftable[];
+void IMovementInterface_dtor(DispatchObject* self);
+
+void IMovementQueryDeltas_dtor(DispatchObject* self)
+{
+    self->dispatch = IMovementQueryDeltas_vftable;
+    IMovementInterface_dtor(self);
+}
+}   // namespace ns_IMovementQueryDeltas_dtor
+
+// @f4 0x1425391f0
+namespace ns_IMovementDeltaStore_dtor {
+struct DispatchObject { const void* dispatch; };
+extern const char IMovementDeltaStore_vftable[];
+void IMovementInterface_dtor(DispatchObject* self);
+
+void IMovementDeltaStore_dtor(DispatchObject* self)
+{
+    self->dispatch = IMovementDeltaStore_vftable;
+    IMovementInterface_dtor(self);
+}
+}   // namespace ns_IMovementDeltaStore_dtor
+
+// @f4 0x142539210
+namespace ns_MovementPostUpdateArbiter_ctor {
+extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+
+class MovementArbiter_ctor_
+{
+public:
+    MovementArbiter_ctor_() throw();
+    virtual void Dummy0();
+
+    char pad08[0x18 - 0x8];
+};
+
+class __declspec(novtable) MovementArbiter : public MovementArbiter_ctor_
+{
+public:
+    MovementArbiter() throw() {}
+    virtual void Dummy1();
+};
+
+class __declspec(novtable) IMovementQueryDeltas
+{
+public:
+    virtual void Dummy2();
+};
+
+class __declspec(novtable) IMovementDeltaStore
+{
+public:
+    virtual void Dummy3();
+};
+
+struct DeltaState_MovementPostUpdateArbiter_StateData_ctor
+{
+    DeltaState_MovementPostUpdateArbiter_StateData_ctor() throw();
+
+    char pad00[0x60];
+};
+
+struct Vec3
+{
+    Vec3() throw() : x(NiPoint3_ZERO_2), y(NiPoint3_ZERO_y), z(NiPoint3_ZERO_z) {}
+    float x, y, z;
+};
+
+class MovementPostUpdateArbiter : public MovementArbiter, public IMovementQueryDeltas, public IMovementDeltaStore
+{
+public:
+    MovementPostUpdateArbiter() throw();
+    virtual void Dummy4();
+
+    char pad28[0x30 - 0x28];
+    DeltaState_MovementPostUpdateArbiter_StateData_ctor deltas;    // 0x30
+    Vec3 vec;                 // 0x90
+    uint8_t flag;                       // 0x9c
+    char pad9d[3];
+    uint64_t extra;                     // 0xa0
+};
+
+MovementPostUpdateArbiter::MovementPostUpdateArbiter() throw()
+{
+    flag = 0;
+    extra = 0;
+}
+}   // namespace ns_MovementPostUpdateArbiter_ctor
+
+// @f4 0x1425392a0
+namespace ns_MovementPostUpdateArbiter_dtor {
+// Target vftable and the subobject vtables used during teardown.  src: RTTI / vtable layout
+extern "C" {
+extern char MovementPostUpdateArbiter_vftable[];
+extern char MovementPostUpdateArbiter_vftable_2[];
+extern char MovementPostUpdateArbiter_vftable_3[];
+extern char IMovementQueryDeltas_vftable[];
+extern char IMovementDeltaStore_vftable[];
+extern char IMovementQueryDeltas_TypeString[];
+extern char IMovementDeltaStore_TypeString[];
+void IMovementInterface_dtor(void* obj);
+void MovementArbiter_dtor(void* obj);
+}
+
+struct VTable {
+    void* slots[4];
+    void (*invoke)(void* self, void* arg);
+};
+
+struct Polymorphic {
+    VTable* vtable;
+};
+
+struct Arbiter {
+    VTable* vtable;                 // 0x00
+    char reserved0[0x10];           // 0x08
+    Polymorphic query;              // 0x18
+    Polymorphic store;              // 0x20
+    char reserved1[0x78];           // 0x28
+    Polymorphic* observer;          // 0xa0
+};
+
+// MovementPostUpdateArbiter teardown: release the observer, destroy the two interface subobjects, then the base.
+// src: RTTI (??_R0?AVMovementPostUpdateArbiter@@@8) and the vtable it owns
+void MovementPostUpdateArbiter_teardown(Arbiter* self) {
+    self->vtable = (VTable*)MovementPostUpdateArbiter_vftable;
+    self->query.vtable = (VTable*)MovementPostUpdateArbiter_vftable_2;
+    self->store.vtable = (VTable*)MovementPostUpdateArbiter_vftable_3;
+
+    if (self->observer) {
+        Polymorphic* observer = self->observer;
+        observer->vtable->invoke(observer, IMovementQueryDeltas_TypeString);
+        observer = self->observer;
+        observer->vtable->invoke(observer, IMovementDeltaStore_TypeString);
+        self->observer = NULL;
+    }
+
+    self->store.vtable = (VTable*)IMovementDeltaStore_vftable;
+    IMovementInterface_dtor(&self->store);
+    self->query.vtable = (VTable*)IMovementQueryDeltas_vftable;
+    IMovementInterface_dtor(&self->query);
+
+    MovementArbiter_dtor(self);
+}
+}   // namespace ns_MovementPostUpdateArbiter_dtor
+
+// @f4 0x142539350
+namespace ns_MovementPostUpdateArbiter_GetPipelineStage {
+extern int S4_MovementPostUpdateArbiter;
+extern unsigned char typeString_MovementPostUpdateArbiter[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString();
+
+void* MovementPostUpdateArbiter_GetPipelineStage()
+{
+    if ((S4_MovementPostUpdateArbiter & 1) == 0)
+    {
+        S4_MovementPostUpdateArbiter = S4_MovementPostUpdateArbiter | 1;
+        BSFixedString_ctor_char(typeString_MovementPostUpdateArbiter, "Post Update Arbiter");
+        atexit_atonexit(atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString);
+    }
+    return typeString_MovementPostUpdateArbiter;
+}
+}   // namespace ns_MovementPostUpdateArbiter_GetPipelineStage
+
+// @f4 0x1425393b0
+namespace ns_MovementPostUpdateArbiter_GetArbiterType {
+extern int S4_MovementPostUpdateArbiter;
+extern unsigned char typeString_MovementPostUpdateArbiter[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString();
+
+void* MovementPostUpdateArbiter_GetArbiterType()
+{
+    if ((S4_MovementPostUpdateArbiter & 1) == 0)
+    {
+        S4_MovementPostUpdateArbiter = S4_MovementPostUpdateArbiter | 1;
+        BSFixedString_ctor_char(typeString_MovementPostUpdateArbiter, "Post Update Arbiter");
+        atexit_atonexit(atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString);
+    }
+    return typeString_MovementPostUpdateArbiter;
+}
+}   // namespace ns_MovementPostUpdateArbiter_GetArbiterType
+
+// @f4 0x142539410
+namespace ns_MovementPostUpdateArbiter_QClassArbiterType {
+extern int S4_MovementPostUpdateArbiter;
+extern unsigned char typeString_MovementPostUpdateArbiter[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString();
+
+void* MovementPostUpdateArbiter_QClassArbiterType()
+{
+    if ((S4_MovementPostUpdateArbiter & 1) == 0)
+    {
+        S4_MovementPostUpdateArbiter = S4_MovementPostUpdateArbiter | 1;
+        BSFixedString_ctor_char(typeString_MovementPostUpdateArbiter, "Post Update Arbiter");
+        atexit_atonexit(atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString);
+    }
+    return typeString_MovementPostUpdateArbiter;
+}
+}   // namespace ns_MovementPostUpdateArbiter_QClassArbiterType
+
+// @f4 0x142539470
+namespace ns_MovementPostUpdateArbiter_GetArbiterSaveType {
+// Virtual slot 3: the arbiter's stage index.
+unsigned char MovementPostUpdateArbiter_GetArbiterSaveType()
+{
+    return 3;
+}
+}   // namespace ns_MovementPostUpdateArbiter_GetArbiterSaveType
+
+// @f4 0x142539480
+namespace ns_MovementPostUpdateArbiter_QClassArbiterSaveType {
+// Returns a small constant stage index.
+unsigned char MovementPostUpdateArbiter_QClassArbiterSaveType()
+{
+    return 3;
+}
+}   // namespace ns_MovementPostUpdateArbiter_QClassArbiterSaveType
+
+// @f4 0x142539490
+namespace ns_MovementPostUpdateArbiter_RegisterWithController {
+class MovementPostUpdateArbiter;
+
+extern const void* IMovementQueryDeltas_TypeString;  // an interface id
+extern const void* IMovementDeltaStore_TypeString;  // an interface id
+
+struct Registry {
+    virtual void Unused0();
+    virtual void Find(const void* const* id, void* result);
+};
+
+// src: RTTI (slot 4 of MovementPostUpdateArbiter's vtable); the function's name is not known. Keeps the registry at +0xA0 and asks it
+// for its two interfaces, stored at +0x18 and +0x20.
+void MovementPostUpdateArbiter_RegisterWithController(MovementPostUpdateArbiter* object, Registry* registry)
+{
+    char* bytes = reinterpret_cast<char*>(object);
+    *reinterpret_cast<Registry**>(bytes + 0xA0) = registry;
+    registry->Find(&IMovementQueryDeltas_TypeString, bytes + 0x18);
+    (*reinterpret_cast<Registry**>(bytes + 0xA0))->Find(&IMovementDeltaStore_TypeString, bytes + 0x20);
+}
+}   // namespace ns_MovementPostUpdateArbiter_RegisterWithController
+
+// @f4 0x1425394e0
+namespace ns_MovementPostUpdateArbiter_UnregisterWithController {
+class MovementPostUpdateArbiter;
+
+extern const void* IMovementQueryDeltas_TypeString;  // an interface id
+extern const void* IMovementDeltaStore_TypeString;  // an interface id
+
+struct Registry {
+    virtual void Unused0();
+    virtual void Unused1();
+    virtual void Unused2();
+    virtual void Unused3();
+    virtual void Remove(const void* const* id);
+};
+
+// src: RTTI (slot 12 of MovementPostUpdateArbiter's vtable); the function's name is not known. Withdraws its two interfaces from the
+// registry kept at +0xA0 and forgets the registry.
+void MovementPostUpdateArbiter_UnregisterWithController(MovementPostUpdateArbiter* object)
+{
+    Registry*& registry = *reinterpret_cast<Registry**>(reinterpret_cast<char*>(object) + 0xA0);
+    if (registry) {
+        registry->Remove(&IMovementQueryDeltas_TypeString);
+        registry->Remove(&IMovementDeltaStore_TypeString);
+        registry = 0;
+    }
+}
+}   // namespace ns_MovementPostUpdateArbiter_UnregisterWithController
+
+// @f4 0x142539530
+namespace ns_MovementPostUpdateArbiter_Init {
+// Polymorphic helper held by the arbiter; the two calls below are virtual slots 3 and 4.
+struct PostUpdateHelper {
+    virtual void slot0() = 0;
+    virtual void slot1() = 0;
+    virtual void slot2() = 0;
+    virtual void collect(void* out) = 0;
+    virtual void finish(void* out) = 0;
+};
+
+struct MovementPostUpdateArbiter {
+    char reserved0[0x10];
+    PostUpdateHelper* helper;
+    char reserved1[0x58];
+    char collected[0xC];
+    char finished[0x4];
+};
+
+void MovementPostUpdateArbiter_Init(MovementPostUpdateArbiter* self) {
+    self->helper->collect(&self->collected);
+    return self->helper->finish(&self->finished);
+}
+}   // namespace ns_MovementPostUpdateArbiter_Init
+
+// @f4 0x142539570
+namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x10];
+    Object3* m10; // +0x10
+    uint8_t pad18[0x18];
+    __m128 m30; // +0x30
+    __m128 m40; // +0x40
+    int m50; // +0x50
+    uint8_t pad54[0xc];
+    int m60; // +0x60
+    uint8_t pad64[0xc];
+    unsigned char m70; // +0x70
+    uint8_t pad71[0xb];
+    unsigned char m7c; // +0x7c
+    uint8_t pad7d[0xb];
+    int m88; // +0x88
+    uint8_t pad8c[0x10];
+    unsigned char m9c; // +0x9c
+};
+
+struct Object2
+{
+    uint8_t pad0[0xf0];
+    __m128 mf0; // +0xf0
+    __m128 m100; // +0x100
+    int m110; // +0x110
+    uint8_t pad114[0xc];
+    int m120; // +0x120
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3(void*);
+    virtual void vf4(void*);
+};
+
+void MovementPostUpdateArbiter_UpdateSmallDelta(Object* apArg1, Object2* apArg2)
+{
+    apArg1->m9c = 0;
+    _mm_store_ps((float*)&apArg1->m30, _mm_load_ps((const float*)&apArg2->mf0));
+    _mm_store_ps((float*)&apArg1->m40, _mm_load_ps((const float*)&apArg2->m100));
+    apArg1->m50 = apArg2->m110;
+    apArg1->m60 = apArg2->m120;
+    apArg1->m10->vf3(&apArg1->m70);
+    apArg1->m10->vf4(&apArg1->m7c);
+    apArg1->m88 = apArg2->m120;
+}
+}   // namespace ns_MovementPostUpdateArbiter_UpdateSmallDelta
+
+// @f4 0x1425395f0
+namespace ns_MovementPostUpdateArbiter_UpdateLargeDelta {
+struct Point3
+{
+    float x;
+    float y;
+    float z;
+
+    void CopyFrom(const Point3& source)
+    {
+        x = source.x;
+        y = source.y;
+        z = source.z;
+    }
+};
+
+struct MovementSource
+{
+    virtual void ReservedSlot0();
+    virtual void ReservedSlot1();
+    virtual void ReservedSlot2();
+    virtual void GetPosition(Point3& position);
+    virtual void GetRotation(Point3& rotation);
+};
+
+extern Point3 NiPoint3_ZERO_2;
+
+struct MovementPostUpdateArbiter
+{
+    void* dispatch;
+    void* owner;
+    MovementSource* source;
+    std::aligned_storage<0x18, 8>::type arbitrationState;
+    Point3 pendingPosition;
+    float pendingPositionWeight;
+    Point3 pendingRotation;
+    float pendingRotationWeight;
+    float positionBlend;
+    std::aligned_storage<0xc, 4>::type positionBlendState;
+    float rotationBlend;
+    std::aligned_storage<0xc, 4>::type rotationBlendState;
+    Point3 position;
+    Point3 rotation;
+    uint32_t updateId;
+    std::aligned_storage<0x10, 4>::type updateState;
+    bool pendingUpdate;
+
+    void UpdateLargeDelta(const uint32_t& id);
+};
+
+void MovementPostUpdateArbiter::UpdateLargeDelta(const uint32_t& id)
+{
+    pendingPosition.CopyFrom(NiPoint3_ZERO_2);
+    pendingRotation.CopyFrom(NiPoint3_ZERO_2);
+    positionBlend = 0.0f;
+    rotationBlend = 0.0f;
+    pendingUpdate = false;
+    source->GetPosition(position);
+    source->GetRotation(rotation);
+    updateId = id;
+}
+}   // namespace ns_MovementPostUpdateArbiter_UpdateLargeDelta
+
+// @f4 0x1425396a0
+namespace ns_MovementPostUpdateArbiter_SaveGame {
+struct Object;
+class Arg1;
+
+struct Object
+{
+	char pad00[0x30];
+	float f30;
+	float f34;
+	float f38;
+	char pad3c[0x4];
+	float f40;
+	float f44;
+	float f48;
+	char pad4c[0x4];
+	float f50;
+	char pad54[0x1c];
+	float f70;
+	float f74;
+	float f78;
+	float f7c;
+	float f80;
+	float f84;
+	float f88;
+	char pad8c[0x4];
+	float f90;
+	float f94;
+	float f98;
+	unsigned char u9c;
+};
+
+class Arg1
+{
+
+public:
+	virtual void V0();
+	virtual unsigned __int64 V1(float);
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual unsigned __int64 V10(unsigned int);
+};
+
+void MovementPostUpdateArbiter_SaveGame(Object* apThis, Arg1* apArg1)
+{
+	apArg1->V1(apThis->f30);
+	apArg1->V1(apThis->f34);
+	apArg1->V1(apThis->f38);
+	apArg1->V1(apThis->f50);
+	apArg1->V1(apThis->f40);
+	apArg1->V1(apThis->f44);
+	apArg1->V1(apThis->f48);
+	apArg1->V1(apThis->f70);
+	apArg1->V1(apThis->f74);
+	apArg1->V1(apThis->f78);
+	apArg1->V1(apThis->f7c);
+	apArg1->V1(apThis->f80);
+	apArg1->V1(apThis->f84);
+	apArg1->V1(apThis->f88);
+	unsigned __int64 r14 = apArg1->V10(apThis->u9c);
+	unsigned __int64 v0;
+	v0 = r14;
+	if (apThis->u9c)
+	{
+	apArg1->V1(apThis->f90);
+	apArg1->V1(apThis->f94);
+	unsigned __int64 r17 = apArg1->V1(apThis->f98);
+	v0 = r17;
+	}
+}
+}   // namespace ns_MovementPostUpdateArbiter_SaveGame
+
+// @f4 0x1425397e0
+namespace ns_MovementPostUpdateArbiter_LoadGame {
+struct NiPoint3 {
+    float x, y, z;
+    NiPoint3& operator=(const NiPoint3& other) { x = other.x; y = other.y; z = other.z; return *this; }
+};
+class BSPathingStreamRead {
+public:
+    virtual ~BSPathingStreamRead();
+    virtual void Read(float&);
+    virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5();
+    virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9();
+    virtual void ReadFlag(bool&);
+    void ReadPoint(NiPoint3& p) { Read(p.x); Read(p.y); Read(p.z); }
+};
+struct __declspec(align(16)) MovementVector { NiPoint3 value; };
+class MovementPostUpdateArbiter {
+public:
+    virtual void LoadGame(BSPathingStreamRead&);
+    char movementInterfaces[40];
+    struct StateData {
+        MovementVector delta, angle;
+        float time;
+        char stateInfo[28];
+        NiPoint3 previousDelta;
+        float previousTime;
+        NiPoint3 previousAngle;
+    } State;
+    NiPoint3 LastDeltaRequested;
+    bool bLastDeltaRequestedStored;
+};
+extern const NiPoint3 NiPoint3_ZERO_2;
+
+// src: PC_PDB_2019 0x1425397e0
+void MovementPostUpdateArbiter::LoadGame(BSPathingStreamRead& arStream) {
+    arStream.ReadPoint(State.delta.value);
+    arStream.Read(State.time);
+    arStream.ReadPoint(State.angle.value);
+    arStream.ReadPoint(State.previousDelta);
+    arStream.Read(State.previousTime);
+    arStream.ReadPoint(State.previousAngle);
+    LastDeltaRequested = NiPoint3_ZERO_2;
+    arStream.ReadFlag(bLastDeltaRequestedStored);
+    if (bLastDeltaRequestedStored) arStream.ReadPoint(LastDeltaRequested);
+}
+}   // namespace ns_MovementPostUpdateArbiter_LoadGame
+
+// @f4 0x142539950
+namespace ns_MovementPostUpdateArbiter_GetMovementSpeed {
+struct Obj {
+    char m_pad[0x38];
+    float m_value;
+};
+
+float MovementPostUpdateArbiter_GetMovementSpeed(Obj* self) { return self->m_value; }
+}   // namespace ns_MovementPostUpdateArbiter_GetMovementSpeed
+
+// @f4 0x142539960
+namespace ns_MovementPostUpdateArbiter_GetMovementDirection {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint8_t unk18;
+};
+
+void* MovementPostUpdateArbiter_GetMovementDirection(UnkObject* self) {
+    return &self->unk18;
+}
+}   // namespace ns_MovementPostUpdateArbiter_GetMovementDirection
+
+// @f4 0x142539970
+namespace ns_MovementPostUpdateArbiter_GetRotationSpeed {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint8_t unk28;
+};
+
+void* MovementPostUpdateArbiter_GetRotationSpeed(UnkObject* self) {
+    return &self->unk28;
+}
+}   // namespace ns_MovementPostUpdateArbiter_GetRotationSpeed
+
+// @f4 0x142539c30
+namespace ns_MovementPostUpdateArbiter_StoreLastRequestedDelta {
+// src: REASONED copies three fields and sets the accompanying marker.
+void CopyThreeDwordsAndSetMarkerAt7C(uint8_t* fields, const uint32_t* source) {
+    *reinterpret_cast<uint32_t*>(fields + 112) = source[0];
+    *reinterpret_cast<uint32_t*>(fields + 116) = source[1];
+    *reinterpret_cast<uint32_t*>(fields + 120) = source[2];
+    fields[124] = 1;
+}
+}   // namespace ns_MovementPostUpdateArbiter_StoreLastRequestedDelta
+
+// @f4 0x142539c50
+namespace ns_AutoRegisterCreator_ctor_MovementPostUpdateArbiter {
+class BSFixedString;
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class MovementArbiter;
+class MovementPostUpdateArbiter;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(BSFixedString& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter > {
+public:
+    AutoRegisterFactory(BSFixedString& key)
+    {
+        IBSTCreator<MovementArbiter>* creator = this;
+        BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > > {
+public:
+    AutoRegisterCreator(BSFixedString& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<MovementPostUpdateArbiter, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterCreator(BSFixedString& key)
+    : AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_MovementPostUpdateArbiter
+
+// @f4 0x142539ca0
+namespace ns_AutoRegisterFactory_ctor_MovementPostUpdateArbiter {
+class BSFixedString;
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class MovementArbiter;
+class MovementPostUpdateArbiter;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(BSFixedString& key, IBSTCreator<MovementArbiter>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_MovementControllerNPC_2();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(BSFixedString& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter >, BSTCreateFactoryManager<BSFixedString, MovementArbiter, 32 > >::AutoRegisterFactory(BSFixedString& key)
+{
+    IBSTCreator<MovementArbiter>* creator = this;
+    BSTSingletonImplicit_QInstance_MovementControllerNPC_2()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_MovementPostUpdateArbiter
+
+// @f4 0x142539cf0
+namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor {
+// Vtables stored into the object during construction.
+extern void* AutoRegisterFactory_vftable_581;
+extern void* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
+
+struct FactoryBase {
+    void* field_00;
+    void* field_08;
+};
+
+// Auto-registering creator: only the vtable pointer is touched here.
+struct CreatorObject {
+    void* vtable;
+};
+
+FactoryBase* BSTSingletonImplicit_QInstance_MovementControllerNPC_2(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(void* subobject, void* manager, CreatorObject** owner);
+void MovementArbiter_RegisterSaveType(bool flag, void* manager);
+
+// Constructs the creator: registers it with the factory manager
+// under the factory vtable, then switches to the creator's own vtable and finishes the registration.
+CreatorObject* AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor(CreatorObject* object, void* manager, bool flag)
+{
+    object->vtable = &AutoRegisterFactory_vftable_581;
+    CreatorObject* self = object;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementControllerNPC_2(object);
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementArbiter(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
+    MovementArbiter_RegisterSaveType(flag, manager);
+    return object;
+}
+}   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_ctor
+
+// @f4 0x142539d90
+namespace ns_MovementPostUpdateArbiter_StateData_ctor {
+struct Object;
+
+struct Object
+{
+    float m0; // +0x0
+    float m4; // +0x4
+    float m8; // +0x8
+    uint8_t padc[0x4];
+    float m10; // +0x10
+    float m14; // +0x14
+    float m18; // +0x18
+    uint8_t pad1c[0x4];
+    int m20; // +0x20
+    uint8_t pad24[0xc];
+    int m30; // +0x30
+    uint8_t pad34[0xc];
+    float m40; // +0x40
+    float m44; // +0x44
+    float m48; // +0x48
+    float m4c; // +0x4c
+    float m50; // +0x50
+    float m54; // +0x54
+    int m58; // +0x58
+};
+
+extern float NiPoint3_ZERO_2;
+extern float NiPoint3_ZERO_y;
+extern float NiPoint3_ZERO_z;
+
+Object* MovementPostUpdateArbiter_StateData_ctor(Object* apArg1)
+{
+    apArg1->m0 = NiPoint3_ZERO_2;
+    apArg1->m4 = NiPoint3_ZERO_y;
+    apArg1->m8 = NiPoint3_ZERO_z;
+    apArg1->m10 = NiPoint3_ZERO_2;
+    apArg1->m14 = NiPoint3_ZERO_y;
+    (&apArg1->m18)[0] = NiPoint3_ZERO_z;
+    apArg1->m20 = 0;
+    apArg1->m30 = 0;
+    apArg1->m40 = NiPoint3_ZERO_2;
+    apArg1->m44 = NiPoint3_ZERO_y;
+    apArg1->m48 = NiPoint3_ZERO_z;
+    apArg1->m4c = NiPoint3_ZERO_2;
+    apArg1->m50 = NiPoint3_ZERO_y;
+    apArg1->m54 = NiPoint3_ZERO_z;
+    (&apArg1->m58)[0] = 0;
+    apArg1->m0 = NiPoint3_ZERO_2;
+    apArg1->m4 = NiPoint3_ZERO_y;
+    apArg1->m8 = NiPoint3_ZERO_z;
+    apArg1->m10 = NiPoint3_ZERO_2;
+    apArg1->m14 = NiPoint3_ZERO_y;
+    (&apArg1->m18)[0] = NiPoint3_ZERO_z;
+    apArg1->m20 = 0;
+    apArg1->m30 = 0;
+    return apArg1;
+}
+}   // namespace ns_MovementPostUpdateArbiter_StateData_ctor
+
+// @f4 0x142539e90
+namespace ns_AutoRegisterCreator_dtor_MovementPostUpdateArbiter {
+// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
+
+extern "C" {
+    extern char IBSTCreator_MovementArbiter_vftable[];
+}
+
+void AutoRegisterCreator_dtor(void* self)
+{
+    *(void**)self = IBSTCreator_MovementArbiter_vftable;
+}
+}   // namespace ns_AutoRegisterCreator_dtor_MovementPostUpdateArbiter
+
+// @f4 0x142539ea0
+namespace ns_AutoRegisterFactory_dtor_MovementPostUpdateArbiter {
+// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
+
+extern "C" {
+    extern char IBSTCreator_MovementArbiter_vftable[];
+}
+
+void AutoRegisterFactory_dtor(void* self)
+{
+    *(void**)self = IBSTCreator_MovementArbiter_vftable;
+}
+}   // namespace ns_AutoRegisterFactory_dtor_MovementPostUpdateArbiter
+
+// @f4 0x142539eb0
+namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor {
+// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
+
+extern "C" {
+    extern char IBSTCreator_MovementArbiter_vftable[];
+}
+
+void AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor(void* self)
+{
+    *(void**)self = IBSTCreator_MovementArbiter_vftable;
+}
+}   // namespace ns_AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_dtor
+
+// @f4 0x142539ec0
+namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_dtor {
+// BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
+
+extern "C" {
+    extern char IBSTCreator_MovementArbiter_vftable[];
+}
+
+void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_dtor(void* self)
+{
+    *(void**)self = IBSTCreator_MovementArbiter_vftable;
+}
+}   // namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_dtor
+
+// @f4 0x142539ef0
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class MovementArbiter;
+
+// src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter
+
+// @f4 0x142539f40
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPostUpdateArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class MovementArbiter;
+
+// src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterFactory_scalar_deleting_dtor_MovementPostUpdateArbiter(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_MovementPostUpdateArbiter(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPostUpdateArbiter
+
+// @f4 0x142539f90
+namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+class MovementArbiter;
+
+// src: RTTI (IBSTCreator<MovementArbiter>, vtable slot 0 is its scalar deleting destructor)
+template <class T>
+class IBSTCreator
+{
+public:
+	virtual ~IBSTCreator() {}
+
+	void* AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter(unsigned int flags);
+};
+
+template <>
+void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter(unsigned int flags)
+{
+	this->IBSTCreator::~IBSTCreator();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_AutoRegisterMovementArbiterCreator_scalar_deleting_dtor_MovementPostUpdateArbiter
+
+// @f4 0x142539fe0
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPostUpdateArbiter {
+class MovementArbiter;
+
+// Interface for factory creators producing objects of type T0.
+template <class T0>
+class IBSTCreator
+{
+public:
+    virtual ~IBSTCreator() {}
+};
+
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+
+// src: RTTI, vtable slot 0 (the scalar deleting destructor) of
+//   BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>
+// The derived destructor is empty, so only the IBSTCreator vtable store remains.
+IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_ScalarDeletingDestructor(IBSTCreator<MovementArbiter>* object, uint32_t flags)
+{
+    object->IBSTCreator<MovementArbiter>::~IBSTCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPostUpdateArbiter
+
+// @f4 0x14253a030
+namespace ns_IMovementDeltaStore_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// The base class destructor, called on this object.
+void IMovementInterface_dtor(void* object);
+
+// src: RTTI (IMovementDeltaStore, vtable slot 0 is its scalar deleting destructor)
+class IMovementDeltaStore
+{
+public:
+	virtual ~IMovementDeltaStore() { IMovementInterface_dtor(this); }
+
+	void* IMovementDeltaStore_scalar_deleting_dtor(unsigned int flags);
+};
+
+void* IMovementDeltaStore::IMovementDeltaStore_scalar_deleting_dtor(unsigned int flags)
+{
+	this->IMovementDeltaStore::~IMovementDeltaStore();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_IMovementDeltaStore_scalar_deleting_dtor
+
+// @f4 0x14253a090
+namespace ns_IMovementQueryDeltas_scalar_deleting_dtor {
+// The game's heap: a lazily initialised singleton (state 2 = ready).
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+// The base class destructor, called on this object.
+void IMovementInterface_dtor(void* object);
+
+// src: RTTI (IMovementQueryDeltas, vtable slot 0 is its scalar deleting destructor)
+class IMovementQueryDeltas
+{
+public:
+	virtual ~IMovementQueryDeltas() { IMovementInterface_dtor(this); }
+
+	void* IMovementQueryDeltas_scalar_deleting_dtor(unsigned int flags);
+};
+
+void* IMovementQueryDeltas::IMovementQueryDeltas_scalar_deleting_dtor(unsigned int flags)
+{
+	this->IMovementQueryDeltas::~IMovementQueryDeltas();
+	if (flags & 1) {
+		if (MemoryManager_Instance_uiinitFence != 2)
+			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+	}
+	return this;
+}
+}   // namespace ns_IMovementQueryDeltas_scalar_deleting_dtor
+
+// @f4 0x14253a0f0
+namespace ns_MovementPostUpdateArbiter_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void MovementPostUpdateArbiter_dtor(void*, int);
+
+void* MovementPostUpdateArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    MovementPostUpdateArbiter_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_MovementPostUpdateArbiter_scalar_deleting_dtor
+
+// @f4 0x14253a1b0
+namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Create {
+class MemoryManager {
+public:
+    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
+};
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class MovementArbiter;
+
+class MovementPostUpdateArbiter;
+
+template <class TDerived, class TBase> struct BSTDerivedCreator;
+
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
+MovementArbiter* MovementPostUpdateArbiter_ctor(void* memory);  // MovementPostUpdateArbiter's constructor; returns the new object
+
+// src: RTTI (slot 1 of BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>'s vtable, shared by the factory classes built on it). Makes a new MovementPostUpdateArbiter on the
+// engine heap for this creator.
+MovementArbiter* Create(BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>* creator)
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    if (memory) {
+        return MovementPostUpdateArbiter_ctor(memory);
+    }
+    return 0;
+}
+}   // namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Create
+
+// @f4 0x14253a200
+#pragma push_macro("MovementArbiter_DESTRUCTOR_DECLARED")
+namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy {
+// src: BSTDerivedCreator RTTI identifies the product's base interface.
+
+#ifndef MovementArbiter_DESTRUCTOR_DECLARED
+#define MovementArbiter_DESTRUCTOR_DECLARED
+class MovementArbiter {
+public:
+    virtual ~MovementArbiter();
+};
+#endif
+
+void BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy(void*, MovementArbiter* product)
+{
+    delete product;
+}
+}   // namespace ns_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_Destroy
+#pragma pop_macro("MovementArbiter_DESTRUCTOR_DECLARED")
+
+// @f4 0x142b3c8c0
+namespace ns_init_IMovementDeltaStore_TypeString {
+class BSFixedString;
+
+extern BSFixedString IMovementDeltaStore_TypeString;
+extern BSFixedString* BSFixedString_ctor_char(BSFixedString* string, const char* text);
+extern int atexit_atonexit(void (*callback)());
+extern void atexit_IMovementDeltaStore_TypeString();
+
+// src: The initializer's string literal supplies the name.
+void InitializeIMovementDeltaStoreFixedString()
+{
+    BSFixedString_ctor_char(&IMovementDeltaStore_TypeString, "IMovementDeltaStore");
+    atexit_atonexit(atexit_IMovementDeltaStore_TypeString);
+}
+}   // namespace ns_init_IMovementDeltaStore_TypeString
+
+// @f4 0x142b3c8f0
+namespace ns_init_IMovementQueryDeltas_TypeString {
+class BSFixedString;
+
+extern BSFixedString IMovementQueryDeltas_TypeString;
+extern void BSFixedString_ctor_char(BSFixedString* value, const char* text);
+extern void atexit_IMovementQueryDeltas_TypeString();
+extern int atexit_atonexit(void (*cleanup)());
+
+void init_IMovementQueryDeltas_TypeString()
+{
+    BSFixedString_ctor_char(&IMovementQueryDeltas_TypeString, "IMovementQueryDeltas");
+    atexit_atonexit(atexit_IMovementQueryDeltas_TypeString);
+}
+}   // namespace ns_init_IMovementQueryDeltas_TypeString
+
+// @f4 0x142b3c920
+namespace ns_init_DEG_15_MovementPostUpdateArbiter {
+extern float DEG_1_MovementPostUpdateArbiter;
+extern float real_41700000;
+extern float DEG_15_MovementPostUpdateArbiter;
+
+void init_DEG_15_MovementPostUpdateArbiter()
+{
+	DEG_15_MovementPostUpdateArbiter = real_41700000 * DEG_1_MovementPostUpdateArbiter;
+}
+}   // namespace ns_init_DEG_15_MovementPostUpdateArbiter
+
+// @f4 0x142b3c940
+namespace ns_init_DEG_1_MovementPostUpdateArbiter {
+extern float DEG_TO_RAD_MovementPostUpdateArbiter;
+extern float DEG_1_MovementPostUpdateArbiter;
+
+void init_DEG_1_MovementPostUpdateArbiter()
+{
+    DEG_1_MovementPostUpdateArbiter = DEG_TO_RAD_MovementPostUpdateArbiter;
+}
+}   // namespace ns_init_DEG_1_MovementPostUpdateArbiter
+
+// @f4 0x142b3ca80
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter {
+extern float DEG_15_MovementPostUpdateArbiter;
+extern float fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter()
+{
+    fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter = DEG_15_MovementPostUpdateArbiter;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementPostUpdateArbiter
+
+// @f4 0x142b3caa0
+namespace ns_init_Movement_Constants_fSmallAngleS_MovementPostUpdateArbiter {
+extern float DEG_1_MovementPostUpdateArbiter;
+extern float fSmallAngleS_MovementPostUpdateArbiter;
+
+void init_Movement_Constants_fSmallAngleS_MovementPostUpdateArbiter()
+{
+    fSmallAngleS_MovementPostUpdateArbiter = DEG_1_MovementPostUpdateArbiter;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementPostUpdateArbiter
+
+// @f4 0x142b3cac0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPostUpdateArbiter {
+extern float DEG_1_MovementPostUpdateArbiter;
+extern float fSmallAngleSpeedS_MovementPostUpdateArbiter;
+
+void init_Movement_Constants_fSmallAngleSpeedS_MovementPostUpdateArbiter()
+{
+    fSmallAngleSpeedS_MovementPostUpdateArbiter = DEG_1_MovementPostUpdateArbiter;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPostUpdateArbiter
+
+// @f4 0x142c03250
+namespace ns_atexit_IMovementDeltaStore_TypeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char IMovementDeltaStore_TypeString;
+void BSFixedString_dtor(void *object);
+
+void atexit_IMovementDeltaStore_TypeString() { BSFixedString_dtor(&IMovementDeltaStore_TypeString); }
+}   // namespace ns_atexit_IMovementDeltaStore_TypeString
+
+// @f4 0x142c03260
+namespace ns_atexit_IMovementQueryDeltas_TypeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char IMovementQueryDeltas_TypeString;
+void BSFixedString_dtor(void *object);
+
+void atexit_IMovementQueryDeltas_TypeString() { BSFixedString_dtor(&IMovementQueryDeltas_TypeString); }
+}   // namespace ns_atexit_IMovementQueryDeltas_TypeString
+
+// @f4 0x142c03270
+namespace ns_atexit_autoRegisterMovementPostUpdateArbiter {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_MovementArbiter_vftable;
+extern void* autoRegisterMovementPostUpdateArbiter;
+
+void atexit_autoRegisterMovementPostUpdateArbiter()
+{
+    autoRegisterMovementPostUpdateArbiter = &IBSTCreator_MovementArbiter_vftable;
+}
+}   // namespace ns_atexit_autoRegisterMovementPostUpdateArbiter
+
+// @f4 0x142c03280
+namespace ns_atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char typeString_MovementPostUpdateArbiter;
+void BSFixedString_dtor(void *object);
+
+void atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString() { BSFixedString_dtor(&typeString_MovementPostUpdateArbiter); }
+}   // namespace ns_atexit_MovementPostUpdateArbiter_QClassArbiterType_typeString

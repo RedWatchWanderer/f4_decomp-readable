@@ -1,0 +1,785 @@
+// Functions of game/ai/AIProcess_MiddleHigh in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include "NiPoint3.h"
+#include <string.h>
+#include <intrin.h>
+#include <math.h>
+
+// @f4 0x140e725c0
+namespace ns_AIProcess_GenerateStanceData {
+// src: PC_PDB_2019 0x140e725c0
+
+enum ACTOR_STANCE { ACTOR_STANCE_COUNT = 6 };
+enum ACTOR_STANCE_MODIFIER { ACTOR_STANCE_MODIFIER_COUNT = 2 };
+
+unsigned int GetStanceKey(ACTOR_STANCE aeStance, ACTOR_STANCE_MODIFIER aeModifier);
+
+// AnimationStanceNodeLocationData<NiPoint3>'s unset location
+extern "C" NiPoint3 NiPoint3_ZERO_2;
+// the stance height used when an actor has no data for a stance
+extern "C" float real_bf800000;
+
+template <class T>
+class AnimationStanceNodeLocationData {
+public:
+    ~AnimationStanceNodeLocationData();
+
+    T Location;
+    char pad0C[0x18];
+};
+
+struct AnimationStanceData {
+    unsigned int uiKey;
+    AnimationStanceNodeLocationData<NiPoint3> LocationData;
+};
+
+class AnimationStanceDataArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    __forceinline void clear() {
+        AnimationStanceData* pData = (AnimationStanceData*)data;
+        if (pData) {
+            unsigned int uiSize = size;
+            for (unsigned int i = 0; i < uiSize; ++i) pData[i].LocationData.~AnimationStanceNodeLocationData();
+            Deallocate();
+            size = 0;
+        }
+    }
+    unsigned int find(unsigned int auiKey) const {
+        unsigned int uiIndex = 0xFFFFFFFF;
+        unsigned int uiSize = size;
+        for (unsigned int i = 0; i < uiSize && uiIndex == 0xFFFFFFFF; ++i) {
+            if (auiKey == ((const AnimationStanceData*)data)[i].uiKey) uiIndex = i;
+        }
+        return uiIndex;
+    }
+};
+
+class AnimationStanceDataProvider {
+public:
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void GetStanceData(void* apGraph, AnimationStanceDataArray& arStanceData);
+};
+
+class MiddleHighProcessData {
+public:
+    char pad00[0x350];
+    AnimationStanceDataProvider* pStanceDataProvider;   // 0x350
+    AnimationStanceDataArray StanceData;                // 0x358
+    float fStanceHeight[6][2];                          // 0x370
+    float fStanceBaseHeight;                            // 0x3a0
+};
+
+class TESRace {
+public:
+    char pad00[0x278];
+    float fHeightScale;                                 // 0x278
+};
+
+class TESObjectREFR {
+public:
+    float GetScale() const;
+
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual void Unk_3D();
+    virtual void Unk_3E();
+    virtual void Unk_3F();
+    virtual void Unk_40();
+    virtual void Unk_41();
+    virtual void Unk_42();
+    virtual void Unk_43();
+    virtual void Unk_44();
+    virtual void Unk_45();
+    virtual void Unk_46();
+    virtual void Unk_47();
+    virtual void Unk_48();
+    virtual void Unk_49();
+    virtual void Unk_4A();
+    virtual void Unk_4B();
+    virtual void Unk_4C();
+    virtual void Unk_4D();
+    virtual void Unk_4E();
+    virtual void Unk_4F();
+    virtual void Unk_50();
+    virtual void Unk_51();
+    virtual void Unk_52();
+    virtual void Unk_53();
+    virtual void Unk_54();
+    virtual void Unk_55();
+    virtual void Unk_56();
+    virtual void Unk_57();
+    virtual void Unk_58();
+    virtual void Unk_59();
+    virtual void Unk_5A();
+    virtual void Unk_5B();
+    virtual void Unk_5C();
+    virtual void Unk_5D();
+    virtual void Unk_5E();
+    virtual void Unk_5F();
+    virtual void Unk_60();
+    virtual void Unk_61();
+    virtual void Unk_62();
+    virtual void Unk_63();
+    virtual void Unk_64();
+    virtual void Unk_65();
+    virtual void Unk_66();
+    virtual void Unk_67();
+    virtual void Unk_68();
+    virtual void Unk_69();
+    virtual void Unk_6A();
+    virtual void Unk_6B();
+    virtual void Unk_6C();
+    virtual void Unk_6D();
+    virtual void Unk_6E();
+    virtual void Unk_6F();
+    virtual void Unk_70();
+    virtual void Unk_71();
+    virtual void Unk_72();
+    virtual void Unk_73();
+    virtual void Unk_74();
+    virtual void Unk_75();
+    virtual void Unk_76();
+    virtual void Unk_77();
+    virtual void Unk_78();
+    virtual void Unk_79();
+    virtual void Unk_7A();
+    virtual void Unk_7B();
+    virtual void Unk_7C();
+    virtual void Unk_7D();
+    virtual void Unk_7E();
+    virtual void Unk_7F();
+    virtual void Unk_80();
+    virtual void Unk_81();
+    virtual void Unk_82();
+    virtual void Unk_83();
+    virtual void Unk_84();
+    virtual void Unk_85();
+    virtual void Unk_86();
+    virtual void Unk_87();
+    virtual void Unk_88();
+    virtual void Unk_89();
+    virtual void Unk_8A();
+    virtual void* GetAnimationGraph(unsigned int auiIndex) const;   // 0x458
+    virtual void Unk_8C();
+    virtual void Unk_8D();
+    virtual void Unk_8E();
+    virtual void Unk_8F();
+    virtual void Unk_90();
+    virtual TESRace* GetVisualsRace() const;                        // 0x488
+};
+
+class Actor : public TESObjectREFR {
+public:
+    float GetHeight() const;
+};
+
+class AIProcess;
+
+struct EquippedItemHeightFunctor {
+    const Actor* const* ppActor;
+};
+
+void AIProcess_ForEachEquippedItem_lambda_88b1d2a3(AIProcess* apThis, unsigned char aucSlotCount, const EquippedItemHeightFunctor& arFunctor);
+struct ClearEquippedItemHeightFunctor {};
+
+void AIProcess_ForEachEquippedWeapon_lambda_282d8ff6(AIProcess* apThis, const ClearEquippedItemHeightFunctor& arFunctor);
+
+class AIProcess {
+public:
+    void GenerateStanceData(const Actor& arActor);
+
+    void* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;                 // 0x08
+};
+
+void AIProcess::GenerateStanceData(const Actor& arActor) {
+    if (!pMiddleHigh) return;
+    void* pGraph = arActor.GetAnimationGraph(0);
+    MiddleHighProcessData* pData = pMiddleHigh;
+    if (pData->pStanceDataProvider && pGraph) {
+        pData->pStanceDataProvider->GetStanceData(pGraph, pData->StanceData);
+        const Actor* pActor = &arActor;
+        EquippedItemHeightFunctor functor = {&pActor};
+        AIProcess_ForEachEquippedItem_lambda_88b1d2a3(this, 43, functor);
+        float fHeight = arActor.GetHeight();
+        float fRaceScale = arActor.GetVisualsRace()->fHeightScale;
+        float fRaceHeight = arActor.GetScale() * fRaceScale;
+        float fBase;
+        if (fRaceHeight > 0.0f && fHeight - fRaceHeight > 0.0f) {
+            fBase = fHeight - fRaceHeight;
+        } else {
+            fBase = 0.0f;
+        }
+        float fDefault = real_bf800000;
+        pMiddleHigh->fStanceBaseHeight = fBase;
+        for (unsigned int uiStance = 0; uiStance < ACTOR_STANCE_COUNT; ++uiStance) {
+            for (unsigned int uiModifier = 0; uiModifier < ACTOR_STANCE_MODIFIER_COUNT; ++uiModifier) {
+                unsigned int uiKey = GetStanceKey((ACTOR_STANCE)uiStance, (ACTOR_STANCE_MODIFIER)uiModifier);
+                float fValue;
+                MiddleHighProcessData* pMH = pMiddleHigh;
+                const NiPoint3* pLocation = 0;
+                if (pMH) {
+                    unsigned int uiIndex = pMH->StanceData.find(uiKey);
+                    if (uiIndex < pMH->StanceData.size) {
+                        pLocation = &((AnimationStanceData*)pMH->StanceData.data)[uiIndex].LocationData.Location;
+                    }
+                }
+                if (pLocation && (NiPoint3_ZERO_2.x != pLocation->x || NiPoint3_ZERO_2.y != pLocation->y ||
+                                  NiPoint3_ZERO_2.z != pLocation->z)) {
+                    fValue = pMH->fStanceBaseHeight + pLocation->z;
+                    if (fValue >= fHeight) fValue = fHeight;
+                } else {
+                    fValue = fDefault;
+                }
+                pMH->fStanceHeight[uiStance][uiModifier] = fValue;
+            }
+        }
+    } else {
+        pData->StanceData.clear();
+        AIProcess_ForEachEquippedWeapon_lambda_282d8ff6(this, ClearEquippedItemHeightFunctor());
+        float (*pHeight)[2] = pMiddleHigh->fStanceHeight;
+        const size_t halfStanceCount = ACTOR_STANCE_COUNT / 2;
+        memset(pHeight, 0, halfStanceCount * sizeof(*pHeight));
+        memset(pHeight + halfStanceCount, 0, (ACTOR_STANCE_COUNT - halfStanceCount) * sizeof(*pHeight));
+    }
+}
+}   // namespace ns_AIProcess_GenerateStanceData
+
+// @f4 0x140e73f80
+namespace ns_AIProcess_UpdateKnockState {
+struct Actor;
+struct AIProcess;
+struct SceneObject;
+struct AnimationGraph;
+struct AnimationData;
+struct ActionQueue;
+struct ActionSource;
+struct FixedString
+{
+    const char* data;
+};
+
+struct Point
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct SceneObject
+{
+    unsigned char objectState[0xa0];
+    Point position;
+    unsigned char childState[0x7c];
+    SceneObject** children;
+    uint16_t childCapacity;
+    uint16_t childCount;
+
+    SceneObject* GetAt(uint32_t index) const { return index < childCount ? children[index] : 0; }
+    SceneObject* GetAtR(uint32_t index) const { return index >= childCount ? 0 : children[index]; }
+};
+
+struct AnimationGraph
+{
+    struct Operations
+    {
+        void (*destroy)(AnimationGraph*, unsigned int);
+    };
+
+    const Operations* operations;
+    volatile long references;
+
+    void Release()
+    {
+        if (!_InterlockedDecrement(&references))
+            operations->destroy(this, 1);
+    }
+};
+
+struct GraphHolder
+{
+    virtual ~GraphHolder();
+    virtual void Reserved1();
+    virtual void Reserved2();
+    virtual void Reserved3();
+    virtual bool GetGraph(AnimationGraph** graph);
+};
+
+struct ActorOperations
+{
+    void* formOperations[14];
+    void (*setTransition)(Actor*, uint32_t);
+    void* actorOperations[82];
+    void (*resetAnimation)(Actor*, uint32_t);
+    void* animationOperations[42];
+    void* (*getAnimationRoot)(Actor*);
+    void* transitionOperations[51];
+    bool (*blocksTransition)(Actor*, bool);
+};
+
+struct ActorHead
+{
+    const ActorOperations* operations;
+    unsigned char formFields[0x40];
+    GraphHolder graph;
+    unsigned char actorState[0xb0];
+    ActionQueue* queue;
+    unsigned char transitionFields[0x20];
+};
+
+struct ActorState
+{
+    void* stateOperations;
+    uint32_t actorStateFlags;
+    uint32_t moreFlags;
+
+    void SetKnockState(uint32_t knockState)
+    {
+        actorStateFlags &= 0xfe1fffff;
+        actorStateFlags |= (knockState & 0xf) << 21;
+    }
+};
+
+struct Actor : ActorHead, ActorState
+{
+    unsigned char conditionState[0x198];
+    uint32_t conditionFlags;
+
+    bool IsHighFlagSet() const { return (conditionFlags >> 31) & 1; }
+};
+
+struct TransitionRuntime
+{
+    unsigned char runtimeState[0x300];
+    uint8_t flags;
+};
+
+struct MiddleHighProcessData
+{
+    unsigned char baseState[0x3e0];
+    TransitionRuntime* runtime;
+    unsigned char actionState[0x48];
+    float knockTimer;
+};
+
+struct AIProcess
+{
+    void* operations;
+    MiddleHighProcessData* pMiddleHigh;
+
+    void UpdateKnockState(Actor& arActor);
+};
+
+struct CollisionObject;
+struct FaceGenAnimationData
+{
+    unsigned char eventState[0x2db];
+    uint8_t active;
+};
+
+struct Settings
+{
+    unsigned char settingsTable[0xb5c];
+    uint32_t blockedForm;
+};
+
+extern FixedString FixedStrings_strBip01Spine;
+extern const float real_bf800000;
+extern const float fExplosionKnockStateExplodeDownTime_uValue_str;
+extern float appTimer_fDelta;
+extern Settings* pPlayer_2;
+extern ActionSource* TaskQueueInterface_pInstance;
+
+void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(AnimationGraph* graph, bool* hasRagdoll);
+void BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints(AnimationGraph* graph, bool* constraintsUpdated);
+void* TESObjectREFR_Get3D_void(Actor* actor);
+SceneObject* ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(Actor* actor, const uint32_t* index, bool allowCached, uint32_t flags);
+const char* BSFixedString_QString(const FixedString* name);
+CollisionObject* TESObjectREFR_GetActorBone(Actor* actor, void* root, const char* name);
+bool bhkUtilFunctions_GetFaceUp(CollisionObject* collision, uint32_t mode);
+float NiPoint3_GetZAngleFromVector(const Point* movedir);
+void Actor_SetHeading_float(Actor* actor, float angle);
+void ExtraDataList_SetRagDollData(ActionQueue* queue, uint32_t kind);
+uint32_t* TESObjectREFR_GetHandle(Actor* actor, uint32_t* form);
+bool Actor_IsRagdollAtRest(Actor* actor);
+void TaskQueueInterface_QueueGetUpFromKnock(ActionSource* source, Actor* actor);
+AnimationData* Actor_GetBodyPartData(Actor* actor);
+const FixedString* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(AnimationData* data, uint32_t index);
+void* BSUtilities_GetObjectByName(void* root, const FixedString* name, bool recurse, bool includeHidden);
+FaceGenAnimationData* AIProcess_GetFaceAnimationData(AIProcess* controller, Actor* actor);
+void BSFaceGenAnimationData_SetDead(FaceGenAnimationData* event, bool active, uint32_t flags);
+void SetupKnockOutCharController(Actor* actor);
+
+void AIProcess::UpdateKnockState(Actor& arActor)
+{
+    if (!pMiddleHigh)
+        return;
+
+    const uint32_t knockState = (arActor.actorStateFlags >> 21) & 0xf;
+    if (!knockState)
+        return;
+
+    bool hasRagdoll = false;
+    AnimationGraph* graph = 0;
+    if (arActor.graph.GetGraph(&graph))
+        BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_HasRagdollFunctor(graph, &hasRagdoll);
+    if (graph)
+        graph->Release();
+
+    switch (knockState)
+    {
+    case 5:
+        if (!hasRagdoll)
+        {
+            void* root = TESObjectREFR_Get3D_void(&arActor);
+            const uint32_t parentIndex = 0x12;
+            SceneObject* parent = ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(&arActor, &parentIndex, false, 0);
+            if (parent)
+            {
+                SceneObject* child = parent->childCount <= 0 ? 0 : parent->children[0];
+                const uint32_t targetIndex = 1;
+                SceneObject* target = ActorUtils_GetBodyPart3D_Actor_BGSBodyPartDefs_LIMB_ENUM_bool_bool(&arActor, &targetIndex, false, 0);
+                if (target)
+                {
+                    const MiddleHighProcessData* current = pMiddleHigh;
+
+                    Point movedir = {target->position.x - child->position.x,
+                                   target->position.y - child->position.y,
+                                   target->position.z - child->position.z};
+                    TransitionRuntime* runtime = 0;
+                    if (current)
+                        runtime = current->runtime;
+                    if (!(runtime->flags & 1))
+                    {
+                        const char* name = BSFixedString_QString(&FixedStrings_strBip01Spine);
+                        CollisionObject* collision = TESObjectREFR_GetActorBone(&arActor, root, name);
+                        if (collision && bhkUtilFunctions_GetFaceUp(collision, 0))
+                        {
+                            movedir.x *= real_bf800000;
+                            movedir.y *= real_bf800000;
+                            movedir.z *= real_bf800000;
+                        }
+                    }
+                    arActor.SetKnockState(0);
+                    if (movedir.x != 0.0f || movedir.y != 0.0f)
+                        Actor_SetHeading_float(&arActor, NiPoint3_GetZAngleFromVector(&movedir));
+                }
+            }
+
+            bool constraintsUpdated = false;
+            AnimationGraph* currentGraph = 0;
+            if (arActor.graph.GetGraph(&currentGraph))
+                BSAnimationGraphManager_ForEachAnimationGraph_RagdollSystemUtils_UpdateRagdollConstraints(currentGraph, &constraintsUpdated);
+            if (currentGraph)
+                currentGraph->Release();
+
+            arActor.SetKnockState(6);
+        }
+        arActor.operations->setTransition(&arActor, 4);
+        ExtraDataList_SetRagDollData(arActor.queue, 0);
+        break;
+
+    case 3:
+        if ((arActor.actorStateFlags & 0x1e0000) == 0xe0000)
+            break;
+    case 1:
+        if (!arActor.operations->blocksTransition(&arActor, true) &&
+            !arActor.IsHighFlagSet())
+        {
+            const uint32_t blockedForm = pPlayer_2->blockedForm;
+            uint32_t form;
+            if (*TESObjectREFR_GetHandle(&arActor, &form) != blockedForm &&
+                (Actor_IsRagdollAtRest(&arActor) || !(pMiddleHigh->knockTimer > 0.0f)))
+            {
+                arActor.SetKnockState(8);
+                TaskQueueInterface_QueueGetUpFromKnock(TaskQueueInterface_pInstance, &arActor);
+                pMiddleHigh->knockTimer = 0.0f;
+                break;
+            }
+        }
+        pMiddleHigh->knockTimer -= appTimer_fDelta;
+        break;
+
+    case 2:
+    case 4:
+        if (!hasRagdoll)
+        {
+            AnimationData* animation = Actor_GetBodyPartData(&arActor);
+            if (animation)
+            {
+                const FixedString* name = BGSBodyPartData_GetBodyPart_BGSBodyPartDefs_LIMB_ENUM(animation, 0);
+                if (name && BSFixedString_QString(name))
+                {
+                    void* root = arActor.operations->getAnimationRoot(&arActor);
+                    if (BSUtilities_GetObjectByName(root, name, true, true))
+                        break;
+                }
+            }
+        }
+
+        arActor.operations->resetAnimation(&arActor, 0);
+        pMiddleHigh->knockTimer = fExplosionKnockStateExplodeDownTime_uValue_str;
+        arActor.SetKnockState(knockState == 4 ? 3 : 1);
+
+
+        FaceGenAnimationData* event = AIProcess_GetFaceAnimationData(this, &arActor);
+        if (event && !event->active)
+            BSFaceGenAnimationData_SetDead(event, true, 0);
+        SetupKnockOutCharController(&arActor);
+        break;
+    }
+}
+}   // namespace ns_AIProcess_UpdateKnockState
+
+// @f4 0x140e75800
+namespace ns_AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo {
+struct AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct {
+    uint64_t unk00;
+    uint8_t* unk08;
+};
+
+extern "C" void AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo(AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo_Struct* self, float a, float b)
+{
+    uint8_t* p = self->unk08;
+    if (b < a) {
+        p[0x4B6] = 0;
+        p = self->unk08;
+        *reinterpret_cast<float*>(p + 0x41C) = b;
+    } else {
+        p[0x4B6] = 1;
+        p = self->unk08;
+        *reinterpret_cast<float*>(p + 0x41C) = a;
+    }
+}
+}   // namespace ns_AIProcess_CalculateAndStoreWalkingFurnitureEntryInfo
+
+// @f4 0x140e79ea0
+namespace ns_AIProcess_CheckRangeWaypointIdleTimer {
+extern float AITimer_fTimer;
+
+struct Actor
+{
+    char pad00[0x464];
+    float value;
+};
+
+struct Holder
+{
+    bool AIProcess_CheckRangeWaypointIdleTimer();
+
+    char pad00[8];
+    Actor* actor;     // 0x08
+};
+
+bool Holder::AIProcess_CheckRangeWaypointIdleTimer()
+{
+    if (actor)
+    {
+        if (actor->value - AITimer_fTimer <= 0.0f)
+            return true;
+    }
+    return false;
+}
+}   // namespace ns_AIProcess_CheckRangeWaypointIdleTimer
+
+// @f4 0x140e7a670
+namespace ns_AIProcess_UpdateTimers {
+// src: PC_PDB_2019 0x140e7a670 (declaration types; members are read and written at byte offsets)
+
+void AIProcess_UpdateHitReactionTimer(uint8_t*, float);
+void AIProcess_EndDeferredKill(uint8_t*, bool, uint8_t*);
+void AIProcess_UpdateMountDismountTimer(uint8_t*, uint8_t*, float);
+
+void AIProcess_UpdateTimers(uint8_t* self, uint8_t* a1, float a2)
+{
+    float v0;
+    uint64_t v1;
+    float v2;
+    uint64_t v3;
+    uint64_t t0;
+    float t1;
+    uint64_t t2;
+    uint64_t t3;
+    float t4;
+    uint64_t t5;
+    if ((*(uint64_t*)(self + 0x8) != (uint64_t)0)) {
+        if ((*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x488) > 0)) {
+            if (((*(uint32_t*)(a1 + 0x130) & 0x1c000) == 0)) {
+                if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x4b5) == (uint8_t)0x0)) {
+                    *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454) = (*(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454) - a2);
+                    if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454))) {
+                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8) + 0x454) = 0;
+                        AIProcess_EndDeferredKill(self, false, a1);
+                    }
+                }
+            }
+        }
+    }
+    t0 = *(uint64_t*)(self + 0x8);
+    if ((t0 != (uint64_t)0)) {
+        t1 = *(float*)((uint8_t*)(uint8_t*)t0 + 0x458);
+        if (!(t1 <= 0.0f)) {
+            *(float*)((uint8_t*)(uint8_t*)t0 + 0x458) = (t1 - a2);
+            t2 = *(uint64_t*)(self + 0x8);
+            if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)t2 + 0x458))) {
+                *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x458) = 0;
+                *(uint32_t*)(a1 + 0x43c) = (*(uint32_t*)(a1 + 0x43c) & 0xffffbfffu);
+            }
+            v0 = (t1 - a2);
+        } else {
+            v0 = t1;
+        }
+        v1 = t2;
+    } else {
+        v1 = (uint64_t)0;
+    }
+    t3 = *(uint64_t*)(self + 0x8);
+    if ((t3 != (uint64_t)0)) {
+        t4 = *(float*)((uint8_t*)(uint8_t*)t3 + 0x45c);
+        if (!(t4 <= 0.0f)) {
+            *(float*)((uint8_t*)(uint8_t*)t3 + 0x45c) = (t4 - a2);
+            t5 = *(uint64_t*)(self + 0x8);
+            if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)t5 + 0x45c))) {
+                *(uint32_t*)((uint8_t*)(uint8_t*)t5 + 0x45c) = 0;
+                *(uint32_t*)(a1 + 0x134) = (*(uint32_t*)(a1 + 0x134) & 0xfffffdffu);
+            }
+            v2 = (t4 - a2);
+        } else {
+            v2 = t4;
+        }
+        v3 = t5;
+    } else {
+        v3 = (uint64_t)0;
+    }
+    AIProcess_UpdateMountDismountTimer(self, a1, a2);
+    AIProcess_UpdateHitReactionTimer(self, a2);
+}
+}   // namespace ns_AIProcess_UpdateTimers
+
+// @f4 0x140e817d0
+namespace ns_AIProcess_ProcessMovementBlocked {
+extern void* BSTSingletonSDMBase_pinstanceS_34;
+extern float fMovementBlockedTimer_uValue_str;
+
+struct Timing
+{
+    uint8_t unk00[8];
+    void* link;
+    uint8_t unk10[0x10];
+    float value;
+};
+
+struct Parent
+{
+    uint8_t unk00[0x60];
+    Timing timing;
+};
+
+struct Child;
+
+struct Node
+{
+    uint8_t unk00[8];
+    Parent* parent;
+    uint8_t unk10[8];
+    Timing timing;
+};
+
+float Calendar_GetTimeScale(void* clock);
+float Calendar_GetHour(void* clock);
+void AIProcess_AddToProcedureIndexRunning(Node* node, void* arg, int flag);
+void TESPackage_SetIsCreated(Child* child, bool flag);
+
+static bool HasMoved(float now, float start)
+{
+    return fabsf(now - start) >= fMovementBlockedTimer_uValue_str;
+}
+
+void AIProcess_ProcessMovementBlocked(Node* node, void* arg)
+{
+    bool refresh = true;
+    if (Calendar_GetTimeScale(BSTSingletonSDMBase_pinstanceS_34) > 0.0f)
+    {
+        Parent* parent = node->parent;
+        float start;
+        if (parent)
+        {
+            Timing* timing = parent->timing.link ? &parent->timing : &node->timing;
+            start = timing->value;
+        }
+        else
+            start = node->timing.value;
+        float now = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_34);
+        refresh = fabsf(now - start) >= fMovementBlockedTimer_uValue_str;
+    }
+    if (refresh)
+    {
+        AIProcess_AddToProcedureIndexRunning(node, arg, 1);
+        if (node->timing.link)
+            TESPackage_SetIsCreated((Child*)node->timing.link, true);
+    }
+}
+}   // namespace ns_AIProcess_ProcessMovementBlocked

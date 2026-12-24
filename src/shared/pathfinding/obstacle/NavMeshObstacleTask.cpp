@@ -1,0 +1,1506 @@
+// Functions of shared/pathfinding/obstacle/NavMeshObstacleTask in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSTArray.h"
+#include "BSSpinLock.h"
+#include <cstdint>
+
+// @f4 0x140766510
+namespace ns_lambda_3763db3e_ctor_NavMeshObstacleTask {
+// Capture object for the obstacle-task navigation-mesh operation lambda.
+struct ObstacleTaskCapture {
+    const void* sourceHandleList;  // captured handle-list pointer (pEntry)
+    const void* newEntry;          // captured resource-entry pointer
+};
+
+ObstacleTaskCapture* lambda_3763db3e_ctor_NavMeshObstacleTask(ObstacleTaskCapture* self, const void* sourceHandleList, const void* newEntry)
+{
+    self->sourceHandleList = sourceHandleList;
+    self->newEntry = newEntry;
+    return self;
+}
+}   // namespace ns_lambda_3763db3e_ctor_NavMeshObstacleTask
+
+// @f4 0x140766530
+namespace ns_lambda_3763db3e_operator_call_NavMeshObstacleTask {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool lambda_3763db3e_operator_call_NavMeshObstacleTask(void **item);
+};
+
+bool HolderStub::lambda_3763db3e_operator_call_NavMeshObstacleTask(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_NavMeshObstacleTask
+
+// @f4 0x140766570
+namespace ns_ObstacleTaskNavMeshOperation_PrintDebugText {
+// src: PC_PDB_2019 (enum name)
+enum DEBUGTEXT_LOCATION {
+    DEBUGTEXT_LOCATION_0 = 0  // src: reasoned name
+};
+
+// src: PC_PDB_2019 (enum name), values from the debug strings
+enum OBSTACLE_TASK_TYPE {
+    OBSTACLE_TASK_ADD_OBSTACLE = 0x10,
+    OBSTACLE_TASK_ADD_OBSTACLE_FOR_UPDATE = 0x11,
+    OBSTACLE_TASK_REMOVE_OBSTACLE = 0x20,
+    OBSTACLE_TASK_REMOVE_OBSTACLE_FOR_UPDATE = 0x21,
+    OBSTACLE_TASK_ADD_DOOR = 0x30,
+    OBSTACLE_TASK_REMOVE_DOOR = 0x40
+};
+
+// src: PC_PDB_2019 (class name)
+class IDebugText {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    // src: reasoned name
+    virtual void Printf(DEBUGTEXT_LOCATION location, uint32_t lineCount, const char* format, ...);
+};
+
+// src: PC_PDB_2019 (class name)
+class BSNavmeshObstacleData {
+public:
+    uint64_t unk000;
+    uint64_t unk008;
+    uint64_t unk010;
+    uint64_t unk018;
+    uint64_t unk020;
+    uint64_t unk028;
+    uint64_t unk030;
+    uint64_t unk038;
+    uint64_t unk040;
+    uint64_t unk048;
+    uint64_t unk050;
+    uint64_t unk058;
+    uint64_t unk060;
+    uint64_t unk068;
+    uint64_t unk070;
+    uint64_t unk078;
+    uint64_t unk080;
+    uint64_t unk088;
+    uint64_t unk090;
+    uint64_t unk098;
+    uint64_t unk0A0;
+    uint64_t unk0A8;
+    uint64_t unk0B0;
+    uint64_t unk0B8;
+    uint64_t unk0C0;
+    uint64_t unk0C8;
+    uint64_t unk0D0;
+    uint64_t unk0D8;
+    uint64_t unk0E0;
+    uint64_t unk0E8;
+    uint64_t unk0F0;
+    uint64_t unk0F8;
+    uint64_t unk100;
+    uint64_t unk108;
+    uint64_t unk110;
+    uint32_t id;  // 118 // src: reasoned name
+};
+
+// src: PC_PDB_2019 (class name)
+class ObstacleTaskNavMeshOperation {
+public:
+    // src: PC_PDB_2019 0x140766570
+    void PrintDebugText(DEBUGTEXT_LOCATION location, IDebugText* text);
+
+    BSNavmeshObstacleData* obstacle;  // 00 NiPointer<BSNavmeshObstacleData>
+    OBSTACLE_TASK_TYPE type;          // 08
+};
+
+// src: PC_PDB_2019 0x140766570
+void ObstacleTaskNavMeshOperation::PrintDebugText(DEBUGTEXT_LOCATION location, IDebugText* text)
+{
+    const char* format;
+    switch (type) {
+    case OBSTACLE_TASK_ADD_OBSTACLE:
+        format = "\tAdd Obstacle %08x";
+        break;
+    case OBSTACLE_TASK_ADD_OBSTACLE_FOR_UPDATE:
+        format = "\tAdd Obstacle for Update %08x";
+        break;
+    case OBSTACLE_TASK_REMOVE_OBSTACLE:
+        format = "\tRemove Obstacle %08x";
+        break;
+    case OBSTACLE_TASK_REMOVE_OBSTACLE_FOR_UPDATE:
+        format = "\tRemove Obstacle for Update %08x";
+        break;
+    case OBSTACLE_TASK_ADD_DOOR:
+        format = "\tAdd Door %08x";
+        break;
+    case OBSTACLE_TASK_REMOVE_DOOR:
+        format = "\tRemove Door %08x";
+        break;
+    default:
+        return;
+    }
+    text->Printf(location, 1, format, obstacle->id);
+}
+}   // namespace ns_ObstacleTaskNavMeshOperation_PrintDebugText
+
+// @f4 0x1407666b0
+namespace ns_ObstacleTaskData_dtor {
+struct RefCounted
+{
+    virtual void unk00(int flags) = 0;
+    long refCount;
+};
+
+struct Child
+{
+    uint64_t unk00;
+    uint64_t unk08;
+};
+
+struct Object2;
+
+extern uint8_t ObstacleTaskData_vftable[];
+
+void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_dtor(Child* child);
+void BSTaskJobber_Task_dtor(Object2* obj);
+
+static inline void ReleaseRef(RefCounted* obj)
+{
+    if (obj != 0 && _InterlockedDecrement(&obj->refCount) == 0)
+        obj->unk00(1);
+}
+
+struct Object2
+{
+    void* vtable;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    RefCounted* unk20;
+    RefCounted* unk28;
+    Child unk30;
+
+    __forceinline ~Object2()
+    {
+        vtable = ObstacleTaskData_vftable;
+        BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_dtor(&unk30);
+        ReleaseRef(unk28);
+        ReleaseRef(unk20);
+        BSTaskJobber_Task_dtor(this);
+    }
+};
+
+void ObstacleTaskData_dtor(Object2* obj)
+{
+    obj->~Object2();
+}
+}   // namespace ns_ObstacleTaskData_dtor
+
+// @f4 0x140766ca0
+namespace ns_ObstacleTaskData_SortOperations {
+class ObstacleTaskNavMeshOperation { char pad[0x20]; };
+
+template <class T, class A>
+class BSTArray : public A, public BSTArrayBase {
+};
+
+template <class T, class F, class A>
+unsigned ArrayPartitionRecursive(BSTArray<T, A>& arArray, F& arCompare, unsigned aiLeft, unsigned aiRight);
+
+template <class T, class F, class A>
+void ArrayQuickSortRecursive(BSTArray<T, A>& arArray, F& arCompare, unsigned aiLeft, unsigned aiRight);
+
+template <class T, class F, class A>
+void ArrayQuickSort(BSTArray<T, A>& arArray, F& arCompare)
+{
+    if (arArray.size > 1)
+    {
+        unsigned right = arArray.size - 1;
+        if (right == 0)
+            return;
+        unsigned pivot = ArrayPartitionRecursive<T, F, A>(arArray, arCompare, 0, right);
+        if (pivot != 0)
+            ArrayQuickSortRecursive<T, F, A>(arArray, arCompare, 0, pivot - 1);
+        if (pivot < arArray.size - 1)
+            ArrayQuickSortRecursive<T, F, A>(arArray, arCompare, pivot + 1, right);
+    }
+}
+
+class ObstacleTaskData
+{
+public:
+    char pad[0x30];
+    BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator> Operations;
+
+    static int SortOperationsFunction(const ObstacleTaskNavMeshOperation& a, const ObstacleTaskNavMeshOperation& b);
+    void SortOperations();
+};
+
+// src: PC_PDB_2019 0x140766ca0
+void ObstacleTaskData::SortOperations()
+{
+    ArrayQuickSort<ObstacleTaskNavMeshOperation, int(const ObstacleTaskNavMeshOperation&, const ObstacleTaskNavMeshOperation&), BSTArrayHeapAllocator>(Operations, SortOperationsFunction);
+}
+}   // namespace ns_ObstacleTaskData_SortOperations
+
+// @f4 0x1407671b0
+namespace ns_ObstacleTaskData_GetSrcNavMesh {
+struct RefCountedObject {
+    virtual void unk00(int flags) = 0;
+
+    long refCount;
+};
+
+struct RefHolderSource {
+    uint64_t field00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    RefCountedObject* object;
+};
+
+bool ObstacleTaskData_GetSrcNavMesh(RefHolderSource* source, RefCountedObject** target)
+{
+    RefCountedObject* incoming = source->object;
+    if (incoming != 0) {
+        RefCountedObject* previous = *target;
+        if (incoming != previous) {
+            _InterlockedIncrement(&incoming->refCount);
+            *target = incoming;
+            if (previous != 0 && _InterlockedDecrement(&previous->refCount) == 0)
+                previous->unk00(1);
+        }
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_ObstacleTaskData_GetSrcNavMesh
+
+// @f4 0x140767200
+namespace ns_ObstacleTaskData_GetNewNavMesh {
+struct RefObject
+{
+    virtual void unknown000(uint32_t decrement) = 0;
+    long refCount;
+};
+
+struct Slot
+{
+    RefObject* pointer;
+};
+
+struct Holder
+{
+    uint8_t unknown000[0x28];
+    RefObject* pointer;
+};
+
+bool ObstacleTaskData_GetNewNavMesh(Holder* object, Slot* slot)
+{
+    RefObject* next = object->pointer;
+    if (next != NULL)
+    {
+        RefObject* previous = slot->pointer;
+        if (next != previous)
+        {
+            _InterlockedIncrement(&next->refCount);
+            slot->pointer = next;
+            if (previous != NULL)
+            {
+                if (_InterlockedDecrement(&previous->refCount) == 0)
+                    previous->unknown000(1);
+            }
+        }
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_ObstacleTaskData_GetNewNavMesh
+
+// @f4 0x140767250
+namespace ns_ObstacleTaskData_PrintDebugText {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x18];
+    Object3* m18;
+    uint8_t pad20[0x10];
+    void* m30;
+    uint8_t pad38[0x8];
+    unsigned int m40;
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void vf2();
+    virtual void vf1();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6(int, int, const char*, int);
+};
+
+struct Object3
+{
+    int m0;
+};
+
+extern char string_478[];
+
+void ObstacleTaskNavMeshOperation_PrintDebugText(void*, int, Object2*);
+
+void ObstacleTaskData_PrintDebugText(Object* apArg1, int apArg2, Object2* apText)
+{
+    apText->vf6(apArg2, 1, string_478, apArg1->m18->m0);
+    unsigned int i = 0;
+    if (i < apArg1->m40)
+    {
+        do
+        {
+            ObstacleTaskNavMeshOperation_PrintDebugText((uint8_t*)apArg1->m30 + (((unsigned __int64)i * 3) * 8), apArg2, apText);
+            i++;
+        } while (i < apArg1->m40);
+    }
+}
+}   // namespace ns_ObstacleTaskData_PrintDebugText
+
+// @f4 0x1407672f0
+namespace ns_lambda_7acd94d2_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_7acd94d2_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_7acd94d2_operator_call
+
+// @f4 0x140767370
+namespace ns_lambda_eca1eacd_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_eca1eacd_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(&BSTSingletonSDMBase_pinstanceS_2->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_eca1eacd_operator_call
+
+// @f4 0x140767460
+namespace ns_lambda_3e3cb610_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3e3cb610_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3e3cb610_operator_call
+
+// @f4 0x1407674b0
+namespace ns_lambda_3e3cb610_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3e3cb610_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3e3cb610_helper_func_cdecl
+
+// @f4 0x140767530
+namespace ns_lambda_fb4f5246_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_fb4f5246_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_fb4f5246_operator_call
+
+// @f4 0x140767550
+namespace ns_lambda_fb4f5246_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_fb4f5246_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_fb4f5246_helper_func_cdecl
+
+// @f4 0x1407675c0
+namespace ns_ArrayPartitionRecursive_NavMeshObstacleTask {
+class BSNavmeshObstacleData;
+class BSNavmesh;
+template<class T> class NiPointer { T* ptr; };
+struct BSTSmartPointerIntrusiveRefCount;
+template<class T, class Policy> class BSTSmartPointer { T* pPtr; };
+enum OBSTACLE_TASK_TYPE : int;
+enum OBSTACLE_TASK_RESULT : int;
+class ObstacleTaskNavMeshOperation {
+    NiPointer<BSNavmeshObstacleData> spObstacle;
+    OBSTACLE_TASK_TYPE eType;
+    OBSTACLE_TASK_RESULT eResult;
+    BSTSmartPointer<BSNavmesh, BSTSmartPointerIntrusiveRefCount> spNavMesh;
+};
+
+template <class T, class A>
+class BSTArray : public A, public BSTArrayBase {
+public:
+    T* QBuffer() { return static_cast<T*>(this->data); }
+    T& operator[](unsigned index) { return QBuffer()[index]; }
+};
+
+extern void BSTArrayInternal_SwapElements(void* apBuffer1, void* apBuffer2, void* apBufferTemp, unsigned int aiElemSize);
+
+template <class T, class F, class A>
+unsigned ArrayPartitionRecursive(BSTArray<T, A>&, F&, unsigned, unsigned);
+
+typedef int OperationOrder(const ObstacleTaskNavMeshOperation&, const ObstacleTaskNavMeshOperation&);
+
+template <>
+// src: PC_PDB_2019 0x1407675c0
+unsigned ArrayPartitionRecursive(BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>& arArray,
+                                 OperationOrder& arFunctor, unsigned aiLowIndex, unsigned aiHighIndex)
+{
+    unsigned left = aiLowIndex;
+    const ObstacleTaskNavMeshOperation& pivot = arArray[aiLowIndex];
+    unsigned char temporary[sizeof(ObstacleTaskNavMeshOperation)];
+    unsigned last = aiHighIndex;
+    while (left < last) {
+        while (left < last && arFunctor(arArray[last], pivot) > 0)
+            --last;
+        while (left < last && arFunctor(arArray[left], pivot) <= 0)
+            ++left;
+        if (left < last)
+            BSTArrayInternal_SwapElements(&arArray[left], &arArray[last], temporary, sizeof(temporary));
+    }
+    BSTArrayInternal_SwapElements(&arArray[aiLowIndex], &arArray[last], temporary, sizeof(temporary));
+    return last;
+}
+}   // namespace ns_ArrayPartitionRecursive_NavMeshObstacleTask
+
+// @f4 0x1407676b0
+namespace ns_ArrayQuickSortRecursive_NavMeshObstacleTask {
+struct SortContext;
+
+// Array sorted in place by a quicksort (BSTArray layout).
+struct SortableArray : BSTArrayHeapAllocator, BSTArrayBase
+{
+    void ArrayQuickSortRecursive_NavMeshObstacleTask(SortContext* context, uint32_t low, uint32_t high);
+};
+
+uint32_t ArrayPartitionRecursive_NavMeshObstacleTask(SortableArray* array, SortContext* context, uint32_t low, uint32_t high);
+
+// Quicksorts the elements in [low, high]: partitions, then sorts each side.
+void SortableArray::ArrayQuickSortRecursive_NavMeshObstacleTask(SortContext* context, uint32_t low, uint32_t high)
+{
+    if (low < high)
+    {
+        uint32_t pivot = ArrayPartitionRecursive_NavMeshObstacleTask(this, context, low, high);
+        if (pivot != 0)
+            ArrayQuickSortRecursive_NavMeshObstacleTask(context, low, pivot - 1);
+        if (pivot < size - 1)
+            ArrayQuickSortRecursive_NavMeshObstacleTask(context, pivot + 1, high);
+    }
+}
+}   // namespace ns_ArrayQuickSortRecursive_NavMeshObstacleTask
+
+// @f4 0x140767740
+namespace ns_QuickSort_NavMeshObstacleTask {
+// Counted-range helper pair: find an entry in [0, count - 1], then visit the spans on either side.
+struct CountedList {
+    void* field_00;
+    void* field_08;
+    uint32_t count;
+};
+
+uint32_t ArrayPartitionRecursive_NavMeshObstacleTask(CountedList* list, void* key, uint32_t first, uint32_t last);
+void ArrayQuickSortRecursive_NavMeshObstacleTask(CountedList* list, void* key, uint32_t first, uint32_t last);
+
+void QuickSort_NavMeshObstacleTask(CountedList* list, void* key) {
+    uint32_t count = list->count;
+    if (count > 1) {
+        uint32_t last = count - 1;
+        if (last != 0) {
+            uint32_t found = ArrayPartitionRecursive_NavMeshObstacleTask(list, key, 0, last);
+            if (found != 0) {
+                ArrayQuickSortRecursive_NavMeshObstacleTask(list, key, 0, found - 1);
+            }
+            if (found < list->count - 1) {
+                ArrayQuickSortRecursive_NavMeshObstacleTask(list, key, found + 1, last);
+            }
+        }
+    }
+}
+}   // namespace ns_QuickSort_NavMeshObstacleTask
+
+// @f4 0x1407677d0
+namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140767850
+namespace ns_ObstacleTaskNavMeshOperation_ctor {
+// src: PC_PDB_2019 0x140767850
+
+class NiRefObject {
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	uint32_t m_uiRefCount;
+};
+
+class BSNavmeshObstacleData : public NiRefObject {
+};
+
+class BSNavmesh {
+public:
+	virtual ~BSNavmesh();
+
+	uint32_t uiRefCount;
+};
+
+// Pointer member volatile so assign keeps DecRef of a prior null (L0345-style counted assign).
+template <class T>
+class NiPointer {
+public:
+	T* volatile m_pObject;
+};
+
+template <class T>
+class BSTSmartPointer {
+public:
+	T* volatile pPtr;
+};
+
+enum OBSTACLE_TASK_TYPE {};
+enum OBSTACLE_TASK_RESULT {};
+
+// Layout from pack PDB / matched Clear 0x140767c00.  src: PC_PDB_2019 0x140767850
+class ObstacleTaskNavMeshOperation {
+public:
+	ObstacleTaskNavMeshOperation(
+		const NiPointer<BSNavmeshObstacleData>& apObstacle,
+		OBSTACLE_TASK_TYPE aeType,
+		BSTSmartPointer<BSNavmesh>& aspNavMesh);
+
+	NiPointer<BSNavmeshObstacleData> spObstacle;  // 00
+	OBSTACLE_TASK_TYPE eType;                     // 08
+	OBSTACLE_TASK_RESULT eResult;                 // 0C
+	BSTSmartPointer<BSNavmesh> spNavMesh;         // 10
+};
+
+ObstacleTaskNavMeshOperation::ObstacleTaskNavMeshOperation(
+	const NiPointer<BSNavmeshObstacleData>& apObstacle,
+	OBSTACLE_TASK_TYPE aeType,
+	BSTSmartPointer<BSNavmesh>& aspNavMesh)
+{
+	spObstacle.m_pObject = nullptr;
+	spNavMesh.pPtr = nullptr;
+
+	{
+		BSNavmeshObstacleData* pOld = spObstacle.m_pObject;
+		BSNavmeshObstacleData* pNew = apObstacle.m_pObject;
+		if (pOld != pNew) {
+			if (pNew) {
+				_InterlockedIncrement(reinterpret_cast<long*>(&pNew->m_uiRefCount));
+			}
+			spObstacle.m_pObject = pNew;
+			if (pOld) {
+				uint32_t uiNew = _InterlockedDecrement(reinterpret_cast<long*>(&pOld->m_uiRefCount));
+				if (uiNew == 0) {
+					pOld->DeleteThis();
+				}
+			}
+		}
+	}
+
+	eType = aeType;
+
+	{
+		BSNavmesh* pNew = aspNavMesh.pPtr;
+		BSNavmesh* pOld = spNavMesh.pPtr;
+		if (pNew != pOld) {
+			if (pNew) {
+				_InterlockedIncrement(reinterpret_cast<long*>(&pNew->uiRefCount));
+			}
+			spNavMesh.pPtr = pNew;
+			if (pOld) {
+				uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pOld->uiRefCount));
+				if (uiNewRefCount == 0) {
+					delete pOld;
+				}
+			}
+		}
+	}
+}
+}   // namespace ns_ObstacleTaskNavMeshOperation_ctor
+
+// @f4 0x1407678f0
+namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_dtor {
+// NiRefObject: vtable at 0, count at +8.  src: PC_PDB_2019 (usage in 0x140767c00)
+class NiRefObject {
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	uint32_t m_uiRefCount;
+};
+
+// Navmesh: vtable at 0, intrusive count at +8.  src: PC_PDB_2019 0x1424aca20
+class BSNavmesh {
+public:
+	virtual ~BSNavmesh();
+
+	uint32_t uiRefCount;
+};
+
+class BSNavmeshObstacleData : public NiRefObject {
+};
+
+// Element layout from the PDB (via ctor 0x140767850) / matched Clear 0x140767c00.
+// src: PC_PDB_2019 0x140767850
+struct ObstacleTaskNavMeshOperation {
+	BSNavmeshObstacleData* spObstacle; // 00
+	uint32_t eType;                    // 08
+	uint32_t eResult;                  // 0C
+	BSNavmesh* spNavMesh;              // 10
+};
+
+// Base destructors are not in the shared header yet; call by pack placeholder.
+void BSTArrayBase_dtor(BSTArrayBase* apSelf);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apSelf);
+
+// src: PC_PDB_2019 0x1407678f0
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+	~BSTArray();
+};
+
+// Destroys every element, frees the heap block, clears the count, then runs the two base destructors.
+// Release order matches the verified Clear at 0x140767c00.
+// src: PC_PDB_2019 0x1407678f0
+template <>
+BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::~BSTArray()
+{
+	if (data) {
+		uint32_t n32 = size;
+		if (n32) {
+			ObstacleTaskNavMeshOperation* item = static_cast<ObstacleTaskNavMeshOperation*>(data);
+			size_t count = n32;
+			do {
+				BSNavmesh* pNav = item->spNavMesh;
+				if (pNav) {
+					uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pNav->uiRefCount));
+					if (uiNewRefCount == 0) {
+						delete pNav;
+					}
+				}
+				BSNavmeshObstacleData* pObs = item->spObstacle;
+				if (pObs) {
+					uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pObs->m_uiRefCount));
+					if (uiNewRefCount == 0) {
+						pObs->DeleteThis();
+					}
+				}
+				++item;
+				--count;
+			} while (count);
+		}
+		Deallocate();
+		size = 0;
+	}
+	BSTArrayBase_dtor(this);
+	BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_dtor
+
+// @f4 0x140767980
+namespace ns_ObstacleTaskNavMeshOperation_dtor {
+// Reference-counted object: the count at +8, deletion through the second virtual; DecRefCount returns the new count.
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeleteThis();
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+template <class T>
+class NiPointer
+{
+public:
+	void Release()
+	{
+		if (m_object) {
+			m_object->DecRefCount();
+		}
+	}
+
+	T* m_object;
+};
+
+// A reference-counted object that deletes itself through its first virtual (the deleting destructor, flag 1 = free
+// the memory) when the count at +8 reaches zero.
+class DeletedRefObject
+{
+public:
+	virtual void* DeletingDestructor(unsigned int a_flags);
+
+	long DecRefCount()
+	{
+		long count = _InterlockedDecrement(&m_refCount);
+		if (count == 0) {
+			DeletingDestructor(1);
+		}
+		return count;
+	}
+
+	volatile long m_refCount;  // 08
+};
+
+// The part of an object that this teardown touches: a reference-counted pointer at +0 (deleted through its
+// second virtual) and one at +0x10 (deleted through its first virtual, the deleting destructor).
+struct RefPointerPair
+{
+	NiPointer<NiRefObject>      m_first;   // 0
+	uint64_t unk8;  // 8
+	NiPointer<DeletedRefObject> m_second;  // 10
+
+	void ObstacleTaskNavMeshOperation_dtor();
+};
+
+// The teardown written out: the pointers are released last to first (members in reverse order).
+void RefPointerPair::ObstacleTaskNavMeshOperation_dtor()
+{
+	m_second.Release();
+	m_first.Release();
+}
+}   // namespace ns_ObstacleTaskNavMeshOperation_dtor
+
+// @f4 0x1407679d0
+namespace ns_BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount {
+// A reference-counted object; slot 0 is its deleting destructor.
+struct RefCounted {
+    virtual void DeleteThis(uint32_t flags);
+    long refCount;  // 08
+};
+
+// NiPointer / BSTSmartPointer.
+struct SmartPointer {
+    RefCounted* object;
+
+    SmartPointer* BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const SmartPointer& other);
+};
+
+// operator=: take a reference to the other pointer's object and release the old one.
+SmartPointer* SmartPointer::BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount(const SmartPointer& other)
+{
+    RefCounted* newObject = other.object;
+    RefCounted* oldObject = object;
+    if (newObject != oldObject)
+    {
+        if (newObject != NULL)
+        {
+            _InterlockedIncrement(&newObject->refCount);
+        }
+        object = newObject;
+        if (oldObject != NULL && _InterlockedDecrement(&oldObject->refCount) == 0)
+        {
+            oldObject->DeleteThis(1);
+        }
+    }
+    return this;
+}
+}   // namespace ns_BSTSmartPointer_operator_assign_BSTSmartPointer_BSNavmesh_BSTSmartPointerIntrusiveRefCount
+
+// @f4 0x140767a40
+namespace ns_ObstacleTaskData_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void ObstacleTaskData_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* ObstacleTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    ObstacleTaskData_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_ObstacleTaskData_scalar_deleting_dtor
+
+// @f4 0x140767aa0
+namespace ns_ObstacleTaskNavMeshOperation_scalar_deleting_dtor {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    Object3* m0; // +0x0
+    uint8_t pad8[0x8];
+    Object2* m10; // +0x10
+};
+
+struct Object2
+{
+    virtual void vf0(int);
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* ObstacleTaskNavMeshOperation_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    if (apArg1->m10 != 0)
+    {
+        Object2* value = apArg1->m10;
+        long count0 = _InterlockedDecrement((long*)&apArg1->m10->m8);
+        if (count0 == 0)
+        {
+            value->vf0(1);
+        }
+    }
+    if (apArg1->m0 != 0)
+    {
+        Object3* value2 = apArg1->m0;
+        if (_InterlockedDecrement((long*)&apArg1->m0->m8) == 0)
+        {
+            value2->vf1();
+        }
+    }
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_ObstacleTaskNavMeshOperation_scalar_deleting_dtor
+
+// @f4 0x140767b30
+namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Add {
+struct RefCounted {
+    uint64_t vtable;
+    uint32_t refCount;
+};
+
+struct Entry {
+    RefCounted* first;
+    uint32_t a;
+    uint32_t b;
+    RefCounted* second;
+};
+
+class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    uint32_t Add(const Entry* src);
+};
+
+uint32_t EntryArray::Add(const Entry* src)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    uint32_t index = AddUninitialized(functor, capacity, 0x18);
+    Entry* dest = (Entry*)((uint8_t*)data + (uint64_t)index * 0x18);
+    if (dest) {
+        dest->first = src->first;
+        RefCounted* p = src->first;
+        if (p) {
+            _InterlockedIncrement((long*)&p->refCount);
+        }
+        dest->first = p;
+        dest->a = src->a;
+        dest->b = src->b;
+        dest->second = src->second;
+        RefCounted* q = src->second;
+        if (q) {
+            _InterlockedIncrement((long*)&q->refCount);
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Add
+
+// @f4 0x140767bc0
+namespace ns_BSTArray_AddUninitialized_NavMeshObstacleTask {
+// An array: the allocator, then the count.  src: modding community (BSTArray layout)
+class Array : public BSTArrayHeapAllocator, public BSTArrayBase {
+public:
+    uint32_t BSTArray_AddUninitialized_NavMeshObstacleTask();
+};
+
+// Makes room for one more item; returns its index.
+uint32_t Array::BSTArray_AddUninitialized_NavMeshObstacleTask()
+{
+    uint32_t oldCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
+    return AddUninitialized(functor, oldCapacity, 24);
+}
+}   // namespace ns_BSTArray_AddUninitialized_NavMeshObstacleTask
+
+// @f4 0x140767c00
+namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Clear {
+// NiRefObject: vtable at 0, count at +8.  src: PC_PDB_2019 (usage in 0x140767c00)
+class NiRefObject {
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();
+
+	uint32_t m_uiRefCount;
+};
+
+// Navmesh: vtable at 0, intrusive count at +8.  src: PC_PDB_2019 0x1424aca20
+class BSNavmesh {
+public:
+	virtual ~BSNavmesh();
+
+	uint32_t uiRefCount;
+};
+
+class BSNavmeshObstacleData : public NiRefObject {
+};
+
+// Element as plain fields so Clear can release them in the game's order.
+// src: PC_PDB_2019 0x140767850
+struct ObstacleTaskNavMeshOperation {
+	BSNavmeshObstacleData* spObstacle; // 00
+	uint32_t eType;                    // 08
+	uint32_t eResult;                  // 0C
+	BSNavmesh* spNavMesh;              // 10
+};
+
+// src: PC_PDB_2019 0x140767c00
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+	void Clear(bool abFreeMemory);
+};
+
+// src: PC_PDB_2019 0x140767c00
+template <>
+void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::Clear(bool abFreeMemory)
+{
+	if (data) {
+		uint32_t n32 = size;
+		if (n32) {
+			ObstacleTaskNavMeshOperation* item = static_cast<ObstacleTaskNavMeshOperation*>(data);
+			size_t count = n32;
+			do {
+				BSNavmesh* pNav = item->spNavMesh;
+				if (pNav) {
+					uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pNav->uiRefCount));
+					if (uiNewRefCount == 0) {
+						delete pNav;
+					}
+				}
+				BSNavmeshObstacleData* pObs = item->spObstacle;
+				if (pObs) {
+					uint32_t uiNewRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&pObs->m_uiRefCount));
+					if (uiNewRefCount == 0) {
+						pObs->DeleteThis();
+					}
+				}
+				++item;
+				--count;
+			} while (count);
+		}
+		if (abFreeMemory) {
+			Deallocate();
+		}
+		size = 0;
+	}
+}
+}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Clear
+
+// @f4 0x140767c90
+namespace ns_BSTArray_DestructItems_NavMeshObstacleTask {
+struct Object
+{
+    virtual void unk00(int flags) = 0;
+    virtual void unk08() = 0;
+
+    long refCount;
+};
+
+struct RefPairEntry
+{
+    Object* second;
+    uint64_t unk08;
+    Object* first;
+};
+
+struct RefPairArray
+{
+    RefPairEntry* entries;
+};
+
+void BSTArray_DestructItems_NavMeshObstacleTask(RefPairArray* array, uint32_t startIndex, uint32_t count)
+{
+    RefPairEntry* entry = &array->entries[startIndex];
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        Object* first = entry->first;
+        if (first != 0 && _InterlockedDecrement(&first->refCount) == 0)
+            first->unk00(1);
+
+        Object* second = entry->second;
+        if (second != 0 && _InterlockedDecrement(&second->refCount) == 0)
+            second->unk08();
+
+        ++entry;
+    }
+}
+}   // namespace ns_BSTArray_DestructItems_NavMeshObstacleTask
+
+// @f4 0x140767d10
+namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_MoveItems {
+struct ObstacleTaskNavMeshOperation;  // ObstacleTaskNavMeshOperation
+
+// BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>
+struct ObstacleTaskNavMeshOperationArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void ObstacleTaskNavMeshOperationArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 24  /* sizeof(ObstacleTaskNavMeshOperation) */);
+}
+}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_MoveItems
+
+// @f4 0x140767d40
+namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Remove {
+class BSNavmeshObstacleData {
+public:
+    virtual ~BSNavmeshObstacleData() throw();
+    virtual void DeleteThis() throw();
+    long refCount;
+    unsigned DecRefCount() {
+        unsigned newRefCount = _InterlockedDecrement(&refCount);
+        if (newRefCount == 0)
+            DeleteThis();
+        return newRefCount;
+    }
+};
+
+class BSNavmesh {
+public:
+    virtual ~BSNavmesh() throw();
+    long refCount;
+};
+
+class ObstacleTaskNavMeshOperation {
+public:
+    BSNavmeshObstacleData* spObstacle;
+    unsigned eType;
+    unsigned eResult;
+    BSNavmesh* spNavMesh;
+
+    ~ObstacleTaskNavMeshOperation() throw() {
+        BSNavmesh* mesh = spNavMesh;
+        if (mesh && _InterlockedDecrement(&mesh->refCount) == 0)
+            delete mesh;
+        BSNavmeshObstacleData* obstacle = spObstacle;
+        if (obstacle)
+            obstacle->DecRefCount();
+    }
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void Remove(unsigned aiIndex, unsigned aiHowMany);
+};
+
+extern void BSTArray_DestructItems_NavMeshObstacleTask(void *self, unsigned int aiStartIndex, unsigned int aiCount);
+
+template<>
+// src: PC_PDB_2019 0x140767d40
+void BSTArray<ObstacleTaskNavMeshOperation, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+{
+    if (aiHowMany == size) {
+        ObstacleTaskNavMeshOperation* item = static_cast<ObstacleTaskNavMeshOperation*>(data);
+        if (item) {
+            const unsigned count = size;
+            for (unsigned i = 0; i < count; ++i, ++item)
+                item->~ObstacleTaskNavMeshOperation();
+            size = 0;
+        }
+    } else {
+        BSTArray_DestructItems_NavMeshObstacleTask(this, aiIndex, aiHowMany);
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(ObstacleTaskNavMeshOperation));
+        size -= aiHowMany;
+    }
+}
+}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Remove
+
+// @f4 0x140767e00
+namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap {
+struct Entry
+{
+    uint8_t unknown000[0x18];
+};
+
+struct Container
+{
+    Entry* entries;
+};
+
+void BSTArrayInternal_SwapElements(const Entry* first, const Entry* second, uint8_t* result, uint32_t size);
+
+void BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap(Container* object, uint32_t firstIndex, uint32_t secondIndex)
+{
+    uint8_t result[0x18];
+    BSTArrayInternal_SwapElements(&object->entries[firstIndex], &object->entries[secondIndex], result, 0x18);
+}
+}   // namespace ns_BSTArray_ObstacleTaskNavMeshOperation_BSTArrayHeapAllocator_Swap
+
+// @f4 0x140767e40
+namespace ns_BSTArrayInternal_SwapItems_ObstacleTaskNavMeshOperation_24_Swap {
+void BSTArrayInternal_SwapElements(void* apA, void* apB, void* apBuffer, unsigned int auiSize);
+
+void BSTArrayInternal_SwapItems_ObstacleTaskNavMeshOperation_24_Swap(void* apA, void* apB)
+{
+	char acBuffer[24];
+	BSTArrayInternal_SwapElements(apA, apB, acBuffer, 24);
+}
+}   // namespace ns_BSTArrayInternal_SwapItems_ObstacleTaskNavMeshOperation_24_Swap
+
+// @f4 0x142a651a0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask
+
+// @f4 0x142a651d0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshObstacleTask {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshObstacleTask()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_NavMeshObstacleTask
+
+// @f4 0x142a651e0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask
+
+// @f4 0x142a651f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2
+
+// @f4 0x142a65200
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3
+
+// @f4 0x142a65210
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4
+
+// @f4 0x142a65220
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5 {
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5();
+void atexit_atonexit(void (*cleanup)());
+
+// Registers the static object's teardown with the engine atexit helper.
+void init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5
+
+// @f4 0x142a65230
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask {
+extern unsigned char EmptyIdentifierSC_NavMeshObstacleTask[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_NavMeshObstacleTask, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_NavMeshObstacleTask
+
+// @f4 0x142a65240
+namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleTask {
+extern float fHk2BSScaleSC_NavMeshObstacleTask;
+extern float fBS2HkScaleSC_NavMeshObstacleTask;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleTask()
+{
+    fBS2HkScaleSC_NavMeshObstacleTask = 1.0f / fHk2BSScaleSC_NavMeshObstacleTask;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_NavMeshObstacleTask
+
+// @f4 0x142a65260
+namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleTask {
+extern float fBS2HkScaleSC_NavMeshObstacleTask;
+extern float vBS2HkScaleSC_NavMeshObstacleTask;
+extern float vBS2HkScaleSC_m128_f32_1_NavMeshObstacleTask;
+extern float vBS2HkScaleSC_m128_f32_2_NavMeshObstacleTask;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleTask()
+{
+    vBS2HkScaleSC_NavMeshObstacleTask = fBS2HkScaleSC_NavMeshObstacleTask;
+    vBS2HkScaleSC_m128_f32_1_NavMeshObstacleTask = fBS2HkScaleSC_NavMeshObstacleTask;
+    vBS2HkScaleSC_m128_f32_2_NavMeshObstacleTask = fBS2HkScaleSC_NavMeshObstacleTask;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_NavMeshObstacleTask
+
+// @f4 0x142a65290
+namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask {
+extern float fHk2BSScaleSC_NavMeshObstacleTask;
+extern float vHk2BSScaleSC_NavMeshObstacleTask;
+extern float vHk2BSScaleSC_m128_f32_1_NavMeshObstacleTask;
+extern float vHk2BSScaleSC_m128_f32_2_NavMeshObstacleTask;
+
+void init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask()
+{
+    const float initialValue = fHk2BSScaleSC_NavMeshObstacleTask;
+    vHk2BSScaleSC_NavMeshObstacleTask = initialValue;
+    vHk2BSScaleSC_m128_f32_1_NavMeshObstacleTask = initialValue;
+    vHk2BSScaleSC_m128_f32_2_NavMeshObstacleTask = initialValue;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_NavMeshObstacleTask
+
+// @f4 0x142bbdeb0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_NavMeshObstacleTask
+
+// @f4 0x142bbdf10
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask
+
+// @f4 0x142bbdf20
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_2
+
+// @f4 0x142bbdf30
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_3
+
+// @f4 0x142bbdf40
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_4
+
+// @f4 0x142bbdf50
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NavMeshObstacleTask_5

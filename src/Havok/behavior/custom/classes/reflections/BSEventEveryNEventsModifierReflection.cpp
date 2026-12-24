@@ -1,0 +1,93 @@
+// Functions of Havok/behavior/custom/classes/reflections/BSEventEveryNEventsModifierReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+
+// @f4 0x141df11e0
+namespace ns_finishLoadedObjectBSEventEveryNEventsModifier {
+// Same code as 0x1414d8440 (matched). Original name unknown.
+
+void BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
+
+void finishLoadedObjectBSEventEveryNEventsModifier(void* apThis)
+{
+	if (apThis)
+		BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+}
+}   // namespace ns_finishLoadedObjectBSEventEveryNEventsModifier
+
+// @f4 0x141df1200
+namespace ns_cleanupLoadedObjectBSEventEveryNEventsModifier {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjectBSEventEveryNEventsModifier(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjectBSEventEveryNEventsModifier
+
+// @f4 0x141df1210
+namespace ns_getVtableBSEventEveryNEventsModifier {
+// What the helper fills in; only the first field is returned.  src: reasoned name
+struct Result {
+    void* value;
+    char unknown008[0x88];
+};
+
+void BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(Result* result, int flags);
+
+// Builds the result with no flags and returns its value.
+void* getVtableBSEventEveryNEventsModifier()
+{
+    Result result;
+    BSEventEveryNEventsModifier_ctor_hkFinishLoadedObjectFlag(&result, 0);
+    return result.value;
+}
+}   // namespace ns_getVtableBSEventEveryNEventsModifier
+
+// @f4 0x142b06e90
+namespace ns_init_BSEventEveryNEventsModifierClass {
+extern unsigned char BSEventEveryNEventsModifier_Members[];
+extern unsigned char BSEventEveryNEventsModifier_Default[];
+extern unsigned char hkbModifierClass_2[];
+extern unsigned char BSEventEveryNEventsModifierClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, void*, int64_t, int, uint32_t);
+
+void init_BSEventEveryNEventsModifierClass()
+{
+    hkClass_ctor(BSEventEveryNEventsModifierClass, "BSEventEveryNEventsModifier", hkbModifierClass_2, 136, 0, 0, 0, 0, BSEventEveryNEventsModifier_Members, 7, BSEventEveryNEventsModifier_Default, 0, 0, 1);
+}
+}   // namespace ns_init_BSEventEveryNEventsModifierClass
+
+// @f4 0x142b06f00
+namespace ns_init_BSEventEveryNEventsModifierTypeInfo {
+extern const void* BSEventEveryNEventsModifierTypeInfo;
+extern const void* BSEventEveryNEventsModifierTypeInfo_m_scopedName;
+extern void (*BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*BSEventEveryNEventsModifierTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* BSEventEveryNEventsModifierTypeInfo_m_vtable;
+extern unsigned __int64 BSEventEveryNEventsModifierTypeInfo_m_size;
+extern char string_2128[];
+extern char string_2129[];
+void* getVtableBSEventEveryNEventsModifier();
+void finishLoadedObjectBSEventEveryNEventsModifier();
+void cleanupLoadedObjectBSEventEveryNEventsModifier();
+
+void init_BSEventEveryNEventsModifierTypeInfo()
+{
+	void* pResult = getVtableBSEventEveryNEventsModifier();
+	BSEventEveryNEventsModifierTypeInfo = string_2128;
+	BSEventEveryNEventsModifierTypeInfo_m_scopedName = string_2129;
+	BSEventEveryNEventsModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSEventEveryNEventsModifier;
+	BSEventEveryNEventsModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSEventEveryNEventsModifier;
+	BSEventEveryNEventsModifierTypeInfo_m_vtable = pResult;
+	BSEventEveryNEventsModifierTypeInfo_m_size = 0x88;
+}
+}   // namespace ns_init_BSEventEveryNEventsModifierTypeInfo

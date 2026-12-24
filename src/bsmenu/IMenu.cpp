@@ -1,0 +1,994 @@
+// Functions of bsmenu/IMenu in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <stdint.h>
+#include <wchar.h>
+
+// @f4 0x14210f0d0
+namespace ns_IMenu_OnSetSafeRect {
+extern "C" const char string_2441[]; // "SetSafeRect"
+
+struct SafeRect
+{
+    float x1;
+    float y1;
+    float x2;
+    float y2;
+};
+
+// Layout mirrored from the value type used by the Scaleform code (src: PDB 1.10.155).
+struct GFxValue
+{
+    void* pObjectInterface; // +0x00
+    union
+    {
+        unsigned int Type;  // +0x08
+        struct
+        {
+            unsigned int typeLow : 6;
+            unsigned int flags : 26;
+        } typeBits;
+    };
+    unsigned int reserved;  // +0x0C
+    union
+    {
+        double NValue;      // +0x10
+        void* pObject;      // +0x10
+    } mValue;
+    char pad[8];            // +0x18
+
+    void SetNumber(float value)
+    {
+        mValue.NValue = (double)value;
+        pObjectInterface = nullptr;
+        Type = 5;
+    }
+};
+
+struct GFxMovieVTable
+{
+    char pad[0x98];
+    void (*GetSafeRect)(void* movie, SafeRect* rect);
+};
+
+struct GFxMovie
+{
+    GFxMovieVTable* vtable;
+};
+
+struct IMenu
+{
+    char pad0[0x20];
+    GFxValue MenuObj;       // +0x20
+    void* pUIMovieObject;   // +0x40
+};
+
+extern "C" bool Scaleform_GFx_Value_ObjectInterface_HasMember(void* pObjectInterface, void* pStringManaged, const char* name, bool isString);
+extern "C" void Scaleform_GFx_Value_ObjectInterface_Invoke(void* pObjectInterface, void* pStringManaged, void* pUnused, const char* name, GFxValue* args, unsigned __int64 count, bool isString);
+extern "C" void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* pObjectInterface, GFxValue* value, void* pObject);
+
+// IMenu::OnSetSafeRect (src: PDB 1.10.155)
+void IMenu_OnSetSafeRect(IMenu* self)
+{
+    SafeRect safeRect;
+
+    GFxMovie* movie = (GFxMovie*)self->pUIMovieObject;
+    if (movie == nullptr)
+        return;
+
+    movie->vtable->GetSafeRect(movie, &safeRect);
+
+    unsigned int menuType = self->MenuObj.Type & 0x8f;
+    if ((unsigned int)(menuType - 8) > 3)
+        return;
+
+    if (!Scaleform_GFx_Value_ObjectInterface_HasMember(self->MenuObj.pObjectInterface, self->MenuObj.mValue.pObject, string_2441, menuType == 10))
+        return;
+
+    GFxValue paramsA[2];
+    paramsA[0].SetNumber(safeRect.x1);
+    menuType = self->MenuObj.Type & 0x8f;
+    paramsA[1].SetNumber(safeRect.y1);
+
+    Scaleform_GFx_Value_ObjectInterface_Invoke(self->MenuObj.pObjectInterface, self->MenuObj.mValue.pObject, nullptr, string_2441, paramsA, 2, menuType == 10);
+
+    GFxValue* cursor = paramsA + 2;
+    for (int i = 1; i >= 0; --i)
+    {
+        unsigned int releaseFlags = (cursor - 1)->typeBits.flags;
+        --cursor;
+        if ((releaseFlags & 1) != 0)
+        {
+            Scaleform_GFx_Value_ObjectInterface_ObjectRelease(cursor->pObjectInterface, cursor, cursor->mValue.pObject);
+            cursor->pObjectInterface = nullptr;
+        }
+        cursor->Type = 0;
+    }
+}
+}   // namespace ns_IMenu_OnSetSafeRect
+
+// @f4 0x14210f210
+namespace ns_IMenu_SetMenuCodeObject {
+struct Object;
+
+struct Member20_Object
+{
+	char data[0x8];
+};
+
+struct Object
+{
+	char pad00[0x20];
+	Member20_Object k20;
+};
+
+void Scaleform_GFx_Movie_GetVariable(unsigned __int64, void*);
+void SWFToCodeFunctionHandler_RegisterCodeObject(Object*, unsigned __int64, void*);
+
+void IMenu_SetMenuCodeObject(Object* apThis, unsigned __int64 auiArg1)
+{
+	Scaleform_GFx_Movie_GetVariable(auiArg1, &apThis->k20);
+	SWFToCodeFunctionHandler_RegisterCodeObject(apThis, auiArg1, &apThis->k20);
+}
+}   // namespace ns_IMenu_SetMenuCodeObject
+
+// @f4 0x14210f260
+namespace ns_IMenu_ReleaseMenuCodeObject {
+void SWFToCodeFunctionHandler_UnregisterCodeObject(void* first, void* second);
+void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* first, void* second, void* third);
+
+struct Handle
+{
+    void* unk00;
+    uint32_t flags;
+    uint32_t unk0C;
+    void* unk10;
+};
+
+struct Holder
+{
+    char pad00[0x20];
+    Handle handle;
+};
+
+void IMenu_ReleaseMenuCodeObject(Holder* self)
+{
+    Handle* handle = &self->handle;
+    SWFToCodeFunctionHandler_UnregisterCodeObject(self, handle);
+    if ((uint8_t)(handle->flags >> 6) & 1)
+    {
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(handle->unk00, handle, handle->unk10);
+        handle->unk00 = 0;
+        handle->flags = 0;
+    }
+    else
+    {
+        handle->flags = 0;
+    }
+}
+}   // namespace ns_IMenu_ReleaseMenuCodeObject
+
+// @f4 0x14210f2b0
+namespace ns_IMenu_SetCaptureThreadID {
+extern "C" void* Scaleform_GetCurrentThreadId();
+extern "C" void Scaleform_MemoryHeap_AssignToCurrentThread(void* self);
+
+struct Cls {
+    uint8_t unk00[0x40];
+    void* ptr40;
+};
+
+extern "C" void IMenu_SetCaptureThreadID(Cls* self)
+{
+    void* p = self->ptr40;
+    if (p != nullptr) {
+        void** vtable = *reinterpret_cast<void***>(p);
+        void* r = Scaleform_GetCurrentThreadId();
+        reinterpret_cast<void(*)(void*, void*)>(vtable[0x1b])(p, r);
+        void* q = self->ptr40;
+        void** vt2 = *reinterpret_cast<void***>(q);
+        void* r2 = reinterpret_cast<void*(*)(void*)>(vt2[0x30])(q);
+        Scaleform_MemoryHeap_AssignToCurrentThread(r2);
+    }
+}
+}   // namespace ns_IMenu_SetCaptureThreadID
+
+// @f4 0x14210f310
+namespace ns_IMenu_PassesRenderConditionText {
+class BSFixedString {
+public:
+    unsigned int QLength() const;
+    const void* pData;
+};
+
+class UI {
+public:
+    bool GetMenuOpen(const BSFixedString& aMenuName);
+    char pad00[0x24a];
+    bool bFlag24a;
+};
+
+namespace InterfaceStrings {
+const BSFixedString& QPauseMenu();
+}
+
+extern UI* BSTSingletonSDMBase_pinstanceS_26;
+extern bool UI_UseFreezeFrameDuringGamePause(const UI* self);
+
+enum MENU_RENDER_CONTEXT {
+    kMenuDelete,
+    kPreDisplay,
+    kRenderScreenspace,
+    kRenderCopyQuads,
+    kRenderImagespace,
+    kEnsureDisplayMenuCalled,
+    kPostDisplay
+};
+
+class IMenu {
+public:
+    virtual bool PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixedString& arCustomRendererName) const;
+
+    char pad08[0x48 - 8];
+    BSFixedString CustomRendererName;
+    char pad50[0x58 - 0x50];
+    unsigned int uiMenuFlags;
+    unsigned int AdvanceWithoutRenderCount;
+    bool bPassesTopMenuTest;
+    bool bMenuCanBeVisible;
+    bool bHasQuadsForCumstomRenderer;
+    bool bHasDoneFirstAdvanceMovie;
+};
+
+// src: PC_PDB_2019 0x14210f310
+bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixedString& arCustomRendererName) const {
+    bool bResult = false;
+    switch (aeReason) {
+    case kMenuDelete:
+    case kPreDisplay:
+    case kPostDisplay:
+        bResult = true;
+        break;
+    case kRenderScreenspace:
+        if (bHasDoneFirstAdvanceMovie && !((uiMenuFlags & 0x8000) > 0)) {
+            bResult = true;
+            if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_26)) {
+                UI* pUI = BSTSingletonSDMBase_pinstanceS_26;
+                if (pUI->GetMenuOpen(InterfaceStrings::QPauseMenu()) && (uiMenuFlags & 0x2000000) > 0 && !BSTSingletonSDMBase_pinstanceS_26->bFlag24a)
+                    bResult = false;
+            }
+        } else {
+            bResult = false;
+        }
+        break;
+    case kRenderCopyQuads:
+        if (bPassesTopMenuTest && bMenuCanBeVisible && bHasDoneFirstAdvanceMovie && bHasQuadsForCumstomRenderer &&
+            (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() && arCustomRendererName.pData == CustomRendererName.pData)
+            bResult = true;
+        else
+            bResult = false;
+        break;
+    case kRenderImagespace:
+        if (bHasDoneFirstAdvanceMovie && (uiMenuFlags & 0x8000) > 0 && arCustomRendererName.QLength() &&
+            arCustomRendererName.pData == CustomRendererName.pData)
+            bResult = true;
+        else
+            bResult = false;
+        break;
+    case kEnsureDisplayMenuCalled:
+        bResult = AdvanceWithoutRenderCount > 0;
+        break;
+    }
+    return bResult;
+}
+}   // namespace ns_IMenu_PassesRenderConditionText
+
+// @f4 0x14210f450
+namespace ns_IMenu_DisplayMenu {
+struct Settings {
+    uint8_t pad0[0x248];
+    uint8_t flag;
+};
+
+struct Manager {
+    uint8_t pad0[0x18];
+    void* inner;
+};
+
+extern "C" {
+void Scaleform_RefCountImpl_AddRef(void* p);
+void Scaleform_Render_ContextImpl_RTHandle_dtor(void* p);
+void BSScaleformRenderer_DisplayMovie(void* mgr, void* handle, bool flag);
+extern Settings* BSTSingletonSDMBase_pinstanceS_26;
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_52;
+}
+
+struct Handle {
+    void* p;
+    Handle(const Handle& o)
+    {
+        if (o.p) {
+            Scaleform_RefCountImpl_AddRef(o.p);
+        }
+        p = o.p;
+    }
+};
+
+extern "C" void IMenu_DisplayMenu(void* self, bool enable)
+{
+    void* obj = *(void**)((uint8_t*)self + 0x40);
+    if (obj) {
+        Handle* src = ((Handle*(*)(void*))(*(void***)obj)[26])(obj);
+        Handle h(*src);
+        BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_52 + 0x18), &h, enable && BSTSingletonSDMBase_pinstanceS_26->flag != 0);
+        _InterlockedExchange((long*)((uint8_t*)self + 0x5c), 0);
+        Scaleform_Render_ContextImpl_RTHandle_dtor(&h);
+    }
+}
+}   // namespace ns_IMenu_DisplayMenu
+
+// @f4 0x14210f4f0
+namespace ns_IMenu_ShutdownRendering {
+extern "C" {
+    void IMenu_ShutdownRendering_VirtualMethod(void* rcx, uint32_t edx);
+}
+
+extern "C" {
+    void IMenu_ShutdownRendering_VirtualTable_Callee(void* rcx, uint32_t edx);
+}
+
+struct IMenu_ShutdownRendering_Context {
+    uint8_t unk00[0x40];
+    void* target_ptr;
+};
+
+extern "C" void IMenu_ShutdownRendering(void* rcx)
+{
+    IMenu_ShutdownRendering_Context* self = (IMenu_ShutdownRendering_Context*)rcx;
+    void* target = self->target_ptr;
+
+    if (target != nullptr)
+    {
+        void* vtable_ptr = *(void**)target;
+        void** vtable = (void**)vtable_ptr;
+        void* method_ptr = vtable[0xe0 >> 3];
+
+        ((void (*)(void*, uint32_t))method_ptr)(target, 0);
+    }
+}
+}   // namespace ns_IMenu_ShutdownRendering
+
+// @f4 0x14210f510
+namespace ns_IMenu_IsShutdownRenderingComplete {
+class IMenu_IsShutdownRenderingComplete_Check
+{
+public:
+    virtual void Unk000();
+    virtual void Unk001();
+    virtual void Unk002();
+    virtual void Unk003();
+    virtual void Unk004();
+    virtual void Unk005();
+    virtual void Unk006();
+    virtual void Unk007();
+    virtual void Unk008();
+    virtual void Unk009();
+    virtual void Unk00A();
+    virtual void Unk00B();
+    virtual void Unk00C();
+    virtual void Unk00D();
+    virtual void Unk00E();
+    virtual void Unk00F();
+    virtual void Unk010();
+    virtual void Unk011();
+    virtual void Unk012();
+    virtual void Unk013();
+    virtual void Unk014();
+    virtual void Unk015();
+    virtual void Unk016();
+    virtual void Unk017();
+    virtual void Unk018();
+    virtual void Unk019();
+    virtual void Unk01A();
+    virtual void Unk01B();
+    virtual void Unk01C();    virtual bool Passes(); // 0xe8
+};
+
+// Reasoned: the check at 0x40 (true without one).
+struct IMenu_IsShutdownRenderingComplete_Owner
+{
+    bool IMenu_IsShutdownRenderingComplete();
+
+    uint8_t               unk00[0x40];
+    IMenu_IsShutdownRenderingComplete_Check* check; // 0x40
+};
+
+bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete()
+{
+    if (check)
+        return check->Passes();
+    return true;
+}
+}   // namespace ns_IMenu_IsShutdownRenderingComplete
+
+// @f4 0x14210f530
+namespace ns_IMenu_UpdateFlag {
+// An object with 32-bit flags at +0x58.  src: reasoned name
+struct Flags {
+    char unknown000[0x58];
+    uint32_t bits;
+
+    void IMenu_UpdateFlag(uint32_t mask, bool on);
+};
+
+// Sets or clears the masked flags.
+void Flags::IMenu_UpdateFlag(uint32_t mask, bool on)
+{
+    if (on)
+        bits |= mask;
+    else
+        bits &= ~mask;
+}
+}   // namespace ns_IMenu_UpdateFlag
+
+// @f4 0x14210f550
+namespace ns_IMenu_OnMenuStackChanged {
+// A pooled string (one pointer); equal strings share one entry.  src: Fallout 3 twin (BSFixedString)
+class BSFixedString {
+public:
+    bool operator==(const BSFixedString& other) const { return data == other.data; }
+
+    void* data;
+};
+
+const BSFixedString& InterfaceStrings_QPauseMenu();
+
+// The base of the game's menus: flags at 0x58 (0x200000: shown only on top), the top-menu test result at 0x60; slot 10
+// reacts to a display state change.  src: modding community (CommonLibF4 IMenu)
+class GameMenuBase {
+public:
+    virtual ~GameMenuBase();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void OnMenuDisplayStateChanged();
+
+    void OnMenuStackChanged(const BSFixedString& menuName, bool onStack);
+
+    char unk08[0x50];
+    uint32_t menuFlags;
+    uint32_t unk5C;
+    bool passesTopMenuTest;
+};
+
+// Re-evaluates whether the menu passes the top-menu test after the menu stack changed, and reacts if that changed.  src: modding community (F4SE 0.6.23)
+void GameMenuBase::OnMenuStackChanged(const BSFixedString& menuName, bool onStack)
+{
+    bool passes = onStack || (menuName == InterfaceStrings_QPauseMenu() && (menuFlags & 0x200000) > 0);
+    if (passesTopMenuTest != passes) {
+        passesTopMenuTest = passes;
+        OnMenuDisplayStateChanged();
+    }
+}
+}   // namespace ns_IMenu_OnMenuStackChanged
+
+// @f4 0x14210f5b0
+namespace ns_IMenu_OnAddedToMenuStack {
+class Object;
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	char pad08[0x50];
+	unsigned int u58;
+};
+
+void IMenu_OnAddedToMenuStack(Object* apThis)
+{
+	apThis->u58 = apThis->u58 | 0x40;
+	apThis->V10();
+}
+}   // namespace ns_IMenu_OnAddedToMenuStack
+
+// @f4 0x14210f5d0
+namespace ns_IMenu_OnRemovedFromMenuStack {
+class Object;
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	char pad08[0x50];
+	unsigned int u58;
+};
+
+void IMenu_OnRemovedFromMenuStack(Object* apThis)
+{
+	apThis->u58 = apThis->u58 & 0xffffffbf;
+	apThis->V10();
+}
+}   // namespace ns_IMenu_OnRemovedFromMenuStack
+
+// @f4 0x14210f5f0
+namespace ns_IMenu_ReleaseMenu {
+class DispatchInterface_10 {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+uint64_t SWFToCodeFunctionHandler_UnregisterCodeObject(uint64_t, uint64_t);
+uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
+
+uint32_t IMenu_ReleaseMenu(uint64_t arg1)
+{
+    reinterpret_cast<DispatchInterface_10*>(arg1)->Invoke();
+    SWFToCodeFunctionHandler_UnregisterCodeObject(arg1, arg1 + 0x20);
+    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x28);
+    if (!((static_cast<uint8_t>((value4 >> 6)) & 1) == 0)) {
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(arg1 + 0x20);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, arg1 + 0x20, value5);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x20) = static_cast<uint64_t>(0);
+        *reinterpret_cast<uint32_t*>(arg1 + 0x28) = 0;
+        return 0;
+    }
+    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = 0;
+    return 0;
+}
+}   // namespace ns_IMenu_ReleaseMenu
+
+// @f4 0x14210f680
+namespace ns_IMenu_IsMenuDisplayEnabled {
+// Reasoned: whether both flags (0x60, 0x61) are set.
+struct IMenu_IsMenuDisplayEnabled_Object
+{
+    bool IMenu_IsMenuDisplayEnabled() const;
+
+    uint8_t unk00[0x60];
+    bool    first;  // 0x60
+    bool    second; // 0x61
+};
+
+bool IMenu_IsMenuDisplayEnabled_Object::IMenu_IsMenuDisplayEnabled() const
+{
+    if (first && second)
+        return true;
+    return false;
+}
+}   // namespace ns_IMenu_IsMenuDisplayEnabled
+
+// @f4 0x14210f6a0
+namespace ns_IMenu_CanAdvanceMovie {
+// A menu: flags at 0x58, depth at 0x64.  src: modding community (F4SE IMenu)
+class GameMenuBase {
+public:
+    bool CanAdvanceMovie(bool paused);
+
+    char unk00[0x58];
+    uint32_t flags;
+    uint32_t unk5C;
+    uint32_t unk60;
+    uint8_t depth;
+};
+
+// Whether the menu's movie runs: always when not paused, else for deep menus or menus flagged to run while paused.  src: modding community (F4SE 0.6.23)
+bool GameMenuBase::CanAdvanceMovie(bool paused)
+{
+    return !paused || depth >= 11 || (flags & 0x100000) > 0;
+}
+}   // namespace ns_IMenu_CanAdvanceMovie
+
+// @f4 0x14210f6c0
+namespace ns_IMenu_SetMenuCanBeVisible {
+// Reasoned: sets the flag at 0x61 and notifies (virtual 0x50) when it changes.
+class IMenu_SetMenuCanBeVisible_Object
+{
+public:
+    virtual void Unk000();
+    virtual void Unk001();
+    virtual void Unk002();
+    virtual void Unk003();
+    virtual void Unk004();
+    virtual void Unk005();
+    virtual void Unk006();
+    virtual void Unk007();
+    virtual void Unk008();
+    virtual void Unk009();    virtual void OnFlagChanged(bool value); // 0x50
+
+    void IMenu_SetMenuCanBeVisible(bool value);
+
+    uint8_t unk08[0x59];
+    bool    flag; // 0x61
+};
+
+void IMenu_SetMenuCanBeVisible_Object::IMenu_SetMenuCanBeVisible(bool value)
+{
+    if (flag != value)
+    {
+        flag = value;
+        OnFlagChanged(value);
+    }
+}
+}   // namespace ns_IMenu_SetMenuCanBeVisible
+
+// @f4 0x14210f6e0
+namespace ns_IMenu_CanHandleWhenDisabled {
+class BarterMenu;
+
+bool IMenu_CanHandleWhenDisabled(const BarterMenu*)
+{
+    return false;
+}
+}   // namespace ns_IMenu_CanHandleWhenDisabled
+
+// @f4 0x14210f9c0
+namespace ns_IMenu_CacheShaderFXQuadsForRenderer {
+class DispatchInterface_c {
+public:
+    virtual void ReservedSlot0() = 0;
+    virtual void ReservedSlot1() = 0;
+    virtual void ReservedSlot2() = 0;
+    virtual void ReservedSlot3() = 0;
+    virtual void ReservedSlot4() = 0;
+    virtual void ReservedSlot5() = 0;
+    virtual void ReservedSlot6() = 0;
+    virtual void ReservedSlot7() = 0;
+    virtual void ReservedSlot8() = 0;
+    virtual void ReservedSlot9() = 0;
+    virtual void ReservedSlot10() = 0;
+    virtual void ReservedSlot11() = 0;
+    virtual void ReservedSlot12() = 0;
+    virtual void ReservedSlot13() = 0;
+    virtual void ReservedSlot14() = 0;
+    virtual void ReservedSlot15() = 0;
+    virtual uint64_t Invoke() = 0;
+};
+
+uint64_t IMenu_CacheShaderFXQuadsForRenderer(uint64_t arg1)
+{
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(arg1)->Invoke();
+    *reinterpret_cast<uint8_t*>(arg1 + 0x62) = static_cast<uint8_t>(callResult1);
+    return callResult1;
+}
+}   // namespace ns_IMenu_CacheShaderFXQuadsForRenderer
+
+// @f4 0x14210f9f0
+namespace ns_IMenu_ProcessScaleformEvent {
+enum UI_MESSAGE_RESULTS {
+    kHandled = 0,
+    kPassOn = 1,
+    kIgnore = 2
+};
+
+namespace Scaleform {
+namespace GFx {
+
+struct Event {
+    uint32_t Type;
+    uint32_t Pad04;
+    float x;
+    float y;
+};
+
+struct Viewport {
+    int32_t BufferWidth;
+    int32_t BufferHeight;
+    int32_t Left;
+    int32_t Top;
+    int32_t Width;
+    int32_t Height;
+    int32_t ScissorLeft;
+    int32_t ScissorTop;
+    int32_t ScissorWidth;
+    int32_t ScissorHeight;
+    uint32_t Flags;
+    float Scale;
+    float AspectRatio;
+
+    Viewport() {
+        BufferWidth = 0;
+        BufferHeight = 0;
+        Left = 0;
+        Top = 0;
+        Height = 1;
+        Width = 1;
+        ScissorWidth = 0;
+        ScissorHeight = 0;
+        ScissorLeft = 0;
+        ScissorTop = 0;
+        Flags = 0;
+        AspectRatio = 1.0f;
+        Scale = 1.0f;
+    }
+};
+
+class Movie {
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void GetViewport(Viewport* pdesc) const;
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual unsigned int HandleEvent(const Event& event);
+};
+
+} // namespace GFx
+} // namespace Scaleform
+
+class IUIMessageData {
+public:
+    uint64_t pad00[3];
+};
+
+class BSUIScaleformData : public IUIMessageData {
+public:
+    Scaleform::GFx::Event* pEvent;
+};
+
+class IMenu {
+protected:
+    UI_MESSAGE_RESULTS ProcessScaleformEvent(Scaleform::GFx::Movie* apMovie, const IUIMessageData* apData);
+};
+
+// src: PC_PDB_2019 0x14210f9f0
+UI_MESSAGE_RESULTS IMenu::ProcessScaleformEvent(Scaleform::GFx::Movie* apMovie, const IUIMessageData* apData) {
+    UI_MESSAGE_RESULTS eResult = kIgnore;
+    if (apMovie && apData) {
+        Scaleform::GFx::Event* pEvent = static_cast<const BSUIScaleformData*>(apData)->pEvent;
+        if (pEvent->Type >= 1 && pEvent->Type <= 4) {
+            Scaleform::GFx::Viewport viewport;
+            apMovie->GetViewport(&viewport);
+            pEvent->x -= static_cast<float>(viewport.Left);
+            pEvent->y -= static_cast<float>(viewport.Top);
+        }
+
+        apMovie->HandleEvent(*pEvent);
+        eResult = kHandled;
+    }
+    return eResult;
+}
+}   // namespace ns_IMenu_ProcessScaleformEvent
+
+// @f4 0x14210fac0
+namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu {
+struct Object;
+void Scaleform_RefCountImpl_AddRef(Object* object);
+
+// A reference-counted pointer.  src: reasoned name
+struct ObjectPtr {
+    Object* object;
+
+    ObjectPtr* Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu(const ObjectPtr& other);
+};
+
+// Copies the other pointer, taking a reference.
+ObjectPtr* ObjectPtr::Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu(const ObjectPtr& other)
+{
+    if (other.object)
+        Scaleform_RefCountImpl_AddRef(other.object);
+    object = other.object;
+    return this;
+}
+}   // namespace ns_Scaleform_Render_ContextImpl_DisplayHandle_ctor_IMenu
+
+// @f4 0x14210fb00
+namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor {
+struct Object;
+void Scaleform_RefCountImpl_AddRef(Object* object);
+
+// A reference-counted pointer.  src: reasoned name
+struct ObjectPtr {
+    Object* object;
+
+    ObjectPtr* Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const ObjectPtr& other);
+};
+
+// Copies the other pointer, taking a reference.
+ObjectPtr* ObjectPtr::Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor(const ObjectPtr& other)
+{
+    if (other.object)
+        Scaleform_RefCountImpl_AddRef(other.object);
+    object = other.object;
+    return this;
+}
+}   // namespace ns_Scaleform_Ptr_Scaleform_Render_ContextImpl_RTHandle_HandleData_ctor
+
+// @f4 0x14210fb40
+namespace ns_Scaleform_Render_ContextImpl_RTHandle_ctor_Scaleform_Render_ContextImpl_RTHandle {
+struct Object;
+void Scaleform_RefCountImpl_AddRef(Object* object);
+
+// A reference-counted pointer.  src: reasoned name
+struct ObjectPtr {
+    Object* object;
+
+    ObjectPtr* Scaleform_Render_ContextImpl_RTHandle_ctor_Scaleform_Render_ContextImpl_RTHandle(const ObjectPtr& other);
+};
+
+// Copies the other pointer, taking a reference.
+ObjectPtr* ObjectPtr::Scaleform_Render_ContextImpl_RTHandle_ctor_Scaleform_Render_ContextImpl_RTHandle(const ObjectPtr& other)
+{
+    if (other.object)
+        Scaleform_RefCountImpl_AddRef(other.object);
+    object = other.object;
+    return this;
+}
+}   // namespace ns_Scaleform_Render_ContextImpl_RTHandle_ctor_Scaleform_Render_ContextImpl_RTHandle
+
+// @f4 0x14210fb80
+namespace ns_IMenu_scalar_deleting_dtor {
+extern "C" void IMenu_dtor(void *obj);
+
+struct AllocatorStub
+{
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void Free(void *block);
+};
+
+extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
+
+struct ObjectStub
+{
+    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    void *IMenu_scalar_deleting_dtor(unsigned int flag);
+};
+
+void *ObjectStub::IMenu_scalar_deleting_dtor(unsigned int flag)
+{
+    IMenu_dtor(this);
+
+    if (flag & 1)
+        Scaleform_Memory_pGlobalHeap->Free(this);
+
+    return this;
+}
+}   // namespace ns_IMenu_scalar_deleting_dtor
+
+// @f4 0x14210fbc0
+namespace ns_IMenu_CacheShaderFXQuadsForRenderer_Impl {
+class IMenu;
+
+bool IMenu_CacheShaderFXQuadsForRenderer_Impl(const IMenu*)
+{
+    return false;
+}
+}   // namespace ns_IMenu_CacheShaderFXQuadsForRenderer_Impl
+
+// @f4 0x14210fbd0
+namespace ns_IMenu_OnMenuDisplayStateChanged {
+class IMenu;
+
+// src: RTTI (slot 10 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void IMenu_OnMenuDisplayStateChanged(IMenu* object)
+{
+}
+}   // namespace ns_IMenu_OnMenuDisplayStateChanged
+
+// @f4 0x14210fbe0
+namespace ns_IDEvent_QDisabled {
+// movzx eax, byte ptr [rcx + 0x34]. // src: reasoned name
+
+unsigned char IDEvent_QDisabled(void* self, void* a2)
+{
+    return *(unsigned char*)((char*)self + 0x34);
+}
+}   // namespace ns_IDEvent_QDisabled
+
+// @f4 0x14210fbf0
+namespace ns_IMenu_QPassesTopMenuTest {
+// movzx eax, byte ptr [rcx + 0x60]. // src: reasoned name
+
+unsigned char IMenu_QPassesTopMenuTest(void* self, void* a2)
+{
+    return *(unsigned char*)((char*)self + 0x60);
+}
+}   // namespace ns_IMenu_QPassesTopMenuTest
+
+// @f4 0x14210fc00
+namespace ns_IMenu_SetIsTopButtonBar {
+class IMenu;
+
+// src: RTTI (slot 8 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void IMenu_SetIsTopButtonBar(IMenu* object)
+{
+}
+}   // namespace ns_IMenu_SetIsTopButtonBar
+
+// @f4 0x14210fc10
+namespace ns_IMenu_SetViewportRect {
+class IMenu;
+
+// src: RTTI (slot 18 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void IMenu_SetViewportRect(IMenu* object)
+{
+}
+}   // namespace ns_IMenu_SetViewportRect
+
+// @f4 0x14210fc20
+namespace ns_IMenu_TransferCachedShaderFXQuadsForRenderer {
+class IMenu;
+
+// src: RTTI (slot 17 of IMenu's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void IMenu_TransferCachedShaderFXQuadsForRenderer(IMenu* object)
+{
+}
+}   // namespace ns_IMenu_TransferCachedShaderFXQuadsForRenderer

@@ -1,0 +1,6154 @@
+// Functions of bshavok/bhkCharacterController in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <emmintrin.h>
+#include <float.h>
+#include <stdint.h>
+#include <atomic>
+#include <new>
+#include <string.h>
+#include <utility>
+#include "BSScrapArray.h"
+#include "MemoryManager.h"
+#include "Setting.h"
+
+// @f4 0x141d97b20
+namespace ns_bhkCharacterControllerCinfo_SetManager {
+// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
+// memory size, 0 for objects that are not reference counted)
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void deleteThisReferencedObject();
+
+    void addReference()
+    {
+        if (memSize != 0) {
+            long oldValue, newValue;
+            do {
+                oldValue = memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+
+    void removeReference()
+    {
+        if (memSize != 0) {
+            long oldValue, newValue;
+            do {
+                oldValue = memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((uint16_t)newValue == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    union {
+        volatile long memSizeAndRefCount;
+        struct {
+            uint16_t refCount;
+            uint16_t memSize;
+        };
+    };
+};
+
+// An hkRefPtr<T> (one reference-counted Havok object pointer).  src: reasoned
+struct hkRefPtr_141d97b20 {
+    // Takes the new reference, drops the old one.
+    __forceinline hkRefPtr_141d97b20& operator=(hkReferencedObject* pointer)
+    {
+        if (pointer)
+            pointer->addReference();
+        if (object)
+            object->removeReference();
+        object = pointer;
+        return *this;
+    }
+    hkReferencedObject* object;
+};
+
+// An object holding an hkRefPtr<T> at +0x38.  src: reasoned
+struct HavokReferenceOwner {
+    void SetReference(hkReferencedObject* pointer);
+
+    uint8_t unk000[0x38];
+    hkRefPtr_141d97b20 object;
+};
+
+// src: reasoned name (replaces the held object)
+void HavokReferenceOwner::SetReference(hkReferencedObject* pointer)
+{
+    object = pointer;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_SetManager
+
+// @f4 0x141d97bb0
+namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultManager {
+extern __declspec(thread) uint32_t etMemContextS_2;   // thread memory context
+
+class Shared
+{
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void Destroy();
+
+    union
+    {
+        volatile long state;        // 0x08
+        struct
+        {
+            uint16_t count;
+            uint16_t extra;
+        };
+    };
+
+    void Release() throw()
+    {
+        if (extra)
+        {
+            long old, desired;
+            do
+            {
+                old = state;
+                desired = old ^ (((old - 1) ^ old) & 0xffff);
+            } while (_InterlockedCompareExchange(&state, desired, old) != old);
+            if ((desired & 0xffff) == 0)
+                Destroy();
+        }
+    }
+};
+
+extern Shared* bhkCharacterControllerCinfo_pDefaultManager;
+
+struct ScopedMemoryContext
+{
+    explicit ScopedMemoryContext(uint32_t context) throw() : saved(etMemContextS_2) { etMemContextS_2 = context; }
+    ~ScopedMemoryContext() throw() { etMemContextS_2 = saved; }
+
+    uint32_t saved;
+};
+
+void bhkCharacterControllerCinfo_ReleaseDefaultManager()
+{
+    ScopedMemoryContext scope(0x35);
+    Shared* r = bhkCharacterControllerCinfo_pDefaultManager;
+    if (r)
+        r->Release();
+}
+}   // namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultManager
+
+// @f4 0x141d97c40
+namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultShape {
+// src: reasoned (Havok hkReferencedObject: the low 16 bits of the word count references, the high 16 bits hold the
+// memory size, 0 for objects that are not reference counted)
+class hkReferencedObject {
+public:
+    virtual ~hkReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void deleteThisReferencedObject();
+
+    void addReference()
+    {
+        if (memSize != 0) {
+            long oldValue, newValue;
+            do {
+                oldValue = memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
+        }
+    }
+
+    void removeReference()
+    {
+        if (memSize != 0) {
+            long oldValue, newValue;
+            do {
+                oldValue = memSizeAndRefCount;
+                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&memSizeAndRefCount, newValue, oldValue) != oldValue);
+            if ((uint16_t)newValue == 0)
+                deleteThisReferencedObject();
+        }
+    }
+
+    union {
+        volatile long memSizeAndRefCount;
+        struct {
+            uint16_t refCount;
+            uint16_t memSize;
+        };
+    };
+};
+
+// A static hkRefPtr (one reference-counted Havok object pointer).
+extern hkReferencedObject* bhkCharacterControllerCinfo_spDefaultConvexShape;
+
+// src: reasoned name (drops the static pointer's reference and clears it)
+void ReleaseHavokReference()
+{
+    if (bhkCharacterControllerCinfo_spDefaultConvexShape)
+        bhkCharacterControllerCinfo_spDefaultConvexShape->removeReference();
+    bhkCharacterControllerCinfo_spDefaultConvexShape = 0;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_ReleaseDefaultShape
+
+// @f4 0x141d97ca0
+namespace ns_bhkCharacterController_ctor {
+extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
+extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
+
+struct hkVector4f {
+  __m128 v;
+  hkVector4f() {}
+  hkVector4f(float x, float y, float z, float w) : v(_mm_setr_ps(x, y, z, w)) {}
+  hkVector4f(const hkVector4f &o) : v(o.v) {}
+  hkVector4f &operator=(const hkVector4f &o) {
+    v = o.v;
+    return *this;
+  }
+};
+struct NiPoint3 {
+  float x, y, z;
+  NiPoint3() {}
+  NiPoint3(const NiPoint3 &p) : x(p.x), y(p.y), z(p.z) {}
+  NiPoint3 &operator=(const NiPoint3 &p) {
+    x = p.x;
+    y = p.y;
+    z = p.z;
+    return *this;
+  }
+};
+
+extern __m128 hkMath_hkSse_signMask, hkMath_hkSse_fourOverPi, hkMath_hkSse_intOne, hkMath_hkSse_DP1,
+    hkMath_hkSse_DP2, hkMath_hkSse_DP3, hkMath_hkSse_floatHalf, hkMath_hkSse_cosCoeff0, hkMath_hkSse_cosCoeff1,
+    hkMath_hkSse_cosCoeff2, hkMath_hkSse_floatOne, hkMath_hkSse_sinCoeff0, hkMath_hkSse_sinCoeff1, hkMath_hkSse_sinCoeff2;
+extern hkVector4f g_vectorfConstants_2_m128_f32_0;
+extern NiPoint3 NiPoint3_ZERO_2;
+extern float bhkCharacterController_fMaxSlopeDefaultS, DEG_TO_RAD_bhkCharacterController;
+
+static __forceinline __m128 quadCos(const __m128 &inX) {
+  __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, inX);
+  __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
+  __m128i one = *(__m128i *)&hkMath_hkSse_intOne;
+  __m128i two = _mm_add_epi32(one, one);
+  __m128i four = _mm_add_epi32(two, two);
+  __m128i emm2 = _mm_cvttps_epi32(y);
+  emm2 = _mm_add_epi32(emm2, one);
+  emm2 = _mm_andnot_si128(one, emm2);
+  y = _mm_cvtepi32_ps(emm2);
+  emm2 = _mm_sub_epi32(emm2, two);
+  __m128i emm0 = _mm_andnot_si128(emm2, four);
+  emm0 = _mm_slli_epi32(emm0, 29);
+  __m128 sign_bit = _mm_castsi128_ps(emm0);
+  __m128 xmm1 = hkMath_hkSse_DP1;
+  __m128 xmm2 = hkMath_hkSse_DP2;
+  __m128 xmm3 = hkMath_hkSse_DP3;
+  xmm1 = _mm_mul_ps(y, xmm1);
+  xmm2 = _mm_mul_ps(y, xmm2);
+  xmm3 = _mm_mul_ps(y, xmm3);
+  x = _mm_add_ps(x, xmm1);
+  x = _mm_add_ps(x, xmm2);
+  x = _mm_add_ps(x, xmm3);
+  y = hkMath_hkSse_cosCoeff0;
+  __m128 z = _mm_mul_ps(x, x);
+  y = _mm_mul_ps(y, z);
+  y = _mm_add_ps(y, hkMath_hkSse_cosCoeff1);
+  y = _mm_mul_ps(y, z);
+  y = _mm_add_ps(y, hkMath_hkSse_cosCoeff2);
+  y = _mm_mul_ps(y, z);
+  y = _mm_mul_ps(y, z);
+  __m128 tmp = _mm_mul_ps(z, hkMath_hkSse_floatHalf);
+  y = _mm_sub_ps(y, tmp);
+  y = _mm_add_ps(y, hkMath_hkSse_floatOne);
+  __m128 y2 = _mm_load_ps((const float *)&hkMath_hkSse_sinCoeff0);
+  y2 = _mm_mul_ps(y2, z);
+  y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff1);
+  y2 = _mm_mul_ps(y2, z);
+  y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff2);
+  y2 = _mm_mul_ps(y2, z);
+  y2 = _mm_mul_ps(y2, x);
+  y2 = _mm_add_ps(y2, x);
+  emm2 = _mm_and_si128(emm2, two);
+  emm2 = _mm_cmpeq_epi32(emm2, _mm_setzero_si128());
+  __m128 poly_mask = _mm_castsi128_ps(emm2);
+  y2 = _mm_and_ps(poly_mask, y2);
+  y = _mm_andnot_ps(poly_mask, y);
+  y = _mm_or_ps(y, y2);
+  y = _mm_min_ps(y, hkMath_hkSse_floatOne);
+  y = _mm_xor_ps(y, sign_bit);
+  return y;
+}
+
+static __forceinline __m128 quadSin(const __m128 &inX) {
+  __m128 x = _mm_andnot_ps(hkMath_hkSse_signMask, inX);
+  __m128 sign_bit = _mm_and_ps(hkMath_hkSse_signMask, inX);
+  __m128 y = _mm_mul_ps(x, hkMath_hkSse_fourOverPi);
+  __m128i one = *(__m128i *)&hkMath_hkSse_intOne;
+  __m128i two = _mm_add_epi32(one, one);
+  __m128i four = _mm_add_epi32(two, two);
+  __m128i emm2 = _mm_cvttps_epi32(y);
+  emm2 = _mm_add_epi32(emm2, one);
+  emm2 = _mm_andnot_si128(one, emm2);
+  y = _mm_cvtepi32_ps(emm2);
+  __m128i emm0 = _mm_and_si128(emm2, four);
+  emm0 = _mm_slli_epi32(emm0, 29);
+  __m128 swap_sign_bit = _mm_castsi128_ps(emm0);
+  sign_bit = _mm_xor_ps(sign_bit, swap_sign_bit);
+  __m128 xmm1 = hkMath_hkSse_DP1;
+  __m128 xmm2 = hkMath_hkSse_DP2;
+  __m128 xmm3 = hkMath_hkSse_DP3;
+  xmm1 = _mm_mul_ps(y, xmm1);
+  xmm2 = _mm_mul_ps(y, xmm2);
+  xmm3 = _mm_mul_ps(y, xmm3);
+  x = _mm_add_ps(x, xmm1);
+  x = _mm_add_ps(x, xmm2);
+  x = _mm_add_ps(x, xmm3);
+  y = hkMath_hkSse_cosCoeff0;
+  __m128 z = _mm_mul_ps(x, x);
+  y = _mm_mul_ps(y, z);
+  y = _mm_add_ps(y, hkMath_hkSse_cosCoeff1);
+  y = _mm_mul_ps(y, z);
+  y = _mm_add_ps(y, hkMath_hkSse_cosCoeff2);
+  y = _mm_mul_ps(y, z);
+  y = _mm_mul_ps(y, z);
+  __m128 tmp = _mm_mul_ps(z, hkMath_hkSse_floatHalf);
+  y = _mm_sub_ps(y, tmp);
+  y = _mm_add_ps(y, hkMath_hkSse_floatOne);
+  __m128 y2 = hkMath_hkSse_sinCoeff0;
+  y2 = _mm_mul_ps(y2, z);
+  y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff1);
+  y2 = _mm_mul_ps(y2, z);
+  y2 = _mm_add_ps(y2, hkMath_hkSse_sinCoeff2);
+  y2 = _mm_mul_ps(y2, z);
+  y2 = _mm_mul_ps(y2, x);
+  y2 = _mm_add_ps(y2, x);
+  emm2 = _mm_and_si128(emm2, two);
+  emm2 = _mm_cmpeq_epi32(emm2, _mm_setzero_si128());
+  __m128 poly_mask = _mm_castsi128_ps(emm2);
+  y2 = _mm_and_ps(poly_mask, y2);
+  y = _mm_andnot_ps(poly_mask, y);
+  y = _mm_or_ps(y, y2);
+  y = _mm_min_ps(y, hkMath_hkSse_floatOne);
+  y = _mm_xor_ps(y, sign_bit);
+  return y;
+}
+
+static __forceinline float hkCos(const float r) {
+  __m128 rr = _mm_load_ss(&r);
+  return _mm_cvtss_f32(quadCos(rr));
+}
+static __forceinline float hkSin(const float r) {
+  __m128 rr = _mm_load_ss(&r);
+  return _mm_cvtss_f32(quadSin(rr));
+}
+
+struct FlagsT { unsigned short v; FlagsT() : v(0) {} };
+struct SysPtr { void *p; SysPtr() : p(0) {} };
+struct BodyId { unsigned v; BodyId() : v(0xFFFFFFFF) {} };
+class NiCollisionObject {
+public:
+  virtual void DestroyNiCollisionObject();
+  char base[0x10];
+
+protected:
+  NiCollisionObject();
+};
+
+class bhkNPCollisionObjectBase : public NiCollisionObject {
+public:
+  bhkNPCollisionObjectBase()  {}
+  virtual void LockMotionImpl();
+  FlagsT flags;
+};
+
+class bhkNPCollisionObject : public bhkNPCollisionObjectBase {
+public:
+  bhkNPCollisionObject()  {}
+  virtual void CreateInstance();
+  SysPtr system;
+  BodyId systemBodyIdx;
+};
+
+class bhkNPCollisionObjectUnlinked : public bhkNPCollisionObject {
+public:
+  bhkNPCollisionObjectUnlinked() {}
+  virtual void UnlinkedPlaceholder();
+};
+
+struct BSTEventSourceArray {
+  BSTArrayHeapAllocator block;
+  BSTArrayBase count;
+  BSTEventSourceArray() {
+    BSTArrayHeapAllocator_ctor(&block);
+    BSTArrayBase_ctor(&count);
+  }
+};
+
+struct BSTEventSourceLock {
+  volatile BSSpinLock state;
+  BSTEventSourceLock() {
+    state.owningThread = 0;
+    state.lockCount = 0;
+  }
+};
+template <class T> struct BSTEventSource {
+  BSTEventSourceLock lock;
+  BSTEventSourceArray sinks, pendingRegisters, pendingUnregisters;
+  bool notifying;
+  BSTEventSource() : notifying(false) {}
+};
+struct bhkCharacterMoveFinishEvent;
+struct bhkNonSupportContactEvent;
+struct bhkCharacterStateChangeEvent;
+
+class hknpCharacterStateManager;
+class hknpCharacterState {
+public:
+  enum hknpCharacterStateType { kStateOnGround };
+};
+class hknpCharacterContext {
+public:
+  hknpCharacterContext(const hknpCharacterStateManager *,
+                       hknpCharacterState::hknpCharacterStateType);
+  char data[0x60];
+};
+class BSBound {
+public:
+  BSBound();
+  char data[0x30];
+};
+
+struct MemoryContext {
+  volatile unsigned category;
+};
+extern __declspec(thread) MemoryContext etMemContextS_2;
+
+struct hkStepInfo {
+  float startTime, endTime, deltaTime, invDeltaTime;
+};
+
+struct hknpCharacterSurfaceInfo {
+  bool isSurfaceDynamic;
+  unsigned char supportedState;
+  float surfaceDistanceExcess;
+  hkVector4f surfaceNormal;
+  hkVector4f surfaceVelocity;
+  hknpCharacterSurfaceInfo(const hkVector4f &up)
+      : isSurfaceDynamic(false), supportedState(2), surfaceDistanceExcess(0),
+        surfaceNormal(up) {
+    surfaceVelocity.v = _mm_setzero_ps();
+  }
+};
+
+extern char BSTScatterTableKernel_deadbeef_128, BSTScatterTableKernel_deadbeef_377;
+template <char *Sentinel> struct HashMapStub {
+  unsigned long long pad;
+  unsigned capacity, freeCount, goodCount, pad2;
+  void *sentinel;
+  void *pad3;
+  void *entries;
+  HashMapStub() : freeCount(0), goodCount(0), pad2(0), sentinel(Sentinel), entries(0) {}
+};
+
+class bhkCharacterControllerCinfo {
+public:
+  char pad0[0x28];
+  hknpCharacterState::hknpCharacterStateType state;
+  char pad1[0x8];
+  const hknpCharacterStateManager *stateManager;
+  float stepHeight;
+  char pad2[0xc];
+  float center, height, radius;
+  char pad3[4];
+  float actorHeight;
+  char pad4[0xc];
+  hkVector4f rotCenter;
+};
+
+class bhkNPCollisionObject;
+struct ShapePair {
+  void *a, *b;
+  ShapePair() : a(0), b(0) {}
+};
+class bhkICharOrientationController;
+class hknpShape;
+struct DamageImpactData;
+
+class bhkCharacterController : public bhkNPCollisionObjectUnlinked,
+                               public BSTEventSource<bhkCharacterMoveFinishEvent>,
+                               public BSTEventSource<bhkNonSupportContactEvent>,
+                               public BSTEventSource<bhkCharacterStateChangeEvent> {
+public:
+  bhkCharacterController(const bhkCharacterControllerCinfo &arInfo);
+  virtual void GetKeepDistanceImpl();
+  hkVector4f ForwardVec;
+  hkStepInfo StepInfo;
+  hkVector4f OutVelocity, InitialVelocity, VelocityMod, Direction, RotCenter,
+      PushDelta, FakeSupportStart, hkUp, hkSupportNorm;
+  BSBound CollisionBound, BumperCollisionBound;
+  NiPoint3 CachedLinearVelocity, RemainderDeltaWS;
+  bhkICharOrientationController *pOrientationCtrl;
+  hknpCharacterSurfaceInfo SurfaceInfo;
+  hknpCharacterContext Context;
+  unsigned iFlags;
+  int eWantState;
+  float fVelocityTime, fRotMod, fRotModTime, fCalculatePitchTimer, fAcrobatics,
+      fCenter, fWaterHeight, fJumpHeight, fFallStartHeight, fFallTime, fGravity,
+      fPitchAngle, fRollAngle, fPitchMult, fScale, fSwimFloatHeight,
+      fActorHeight, fSpeedPct;
+  unsigned iPushCount;
+  int eShapeType, eSizedShapeType;
+  ShapePair spShapes;
+  float fRadius, fHeight, fDestRadius, fLODDistance;
+  int eSize;
+  unsigned iPriority;
+  int iSupportCount;
+  bhkNPCollisionObject *spSupportBody;
+  float fBumpedForce;
+  bhkNPCollisionObject *spBumpedBody, *spBumpedCharCollisionObject;
+  HashMapStub<&BSTScatterTableKernel_deadbeef_128> BumpedBodyIdExpirationM;
+  void *pUserData;
+  HashMapStub<&BSTScatterTableKernel_deadbeef_377> DamageImpacts;
+  float fMaxSlope;
+  unsigned eSupportMaterial;
+  int eSupportLayer;
+  float fStepHeight, StepHeightMod, StepHeightModTimer;
+  const float fCastDepthC;
+  unsigned iNumCollisions, uiStickyCollisionGroup;
+  bool bAllSurfacesStopped, bStickyCollisions, bFakeSupport, bCalculatePitch,
+      bUseBumper, bHasBumper, bInAirPreMove;
+};
+
+// src: PC_PDB_2019 0x141d97ca0
+bhkCharacterController::bhkCharacterController(const bhkCharacterControllerCinfo &arInfo)
+    : ForwardVec(1.0f, 0.0f, 0.0f, 0.0f), OutVelocity(g_vectorfConstants_2_m128_f32_0),
+      InitialVelocity(g_vectorfConstants_2_m128_f32_0), VelocityMod(g_vectorfConstants_2_m128_f32_0),
+      Direction(g_vectorfConstants_2_m128_f32_0), RotCenter(arInfo.rotCenter),
+      PushDelta(g_vectorfConstants_2_m128_f32_0), FakeSupportStart(g_vectorfConstants_2_m128_f32_0),
+      hkUp(0.0f, 0.0f, 1.0f, 0.0f), hkSupportNorm(g_vectorfConstants_2_m128_f32_0),
+      CachedLinearVelocity(NiPoint3_ZERO_2), RemainderDeltaWS(NiPoint3_ZERO_2),
+      pOrientationCtrl(0), SurfaceInfo(hkVector4f(0.0f, 0.0f, 1.0f, 0.0f)), Context(arInfo.stateManager, arInfo.state),
+      iFlags(0), eWantState(0), fVelocityTime(0), fRotMod(0), fRotModTime(0),
+      fCalculatePitchTimer(0), fAcrobatics(0), fCenter(arInfo.center),
+      fWaterHeight(-FLT_MAX), fJumpHeight(0), fFallStartHeight(0),
+      fFallTime(0), fGravity(1.0f), fPitchAngle(0), fRollAngle(0),
+      fPitchMult(1.0f), fScale(1.0f), fSwimFloatHeight(0),
+      fActorHeight(arInfo.actorHeight), fSpeedPct(0), iPushCount(0),
+      eShapeType(2), eSizedShapeType(2), fRadius(arInfo.radius),
+      fHeight(arInfo.height), fDestRadius(arInfo.radius), fLODDistance(-1.0f),
+      eSize(0), iPriority(0), iSupportCount(0), spSupportBody(0),
+      fBumpedForce(0), spBumpedBody(0), spBumpedCharCollisionObject(0),
+      pUserData(0), fMaxSlope(hkCos(DEG_TO_RAD_bhkCharacterController * bhkCharacterController_fMaxSlopeDefaultS)),
+      eSupportMaterial(0), eSupportLayer(0),
+      fStepHeight(arInfo.stepHeight), StepHeightMod(0), StepHeightModTimer(0),
+      fCastDepthC(fStepHeight / hkSin(fMaxSlope) * fMaxSlope), iNumCollisions(0), uiStickyCollisionGroup(0),
+      bAllSurfacesStopped(false), bStickyCollisions(false), bFakeSupport(false),
+      bCalculatePitch(true), bUseBumper(false), bHasBumper(false),
+      bInAirPreMove(false) {
+  StepInfo.deltaTime = 0;
+  unsigned previous = etMemContextS_2.category;
+  etMemContextS_2.category = previous;
+}
+}   // namespace ns_bhkCharacterController_ctor
+
+// @f4 0x141d99010
+namespace ns_bhkCharacterController_GetRadius {
+class TargetObject
+{
+public:
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual int32_t GetKind();
+
+    uint8_t unk08[0xc];
+    float value;
+};
+
+struct TargetHolder
+{
+    uint8_t unk00[0x360];
+    TargetObject* target;
+    uint8_t unk368[8];
+    float defaultValue;
+
+    float bhkCharacterController_GetRadius();
+};
+
+float TargetHolder::bhkCharacterController_GetRadius()
+{
+    float result = defaultValue;
+    if (target && target->GetKind() == 3)
+    {
+        result = target->value;
+    }
+    return result;
+}
+}   // namespace ns_bhkCharacterController_GetRadius
+
+// @f4 0x141d99080
+namespace ns_bhkCharacterController_SetShapeType {
+// Fallout 4 x64: bhkCharacterController_SetShapeType = bhkCharacterController::SetShapeType (94 bytes)
+// src: PDB 1.10.155 bhkCharacterController::SetShapeType
+
+// hkVector4f: 4-component vector from hkmath.  src: PDB 1.10.155
+struct hkVector4f {
+    float x, y, z, w;
+};
+
+// SHAPE_TYPES enum of the character controller.  src: PDB 1.10.155
+typedef int SHAPE_TYPES;
+
+// hknpShape: physics shape object.  src: PDB 1.10.155
+struct hknpShape;
+
+// hkRefPtr<hknpShape>: reference-counted shape pointer.  src: PDB 1.10.155
+struct hkRefPtr {
+    hknpShape* m_pntr;
+};
+
+// The virtual interface of the character controller: only the slots the
+// function reaches are named; the rest pad the table.  src: PDB 1.10.155
+struct bhkCharacterController_vtbl {
+    virtual void Reserved00() {}  // 0x000
+    virtual void Reserved01() {}
+    virtual void Reserved02() {}
+    virtual void Reserved03() {}
+    virtual void Reserved04() {}
+    virtual void Reserved05() {}
+    virtual void Reserved06() {}
+    virtual void Reserved07() {}
+    virtual void Reserved08() {}
+    virtual void Reserved09() {}
+    virtual void Reserved10() {}
+    virtual void Reserved11() {}
+    virtual void Reserved12() {}
+    virtual void Reserved13() {}
+    virtual void Reserved14() {}
+    virtual void Reserved15() {}
+    virtual void Reserved16() {}
+    virtual void Reserved17() {}
+    virtual void Reserved18() {}
+    virtual void Reserved19() {}
+    virtual void Reserved20() {}
+    virtual void Reserved21() {}
+    virtual void Reserved22() {}
+    virtual void Reserved23() {}
+    virtual void Reserved24() {}
+    virtual void Reserved25() {}
+    virtual void Reserved26() {}
+    virtual void Reserved27() {}
+    virtual void Reserved28() {}
+    virtual void Reserved29() {}
+    virtual void Reserved30() {}
+    virtual void Reserved31() {}
+    virtual void Reserved32() {}
+    virtual void Reserved33() {}
+    virtual void Reserved34() {}
+    virtual void Reserved35() {}
+    virtual void Reserved36() {}
+    virtual void Reserved37() {}
+    virtual void Reserved38() {}
+    virtual void Reserved39() {}
+    virtual void Reserved40() {}
+    virtual void Reserved41() {}
+    virtual void Reserved42() {}
+    virtual void Reserved43() {}
+    virtual void Reserved44() {}
+    virtual void Reserved45() {}
+    virtual void Reserved46() {}
+    virtual void Reserved47() {}
+    virtual void Reserved48() {}
+    virtual void Reserved49() {}
+    virtual void Reserved50() {}
+    virtual void GetPositionImpl(hkVector4f* apOut, bool abExtra) {}  // 0x198 (slot 51)
+    virtual void Reserved52() {}
+    virtual void Reserved53() {}
+    virtual void Reserved54() {}
+    virtual void Reserved55() {}
+    virtual void Reserved56() {}
+    virtual void Reserved57() {}
+    virtual void Reserved58() {}
+    virtual void Reserved59() {}
+    virtual void Reserved60() {}
+    virtual void Reserved61() {}
+    virtual void Reserved62() {}
+    virtual void Reserved63() {}
+    virtual void Reserved64() {}
+    virtual void Reserved65() {}
+    virtual void Reserved66() {}
+    virtual void SetShapeImpl(hknpShape* apShape, hkVector4f* apPos) {}  // 0x218 (slot 67)
+};
+
+// bhkCharacterController key members from PDB 1.10.155
+struct bhkCharacterController : bhkCharacterController_vtbl {
+    char pad_0x0[0x34c];                // padding from vtable end (8) to eShapeType (0x354)
+    unsigned int eShapeType;            // 0x354
+    unsigned int eSizedShapeType;       // 0x358
+    hkRefPtr spShapes[2];               // 0x360
+    // GetShape is a non-virtual member reached directly
+    hknpShape* GetShape();
+};
+
+// bhkCharacterController::GetShape  (0x14082c130)
+__int64 bhkCharacterController_GetShape(__int64);
+
+// bhkCharacterController::SetShapeType  // src: PDB 1.10.155
+void bhkCharacterController_SetShapeType(bhkCharacterController* controller, SHAPE_TYPES aeType)
+{
+    if (controller->eShapeType != aeType && aeType < 2 && controller->spShapes[aeType].m_pntr != nullptr) {
+        controller->eShapeType = aeType;
+
+        hkVector4f hkpos;
+        controller->GetPositionImpl(&hkpos, false);
+
+        hknpShape* shape = (hknpShape*)bhkCharacterController_GetShape((__int64)controller);
+        controller->SetShapeImpl(shape, &hkpos);
+    }
+}
+}   // namespace ns_bhkCharacterController_SetShapeType
+
+// @f4 0x141d99390
+namespace ns_bhkCharacterController_SetNiObject {
+struct Object;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+};
+
+
+void bhkCharacterController_SetNiObject(Object* apArg1)
+{
+    apArg1->vf40();
+}
+}   // namespace ns_bhkCharacterController_SetNiObject
+
+// @f4 0x141d993a0
+namespace ns_bhkCharacterController_IsRBController {
+struct bhkCharacterController_IsRBController_Object;
+
+typedef void (*bhkCharacterController_IsRBController_Method208)(bhkCharacterController_IsRBController_Object* self, uint32_t* out);
+typedef void* (*bhkCharacterController_IsRBController_Method210)(bhkCharacterController_IsRBController_Object* self);
+
+struct bhkCharacterController_IsRBController_VTable {
+    uint8_t unk000[0x208];
+    bhkCharacterController_IsRBController_Method208 method208;
+    bhkCharacterController_IsRBController_Method210 method210;
+};
+
+struct bhkCharacterController_IsRBController_Object {
+    bhkCharacterController_IsRBController_VTable* vtable;
+};
+
+extern "C" bool bhkCharacterController_IsRBController(bhkCharacterController_IsRBController_Object* self)
+{
+    uint32_t value;
+    self->vtable->method208(self, &value);
+    if (value != 0x7FFFFFFF) {
+        void* result = self->vtable->method210(self);
+        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x72) == 0x10) {
+            return true;
+        }
+    }
+    return false;
+}
+}   // namespace ns_bhkCharacterController_IsRBController
+
+// @f4 0x141d99710
+namespace ns_bhkCharacterController_GetBSReference {
+struct Info
+{
+	char pad00[0x60];
+	void* handle;               // 0x60
+};
+
+struct Result
+{
+	void* data;
+};
+
+void* bhkCharacterController_FindBSReference(uint32_t id, void* handle, Result* result) throw();
+
+class Object
+{
+public:
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void v3();
+	virtual void v4();
+	virtual void v5();
+	virtual void v6();
+	virtual void v7();
+	virtual void v8();
+	virtual void v9();
+	virtual void v10();
+	virtual void v11();
+	virtual void v12();
+	virtual void v13();
+	virtual void v14();
+	virtual void v15();
+	virtual void v16();
+	virtual void v17();
+	virtual void v18();
+	virtual void v19();
+	virtual void v20();
+	virtual void v21();
+	virtual void v22();
+	virtual void v23();
+	virtual void v24();
+	virtual void v25();
+	virtual void v26();
+	virtual void v27();
+	virtual void v28();
+	virtual void v29();
+	virtual void v30();
+	virtual void v31();
+	virtual void v32();
+	virtual void v33();
+	virtual void v34();
+	virtual void v35();
+	virtual void v36();
+	virtual void v37();
+	virtual void v38();
+	virtual void v39();
+	virtual void v40();
+	virtual void v41();
+	virtual void v42();
+	virtual void v43();
+	virtual void v44();
+	virtual void v45();
+	virtual void v46();
+	virtual void v47();
+	virtual void v48();
+	virtual void v49();
+	virtual void v50();
+	virtual void v51();
+	virtual void v52();
+	virtual void v53();
+	virtual void v54();
+	virtual void v55();
+	virtual void v56();
+	virtual void v57();
+	virtual void v58();
+	virtual void v59();
+	virtual void v60();
+	virtual void v61();
+	virtual void v62();
+	virtual void v63();
+	virtual Info* GetInfo();
+	virtual void GetResult(Result* result);
+
+	void* bhkCharacterController_GetBSReference(uint32_t id);
+};
+
+void* Object::bhkCharacterController_GetBSReference(uint32_t id)
+{
+	void* handle = GetInfo() ? GetInfo()->handle : 0;
+	Result result;
+	GetResult(&result);
+	if (handle)
+		return bhkCharacterController_FindBSReference(id, handle, &result);
+	return 0;
+}
+}   // namespace ns_bhkCharacterController_GetBSReference
+
+// @f4 0x141d99810
+namespace ns_bhkCharacterController_DisableLODDistanceCheck {
+// src: REASONED sets the field to the observed constant.
+void SetDwordAt37CToBF800000(uint32_t* fields) {
+    fields[223] = 0xbf800000;
+}
+}   // namespace ns_bhkCharacterController_DisableLODDistanceCheck
+
+// @f4 0x141d9c690
+namespace ns_bhkCharacterController_GetCharController {
+void bhkCharacterController_FindBSReference(int, void*, void*);
+
+void bhkCharacterController_GetCharController(void* apArg1, void* apArg2)
+{
+    bhkCharacterController_FindBSReference(0x3e9, apArg1, apArg2);
+}
+}   // namespace ns_bhkCharacterController_GetCharController
+
+// @f4 0x141d9c6b0
+namespace ns_bhkCharacterController_HoldCollisionObjectResources {
+uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(uint64_t, uint64_t);
+
+void bhkCharacterController_HoldCollisionObjectResources(uint64_t arg1, uint64_t arg2)
+{
+    if (!(arg2 == 0)) {
+        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(arg1 + 0x390);
+        if (!(value281 == 0)) {
+            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(arg2, arg1 + 0x390);
+        }
+        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a0);
+        if (!(value491 == 0)) {
+            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(arg2, arg1 + 0x3a0);
+        }
+        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arg1 + 0x3a8);
+        if (!(value701 == 0)) {
+            BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(arg2, arg1 + 0x3a8);
+        }
+    }
+}
+}   // namespace ns_bhkCharacterController_HoldCollisionObjectResources
+
+// @f4 0x141d9c720
+namespace ns_bhkCharacterController_Init {
+class NiAVObject;
+class bhkICharOrientationController;
+
+// Character setup description filled in by the caller.  // src: PDB 1.10.155
+struct bhkCharacterControllerCinfo
+{
+    void** vftable;                 // 0x000
+    NiAVObject* pObject;            // 0x008
+    void* iColFilter;               // 0x010
+    void* pWorld;                   // 0x018
+    float fAcrobatics;              // 0x020
+    float fGravity;                 // 0x024
+    int eStartState;                // 0x028
+    char unk02c[0x04];
+    void* spNiShape;                // 0x030
+    void* spManager;                // 0x038
+    float fStepHeight;              // 0x040
+    float fScale;                   // 0x044
+    int eShapeType;                 // 0x048
+    unsigned int iPriority;         // 0x04C
+    float fCenter;                  // 0x050
+    float fHeight;                  // 0x054
+    float fRadius;                  // 0x058
+    float fDestRadius;              // 0x05C
+    float fActorHeight;             // 0x060
+    unsigned int uiFlags;           // 0x064
+    char unk068[0x08];
+    char RotCenter[0x10];           // 0x070
+    void* spShapes[2];              // 0x080
+    char unk090[0x03];
+    bool bHasBumper;                // 0x093
+};
+
+// The parts of the character controller this function touches.  // src: PDB 1.10.155
+class bhkCharacterController
+{
+public:
+    void** vftable;                                 // 0x000
+    char unk008[0x268 - 0x008];
+    bhkICharOrientationController* pOrientationCtrl;  // 0x268
+    char unk270[0x300 - 0x270];
+    unsigned int iFlags;                            // 0x300
+    int eWantState;                                 // 0x304
+    char unk308[0x318 - 0x308];
+    float fAcrobatics;                              // 0x318
+    char unk31c[0x330 - 0x31c];
+    float fGravity;                                 // 0x330
+    char unk334[0x384 - 0x334];
+    unsigned int iPriority;                         // 0x384
+    char unk388[0x441 - 0x388];
+    bool bHasBumper;                                // 0x441
+
+protected:
+    void Init(bhkCharacterControllerCinfo const& arInfo);  // src: PC_PDB_2019 0x141d9c720
+};
+
+// Per-thread memory-context id, saved and restored around the setup.  // src: reasoned
+extern __declspec(thread) int etMemContextS_2;
+
+// Head of the engine memory context handed to the allocator, and its init fence.
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+// Shared biped orientation controller used when the info asks for no new one.
+extern bhkICharOrientationController* BSTSingletonSDMBase_pinstanceS_351;
+
+void bhkCharacterController_InitShapes(bhkCharacterController*, bhkCharacterControllerCinfo const&);      // InitShapes
+void MemoryManager_UpdateInitState(void*, unsigned int*);                                            // UpdateInitState
+void* MemoryManager_Allocate(void*, unsigned int, unsigned int, bool);                        // Allocate
+void* bhkQuadOrientationController_ctor(void*, bhkCharacterController*, NiAVObject*);                     // quad orientation controller ctor
+
+typedef void (*InitPhysicsSystemImplFn)(bhkCharacterController*, bhkCharacterControllerCinfo const&);
+
+// Saves the thread's memory-context id on construction.  // src: reasoned
+struct ContextMarker
+{
+    int saved;
+
+    ContextMarker()
+        : saved(etMemContextS_2)
+    {
+        etMemContextS_2 = 0x38;
+    }
+};
+
+void bhkCharacterController::Init(bhkCharacterControllerCinfo const& arInfo)
+{
+    ContextMarker marker;
+
+    if ( ((unsigned char)(arInfo.uiFlags >> 25) & 1) != 0 )
+        iFlags |= 0x02000000;
+    else
+        iFlags &= ~0x02000000;
+
+    if ( ((unsigned char)(arInfo.uiFlags >> 26) & 1) != 0 )
+        iFlags |= 0x04000000;
+    else
+        iFlags &= ~0x04000000;
+
+    if ( (arInfo.uiFlags & 1) != 0 )
+        iFlags |= 1;
+    else
+        iFlags &= ~1;
+
+    if ( ((unsigned char)(arInfo.uiFlags >> 19) & 1) != 0 )
+        iFlags |= 0x00080000;
+    else
+        iFlags &= ~0x00080000;
+
+    if ( ((unsigned char)(arInfo.uiFlags >> 30) & 1) != 0 )
+        iFlags |= 0x40000000;
+    else
+        iFlags &= ~0x40000000;
+
+    eWantState = arInfo.eStartState;
+    fAcrobatics = arInfo.fAcrobatics;
+    fGravity = arInfo.fGravity;
+    iPriority = arInfo.iPriority;
+    bHasBumper = arInfo.bHasBumper;
+
+    bhkCharacterController_InitShapes(this, arInfo);
+    ((InitPhysicsSystemImplFn)vftable[0x190 / 8])(this, arInfo);
+
+    if ( (arInfo.uiFlags & 1) != 0 )
+    {
+        if ( MemoryManager_Instance_uiinitFence != 2 )
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+        bhkICharOrientationController* ctrl =
+            (bhkICharOrientationController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xE0, 0x10, true);
+        if ( ctrl )
+            ctrl = (bhkICharOrientationController*)bhkQuadOrientationController_ctor(ctrl, this, arInfo.pObject);
+
+        pOrientationCtrl = ctrl;
+    }
+    else
+    {
+        pOrientationCtrl = BSTSingletonSDMBase_pinstanceS_351;
+    }
+
+    etMemContextS_2 = marker.saved;
+}
+}   // namespace ns_bhkCharacterController_Init
+
+// @f4 0x141d9cd50
+namespace ns_bhkCharacterController_SetSupportMaterial {
+struct WorldLock
+{
+    void hknpThreadSafetyCheck_acquireReadAccess();
+    void hknpThreadSafetyCheck_releaseReadAccess();
+};
+
+struct BodyEntry
+{
+    uint8_t unk00[0x44];
+    uint32_t filterInfo;
+    void* shape;
+    uint8_t unk50[0x40];
+};
+
+struct PhysicsWorld
+{
+    uint8_t unk000[0x20];
+    BodyEntry* bodies;
+    uint8_t unk028[0x668];
+    WorldLock lock;
+
+    BodyEntry* GetBody(int32_t index)
+    {
+        lock.hknpThreadSafetyCheck_acquireReadAccess();
+        BodyEntry* body = &bodies[index];
+        lock.hknpThreadSafetyCheck_releaseReadAccess();
+        return body;
+    }
+};
+
+struct WorldHolder
+{
+    uint8_t unk00[0x60];
+    PhysicsWorld* world;
+};
+
+namespace hknpCharacterProxy { struct Contact
+{
+    uint8_t unk00[0x28];
+    int32_t bodyIndex;
+    uint32_t shapeKey;
+}; }
+
+uint32_t bhkUtilFunctions_GetMaterialForShape(void* shape, uint32_t shapeKey);
+bool bhkUtilFunctions_GetMaterialIsStairs(uint32_t material);
+
+class bhkCharacterController
+{
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual WorldHolder* GetWorldHolder();
+
+protected:
+    void SetSupportMaterial(const hknpCharacterProxy::Contact& point);
+public:
+
+    uint8_t unk008[0x2f8];
+    uint32_t flags;
+    uint8_t unk304[0x118];
+    uint32_t material;
+    uint32_t layer;
+};
+
+// Caches the material and layer of the body hit at the contact point, once. // src: PC_PDB_2019 0x141d9cd50
+void bhkCharacterController::SetSupportMaterial(const hknpCharacterProxy::Contact& point)
+{
+    if (material == 0 && point.bodyIndex != 0x7fffffff)
+    {
+        PhysicsWorld* world = (*GetWorldHolder()).world;
+        int32_t index = point.bodyIndex;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+
+        world->lock.hknpThreadSafetyCheck_acquireReadAccess();
+        BodyEntry* body = &world->bodies[index];
+        world->lock.hknpThreadSafetyCheck_releaseReadAccess();
+        layer = body->filterInfo & 0x7f;
+        material = bhkUtilFunctions_GetMaterialForShape(body->shape, point.shapeKey);
+        if (bhkUtilFunctions_GetMaterialIsStairs(material))
+            flags |= 0x1000000;
+        else
+            flags &= ~0x1000000;
+    }
+}
+}   // namespace ns_bhkCharacterController_SetSupportMaterial
+
+// @f4 0x141d9fa00
+namespace ns_bhkICharOrientationController_dtor {
+// src: RTTI
+class bhkICharOrientationController
+{
+public:
+    bhkICharOrientationController() {}
+    virtual ~bhkICharOrientationController();
+
+    void bhkICharOrientationController_dtor();
+};
+
+// Installs the class vtable (the body of an empty constructor or destructor).
+void bhkICharOrientationController::bhkICharOrientationController_dtor()
+{
+    this->bhkICharOrientationController::bhkICharOrientationController();
+}
+}   // namespace ns_bhkICharOrientationController_dtor
+
+// @f4 0x141d9fa20
+namespace ns_bhkICharOrientationController_UpdateSupportedImpl {
+class bhkICharOrientationController;
+
+// src: RTTI (slot 11 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+void bhkICharOrientationController_UpdateSupportedImpl(bhkICharOrientationController* object)
+{
+}
+}   // namespace ns_bhkICharOrientationController_UpdateSupportedImpl
+
+// @f4 0x141d9fa30
+namespace ns_bhkICharOrientationController_SetWorldImpl {
+class bhkICharOrientationController;
+
+// src: RTTI (slot 12 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+void bhkICharOrientationController_SetWorldImpl(bhkICharOrientationController* object)
+{
+}
+}   // namespace ns_bhkICharOrientationController_SetWorldImpl
+
+// @f4 0x141d9fa40
+namespace ns_bhkICharOrientationController_UpdateNoSimImpl {
+class bhkICharOrientationController;
+
+// src: RTTI (slot 13 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+void bhkICharOrientationController_UpdateNoSimImpl(bhkICharOrientationController* object)
+{
+}
+}   // namespace ns_bhkICharOrientationController_UpdateNoSimImpl
+
+// @f4 0x141d9fa50
+namespace ns_bhkICharOrientationController_EnableNoSimImpl {
+class bhkICharOrientationController;
+
+// src: RTTI (slot 14 of bhkICharOrientationController's vtable, shared with 2 other vtables); the function's name is not known. It does nothing (an empty virtual function).
+void bhkICharOrientationController_EnableNoSimImpl(bhkICharOrientationController* object)
+{
+}
+}   // namespace ns_bhkICharOrientationController_EnableNoSimImpl
+
+// @f4 0x141d9fa60
+namespace ns_GetCharacterBumperLayer {
+struct Object;
+
+struct Object
+{
+    int m0; // +0x0
+};
+
+extern int echarBumperLayer;
+extern void* BSTSingletonSDMBase_pinstanceS_53;
+void* BSFixedString_ctor_char(void*, const char*);
+void* BSFixedString_dtor(void*);
+unsigned char bhkCollisionFilter_FindLayerByName(void*, void*, void*);
+
+bool GetCharacterBumperLayer(Object* apArg1)
+{
+    int tmp;
+    void* value;
+    void* result;
+    unsigned char result2;
+    void* result3;
+    if (echarBumperLayer == 0)
+    {
+        value = BSTSingletonSDMBase_pinstanceS_53;
+        result = BSFixedString_ctor_char(&tmp, "L_CHARBUMPER");
+        result2 = bhkCollisionFilter_FindLayerByName(value, result, &echarBumperLayer);
+        result3 = BSFixedString_dtor(&tmp);
+        if (result2 == 0)
+        {
+            goto L_73;
+        }
+        apArg1->m0 = echarBumperLayer;
+        return (echarBumperLayer != 0);
+    }
+    apArg1->m0 = echarBumperLayer;
+    L_73: ;
+    return (echarBumperLayer != 0);
+}
+}   // namespace ns_GetCharacterBumperLayer
+
+// @f4 0x141da0650
+namespace ns_BSTArray_Add_bhkCharacterController {
+// A reference-counted object the array keeps pointers to.
+struct ReferencedObject {
+    void* dispatch;
+    long referenceCount;
+};
+
+// The array's element: keeps its object alive for as long as it is stored.
+struct ObjectPointer {
+    ReferencedObject* object;
+
+    explicit ObjectPointer(ReferencedObject* value) : object(value)
+    {
+        if (value)
+            _InterlockedIncrement(&value->referenceCount);
+    }
+};
+
+// Allocator that keeps its items in the scrap heap's block.
+// src: RTTI (the symbol map names the vtable of BSTArrayAllocatorFunctor<BSScrapArrayAllocator>)
+class BSScrapArrayAllocator {
+public:
+    void* heap;
+    ObjectPointer* entries;
+    uint32_t capacity;
+};
+
+// A BSTArray of ObjectPointer on the scrap allocator.
+struct ObjectPointerArray {
+    BSScrapArrayAllocator allocator;
+    BSTArrayBase base;
+};
+
+// Appends an object pointer, growing the block when needed; returns its index, or -1.
+uint32_t BSTArray_Add_bhkCharacterController(ObjectPointerArray* array, ReferencedObject* object)
+{
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocator(&array->allocator);
+    uint32_t index = array->base.AddUninitialized(allocator, array->allocator.capacity,
+                                                  sizeof(ObjectPointer));
+    if (index != uint32_t(-1))
+        new (array->allocator.entries + index) ObjectPointer(object);
+    return index;
+}
+}   // namespace ns_BSTArray_Add_bhkCharacterController
+
+// @f4 0x141da06c0
+namespace ns_BSCRC32_CRC_bhkNPCollisionObject_bhkNPCollisionObject_u_int_bhkCharacterController {
+extern "C" {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, uint64_t value, uint32_t seed);
+}
+
+// BSCRC32_CRC_bhkNPCollisionObject_bhkNPCollisionObject_u_int_bhkCharacterController: hash a 64-bit value with the supplied seed.
+uint32_t BSCRC32_CRC_bhkNPCollisionObject_bhkNPCollisionObject_u_int_bhkCharacterController(uint64_t* value, uint32_t seed)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, seed);
+    return hash;
+}
+}   // namespace ns_BSCRC32_CRC_bhkNPCollisionObject_bhkNPCollisionObject_u_int_bhkCharacterController
+
+// @f4 0x141da06e0
+namespace ns_BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t*, uint64_t, uint32_t);
+
+// Scales the value the source points at and returns the result.
+uint32_t BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController(uint64_t* source, uint32_t scale, uint32_t count)
+{
+    uint32_t value;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&value, *source, scale);
+    return value;
+}
+}   // namespace ns_BSCRC32_CRC_bhkNPCollisionObject_bhkCharacterController
+
+// @f4 0x141da07b0
+namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController {
+struct Node {
+    uint64_t key;
+    uint64_t val;
+    Node* next;
+};
+
+struct Map {
+    uint32_t unk00;
+    uint32_t capacity;
+    uint64_t unk08;
+    Node* end;
+
+    bool BSTScatterTableKernel_GetAt_bhkCharacterController(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
+};
+
+bool Map::BSTScatterTableKernel_GetAt_bhkCharacterController(Node* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal) {
+    Node* found = 0;
+    if (buckets) {
+        Node* nd = &buckets[(capacity - 1) & hash];
+        if (nd && nd->next) {
+            do {
+                if (nd->key == *key) {
+                    found = nd;
+                    break;
+                }
+                nd = nd->next;
+            } while (nd && nd != end);
+        }
+    }
+    bool ok = (found != 0);
+    if (ok) {
+        *outVal = found->val;
+    }
+    return ok;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController
+
+// @f4 0x141da0870
+namespace ns_BSTScatterTableBase_KillTable_void_bhkNPCollisionObject_DamageImpactData_bool {
+struct PoolEntry {
+    char field_00[8];
+    char payload[8];
+    void* handle;
+};
+
+struct PoolOwner {
+    char field_00[4];
+    uint32_t count;
+    uint32_t field_08;
+    uint32_t field_0C;
+    char field_10[0x10];
+    PoolEntry* entries;
+};
+
+struct PoolAllocator;
+
+extern int MemoryManager_Instance_uiinitFence;
+extern PoolAllocator MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
+void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
+
+void BSTScatterTableBase_KillTable_void_bhkNPCollisionObject_DamageImpactData_bool(PoolOwner* owner, void (*release)(PoolEntry*, void*), bool freeEntries)
+{
+    PoolEntry* entry = owner->entries;
+    if (entry != 0) {
+        uint32_t remaining = owner->count;
+        while (remaining != 0) {
+            remaining--;
+            if (entry->handle != 0) {
+                release(entry, entry->payload);
+                entry->handle = 0;
+            }
+            entry++;
+        }
+        if (freeEntries) {
+            PoolEntry* block = owner->entries;
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            owner->count = 0;
+            owner->entries = 0;
+        }
+    } else {
+        owner->count = 0;
+    }
+    owner->field_08 = owner->count;
+    owner->field_0C = owner->count;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_void_bhkNPCollisionObject_DamageImpactData_bool
+
+// @f4 0x141da0930
+namespace ns_BSTScatterTableBase_KillTable_bhkCharacterController {
+extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
+extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
+
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+__forceinline void BSFree(void* p, bool aligned) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, aligned);
+}
+
+struct RefObj {
+    virtual ~RefObj();
+    virtual void DeleteThis();
+    volatile long refCount;
+};
+
+struct ImpactData {
+    uint8_t unk00[0x30];
+    RefObj* obj;
+};
+
+struct ScatterEntry {
+    void* key;
+    ImpactData* value;
+    ScatterEntry* next;
+};
+
+struct Deleter {};
+
+struct ScatterTableBase {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry* sentinel;
+    uint64_t unk18;
+    ScatterEntry* entries;
+
+    void KillTable(Deleter& fn, bool freeMem);
+};
+
+// src: PC_PDB_2019 0x141da0930
+void ScatterTableBase::KillTable(Deleter& fn, bool freeMem) {
+    ScatterEntry* cur = entries;
+    if (cur) {
+        uint32_t rem = capacity;
+        while (rem) {
+            --rem;
+            if (cur->next) {
+                ImpactData* d = cur->value;
+                if (d) {
+                    RefObj* o = d->obj;
+                    if (o) {
+                        long c = _InterlockedDecrement(&o->refCount);
+                        if (c == 0) {
+                            o->DeleteThis();
+                        }
+                    }
+                    BSFree(d, true);
+                }
+                cur->next = 0;
+            }
+            ++cur;
+        }
+        if (freeMem) {
+            BSFree(entries, false);
+            capacity = 0;
+            entries = 0;
+        }
+    } else {
+        capacity = 0;
+    }
+    freeCount = capacity;
+    lastFreeIndex = capacity;
+}
+}   // namespace ns_BSTScatterTableBase_KillTable_bhkCharacterController
+
+// @f4 0x141da0a40
+namespace ns_BSTScatterTableKernel_SetAt_bhkCharacterController {
+// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
+struct ScatterTableEntry {
+    uint64_t           key;
+    uint64_t           value;
+    ScatterTableEntry* next;
+
+    void Set(const uint64_t& newKey, const uint64_t& newValue, ScatterTableEntry* nextEntry) {
+        key   = newKey;
+        value = newValue;
+        next  = nextEntry;
+    }
+};
+
+struct BSTScatterTable;
+
+extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_bhkCharacterController(BSTScatterTable* table, ScatterTableEntry* entries);
+extern "C" void               BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+
+struct BSTScatterTable {
+    uint32_t           flagsOrReserved;
+    uint32_t           capacity;
+    uint32_t           freeCount;
+    uint32_t           lastFreeIndex;
+    ScatterTableEntry* sentinel;
+
+    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
+    bool BSTScatterTableKernel_SetAt_bhkCharacterController(
+        ScatterTableEntry* entries,
+        uint32_t           hash,
+        const uint64_t*    key,
+        const uint64_t*    value);
+};
+
+bool BSTScatterTable::BSTScatterTableKernel_SetAt_bhkCharacterController(
+    ScatterTableEntry* entries,
+    uint32_t           hash,
+    const uint64_t*    key,
+    const uint64_t*    value) {
+    bool result = false;
+    if (entries) {
+        ScatterTableEntry* entry = &entries[hash & (capacity - 1)];
+        if (!entry->next) {
+            entry->Set(*key, *value, sentinel);
+            --freeCount;
+            result = true;
+        } else {
+            ScatterTableEntry* cur = entry;
+            do {
+                if (cur->key == *key) {
+                    cur->value = *value;
+                    result     = true;
+                    break;
+                }
+                cur = cur->next;
+            } while (cur != sentinel);
+
+            if (!result) {
+                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharacterController(this, entries);
+                if (freeEntry) {
+                    uint32_t existingHash;
+                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+                    ScatterTableEntry* home = &entries[existingHash & (capacity - 1)];
+                    if (entry == home) {
+                        freeEntry->Set(*key, *value, entry->next);
+                        entry->next = freeEntry;
+                    } else {
+                        while (home->next != entry) {
+                            home = home->next;
+                        }
+                        memcpy_s(
+                            freeEntry,
+                            sizeof(ScatterTableEntry),
+                            entry,
+                            sizeof(ScatterTableEntry));
+                        home->next = freeEntry;
+                        entry->Set(*key, *value, sentinel);
+                    }
+                    result = true;
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharacterController
+
+// @f4 0x141da0bb0
+namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharacterController {
+// Owner of the concurrent lookup table.  src: reasoned name — the routine reads a
+// table pointer at +0x20 and waits on the owner between lookup attempts.
+struct LookupOwner {
+    uint8_t pad0[0x20];
+    void* table;
+};
+
+// Compute a 32-bit hash of the key into out.  src: modding community.
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* out, void* key, int flags);
+
+// Try one lookup attempt with the given hash; returns true when it succeeds.
+// src: reasoned name (callee of BSTScatterTableBase_SetAtImpl_bhkCharacterController).
+bool BSTScatterTableKernel_SetAt_bhkCharacterController(void* owner, void* table, uint32_t hash, void* key, uint64_t arg3, uint64_t arg4);
+
+// Wait for the table to become available for another attempt.  src: reasoned name.
+void BSTScatterTableBase_Rehash_bhkCharacterController(void* owner);
+
+// Repeatedly try the table lookup for a key, waiting between attempts until it succeeds.
+// src: reasoned name (BSTScatterTableBase_SetAtImpl_bhkCharacterController; no RTTI or string binds this address, Q9).
+void BSTScatterTableBase_SetAtImpl_bhkCharacterController(LookupOwner* self, void** key, uint64_t arg3, uint64_t arg4)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+
+    uint32_t bucketHash = hash;
+    while (!BSTScatterTableKernel_SetAt_bhkCharacterController(self, self->table, bucketHash, key, arg3, arg4))
+        BSTScatterTableBase_Rehash_bhkCharacterController(self);
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkCharacterController
+
+// @f4 0x141da0c40
+namespace ns_BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor {
+struct Node;
+struct Context;
+
+struct NodeVtable {
+    void* slots_00_1f[4];
+    Node* (*getOwner)(Node* self);
+    void* slots_28_c7[20];
+    void* (*queryChild)(Node* self);
+};
+
+struct Node {
+    NodeVtable* vtable;
+    char pad_08[0xf8];
+    Node* child;
+    char pad_108[0x20];
+    Node** items;
+    char pad_130[2];
+    unsigned short itemCount;
+};
+
+int FindCharacterWorldObjFunctor_operator_call(Context* context, Node* node);
+
+// Visits a node's child, then recurses through the items of its owner.
+int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(Node* node, Context* context)
+{
+    unsigned int index = 0;
+    int result = 0;
+    if (node) {
+        Node* child = node->child;
+        if (child && child->vtable->queryChild(child)) {
+            result = FindCharacterWorldObjFunctor_operator_call(context, child);
+        }
+        if (result == 2) {
+            result = 0;
+        } else {
+            Node* owner = node->vtable->getOwner(node);
+            if (owner) {
+                unsigned int count = owner->itemCount;
+                for (; index < count && result != 1; ++index) {
+                    Node* item = owner->items[index];
+                    result = BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(item, context);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor
+
+// @f4 0x141da0e00
+namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController {
+struct hkVector4
+{
+    __m128 m_quad;
+};
+
+struct hkTransform
+{
+    hkVector4 m_col0;
+    hkVector4 m_col1;
+    hkVector4 m_col2;
+    hkVector4 m_translation;
+};
+
+struct QueryFilterData
+{
+    uint16_t materialId;
+    uint32_t collisionFilterInfo;
+    uint64_t userData;
+};
+
+struct CollisionQuery
+{
+    uint64_t unk00;
+    QueryFilterData filterData;
+    uint64_t unk18;
+    void* shapeInfo;
+    uint64_t unk28;
+    uint64_t unk30;
+};
+
+extern const hkVector4 g_vectorfConstants_34_m128_f32_0;
+
+class hknpCollisionQueryCollector
+{
+public:
+    hknpCollisionQueryCollector() : m_hints(0) { m_earlyOutHitFraction.m_quad = g_vectorfConstants_34_m128_f32_0.m_quad; }
+
+    virtual void reset();
+    virtual void addHit(const void* hit);
+
+    int32_t m_hints;
+    hkVector4 m_earlyOutHitFraction;
+};
+
+class hknpFlippedGetClosestPointsQueryCollector : public hknpCollisionQueryCollector
+{
+public:
+    hknpFlippedGetClosestPointsQueryCollector(hknpCollisionQueryCollector* childCollector)
+    {
+        m_childCollector = childCollector;
+        m_hints = m_childCollector->m_hints;
+        m_earlyOutHitFraction.m_quad = m_childCollector->m_earlyOutHitFraction.m_quad;
+    }
+
+    virtual void reset();
+    virtual void addHit(const void* hit);
+
+    hknpCollisionQueryCollector* m_childCollector;
+};
+
+struct CollisionDetector
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* shapeA;
+    void* shapeB;
+};
+
+void hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(CollisionDetector* detector, CollisionQuery* query, void* targetInfo, void* queryShapeInfo,
+                   const QueryFilterData* queryFilterData, void* targetShape, hkTransform* queryToTarget, bool flipped,
+                   hknpCollisionQueryCollector* collector);
+
+void hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController(CollisionDetector* detector, const CollisionQuery* query, void* queryShape, void* targetShapeInfo,
+                   const QueryFilterData* targetFilterData, void* queryInfo, const hkTransform* queryToTarget,
+                   bool flipped, hknpCollisionQueryCollector* collector)
+{
+    hkTransform targetToQuery;
+    __m128 c0 = queryToTarget->m_col0.m_quad;
+    __m128 c1 = queryToTarget->m_col1.m_quad;
+    __m128 c2 = queryToTarget->m_col2.m_quad;
+    __m128 lo = _mm_unpacklo_ps(c0, c1);
+    __m128 hi = _mm_unpackhi_ps(c0, c1);
+    c0 = _mm_movelh_ps(lo, c2);
+    hi = _mm_shuffle_ps(hi, c2, _MM_SHUFFLE(3, 2, 1, 0));
+    c1 = _mm_movehl_ps(c0, lo);
+    c1 = _mm_shuffle_ps(c1, c2, _MM_SHUFFLE(3, 1, 1, 0));
+    c2 = hi;
+    targetToQuery.m_col0.m_quad = c0;
+    targetToQuery.m_col1.m_quad = c1;
+    targetToQuery.m_col2.m_quad = c2;
+
+    __m128 signMask = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_insert_epi16(_mm_setzero_si128(), 0x8000, 1), 0));
+    __m128 t = _mm_xor_ps(queryToTarget->m_translation.m_quad, signMask);
+    __m128 x = _mm_shuffle_ps(t, t, _MM_SHUFFLE(0, 0, 0, 0));
+    __m128 y = _mm_shuffle_ps(t, t, _MM_SHUFFLE(1, 1, 1, 1));
+    __m128 z = _mm_shuffle_ps(t, t, _MM_SHUFFLE(2, 2, 2, 2));
+    targetToQuery.m_translation.m_quad =
+        _mm_add_ps(_mm_add_ps(_mm_mul_ps(x, c0), _mm_mul_ps(y, c1)), _mm_mul_ps(z, c2));
+
+    CollisionQuery flippedQuery = *query;
+    flippedQuery.shapeInfo = targetShapeInfo;
+    flippedQuery.filterData.materialId = targetFilterData->materialId;
+    flippedQuery.filterData.collisionFilterInfo = targetFilterData->collisionFilterInfo;
+    flippedQuery.filterData.userData = targetFilterData->userData;
+
+    hknpFlippedGetClosestPointsQueryCollector flippedCollector(collector);
+
+    std::swap(detector->shapeA, detector->shapeB);
+
+    hknpClosestPointFuncs_compoundVsShape_bhkCharacterController(detector, &flippedQuery, queryInfo, query->shapeInfo, &query->filterData,
+                  queryShape, &targetToQuery, !flipped, &flippedCollector);
+
+    std::swap(detector->shapeA, detector->shapeB);
+}
+}   // namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_bhkCharacterController
+
+// @f4 0x141da0f80
+namespace ns_hknpBodyManager_getProperty_void {
+struct hknpBodyId
+{
+    uint32_t value;
+};
+
+class hknpBodyManager
+{
+public:
+    struct PropertyBuffer
+    {
+        void* pad00;                // 0x00
+        uint32_t* bitWords;         // 0x08
+        char pad10[8];
+        uint32_t numBits;           // 0x18
+        uint32_t pad1c;
+        void* data;                 // 0x20
+    };
+
+    template <class T>
+    T* getProperty(hknpBodyId bodyId, unsigned short key) const;
+
+    char pad00[0x48];
+    char propertyMap[0x10];         // 0x48
+};
+
+template <class K>
+struct hkMapOperations
+{
+};
+
+template <class K, class V, class Ops>
+class hkMapBase
+{
+public:
+    V getWithDefault(K key, V def) const;
+};
+
+// src: PC_PDB_2019 0x141da0f80
+template <class T>
+T* hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const
+{
+    typedef hkMapBase<unsigned short, PropertyBuffer*, hkMapOperations<unsigned short> > Map;
+    PropertyBuffer* buffer = ((const Map*)propertyMap)->getWithDefault(key, 0);
+    uint32_t id = bodyId.value;
+    if (buffer && buffer->numBits > id)
+    {
+        if ((buffer->bitWords[(int)id >> 5] >> (id & 31)) & 1)
+            return (T*)buffer->data + id;
+    }
+    return 0;
+}
+
+template void** hknpBodyManager::getProperty<void*>(hknpBodyId, unsigned short) const;
+}   // namespace ns_hknpBodyManager_getProperty_void
+
+// @f4 0x141da0ff0
+namespace ns_hknpWorld_setBodyProperty_void {
+// addr: 0x14063fbd0
+// src: public symbol names, PC_PDB_2019 0x14063fbd0
+
+struct BodyId {
+    unsigned int value;
+    BodyId() {}
+};
+
+struct ThreadSafetyCheck {
+    uint8_t unk00[8];
+};
+
+struct BodyManager {
+    uint8_t unk00[0x680];
+};
+
+void hknpThreadSafetyCheck_acquireWriteAccess(ThreadSafetyCheck* check) throw();
+void hknpThreadSafetyCheck_releaseWriteAccess(ThreadSafetyCheck* check) throw();
+void hknpBodyManager_setProperty_void(BodyManager* manager, BodyId id, unsigned short key, const float& value) throw();
+
+struct World {
+    uint8_t unk00[0x10];
+    BodyManager bodyManager;
+    ThreadSafetyCheck threadSafety;
+    void hknpWorld_setBodyProperty_void(BodyId bodyId, unsigned short key, const float& value);
+};
+
+struct WriteGuard {
+    ThreadSafetyCheck& check;
+    WriteGuard(ThreadSafetyCheck& c) : check(c) { hknpThreadSafetyCheck_acquireWriteAccess(&check); }
+    ~WriteGuard() { hknpThreadSafetyCheck_releaseWriteAccess(&check); }
+};
+
+void World::hknpWorld_setBodyProperty_void(BodyId bodyId, unsigned short key, const float& value)
+{
+    WriteGuard guard(threadSafety);
+    hknpBodyManager_setProperty_void(&bodyManager, bodyId, key, value);
+}
+}   // namespace ns_hknpWorld_setBodyProperty_void
+
+// @f4 0x141da1060
+namespace ns_hknpBodyManager_setProperty_void {
+// src: PC_PDB_2019 0x141da1060
+// Stores a pointer property for one body, creating or growing the property's buffer first when needed.
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+};
+
+struct hkContainerHeapAllocator
+{
+    class Allocator : public hkMemoryAllocator
+    {
+    };
+};
+
+extern hkContainerHeapAllocator::Allocator hkContainerHeapAllocator_s_alloc;   // hkContainerHeapAllocator::s_alloc
+
+template <typename T>
+class hkArray
+{
+public:
+    int getCapacity() const { return m_capacityAndFlags & 0x3fffffff; }
+    T& operator[](int i) { return m_data[i]; }
+
+    T* m_data;
+    int m_size;
+    int m_capacityAndFlags;
+};
+
+class hkBitField
+{
+public:
+    void set(int index) { m_storage.m_words[index >> 5] |= (1 << (index & 0x1f)); }
+
+    struct Storage
+    {
+        hkArray<uint32_t> m_words;
+    };
+    Storage m_storage;
+};
+
+struct hknpBodyId
+{
+    uint32_t value() const { return m_serialAndIndex; }
+
+    uint32_t m_serialAndIndex;
+};
+
+template <typename KEY>
+struct hkMapOperations
+{
+};
+
+template <typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
+class hkMapBase
+{
+public:
+    VAL getWithDefault(KEY key, VAL def) const;
+    unsigned int insert(hkMemoryAllocator& alloc, KEY key, VAL val);
+
+    void* m_elem;
+    int m_numElems;
+    int m_hashMod;
+};
+
+struct hknpBody
+{
+    uint8_t data[0x90];
+};
+
+class hknpBodyManager
+{
+public:
+    struct PropertyBuffer
+    {
+        static PropertyBuffer* construct(int propertySize, int capacity, const PropertyBuffer* source);
+        static void destruct(PropertyBuffer* buffer);
+
+        int m_bufferSize;
+        int m_propertySize;
+        hkBitField m_occupancy;
+        uint32_t m_numBodies;
+        uint32_t pad1c;
+        void* m_properties;
+    };
+
+    template <typename T>
+    void setProperty(hknpBodyId bodyId, unsigned short key, const T& value);
+
+    void* m_world;
+    void* m_motionManager;
+    hkArray<hknpBody> m_bodies;
+    uint8_t unk20[0x48 - 0x20];
+    hkMapBase<unsigned short, PropertyBuffer*> m_propertyMap;
+};
+
+template <>
+void hknpBodyManager::setProperty<void*>(hknpBodyId bodyId, unsigned short key, void* const& value)
+{
+    PropertyBuffer* buffer = m_propertyMap.getWithDefault(key, 0);
+    if (!buffer)
+    {
+        buffer = PropertyBuffer::construct(sizeof(void*), m_bodies.getCapacity(), 0);
+        m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buffer);
+    }
+    else if (bodyId.value() >= buffer->m_numBodies)
+    {
+        PropertyBuffer* newBuffer = PropertyBuffer::construct(sizeof(void*), m_bodies.getCapacity(), buffer);
+        PropertyBuffer::destruct(buffer);
+        buffer = newBuffer;
+        m_propertyMap.insert(hkContainerHeapAllocator_s_alloc, key, buffer);
+    }
+    buffer->m_occupancy.set(bodyId.value());
+    ((void**)buffer->m_properties)[bodyId.value()] = value;
+}
+}   // namespace ns_hknpBodyManager_setProperty_void
+
+// @f4 0x141da1140
+namespace ns_BSScrapArray_hknpBody_ctor {
+class BSScrapArrayAllocator {
+public:
+    const void* vtable;
+    void* owner;
+    uint32_t scratch;
+};
+
+struct BSScrapArray {
+    BSScrapArrayAllocator allocator;
+    uint32_t size;
+    uint32_t capacity;
+};
+
+void BSTArrayBase_ctor(void* arrayBase);
+
+void BSTArrayBase_InitialReserve(void* arrayBase, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t itemSize);
+
+void* BSScrapArray_hknpBody_ctor(BSScrapArray* array, uint32_t capacity)
+{
+    array->allocator.vtable = 0;
+    array->allocator.owner = 0;
+    array->allocator.scratch = 0;
+
+    BSTArrayBase_ctor(&array->size);
+
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
+    BSTArrayBase::IAllocatorFunctor* baseFunctor = &functor;
+    BSTArrayBase_InitialReserve(&array->size, baseFunctor, capacity, 8);
+    return array;
+}
+}   // namespace ns_BSScrapArray_hknpBody_ctor
+
+// @f4 0x141da11b0
+namespace ns_BSScrapArray_NiPointer_bhkNPCollisionObject_ctor {
+struct InitializedOwner { void* first; void* second; uint32_t count; uintptr_t childStorage; };
+void BSTArrayBase_ctor(void* child);
+
+InitializedOwner* BSScrapArray_NiPointer_bhkNPCollisionObject_ctor(InitializedOwner* self)
+{
+    self->first = nullptr;
+    self->second = nullptr;
+    self->count = 0;
+    BSTArrayBase_ctor(&self->childStorage);
+    return self;
+}
+}   // namespace ns_BSScrapArray_NiPointer_bhkNPCollisionObject_ctor
+
+// @f4 0x141da11e0
+namespace ns_BSTArray_ctor_bhkCharacterController {
+extern "C" {
+void BSTArrayHeapAllocator_ctor(void* self);
+void BSTArrayBase_ctor(void* self);
+}
+
+// BSTArray_ctor_bhkCharacterController: construct the array allocator and base, then return it.
+void* BSTArray_ctor_bhkCharacterController(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((char*)array + 0x10);
+    return array;
+}
+}   // namespace ns_BSTArray_ctor_bhkCharacterController
+
+// @f4 0x141da1200
+namespace ns_BSTArray_ctor_bhkCharacterController_2 {
+extern "C" {
+void BSTArrayHeapAllocator_ctor(void* self);
+void BSTArrayBase_ctor(void* self);
+}
+
+// BSTArray_ctor_bhkCharacterController_2: construct the array allocator and base, then return it.
+void* BSTArray_ctor_bhkCharacterController_2(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((char*)array + 0x10);
+    return array;
+}
+}   // namespace ns_BSTArray_ctor_bhkCharacterController_2
+
+// @f4 0x141da1220
+namespace ns_BSTArray_ctor_bhkCharacterController_3 {
+extern "C" {
+void BSTArrayHeapAllocator_ctor(void* self);
+void BSTArrayBase_ctor(void* self);
+}
+
+// BSTArray_ctor_bhkCharacterController_3: construct the array allocator and base, then return it.
+void* BSTArray_ctor_bhkCharacterController_3(void* array)
+{
+    BSTArrayHeapAllocator_ctor(array);
+    BSTArrayBase_ctor((char*)array + 0x10);
+    return array;
+}
+}   // namespace ns_BSTArray_ctor_bhkCharacterController_3
+
+// @f4 0x141da1240
+namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_ctor {
+class BSScrapArrayAllocator {
+public:
+    const void* vtable;
+    void* owner;
+    uint32_t scratch;
+};
+
+struct BSScrapArray {
+    BSScrapArrayAllocator allocator;
+    uint32_t size;
+    uint32_t capacity;
+};
+
+void BSTArrayBase_ctor(void* arrayBase);
+
+void BSTArrayBase_InitialReserve(void* arrayBase, BSTArrayBase::IAllocatorFunctor* functor, uint32_t capacity, uint32_t itemSize);
+
+void* BSTArray_hknpBody_BSScrapArrayAllocator_ctor(BSScrapArray* array, uint32_t capacity)
+{
+    array->allocator.vtable = 0;
+    array->allocator.owner = 0;
+    array->allocator.scratch = 0;
+
+    BSTArrayBase_ctor(&array->size);
+
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&array->allocator);
+    BSTArrayBase::IAllocatorFunctor* baseFunctor = &functor;
+    BSTArrayBase_InitialReserve(&array->size, baseFunctor, capacity, 8);
+    return array;
+}
+}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_ctor
+
+// @f4 0x141da12b0
+namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_ctor {
+// Zeroes the three plain fields and constructs the embedded array.
+// src: reasoned name (list constructor)
+
+struct PointerListB {
+    void* unk00;                      // 0x00
+    BSTArrayHeapAllocator allocator;  // 0x08 data, 0x10 capacity
+    BSTArrayBase base;                // 0x18 size
+};
+
+void* BSTArrayBase_ctor(BSTArrayBase* base);
+
+PointerListB* BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_ctor(PointerListB* self)
+{
+    self->unk00 = 0;
+    self->allocator.data = 0;
+    self->allocator.capacity = 0;
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_ctor
+
+// @f4 0x141da1300
+namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_ctor {
+// The array halves' constructors.  src: BSTArray.h note
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// A heap array: the block, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
+
+    Array()
+    {
+        BSTArrayHeapAllocator_ctor(&heap);
+        BSTArrayBase_ctor(&base);
+    }
+};
+
+// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
+struct Lock {
+    volatile uint32_t owningThread;
+    volatile uint32_t lockCount;
+
+    Lock() : owningThread(0), lockCount(0) {}
+};
+
+// Three lists behind one lock.  src: reasoned name
+struct LockedLists141DA1300 {
+    Lock lock;
+    Array first;
+    Array second;
+    Array third;
+    bool flag;
+
+    LockedLists141DA1300();
+};
+
+// Starts unlocked with empty lists.
+LockedLists141DA1300::LockedLists141DA1300() : flag(false)
+{
+}
+}   // namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_ctor
+
+// @f4 0x141da1370
+namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_ctor {
+struct ArrayStorage
+{
+    void* entries;
+    uint32_t capacity;
+    uint32_t allocatorFlags;
+};
+
+struct ArraySize
+{
+    uint32_t count;
+};
+
+void BSTArrayHeapAllocator_ctor(ArrayStorage* storage);
+void BSTArrayBase_ctor(ArraySize* size);
+
+struct Array
+{
+    ArrayStorage storage;
+    ArraySize size;
+
+    Array()
+    {
+        BSTArrayHeapAllocator_ctor(&storage);
+        BSTArrayBase_ctor(&size);
+    }
+};
+
+struct UnlockedLockState {};
+
+struct SpinLock
+{
+    volatile uint32_t owner;
+    volatile uint32_t depth;
+
+    SpinLock& operator=(const UnlockedLockState&)
+    {
+        owner = 0;
+        depth = 0;
+        return *this;
+    }
+};
+
+struct WorkLists
+{
+    SpinLock lock;
+    Array pending;
+    Array current;
+    Array completed;
+    bool active;
+
+    WorkLists* BSTEventSource_bhkCharacterStateChangeEvent_ctor();
+};
+
+WorkLists* WorkLists::BSTEventSource_bhkCharacterStateChangeEvent_ctor()
+{
+    UnlockedLockState unlocked;
+    lock = unlocked;
+    pending.Array::Array();
+    current.Array::Array();
+    completed.Array::Array();
+    active = false;
+    return this;
+}
+}   // namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_ctor
+
+// @f4 0x141da13e0
+namespace ns_BSTEventSource_bhkNonSupportContactEvent_ctor {
+// The array halves' constructors.  src: BSTArray.h note
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// A heap array: the block, then the count.  src: modding community (BSTArray layout)
+struct Array {
+    BSTArrayHeapAllocator heap;
+    BSTArrayBase base;
+
+    Array()
+    {
+        BSTArrayHeapAllocator_ctor(&heap);
+        BSTArrayBase_ctor(&base);
+    }
+};
+
+// A spin lock whose fields are shared between threads.  src: modding community (BSSpinLock)
+struct Lock {
+    volatile uint32_t owningThread;
+    volatile uint32_t lockCount;
+
+    Lock() : owningThread(0), lockCount(0) {}
+};
+
+// Three lists behind one lock.  src: reasoned name
+struct LockedLists141DA13E0 {
+    Lock lock;
+    Array first;
+    Array second;
+    Array third;
+    bool flag;
+
+    LockedLists141DA13E0();
+};
+
+// Starts unlocked with empty lists.
+LockedLists141DA13E0::LockedLists141DA13E0() : flag(false)
+{
+}
+}   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_ctor
+
+// @f4 0x141da1690
+namespace ns_FindCharacterWorldObjFunctor_ctor {
+// Initializes a BSTArrayBase's element count.  src: shared header note
+extern "C" void* BSTArrayBase_ctor(void* base);
+
+// Sets the array's size through its allocator functor.  src: reasoned name
+extern "C" bool BSTArrayBase_SetAllocSize(void* base, const BSTArrayBase::IAllocatorFunctor& allocator,
+                              uint32_t capacity, uint32_t count, uint32_t alignment);
+
+// A scrap-array allocator whose block bookkeeping is shared with other threads: the scrap heap, the block,
+// the capacity, the array base and two trailing link fields.  src: reasoned name
+class BSScrapArrayAllocator {
+public:
+    void* heap;                  // 0x00
+    void* data;                  // 0x08
+    volatile uint32_t capacity;  // 0x10
+    uint32_t pad14;              // 0x14
+    BSTArrayBase base;           // 0x18
+    volatile void* field20;      // 0x20
+    volatile uint16_t field28;   // 0x28
+};
+
+// Builds the empty scrap array and reserves its initial storage.  src: reasoned name
+void* ScrapArray_Init(BSScrapArrayAllocator* self)
+{
+    self->heap = NULL;
+    self->data = NULL;
+    self->capacity = 0;
+
+    BSTArrayBase_ctor(&self->base);
+
+    self->field20 = NULL;
+    self->field28 = 0;
+
+    BSTArrayBase_SetAllocSize(&self->base, BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(self),
+                  self->capacity, 15, 8);
+
+    return self;
+}
+}   // namespace ns_FindCharacterWorldObjFunctor_ctor
+
+// @f4 0x141da1710
+namespace ns_bhkCharacterControllerShapeManager_ctor {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_353;
+
+struct ReadWriteLock;
+extern "C" ReadWriteLock* BSReadWriteLock_ctor(ReadWriteLock* pLock);  // BSReadWriteLock::BSReadWriteLock
+extern "C" void hkString_memSet(void* pDest, int value, unsigned int count); // hkString::memSet
+
+struct ConvexKey
+{
+    float values[9];
+};
+
+struct CapsuleKey
+{
+    float values[7];
+};
+
+struct ShapeRef
+{
+    void* m_pntr;
+};
+
+#pragma pack(push, 4)
+struct ReadWriteLock
+{
+    union
+    {
+        struct
+        {
+            unsigned int uiWriterThread;
+            volatile unsigned int uiLock;
+        };
+        volatile unsigned __int64 mPair;
+    };
+};
+
+struct ShapeManager
+{
+    unsigned int unused;
+    ConvexKey ConvexShapeIndicesA[10];
+    char pad168[4];
+    ShapeRef ConvexShapesA[10];
+    unsigned int uiCurrentConvexSlot;
+    CapsuleKey CapsuleShapeIndicesA[10];
+    char pad2dc[4];
+    ShapeRef CapsuleShapesA[10];
+    unsigned int uiCurrentCapsuleSlot;
+    ReadWriteLock Lock;
+};
+#pragma pack(pop)
+
+// bhkCharacterControllerShapeManager::bhkCharacterControllerShapeManager  // src: PDB 1.10.155
+ShapeManager* bhkCharacterControllerShapeManager_ctor(ShapeManager* self)
+{
+    BSTSingletonSDMBase_pinstanceS_353 = (unsigned __int64)self;
+
+    self->ConvexShapesA[0].m_pntr = nullptr;
+    self->ConvexShapesA[1].m_pntr = nullptr;
+    self->ConvexShapesA[2].m_pntr = nullptr;
+    self->ConvexShapesA[3].m_pntr = nullptr;
+    self->ConvexShapesA[4].m_pntr = nullptr;
+    self->ConvexShapesA[5].m_pntr = nullptr;
+    self->ConvexShapesA[6].m_pntr = nullptr;
+    self->ConvexShapesA[7].m_pntr = nullptr;
+    self->ConvexShapesA[8].m_pntr = nullptr;
+    self->ConvexShapesA[9].m_pntr = nullptr;
+    self->uiCurrentConvexSlot = 0;
+
+    self->CapsuleShapesA[0].m_pntr = nullptr;
+    self->CapsuleShapesA[1].m_pntr = nullptr;
+    self->CapsuleShapesA[2].m_pntr = nullptr;
+    self->CapsuleShapesA[3].m_pntr = nullptr;
+    self->CapsuleShapesA[4].m_pntr = nullptr;
+    self->CapsuleShapesA[5].m_pntr = nullptr;
+    self->CapsuleShapesA[6].m_pntr = nullptr;
+    self->CapsuleShapesA[7].m_pntr = nullptr;
+    self->CapsuleShapesA[8].m_pntr = nullptr;
+    self->CapsuleShapesA[9].m_pntr = nullptr;
+    self->uiCurrentCapsuleSlot = 0;
+
+    ReadWriteLock* pLock = BSReadWriteLock_ctor(&self->Lock);
+    void* dest = self->ConvexShapeIndicesA;
+    int fill = 0;
+    unsigned int count = 0x168;
+    (void)pLock->mPair;
+    hkString_memSet(dest, fill, count);
+    hkString_memSet(self->CapsuleShapeIndicesA, 0, 0x118);
+    return self;
+}
+}   // namespace ns_bhkCharacterControllerShapeManager_ctor
+
+// @f4 0x141da1860
+namespace ns_bhkNPCollisionObjectUnlinked_ctor_void {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x10];
+	unsigned short u18;
+	char pad1a[0x6];
+	unsigned __int64 u20;
+	unsigned int u28;
+};
+void NiCollisionObject_ctor_void(Object* apThis);
+extern void* bhkNPCollisionObjectUnlinked_vftable[];
+
+Object* bhkNPCollisionObjectUnlinked_ctor(Object* apThis)
+{
+	NiCollisionObject_ctor_void(apThis);
+	apThis->u18 = 0;
+	apThis->u20 = 0;
+	apThis->pVtable = bhkNPCollisionObjectUnlinked_vftable;
+	apThis->u28 = 0xffffffff;
+	return apThis;
+}
+}   // namespace ns_bhkNPCollisionObjectUnlinked_ctor_void
+
+// @f4 0x141da1990
+namespace ns_BSScrapArray_hknpBody_dtor {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
+};
+
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
+
+    void BSScrapArray_hknpBody_dtor();
+};
+
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
+
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSScrapArray_hknpBody_dtor()
+{
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSScrapArray_hknpBody_dtor
+
+// @f4 0x141da19d0
+namespace ns_BSTArray_dtor_bhkCharacterController {
+struct BSTEventSinkBhkCharacterMoveFinishEvent;  // BSTEventSink<bhkCharacterMoveFinishEvent>
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BSTEventSink<bhkCharacterMoveFinishEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkBhkCharacterMoveFinishEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_bhkCharacterController();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BSTEventSinkBhkCharacterMoveFinishEventPtrArray::BSTArray_dtor_bhkCharacterController()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_dtor_bhkCharacterController
+
+// @f4 0x141da1a10
+namespace ns_BSTArray_dtor_bhkCharacterController_2 {
+struct BSTEventSinkBhkCharacterStateChangeEvent;  // BSTEventSink<bhkCharacterStateChangeEvent>
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BSTEventSink<bhkCharacterStateChangeEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkBhkCharacterStateChangeEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_bhkCharacterController_2();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BSTEventSinkBhkCharacterStateChangeEventPtrArray::BSTArray_dtor_bhkCharacterController_2()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_dtor_bhkCharacterController_2
+
+// @f4 0x141da1a50
+namespace ns_BSTArray_dtor_bhkCharacterController_3 {
+struct BSTEventSinkBhkNonSupportContactEvent;  // BSTEventSink<bhkNonSupportContactEvent>
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+// BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// BSTArray<BSTEventSink<bhkNonSupportContactEvent>*, BSTArrayHeapAllocator>
+struct BSTEventSinkBhkNonSupportContactEventPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void BSTArray_dtor_bhkCharacterController_3();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: frees the block (the items need no destructor), then runs the base destructors.
+void BSTEventSinkBhkNonSupportContactEventPtrArray::BSTArray_dtor_bhkCharacterController_3()
+{
+    if (data) {
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
+}
+}   // namespace ns_BSTArray_dtor_bhkCharacterController_3
+
+// @f4 0x141da1a90
+namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_dtor {
+// An array with an allocator pointer in front: data at +0x08, count at +0x18.  src: reasoned name
+struct ArrayCount {
+    uint32_t size;
+};
+
+struct AllocatorArray {
+    void* allocator;
+    void* data;
+    uint32_t capacity;
+    uint32_t unknown014;
+    ArrayCount count;
+
+    void BSTArray_hknpBody_BSScrapArrayAllocator_dtor();
+};
+
+void BSScrapArrayAllocator_Deallocate(AllocatorArray* array);
+void BSTArrayBase_dtor(ArrayCount* count);
+
+// Frees the array's block, empties it and destroys the count.
+void AllocatorArray::BSTArray_hknpBody_BSScrapArrayAllocator_dtor()
+{
+    if (data) {
+        BSScrapArrayAllocator_Deallocate(this);
+        count.size = 0;
+    }
+    BSTArrayBase_dtor(&count);
+}
+}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_dtor
+
+// @f4 0x141da1ac0
+namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor {
+class ScrapHeap;
+
+// BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
+void BSTArrayBase_dtor(BSTArrayBase* array);
+
+// The base of reference-counted engine objects.  src: RTTI
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+
+    void DecRefCount()
+    {
+        long count = _InterlockedDecrement(&refCount);
+        if (count == 0) {
+            DeleteThis();
+        }
+    }
+
+    long refCount;
+};
+
+// src: RTTI (class key)
+class bhkNPCollisionObject : public NiRefObject {
+};
+
+// A counted reference to a NiRefObject.  src: modding community (Buffout 4 PDB)
+template <class T>
+class NiPointer {
+public:
+    ~NiPointer()
+    {
+        if (object) {
+            object->DecRefCount();
+        }
+    }
+
+    T* object;
+};
+
+
+// BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>
+struct NiPointerbhkNPCollisionObjectArray : BSScrapArrayAllocator, BSTArrayBase {
+    void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
+};
+
+// Destroys the array: releases every item, frees the block, then runs the base destructor.
+void NiPointerbhkNPCollisionObjectArray::BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor()
+{
+    if (data) {
+        NiPointer<bhkNPCollisionObject>* items = (NiPointer<bhkNPCollisionObject>*)data;
+        uint32_t count = size;
+        for (uint32_t i = 0; i < count; i++) {
+            items[i].~NiPointer<bhkNPCollisionObject>();
+        }
+        Deallocate();
+        size = 0;
+    }
+    BSTArrayBase_dtor(this);
+}
+}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor
+
+// @f4 0x141da1b40
+namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_dtor {
+struct ArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct Object {
+    void* vtable;
+    ArrayStorage first;
+    ArrayStorage second;
+    ArrayStorage third;
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// Destroys the three arrays of the object, last member first.
+void BSTEventSource_bhkCharacterMoveFinishEvent_dtor(Object* object) {
+    {
+        ArrayStorage& array = object->third;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->second;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->first;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+}
+}   // namespace ns_BSTEventSource_bhkCharacterMoveFinishEvent_dtor
+
+// @f4 0x141da1be0
+namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_dtor {
+extern "C" void BSTArrayBase_dtor(void *base);
+extern "C" void BSTArrayHeapAllocator_dtor(void *allocator);
+
+struct ArrayStub
+{
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct ObjectStub
+{
+    void *unk00;
+    ArrayStub first;
+    ArrayStub second;
+    ArrayStub third;
+
+    // src: reasoned name - releases and reinitialises the three array members from last to first.
+    void DestroyArrays();
+};
+
+static void DestroyOne(ArrayStub *array)
+{
+    if (array->allocator.data != 0) {
+        array->allocator.Deallocate();
+        array->base.size = 0;
+    }
+
+    BSTArrayBase_dtor(&array->base);
+    BSTArrayHeapAllocator_dtor(&array->allocator);
+}
+
+void ObjectStub::DestroyArrays()
+{
+    DestroyOne(&this->third);
+    DestroyOne(&this->second);
+    DestroyOne(&this->first);
+}
+}   // namespace ns_BSTEventSource_bhkCharacterStateChangeEvent_dtor
+
+// @f4 0x141da1c80
+namespace ns_BSTEventSource_bhkNonSupportContactEvent_dtor {
+struct ArrayStorage {
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct Object {
+    void* vtable;
+    ArrayStorage first;
+    ArrayStorage second;
+    ArrayStorage third;
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// Destroys the three arrays of the object, last member first.
+void BSTEventSource_bhkNonSupportContactEvent_dtor(Object* object) {
+    {
+        ArrayStorage& array = object->third;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->second;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+
+    {
+        ArrayStorage& array = object->first;
+        if (array.allocator.data) {
+            array.allocator.Deallocate();
+            array.base.size = 0;
+        }
+        BSTArrayBase_dtor(&array.base);
+        BSTArrayHeapAllocator_dtor(&array.allocator);
+    }
+}
+}   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_dtor
+
+// @f4 0x141da1d50
+namespace ns_BSTScatterTableBase_dtor_bhkCharacterController {
+struct Entry {
+    void* value;
+    void* owner;
+    void* data;
+};
+
+struct Collection {
+    uint32_t type;
+    uint32_t size;
+    uint32_t capacity;
+    uint32_t flags;
+    void* first;
+    void* second;
+    Entry* entries;
+};
+
+void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_DamageImpactData(Entry* entry, void** owner);
+extern char MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
+
+// Releases every entry that still holds data, frees the entry storage and resets the collection.
+void BSTScatterTableBase_dtor_bhkCharacterController(Collection* object)
+{
+    Entry* entry = object->entries;
+    if (entry) {
+        uint32_t count = object->size;
+        while (count-- != 0) {
+            if (entry->data) {
+                BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_DamageImpactData(entry, &entry->owner);
+                entry->data = 0;
+            }
+            ++entry;
+        }
+        Entry* memory = object->entries;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        object->size = 0;
+        object->capacity = 0;
+        object->entries = 0;
+        object->flags = 0;
+        return;
+    }
+    object->size = 0;
+    object->capacity = 0;
+    object->flags = 0;
+}
+}   // namespace ns_BSTScatterTableBase_dtor_bhkCharacterController
+
+// @f4 0x141da1eb0
+namespace ns_hkRefPtr_bhkCharacterState_dtor {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+// Drops one owner from the object held in the slot, frees it through its vtable when the last owner
+// goes, then clears the slot.
+void hkRefPtr_bhkCharacterState_dtor(SharedObject** slot)
+{
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = nullptr;
+}
+}   // namespace ns_hkRefPtr_bhkCharacterState_dtor
+
+// @f4 0x141da1f10
+namespace ns_hkRefPtr_hknpCapsuleShape_dtor {
+struct hkRefPtr_hknpCapsuleShape_dtor_Object {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Destroy();
+    volatile long bits;
+};
+
+// Drops a reference held by the pointer: atomically decrements the low 16-bit count and destroys the object at zero.
+void hkRefPtr_hknpCapsuleShape_dtor(hkRefPtr_hknpCapsuleShape_dtor_Object** pointer)
+{
+    hkRefPtr_hknpCapsuleShape_dtor_Object* object = *pointer;
+    if (object && *((uint16_t*)&object->bits + 1)) {
+        long oldBits;
+        long newBits;
+        do {
+            oldBits = object->bits;
+            newBits = (oldBits & 0xffff0000) | ((oldBits - 1) & 0xffff);
+        } while (_InterlockedCompareExchange(&object->bits, newBits, oldBits) != oldBits);
+        if ((uint16_t)newBits == 0) {
+            object->Destroy();
+        }
+    }
+    *pointer = 0;
+}
+}   // namespace ns_hkRefPtr_hknpCapsuleShape_dtor
+
+// @f4 0x141da1f70
+namespace ns_hkRefPtr_hknpCharacterStateManager_dtor {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+// Drops one owner from the object held in the slot, frees it through its vtable when the last owner
+// goes, then clears the slot.
+void hkRefPtr_hknpCharacterStateManager_dtor(SharedObject** slot)
+{
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = nullptr;
+}
+}   // namespace ns_hkRefPtr_hknpCharacterStateManager_dtor
+
+// @f4 0x141da1fd0
+namespace ns_hkRefPtr_hknpConvexShape_dtor_bhkCharacterController {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+// Drops one owner from the object held in the slot, frees it through its vtable when the last owner
+// goes, then clears the slot.
+void hkRefPtr_hknpConvexShape_dtor(SharedObject** slot)
+{
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = nullptr;
+}
+}   // namespace ns_hkRefPtr_hknpConvexShape_dtor_bhkCharacterController
+
+// @f4 0x141da2030
+namespace ns_FindCharacterWorldObjFunctor_dtor {
+extern "C" {
+    void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor(void* param);
+}
+
+struct RefCounted {
+    void* vtable;
+    int32_t refCount;
+    uint32_t pad;
+};
+
+struct RefCountedVTable {
+    void* unk_0;
+    void (*Release)(RefCounted* self);
+};
+
+struct TargetObject {
+    uint64_t unk_field_1;
+    uint64_t unk_field_2;
+    uint64_t unk_field_3;
+    uint64_t unk_field_4;
+    RefCounted* refCounted;
+};
+
+void FindCharacterWorldObjFunctor_dtor(TargetObject* self) {
+    RefCounted* rc = self->refCounted;
+    if (rc != nullptr) {
+        if (_InterlockedDecrement((long*)&rc->refCount) == 0) {
+            RefCountedVTable* vtable = *(RefCountedVTable**)rc;
+            vtable->Release(rc);
+        }
+    }
+    BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_dtor(self);
+}
+}   // namespace ns_FindCharacterWorldObjFunctor_dtor
+
+// @f4 0x141da2060
+namespace ns_bhkCharacterControllerShapeManager_dtor {
+struct Res {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void Destroy();
+    union { volatile long refs; struct { unsigned short count; unsigned short flags; } parts; };
+};
+extern void* BSTSingletonSDMBase_pinstanceS_353;
+inline void Release(Res* r) {
+    if (r && r->parts.flags != 0) {
+        long old, nv;
+        do {
+            old = r->refs;
+            nv = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&r->refs, nv, old) != old);
+        if ((unsigned short)nv == 0) r->Destroy();
+    }
+}
+struct Owner {
+    char pad[0x170]; Res* listA[10]; char pad2[0x2e0 - 0x1c0]; Res* listB[10];
+    void bhkCharacterControllerShapeManager_dtor();
+};
+void Owner::bhkCharacterControllerShapeManager_dtor() {
+    { Res** p = listB + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
+    { Res** p = listA + 10; int i = 9; do { --p; Release(*p); *p = 0; } while (--i >= 0); }
+    BSTSingletonSDMBase_pinstanceS_353 = 0;
+}
+}   // namespace ns_bhkCharacterControllerShapeManager_dtor
+
+// @f4 0x141da21c0
+namespace ns_DamageImpactData_operator_new {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* DamageImpactData_operator_new(size_t bytes)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+}
+}   // namespace ns_DamageImpactData_operator_new
+
+// @f4 0x141da2210
+namespace ns_bhkQuadOrientationController_operator_new {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
+void* bhkQuadOrientationController_operator_new(size_t bytes)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 16, true);
+}
+}   // namespace ns_bhkQuadOrientationController_operator_new
+
+// @f4 0x141da2270
+namespace ns_hknpCharacterState_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* hknpCharacterState_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_hknpCharacterState_operator_new
+
+// @f4 0x141da22a0
+namespace ns_hknpCharacterStateManager_operator_new {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
+void* hknpCharacterStateManager_operator_new(hk_size_t nbytes)
+{
+    return hkMemoryRouter::getInstance().heap().blockAlloc(static_cast<int>(nbytes));
+}
+}   // namespace ns_hknpCharacterStateManager_operator_new
+
+// @f4 0x141da22d0
+namespace ns_DamageImpactData_operator_delete {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void DamageImpactData_operator_delete(void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+}
+}   // namespace ns_DamageImpactData_operator_delete
+
+// @f4 0x141da2310
+namespace ns_bhkCharacterController_operator_delete {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void bhkCharacterController_operator_delete(void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+}
+}   // namespace ns_bhkCharacterController_operator_delete
+
+// @f4 0x141da2350
+namespace ns_bhkCharacterControllerCinfo_operator_delete {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
+void bhkCharacterControllerCinfo_operator_delete(void* block)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+}
+}   // namespace ns_bhkCharacterControllerCinfo_operator_delete
+
+// @f4 0x141da2390
+namespace ns_hknpBSMoveLimitModifier_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void hknpBSMoveLimitModifier_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0x10);
+    }
+}
+}   // namespace ns_hknpBSMoveLimitModifier_operator_delete
+
+// @f4 0x141da23d0
+namespace ns_hknpCharacterState_operator_delete {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+
+struct IndexedObject;
+
+// Per-thread handler reached through the thread's TLS block.
+class IndexedObjectHandler
+{
+public:
+    virtual ~IndexedObjectHandler();
+    virtual void Unk01();
+    virtual void Handle(IndexedObject* object, uint32_t index);
+};
+
+struct ThreadBlock
+{
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    void* unk50;
+    IndexedObjectHandler* handler;
+};
+
+struct IndexedObject
+{
+    uint64_t unk00;
+    uint16_t unk08;
+    uint16_t index;
+
+    void hknpCharacterState_operator_delete(size_t defaultIndex);
+};
+
+// Passes the object to the thread's handler with its own index, or the given one when it has none.
+void IndexedObject::hknpCharacterState_operator_delete(size_t defaultIndex)
+{
+    size_t used = defaultIndex;
+    if (index != 0xFFFF)
+        used = index;
+    ThreadBlock* block = static_cast<ThreadBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+    block->handler->Handle(this, static_cast<uint32_t>(used));
+}
+}   // namespace ns_hknpCharacterState_operator_delete
+
+// @f4 0x141da2420
+namespace ns_hkRefPtr_hknpCapsuleShape_operator_assign {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+void hkRefPtr_hknpCapsuleShape_operator_assign(SharedObject** slot, SharedObject* object)
+{
+    if (object && object->owners) {
+        long old;
+        long updated;
+        do {
+            old = object->bits;
+            updated = (((old + 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&object->bits, updated, old) != old);
+    }
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_hknpCapsuleShape_operator_assign
+
+// @f4 0x141da24b0
+namespace ns_hkRefPtr_hknpCharacterStateManager_operator_assign {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+void hkRefPtr_hknpCharacterStateManager_operator_assign(SharedObject** slot, SharedObject* object)
+{
+    if (object && object->owners) {
+        long old;
+        long updated;
+        do {
+            old = object->bits;
+            updated = (((old + 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&object->bits, updated, old) != old);
+    }
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_hknpCharacterStateManager_operator_assign
+
+// @f4 0x141da2540
+namespace ns_hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController {
+struct SharedObject {
+    void (**vtable)(SharedObject*);
+    union {
+        long bits;
+        struct {
+            unsigned short count;
+            unsigned short owners;
+        };
+    };
+};
+
+void hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController(SharedObject** slot, SharedObject* object)
+{
+    if (object && object->owners) {
+        long old;
+        long updated;
+        do {
+            old = object->bits;
+            updated = (((old + 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&object->bits, updated, old) != old);
+    }
+    SharedObject* previous = *slot;
+    if (previous && previous->owners) {
+        long old;
+        long updated;
+        do {
+            old = previous->bits;
+            updated = (((old - 1) ^ old) & 0xFFFF) ^ old;
+        } while (_InterlockedCompareExchange(&previous->bits, updated, old) != old);
+        if ((unsigned short)updated == 0)
+            previous->vtable[3](previous);
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_hknpConvexShape_operator_assign_bhkCharacterController
+
+// @f4 0x141da25d0
+namespace ns_hkRefPtr_hknpShape_operator_assign_bhkCharacterController {
+struct RefCountedObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void DeleteThis();
+
+    uint16_t refCount;
+    uint16_t flags;
+};
+
+static inline void IncRef(RefCountedObject* obj)
+{
+    long* word = (long*)&obj->refCount;
+    long oldValue;
+    long newValue;
+    do {
+        oldValue = *word;
+        newValue = (oldValue & 0xFFFF0000) | ((oldValue + 1) & 0xFFFF);
+    } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
+}
+
+static inline uint16_t DecRef(RefCountedObject* obj)
+{
+    long* word = (long*)&obj->refCount;
+    long oldValue;
+    long newValue;
+    do {
+        oldValue = *word;
+        newValue = (oldValue & 0xFFFF0000) | ((oldValue - 1) & 0xFFFF);
+    } while (_InterlockedCompareExchange(word, newValue, oldValue) != oldValue);
+    return (uint16_t)newValue;
+}
+
+struct RefPtr {
+    RefCountedObject* object;
+};
+
+void hkRefPtr_hknpShape_operator_assign_bhkCharacterController(RefPtr* self, RefPtr* other)
+{
+    RefCountedObject* incoming = other->object;
+    if (incoming && incoming->flags) {
+        IncRef(incoming);
+    }
+    RefCountedObject* old = self->object;
+    if (old && old->flags) {
+        if (DecRef(old) == 0) {
+            old->DeleteThis();
+        }
+    }
+    self->object = other->object;
+}
+}   // namespace ns_hkRefPtr_hknpShape_operator_assign_bhkCharacterController
+
+// @f4 0x141da2890
+namespace ns_BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject_DamageImpactData {
+struct Arg2;
+class Type1_30;
+
+struct Arg2
+{
+	char pad00[0x30];
+	Type1_30* p30;
+};
+
+class Type1_30
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	volatile long u8;
+};
+
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
+
+unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject_DamageImpactData(void*, void*, Arg2* apArg2)
+{
+	if (apArg2)
+	{
+	Type1_30* v0 = apArg2->p30;
+	if (v0)
+	{
+	if (!_InterlockedDecrement(&v0->u8))
+	{
+	v0->V1();
+	}
+	}
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate(apArg2, true);
+	}
+	return 1;
+}
+}   // namespace ns_BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject_DamageImpactData
+
+// @f4 0x141da28f0
+namespace ns_FindCharacterWorldObjFunctor_operator_call {
+// src: PC_PDB_2019 0x141da28f0
+
+namespace BSVisit
+{
+enum BSVisitControl
+{
+    BSVC_Continue = 0,
+    BSVC_Skip = 1,
+    BSVC_Abort = 2
+};
+}
+
+class BSScrapArrayAllocator
+{
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    NiPointer& operator=(T* p);
+
+    T* pObject;
+};
+
+class CFilter
+{
+public:
+    CFilter();
+    unsigned int uiFilterInfo;
+};
+
+template <class T, class Allocator>
+class BSTArray
+{
+public:
+    template <class U>
+    unsigned int Add(U item);
+
+    void* data;
+    unsigned int size;
+    unsigned int capacity;
+};
+
+class hknpShape
+{
+public:
+    virtual void V00();
+    virtual void V01();
+    virtual void V02();
+    virtual void V03();
+    virtual unsigned int GetShapeType() const;
+
+    unsigned __int64 m_pad08;
+    unsigned __int64 m_pad10;
+    unsigned __int64 m_typeId;
+    unsigned __int64 m_pad20;
+    unsigned __int64 m_pad28;
+    hknpShape* pChild;
+};
+
+class bhkNPCollisionObject
+{
+public:
+    CFilter GetCollisionFilterInfo() const;
+    const hknpShape* GetShape() const;
+};
+
+extern unsigned int bhkCharacterController_uiBumperMaterialIDS;
+
+class FindCharacterWorldObjFunctor
+{
+public:
+    BSVisit::BSVisitControl operator()(bhkNPCollisionObject* apColObj);
+
+    BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator> CollisionObjects;
+    unsigned __int64 m_pad10;
+    unsigned __int64 m_pad18;
+    NiPointer<bhkNPCollisionObject> spFoundObject;
+    bool bFoundMultiple;
+    bool bFoundNothing;
+};
+
+BSVisit::BSVisitControl FindCharacterWorldObjFunctor::operator()(bhkNPCollisionObject* apColObj)
+{
+    if ((apColObj->GetCollisionFilterInfo().uiFilterInfo & 0x7F) != 0x1E)
+        return BSVisit::BSVC_Continue;
+
+    const hknpShape* pShape = apColObj->GetShape();
+
+    if (!pShape || pShape->m_typeId != (unsigned __int64)bhkCharacterController_uiBumperMaterialIDS)
+    {
+        CollisionObjects.Add(apColObj);
+        return BSVisit::BSVC_Continue;
+    }
+
+    if (pShape->GetShapeType() == 3 ||
+        (pShape->GetShapeType() == 11 && pShape->pChild && pShape->pChild->GetShapeType() == 3))
+    {
+        if (spFoundObject.pObject)
+            bFoundMultiple = true;
+        else
+            spFoundObject = apColObj;
+
+        return BSVisit::BSVC_Continue;
+    }
+
+    bFoundNothing = true;
+
+    return BSVisit::BSVC_Continue;
+}
+}   // namespace ns_FindCharacterWorldObjFunctor_operator_call
+
+// @f4 0x141da29f0
+namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkCharacterController {
+extern int MemoryManager_Instance_uiinitFence;
+extern uint64_t MemoryManager_Instance_cbuffer;
+
+struct OwnedObject
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    void* payload;             // 0x10
+};
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
+
+void* BSTScatterTableEntry_scalar_deleting_dtor_bhkCharacterController(OwnedObject* object, uint32_t flags)
+{
+    object->payload = 0;
+
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkCharacterController
+
+// @f4 0x141da2a40
+namespace ns_DamageImpactData_scalar_deleting_dtor {
+extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
+extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
+
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer[];
+
+// A reference counted object whose Release is the second virtual.
+// src: reasoned name
+struct RefCounted {
+    virtual void Destroy(uint32_t flags);  // slot 0
+    virtual void Release();                // slot 1
+    volatile long refCount;                // +0x08
+};
+
+// The object being destroyed; its payload sits at +0x30.
+// src: reasoned name
+struct Owned {
+    char pad0[0x30];
+    RefCounted* payload;  // +0x30
+};
+
+// Destroys the object, releasing its payload and freeing the memory.
+// src: reasoned name
+void* DeleteOwned(Owned* self, uint32_t flags)
+{
+    RefCounted* payload = self->payload;
+    if (payload != NULL) {
+        if (_InterlockedDecrement(&payload->refCount) == 0)
+            payload->Release();
+    }
+    if ((flags & 1) != 0) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, true);
+    }
+    return self;
+}
+}   // namespace ns_DamageImpactData_scalar_deleting_dtor
+
+// @f4 0x141da2ab0
+namespace ns_bhkCharacterController_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, unsigned char);
+void MemoryManager_UpdateInitState(void*, void*);
+void bhkCharacterController_dtor(void*, int);
+
+void* bhkCharacterController_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    bhkCharacterController_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+    }
+    return apArg1;
+}
+}   // namespace ns_bhkCharacterController_scalar_deleting_dtor
+
+// @f4 0x141da2b10
+namespace ns_bhkCharacterControllerCinfo_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, unsigned char);
+void MemoryManager_UpdateInitState(void*, void*);
+void bhkCharacterControllerCinfo_dtor(void*, int);
+
+void* bhkCharacterControllerCinfo_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    bhkCharacterControllerCinfo_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+    }
+    return apArg1;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_scalar_deleting_dtor
+
+// @f4 0x141da2b70
+namespace ns_bhkCharacterControllerShapeManager_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+void bhkCharacterControllerShapeManager_dtor(void*, int);
+
+void* bhkCharacterControllerShapeManager_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    bhkCharacterControllerShapeManager_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_bhkCharacterControllerShapeManager_scalar_deleting_dtor
+
+// @f4 0x141da2bd0
+namespace ns_bhkCharacterState_scalar_deleting_dtor {
+extern const void* const hkBaseObject_vftable[];
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
+
+// src: RTTI bhkCharacterState; REASONED destroys the object and conditionally releases its storage.
+void* DeletebhkCharacterState(void* object, uint32_t flags) {
+    *static_cast<const void* const**>(object) = hkBaseObject_vftable;
+    if (flags & 1) {
+        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
+        const uint32_t size = storedSize == 0xFFFF ? 16 : storedSize;
+        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        void* allocator = *reinterpret_cast<void**>(context + 0x58);
+        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
+        methods[2](allocator, object, size);
+    }
+    return object;
+}
+}   // namespace ns_bhkCharacterState_scalar_deleting_dtor
+
+// @f4 0x141da2c30
+namespace ns_bhkCharacterStateClimbing_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
+
+extern unsigned long hkMemoryRouter_s_memoryRouter; // hkMemoryRouter thread-local index
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    uint16_t m_referenceCount;
+    uint16_t m_memSizeAndFlags;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes);
+    virtual void blockFree(void* p, int numBytes);
+};
+
+struct hkMemoryRouter {
+    char m_stackState[0x58];
+    hkMemoryAllocator* m_heap;
+};
+
+// src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
+// recorded size)
+hkReferencedObject* hkReferencedObject_ScalarDeletingDestructor(hkReferencedObject* object, unsigned int flags)
+{
+    object->hkBaseObject::~hkBaseObject();
+    if (flags & 1) {
+        int numBytes = object->m_memSizeAndFlags == 0xffff ? sizeof(hkReferencedObject) : object->m_memSizeAndFlags;
+        hkMemoryRouter* router = static_cast<hkMemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        router->m_heap->blockFree(object, numBytes);
+    }
+    return object;
+}
+}   // namespace ns_bhkCharacterStateClimbing_scalar_deleting_dtor
+
+// @f4 0x141da2c90
+namespace ns_bhkCharacterStateFlying_scalar_deleting_dtor {
+extern const void* const hkBaseObject_vftable[];
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
+extern unsigned long hkMemoryRouter_s_memoryRouter;
+typedef void (*FreePhysicsStorage)(void*, void*, uint32_t);
+
+// src: RTTI bhkCharacterStateFlying; REASONED destroys the object and conditionally releases its storage.
+void* DeletebhkCharacterStateFlying(void* object, uint32_t flags) {
+    *static_cast<const void* const**>(object) = hkBaseObject_vftable;
+    if (flags & 1) {
+        uint16_t storedSize = *reinterpret_cast<uint16_t*>(static_cast<unsigned char*>(object) + 0xA);
+        const uint32_t size = storedSize == 0xFFFF ? 16 : storedSize;
+        auto context = static_cast<unsigned char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        void* allocator = *reinterpret_cast<void**>(context + 0x58);
+        auto methods = *static_cast<FreePhysicsStorage**>(allocator);
+        methods[2](allocator, object, size);
+    }
+    return object;
+}
+}   // namespace ns_bhkCharacterStateFlying_scalar_deleting_dtor
+
+// @f4 0x141da2cf0
+namespace ns_bhkICharOrientationController_scalar_deleting_dtor {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+
+class bhkICharOrientationController
+{
+public:
+    virtual ~bhkICharOrientationController() {}
+
+    bhkICharOrientationController* bhkICharOrientationController_scalar_deleting_dtor(uint32_t destructionFlags);
+};
+
+bhkICharOrientationController* bhkICharOrientationController::bhkICharOrientationController_scalar_deleting_dtor(uint32_t destructionFlags)
+{
+    this->bhkICharOrientationController::~bhkICharOrientationController();
+    if (destructionFlags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+    }
+    return this;
+}
+}   // namespace ns_bhkICharOrientationController_scalar_deleting_dtor
+
+// @f4 0x141da2d40
+namespace ns_hknpBSMoveLimitModifier_scalar_deleting_dtor {
+typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
+extern uint8_t hknpModifier_vftable[];
+extern uint64_t BSTSingletonSDMBase_pinstanceS_65;
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+
+uint64_t * hknpBSMoveLimitModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
+{
+  int64_t value1;
+
+  BSTSingletonSDMBase_pinstanceS_65 = 0;
+  *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
+  if ((argument2 & 1) != 0) {
+    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0x10));
+  }
+  return argument1;
+}
+}   // namespace ns_hknpBSMoveLimitModifier_scalar_deleting_dtor
+
+// @f4 0x141da2d90
+namespace ns_hknpCharacterState_scalar_deleting_dtor {
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
+extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" void* hkBaseObject_vftable;
+
+struct Allocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void Free(void* p, uint32_t size);
+};
+
+struct TlsBlock {
+    uint8_t unk00[0x58];
+    Allocator* alloc58;
+};
+
+struct hkObj {
+    void* vtbl;
+    uint16_t unk08;
+    uint16_t memSizeAndFlags;
+};
+
+hkObj* target(hkObj* self, uint32_t flags) {
+    self->vtbl = &hkBaseObject_vftable;
+    if (flags & 1) {
+        uint16_t sz = self->memSizeAndFlags;
+        uint32_t allocSize = (sz == 0xffff) ? 0x10 : sz;
+        TlsBlock* tls = reinterpret_cast<TlsBlock*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        tls->alloc58->Free(self, allocSize);
+    }
+    return self;
+}
+}   // namespace ns_hknpCharacterState_scalar_deleting_dtor
+
+// @f4 0x141da2df0
+namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add {
+// bstarray-template.h: BSTArray<T, Allocator>, the engine's dynamic array template, written over the shared base
+// types of kit include/BSTArray.h (standards Q5: BSTArrayBase, BSTArrayHeapAllocator and BSTArrayAllocatorFunctor
+// come from there and are never redefined here).
+//
+// Layout (PC_PDB_2019 class records: 24 bytes for the heap form, 32 for the scrap form, header bscore/bstarray.h):
+//   class BSTArray<T, A> : public A, public BSTArrayBase    A at +0, BSTArrayBase (size) after it
+//   BSTArrayHeapAllocator  { void* data; uint32_t capacity; }                     BSTArrayBase at +0x10
+//   BSScrapArrayAllocator  { ScrapHeap* heap; void* data; uint32_t capacity; }    BSTArrayBase at +0x18
+//
+// Member and parameter names are the game's (PC_PDB_2019): Add(aValue) in a const& and an && form, AddUninitialized()
+// and DestructItems(aiStartIndex, aiCount) (both private), Clear(abFreeMemory), the copy constructor (out of line).
+// Every member is inline, so a function that uses them gets the code the game's compiler inlined. An out-of-line copy
+// of a member is matched by explicit instantiation under its real name, e.g.
+//   class bhkPhysicsSystem;
+//   // src: PC_PDB_2019 0x141d93e40
+//   template uint32_t BSTArray<bhkPhysicsSystem*, BSScrapArrayAllocator>::Add(bhkPhysicsSystem* const&);
+// (forward declarations are enough for pointer elements), or by a FUN_ wrapper that calls the member.
+//
+// The base constructors and destructors are out of line in the game, but kit BSTArray.h does not declare them yet, so
+// they are called by placeholder (as the kit header says). That is exact for functions WITHOUT an exception frame.
+// Functions WITH a frame, and the append sites of rule R1450, need the kit change in the notes at the end.
+//
+// Needs, before this text: #include "f4_common.h", #include <new>, #include "BSTArray.h".
+
+// ---------------------------------------------------------------------------------------------------------------
+// Out-of-line base constructors and destructors (bound in the shared symbol map under their real names).
+void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator::BSTArrayHeapAllocator()
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator::~BSTArrayHeapAllocator() (protected)
+void BSTArrayBase_ctor(BSTArrayBase* base);                 // BSTArrayBase::BSTArrayBase()
+void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase::~BSTArrayBase() (protected)
+
+// ---------------------------------------------------------------------------------------------------------------
+// The thread scrap-heap allocator. Its constructor is inline in the game (three zero stores); Deallocate is out of
+// line (0x141b114b0, bound by name). No destructor runs for it.  src: RTTI (class key), PC_PDB_2019 (Deallocate)
+class ScrapHeap;
+class BSScrapArrayAllocator {
+public:
+    BSScrapArrayAllocator() : heap(0), data(0), capacity(0) {}
+    void Deallocate();
+
+    ScrapHeap* heap;
+    void* data;
+    uint32_t capacity;
+};
+
+// Allocator-specific halves of the BSTArray constructor and destructor (overloads, so no traits types are needed).
+inline void BSTArrayConstructAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_ctor(allocator); }
+inline void BSTArrayConstructAllocator(BSScrapArrayAllocator*) {}
+inline void BSTArrayDestroyAllocator(BSTArrayHeapAllocator* allocator) { BSTArrayHeapAllocator_dtor(allocator); }
+inline void BSTArrayDestroyAllocator(BSScrapArrayAllocator*) {}
+
+// ---------------------------------------------------------------------------------------------------------------
+template <class T, class Allocator = BSTArrayHeapAllocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    // In a constructor body the compiler null-tests `this` before converting it to a base pointer (measured: 53 bytes
+    // instead of 32). The base subobject starts at its only member, so its address is taken there instead. This goes
+    // away with the kit change (base constructors declared): then the body is empty.
+    BSTArray()
+    {
+        BSTArrayConstructAllocator(this);
+        BSTArrayBase_ctor(reinterpret_cast<BSTArrayBase*>(&size));
+    }
+
+    ~BSTArray()
+    {
+        Clear(true);
+        BSTArrayBase_dtor(this);
+        BSTArrayDestroyAllocator(this);
+    }
+
+    // Out of line in the game (one per element type, bound by its real name where the symbol map has it, e.g.
+    // BSTArray<NVFlex::DebrisTemplate*>::BSTArray(const BSTArray&) at 0x140260820).
+    BSTArray(const BSTArray& aRhs);
+
+    T& operator[](uint32_t aIndex) const { return static_cast<T*>(this->data)[aIndex]; }
+
+    // push_back: grow by one through the allocator's functor, then copy-construct in place unless the grow failed.
+    uint32_t Add(const T& aValue)
+    {
+        uint32_t index = AddUninitialized();
+        if (index != 0xFFFFFFFF) {
+            new (&static_cast<T*>(this->data)[index]) T(aValue);
+        }
+        return index;
+    }
+
+    // The rvalue overload. It has no -1 test in the game (0x141ce8f70, 0x1402617d0, 0x141d7a2e0); with no move
+    // constructor in T it copy-constructs.
+    uint32_t Add(T&& aValue)
+    {
+        uint32_t index = AddUninitialized();
+        new (&static_cast<T*>(this->data)[index]) T(aValue);
+        return index;
+    }
+
+    // Destroys the items, frees the block only when asked; the size drops to 0 either way (if there is a block).
+    void Clear(bool abFreeMemory)
+    {
+        if (this->data) {
+            DestructItems(0, size);
+            if (abFreeMemory) {
+                this->Deallocate();
+            }
+            size = 0;
+        }
+    }
+
+    // BSTArrayBase::MoveItems over this array's block and element size.
+    void MoveItems(uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
+    {
+        BSTArrayBase::MoveItems(this->data, aiDestIndex, aiSrcIndex, aiCount, sizeof(T));
+    }
+
+private:
+    // The capacity is read before the functor is built: the other order moves `this` to rax (measured, 0x14005f340).
+    // (The EH-framed copies, e.g. 0x141d2f7c0, have the other order; they need the kit change anyway.)
+    uint32_t AddUninitialized()
+    {
+        uint32_t capacity = this->capacity;
+        BSTArrayAllocatorFunctor<Allocator> functor(this);
+        return BSTArrayBase::AddUninitialized(functor, capacity, sizeof(T));
+    }
+
+    // Exactly this loop: a count-down, an end pointer or a do/while each give a different size (measured, 0x14005f400).
+    void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)
+    {
+        T* item = static_cast<T*>(this->data) + aiStartIndex;
+        for (uint32_t i = 0; i < aiCount; ++i) {
+            item[i].~T();
+        }
+    }
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// Notes
+// - Kit change that unlocks the rest (measured with a local copy of the kit header carrying it): declare in
+//   kit BSTArray.h
+//     BSTArrayHeapAllocator();            protected: ~BSTArrayHeapAllocator();     (0x141b10fd0, 0x141b11250)
+//     BSTArrayBase();                     protected: ~BSTArrayBase();              (0x141b10d00, 0x141b10fc0)
+//     IAllocatorFunctor: virtual ~IAllocatorFunctor() {}    (the vtables' fourth entry, the scalar deleting dtor)
+//   and drop the placeholders here (empty constructor body, destructor body Clear(true) only). Measured: the EH-framed
+//   constructor 0x141d23650, destructor 0x141d236d0, scrap destructor 0x142935d80 and Add 0x141d344e0 match; the
+//   R1450 append site 0x1402617d0 matches (the functor's base destructor gives the IAllocatorFunctor vtable store);
+//   and the non-EH copies 0x140e0d490, 0x141722190, 0x141d93e40, 0x140010660, 0x1406fd5f0 still match (checked
+//   without /EHsc, as the verifier does). That covers rule R1450 (1,074 open functions) and the EH-framed users (112).
+// - NiPointer<T> elements: the copy constructor that matches the game stores the pointer, re-reads the source,
+//   counts, and stores again (0x141da2df0).
+// - Near miss: Clear of NiPointer elements (0x14005f380, 0x141da3020): only the register-save slots differ (the game
+//   leaves `this`'s home slot unused); not solved by six spellings of Clear and four of DestructItems.
+
+
+// Gamebryo's intrusive count (+8) and its smart pointer; DeleteThis is virtual slot 1.  src: modding community
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void DecRefCount()
+    {
+        if (_InterlockedDecrement(&refCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    volatile long refCount;
+};
+
+template <class T>
+class NiPointer {
+public:
+    NiPointer() : object(0) {}
+    // Copy, then re-read the source (it may alias), count, and store again: the game's code (0x141da2df0).
+    NiPointer(const NiPointer& aRhs) : object(aRhs.object)
+    {
+        T* p = aRhs.object;
+        if (p) {
+            p->IncRefCount();
+        }
+        object = p;
+    }
+    ~NiPointer()
+    {
+        if (object) {
+            object->DecRefCount();
+        }
+    }
+
+    T* object;
+};
+
+class bhkNPCollisionObject : public NiRefObject {
+};
+
+// src: PC_PDB_2019 0x141da2df0
+template uint32_t BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>::Add(const NiPointer<bhkNPCollisionObject>&);
+}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add
+
+// @f4 0x141da2e80
+namespace ns_BSTArray_AddUninitialized_bhkCharacterController {
+class BSScrapArrayAllocator {
+public:
+    void* pAllocator;     // 00
+    void* data;           // 08
+    uint32_t capacity;    // 10
+};
+template <class T> class NiPointer { public: T* m_pObject; };
+class bhkNPCollisionObject;
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+private:
+    uint32_t AddUninitialized();
+};
+
+// src: PC_PDB_2019 0x141da2e80
+template <>
+uint32_t BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::AddUninitialized() {
+    uint32_t uiCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kFunctor(this);
+    return BSTArrayBase::AddUninitialized(kFunctor, uiCapacity, sizeof(NiPointer<bhkNPCollisionObject>));
+}
+}   // namespace ns_BSTArray_AddUninitialized_bhkCharacterController
+
+// @f4 0x141da2ee0
+namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharacterController {
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
+extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
+
+void BSTScatterTableHeapAllocator_Allocate_bhkCharacterController(uint64_t argument1,uint32_t argument2)
+{
+  if (MemoryManager_Instance_uiinitFence != 2) {
+    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
+  }
+  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)argument2 * 0x18), (uint64_t)(0), (uint64_t)(0));
+  return;
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharacterController
+
+// @f4 0x141da2f90
+namespace ns_BSTArray_Clear_bhkCharacterController {
+// BSTArray<BGSKeyword*, BSTArrayHeapAllocator>
+struct BGSKeywordPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// Empties the array; the element pointers need no destructor, so only the
+// block is released, and only when freeMemory is set.
+void BSTArray_Clear_bhkCharacterController(BGSKeywordPtrArray* array, bool freeMemory)
+{
+    if (array->data) {
+        if (freeMemory) {
+            array->Deallocate();
+        }
+        array->size = 0;
+    }
+}
+}   // namespace ns_BSTArray_Clear_bhkCharacterController
+
+// @f4 0x141da2fc0
+namespace ns_BSTArray_Clear_bhkCharacterController_2 {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x8];
+    int m10; // +0x10
+};
+
+void BSTArrayHeapAllocator_Deallocate(Object*, unsigned char);
+
+void BSTArray_Clear_bhkCharacterController_2(Object* apArg1, unsigned char apArg2)
+{
+    if (apArg1->m0 != 0)
+    {
+        if (apArg2 != 0)
+        {
+            BSTArrayHeapAllocator_Deallocate(apArg1, apArg2);
+        }
+        apArg1->m10 = 0;
+    }
+}
+}   // namespace ns_BSTArray_Clear_bhkCharacterController_2
+
+// @f4 0x141da2ff0
+namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Clear {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* m8; // +0x8
+    uint8_t pad10[0x8];
+    int m18; // +0x18
+};
+
+void BSScrapArrayAllocator_Deallocate(Object*, unsigned char);
+
+void BSTArray_hknpBody_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char apArg2)
+{
+    if (apArg1->m8 != 0)
+    {
+        if (apArg2 != 0)
+        {
+            BSScrapArrayAllocator_Deallocate(apArg1, apArg2);
+        }
+        apArg1->m18 = 0;
+    }
+}
+}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_Clear
+
+// @f4 0x141da3020
+namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* m8; // +0x8
+    uint8_t pad10[0x8];
+    int m18; // +0x18
+};
+
+struct Object2
+{
+    Object3* m0; // +0x0
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    int m8; // +0x8
+};
+
+
+void BSScrapArrayAllocator_Deallocate(Object*);
+
+void BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear(Object* apArg1, unsigned char apArg2)
+{
+    Object2* value7 = (Object2*)apArg1->m8;
+    if (apArg1->m8 != 0)
+    {
+        Object2* value6 = (Object2*)apArg1->m8;
+        if (apArg1->m18 != 0)
+        {
+            void* value = apArg1->m8;
+            int value2 = apArg1->m18;
+            Object2* cur = (Object2*)value;
+            unsigned __int64 cur2 = (unsigned int)value2;
+            do
+            {
+                if (cur->m0 != 0)
+                {
+                    Object3* value5 = cur->m0;
+                    long count0 = _InterlockedDecrement((long*)&cur->m0->m8);
+                    if (count0 == 0)
+                    {
+                        value5->vf1();
+                    }
+                }
+                cur = (Object2*)((uint8_t*)cur + 0x8);
+                cur2 = cur2 - 1;
+            } while ((cur2) != 0);
+            value6 = cur;
+        }
+        if (apArg2 != 0)
+        {
+            BSScrapArrayAllocator_Deallocate(apArg1);
+        }
+        apArg1->m18 = 0;
+        value7 = value6;
+    }
+}
+}   // namespace ns_BSTArray_NiPointer_bhkNPCollisionObject_BSScrapArrayAllocator_Clear
+
+// @f4 0x141da3d80
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharacterController {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void BSTScatterTableHeapAllocator_Deallocate_bhkCharacterController(void* apArg1, void* apArg2)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+}
+}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkCharacterController
+
+// @f4 0x141da3e00
+namespace ns_BSTArray_DestructItems_bhkCharacterController {
+class NiRefObject
+{
+public:
+	virtual ~NiRefObject();
+	virtual void DeleteThis();  // 08
+	void DecRefCount()
+	{
+		if (_InterlockedDecrement(&m_uiRefCount) == 0)
+			DeleteThis();
+	}
+	long m_uiRefCount;  // 08
+};
+
+template <class T> class NiPointer
+{
+public:
+	~NiPointer()
+	{
+		if (m_pObject)
+			m_pObject->DecRefCount();
+	}
+	T* m_pObject;
+};
+
+class bhkNPCollisionObject : public NiRefObject {};
+
+class BSScrapArrayAllocator
+{
+public:
+	void* pScrapHeap;  // 00
+	void* pData;       // 08
+	uint32_t uiCapacity;
+};
+
+template <class T, class Allocator>
+class BSTArray : public Allocator
+{
+public:
+	void DestructItems(unsigned int aiStartIndex, unsigned int aiCount);
+	uint32_t uiSize;
+};
+
+// src: PC_PDB_2019 0x141da3e00
+template <>
+void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
+{
+	NiPointer<bhkNPCollisionObject>* pItem = static_cast<NiPointer<bhkNPCollisionObject>*>(pData) + aiStartIndex;
+	if (aiCount) {
+		size_t i = aiCount;
+		do {
+			pItem->~NiPointer<bhkNPCollisionObject>();
+			++pItem;
+		} while (--i);
+	}
+}
+}   // namespace ns_BSTArray_DestructItems_bhkCharacterController
+
+// @f4 0x141da3ed0
+namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2 {
+struct HashNode
+{
+    void* key;
+    uint8_t unknown008[8];
+    HashNode* next;
+};
+
+struct HashTable
+{
+    uint8_t unknown000[4];
+    uint32_t capacity;
+    uint8_t unknown008[8];
+    HashNode* sentinel;
+};
+
+struct KeyReference
+{
+    void* pointer;
+};
+
+HashNode* BSTScatterTableKernel_GetAt_bhkCharacterController_2(HashTable* table, HashNode* buckets, uint32_t hash, KeyReference* key)
+{
+    HashNode* found = NULL;
+    if (buckets != NULL)
+    {
+        uint32_t bucket = (table->capacity - 1) & hash;
+        HashNode* node = &buckets[bucket];
+        if (node != NULL && node->next != NULL)
+        {
+            void* target = key->pointer;
+            do
+            {
+                if (node->key == target)
+                {
+                    found = node;
+                    break;
+                }
+                node = node->next;
+            } while (node != NULL && node != table->sentinel);
+        }
+    }
+    return found;
+}
+}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2
+
+// @f4 0x141da3f50
+namespace ns_BSTScatterTableBase_GetAtImpl_bhkNPCollisionObject_DamageImpactData {
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t *hash, const void *key, uint32_t unk);
+
+// One chained entry of the map: the key, the value and the next entry.
+struct HashEntry {
+    const void *key;    // +0x00
+    uint64_t value;     // +0x08
+    HashEntry *next;    // +0x10
+};
+
+// The map: a bucket array of chained entries plus the end marker it stops at.
+struct HashTable {
+    uint32_t unk000;      // +0x00
+    uint32_t mask;        // +0x04
+    uint32_t unk008;      // +0x08
+    uint32_t unk00c;      // +0x0c
+    HashEntry *end;       // +0x10
+    uint64_t unk018;      // +0x18
+    HashEntry *buckets;   // +0x20
+};
+
+bool BSTScatterTableBase_GetAtImpl_bhkNPCollisionObject_DamageImpactData(HashTable *table, const void **key, uint64_t *out)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *key, 0);
+
+    HashEntry *found = 0;
+    HashEntry *buckets = table->buckets;
+    if (buckets) {
+        uint64_t index = (table->mask - 1) & (uint64_t)hash;
+        HashEntry *entry = &buckets[index];
+        if (entry && entry->next) {
+            do {
+                if (entry->key == *key) {
+                    found = entry;
+                    break;
+                }
+                entry = entry->next;
+                if (!entry)
+                    break;
+            } while (entry != table->end);
+        }
+    }
+
+    bool result = found != 0;
+    if (result)
+        *out = found->value;
+
+    return result;
+}
+}   // namespace ns_BSTScatterTableBase_GetAtImpl_bhkNPCollisionObject_DamageImpactData
+
+// @f4 0x141da4480
+namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharacterController {
+template <class K, class V, class S>
+struct BSTScatterTableEntry {
+    K key;
+    V value;
+    BSTScatterTableEntry* pNext;   // 10
+};
+struct BSTScatterTableDefaultKVStorage {};
+template <class K> struct BSTScatterTableDefaultHashPolicy {};
+template <class E> struct BSTScatterTableHeapAllocator {};
+template <class K, class V, class S, class H, class A, int N>
+struct BSTScatterTableTraits {
+    typedef BSTScatterTableEntry<K, V, S> EntryType;
+};
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::EntryType EntryType;
+    EntryType* GetNewEntry(EntryType* apTable);
+    uint32_t uiPad0;        // 00
+    uint32_t uiSize;        // 04
+    uint32_t uiFree;        // 08
+    uint32_t uiLastFree;    // 0c
+};
+class bhkNPCollisionObject;
+struct DamageImpactData;
+typedef BSTScatterTableTraits<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject*>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage> >, 8> ImpactTraits;
+
+// src: PC_PDB_2019 0x141da4480
+template <>
+ImpactTraits::EntryType* BSTScatterTableKernel<ImpactTraits>::GetNewEntry(EntryType* apTable) {
+    EntryType* pEntry = 0;
+    if (uiFree != 0) {
+        const uint32_t uiMask = uiSize - 1;
+        do {
+            uiLastFree = (uiLastFree - 1) & uiMask;
+            EntryType* p = &apTable[uiLastFree];
+            if (!p->pNext)
+                pEntry = p;
+        } while (!pEntry);
+        --uiFree;
+    }
+    return pEntry;
+}
+}   // namespace ns_BSTScatterTableKernel_GetNewEntry_bhkCharacterController
+
+// @f4 0x141da4880
+namespace ns_BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController {
+// Hashes one 64-bit value and stores the result through the first pointer.
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* result, uint64_t value, uint32_t seed);
+
+// Hashes the value the caller points at, starting from a zero seed.
+uint32_t BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController(void* unused, const uint64_t* value)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, *value, 0);
+    return hash;
+}
+}   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController
+
+// @f4 0x141da4900
+namespace ns_BSTSingletonSDM_InitSDM_bhkCharacterController {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_221[];
+extern void* BSTSingletonSDMBase_pinstanceS_353;
+void* bhkCharacterControllerShapeManager_ctor(void*);
+
+void BSTSingletonSDM_InitSDM_bhkCharacterController()
+{
+    if (BSTSingletonSDMBase_pinstanceS_353 == 0)
+    {
+        BSTSingletonSDMBase_pinstanceS_353 = bhkCharacterControllerShapeManager_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_221);
+    }
+}
+}   // namespace ns_BSTSingletonSDM_InitSDM_bhkCharacterController
+
+// @f4 0x141da4960
+namespace ns_BSTSingletonSDMBase_InitSDM_bhkCharacterController {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_221[];
+extern void* BSTSingletonSDMBase_pinstanceS_353;
+void* bhkCharacterControllerShapeManager_ctor(void*);
+
+void BSTSingletonSDMBase_InitSDM_bhkCharacterController()
+{
+    if (BSTSingletonSDMBase_pinstanceS_353 == 0)
+    {
+        BSTSingletonSDMBase_pinstanceS_353 = bhkCharacterControllerShapeManager_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_221);
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_InitSDM_bhkCharacterController
+
+// @f4 0x141da49c0
+namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve {
+struct StackObj20
+{
+    void* m0; // +0x0
+    void* m8; // +0x8
+};
+
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x18];
+    unsigned char m18; // +0x18
+};
+
+extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+void BSTArrayBase_InitialReserve(void*, void*, int, int);
+
+void BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve(Object* apArg1, int apArg2)
+{
+    StackObj20 tmp;
+    tmp.m8 = apArg1;
+    tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    BSTArrayBase_InitialReserve(&apArg1->m18, &tmp, apArg2, 8);
+}
+}   // namespace ns_BSTArray_hknpBody_BSScrapArrayAllocator_InitialReserve
+
+// @f4 0x141da4a50
+namespace ns_BSTSingletonSDM_KillSDM_bhkCharacterController {
+extern void* BSTSingletonSDMBase_pinstanceS_353;
+void bhkCharacterControllerShapeManager_dtor(void*);
+
+void BSTSingletonSDM_KillSDM_bhkCharacterController()
+{
+    if (BSTSingletonSDMBase_pinstanceS_353 != 0)
+    {
+        bhkCharacterControllerShapeManager_dtor(BSTSingletonSDMBase_pinstanceS_353);
+        BSTSingletonSDMBase_pinstanceS_353 = 0;
+    }
+}
+}   // namespace ns_BSTSingletonSDM_KillSDM_bhkCharacterController
+
+// @f4 0x141da4a80
+namespace ns_BSTSingletonSDMBase_KillSDM_bhkCharacterController {
+extern void* BSTSingletonSDMBase_pinstanceS_353;
+void bhkCharacterControllerShapeManager_dtor(void*);
+
+void BSTSingletonSDMBase_KillSDM_bhkCharacterController()
+{
+    if (BSTSingletonSDMBase_pinstanceS_353 != 0)
+    {
+        bhkCharacterControllerShapeManager_dtor(BSTSingletonSDMBase_pinstanceS_353);
+        BSTSingletonSDMBase_pinstanceS_353 = 0;
+    }
+}
+}   // namespace ns_BSTSingletonSDMBase_KillSDM_bhkCharacterController
+
+// @f4 0x141da4ab0
+namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_DamageImpactData {
+// Empty stub: returns immediately without touching any state.
+void BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_DamageImpactData() {
+}
+}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_bhkNPCollisionObject_DamageImpactData
+
+// @f4 0x141da4ac0
+namespace ns_bhkCharacterControllerCinfo_QAVObject {
+class EnchantmentItem;
+
+// src: RTTI ?$ConcreteFormFactory@VEnchantmentItem@@$0BI@ ($0BI@ = 0x18 = 24).
+// The factory is polymorphic, so the vtable pointer occupies offset 0 and the
+// form it hands out lives in the pointer at offset 8.
+template <class T, int FormType>
+class ConcreteFormFactory
+{
+public:
+    virtual ~ConcreteFormFactory();
+    virtual void *bhkCharacterControllerCinfo_QAVObject();
+
+    void *form;
+};
+
+void *ConcreteFormFactory<EnchantmentItem, 24>::bhkCharacterControllerCinfo_QAVObject()
+{
+    return form;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_QAVObject
+
+// @f4 0x141da4ad0
+namespace ns_bhkCharacterControllerCinfo_QAcrobatics {
+// Unknown class; bhkCharacterControllerCinfo_QAcrobatics returns the float stored at offset 0x20.  src: placeholder
+struct Unk
+{
+    int   unk00;
+    int   unk04;
+    int   unk08;
+    int   unk0C;
+    int   unk10;
+    int   unk14;
+    int   unk18;
+    int   unk1C;
+    float unk20;
+};
+
+float bhkCharacterControllerCinfo_QAcrobatics(Unk* object)
+{
+    return object->unk20;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_QAcrobatics
+
+// @f4 0x141da4ae0
+namespace ns_bhkCharacterController_QActorHeight {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x348];
+    float m348; // +0x348
+};
+
+
+float bhkCharacterController_QActorHeight(Object* apArg1)
+{
+    return apArg1->m348;
+}
+}   // namespace ns_bhkCharacterController_QActorHeight
+
+// @f4 0x141da4af0
+namespace ns_bhkCharacterControllerCinfo_QActorHeight {
+struct Record
+{
+    unsigned __int64 unk00;
+    unsigned __int64 unk08;
+    unsigned __int64 unk10;
+    unsigned __int64 unk18;
+    unsigned __int64 unk20;
+    unsigned __int64 unk28;
+    unsigned __int64 unk30;
+    unsigned __int64 unk38;
+    unsigned __int64 unk40;
+    unsigned __int64 unk48;
+    unsigned __int64 unk50;
+    unsigned __int64 unk58;
+    float value;
+};
+float bhkCharacterControllerCinfo_QActorHeight(const Record* record)
+{
+    return record->value;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_QActorHeight
+
+// @f4 0x141da4b00
+namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCharacterControllerShapeManager_QBuffer {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_221[];
+
+void* BSTSingletonSDMOpStaticBuffer_bhkCharacterControllerShapeManager_QBuffer()
+{
+    return BSTSingletonSDMOpStaticBuffer_cBuffer_221;
+}
+}   // namespace ns_BSTSingletonSDMOpStaticBuffer_bhkCharacterControllerShapeManager_QBuffer
+
+// @f4 0x141da4b10
+namespace ns_BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer {
+extern unsigned char BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer_cBuffer[];
+
+void* BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer()
+{
+    return BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer_cBuffer;
+}
+}   // namespace ns_BSTSingletonSDMOpStaticBuffer_hknpBSMoveLimitModifier_QBuffer
+
+// @f4 0x141da4b20
+namespace ns_bhkCharacterController_QBumpedForce {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x398];
+    float m398; // +0x398
+};
+
+
+float bhkCharacterController_QBumpedForce(Object* apArg1)
+{
+    return apArg1->m398;
+}
+}   // namespace ns_bhkCharacterController_QBumpedForce
+
+// @f4 0x141da4b30
+namespace ns_FindCharacterWorldObjFunctor_QBumper {
+// Stand-in for the object whose layout is not yet in the shared headers:
+// the only known member is a pointer at offset 0x20.
+class Object20
+{
+public:
+    char unk00;
+    char unk01;
+    char unk02;
+    char unk03;
+    char unk04;
+    char unk05;
+    char unk06;
+    char unk07;
+    char unk08;
+    char unk09;
+    char unk0A;
+    char unk0B;
+    char unk0C;
+    char unk0D;
+    char unk0E;
+    char unk0F;
+    char unk10;
+    char unk11;
+    char unk12;
+    char unk13;
+    char unk14;
+    char unk15;
+    char unk16;
+    char unk17;
+    char unk18;
+    char unk19;
+    char unk1A;
+    char unk1B;
+    char unk1C;
+    char unk1D;
+    char unk1E;
+    char unk1F;
+    void * unk20;
+
+    void * FindCharacterWorldObjFunctor_QBumper();
+};
+
+// FindCharacterWorldObjFunctor_QBumper: returns the pointer stored at offset 0x20 of the object.
+void * Object20::FindCharacterWorldObjFunctor_QBumper()
+{
+    return this->unk20;
+}
+}   // namespace ns_FindCharacterWorldObjFunctor_QBumper
+
+// @f4 0x141da4b40
+namespace ns_bhkCharacterController_QBumperMaterial {
+extern unsigned int bhkCharacterController_uiBumperMaterialIDS;
+unsigned int bhkCharacterController_QBumperMaterial()
+{
+    return bhkCharacterController_uiBumperMaterialIDS;
+}
+}   // namespace ns_bhkCharacterController_QBumperMaterial
+
+// @f4 0x141da4b50
+namespace ns_bhkCharacterControllerCinfo_QCalculateRotationCenter {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x97];
+    unsigned char m97; // +0x97
+};
+
+
+int bhkCharacterControllerCinfo_QCalculateRotationCenter(Object* apArg1)
+{
+    return apArg1->m97;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_QCalculateRotationCenter
+
+// @f4 0x141da4b60
+namespace ns_bhkCharacterControllerCinfo_QCenter {
+// Object whose stored float this getter returns; fields named at their offsets.
+struct Unk42B310 {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    float unk48;
+    float unk4c;
+    float unk50;
+};
+
+static_assert(offsetof(Unk42B310, unk50) == 0x50, "field offset");
+
+// Returns the float stored at offset 0x50.
+float bhkCharacterControllerCinfo_QCenter(const Unk42B310* obj)
+{
+    return obj->unk50;
+}
+}   // namespace ns_bhkCharacterControllerCinfo_QCenter
+
+// @f4 0x141da4b70
+namespace ns_BSTHashMapBase_QContainsKey_bhkCharacterController {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_QContainsKeyImpl_bhkCharacterController(void*);
+
+void BSTHashMapBase_QContainsKey_bhkCharacterController(Object* apArg1)
+{
+    BSTScatterTableBase_QContainsKeyImpl_bhkCharacterController(&apArg1->m8);
+}
+}   // namespace ns_BSTHashMapBase_QContainsKey_bhkCharacterController
+
+// @f4 0x141da4b80
+namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharacterController {
+struct BSTScatterTableEntryUnsignedFloat {
+    uint32_t key;
+    uint32_t pad04;
+    BSTScatterTableEntryUnsignedFloat* next;
+};
+
+struct BSTScatterTableKernelUnsignedFloat {
+    uint8_t pad00;
+    uint32_t uiSize;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
+    BSTScatterTableEntryUnsignedFloat* pTerminator;
+
+    bool QContainsKey(BSTScatterTableEntryUnsignedFloat const* apTable, unsigned int auiHashValue, unsigned int const& aKey) const;
+};
+
+// src: PC_PDB_2019 0x141da4b80
+bool BSTScatterTableKernelUnsignedFloat::QContainsKey(BSTScatterTableEntryUnsignedFloat const* apTable, unsigned int auiHashValue, unsigned int const& aKey) const
+{
+    BSTScatterTableEntryUnsignedFloat const* result = 0;
+    if (apTable) {
+        BSTScatterTableEntryUnsignedFloat const* entry = &apTable[(uiSize - 1) & auiHashValue];
+        if (entry && entry->next) {
+            unsigned int wanted = aKey;
+            do {
+                if (entry->key == wanted) {
+                    result = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != pTerminator);
+        }
+    }
+    return result ? true : false;
+}
+}   // namespace ns_BSTScatterTableKernel_QContainsKey_bhkCharacterController
+
+// @f4 0x141da4bd0
+namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharacterController {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int_u_int(uint32_t* hash, uint32_t key, uint32_t seed);
+
+struct BSTScatterTableEntry_uint_float_8 {
+    uint32_t key;
+    float value;
+    BSTScatterTableEntry_uint_float_8* next;
+};
+
+struct BSTScatterTableBase_uint_float_8 {
+    uint8_t pad0[4];
+    uint32_t capacity;
+    uint8_t pad8[8];
+    BSTScatterTableEntry_uint_float_8* sentinel;
+    uint8_t pad18[8];
+    BSTScatterTableEntry_uint_float_8* pTable;
+
+    bool QContainsKeyImpl(const uint32_t& aKey) const;
+};
+
+// src: PC_PDB_2019 0x141da4bd0
+bool BSTScatterTableBase_uint_float_8::QContainsKeyImpl(const uint32_t& aKey) const
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int_u_int(&hash, aKey, 0);
+    BSTScatterTableEntry_uint_float_8* result = nullptr;
+    if (pTable) {
+        BSTScatterTableEntry_uint_float_8* entry = pTable + ((capacity - 1) & hash);
+        if (entry && entry->next) {
+            do {
+                if (entry->key == aKey) {
+                    result = entry;
+                    break;
+                }
+                entry = entry->next;
+            } while (entry && entry != sentinel);
+        }
+    }
+    return result ? true : false;
+}
+}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_bhkCharacterController
+
+// @f4 0x141da4e10
+namespace ns_bhkCharacterController_QUseZ {
+// src: PC_PDB_2019 0x141da4e10
+// bhkCharacterController::QUseZ
+
+class hknpCharacterState
+{
+public:
+    enum hknpCharacterStateType
+    {
+        STATE_DEFAULT = 0,
+        STATE_QUERY = 4,
+        STATE_LAST = 6
+    };
+};
+
+class hknpCharacterContext
+{
+public:
+    hknpCharacterState::hknpCharacterStateType getState() const;
+};
+
+class bhkCharacterController
+{
+public:
+    bool QUseZ() const;
+
+private:
+    unsigned char m_state[0x2A0];
+    hknpCharacterContext Context;   // 0x2A0
+};
+
+bool bhkCharacterController::QUseZ() const
+{
+    const hknpCharacterState::hknpCharacterStateType state = Context.getState();
+    return state >= hknpCharacterState::STATE_QUERY && state <= hknpCharacterState::STATE_LAST;
+}
+}   // namespace ns_bhkCharacterController_QUseZ
+
+// @f4 0x141da4e30
+namespace ns_BSTScatterTableBase_Rehash_bhkCharacterController {
+// Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
+
+// The engine heap.  src: PC_PDB_2019
+class MemoryManager {
+public:
+    // src: PC_PDB_2019 0x1400048a0
+    static MemoryManager& Instance();
+
+    // src: PC_PDB_2019 0x141b0efd0
+    void* Allocate(size_t size, uint32_t alignment, bool aligned);
+    // src: PC_PDB_2019 0x141b0f2e0
+    void Deallocate(void* block, bool aligned);
+
+protected:
+    // src: PC_PDB_2019 0x141b0f450
+    static void UpdateInitState(char* manager, uint32_t* state);
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& MemoryManager::Instance()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+// src: PC_PDB_2019
+namespace BSCRC32 {
+    // src: PC_PDB_2019 0x141b10830
+    void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
+}
+
+// src: PC_PDB_2019
+class bhkNPCollisionObject;
+
+// src: PC_PDB_2019
+struct DamageImpactData;
+
+// src: PC_PDB_2019
+struct BSTScatterTableDefaultKVStorage {
+};
+
+// src: PC_PDB_2019
+template <class Key>
+struct BSTScatterTableDefaultHashPolicy {
+    uint32_t operator()(Key key) const
+    {
+        uint32_t crc;
+        BSCRC32::GenerateCRC(crc, reinterpret_cast<uint64_t>(key), 0);
+        return crc;
+    }
+};
+
+// One slot of a scatter table; `next` is null while the slot is free.  src: PC_PDB_2019
+template <class Key, class Value, class Storage>
+struct BSTScatterTableEntry {
+    Key key;
+    Value value;
+    BSTScatterTableEntry* next;
+};
+
+// Keeps the entry block on the engine heap.  src: PC_PDB_2019
+template <class Entry>
+struct BSTScatterTableHeapAllocator {
+    Entry* Allocate(uint32_t count)
+    {
+        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+    }
+    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+
+    uint64_t unk00;
+    Entry* entries;
+};
+
+// src: PC_PDB_2019
+template <class Key, class Value, class Storage, class HashPolicy, class Allocator, uint32_t MinSize>
+struct BSTScatterTableTraits {
+    typedef Key KeyType;
+    typedef Value ValueType;
+    typedef BSTScatterTableEntry<Key, Value, Storage> EntryType;
+    typedef HashPolicy HashPolicyType;
+    typedef Allocator AllocatorType;
+    enum { MinimumSize = MinSize };
+};
+
+// The table bookkeeping and the algorithms on a block of entries.  src: PC_PDB_2019
+template <class Traits>
+class BSTScatterTableKernel {
+public:
+    typedef typename Traits::EntryType Entry;
+
+    // src: PC_PDB_2019
+    bool SetAt(Entry* entries, uint32_t hash, Entry* source);
+
+    uint32_t unk00;
+    uint32_t capacity;
+    uint32_t free;
+    uint32_t lastFree;
+    Entry* sentinel;
+};
+
+// A scatter table with its entry block.  src: PC_PDB_2019
+template <class Traits>
+class BSTScatterTableBase : public BSTScatterTableKernel<Traits> {
+public:
+    typedef typename Traits::EntryType Entry;
+    typedef typename Traits::HashPolicyType HashPolicy;
+
+    typename Traits::AllocatorType allocator;
+
+private:
+    // src: PC_PDB_2019
+    void Rehash();
+};
+
+template <class Traits>
+void BSTScatterTableBase<Traits>::Rehash()
+{
+    uint32_t oldCapacity = this->capacity;
+    Entry* oldEntries = allocator.entries;
+    uint32_t newCapacity = oldCapacity ? oldCapacity * 2 : Traits::MinimumSize;
+    Entry* newEntries = allocator.Allocate(newCapacity);
+    this->capacity = newCapacity;
+    this->free = newCapacity;
+    allocator.entries = newEntries;
+    this->lastFree = newCapacity;
+    if (newEntries) {
+        for (uint32_t i = newCapacity; i; --i) {
+            newEntries->next = 0;
+            ++newEntries;
+        }
+    }
+    if (oldEntries) {
+        Entry* entry = oldEntries;
+        uint32_t count = oldCapacity;
+        while (count) {
+            --count;
+            if (entry->next) {
+                this->SetAt(allocator.entries, HashPolicy()(entry->key), entry);
+            }
+            ++entry;
+        }
+        allocator.Deallocate(oldEntries);
+    }
+}
+
+typedef BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage> TableEntry;
+typedef BSTScatterTableTraits<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage,
+    BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject*>, BSTScatterTableHeapAllocator<TableEntry>, 8> TableTraits;
+
+// src: PC_PDB_2019 0x141da4e30
+template void BSTScatterTableBase<TableTraits>::Rehash();
+}   // namespace ns_BSTScatterTableBase_Rehash_bhkCharacterController
+
+// @f4 0x141da4f40
+namespace ns_BSTHashMapBase_RemoveAt_bhkCharacterController {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    unsigned char m8; // +0x8
+};
+
+void BSTScatterTableBase_RemoveAtImpl_TESNPC(void*, void*);
+
+void* BSTHashMapBase_RemoveAt_bhkCharacterController(Object* apArg1, void* apArg2)
+{
+    BSTScatterTableBase_RemoveAtImpl_TESNPC(&apArg1->m8, apArg2);
+    return apArg2;
+}
+}   // namespace ns_BSTHashMapBase_RemoveAt_bhkCharacterController
+
+// @f4 0x141da4f80
+namespace ns_BSTArray_SetAllocSize_bhkCharacterController {
+extern "C" bool BSTArrayBase_SetAllocSize(void* self, void* functor, unsigned int n, unsigned int allocSize, unsigned int elemSize);
+extern "C" char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+
+struct Functor
+{
+    void* m_vtable;
+    void* m_owner;
+};
+
+class BSTArray
+{
+public:
+    bool SetAllocSize(unsigned int allocSize);
+    char m_pad[0x10];
+    unsigned int m_size;
+};
+
+// src: PC_PDB_2019 0x141da4f80
+bool BSTArray::SetAllocSize(unsigned int allocSize)
+{
+    unsigned int n = m_size;
+    void* vt = &BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    Functor f;
+    f.m_vtable = vt;
+    f.m_owner = this;
+    return BSTArrayBase_SetAllocSize((char*)this + 0x18, &f, n, allocSize, 8);
+}
+}   // namespace ns_BSTArray_SetAllocSize_bhkCharacterController
+
+// @f4 0x141da4fd0
+namespace ns_BSTScatterTableKernel_SetAt_bhkCharacterController_2 {
+struct ScatterEntry {
+    uint64_t key;
+    uint8_t val[8];
+    ScatterEntry* next;
+};
+
+struct ScatterTable;
+extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_bhkCharacterController(ScatterTable* table, ScatterEntry* entries);
+extern void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* outHash, uint64_t key, uint32_t seed);
+
+struct ScatterTable {
+    uint32_t flagsOrReserved;
+    uint32_t capacity;
+    uint32_t freeCount;
+    uint32_t lastFreeIndex;
+    ScatterEntry* sentinel;
+
+    bool SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* srcEntry);
+};
+
+// src: PC_PDB_2019 0x141da4fd0
+bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* srcEntry) {
+    bool result = false;
+    if (entries) {
+        ScatterEntry* entry = &entries[hash & (capacity - 1)];
+        if (!entry->next) {
+            memcpy_s(entry, sizeof(ScatterEntry), srcEntry, sizeof(ScatterEntry));
+            entry->next = sentinel;
+            --freeCount;
+            result = true;
+        } else {
+            ScatterEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_bhkCharacterController(this, entries);
+            uint32_t existingHash;
+                    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&existingHash, entry->key, 0);
+            ScatterEntry* home = &entries[existingHash & (capacity - 1)];
+            if (entry == home) {
+                memcpy_s(freeEntry, sizeof(ScatterEntry), srcEntry, sizeof(ScatterEntry));
+                freeEntry->next = entry->next;
+                entry->next = freeEntry;
+            } else {
+                while (home->next != entry) {
+                    home = home->next;
+                }
+                memcpy_s(freeEntry, sizeof(ScatterEntry), entry, sizeof(ScatterEntry));
+                home->next = freeEntry;
+                memcpy_s(entry, sizeof(ScatterEntry), srcEntry, sizeof(ScatterEntry));
+                entry->next = sentinel;
+            }
+            result = true;
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSTScatterTableKernel_SetAt_bhkCharacterController_2
+
+// @f4 0x141da5120
+namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData {
+// Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
+// insertion succeeds.
+
+typedef unsigned int uint32_t;
+typedef unsigned long long uint64_t;
+
+void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
+
+inline uint32_t HashKey(const uint64_t& key)
+{
+    uint32_t hash;
+    BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+    return hash;
+}
+
+// BSTScatterTable<uint64_t, uint64_t, ...> (src: the symbol map's name of the grow function); a private stand-in
+// until include/ has the type.
+class ScatterTable
+{
+public:
+    struct Entry
+    {
+        uint64_t key;
+        uint64_t value;
+        Entry* next;
+    };
+
+    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
+    // this callee leaves unset.
+    bool BSTScatterTableKernel_SetAt_bhkCharacterController(Entry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, bool& flag);
+    void BSTScatterTableBase_Rehash_bhkCharacterController();  // grows the table
+    void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData(const uint64_t& key, const uint64_t& value);
+
+    unsigned char unknown000[0x20];
+    Entry* entries;
+};
+
+void ScatterTable::BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData(const uint64_t& key, const uint64_t& value)
+{
+    uint32_t hash = HashKey(key);
+    bool flag;
+    while (!BSTScatterTableKernel_SetAt_bhkCharacterController(entries, hash, key, value, flag))
+        BSTScatterTableBase_Rehash_bhkCharacterController();
+}
+}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData
+
+// @f4 0x141da5290
+namespace ns_hkArrayBase_hknpBSMaterial_pushBack {
+extern void* hknpBSMaterial_vftable;
+
+void hkArrayUtil_reserveMore(void* lock, void* owner, uint32_t size);
+
+struct hknpBSMaterialEntry {
+    void* vtable;
+    uint32_t flags;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint32_t unk18;
+};
+
+struct hknpBSMaterialTable {
+    void* entries;
+    int32_t count;
+    uint32_t capacityBits;
+};
+
+struct hknpBSMaterialSource {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+};
+
+void hkArrayBase_hknpBSMaterial_pushBack(hknpBSMaterialTable* table, void* lock, hknpBSMaterialSource* source)
+{
+    if (table->count == (int32_t)(table->capacityBits & 0x3fffffff)) {
+        hkArrayUtil_reserveMore(lock, table, 0x18);
+    }
+
+    int64_t index = (int64_t)table->count;
+    hknpBSMaterialEntry* entry =
+        (hknpBSMaterialEntry*)((char*)table->entries + index * 24);
+    if (entry != 0) {
+        entry->flags = 0xffff0001;
+        entry->vtable = &hknpBSMaterial_vftable;
+        entry->unk10 = source->unk10;
+        entry->unk14 = source->unk14;
+    }
+    table->count++;
+}
+}   // namespace ns_hkArrayBase_hknpBSMaterial_pushBack
+
+// @f4 0x141da5300
+namespace ns_hkArrayBase_hknpShapeInstance_reserve {
+struct HashSlot
+{
+    uint32_t value;
+};
+
+struct HashTable
+{
+    int unk00;
+    int unk04;
+    int unk08;
+    uint32_t count;
+};
+
+void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);
+
+HashSlot* hkArrayBase_hknpShapeInstance_reserve(HashTable* table, HashSlot* slot, void* key, int capacity)
+{
+    const int count = table->count & 0x3FFFFFFF;
+    if (count < capacity)
+    {
+        const int doubled = count * 2;
+        if (capacity < doubled)
+            capacity = doubled;
+        hkArrayUtil_reserve(slot, key, table, capacity, 0x80);
+    }
+    else
+    {
+        slot->value = 0;
+    }
+    return slot;
+}
+}   // namespace ns_hkArrayBase_hknpShapeInstance_reserve
+
+// @f4 0x141da5510
+namespace ns_hknpCharacterState_enterState {
+// Empty stub: returns immediately without touching any state.
+void hknpCharacterState_enterState() {
+}
+}   // namespace ns_hknpCharacterState_enterState
+
+// @f4 0x141da5520
+namespace ns_NiPointer_bhkNPCollisionObject_getPtr {
+// src: PC_PDB_2019 0x141da5520  bhkNPCollisionObject* NiPointer<bhkNPCollisionObject>::getPtr() const
+struct NiPointer_bhkNPCollisionObject_getPtr
+{
+    void* ptr;                // 0x00
+    void* getPtr() const;
+};
+
+void* NiPointer_bhkNPCollisionObject_getPtr::getPtr() const
+{
+    return ptr;
+}
+}   // namespace ns_NiPointer_bhkNPCollisionObject_getPtr
+
+// @f4 0x141da5530
+namespace ns_hknpCharacterState_leaveState {
+// Empty stub: returns immediately without touching any state.
+void hknpCharacterState_leaveState() {
+}
+}   // namespace ns_hknpCharacterState_leaveState
+
+// @f4 0x141da5540
+namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack {
+extern void* hkContainerHeapAllocator_s_alloc;
+extern void* hknpBSMaterial_vftable;
+
+void hkArrayUtil_reserveMore(void* lock, void* owner, uint32_t size);
+
+struct hknpBSMaterialEntry {
+    void* vtable;
+    uint32_t flags;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+    uint32_t unk18;
+};
+
+struct hknpBSMaterialTable {
+    void* entries;
+    int32_t count;
+    uint32_t capacityBits;
+};
+
+struct hknpBSMaterialSource {
+    uint32_t unk00;
+    uint32_t unk04;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint32_t unk10;
+    uint32_t unk14;
+};
+
+void hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack(hknpBSMaterialTable* table, hknpBSMaterialSource* source)
+{
+    if (table->count == (int32_t)(table->capacityBits & 0x3fffffff)) {
+        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, table, 0x18);
+    }
+
+    int64_t index = (int64_t)table->count;
+    hknpBSMaterialEntry* entry =
+        (hknpBSMaterialEntry*)((char*)table->entries + index * 24);
+    if (entry != 0) {
+        entry->flags = 0xffff0001;
+        entry->vtable = &hknpBSMaterial_vftable;
+        entry->unk10 = source->unk10;
+        entry->unk14 = source->unk14;
+    }
+    table->count++;
+}
+}   // namespace ns_hkArray_hknpBSMaterial_hkContainerHeapAllocator_pushBack
+
+// @f4 0x141da55c0
+namespace ns_hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount {
+// Object with a 16-bit reference count in the low half of the word at +0x08; the upper half (+0x0A) is non-zero
+// while the object is counted.
+class RefCountedObject
+{
+public:
+    virtual ~RefCountedObject();
+    virtual void Unk_08();
+    virtual void Unk_10();
+    virtual void DeleteThis();
+
+    union
+    {
+        long refCountAndFlags;  // 08
+        struct
+        {
+            uint16_t refCount;  // 08
+            uint16_t flags;     // 0A
+        };
+    };
+};
+
+void hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount(RefCountedObject** slot, RefCountedObject* object)
+{
+    RefCountedObject* old = *slot;
+    if (old && old != object && old->flags != 0)
+    {
+        long expected;
+        long desired;
+        do
+        {
+            expected = old->refCountAndFlags;
+            desired = (((expected - 1) ^ expected) & 0xFFFF) ^ expected;
+        } while (_InterlockedCompareExchange(&old->refCountAndFlags, desired, expected) != expected);
+        if ((uint16_t)desired == 0)
+            old->DeleteThis();
+    }
+    *slot = object;
+}
+}   // namespace ns_hkRefPtr_bhkCharacterState_setAndDontIncrementRefCount
+
+// @f4 0x141da5630
+namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize {
+// A four-float SIMD vector whose last lane can also hold a packed integer.
+union Vector4 {
+    __m128 quad;
+    uint32_t lanes[4];
+};
+
+// A reference-counted object: the low half of the count word is the reference count, the high half is the
+// allocation size (0 for objects that are not reference counted).
+struct ReferencedObject {
+    virtual ~ReferencedObject();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void DeleteThis();  // 18
+
+    union {
+        long countWord;
+        uint16_t countHalves[2];
+    } refCount;  // 08
+};
+
+// A rotation in three columns and a translation in the fourth.
+struct Transform {
+    Vector4 columns[4];
+};
+
+// One 128-byte instance: a transform, a scale, the shared shape and two tags.
+struct ShapeInstance {
+    Transform transform;        // 00
+    Vector4 scale;              // 40
+    ReferencedObject* shape;    // 50
+    uint16_t shapeTag;          // 58
+    uint16_t destructionTag;    // 5A
+    uint8_t padding[30];        // 5C
+};
+
+struct MemoryAllocator;
+
+// Success or failure of a storage request.
+struct ArrayResult {
+    int value;
+};
+
+// The allocator arrays of this kind take their storage from.
+extern MemoryAllocator hkContainerHeapAllocator_s_alloc;
+// The unit-axis vectors (1,0,0,0), (0,1,0,0), (0,0,1,0), (0,0,0,1) and the all-ones vector.
+extern __m128 g_vectorfConstants_29_m128_f32_0;
+extern __m128 g_vectorfConstants_30_m128_f32_0;
+extern __m128 g_vectorfConstants_31_m128_f32_0;
+extern __m128 g_vectorfConstants_32_m128_f32_0;
+extern __m128 g_vectorfConstants_3_m128_f32_0;
+
+// Grows an array's storage to hold at least count items of itemSize bytes.
+void hkArrayUtil_reserve(ArrayResult* result, MemoryAllocator* allocator, void* array, int count, int itemSize);
+// Fills count bytes at dest with value.
+void hkString_memSet(void* dest, int value, int count);
+
+struct ShapeInstanceArray {
+    ShapeInstance* data;   // 00
+    int size;              // 08
+    int capacityAndFlags;  // 0C
+
+    void hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int count);
+};
+
+// Resizes the array to count items: releases the shapes of the items past the new end and default-constructs the
+// new items.
+void ShapeInstanceArray::hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize(int count)
+{
+    int capacity = capacityAndFlags & 0x3fffffff;
+    if (capacity < count) {
+        int doubled = 2 * capacity;
+        ArrayResult result;
+        hkArrayUtil_reserve(&result, &hkContainerHeapAllocator_s_alloc, this, count < doubled ? doubled : count, sizeof(ShapeInstance));
+    }
+
+    // Items past the new end drop their reference to the shape.
+    ShapeInstance* removed = data + count;
+    for (int i = size - count - 1; i >= 0; --i) {
+        ReferencedObject* shape = removed[i].shape;
+        if (shape && shape->refCount.countHalves[1] != 0) {
+            // Atomically decrements the low 16 bits only; the last reference deletes the shape.
+            long oldWord;
+            long newWord;
+            do {
+                oldWord = shape->refCount.countWord;
+                newWord = oldWord ^ ((oldWord ^ (oldWord - 1)) & 0xffff);
+            } while (_InterlockedCompareExchange(&shape->refCount.countWord, newWord, oldWord) != oldWord);
+            if ((uint16_t)newWord == 0) {
+                shape->DeleteThis();
+            }
+        }
+        removed[i].shape = NULL;
+    }
+
+    // New items start with an identity transform, unit scale, no shape, invalid tags and the default flags.
+    int addCount = count - size;
+    ShapeInstance* added = data + size;
+    for (int i = 0; i < addCount; ++i) {
+        ShapeInstance* instance = added + i;
+        if (instance) {
+            __m128 column0 = g_vectorfConstants_29_m128_f32_0;
+            __m128 column1 = g_vectorfConstants_30_m128_f32_0;
+            __m128 column2 = g_vectorfConstants_31_m128_f32_0;
+            __m128 column3 = g_vectorfConstants_32_m128_f32_0;
+            instance->transform.columns[0].quad = column0;
+            instance->transform.columns[1].quad = column1;
+            instance->transform.columns[2].quad = column2;
+            instance->transform.columns[3].quad = column3;
+            instance->scale.quad = g_vectorfConstants_3_m128_f32_0;
+            ReferencedObject** shapeSlot = &instance->shape;
+            *shapeSlot = NULL;
+            instance->shapeTag = 0xffff;
+            instance->destructionTag = 0xffff;
+            // The flags live in the low 24 bits of the first column's last lane.
+            instance->transform.columns[0].lanes[3] = 0x3f000040;
+            hkString_memSet(instance->padding, 0, sizeof(instance->padding));
+        }
+    }
+    size = count;
+}
+}   // namespace ns_hkArray_hknpShapeInstance_hkContainerHeapAllocator_setSize
+
+// @f4 0x142bfff20
+namespace ns_atexit_bhkCharacterController_bUseCharacterRBS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bhkCharacterController_bUseCharacterRBS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bUseCharacterRB:HAVOK" (the key of the setting at bhkCharacterController_bUseCharacterRBS)
+void DestroyINISetting_bUseCharacterRB_HAVOK()
+{
+	bhkCharacterController_bUseCharacterRBS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bhkCharacterController_bUseCharacterRBS));
+	Setting_dtor(&bhkCharacterController_bUseCharacterRBS);
+}
+}   // namespace ns_atexit_bhkCharacterController_bUseCharacterRBS
+
+// @f4 0x142bfff60
+namespace ns_atexit_bhkCharacterController_fCharControllerWarpDistSqr {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bhkCharacterController_fCharControllerWarpDistSqr;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fCharControllerWarpDistSqr:HAVOK" (the key of the setting at bhkCharacterController_fCharControllerWarpDistSqr)
+void DestroyINISetting_fCharControllerWarpDistSqr_HAVOK()
+{
+	bhkCharacterController_fCharControllerWarpDistSqr = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bhkCharacterController_fCharControllerWarpDistSqr));
+	Setting_dtor(&bhkCharacterController_fCharControllerWarpDistSqr);
+}
+}   // namespace ns_atexit_bhkCharacterController_fCharControllerWarpDistSqr
+
+// @f4 0x142bfffa0
+namespace ns_atexit_bhkCharacterControllerCinfo_spDefaultConvexShape {
+class RefObject {
+public:
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void DeleteThis();  // slot 3
+
+    // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
+    void RemoveReference()
+    {
+        if (size != 0) {
+            long* word = reinterpret_cast<long*>(&references);
+            uint32_t old;
+            uint32_t next;
+            do {
+                old = *word;
+                next = (((old - 1) ^ old) & 0xFFFF) ^ old;
+            } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
+            if (!static_cast<uint16_t>(next)) {
+                DeleteThis();
+            }
+        }
+    }
+
+    uint16_t references;  // 08
+    uint16_t size;        // 0A
+};
+extern RefObject* bhkCharacterControllerCinfo_spDefaultConvexShape;
+
+// Releases the reference held at 0x146543e10 and clears it.
+void atexit_bhkCharacterControllerCinfo_spDefaultConvexShape()
+{
+    if (bhkCharacterControllerCinfo_spDefaultConvexShape) {
+        bhkCharacterControllerCinfo_spDefaultConvexShape->RemoveReference();
+    }
+    bhkCharacterControllerCinfo_spDefaultConvexShape = 0;
+}
+}   // namespace ns_atexit_bhkCharacterControllerCinfo_spDefaultConvexShape
+
+// @f4 0x142c00000
+namespace ns_atexit_bhkCharacterController_InitSDM_BumperMaterialName {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char BumperMaterialName;
+void BSFixedString_dtor(void *object);
+
+void atexit_bhkCharacterController_InitSDM_BumperMaterialName() { BSFixedString_dtor(&BumperMaterialName); }
+}   // namespace ns_atexit_bhkCharacterController_InitSDM_BumperMaterialName
+
+// @f4 0x142c00010
+namespace ns_atexit_bAllowCharacterBumper {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* bAllowCharacterBumper_2;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "bAllowCharacterBumper:HAVOK" (the key of the setting at bAllowCharacterBumper_2)
+void DestroyINISetting_bAllowCharacterBumper_HAVOK()
+{
+	bAllowCharacterBumper_2 = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&bAllowCharacterBumper_2));
+	Setting_dtor(&bAllowCharacterBumper_2);
+}
+}   // namespace ns_atexit_bAllowCharacterBumper
+
+// @f4 0x142c00050
+namespace ns_atexit_fGoodPosCastCheckDepthS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* fGoodPosCastCheckDepthS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fGoodPosCastCheckDepth:HAVOK" (the key of the setting at fGoodPosCastCheckDepthS)
+void DestroyINISetting_fGoodPosCastCheckDepth_HAVOK()
+{
+	fGoodPosCastCheckDepthS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fGoodPosCastCheckDepthS));
+	Setting_dtor(&fGoodPosCastCheckDepthS);
+}
+}   // namespace ns_atexit_fGoodPosCastCheckDepthS
+
+// @f4 0x142c00090
+namespace ns_atexit_fGoodPosCheckDepthS {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* fGoodPosCheckDepthS;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fGoodPosCheckDepth:HAVOK" (the key of the setting at fGoodPosCheckDepthS)
+void DestroyINISetting_fGoodPosCheckDepth_HAVOK()
+{
+	fGoodPosCheckDepthS = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fGoodPosCheckDepthS));
+	Setting_dtor(&fGoodPosCheckDepthS);
+}
+}   // namespace ns_atexit_fGoodPosCheckDepthS
+
+// @f4 0x142c000d0
+namespace ns_atexit_fStepHeightModifier {
+class Setting;
+
+// src: RTTI (INISettingCollection, SettingCollection<Setting>); Add and Remove are slots 1 and 2
+class INISettingCollection
+{
+public:
+	virtual ~INISettingCollection();
+	virtual void Add(Setting* apSetting);
+	virtual void Remove(Setting* apSetting);
+};
+
+extern INISettingCollection* SettingT_INISettingCollection_pCollection;
+extern void* fStepHeightModifier_2;
+extern unsigned char SettingT_INISettingCollection_vftable[];
+void SettingT_INISettingCollection_InitCollection();
+void Setting_dtor(void* apSetting);
+
+// src: STRING "fStepHeightModifier:HAVOK" (the key of the setting at fStepHeightModifier_2)
+void DestroyINISetting_fStepHeightModifier_HAVOK()
+{
+	fStepHeightModifier_2 = SettingT_INISettingCollection_vftable;
+	SettingT_INISettingCollection_InitCollection();
+	SettingT_INISettingCollection_pCollection->Remove(reinterpret_cast<Setting*>(&fStepHeightModifier_2));
+	Setting_dtor(&fStepHeightModifier_2);
+}
+}   // namespace ns_atexit_fStepHeightModifier

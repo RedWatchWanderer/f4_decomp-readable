@@ -1,0 +1,3343 @@
+// Functions of game/magic/ShaderReferenceEffect in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include "NiPoint3.h"
+#include "BSTArray.h"
+#include "NiObject.h"
+#include "TESForm.h"
+#include <stddef.h>
+#include <stdint.h>
+#include "NiRefObject.h"
+#include "TESObjectREFR.h"
+#include "MemoryManager.h"
+
+// @f4 0x140c7ff10
+namespace ns_lambda_3917b636_operator_call_ShaderReferenceEffect {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_ShaderReferenceEffect(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_ShaderReferenceEffect
+
+// @f4 0x140c7ff60
+namespace ns_lambda_4b841932_operator_call_ShaderReferenceEffect {
+// An entry with a 3-bit state in bits 28-30 of its (volatile) flags word.
+struct Entry {
+    char pad00[0xc];
+    volatile uint32_t flags;  // 0C
+};
+
+struct EntryManager {
+    char pad000[0x100];
+    char pending[1];  // 100
+};
+
+extern EntryManager* BSTSingletonSDMBase_pinstanceS_4;
+// Queue an entry on the manager's pending list.
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, Entry* entry);
+
+// Visitor: queue entries in state 1 or 2; always continue.
+bool lambda_4b841932_operator_call_ShaderReferenceEffect(void* context, Entry** item)
+{
+    EntryManager* manager = BSTSingletonSDMBase_pinstanceS_4;
+    Entry* entry = *item;
+    uint32_t state = entry->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000)
+    {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager->pending, entry);
+        entry->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_ShaderReferenceEffect
+
+// @f4 0x140c80250
+namespace ns_ShaderReferenceEffect_dtor {
+struct ShaderReferenceEffect;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+
+struct ShaderReferenceEffect
+{
+    void* m0; // +0x0
+    uint8_t pad8[0x40];
+    unsigned char m48; // +0x48
+    uint8_t pad49[0x1f];
+    unsigned char m68; // +0x68
+    uint8_t pad69[0xf];
+    unsigned char m78; // +0x78
+    uint8_t pad79[0x7];
+    unsigned char m80; // +0x80
+    uint8_t pad81[0x17];
+    unsigned char m98; // +0x98
+    uint8_t pad99[0xf];
+    unsigned char ma8; // +0xa8
+    uint8_t pada9[0x7];
+    unsigned char mb0; // +0xb0
+    uint8_t padb1[0x1f];
+    Object5* md0; // +0xd0
+    Object4* md8; // +0xd8
+    Object3* me0; // +0xe0
+    uint8_t pade8[0x18];
+    Object2* m100; // +0x100
+};
+
+struct Object2
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+struct Object5
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+
+extern unsigned char ShaderReferenceEffect_vftable[];
+void* BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void*);
+void* BSMagicShaderParticles_dtor(void*);
+void* BSTArray_Clear_BGSStaticCollection(void*, unsigned char);
+void ReferenceEffect_dtor(void*);
+void* ReferenceEffect_Detach(ShaderReferenceEffect*);
+void* BSTArray_Clear_ShaderReferenceEffect(void*, unsigned char);
+void* BSTArrayBase_dtor(void*);
+void* BSTArrayHeapAllocator_dtor(void*);
+
+void ShaderReferenceEffect_dtor(ShaderReferenceEffect* apThis)
+{
+    apThis->m0 = ShaderReferenceEffect_vftable;
+    ReferenceEffect_Detach(apThis);
+    if (apThis->m100 != 0)
+    {
+        Object2* value2 = apThis->m100;
+        long count0 = _InterlockedDecrement((long*)&apThis->m100->m8);
+        if (count0 == 0)
+        {
+            value2->vf1();
+        }
+    }
+    if (apThis->me0 != 0)
+    {
+        Object3* value4 = apThis->me0;
+        if (_InterlockedDecrement((long*)&apThis->me0->m8) == 0)
+        {
+            value4->vf1();
+        }
+    }
+    if (apThis->md8 != 0)
+    {
+        Object4* value6 = apThis->md8;
+        if (_InterlockedDecrement((long*)&apThis->md8->m8) == 0)
+        {
+            value6->vf1();
+        }
+    }
+    if (apThis->md0 != 0)
+    {
+        Object5* value8 = apThis->md0;
+        if (_InterlockedDecrement((long*)&apThis->md0->m8) == 0)
+        {
+            value8->vf1();
+        }
+    }
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->mb0);
+    BSTArray_Clear_BGSStaticCollection(&apThis->m98, 1);
+    BSTArrayBase_dtor(&apThis->ma8);
+    BSTArrayHeapAllocator_dtor(&apThis->m98);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->m80);
+    BSTArray_Clear_ShaderReferenceEffect(&apThis->m68, 1);
+    BSTArrayBase_dtor(&apThis->m78);
+    BSTArrayHeapAllocator_dtor(&apThis->m68);
+    BSMagicShaderParticles_dtor(&apThis->m48);
+    ReferenceEffect_dtor(apThis);
+}
+}   // namespace ns_ShaderReferenceEffect_dtor
+
+// @f4 0x140c80350
+namespace ns_ShaderReferenceEffect_Init {
+template <int Bits, int Age> class BSUntypedPointerHandle {
+public:
+  unsigned uiHandle;
+};
+template <class T, class H = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public H {};
+
+class BSHandleRefObject {
+public:
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long uiRefCount;
+  void IncRefCount() throw() { _InterlockedIncrement(&uiRefCount); }
+  void DecRefCount() throw() {
+    if (!(_InterlockedDecrement(&uiRefCount) & 0x3ff))
+      DeleteThis();
+  }
+};
+
+template <class T> class NiPointer {
+public:
+  T *pObject;
+  NiPointer() throw() : pObject(0) {}
+  ~NiPointer() throw() {
+    if (pObject)
+      pObject->DecRefCount();
+  }
+  NiPointer &operator=(T *apObject) throw() {
+    T *pold = pObject;
+    if (pold != apObject) {
+      if (apObject)
+        apObject->IncRefCount();
+      pObject = apObject;
+      if (pold)
+        pold->DecRefCount();
+    }
+    return *this;
+  }
+};
+
+template <class Handle> class BSPointerHandleManager {
+public:
+  struct Entry {
+    unsigned int iHandleEntryBits;
+    NiPointer<BSHandleRefObject> spPointer;
+  };
+};
+class HandleManager : public BSPointerHandleManager<BSUntypedPointerHandle<21, 5> > {};
+extern BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
+
+template <class T, class Manager> class BSPointerHandleManagerInterface {
+public:
+  static bool GetSmartPointer(BSPointerHandle<T> &aHandle, NiPointer<T> &spSmartPointerOut) throw();
+};
+template <class T, class Manager>
+bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T> &aHandle,
+                                                                  NiPointer<T> &spSmartPointerOut) throw() {
+  const unsigned int iBits = aHandle.uiHandle;
+  if (iBits) {
+    const unsigned int iIndex = iBits & 0x1fffff;
+    const unsigned int iAge = iBits & 0x3e00000;
+    BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
+    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
+        (static_cast<unsigned int>(spSmartPointerOut.pObject->uiRefCount) >> 11) != iIndex)
+      spSmartPointerOut = 0;
+  } else {
+    spSmartPointerOut = 0;
+  }
+  return spSmartPointerOut.pObject != 0;
+}
+
+
+class NiAVObject;
+class TESObjectREFR;
+struct TESForm {
+    struct Methods {
+        void *formMethods[140];
+        NiAVObject *(*Get3D)(TESObjectREFR *);
+    };
+    virtual ~TESForm();
+    void *pSourceFiles;
+    unsigned uiFormFlags;
+    bool IsDisabled() const { return (static_cast<unsigned char>(uiFormFlags >> 14) & 1) != 0; }
+    char remainingFormData[12];
+};
+class TESObjectREFR : public TESForm, public BSHandleRefObject {
+public:
+    char referenceData[0xd0 - 0x30];
+    NiPoint3 location;
+    NiAVObject *Get3D() { return (*reinterpret_cast<Methods **>(this))->Get3D(this); }
+};
+struct ReferenceEffectController {
+    struct Methods {
+        void *baseMethods[2];
+        float (*GetElapsedTime)(ReferenceEffectController*);
+        void *effectMethods[4];
+        bool (*GetNoInitialFlare)(ReferenceEffectController*);
+        bool (*GetEffectPersists)(ReferenceEffectController*);
+    } *methods;
+};
+class BSISoundDescriptor {
+public:
+    virtual ~BSISoundDescriptor();
+    struct ExtraResolutionData;
+};
+struct SoundFormBase { virtual ~SoundFormBase(); char formData[24]; };
+class BGSSoundDescriptorForm : public SoundFormBase, public BSISoundDescriptor {
+};
+class TESModel {
+public:
+    struct Methods {
+        void *componentMethods[7];
+        const char *(*GetModel)(TESModel*);
+    } *methods;
+    const char *GetModel() { return methods->GetModel(this); }
+};
+class TESEffectShader {
+public:
+    char formData[32];
+    TESModel Model;
+    char shaderData[0xc0-0x28];
+    BGSSoundDescriptorForm *pAmbientSound;
+};
+class BSSoundHandle {
+public:
+    unsigned uiID;
+    bool bAssumeSuccess;
+    unsigned char uiState;
+    void SetObjectToFollow(NiAVObject*);
+    bool Play();
+};
+class BSAudioManager {
+public:
+    float GetListenerDistance(const NiPoint3&) const;
+    bool GetSoundHandle(BSSoundHandle&, const BSISoundDescriptor&, float, unsigned, BSISoundDescriptor::ExtraResolutionData*);
+};
+class BSAudio : public BSAudioManager {};
+extern BSAudio &BSAudioManager_QInstance();
+class BSMagicShaderParticles {
+public:
+    char particleState[32];
+    void Load(const char*, bool);
+};
+struct ReferenceEffect {
+    virtual ~ReferenceEffect();
+    char effectState[24];
+    float fAge;
+    char tempEffectState[12];
+    ReferenceEffectController *pController;
+    BSPointerHandle<TESObjectREFR> hTarget, hAimAtTarget;
+    bool bFinished, bOwnController;
+};
+template <typename T> struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase {};
+class ShaderReferenceEffect : public ReferenceEffect {
+public:
+    BSMagicShaderParticles Particles;
+    BSTArray<void*> TextureRequestA, AddOnObjects, ModelHandlesA, TargetArray;
+    BSSoundHandle hSoundHandle;
+    void *spTextureShaderTexture, *spTextureBlockOutTexture, *spTexturePaletteTexture, *pWornObject;
+    TESEffectShader *pEffectData;
+    void *pEffectShaderData, *spLastRootNode;
+    float fAlphaTimer;
+    virtual bool Init() throw();
+private:
+    void RequestTextures();
+};
+extern __declspec(thread) unsigned etMemContextS_2;
+struct MemoryContext {
+    unsigned previous;
+    MemoryContext(unsigned next) : previous(etMemContextS_2) { etMemContextS_2 = next; }
+    ~MemoryContext() { etMemContextS_2 = previous; }
+};
+
+// src: PC_PDB_2019 0x140c80350
+bool ShaderReferenceEffect::Init() throw() {
+    MemoryContext context(92);
+    if (pController) {
+        fAge = pController->methods->GetElapsedTime(pController);
+        bFinished = !pController->methods->GetEffectPersists(pController);
+        if (pController->methods->GetNoInitialFlare(pController))
+            fAlphaTimer = 100.0f;
+    }
+    bool initialized = false;
+    NiPointer<TESObjectREFR> sptarget;
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
+    if (sptarget.pObject && pEffectData) {
+        initialized = true;
+        if (pEffectData->pAmbientSound && !sptarget.pObject->IsDisabled() && sptarget.pObject->Get3D()) {
+            float distance = BSAudioManager_QInstance().GetListenerDistance(sptarget.pObject->location);
+            BSAudioManager_QInstance().GetSoundHandle(hSoundHandle, *static_cast<BSISoundDescriptor*>(pEffectData->pAmbientSound), distance, 16, 0);
+            hSoundHandle.SetObjectToFollow(sptarget.pObject->Get3D());
+            hSoundHandle.Play();
+        }
+        RequestTextures();
+        const char *model = pEffectData->Model.GetModel();
+        if (model && *model)
+            Particles.Load(pEffectData->Model.GetModel(), false);
+    }
+    return initialized;
+}
+}   // namespace ns_ShaderReferenceEffect_Init
+
+// @f4 0x140c80ae0
+namespace ns_ShaderReferenceEffect_Suspend {
+struct ShaderReferenceEffect;
+struct Object2;
+struct Object3;
+struct Object4;
+
+struct ShaderReferenceEffect
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void* vf65();
+    uint8_t pad8[0x30];
+    int m38; // +0x38
+    uint8_t pad3c[0xc];
+    unsigned char m48; // +0x48
+    uint8_t pad49[0xf];
+    unsigned char m58; // +0x58
+    uint8_t pad59[0x97];
+    void* pEffectData; // +0xf0
+    void* pEffectShaderData; // +0xf8
+    uint8_t pad100[0x18];
+    unsigned int uiFlags; // +0x118
+};
+
+struct Object2
+{
+    uint8_t pad0[0x10];
+    unsigned int m10; // +0x10
+};
+
+struct Object3
+{
+    uint8_t pad0[0x20];
+    unsigned char m20; // +0x20
+};
+
+struct Object4
+{
+    virtual void vf0();
+    virtual void* vf1();
+    int m8; // +0x8
+};
+
+
+void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
+void* BSMagicShaderParticles_Remove(void*);
+void* TESEffectShader_StopEffectShader(void*, void*, void*);
+
+void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
+{
+    Object2* tmp;
+    int tmp2;
+    if ((((uint8_t)(apThis->uiFlags >> 5) & 1)) == 0)
+    {
+        apThis->uiFlags = apThis->uiFlags | 0x20;
+        if (apThis->pEffectData != 0 && apThis->pEffectShaderData != 0)
+        {
+            int value2 = apThis->m38;
+            tmp = 0;
+            tmp2 = value2;
+            BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
+            Object3* value9 = (Object3*)tmp;
+            if (tmp != 0)
+            {
+                void* value8 = tmp;
+                if ((((uint8_t)(tmp->m10 >> 11) & 1)) == 0)
+                {
+                    void* value7 = tmp;
+                    if ((((uint8_t)(tmp->m10 >> 5) & 1)) == 0)
+                    {
+                        void* value4 = tmp;
+                        void* result2 = apThis->vf65();
+                        TESEffectShader_StopEffectShader(apThis->pEffectData, result2, apThis->pEffectShaderData);
+                        value7 = value4;
+                    }
+                    value8 = value7;
+                }
+                value9 = (Object3*)value8;
+            }
+            if (apThis->m58 != 0)
+            {
+                BSMagicShaderParticles_Remove(&apThis->m48);
+            }
+            if (value9 != 0)
+            {
+                Object4* sub = (Object4*)&value9->m20;
+                long result5 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
+                if (((result5 - 1) & 0x3ff) == 0)
+                {
+                    sub->vf1();
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_ShaderReferenceEffect_Suspend
+
+// @f4 0x140c80bd0
+namespace ns_ShaderReferenceEffect_Resume {
+namespace {
+
+class SREBD0_Node;
+class SREBD0_AVObject {
+public:
+    virtual void n0();
+    virtual void n1();
+    virtual void n2();
+    virtual void n3();
+    virtual SREBD0_Node* GetAsSREBD0_Node();
+};
+class SREBD0_ShaderData;
+class SREBD0_Cell;
+
+static __forceinline bool SREBD0_TestFlagBit(uint32_t value, uint32_t bit) { return (value >> bit) & 1; }
+
+class SREBD0_HandleObj {
+public:
+    virtual void Reserved0();
+    virtual void DeleteThis();
+    volatile long refCount;
+};
+
+class SREBD0_Refr {
+public:
+    char pad0[0x10];
+    uint32_t flags;
+    bool IsDeleted() const { return (flags >> 5) & 1; }
+    bool IsDisabled() const { return (flags >> 11) & 1; }
+    char pad1[0xc];
+    SREBD0_HandleObj refObject;
+    char pad2[0x88];
+    SREBD0_Cell* parentCell;
+};
+
+class SREBD0_EffectShader {
+public:
+    char pad[0xf4];
+    uint8_t flagsByte;
+    uint32_t StartEffectShader(SREBD0_AVObject* target, SREBD0_ShaderData* data, bool unused);
+};
+
+class SREBD0_Particles {
+public:
+    char pad[0x10];
+    bool active;
+    char padTail[0xf];
+    void Apply(SREBD0_Node* node, uint32_t flags);
+};
+
+struct SREBD0_SmartRef {
+    SREBD0_Refr* ptr;
+};
+
+bool __declspec(noalias) BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, SREBD0_SmartRef& out);
+void TESObjectCELL_AttachReference3D(SREBD0_Cell* cell, SREBD0_Refr* ref, bool a, bool b);
+void TESEffectShader_StartEffectShader(SREBD0_EffectShader* shader, SREBD0_AVObject* target, SREBD0_ShaderData* data, bool unused);
+void BSMagicShaderParticles_Apply_NiNode_u_int(SREBD0_Particles* particles, SREBD0_Node* node, uint32_t flags);
+
+class SREBD0_Base {
+public:
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void Resume();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual SREBD0_AVObject* GetRootNode();
+
+    char pad0[0x30];
+    uint32_t hTarget;
+    char pad1[0xc];
+};
+
+struct SREBD0_Owner : SREBD0_Base {
+
+    SREBD0_Particles Particles;
+    char pad2[0x88];
+    SREBD0_EffectShader* pEffectData;
+    SREBD0_ShaderData* pEffectShaderData;
+    char pad3[0x18];
+    uint32_t uiFlags;
+};
+
+// src: PC_PDB_2019 0x140c80bd0
+void ShaderReferenceEffect_Resume(SREBD0_Owner* self)
+{
+    uint32_t flags = self->uiFlags;
+    if (!SREBD0_TestFlagBit(flags, 5))
+        return;
+    flags &= ~0x20u;
+    self->uiFlags = flags;
+    if (!self->pEffectData || !self->pEffectShaderData)
+        return;
+
+    SREBD0_AVObject* root = self->GetRootNode();
+    SREBD0_SmartRef target = { 0 };
+    uint32_t handle = self->hTarget;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, target);
+    SREBD0_Refr* ref = target.ptr;
+    if (ref && !ref->IsDisabled() && !ref->IsDeleted())
+        TESEffectShader_StartEffectShader(self->pEffectData, root, self->pEffectShaderData, false);
+
+    if (self->Particles.active && root) {
+        uint32_t shaderFlags = self->pEffectData->flagsByte;
+        BSMagicShaderParticles_Apply_NiNode_u_int(&self->Particles, root->GetAsSREBD0_Node(), shaderFlags);
+        if (ref && ref->parentCell)
+            TESObjectCELL_AttachReference3D(ref->parentCell, ref, false, true);
+    }
+    if (ref) {
+        SREBD0_HandleObj* object = &ref->refObject;
+        if (((_InterlockedExchangeAdd(&object->refCount, -1) - 1) & 0x3ff) == 0)
+            object->DeleteThis();
+    }
+}
+
+} // namespace
+}   // namespace ns_ShaderReferenceEffect_Resume
+
+// @f4 0x140c80f70
+namespace ns_ShaderReferenceEffect_Get3D {
+struct Object;
+
+struct Object
+{
+    uint8_t pad0[0x48];
+    unsigned char m48; // +0x48
+};
+
+void BSMagicShaderParticles_QParticleRoot(void*);
+
+void ShaderReferenceEffect_Get3D(Object* apArg1)
+{
+    BSMagicShaderParticles_QParticleRoot(&apArg1->m48);
+}
+}   // namespace ns_ShaderReferenceEffect_Get3D
+
+// @f4 0x140c80f80
+namespace ns_ShaderReferenceEffect_GetAttachRoot {
+class ChildObject {
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void* GetTarget();
+};
+
+struct TargetOwner {
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    ChildObject* child;   // 0x30
+    void* unk38;
+    void* unk40;
+    void* unk48;
+    void* unk50;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+    void* unk78;
+    void* unk80;
+    void* unk88;
+    void* unk90;
+    void* unk98;
+    void* unkA0;
+    void* unkA8;
+    void* unkB0;
+    void* unkB8;
+    void* unkC0;
+    void* unkC8;
+    void* unkD0;
+    void* unkD8;
+    void* unkE0;
+    void* unkE8;
+    void* unkF0;
+    void* unkF8;
+    void* unk100;
+    void* unk108;
+    void* unk110;
+    uint32_t flags;   // 0x118
+
+    bool IsDetached() const { return (flags >> 6) & 1; }
+
+    void* ReferenceEffect_GetAttachRoot();
+    void* ShaderReferenceEffect_GetAttachRoot();
+};
+
+// The child's target if it has one; otherwise the owner's own lookup unless detached.
+void* TargetOwner::ShaderReferenceEffect_GetAttachRoot()
+{
+    void* result = child ? child->GetTarget() : 0;
+    if (!result && !IsDetached())
+        result = ReferenceEffect_GetAttachRoot();
+    return result;
+}
+}   // namespace ns_ShaderReferenceEffect_GetAttachRoot
+
+// @f4 0x140c80fe0
+namespace ns_ShaderReferenceEffect_SaveGame {
+class TESForm
+{
+public:
+    virtual ~TESForm();
+
+    uint8_t pad08[0x20 - 0x08];
+};
+
+class TESBoundObject : public TESForm
+{
+};
+
+class TESEffectShader : public TESForm
+{
+};
+
+// src: PC_PDB_2019 (BGSSaveGameBuffer)
+class BGSSaveGameBuffer
+{
+public:
+    virtual ~BGSSaveGameBuffer();
+
+    void SaveFormID(const TESForm* form, uint32_t flags);
+    void SaveVariableSizedValue(uint32_t value);
+    void SaveDataEndian(const void* data, uint32_t size, uint32_t elementSize, uint32_t flags);
+
+    // writes count copies of value; values wider than 16 bytes go through SaveDataEndian
+    template <class T>
+    __forceinline void Write(const T& value, uint32_t count = 1)
+    {
+        for (uint32_t i = 0; i < count; ++i) {
+            if (sizeof(T) > 16) {
+                SaveDataEndian(&value, sizeof(T), sizeof(T), 0);
+            } else {
+                WriteValue(value);
+            }
+        }
+    }
+
+    // copies one value into the buffer
+    template <class T>
+    void WriteValue(T value)
+    {
+        const uint32_t size = m_size + sizeof(T);
+        if (size > m_capacity)
+            ExpandBuffer(size);
+        *(T*)(m_buffer + m_size) = value;
+        m_size = size;
+    }
+
+protected:
+    void ExpandBuffer(uint32_t size);
+
+public:
+    char* m_buffer;         // 08
+    uint32_t m_capacity;    // 10
+    uint32_t m_size;        // 14
+};
+
+
+// src: RTTI (ReferenceEffect)
+class ReferenceEffect
+{
+public:
+    virtual ~ReferenceEffect();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual void vf04();
+    virtual void vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);    // slot 48
+
+    uint8_t pad08[0x48 - 0x08];
+};
+
+// src: PC_PDB_2019 (ShaderReferenceEffect)
+class ShaderReferenceEffect : public ReferenceEffect
+{
+public:
+    virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer);
+
+    uint8_t pad48[0xe8 - 0x48];
+    TESBoundObject* pWornObject;        // e8
+    TESEffectShader* pEffectData;       // f0
+    void* pEffectShaderData;            // f8
+    void* spLastRootNode;               // 100
+    float fAlphaTimer;                  // 108
+    float fAddonAlpha;                  // 10c
+    float fAddonScale;                  // 110
+    float fEffectShaderAge;             // 114
+    uint32_t uiFlags;                   // 118
+    uint32_t uiPushCount;               // 11c
+};
+
+// src: PC_PDB_2019 0x140c80fe0
+void ShaderReferenceEffect::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
+{
+    ReferenceEffect::SaveGame(apSaveGameBuffer);
+    apSaveGameBuffer->Write(fAlphaTimer);
+    apSaveGameBuffer->Write(fAddonAlpha);
+    apSaveGameBuffer->Write(fAddonScale);
+    apSaveGameBuffer->Write(fEffectShaderAge);
+    apSaveGameBuffer->Write(uiFlags);
+    apSaveGameBuffer->SaveFormID(pWornObject, 0);
+    apSaveGameBuffer->SaveFormID(pEffectData, 0);
+    apSaveGameBuffer->Write(uiPushCount);
+}
+}   // namespace ns_ShaderReferenceEffect_SaveGame
+
+// @f4 0x140c81140
+namespace ns_ShaderReferenceEffect_LoadGame {
+// src: checked FO4 Buffer serialization reference; target fields, calls and TESForm downcasts reconstructed from assembly and RTTI.
+struct Buffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID(unsigned*);};
+class TESBoundObject:public TESForm{};class TESEffectShader:public TESForm{};TESForm* TESForm_GetFormByNumericID(unsigned);
+struct Object{void* unk00;void* unk08;void* unk10;void* unk18;void* unk20;void* unk28;void* unk30;void* unk38;void* unk40;void* unk48;void* unk50;void* unk58;void* unk60;void* unk68;void* unk70;void* unk78;void* unk80;void* unk88;void* unk90;void* unk98;void* unka0;void* unka8;void* unkb0;void* unkb8;void* unkc0;void* unkc8;void* unkd0;void* unkd8;void* unke0;TESBoundObject* fieldE8;TESEffectShader* fieldF0;void* unkF8;void* unk100;unsigned field108,field10c,field110,field114,field118,field11c;void ShaderReferenceEffect_ClearTextureRequests();void ReferenceEffect_LoadGame(Buffer*);void ShaderReferenceEffect_LoadGame(Buffer*);};
+void Object::ShaderReferenceEffect_LoadGame(Buffer* buffer){ShaderReferenceEffect_ClearTextureRequests();ReferenceEffect_LoadGame(buffer);buffer->BGSLoadGameBuffer_LoadDataEndian(&field108,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field10c,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field110,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field114,4,4);buffer->BGSLoadGameBuffer_LoadDataEndian(&field118,4,4);field118&=~0x18u;{unsigned id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldE8=dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(id));id=0;buffer->BGSLoadGameBuffer_LoadFormID(&id);fieldF0=dynamic_cast<TESEffectShader*>(TESForm_GetFormByNumericID(id));}buffer->BGSLoadGameBuffer_LoadDataEndian(&field11c,4,4);}
+}   // namespace ns_ShaderReferenceEffect_LoadGame
+
+// @f4 0x140c81290
+namespace ns_ShaderReferenceEffect_FinishLoadGame {
+void ReferenceEffect_FinishLoadGame();
+
+void ShaderReferenceEffect_FinishLoadGame(void)
+{
+    ReferenceEffect_FinishLoadGame();
+    return;
+}
+}   // namespace ns_ShaderReferenceEffect_FinishLoadGame
+
+// @f4 0x140c812a0
+namespace ns_ShaderReferenceEffect_QueuedClear {
+void ShaderReferenceEffect_ClearEffectShaderData(uint32_t*, char*, char*, char*);
+
+// src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
+void ShaderReferenceEffect_QueuedClear(char* arg0)
+{
+    uint32_t out1;
+    uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x8));
+    char* value2 = *reinterpret_cast<char**>((arg0 + 0x20));
+    char* value3 = *reinterpret_cast<char**>((arg0 + 0x18));
+    char* value4 = *reinterpret_cast<char**>((arg0 + 0x10));
+    out1 = value1;
+    ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, value2);
+}
+}   // namespace ns_ShaderReferenceEffect_QueuedClear
+
+// @f4 0x140c812d0
+namespace ns_ShaderReferenceEffect_Push {
+// Pushes the effect once more (the count at +0x11C) when it has the data at +0xF8.
+// Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
+
+
+// Private stand-ins until include/ has the types.
+// src: RTTI (NiObject)
+// src: RTTI (ShaderReferenceEffect; bases ReferenceEffect, BSTempEffect)
+class ShaderReferenceEffect : public NiObject
+{
+public:
+    void Push();
+
+    unsigned char unknown010[0xE8];
+    void* unknown0F8;   // 0F8
+    unsigned char unknown100[0x1C];
+    uint32_t unknown11C;   // 11C
+};
+
+void ShaderReferenceEffect::Push()
+{
+    if (unknown0F8)
+        ++unknown11C;
+}
+}   // namespace ns_ShaderReferenceEffect_Push
+
+// @f4 0x140c812f0
+namespace ns_ShaderReferenceEffect_Pop {
+class Object;
+
+class Object
+{
+
+public:
+	virtual void V0();
+	virtual void V1();
+	virtual void V2();
+	virtual void V3();
+	virtual void V4();
+	virtual void V5();
+	virtual void V6();
+	virtual void V7();
+	virtual void V8();
+	virtual void V9();
+	virtual void V10();
+	virtual void V11();
+	virtual void V12();
+	virtual void V13();
+	virtual void V14();
+	virtual void V15();
+	virtual void V16();
+	virtual void V17();
+	virtual void V18();
+	virtual void V19();
+	virtual void V20();
+	virtual void V21();
+	virtual void V22();
+	virtual void V23();
+	virtual void V24();
+	virtual void V25();
+	virtual void V26();
+	virtual void V27();
+	virtual void V28();
+	virtual void V29();
+	virtual void V30();
+	virtual void V31();
+	virtual void V32();
+	virtual void V33();
+	virtual void V34();
+	virtual void V35();
+	virtual void V36();
+	virtual void V37();
+	virtual void V38();
+	virtual void V39();
+	virtual void V40();
+	virtual void V41();
+	virtual void V42();
+	virtual void V43();
+	virtual void V44();
+	virtual void V45();
+	virtual void V46();
+	virtual void V47();
+	virtual void V48();
+	virtual void V49();
+	virtual void V50();
+	virtual void V51();
+	virtual void V52();
+	virtual void V53();
+	virtual void V54();
+	virtual void V55();
+	virtual void V56();
+	virtual void V57();
+	virtual void V58();
+	virtual void V59();
+	virtual void V60();
+	virtual void V61();
+	virtual void V62();
+	virtual void V63();
+	virtual void V64();
+	virtual unsigned __int64 V65();
+	char pad08[0xc8];
+	unsigned __int64 ud0;
+	unsigned __int64 ud8;
+	unsigned __int64 ue0;
+	char pade8[0x8];
+	unsigned __int64 uf0;
+	unsigned __int64 uf8;
+	char pad100[0x14];
+	unsigned int u114;
+	unsigned int u118;
+	unsigned int u11c;
+};
+
+void TESEffectShader_ResetEffectShaderData(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
+void TESEffectShader_StartEffectShader(unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
+
+void ShaderReferenceEffect_Pop(Object* apThis)
+{
+	unsigned int v0 = apThis->u11c;
+	if (v0)
+	{
+	apThis->u11c = v0 - 1;
+	if (!(v0 - 1))
+	{
+	if (apThis->uf8)
+	{
+	unsigned __int64 r0 = apThis->V65();
+	if (r0)
+	{
+	if (!((unsigned char)(apThis->u118 >> 5) & 1))
+	{
+	unsigned __int64 v2 = apThis->ud0;
+	unsigned __int64 v1 = apThis->ue0;
+	unsigned __int64 v3 = apThis->ud8;
+	apThis->u114 = 0;
+	unsigned __int64 r1 = apThis->V65();
+	TESEffectShader_ResetEffectShaderData(apThis->uf0, apThis->uf8, r1, v2, v3, v1);
+	unsigned __int64 r3 = apThis->V65();
+	TESEffectShader_StartEffectShader(apThis->uf0, r3, apThis->uf8, 0);
+	}
+	}
+	}
+	}
+	}
+}
+}   // namespace ns_ShaderReferenceEffect_Pop
+
+// @f4 0x140c813f0
+namespace ns_ShaderReferenceEffect_GetStackable {
+class ShaderReferenceEffect;
+
+bool ShaderReferenceEffect_GetStackable(const ShaderReferenceEffect*)
+{
+    return true;
+}
+}   // namespace ns_ShaderReferenceEffect_GetStackable
+
+// @f4 0x140c81710
+namespace ns_ShaderReferenceEffect_ClearTextureRequests {
+class NiAVObject;
+class NiTexture;
+class NiNode;
+class TESObjectCELL;
+class TESObjectREFR;
+class TESEffectShader;
+class BSEffectShaderData;
+class ReferenceEffectController;
+
+template <class T> class NiPointer {
+    T* object;
+};
+
+namespace BSTextureDB { struct DBTraits; }
+namespace BSModelDB { struct DBTraits; }
+
+namespace BSResource {
+struct EntryBase;
+struct EntryDBBaseUtil {
+    static bool ReleaseEntryAction(EntryBase* entry);
+};
+
+template <class T, class Args> class Entry;
+template <class Traits> class EntryDB;
+template <class Traits, class DB> struct EntryDBTraits { struct CArgs; };
+
+template <class E> class EntryQueue {
+public:
+    void Push(E* entry);
+
+private:
+    long lock;
+    E* head;
+    E** tail;
+};
+
+typedef EntryDB<BSTextureDB::DBTraits> TextureDB;
+typedef Entry<NiPointer<NiTexture>, EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
+typedef EntryDB<BSModelDB::DBTraits> ModelDB;
+typedef Entry<NiPointer<NiNode>, EntryDBTraits<BSModelDB::DBTraits, ModelDB>::CArgs> ModelEntry;
+template <> class EntryDB<BSTextureDB::DBTraits> {
+public:
+    enum { kReleaseQueueCount = 64 };
+    void Release(TextureEntry* entry) {
+        if (EntryDBBaseUtil::ReleaseEntryAction(reinterpret_cast<EntryBase*>(entry))) {
+            const unsigned int& previous = readQueue + (kReleaseQueueCount - 1);
+            releaseQueues[previous % kReleaseQueueCount].Push(entry);
+        }
+    }
+
+private:
+    unsigned char stateBeforeReleaseQueues[0x22700];
+    EntryQueue<TextureEntry> releaseQueues[kReleaseQueueCount];
+    unsigned int readQueue;
+};
+}
+
+extern BSResource::TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+
+namespace BSResource {
+template <class E, class DB> class RHandleType {
+public:
+    ~RHandleType() {
+        if (entry)
+            BSTSingletonSDMBase_pinstanceS_23->Release(entry);
+    }
+
+    void Reset() {
+        E* previous = entry;
+        if (previous) {
+            entry = 0;
+            BSTSingletonSDMBase_pinstanceS_23->Release(previous);
+        }
+    }
+
+private:
+    E* entry;
+};
+}
+
+template <class First, class Second> struct BSTTuple {
+    First first;
+    Second second;
+};
+
+template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
+public:
+    unsigned int GetSize() const { return this->size; }
+    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
+
+    void Clear(bool freeStorage) {
+        T* item = static_cast<T*>(this->data);
+        if (item) {
+            unsigned int count = this->size;
+            if (count) {
+                size_t remaining = count;
+                do {
+                    item->~T();
+                    ++item;
+                } while (--remaining);
+            }
+            if (freeStorage)
+                this->Deallocate();
+            this->size = 0;
+        }
+    }
+};
+
+template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
+public:
+    uint32_t value;
+};
+
+template <class T, class Handle = BSUntypedPointerHandle<21, 5> > class BSPointerHandle : public Handle {};
+typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
+
+class BSTempEffect : public NiRefObject {
+public:
+    enum Type { kShaderReferenceEffect = 10 };
+    Type GetType() const {
+        return (*reinterpret_cast<const Dispatch* const*>(this))->getType(this);
+    }
+
+private:
+    struct Dispatch {
+        void (*priorSlots[47])();
+        Type (*getType)(const BSTempEffect*);
+    };
+
+    float lifetime;
+    TESObjectCELL* cell;
+    float age;
+    bool initialized;
+    unsigned int effectID;
+};
+
+class ReferenceEffect : public BSTempEffect {
+protected:
+    ReferenceEffectController* controller;
+    ObjectRefHandle target;
+    ObjectRefHandle aimTarget;
+    uint16_t referenceFlags;
+};
+
+class BSMagicShaderParticles {
+    unsigned char particleState[0x20];
+};
+
+class ShaderReferenceEffect : public ReferenceEffect {
+public:
+    virtual bool GetStackableMatch(BSTempEffect* effect) const;
+
+private:
+    typedef BSResource::RHandleType<BSResource::TextureEntry, BSResource::TextureDB> TextureHandle;
+    typedef BSResource::RHandleType<BSResource::ModelEntry, BSResource::ModelDB> ModelHandle;
+    typedef BSTTuple<TextureHandle, NiPointer<NiTexture>*> TextureRequest;
+    enum { kNonStackable = 1 << 6 };
+
+    void ClearTextureRequests();
+
+    BSMagicShaderParticles particles;
+    BSTArray<TextureRequest> textureRequests;
+    BSTArray<NiPointer<NiAVObject> > attachedNodes;
+    BSTArray<ModelHandle> modelRequests;
+    BSTArray<NiPointer<NiAVObject> > modelNodes;
+    uint32_t particleHandle;
+    uint16_t particleHandleFlags;
+    NiPointer<NiTexture> fillTexture;
+    NiPointer<NiTexture> particleTexture;
+    NiPointer<NiTexture> holesTexture;
+    void* textureState;
+    TESEffectShader* effectShader;
+    BSEffectShaderData* effectShaderData;
+    NiPointer<NiAVObject> attachRoot;
+    float shaderTimesAndScales[4];
+    unsigned int shaderFlags;
+};
+
+static_assert(sizeof(ReferenceEffect) == 0x48, "Reference effect layout");
+static_assert(sizeof(ShaderReferenceEffect) == 0x120, "Shader reference effect layout");
+
+// src: PC_PDB_2019 0x140c81710
+void ShaderReferenceEffect::ClearTextureRequests()
+{
+    for (unsigned int index = 0; index < textureRequests.GetSize(); ++index)
+        textureRequests[index].first.Reset();
+    textureRequests.Clear(true);
+}
+}   // namespace ns_ShaderReferenceEffect_ClearTextureRequests
+
+// @f4 0x140c81830
+namespace ns_ShaderReferenceEffect_RequestTexture {
+// src: PDB 1.10.155
+class SRE1830_Texture {};
+
+// src: PDB 1.10.155
+template <class T>
+class SRE1830_Pointer {
+public:
+	T* m_pObject;
+};
+
+// src: PDB 1.10.155
+class BSFixedString {
+public:
+	uint32_t QLength() const;
+	const char* QString() const;
+
+private:
+	const char* m_pData;
+};
+
+namespace {
+
+
+// src: PDB 1.10.155
+class SRE1830_BaseForm {
+public:
+	virtual ~SRE1830_BaseForm();
+};
+
+// src: PDB 1.10.155
+class SRE1830_TexForm : public SRE1830_BaseForm {
+public:
+	BSFixedString TextureName;
+};
+
+// An entry of the texture database (BSResource::Entry holding a SRE1830_Pointer<SRE1830_Texture>).  src: PDB 1.10.155
+struct SRE1830_DbEntry;
+
+// One entry of SRE1830_Owner::SRE1830_RequestA: the texture DB entry plus the handle the caller asked for.
+// src: PDB 1.10.155
+struct SRE1830_Request {
+	SRE1830_DbEntry* pEntry;
+	SRE1830_Pointer<SRE1830_Texture>* spTexture;
+};
+
+// SRE1830_Owner::SRE1830_RequestA (BSTArray<SRE1830_Request, BSTArrayHeapAllocator>).  src: PDB 1.10.155
+struct SRE1830_RequestArray {
+	BSTArrayHeapAllocator Allocator;
+	BSTArrayBase Base;
+};
+
+// One bucket of the texture DB's release queue.  src: PDB 1.10.155
+struct SRE1830_Bucket {
+	BSSpinLock Lock;             // 0x00
+	uint32_t uiPad08;            // 0x08
+	uint32_t uiPad0C;            // 0x0C
+	SRE1830_DbEntry* pWrite;      // 0x10
+};
+
+// The DB's release queue: 64 buckets taken round robin, uiStep is the bucket the next release goes to.
+// src: PDB 1.10.155
+struct SRE1830_Queue {
+	SRE1830_Bucket Buckets[64];
+	volatile uint32_t uiStep;
+};
+
+// BSTextureDB's singleton object; the release queue starts at +0x22700.  src: PDB 1.10.155
+struct SRE1830_EntryDB {
+	uint8_t m_entryTables[0x22700];
+	SRE1830_Queue ReleaseQueue;
+};
+
+extern SRE1830_EntryDB* BSTSingletonSDMBase_pinstanceS_23;
+
+// A handle on a texture DB entry.  src: PDB 1.10.155
+struct SRE1830_Handle {
+	SRE1830_Handle() : pEntry(nullptr) {}
+
+	SRE1830_DbEntry* pEntry;
+};
+
+// src: PC_PDB_2019 0x141b6e100 (BSResource::EntryDBBaseUtil::ReleaseEntryAction)
+bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(SRE1830_DbEntry* apEntry);
+// src: PC_PDB_2019 0x1400f06c0 (BSResource::EntryQueue::Push)
+void BSResource_EntryQueue_Push_ModelLoader_5(SRE1830_Bucket* apBucket, SRE1830_DbEntry* apEntry);
+// src: PC_PDB_2019 0x141c96040 (BSTextureDB::Request)
+void BSTextureDB_Request_BSTextureDB(const char* apPath, SRE1830_Handle* apHandle, bool abArg3, bool abArg4, uint32_t auiArg5,
+                   uint32_t auiArg6, bool abArg7, bool abSRGB, bool abArg9);
+
+// src: PDB 1.10.155
+struct SRE1830_Owner {
+
+	// The ReferenceEffect base and BSMagicShaderParticles Particles take the first 0x68 bytes.
+	uint8_t m_unknown00[0x68];
+	SRE1830_RequestArray SRE1830_RequestA;
+};
+
+// src: PC_PDB_2019 0x140c81830
+void ShaderReferenceEffect_RequestTexture(SRE1830_Owner* self, SRE1830_TexForm* apTexture, SRE1830_Pointer<SRE1830_Texture>* aspTexture, bool abSRGB)
+{
+	if (!apTexture)
+		return;
+
+	if (apTexture->TextureName.QLength() == 0)
+		return;
+
+	SRE1830_Handle hhandle;
+	BSTextureDB_Request_BSTextureDB(apTexture->TextureName.QString(), &hhandle, true, false, 0, 0, false, abSRGB, true);
+
+	if (hhandle.pEntry != nullptr)
+	{
+		SRE1830_DbEntry* pEntry = hhandle.pEntry;
+		hhandle.pEntry = nullptr;
+
+		SRE1830_RequestArray& kRequests = self->SRE1830_RequestA;
+		BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(&kRequests.Allocator);
+		uint32_t uiIndex = kRequests.Base.AddUninitialized(kFunctor, kRequests.Allocator.capacity,
+		                                                  sizeof(SRE1830_Request));
+		SRE1830_Request* pRequest = static_cast<SRE1830_Request*>(kRequests.Allocator.data) + uiIndex;
+		if (pRequest)
+		{
+			pRequest->pEntry = pEntry;
+			pRequest->spTexture = aspTexture;
+		}
+		else if (pEntry)
+		{
+			// The array did not take the entry, so it goes back to the database.
+			SRE1830_EntryDB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+			if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pEntry))
+			{
+				uint32_t uiBucket = pDB->ReleaseQueue.uiStep + 63;
+				uiBucket &= 0x3F;
+				BSResource_EntryQueue_Push_ModelLoader_5(&pDB->ReleaseQueue.Buckets[uiBucket], pEntry);
+			}
+		}
+	}
+
+	SRE1830_DbEntry* pUnqueuedEntry = hhandle.pEntry;
+	if (pUnqueuedEntry)
+	{
+		SRE1830_EntryDB* pDB = BSTSingletonSDMBase_pinstanceS_23;
+		if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(pUnqueuedEntry))
+		{
+			uint32_t uiBucket = pDB->ReleaseQueue.uiStep + 63;
+			uiBucket &= 0x3F;
+			BSResource_EntryQueue_Push_ModelLoader_5(&pDB->ReleaseQueue.Buckets[uiBucket], pUnqueuedEntry);
+		}
+	}
+}
+
+} // namespace
+}   // namespace ns_ShaderReferenceEffect_RequestTexture
+
+// @f4 0x140c819b0
+namespace ns_ShaderReferenceEffect_RequestTextures {
+extern "C" void ShaderReferenceEffect_RequestTexture(void* self, void* a, void* b, uint8_t flag);
+
+struct Cls {
+    uint8_t unk00[0xd0];
+    uint8_t unk_d0[8];
+    uint8_t unk_d8[8];
+    uint8_t unk_e0[0x10];
+    void* unk_f0;
+};
+
+extern "C" void ShaderReferenceEffect_RequestTextures(Cls* self)
+{
+    void* rdx = self->unk_f0;
+    if ((*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rdx) + 0xe8) & 1) != 0) {
+        return;
+    }
+    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->unk_d0, 1);
+    rdx = self->unk_f0;
+    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x108, self->unk_d8, 0);
+    rdx = self->unk_f0;
+    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x118, self->unk_e0, 1);
+}
+}   // namespace ns_ShaderReferenceEffect_RequestTextures
+
+// @f4 0x140c81a30
+namespace ns_ShaderReferenceEffect_CheckTextures {
+extern bool BSMagicShaderParticles_QReady(void* arg);
+extern void ShaderReferenceEffect_ClearTextureRequests(void* self);
+extern void ShaderReferenceEffect_StartParticleShaders(void* self);
+extern void BSTArray_ConditionalRemove_lambda_37f25bcc_bool(void* arg1, uint32_t** arg2, uint32_t arg3);
+
+bool ShaderReferenceEffect_CheckTextures(void* self)
+{
+    uint32_t flags = *(uint32_t*)((uint8_t*)self + 0x118);
+    uint32_t shifted = flags >> 3;
+    uint32_t* pShifted = &shifted;
+    if ((*pShifted & 1) != 0 && BSMagicShaderParticles_QReady((uint8_t*)self + 0x48)) {
+        void* result = ((void* (*)(void*))(*(void***)self)[65])(self);
+        if (result == 0) {
+            goto done;
+        }
+        {
+            uint32_t flags2 = *(uint32_t*)((uint8_t*)self + 0x118);
+            uint32_t shifted2 = flags2 >> 4;
+            uint32_t* pShifted2 = &shifted2;
+            if ((*pShifted2 & 1) != 0) {
+                goto done;
+            }
+        }
+        ShaderReferenceEffect_StartParticleShaders(self);
+        ShaderReferenceEffect_ClearTextureRequests(self);
+        *(uint32_t*)((uint8_t*)self + 0x118) |= 0x10;
+        {
+            uint32_t outFlags = *(uint32_t*)((uint8_t*)self + 0x118);
+            uint8_t b = (uint8_t)(outFlags >> 4);
+            b &= 1;
+            return b ? true : false;
+        }
+    }
+
+    if (*(uint32_t*)((uint8_t*)self + 0x78) != 0) {
+        uint32_t counter = 0;
+        uint32_t* counterPtr = &counter;
+        BSTArray_ConditionalRemove_lambda_37f25bcc_bool((uint8_t*)self + 0x68, &counterPtr, 0);
+        if (counter == *(uint32_t*)((uint8_t*)self + 0x78)) {
+            *(uint32_t*)((uint8_t*)self + 0x118) |= 8;
+        }
+    }
+
+done:
+    {
+        uint32_t outFlags = *(uint32_t*)((uint8_t*)self + 0x118);
+        uint8_t b = (uint8_t)(outFlags >> 4);
+        b &= 1;
+        return b ? true : false;
+    }
+}
+}   // namespace ns_ShaderReferenceEffect_CheckTextures
+
+// @f4 0x140c81af0
+namespace ns_ShaderReferenceEffect_StartParticleShaders {
+struct NiNode;
+struct NiTexture;
+
+struct RootNode;
+struct BSEffectShaderData;
+
+struct TargetPointer {
+    TESObjectREFR* ptr;
+    TargetPointer() : ptr(0) {}
+};
+
+struct Handle {
+    uint64_t value;
+};
+
+__declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle& handle, TargetPointer& result);
+
+struct NiNode {
+    virtual void unk00();
+    virtual void unk08();
+    virtual void unk10();
+    virtual void unk18();
+    virtual NiNode* unk20();
+};
+
+struct BSMagicParticles {
+    uint8_t unk00[0x10];
+    uint8_t unk10;
+    uint8_t unk11[0xf];
+    void BSMagicShaderParticles_Apply_NiNode_u_int(NiNode* node, uint32_t value);
+};
+
+void TESObjectCELL_AttachReference3D(TESObjectCELL* cell, TESObjectREFR* reference, bool first, bool second);
+
+struct RootNode {
+    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
+    virtual NiNode* unk20();
+};
+
+struct Unk30Obj {
+    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
+    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
+    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
+    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
+    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
+    virtual void unkA0();
+    virtual bool unkA8();
+};
+
+struct GlobalState {
+    uint8_t unk00[0x108];
+    uint8_t unk108;
+};
+
+struct GlobalObj {
+    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
+    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
+    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
+    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
+    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
+    virtual void unkA0(); virtual void unkA8(); virtual void unkB0(); virtual void unkB8();
+    virtual void unkC0(); virtual void unkC8(); virtual void unkD0(); virtual void unkD8();
+    virtual void unkE0(); virtual void unkE8(); virtual void unkF0(); virtual void unkF8();
+    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
+    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
+    virtual void unk140(); virtual void unk148(); virtual void unk150(); virtual void unk158();
+    virtual void unk160(); virtual void unk168(); virtual void unk170(); virtual void unk178();
+    virtual void unk180(); virtual void unk188(); virtual void unk190(); virtual void unk198();
+    virtual void unk1A0(); virtual void unk1A8(); virtual void unk1B0(); virtual void unk1B8();
+    virtual void unk1C0(); virtual void unk1C8(); virtual void unk1D0(); virtual void unk1D8();
+    virtual void unk1E0(); virtual void unk1E8(); virtual void unk1F0(); virtual void unk1F8();
+    virtual void unk200(); virtual void unk208(); virtual void unk210(); virtual void unk218();
+    virtual void unk220(); virtual void unk228(); virtual void unk230(); virtual void unk238();
+    virtual void unk240(); virtual void unk248(); virtual void unk250(); virtual void unk258();
+    virtual void unk260(); virtual void unk268(); virtual void unk270(); virtual void unk278();
+    virtual void unk280(); virtual void unk288(); virtual void unk290(); virtual void unk298();
+    virtual void unk2A0(); virtual void unk2A8(); virtual void unk2B0(); virtual void unk2B8();
+    virtual void unk2C0(); virtual void unk2C8(); virtual void unk2D0(); virtual void unk2D8();
+    virtual void unk2E0(); virtual void unk2E8(); virtual void unk2F0(); virtual void unk2F8();
+    virtual void unk300(); virtual void unk308(); virtual void unk310(); virtual void unk318();
+    virtual void unk320(); virtual void unk328(); virtual void unk330(); virtual void unk338();
+    virtual void unk340(); virtual void unk348(); virtual void unk350(); virtual void unk358();
+    virtual void unk360(); virtual void unk368(); virtual void unk370(); virtual void unk378();
+    virtual void unk380(); virtual void unk388(); virtual void unk390(); virtual void unk398();
+    virtual void unk3A0(); virtual void unk3A8(); virtual void unk3B0(); virtual void unk3B8();
+    virtual void unk3C0(); virtual void unk3C8(); virtual void unk3D0(); virtual void unk3D8();
+    virtual void unk3E0(); virtual void unk3E8(); virtual void unk3F0(); virtual void unk3F8();
+    virtual void unk400(); virtual void unk408(); virtual void unk410(); virtual void unk418();
+    virtual void unk420(); virtual void unk428(); virtual void unk430(); virtual void unk438();
+    virtual void unk440(); virtual void unk448(); virtual void unk450();
+    virtual GlobalState* unk458(int mode);
+};
+
+extern GlobalObj* pPlayer_2;
+
+struct BSEffectShaderData {
+    void* unk00;
+    void* unk08;
+};
+
+struct TESEffectShader {
+    uint8_t unk00[0xe8];
+    uint32_t unkE8;
+    uint8_t unkEC[8];
+    uint8_t unkF4;
+    BSEffectShaderData* CreateEffectShaderData(RootNode* obj, NiTexture* a, NiTexture* b, NiTexture* c);
+    unsigned int TESEffectShader_StartEffectShader(RootNode* obj, BSEffectShaderData* data, bool flag);
+};
+
+struct ShaderReferenceEffect {
+    virtual void unk00(); virtual void unk08(); virtual void unk10(); virtual void unk18();
+    virtual void unk20(); virtual void unk28(); virtual void unk30(); virtual void unk38();
+    virtual void unk40(); virtual void unk48(); virtual void unk50(); virtual void unk58();
+    virtual void unk60(); virtual void unk68(); virtual void unk70(); virtual void unk78();
+    virtual void unk80(); virtual void unk88(); virtual void unk90(); virtual void unk98();
+    virtual void unkA0(); virtual void unkA8(); virtual void unkB0(); virtual void unkB8();
+    virtual void unkC0(); virtual void unkC8(); virtual void unkD0(); virtual void unkD8();
+    virtual void unkE0(); virtual void unkE8(); virtual void unkF0(); virtual void unkF8();
+    virtual void unk100(); virtual void unk108(); virtual void unk110(); virtual void unk118();
+    virtual void unk120(); virtual void unk128(); virtual void unk130(); virtual void unk138();
+    virtual void unk140(); virtual void unk148(); virtual void unk150(); virtual void unk158();
+    virtual void unk160(); virtual void unk168(); virtual void unk170(); virtual void unk178();
+    virtual void unk180(); virtual void unk188(); virtual void unk190(); virtual void unk198();
+    virtual void unk1A0(); virtual void unk1A8(); virtual void unk1B0(); virtual void unk1B8();
+    virtual void unk1C0(); virtual void unk1C8(); virtual void unk1D0(); virtual void unk1D8();
+    virtual void unk1E0(); virtual void unk1E8(); virtual void unk1F0(); virtual void unk1F8();
+    virtual void unk200();
+    virtual RootNode* unk208();
+
+    uint8_t pad08[0x28];
+    Unk30Obj* targetObj;
+    Handle targetHandle;
+    uint8_t pad40[8];
+    BSMagicParticles Particles;
+    uint8_t pad68[0x68];
+    NiTexture* shaderTexture;
+    NiTexture* blockOutTexture;
+    NiTexture* paletteTexture;
+    uint8_t padE8[8];
+    TESEffectShader* effectShader;
+    BSEffectShaderData* shaderData;
+    uint8_t pad100[0x18];
+    uint32_t flags118;
+
+    void StartParticleShaders();
+};
+
+extern uint8_t MagicNodeFilterFunction_address;
+void CombinedNodeFilterFunction();
+
+// src: PC_PDB_2019 0x140c81af0
+void ShaderReferenceEffect::StartParticleShaders()
+{
+    TESObjectREFR* target;
+    TESObjectREFR* matched = 0;
+    TargetPointer sptarget;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(targetHandle, sptarget);
+
+    RootNode* root = unk208();
+    target = sptarget.ptr;
+
+    if (Particles.unk10 && root)
+    {
+        uint32_t applyFlags = effectShader->unkF4;
+        NiNode* node = root->unk20();
+        Particles.BSMagicShaderParticles_Apply_NiNode_u_int(node, applyFlags);
+        if (target && target->pParentCell)
+            TESObjectCELL_AttachReference3D(target->pParentCell, target, false, true);
+    }
+
+    bool flag = targetObj ? targetObj->unkA8() : false;
+
+    if (target)
+        matched = (target->cFormType == 0x41) ? target : 0;
+    if (matched && !flag && !targetObj)
+        flag = true;
+
+    if (target == reinterpret_cast<TESObjectREFR*>(pPlayer_2))
+    {
+        if (pPlayer_2->unk458(0))
+        {
+            GlobalState* state = pPlayer_2->unk458(0);
+            if ((static_cast<uint8_t>(~state->unk108) & 1) != 0)
+                flags118 |= 1;
+            else
+                flags118 &= ~1u;
+        }
+    }
+
+    if (!(effectShader->unkE8 & 1))
+    {
+        if (!shaderData)
+            shaderData = effectShader->CreateEffectShaderData(root, shaderTexture, blockOutTexture, paletteTexture);
+        if (flag)
+        {
+            uint8_t selector = static_cast<uint8_t>(effectShader->unkE8 >> 10) & 1;
+            shaderData->unk08 = selector
+                ? reinterpret_cast<void*>(&CombinedNodeFilterFunction) : reinterpret_cast<void*>(&MagicNodeFilterFunction_address);
+        }
+        effectShader->TESEffectShader_StartEffectShader(root, shaderData, false);
+    }
+
+    if (target)
+        target->DecRefCount();
+}
+}   // namespace ns_ShaderReferenceEffect_StartParticleShaders
+
+// @f4 0x140c81e70
+namespace ns_lambda_37f25bcc_operator_call {
+// Texture swap bookkeeping lambda from ShaderReferenceEffect: counts the
+// textures whose resource entries are ready (fetching the texture when the
+// slot is still empty) and flags failed / released entries for removal.
+
+class NiTexture;
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+namespace BSResource {
+
+struct EntryBase {
+    void* pUnknown00;
+    unsigned int uiUnknown08;
+    volatile unsigned int uiCtrl;  // shared control word; bits 28-30 hold the load state
+};
+
+template <class T, class CArgsT>
+class Entry : public EntryBase {
+public:
+    T data;
+};
+
+template <class Traits>
+class EntryDB;
+
+template <class Traits, class DB>
+struct EntryDBTraits {
+    struct CArgs {
+    };
+};
+
+template <class EntryT, class DB>
+class RHandleType {
+public:
+    unsigned int GetState() const { return pEntry->uiCtrl & 0x70000000; }
+    bool IsLoaded() const
+    {
+        if (!pEntry)
+            return false;
+        unsigned int uiState = GetState();
+        return uiState == 0x30000000 || uiState == 0x40000000;
+    }
+    bool IsInvalid() const
+    {
+        bool bResult = false;
+        if (pEntry) {
+            unsigned int uiState = GetState();
+            bResult = uiState == 0x50000000 || uiState == 0;
+        }
+        return bResult;
+    }
+
+    EntryT* pEntry;
+};
+
+}  // namespace BSResource
+
+namespace BSTextureDB {
+struct DBTraits {
+};
+typedef BSResource::EntryDB<DBTraits> DB;
+typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<DBTraits, DB>::CArgs> EntryType;
+typedef BSResource::RHandleType<EntryType, DB> Handle;
+
+void GetTextureFromHandle(NiPointer<NiTexture>& arTexture, Handle& arHandle);
+}  // namespace BSTextureDB
+
+namespace BSContainer {
+enum ForEachResult {
+    kStop = 0,
+    kContinue = 1
+};
+}
+
+struct TexturePair {
+    BSTextureDB::Handle first;
+    NiPointer<NiTexture>* second;
+};
+
+struct lambda_37f25bcc_operator_call_Lambda {
+    BSContainer::ForEachResult lambda_37f25bcc_operator_call(TexturePair& arPair, bool& arbRemove) const;
+
+    unsigned int& uiLoadedCount;
+};
+
+// src: PC_PDB_2019 0x140c81e70
+BSContainer::ForEachResult lambda_37f25bcc_operator_call_Lambda::lambda_37f25bcc_operator_call(TexturePair& arPair, bool& arbRemove) const
+{
+    if (arPair.first.IsLoaded()) {
+        if (!arPair.second->m_pObject)
+            BSTextureDB::GetTextureFromHandle(*arPair.second, arPair.first);
+        ++uiLoadedCount;
+        return BSContainer::kContinue;
+    }
+    arbRemove = arPair.first.IsInvalid();
+    return BSContainer::kContinue;
+}
+}   // namespace ns_lambda_37f25bcc_operator_call
+
+// @f4 0x140c81f00
+namespace ns_MagicNodeFilterFunction {
+// Same code as 0x140ae29d0 (matched). Original name unknown.
+
+extern void* FixedStrings_strHeadMagicNode;
+extern void* FixedStrings_strLeftMagicNode;
+extern void* FixedStrings_strRightMagicNode;
+
+bool MagicNodeFilterFunction(void* const* kind)
+{
+    void* value = *kind;
+    if (value == FixedStrings_strHeadMagicNode || value == FixedStrings_strLeftMagicNode || value == FixedStrings_strRightMagicNode) {
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_MagicNodeFilterFunction
+
+// @f4 0x140c81f30
+namespace ns_CombinedNodeFilterFunction {
+extern "C" bool WeaponUtils_IsWeaponAttachBone(void* self);
+extern "C" void* FixedStrings_strHeadMagicNode;
+extern "C" void* FixedStrings_strLeftMagicNode;
+extern "C" void* FixedStrings_strRightMagicNode;
+
+extern "C" bool CombinedNodeFilterFunction(void* self)
+{
+    if (WeaponUtils_IsWeaponAttachBone(self)) {
+        return true;
+    }
+    void* v = *reinterpret_cast<void**>(self);
+    if (v == FixedStrings_strHeadMagicNode || v == FixedStrings_strLeftMagicNode || v == FixedStrings_strRightMagicNode) {
+        return true;
+    }
+    return false;
+}
+}   // namespace ns_CombinedNodeFilterFunction
+
+// @f4 0x140c81f90
+namespace ns_lambda_ac39cb0b_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_ac39cb0b_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_ac39cb0b_operator_call
+
+// @f4 0x140c82010
+namespace ns_lambda_8a093397_operator_call {
+// Object whose first word keys the handle it owns.
+struct HandleOwner
+{
+    uint32_t key;   // +0x00
+};
+
+// Opaque entry of the global handle store.
+struct HandleEntry;
+
+// The store keeps its entry table 0x200 bytes into the global object.
+extern HandleEntry* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, void* entry, uint32_t key);
+
+// Drops the handle held through the pointer to pointer when it is set.
+bool lambda_8a093397_operator_call(HandleOwner* owner, void** handle)
+{
+    void* entry = *handle;
+    if (entry)
+    {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2((char*)BSTSingletonSDMBase_pinstanceS + 0x200, entry, owner->key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_8a093397_operator_call
+
+// @f4 0x140c82090
+namespace ns_lambda_ff347edb_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_ff347edb_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_ff347edb_operator_call
+
+// @f4 0x140c82120
+namespace ns_lambda_931a34ae_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_931a34ae_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_931a34ae_operator_call
+
+// @f4 0x140c82140
+namespace ns_lambda_931a34ae_helper_func_cdecl {
+struct GlobalManager;
+struct ManagedItem;
+
+extern GlobalManager* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(GlobalManager* manager, ManagedItem* item);
+
+// Hands the item to the global manager; always succeeds.
+bool lambda_931a34ae_helper_func_cdecl(ManagedItem* item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_931a34ae_helper_func_cdecl
+
+// @f4 0x140c82190
+namespace ns_lambda_6a67d0fb_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_6a67d0fb_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_6a67d0fb_operator_call
+
+// @f4 0x140c821e0
+namespace ns_lambda_6a67d0fb_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_6a67d0fb_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_6a67d0fb_helper_func_cdecl
+
+// @f4 0x140c82280
+namespace ns_lambda_f48876d2_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_f48876d2_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_f48876d2_operator_call
+
+// @f4 0x140c822d0
+namespace ns_lambda_f48876d2_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_f48876d2_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_f48876d2_helper_func_cdecl
+
+// @f4 0x140c82330
+namespace ns_BSTArray_ConditionalRemove_lambda_37f25bcc_bool {
+struct SceneObject;
+struct ResourceEntry {
+  unsigned name[3];
+  volatile unsigned control;
+  unsigned state() const { return control & 0x70000000; }
+};
+extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(ResourceEntry *);
+struct ReleaseQueue {
+  void *lock, *head, *tail;
+};
+extern void BSResource_EntryQueue_Push_ModelLoader_5(ReleaseQueue *, ResourceEntry *);
+struct ReleaseBuckets {
+  ReleaseQueue releases[64];
+  volatile unsigned step;
+  void enqueue(ResourceEntry *entry, unsigned bucket) {
+    BSResource_EntryQueue_Push_ModelLoader_5(&releases[bucket % 64], entry);
+  }
+  void release(ResourceEntry *entry) { enqueue(entry, step + 63); }
+};
+struct ModelDatabase {
+  char entryStorage[0x22700];
+  ReleaseBuckets pending;
+};
+extern ModelDatabase *BSTSingletonSDMBase_pinstanceS_23;
+extern void BSTextureDB_GetTextureFromHandle(SceneObject *&, ResourceEntry *const &);
+struct PendingModel {
+  ResourceEntry *entry;
+  SceneObject **output;
+  bool ready() const {
+    if (!entry)
+      return false;
+    unsigned state = entry->state();
+    return state == 0x30000000 || state == 0x40000000;
+  }
+  bool failed() const {
+    bool failed = false;
+    if (entry) {
+      unsigned state = entry->state();
+      failed = state == 0x50000000 || state == 0;
+    }
+    return failed;
+  }
+  void release() {
+    ResourceEntry *old = entry;
+    if (old) {
+      ModelDatabase *db = BSTSingletonSDMBase_pinstanceS_23;
+      if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(old))
+        db->pending.release(old);
+    }
+  }
+};
+struct PendingModels;
+struct ModelIterator {
+  PendingModel *item;
+  ModelIterator(PendingModels &models, unsigned index);
+  ModelIterator(const ModelIterator &other) : item(other.item) {}
+  ~ModelIterator() {}
+  ModelIterator &operator=(const ModelIterator &other) {
+    if (this != &other)
+      item = other.item;
+    return *this;
+  }
+  bool operator!=(const ModelIterator &other) const {
+    return item != other.item;
+  }
+};
+struct PendingModels {
+  BSTArrayHeapAllocator storage;
+  BSTArrayBase count;
+  PendingModel *entries() const {
+    return static_cast<PendingModel *>(storage.data);
+  }
+  bool empty() const { return count.size == 0; }
+  void BSTArray_Remove_ShaderReferenceEffect(unsigned, unsigned);
+};
+
+inline ModelIterator::ModelIterator(PendingModels &models, unsigned index) {
+  item = models.empty() ? 0 : models.entries() + index;
+}
+struct ModelVisitor {
+  unsigned *completed;
+  int operator()(PendingModel &item, bool &remove) const {
+    remove = false;
+    if (item.ready()) {
+      if (!*item.output)
+        BSTextureDB_GetTextureFromHandle(*item.output, item.entry);
+      ++*completed;
+    } else
+      remove = item.failed();
+    return 1;
+  }
+};
+void BSTArray_ConditionalRemove_lambda_37f25bcc_bool(PendingModels &models, const ModelVisitor &visit,
+                   bool unordered) {
+  ModelIterator it(models, 0);
+  int action = 1;
+  while (it != ModelIterator(models, models.count.size) && action == 1) {
+    bool remove;
+    action = visit(*it.item, remove);
+    if (remove) {
+      if (unordered) {
+        unsigned index = static_cast<unsigned>(it.item - models.entries());
+        unsigned remaining = models.count.size - index - 1;
+        unsigned moved = remaining < 1 ? remaining : 1;
+        models.entries()[index].release();
+        unsigned source = models.count.size - moved;
+        models.count.MoveItems(models.entries(), index, source, moved,
+                               sizeof(PendingModel));
+        --models.count.size;
+        it = ModelIterator(models, index);
+      } else {
+        unsigned index = static_cast<unsigned>(it.item - models.entries());
+        models.BSTArray_Remove_ShaderReferenceEffect(index, 1);
+        it = ModelIterator(models, index);
+      }
+    } else {
+      ++it.item;
+    }
+  }
+}
+}   // namespace ns_BSTArray_ConditionalRemove_lambda_37f25bcc_bool
+
+// @f4 0x140c82570
+namespace ns_BSTArray_ctor_ShaderReferenceEffect {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ctor_ShaderReferenceEffect(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_ctor_ShaderReferenceEffect
+
+// @f4 0x140c82590
+namespace ns_BSTArray_ctor_ShaderReferenceEffect_2 {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ctor_ShaderReferenceEffect_2(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_ctor_ShaderReferenceEffect_2
+
+// @f4 0x140c82630
+namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_ctor {
+void ITempEffectFactory_RegisterFactory(uint8_t kind, void* object);
+extern char ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable[];
+
+// src: reasoned name (a constructor body written out: stores the vtable ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable, then registers the object with
+// ITempEffectFactory_RegisterFactory under kind 10).
+void** ConcreteTempEffectFactory_ShaderReferenceEffect_10_ctor(void** object)
+{
+    object[0] = ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable;
+    ITempEffectFactory_RegisterFactory(10, object);
+    return object;
+}
+}   // namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_ctor
+
+// @f4 0x140c82680
+namespace ns_BSTArray_dtor_ShaderReferenceEffect {
+void BSTArray_Clear_ShaderReferenceEffect(void*, unsigned char);
+void BSTArrayBase_dtor(unsigned char*);
+void BSTArrayHeapAllocator_dtor(void*);
+
+void BSTArray_dtor_ShaderReferenceEffect(void* apArg1)
+{
+    BSTArray_Clear_ShaderReferenceEffect(apArg1, 1);
+    BSTArrayBase_dtor(reinterpret_cast<unsigned char*>(apArg1) + 0x10);
+    BSTArrayHeapAllocator_dtor(apArg1);
+}
+}   // namespace ns_BSTArray_dtor_ShaderReferenceEffect
+
+// @f4 0x140c826d0
+namespace ns_BSTTuple_dtor_ShaderReferenceEffect {
+struct EntryNode {
+    uint64_t fields[4];
+};
+
+extern "C" bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(EntryNode* apEntry);
+extern "C" void BSResource_EntryQueue_Push_ModelLoader_5(void* apQueue, EntryNode* apEntry);
+
+struct QueueSlot {
+    EntryNode* pHead;
+    EntryNode** ppTail;
+    uint64_t uiLock;
+
+    void Push(EntryNode* apEntry) {
+        BSResource_EntryQueue_Push_ModelLoader_5(this, apEntry);
+    }
+};
+
+struct BucketQueue {
+    QueueSlot Buckets[64];
+    volatile uint32_t uiStep;
+
+    __forceinline void Push(EntryNode* apEntry) {
+        uint32_t s = uiStep + (64U - 1U);
+        Buckets[s & (64U - 1U)].Push(apEntry);
+    }
+};
+
+struct EntryDBMgr {
+    uint64_t aHeader[17632];
+    BucketQueue ReleaseQueue;
+};
+
+extern "C" EntryDBMgr* BSTSingletonSDMBase_pinstanceS_23;
+
+struct RHandle {
+    EntryNode* pEntry;
+    ~RHandle();
+};
+
+// src: PC_PDB_2019 0x140c826d0
+RHandle::~RHandle() {
+    EntryNode* entry = pEntry;
+    if (entry) {
+        EntryDBMgr* db = BSTSingletonSDMBase_pinstanceS_23;
+        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {
+            db->ReleaseQueue.Push(entry);
+        }
+    }
+}
+}   // namespace ns_BSTTuple_dtor_ShaderReferenceEffect
+
+// @f4 0x140c82730
+namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_dtor {
+class ShaderReferenceEffect;
+
+void ITempEffectFactory_UnregisterFactory(uint8_t effectType);
+
+class ITempEffectFactory
+{
+public:
+    virtual ~ITempEffectFactory() throw() {}
+};
+
+template <class Effect, int Type>
+class ConcreteTempEffectFactory : public ITempEffectFactory
+{
+public:
+    virtual ~ConcreteTempEffectFactory() throw() { ITempEffectFactory_UnregisterFactory(Type); }
+    void ConcreteTempEffectFactory_ShaderReferenceEffect_10_dtor();
+};
+
+template <>
+void ConcreteTempEffectFactory<ShaderReferenceEffect, 10>::ConcreteTempEffectFactory_ShaderReferenceEffect_10_dtor()
+{
+    this->ConcreteTempEffectFactory::~ConcreteTempEffectFactory();
+}
+}   // namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_dtor
+
+// @f4 0x140c827b0
+namespace ns_BSTTuple_scalar_deleting_dtor_ShaderReferenceEffect {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern void* BSTSingletonSDMBase_pinstanceS_23;
+
+void MemoryManager_UpdateInitState(void*, void*);
+void MemoryManager_Deallocate(void*, void*, int);
+unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
+void BSResource_EntryQueue_Push_ModelLoader_5(void*, void*);
+
+struct Tuple {
+    void* entry;
+};
+
+struct DB {
+    uint8_t pad0[0x22700];
+    uint8_t queues[1];
+    uint8_t pad22701[0x5ff];
+    uint32_t counter;
+};
+
+void* BSTTuple_scalar_deleting_dtor_ShaderReferenceEffect(Tuple* apArg1, uint32_t apArg2)
+{
+    void* entry = apArg1->entry;
+    if (entry != 0)
+    {
+        DB* db = (DB*)BSTSingletonSDMBase_pinstanceS_23;
+        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry) != 0)
+        {
+            uint32_t c = db->counter;
+            const uint32_t& q = c + 0x3f;
+            uint64_t idx = q % 64;
+            uint64_t offset = (idx + idx * 2) * 8;
+            BSResource_EntryQueue_Push_ModelLoader_5((uint8_t*)db + 0x22700 + offset, entry);
+        }
+    }
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_BSTTuple_scalar_deleting_dtor_ShaderReferenceEffect
+
+// @f4 0x140c82860
+namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+};
+
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char ITempEffectFactory_vftable[];
+extern unsigned char ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
+
+void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Object* apArg1, int apArg2)
+{
+    apArg1->m0 = ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable;
+    ITempEffectFactory_UnregisterFactory(0xa, apArg2);
+    apArg1->m0 = ITempEffectFactory_vftable;
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor
+
+// @f4 0x140c828d0
+namespace ns_ShaderReferenceEffect_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class ShaderReferenceEffect;
+
+void ShaderReferenceEffect_dtor(ShaderReferenceEffect* object);  // ShaderReferenceEffect's destructor
+
+// src: RTTI (slot 0 of ShaderReferenceEffect's vtable, .?AVShaderReferenceEffect@@: its scalar deleting destructor, written out). Destroys the object and
+// returns its memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(ShaderReferenceEffect* object, unsigned int flags)
+{
+    ShaderReferenceEffect_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_ShaderReferenceEffect_scalar_deleting_dtor
+
+// @f4 0x140c82930
+namespace ns_BSTArray_Add_ShaderReferenceEffect {
+// src: PC_PDB_2019 0x140c82930
+struct Handle { uint64_t h; };
+struct Tuple { Handle a; void* b; };
+struct Functor { void** vtbl; void* allocator; };
+struct Array { void* data; uint32_t capacity; uint32_t pad; BSTArrayBase base; };
+extern void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
+uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* self, Functor* f, uint32_t capacity, uint32_t itemSize);
+uint32_t Add(Array* self, Tuple* value) {
+    void** pb = &value->b;
+    Functor f; f.vtbl = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable; f.allocator = self;
+    uint32_t index = BSTArrayBase_AddUninitialized(&self->base, &f, self->capacity, 16);
+    Tuple* dst = (Tuple*)((char*)self->data + (uint64_t)index * 16);
+    if (dst) {
+        uint64_t ha = value->a.h;
+        dst->a.h = ha;
+        value->a.h = 0;
+        dst->b = *pb;
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_Add_ShaderReferenceEffect
+
+// @f4 0x140c829a0
+namespace ns_BSTArray_AddUninitialized_ShaderReferenceEffect {
+struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTexture;  // BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>
+
+// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>, BSTArrayHeapAllocator>
+struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 16  /* sizeof(BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>) */);
+}
+}   // namespace ns_BSTArray_AddUninitialized_ShaderReferenceEffect
+
+// @f4 0x140c829e0
+namespace ns_BSTArray_Clear_ShaderReferenceEffect {
+extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_23;
+
+extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void* entry);               // ReleaseEntryAction
+extern void BSResource_EntryQueue_Push_ModelLoader_5(void* bucket, void* entry); // EntryQueue::Push
+
+// A 16-byte element of the array: a handle to the entry and a texture pointer.
+struct TextureElement {
+    void* entry;
+    void* texture;
+};
+
+// A 24-byte release-queue bucket.
+struct ReleaseBucket {
+    char data[24];
+};
+
+// The texture entry database singleton.  // src: PDB 1.10.155
+struct EntryDbSingleton {
+    char pad[0x22700];
+    ReleaseBucket buckets[64];
+    volatile unsigned int uiStep;
+};
+
+struct TextureArray : BSTArrayHeapAllocator, BSTArrayBase {
+};
+
+// BSTArray<BSTTuple<...>, BSTArrayHeapAllocator>::Clear  // src: PDB 1.10.155
+extern "C" void BSTArray_Clear_ShaderReferenceEffect(TextureArray* self, bool abFreeMemory)
+{
+    TextureElement* pBuffer = (TextureElement*)self->data;
+    if (pBuffer == nullptr)
+        return;
+    uint32_t iSize = self->size;
+    if (iSize != 0)
+    {
+        unsigned __int64 i = iSize;
+        do
+        {
+            void* entry = pBuffer->entry;
+            if (entry != nullptr)
+            {
+                EntryDbSingleton* db = (EntryDbSingleton*)BSTSingletonSDMBase_pinstanceS_23;
+                if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry))
+                {
+                    unsigned int uiIndex = db->uiStep + 63;
+                    uiIndex &= 0x3F;
+                    ReleaseBucket* bucket = &db->buckets[uiIndex];
+                    BSResource_EntryQueue_Push_ModelLoader_5(bucket, entry);
+                }
+            }
+            ++pBuffer;
+        } while (--i != 0);
+    }
+    if (abFreeMemory)
+        self->Deallocate();
+    self->size = 0;
+}
+}   // namespace ns_BSTArray_Clear_ShaderReferenceEffect
+
+// @f4 0x140c82a90
+namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_Create {
+class MemoryManager;
+class ShaderReferenceEffect;
+enum class TEMP_EFFECT_TYPE : int;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
+extern ShaderReferenceEffect* ShaderReferenceEffect_ctor(void* storage);
+
+template <class Effect, TEMP_EFFECT_TYPE Type>
+class ConcreteTempEffectFactory;
+
+template <>
+class ConcreteTempEffectFactory<ShaderReferenceEffect, static_cast<TEMP_EFFECT_TYPE>(10)> {
+public:
+    virtual ~ConcreteTempEffectFactory();
+    virtual ShaderReferenceEffect* Create();
+};
+
+// src: RTTI identifies the factory specialization. Create describes the guarded construction.
+ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_cast<TEMP_EFFECT_TYPE>(10)>::Create()
+{
+    const int initialized = 2;
+    if (MemoryManager_Instance_uiinitFence != initialized) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+
+    const size_t objectSize = 0x120;
+    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    if (storage) {
+        return ShaderReferenceEffect_ctor(storage);
+    }
+    return nullptr;
+}
+}   // namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_Create
+
+// @f4 0x140c82ae0
+namespace ns_BSTArray_DestructItems_ShaderReferenceEffect {
+template<class T> class NiPointer;
+class NiTexture;
+namespace BSTextureDB { struct DBTraits; }
+namespace BSResource {
+    template<class T, class Args> class Entry;
+    template<class Traits> class EntryDB {
+    public:
+        struct ReleaseQueue { size_t lock; void* head; void** tail; };
+        struct EntryBucketQueue {
+            ReleaseQueue buckets[64];
+            volatile unsigned step;
+            template<class T> void enqueue(T* entry, unsigned bucket) {
+                BSResource_EntryQueue_Push_ModelLoader_5(&buckets[bucket % 64], entry);
+            }
+            template<class T> void release(T* entry) { enqueue(entry, step + 63); }
+        };
+        unsigned char state[0x22700];
+        EntryBucketQueue releaseQueue;
+    };
+    template<class Traits, class DB> struct EntryDBTraits { struct CArgs; };
+    template<class T, class DB> class RHandleType {
+    public:
+        T* entry;
+        ~RHandleType();
+    };
+}
+typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
+typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
+typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
+extern TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(TextureEntry*);
+extern void BSResource_EntryQueue_Push_ModelLoader_5(TextureDB::ReleaseQueue*, TextureEntry*);
+
+template<> inline TextureHandle::~RHandleType() {
+    if (entry) {
+        TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureEntry* released = entry;
+        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
+            db->releaseQueue.release(released);
+    }
+}
+
+template<class A, class B> struct BSTTuple { A first; B second; };
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+};
+typedef BSTTuple<TextureHandle, NiPointer<NiTexture>*> Item;
+
+template<>
+// src: PC_PDB_2019 0x140c82ae0
+void BSTArray<Item, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+{
+    Item* first = static_cast<Item*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i)
+        first[i].~Item();
+}
+}   // namespace ns_BSTArray_DestructItems_ShaderReferenceEffect
+
+// @f4 0x140c82ba0
+namespace ns_ShaderReferenceEffect_GetRTTI {
+struct NiRTTI;
+extern const NiRTTI ShaderReferenceEffect_ms_RTTI;
+
+class ShaderReferenceEffect {
+public:
+    virtual const NiRTTI* GetRTTI() const;
+};
+
+// src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
+const NiRTTI* ShaderReferenceEffect::GetRTTI() const
+{
+    return &ShaderReferenceEffect_ms_RTTI;
+}
+}   // namespace ns_ShaderReferenceEffect_GetRTTI
+
+// @f4 0x140c82bb0
+namespace ns_TESEffectShader_GetTextureShaderTexture {
+struct Obj { char m_pad[1]; };
+Obj* TESEffectShader_GetTextureShaderTexture(Obj* self) { return (Obj*)((char*)self + 0xf8); }
+}   // namespace ns_TESEffectShader_GetTextureShaderTexture
+
+// @f4 0x140c82bc0
+namespace ns_ShaderReferenceEffect_GetType {
+class ShaderReferenceEffect;
+
+unsigned int ShaderReferenceEffect_GetType(const ShaderReferenceEffect*)
+{
+    return 0xau;
+}
+}   // namespace ns_ShaderReferenceEffect_GetType
+
+// @f4 0x140c82bd0
+namespace ns_ShaderReferenceEffect_IsFlagSet {
+// Reasoned: a flag word at 0x118 tested by bit index.
+struct ShaderReferenceEffect_IsFlagSet_Object
+{
+    bool ShaderReferenceEffect_IsFlagSet(uint32_t bit) const;
+
+    uint8_t  unk000[0x118];
+    uint32_t flags; // 0x118
+};
+
+bool ShaderReferenceEffect_IsFlagSet_Object::ShaderReferenceEffect_IsFlagSet(uint32_t bit) const
+{
+    return ((flags & (1 << bit)) != 0) ? true : false;
+}
+}   // namespace ns_ShaderReferenceEffect_IsFlagSet
+
+// @f4 0x140c82be0
+namespace ns_ShaderReferenceEffect_IsInterfaceEffect {
+// src: reasoned name (a flag test: bit 1 of the uint32_t at offset 0x118; its real name is not known yet).
+uint8_t ShaderReferenceEffect_IsInterfaceEffect(const void* object)
+{
+    return (*reinterpret_cast<const uint32_t*>(static_cast<const char*>(object) + 0x118) & 0x2) != 0;
+}
+}   // namespace ns_ShaderReferenceEffect_IsInterfaceEffect
+
+// @f4 0x140c82bf0
+namespace ns_BSTArray_MoveItems_ShaderReferenceEffect {
+struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTexture;  // BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>
+
+// BSTArray<BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>, BSTArrayHeapAllocator>
+struct BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void BSTTupleBSResource_RHandleTypeBSResource_EntryNiPointerNiTextureBSResource_EntryDBTraitsBSTextureDB_DBTraitsBSResource_EntryDBBSTextureDB_DBTraits_CArgsBSResource_EntryDBBSTextureDB_DBTraitsNiPointerNiTextureArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 16  /* sizeof(BSTTuple<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits>>::CArgs>,BSResource::EntryDB<BSTextureDB::DBTraits>>,NiPointer<NiTexture>*>) */);
+}
+}   // namespace ns_BSTArray_MoveItems_ShaderReferenceEffect
+
+// @f4 0x140c82c90
+namespace ns_BSTArray_Remove_ShaderReferenceEffect {
+extern bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(void *apEntry);
+extern void BSResource_EntryQueue_Push_ModelLoader_5(void *self, void *apEntry);
+
+template<class T> class NiPointer;
+class NiTexture;
+namespace BSTextureDB { struct DBTraits; }
+namespace BSResource {
+    template<class T, class Args> class Entry;
+    template<class Traits> class EntryDB {
+    public:
+        struct ReleaseQueue { size_t lock; void* head; void** tail; };
+        struct EntryBucketQueue {
+            ReleaseQueue buckets[64];
+            volatile unsigned step;
+            template<class T> void enqueue(T* entry, unsigned bucket) {
+                BSResource_EntryQueue_Push_ModelLoader_5(&buckets[bucket % 64], entry);
+            }
+            template<class T> void release(T* entry) { enqueue(entry, step + 63); }
+        };
+        unsigned char state[0x22700];
+        EntryBucketQueue releaseQueue;
+    };
+    template<class Traits, class DB> struct EntryDBTraits { struct CArgs; };
+    template<class T, class DB> class RHandleType {
+    public:
+        T* entry;
+        ~RHandleType();
+    };
+}
+typedef BSResource::EntryDB<BSTextureDB::DBTraits> TextureDB;
+typedef BSResource::Entry<NiPointer<NiTexture>, BSResource::EntryDBTraits<BSTextureDB::DBTraits, TextureDB>::CArgs> TextureEntry;
+typedef BSResource::RHandleType<TextureEntry, TextureDB> TextureHandle;
+extern TextureDB* BSTSingletonSDMBase_pinstanceS_23;
+
+template<> inline TextureHandle::~RHandleType() {
+    if (entry) {
+        TextureDB* db = BSTSingletonSDMBase_pinstanceS_23;
+        TextureEntry* released = entry;
+        if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(released))
+            db->releaseQueue.release(released);
+    }
+}
+
+template<class A, class B> struct BSTTuple { A first; B second; };
+template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
+    void Remove(unsigned aiIndex, unsigned aiHowMany);
+};
+typedef BSTTuple<TextureHandle, NiPointer<NiTexture>*> Item;
+
+extern void BSTArray_DestructItems_ShaderReferenceEffect(void* self, unsigned int aiStartIndex, unsigned int aiCount);
+
+template<>
+// src: PC_PDB_2019 0x140c82c90
+void BSTArray<Item, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+{
+    if (aiHowMany == size) {
+        Item* next = static_cast<Item*>(data);
+        if (next) {
+            for (unsigned i = 0, count = size; i < count; ++i, ++next)
+                next->~Item();
+            size = 0;
+        }
+    } else {
+        BSTArray_DestructItems_ShaderReferenceEffect(this, aiIndex, aiHowMany);
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(Item));
+        size -= aiHowMany;
+    }
+}
+}   // namespace ns_BSTArray_Remove_ShaderReferenceEffect
+
+// @f4 0x140c82d70
+namespace ns_BSTArray_RemoveAt_ShaderReferenceEffect {
+struct Entry {
+    void* key;
+    void* value;
+};
+
+struct Iterator {
+    Iterator(Entry* p) : ptr(p) {}
+    Iterator(const Iterator& other) : ptr(other.ptr) {}
+    ~Iterator() {}
+
+    Entry* ptr;
+};
+
+struct EntryArray {
+    Iterator BSTArray_RemoveAt_ShaderReferenceEffect(Iterator pos);
+
+    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    void BSTArray_Remove_ShaderReferenceEffect(uint32_t index, uint32_t count);
+
+    Entry* Data() { return static_cast<Entry*>(allocator.data); }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+Iterator EntryArray::BSTArray_RemoveAt_ShaderReferenceEffect(Iterator pos)
+{
+    uint32_t index = IndexOf(pos);
+    BSTArray_Remove_ShaderReferenceEffect(index, 1);
+    if (base.size == 0) {
+        return Iterator(0);
+    }
+    return Iterator(Data() + index);
+}
+}   // namespace ns_BSTArray_RemoveAt_ShaderReferenceEffect
+
+// @f4 0x140c82de0
+namespace ns_BSTArray_RemoveFast_ShaderReferenceEffect {
+struct Entry {
+    void* key;
+    void* value;
+};
+
+struct Iterator {
+    Iterator(Entry* p) : ptr(p) {}
+    Iterator(const Iterator& other) : ptr(other.ptr) {}
+    ~Iterator() {}
+
+    Entry* ptr;
+};
+
+struct EntryArray {
+    Iterator BSTArray_RemoveFast_ShaderReferenceEffect(Iterator pos);
+
+    uint32_t IndexOf(Iterator it) { return (uint32_t)(it.ptr - Data()); }
+    void BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(uint32_t index, uint32_t count);
+
+    Entry* Data() { return static_cast<Entry*>(allocator.data); }
+
+    BSTArrayHeapAllocator allocator;
+    BSTArrayBase base;
+};
+
+Iterator EntryArray::BSTArray_RemoveFast_ShaderReferenceEffect(Iterator pos)
+{
+    uint32_t index = IndexOf(pos);
+    BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(index, 1);
+    if (base.size == 0) {
+        return Iterator(0);
+    }
+    return Iterator(Data() + index);
+}
+}   // namespace ns_BSTArray_RemoveFast_ShaderReferenceEffect
+
+// @f4 0x140c82e50
+namespace ns_BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect {
+// Stand-in for the array owner (Q5 flagged until include/ has the class).
+class Array {
+public:
+    void* items;         // +0x00
+    uint64_t unk08;      // +0x08
+    BSTArrayBase base;   // +0x10
+
+    void BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(int a2, int a3);
+};
+
+extern void BSTArray_DestructItems_ShaderReferenceEffect(Array*, int, int);
+
+void Array::BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect(int a2, int a3)
+{
+    uint32_t t = base.size;
+    uint32_t n = (uint32_t)a3;
+    t = t - (uint32_t)a2 - (uint32_t)a3;
+    if (t < (uint32_t)a3) {
+        n = t;
+    }
+    BSTArray_DestructItems_ShaderReferenceEffect(this, a2, a3);
+    base.MoveItems(items, a2, base.size - n, n, 0x10);
+    base.size -= a3;
+}
+}   // namespace ns_BSTArray_RemoveFast_u_int_u_int_ShaderReferenceEffect
+
+// @f4 0x140c82f00
+namespace ns_ShaderReferenceEffect_SetInterfaceEffect {
+// src: REASONED sets or clears one field bit according to the requested state.
+void SetDwordBitAt118Mask2(uint32_t* fields, bool enabled) {
+    if (enabled) {
+        fields[70] |= 0x2;
+    } else {
+        fields[70] &= ~0x2;
+    }
+}
+}   // namespace ns_ShaderReferenceEffect_SetInterfaceEffect
+
+// @f4 0x140c82f20
+namespace ns_BSEffectShaderData_SetNodeFilterFunction {
+struct UnkObject {
+    uint64_t unk00;
+    void* unk08;
+};
+
+void BSEffectShaderData_SetNodeFilterFunction(UnkObject* self, void* value) {
+    self->unk08 = value;
+}
+}   // namespace ns_BSEffectShaderData_SetNodeFilterFunction
+
+// @f4 0x140c82f30
+namespace ns_BSTArray_begin_ShaderReferenceEffect {
+// Stand-in for the paired owner record (Q5 flagged until include/ has the class).
+struct Owner {
+    void* unk00;       // +0x00
+    void* unk08;       // +0x08
+    uint32_t f10;      // +0x10
+};
+
+void* BSTArray_begin_ShaderReferenceEffect(Owner* self, void** dst)
+{
+    if (self->f10 == 0) {
+        *dst = 0;
+        return dst;
+    }
+    *dst = self->unk00;
+    return dst;
+}
+}   // namespace ns_BSTArray_begin_ShaderReferenceEffect
+
+// @f4 0x140c82f50
+namespace ns_BSTArray_end_ShaderReferenceEffect {
+struct SourceStruct {
+    uint64_t unk_0x00;
+    uint64_t unk_0x08;
+    uint32_t unk_0x10;
+    uint32_t unk_0x14;
+};
+
+extern "C" uint64_t* BSTArray_end_ShaderReferenceEffect(SourceStruct* self, uint64_t* dest) {
+    uint32_t count = self->unk_0x10;
+
+    if (count == 0) {
+        *dest = 0;
+    } else {
+        uint64_t offset = static_cast<uint64_t>(count) << 4;
+        *dest = self->unk_0x00 + offset;
+    }
+
+    return dest;
+}
+}   // namespace ns_BSTArray_end_ShaderReferenceEffect
+
+// @f4 0x142a982c0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect
+
+// @f4 0x142a982f0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ShaderReferenceEffect {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ShaderReferenceEffect()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_ShaderReferenceEffect
+
+// @f4 0x142a98300
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect
+
+// @f4 0x142a98310
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2
+
+// @f4 0x142a98320
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3
+
+// @f4 0x142a98330
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4
+
+// @f4 0x142a98340
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5
+
+// @f4 0x142a98350
+namespace ns_init_ShaderReferenceEffect_ms_RTTI {
+extern "C" {
+void NiRTTI_ctor(void* a, const char* name, void* c);
+extern uint8_t ShaderReferenceEffect_ms_RTTI;
+extern uint8_t ReferenceEffect_ms_RTTI;
+}
+
+// src: string ShaderReferenceEffect; registers this Gamebryo type.
+void RegisterType_ShaderReferenceEffect()
+{
+    NiRTTI_ctor(&ShaderReferenceEffect_ms_RTTI, "ShaderReferenceEffect", &ReferenceEffect_ms_RTTI);
+}
+}   // namespace ns_init_ShaderReferenceEffect_ms_RTTI
+
+// @f4 0x142a98370
+namespace ns_init_DEG_15_ShaderReferenceEffect {
+extern float DEG_1_ShaderReferenceEffect;
+extern float real_41700000;
+extern float DEG_15_ShaderReferenceEffect;
+
+void init_DEG_15_ShaderReferenceEffect()
+{
+	DEG_15_ShaderReferenceEffect = real_41700000 * DEG_1_ShaderReferenceEffect;
+}
+}   // namespace ns_init_DEG_15_ShaderReferenceEffect
+
+// @f4 0x142a98390
+namespace ns_init_DEG_1_ShaderReferenceEffect {
+extern float DEG_TO_RAD_ShaderReferenceEffect;
+extern float DEG_1_ShaderReferenceEffect;
+
+void init_DEG_1_ShaderReferenceEffect()
+{
+    DEG_1_ShaderReferenceEffect = DEG_TO_RAD_ShaderReferenceEffect;
+}
+}   // namespace ns_init_DEG_1_ShaderReferenceEffect
+
+// @f4 0x142a983b0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect {
+extern unsigned char EmptyIdentifierSC_ShaderReferenceEffect[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_ShaderReferenceEffect, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_ShaderReferenceEffect
+
+// @f4 0x142a983c0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect {
+extern float fHk2BSScaleSC_ShaderReferenceEffect;
+extern float fBS2HkScaleSC_ShaderReferenceEffect;
+
+float init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect()
+{
+    fBS2HkScaleSC_ShaderReferenceEffect = 1.0f / fHk2BSScaleSC_ShaderReferenceEffect;
+    return 1.0f / fHk2BSScaleSC_ShaderReferenceEffect;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ShaderReferenceEffect
+
+// @f4 0x142a983e0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ShaderReferenceEffect {
+extern float DEG_15_ShaderReferenceEffect;
+extern float fMaxAngleToConsiderForwardC_ShaderReferenceEffect;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_ShaderReferenceEffect()
+{
+    fMaxAngleToConsiderForwardC_ShaderReferenceEffect = DEG_15_ShaderReferenceEffect;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_ShaderReferenceEffect
+
+// @f4 0x142a98400
+namespace ns_init_Movement_Constants_fSmallAngleS_ShaderReferenceEffect {
+extern float DEG_1_ShaderReferenceEffect;
+extern float fSmallAngleS_ShaderReferenceEffect;
+
+void init_Movement_Constants_fSmallAngleS_ShaderReferenceEffect()
+{
+    fSmallAngleS_ShaderReferenceEffect = DEG_1_ShaderReferenceEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_ShaderReferenceEffect
+
+// @f4 0x142a98420
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ShaderReferenceEffect {
+extern float DEG_1_ShaderReferenceEffect;
+extern float fSmallAngleSpeedS_ShaderReferenceEffect;
+
+void init_Movement_Constants_fSmallAngleSpeedS_ShaderReferenceEffect()
+{
+    fSmallAngleSpeedS_ShaderReferenceEffect = DEG_1_ShaderReferenceEffect;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_ShaderReferenceEffect
+
+// @f4 0x142a98440
+namespace ns_init_sDefaultMagicShaderEffectFactory {
+extern unsigned char sDefaultMagicShaderEffectFactory[];
+void ITempEffectFactory_RegisterFactory(unsigned char, void*);
+void atexit_atonexit(void (*)());
+void atexit_sDefaultMagicShaderEffectFactory();
+
+void init_sDefaultMagicShaderEffectFactory()
+{
+    ITempEffectFactory_RegisterFactory(0xa, sDefaultMagicShaderEffectFactory);
+    atexit_atonexit(atexit_sDefaultMagicShaderEffectFactory);
+}
+}   // namespace ns_init_sDefaultMagicShaderEffectFactory
+
+// @f4 0x142a98470
+namespace ns_init_bhkConvert_vBS2HkScaleSC_ShaderReferenceEffect {
+extern float fBS2HkScaleSC_ShaderReferenceEffect;
+extern float vBS2HkScaleSC_ShaderReferenceEffect;
+extern float vBS2HkScaleSC_m128_f32_1_ShaderReferenceEffect;
+extern float vBS2HkScaleSC_m128_f32_2_ShaderReferenceEffect;
+
+void init_bhkConvert_vBS2HkScaleSC_ShaderReferenceEffect()
+{
+	vBS2HkScaleSC_ShaderReferenceEffect = fBS2HkScaleSC_ShaderReferenceEffect;
+	vBS2HkScaleSC_m128_f32_1_ShaderReferenceEffect = fBS2HkScaleSC_ShaderReferenceEffect;
+	vBS2HkScaleSC_m128_f32_2_ShaderReferenceEffect = fBS2HkScaleSC_ShaderReferenceEffect;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_ShaderReferenceEffect
+
+// @f4 0x142a984a0
+namespace ns_init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect {
+extern float fHk2BSScaleSC_ShaderReferenceEffect;
+extern float vHk2BSScaleSC_ShaderReferenceEffect;
+extern float vHk2BSScaleSC_m128_f32_1_ShaderReferenceEffect;
+extern float vHk2BSScaleSC_m128_f32_2_ShaderReferenceEffect;
+
+void init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect()
+{
+	vHk2BSScaleSC_ShaderReferenceEffect = fHk2BSScaleSC_ShaderReferenceEffect;
+	vHk2BSScaleSC_m128_f32_1_ShaderReferenceEffect = fHk2BSScaleSC_ShaderReferenceEffect;
+	vHk2BSScaleSC_m128_f32_2_ShaderReferenceEffect = fHk2BSScaleSC_ShaderReferenceEffect;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_ShaderReferenceEffect
+
+// @f4 0x142bd5f10
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ShaderReferenceEffect
+
+// @f4 0x142bd5f70
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect
+
+// @f4 0x142bd5f80
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_2
+
+// @f4 0x142bd5f90
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_3
+
+// @f4 0x142bd5fa0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_4
+
+// @f4 0x142bd5fb0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ShaderReferenceEffect_5
+
+// @f4 0x142bd5fc0
+namespace ns_atexit_sDefaultMagicShaderEffectFactory {
+extern unsigned char ITempEffectFactory_vftable[];
+extern unsigned char ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable[];
+extern void* sDefaultMagicShaderEffectFactory;
+void ITempEffectFactory_UnregisterFactory(unsigned char);
+
+void* atexit_sDefaultMagicShaderEffectFactory()
+{
+    sDefaultMagicShaderEffectFactory = ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable;
+    ITempEffectFactory_UnregisterFactory(0xa);
+    sDefaultMagicShaderEffectFactory = ITempEffectFactory_vftable;
+    return ITempEffectFactory_vftable;
+}
+}   // namespace ns_atexit_sDefaultMagicShaderEffectFactory

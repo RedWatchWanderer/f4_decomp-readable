@@ -1,0 +1,3020 @@
+// Functions of shared/havok/TESTrapListener in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+#include <intrin.h>
+#include <stdint.h>
+#include "TESObjectREFR.h"
+
+// @f4 0x140642200
+namespace ns_lambda_aa2890f4_operator_call {
+struct Object;
+struct Object2;
+struct Object3;
+struct Object4;
+struct Object5;
+struct Object6;
+struct Object7;
+struct Object8;
+struct Object9;
+
+struct Object
+{
+    Object8* m0;
+    Object3* m8;
+};
+
+struct Object2
+{
+    int m0;
+};
+
+struct Object3
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void vf42();
+    virtual void vf43();
+    virtual void vf44();
+    virtual void vf45();
+    virtual void vf46();
+    virtual void vf47();
+    virtual void vf48();
+    virtual void vf49();
+    virtual void vf50();
+    virtual void vf51();
+    virtual void vf52();
+    virtual void vf53();
+    virtual void vf54();
+    virtual void vf55();
+    virtual void vf56();
+    virtual void vf57();
+    virtual void vf58();
+    virtual void vf59();
+    virtual void vf60();
+    virtual void vf61();
+    virtual void vf62();
+    virtual void vf63();
+    virtual void vf64();
+    virtual void vf65();
+    virtual void vf66();
+    virtual void vf67();
+    virtual void vf68();
+    virtual void vf69();
+    virtual void vf70();
+    virtual void vf71();
+    virtual void vf72();
+    virtual void vf73();
+    virtual void vf74();
+    virtual void vf75();
+    virtual void vf76();
+    virtual void vf77();
+    virtual void vf78();
+    virtual void vf79();
+    virtual void vf80();
+    virtual void vf81();
+    virtual void vf82();
+    virtual void vf83();
+    virtual void vf84();
+    virtual void vf85();
+    virtual void vf86();
+    virtual void vf87();
+    virtual void vf88();
+    virtual void vf89();
+    virtual void vf90();
+    virtual void vf91();
+    virtual void vf92();
+    virtual void vf93();
+    virtual void vf94();
+    virtual void vf95();
+    virtual void vf96();
+    virtual void vf97();
+    virtual void vf98();
+    virtual void vf99();
+    virtual void vf100();
+    virtual void vf101();
+    virtual void vf102();
+    virtual void vf103();
+    virtual void vf104();
+    virtual void vf105();
+    virtual void vf106();
+    virtual void vf107();
+    virtual void vf108();
+    virtual void vf109();
+    virtual void vf110();
+    virtual void vf111();
+    virtual void vf112();
+    virtual void vf113();
+    virtual void vf114();
+    virtual void vf115();
+    virtual void vf116();
+    virtual void vf117();
+    virtual void vf118();
+    virtual void vf119();
+    virtual void vf120();
+    virtual void vf121();
+    virtual void vf122();
+    virtual void vf123();
+    virtual void vf124();
+    virtual void vf125();
+    virtual void vf126();
+    virtual void vf127();
+    virtual void vf128();
+    virtual void vf129();
+    virtual void vf130();
+    virtual void vf131();
+    virtual void vf132();
+    virtual void vf133();
+    virtual void vf134();
+    virtual void vf135();
+    virtual void vf136();
+    virtual void vf137();
+    virtual void vf138();
+    virtual void vf139();
+    virtual void vf140();
+    virtual void vf141();
+    virtual void vf142();
+    virtual void vf143();
+    virtual void vf144();
+    virtual void vf145();
+    virtual void vf146();
+    virtual void vf147();
+    virtual void vf148();
+    virtual void vf149();
+    virtual void vf150();
+    virtual void vf151();
+    virtual void vf152();
+    virtual void vf153();
+    virtual void vf154();
+    virtual void vf155();
+    virtual void vf156();
+    virtual void vf157();
+    virtual void vf158();
+    virtual void vf159();
+    virtual void vf160();
+    virtual void vf161();
+    virtual void vf162();
+    virtual void vf163();
+    virtual void vf164();
+    virtual void vf165();
+    virtual void vf166();
+    virtual void vf167();
+    virtual void vf168();
+    virtual void vf169();
+    virtual void vf170();
+    virtual void vf171();
+    virtual void vf172();
+    virtual void vf173();
+    virtual void vf174();
+    virtual void vf175();
+    virtual void vf176();
+    virtual void vf177();
+    virtual void vf178();
+    virtual void vf179();
+    virtual void vf180();
+    virtual void vf181();
+    virtual void vf182();
+    virtual void vf183();
+    virtual void vf184();
+    virtual void vf185();
+    virtual void vf186();
+    virtual void vf187();
+    virtual void vf188();
+    virtual void vf189();
+    virtual void vf190();
+    virtual void vf191();
+    virtual unsigned char vf192(unsigned char, int);
+};
+
+struct Object4
+{
+    int m0;
+};
+
+struct Object5
+{
+    uint8_t pad0[0x44];
+    int m44;
+    void* m48;
+    uint8_t pad50[0x20];
+    unsigned short m70;
+    uint8_t pad72[0x16];
+    void* m88;
+};
+
+struct Object6
+{
+    uint8_t pad0[0x150];
+    Object7* m150;
+    uint8_t pad158[0x538];
+    unsigned char m690;
+};
+
+struct Object7
+{
+    uint8_t pad0[0x5e8];
+    void* m5e8;
+};
+
+struct Object8
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual unsigned char vf4();
+};
+
+struct Object9
+{
+    uint8_t pad0[0x1a0];
+    uint64_t m1a0[128];
+};
+
+struct StackObj20
+{
+    void* m0;
+    unsigned short m8;
+    uint8_t pada[0x2];
+    int mc;
+    void* m10;
+    unsigned char m18;
+    uint8_t pad19[0x7];
+    void* m20;
+    float m28;
+    uint8_t pad2c[0x4];
+    void* m30;
+};
+
+extern Object9* BSTSingletonSDMBase_pinstanceS_53;
+unsigned char hkSignal2_hasSubscription(void*, int, void (*)());
+void ActiveTriggers_ContactEvent();
+void hknpThreadSafetyCheck_acquireReadAccess(void*) throw();
+void hknpThreadSafetyCheck_releaseReadAccess(void*) throw();
+void* hknpWorld_getEventSignal_hknpEventType_Enum_hknpBodyId(Object6*, int, int);
+void hknpWorld_getClosestPoints(Object6*, void*, Object5*, void*);
+Object5* bhkNPCollisionObject_GetBody(void*);
+Object4* bhkNPCollisionObject_GetBodyId(void*, void*);
+Object6* bhkNPCollisionObject_AccessWorld(void*);
+Object2* bhkNPCollisionObject_GetCollisionFilterInfo(void*, void*);
+unsigned char bhkNPCollisionObject_HasInstance(void*);
+
+struct ReadAccessGuard
+{
+    void* m0;
+    ReadAccessGuard(void* p) : m0(p) { hknpThreadSafetyCheck_acquireReadAccess(m0); }
+    ~ReadAccessGuard() { hknpThreadSafetyCheck_releaseReadAccess(m0); }
+};
+
+int lambda_aa2890f4_operator_call(Object* apArg1, void* apArg2)
+{
+    __int64 tmp;
+    StackObj20 tmp2;
+    unsigned char result;
+    Object2* result2;
+    uint64_t value3;
+    unsigned char result3;
+    Object6* result4;
+    Object4* result5;
+    void* result6;
+    unsigned char result7;
+    Object5* result8;
+    void* value10;
+    void* value12;
+    void* value14;
+    unsigned char result12;
+    result = bhkNPCollisionObject_HasInstance(apArg2);
+    if (result != 0)
+    {
+        result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apArg2, &tmp);
+        uint32_t layer = result2->m0 & 0x7f;
+        value3 = BSTSingletonSDMBase_pinstanceS_53->m1a0[layer];
+        result3 = apArg1->m8->vf192(1, layer);
+        if ((result3 != 0 && (0x100000000 & value3) != 0) || (value3 & 0x100) != 0)
+        {
+            result4 = bhkNPCollisionObject_AccessWorld(apArg2);
+            result5 = bhkNPCollisionObject_GetBodyId(apArg2, &tmp);
+            result6 = hknpWorld_getEventSignal_hknpEventType_Enum_hknpBodyId(result4, 0, result5->m0);
+            result7 = hkSignal2_hasSubscription(result6, 0, ActiveTriggers_ContactEvent);
+            if (result7 != 0)
+            {
+                result8 = bhkNPCollisionObject_GetBody(apArg2);
+                tmp2.mc = 0;
+                tmp2.m10 = 0;
+                tmp2.m0 = 0;
+                tmp2.m18 = 0;
+                tmp2.m8 = 0xffff;
+                tmp2.m8 = result8->m70;
+                tmp2.mc = result8->m44;
+                tmp2.m10 = result8->m88;
+                value10 = result8->m48;
+                tmp2.m30 = result8;
+                tmp2.m28 = 0.0f;
+                tmp2.m20 = value10;
+                {
+                    ReadAccessGuard guard(&result4->m690);
+                    value12 = result4->m150->m5e8;
+                }
+                value14 = apArg1->m0;
+                tmp2.m0 = value12;
+                hknpWorld_getClosestPoints(result4, &tmp2, result8, value14);
+            }
+        }
+    }
+    result12 = apArg1->m0->vf4();
+    return (result12 != 0);
+}
+}   // namespace ns_lambda_aa2890f4_operator_call
+
+// @f4 0x140642430
+namespace ns_lambda_ab145ef4_operator_call {
+// Stand-in for the object the global points to: only the subobject at 0x200 is used here.
+struct OwnerStandIn {
+    char field_0000[0x200];
+    char field_0200;
+};
+
+extern OwnerStandIn* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* queue, uint64_t value, uint32_t key);
+
+// Forwards a non-zero 64-bit value with the 32-bit key of the object to the queue, then returns false.
+bool lambda_ab145ef4_operator_call(uint32_t* key, uint64_t* value) {
+    if (*value != 0) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(&BSTSingletonSDMBase_pinstanceS->field_0200, *value, *key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_ab145ef4_operator_call
+
+// @f4 0x1406424b0
+namespace ns_lambda_6557c2b7_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* list, void* item, uint32_t key);
+
+// Passes a non-null item and its key to the global manager's second list; always returns false.
+bool lambda_6557c2b7_operator_call(const uint32_t& key, void* const& item)
+{
+    if (item) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(static_cast<char*>(BSTSingletonSDMBase_pinstanceS_2) + 0x200, item, key);
+    }
+    return false;
+}
+}   // namespace ns_lambda_6557c2b7_operator_call
+
+// @f4 0x140642540
+namespace ns_lambda_aaeaa437_operator_call {
+// Handles a record whose kind field is 0x10000000 or 0x20000000 by passing it to the
+// dispatcher's sink, then reports success.
+
+struct Record {
+    uint32_t field_00;
+    uint32_t field_04;
+    uint32_t field_08;
+    volatile uint32_t flags;
+};
+
+struct DispatchSink {
+    uint32_t field_00;
+};
+
+struct Dispatcher {
+    uint64_t field_00[0x20];
+    DispatchSink sink;
+};
+
+extern Dispatcher* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(DispatchSink* sink, Record* record);
+
+bool lambda_aaeaa437_operator_call(void* unused, Record** recordSlot) {
+    Record* record = *recordSlot;
+    Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS;
+    uint32_t kind = record->flags & 0x70000000;
+    if (kind == 0x10000000 || kind == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(&dispatcher->sink, record);
+        record->flags;
+    }
+    return true;
+}
+}   // namespace ns_lambda_aaeaa437_operator_call
+
+// @f4 0x140642590
+namespace ns_lambda_aaeaa437_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_aaeaa437_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_aaeaa437_helper_func_cdecl
+
+// @f4 0x140642610
+namespace ns_lambda_637d7fad_operator_call {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* context, void* entry);
+
+bool lambda_637d7fad_operator_call(void*, void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_637d7fad_operator_call
+
+// @f4 0x140642630
+namespace ns_lambda_637d7fad_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* const& item);
+
+// Hands the item to the global manager; always returns true.
+bool lambda_637d7fad_helper_func_cdecl(void* const& item)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, item);
+    return true;
+}
+}   // namespace ns_lambda_637d7fad_helper_func_cdecl
+
+// @f4 0x1406426a0
+namespace ns_AddUnique_hknpBodyId_BSTSmallArrayHeapAllocator_4 {
+// A small array of 32-bit values: two kept inline (flag bit 31 of the first word), more on the heap.
+struct SmallValueArray
+{
+	unsigned int m_capacityAndFlags;
+	unsigned int m_pad04;
+	union
+	{
+		unsigned int* m_heap;
+		unsigned int m_inline[2];
+	};
+	unsigned int m_size;
+
+	unsigned int Find(const unsigned int& a_value)
+	{
+		unsigned int size = m_size;
+		unsigned int index = 0xFFFFFFFF;
+		for (unsigned int i = 0; i < size && index == 0xFFFFFFFF; ++i)
+		{
+			unsigned int* items = (m_capacityAndFlags & 0x80000000) ? m_inline : m_heap;
+			if (items[i] == a_value)
+				index = i;
+		}
+		return index;
+	}
+
+	unsigned int BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const unsigned int& a_value);
+	unsigned int AddUnique_hknpBodyId_BSTSmallArrayHeapAllocator_4(const unsigned int& a_value);
+};
+
+// Returns the index of the value, appending it first when the array does not hold it yet.
+unsigned int SmallValueArray::AddUnique_hknpBodyId_BSTSmallArrayHeapAllocator_4(const unsigned int& a_value)
+{
+	unsigned int index = Find(a_value);
+	if (index == 0xFFFFFFFF)
+		index = BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(a_value);
+	return index;
+}
+}   // namespace ns_AddUnique_hknpBodyId_BSTSmallArrayHeapAllocator_4
+
+// @f4 0x1406429c0
+namespace ns_BSTArray_ConstructItems_u_int_u_int_ActiveTriggers_TrapTriggerInfo {
+template<unsigned N>
+class BSTSmallArrayHeapAllocator {
+    unsigned capacityAndFlags;
+    union {
+        void* heap;
+        unsigned char local[N];
+    };
+};
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    template<class Arg> void ConstructItems(unsigned aiStartIndex, unsigned aiCount, Arg aP0);
+};
+
+template<class T, unsigned N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> > {
+public:
+    BSTSmallArray(const BSTSmallArray& other) throw();
+};
+
+typedef BSTSmallArray<unsigned, 1> TriggerValues;
+extern void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(TriggerValues*, const TriggerValues&) throw();
+template<> inline TriggerValues::BSTSmallArray(const TriggerValues& other) throw()
+{
+    BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(this, other);
+}
+
+class ActiveTriggers {
+public:
+    struct TrapTriggerInfo {
+        unsigned trap;
+        unsigned trigger;
+        TriggerValues values;
+        void* userData;
+    };
+};
+
+typedef ActiveTriggers::TrapTriggerInfo TrapTriggerInfo;
+
+template<> template<>
+// src: PC_PDB_2019 0x1406429c0
+void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::ConstructItems<const TrapTriggerInfo&>(
+    unsigned aiStartIndex, unsigned aiCount, const TrapTriggerInfo& aP0)
+{
+    TrapTriggerInfo* next = static_cast<TrapTriggerInfo*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        new (next) TrapTriggerInfo(aP0);
+}
+}   // namespace ns_BSTArray_ConstructItems_u_int_u_int_ActiveTriggers_TrapTriggerInfo
+
+// @f4 0x140642a70
+namespace ns_Find_hknpBody_lambda_3510f43e_BSTObjectArenaScrapAlloc_hknpBodyId_32 {
+// Segmented pointer array: blocks of 32 pointers, the next block's address stored right after the last slot.
+// src: reasoned layout (block walk at +0x100, cursors at +0x28/+0x30)
+struct PointerBlock {
+    void* items[32];
+    PointerBlock* next;
+};
+
+struct SegmentIterator {
+    void** current;
+    PointerBlock* block;
+
+    SegmentIterator(void** position, PointerBlock* owner) : current(position), block(owner) {}
+    SegmentIterator(const SegmentIterator& other) : current(other.current), block(other.block) {}
+};
+
+struct SegmentedPointerArray {
+    void* unk00;
+    PointerBlock* readBlock;
+    void* unk10;
+    PointerBlock* lastBlock;
+    void* unk20;
+    void** writeCursor;
+    void** readCursor;
+
+    inline void** Normalize(void** position) const
+    {
+        PointerBlock* block = lastBlock;
+        if (block && position >= block->items + 32) {
+            if (block->next)
+                position = (void**)block->next;
+        }
+        return position;
+    }
+
+    inline SegmentIterator Begin() const
+    {
+        return readCursor == writeCursor ? SegmentIterator(Normalize(writeCursor), 0)
+                                         : SegmentIterator(readBlock ? readCursor : 0, readBlock);
+    }
+};
+
+// Element type: only the dword key at +0x60 is read.  src: reasoned layout
+struct KeyedObject {
+    uint8_t unk00[0x60];
+    uint32_t key;
+};
+
+// src: reasoned name (index of the element whose key at +0x60 equals *key, in read order; -1 when absent)
+int SegmentedPointerArray_IndexOfKey(SegmentedPointerArray* array, const uint32_t* key)
+{
+    int index = 0;
+    SegmentIterator it = array->Begin();
+    void** end = array->Normalize(array->writeCursor);
+    void** current = it.current;
+    PointerBlock* block = it.block;
+    while (current != end) {
+        if (((KeyedObject*)*current)->key == *key)
+            return index;
+        ++current;
+        ++index;
+        if (current >= block->items + 32) {
+            block = block->next;
+            if (block)
+                current = (void**)block;
+        }
+    }
+    return -1;
+}
+}   // namespace ns_Find_hknpBody_lambda_3510f43e_BSTObjectArenaScrapAlloc_hknpBodyId_32
+
+// @f4 0x140642b40
+namespace ns_Find_TESTrapListener {
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {};
+
+class ActiveTriggers {
+public:
+    struct TrapTriggerInfo {
+        unsigned char triggerData[40];
+    };
+};
+
+template<class T, class Predicate, class Allocator, class Value>
+// src: PC_PDB_2019 0x140642b40
+unsigned Find(const BSTArray<T, Allocator>& arArray, const Value& arValue,
+              unsigned aiStartIndex, Predicate& arFunctor) {
+    unsigned found = ~0u;
+    const unsigned size = arArray.size;
+    for (unsigned i = aiStartIndex; i < size && found == ~0u; ++i) {
+        const T* entries = static_cast<const T*>(arArray.data);
+        if (arFunctor(entries[i], arValue))
+            found = i;
+    }
+    return found;
+}
+
+typedef bool TriggerPredicate(const ActiveTriggers::TrapTriggerInfo&, const ActiveTriggers::TrapTriggerInfo&);
+template unsigned Find<ActiveTriggers::TrapTriggerInfo, TriggerPredicate, BSTArrayHeapAllocator, ActiveTriggers::TrapTriggerInfo>(
+    const BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>&, const ActiveTriggers::TrapTriggerInfo&, unsigned, TriggerPredicate&);
+}   // namespace ns_Find_TESTrapListener
+
+// @f4 0x140642bb0
+namespace ns_Find_TESTrapListener_2 {
+struct IdArray
+{
+    uint32_t capacityAndFlags;
+    union
+    {
+        uint32_t* allocated;
+        uint32_t inlineEntries[2];
+    };
+    uint32_t count;
+
+};
+
+uint32_t Find_TESTrapListener(const IdArray* array, const uint32_t& value, uint32_t start)
+{
+    uint32_t found = uint32_t(-1);
+    for (uint32_t index = start; index < array->count && found == uint32_t(-1); ++index)
+    {
+        const uint32_t* data = array->capacityAndFlags & 0x80000000u ? array->inlineEntries : array->allocated;
+        if (data[index] == value)
+            found = index;
+    }
+    return found;
+}
+}   // namespace ns_Find_TESTrapListener_2
+
+// @f4 0x140642c10
+namespace ns_Find_hknpBodyId_BSTSmallArrayHeapAllocator_4_hknpBodyId {
+struct SearchArray
+{
+    uint32_t flags;
+    uint8_t unknown004[0x4];
+    union
+    {
+        uint32_t* heapEntries;
+        uint32_t localEntries[2];
+    };
+    uint32_t count;
+};
+
+int Find_hknpBodyId_BSTSmallArrayHeapAllocator_4_hknpBodyId(SearchArray* object, const uint32_t& target)
+{
+    uint32_t count = object->count;
+    int found = -1;
+    for (uint32_t i = 0; i < count && found == -1; ++i)
+    {
+        uint32_t* entries;
+        if (object->flags & 0x80000000u)
+            entries = object->localEntries;
+        else
+            entries = object->heapEntries;
+        if (entries[i] == target)
+            found = (int)i;
+    }
+    return found;
+}
+}   // namespace ns_Find_hknpBodyId_BSTSmallArrayHeapAllocator_4_hknpBodyId
+
+// @f4 0x140642c70
+namespace ns_BSTScrapSet_ForEach {
+extern "C" {
+    void BSTBTreePolicy_IterateNode_TESTrapListener(void* param_rcx, void* param_rdx);
+}
+
+void BSTScrapSet_ForEach(void* param_rcx, void* param_rdx)
+{
+    void* param_rcx_10 = *(void**)((uint8_t*)param_rcx + 0x10);
+    void* param_rdx_ptr = param_rdx;
+
+    if (param_rcx_10 != nullptr)
+    {
+        BSTBTreePolicy_IterateNode_TESTrapListener(param_rcx_10, &param_rdx_ptr);
+    }
+}
+}   // namespace ns_BSTScrapSet_ForEach
+
+// @f4 0x140642cc0
+namespace ns_BSTBTreePolicy_IterateNode_TESTrapListener {
+namespace BSContainer
+{
+    enum ForEachResult
+    {
+        kStop = 0,
+        kContinue = 1
+    };
+}
+
+class hknpBody;
+
+class RefCounted
+{
+public:
+    virtual ~RefCounted();
+    virtual void DeleteThis();
+
+    long DecRefCount()
+    {
+        long c = _InterlockedDecrement(&refCount);
+        if ((c & 0x3ff) == 0)
+            DeleteThis();
+        return c;
+    }
+
+    long refCount;
+};
+
+class TESObjectREFR
+{
+public:
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    RefCounted refCounted;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    T* m_pObject;
+};
+
+template <unsigned int Index, unsigned int Age>
+class BSUntypedPointerHandle
+{
+public:
+    unsigned int m_handleEntryIndex;
+};
+
+template <class T, class U>
+class BSPointerHandle : public U
+{
+};
+
+class HandleManager;
+
+template <class T, class M>
+class BSPointerHandleManagerInterface
+{
+public:
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer);
+};
+
+namespace ActiveTriggers
+{
+    void BodyLeftTrigger(const hknpBody& arBody, NiPointer<TESObjectREFR>& arRefr);
+}
+
+struct Lambda
+{
+    const hknpBody* body;
+};
+
+struct Shim
+{
+    const Lambda* lambda;
+};
+
+struct SetNode
+{
+    BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > entries[8];
+    SetNode* children[9];
+    unsigned int count;
+};
+
+// src: PC_PDB_2019 0x140642cc0
+BSContainer::ForEachResult BSTBTreePolicy_IterateNode_TESTrapListener(const SetNode* apNode, const Shim& arFunctor)
+{
+    unsigned int count = apNode->count;
+    if (count != 0)
+    {
+        SetNode* const* child = apNode->children;
+        const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> >* entry = apNode->entries;
+        do
+        {
+            if (*child)
+            {
+                BSContainer::ForEachResult result = BSTBTreePolicy_IterateNode_TESTrapListener(*child, arFunctor);
+                if (result != BSContainer::kContinue)
+                    return result;
+            }
+            const Lambda& lam = *arFunctor.lambda;
+            BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > handle = *entry;
+            NiPointer<TESObjectREFR> refr;
+            refr.m_pObject = 0;
+            BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(handle, refr);
+            ActiveTriggers::BodyLeftTrigger(*lam.body, refr);
+            if (refr.m_pObject)
+                refr.m_pObject->refCounted.DecRefCount();
+            ++entry;
+            ++child;
+        } while (--count);
+        return *child ? BSTBTreePolicy_IterateNode_TESTrapListener(*child, arFunctor) : BSContainer::kContinue;
+    }
+    return BSContainer::kContinue;
+}
+}   // namespace ns_BSTBTreePolicy_IterateNode_TESTrapListener
+
+// @f4 0x140642da0
+namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4 {
+struct Node;
+struct Context;
+
+struct NodeVtable {
+    void* slots_00_1f[4];
+    Node* (*getOwner)(Node* self);
+    void* slots_28_c7[20];
+    void* (*queryChild)(Node* self);
+};
+
+struct Node {
+    NodeVtable* vtable;
+    char pad_08[0xf8];
+    Node* child;
+    char pad_108[0x20];
+    Node** items;
+    char pad_130[2];
+    unsigned short itemCount;
+};
+
+int lambda_aa2890f4_operator_call(Context* context, Node* node);
+
+// Visits a node's child, then recurses through the items of its owner.
+int BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(Node* node, Context* context)
+{
+    unsigned int index = 0;
+    int result = 0;
+    if (node) {
+        Node* child = node->child;
+        if (child && child->vtable->queryChild(child)) {
+            result = lambda_aa2890f4_operator_call(context, child);
+        }
+        if (result == 2) {
+            result = 0;
+        } else {
+            Node* owner = node->vtable->getOwner(node);
+            if (owner) {
+                unsigned int count = owner->itemCount;
+                for (; index < count && result != 1; ++index) {
+                    Node* item = owner->items[index];
+                    result = BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4(item, context);
+                }
+            }
+        }
+    }
+    return result;
+}
+}   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_aa2890f4
+
+// @f4 0x140642e80
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_ctor {
+void BSTArrayHeapAllocator_ctor(void* alloc);
+void BSTArrayBase_ctor(void* base);
+struct Obj { BSTArrayHeapAllocator alloc; BSTArrayBase base; };
+// Constructs the array's allocator and base.
+Obj* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_ctor(Obj* self)
+{
+    BSTArrayHeapAllocator_ctor(self);
+    BSTArrayBase_ctor(&self->base);
+    return self;
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_ctor
+
+// @f4 0x140642ea0
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4 {
+// A Havok physics body handle.  src: PC_PDB_2019 (hknpBodyId)
+struct hknpBodyId {
+    uint32_t m_serialAndIndex;
+};
+
+// The core of BSTSmallArrayHeapAllocator: the capacity with a "local storage" flag in the top bit.
+// src: f4decomp_symbols.json (BSTSmallArrayHeapAllocatorCore::Deallocate)
+class BSTSmallArrayHeapAllocatorCore {
+public:
+    uint32_t capacityAndFlag;
+};
+
+// BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// A BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> >, its vtable set by hand.
+struct Unknown_Functor {
+    const void* const* vtable;
+    BSTSmallArrayHeapAllocatorCore* allocator;
+};
+
+// src: f4decomp_symbols.json (BSTArrayBase::BSTArrayBase, BSTArrayBase::InitialReserve)
+void BSTArrayBase_ctor(BSTArrayBase* base) throw();
+bool BSTArrayBase_InitialReserve(BSTArrayBase* base, Unknown_Functor& functor, uint32_t count, uint32_t itemSize);
+
+// A position in the array.
+class Unknown_Iterator {
+public:
+    explicit Unknown_Iterator(const hknpBodyId* item) : item(item) {}
+    const hknpBodyId& operator*() const { return *item; }
+    Unknown_Iterator& operator++()
+    {
+        ++item;
+        return *this;
+    }
+    bool operator!=(const Unknown_Iterator& other) const { return item != other.item; }
+
+    const hknpBodyId* item;
+};
+
+// A BSTArray<hknpBodyId, BSTSmallArrayHeapAllocator<4> >.  src: PC_PDB_2019 0x140642ea0
+class Unknown_Array {
+public:
+    hknpBodyId* GetData()
+    {
+        hknpBodyId* pData;
+        if (allocator.capacityAndFlag & 0x80000000) {
+            pData = reinterpret_cast<hknpBodyId*>(&local);
+        } else {
+            pData = heap;
+        }
+        return pData;
+    }
+    const hknpBodyId* GetData() const
+    {
+        const hknpBodyId* pData;
+        if (allocator.capacityAndFlag & 0x80000000) {
+            pData = reinterpret_cast<const hknpBodyId*>(&local);
+        } else {
+            pData = heap;
+        }
+        return pData;
+    }
+
+    Unknown_Iterator begin() const
+    {
+        const hknpBodyId* first;
+        if (base.size == 0) {
+            first = nullptr;
+        } else {
+            first = GetData();
+        }
+        return Unknown_Iterator(first);
+    }
+    Unknown_Iterator end() const
+    {
+        const hknpBodyId* last;
+        if (base.size == 0) {
+            last = nullptr;
+        } else {
+            last = GetData() + base.size;
+        }
+        return Unknown_Iterator(last);
+    }
+
+    void InitialReserve(uint32_t count)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
+        functor.allocator = &allocator;
+        BSTArrayBase_InitialReserve(&base, functor, count, sizeof(hknpBodyId));
+    }
+
+    void Add(const hknpBodyId& item)
+    {
+        Unknown_Functor functor;
+        functor.vtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable;
+        functor.allocator = &allocator;
+        uint32_t index = base.AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(functor), allocator.capacityAndFlag & 0x7fffffff, sizeof(hknpBodyId));
+        functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (index != 0xffffffff) {
+            new (&GetData()[index]) hknpBodyId(item);
+        }
+    }
+
+    // Copies aCopy.
+    Unknown_Array* BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(const Unknown_Array& aCopy);
+
+    BSTSmallArrayHeapAllocatorCore allocator;
+    union {
+        hknpBodyId* heap;
+        uint8_t local[4];
+    };
+    BSTArrayBase base;
+};
+
+Unknown_Array* Unknown_Array::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(const Unknown_Array& aCopy)
+{
+    allocator.capacityAndFlag = 0x80000000;
+    BSTArrayBase_ctor(&base);
+    InitialReserve(aCopy.base.size);
+    for (auto& item : aCopy) {
+        Add(item);
+    }
+    return this;
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4
+
+// @f4 0x140642fc0
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_void {
+// The base constructor is not declared in BSTArray.h yet; call it here by its
+// placeholder name as a free function taking the object pointer.
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// A container whose first word is a sentinel index and whose element count is
+// kept in an array base at offset 0x10.  src: reasoned name
+struct IndexedArray {
+    int index;              // +0x00
+    uint32_t unk04;         // +0x04
+    uint32_t unk08;         // +0x08
+    uint32_t unk0c;         // +0x0c
+    BSTArrayBase array;     // +0x10
+};
+
+IndexedArray* BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_void(IndexedArray* self)
+{
+    self->index = 0x80000000;
+    BSTArrayBase_ctor(&self->array);
+    return self;
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_void
+
+// @f4 0x140643030
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor {
+void BSTObjectArenaScrapAllocBase_ctor(void*);
+
+struct Object
+{
+    uint8_t pad0[0x8];
+    void* field1;
+    void* field2;
+    void* field3;
+    void* field4;
+    void* field5;
+    void* field6;
+    int32_t field7;
+};
+
+void* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
+{
+    BSTObjectArenaScrapAllocBase_ctor(apArg1);
+    Object* obj = static_cast<Object*>(apArg1);
+    obj->field3 = nullptr;
+    obj->field4 = nullptr;
+    obj->field1 = nullptr;
+    obj->field2 = (uint8_t*)apArg1 + 8;
+    obj->field5 = nullptr;
+    obj->field6 = nullptr;
+    obj->field7 = 0;
+    return apArg1;
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ctor
+
+// @f4 0x140643070
+namespace ns_BSTSmallArray_hknpBodyId_1_ctor_BSTSmallArray_hknpBodyId_1 {
+void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(void* apThis);
+
+void* BSTSmallArray_hknpBodyId_1_ctor_BSTSmallArray_hknpBodyId_1(void* apThis)
+{
+	BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(apThis);
+	return apThis;
+}
+}   // namespace ns_BSTSmallArray_hknpBodyId_1_ctor_BSTSmallArray_hknpBodyId_1
+
+// @f4 0x140643090
+namespace ns_BSTSmallArray_hknpBodyId_1_ctor_void {
+void BSTArrayBase_ctor(void*);
+
+void* BSTSmallArray_hknpBodyId_1_ctor_void(void* apArg1)
+{
+    *(int*)apArg1 = 0x80000000;
+    BSTArrayBase_ctor((char*)apArg1 + 0x10);
+    return apArg1;
+}
+}   // namespace ns_BSTSmallArray_hknpBodyId_1_ctor_void
+
+// @f4 0x140643110
+namespace ns_TrapEntry_ctor {
+uint64_t ZoneEntry_ctor(uint64_t, uint64_t);
+
+extern unsigned char TrapEntry_vftable[];
+
+uint64_t TrapEntry_ctor(uint64_t arg1, uint64_t arg2)
+{
+    uint32_t outputValue1;
+    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
+    outputValue1 = value1;
+    ZoneEntry_ctor(arg1, reinterpret_cast<uintptr_t>(&outputValue1));
+    *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uintptr_t>(TrapEntry_vftable);
+    return arg1;
+}
+}   // namespace ns_TrapEntry_ctor
+
+// @f4 0x140643140
+namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_ActiveTriggers_TrapTriggerInfo {
+struct Arg1;
+struct Object;
+
+struct Member8_Arg1
+{
+	char data[0x18];
+};
+
+struct Arg1
+{
+	unsigned int u0;
+	unsigned int u4;
+	Member8_Arg1 k8;
+	unsigned __int64 u20;
+};
+
+struct Member8_Object
+{
+	char data[0x18];
+};
+
+struct Object
+{
+	unsigned int u0;
+	unsigned int u4;
+	Member8_Object k8;
+	unsigned __int64 u20;
+};
+
+void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(void*, void*);
+
+Object* ActiveTriggers_TrapTriggerInfo_ctor_ActiveTriggers_TrapTriggerInfo(Object* apThis, Arg1* apArg1)
+{
+	apThis->u0 = apArg1->u0;
+	apThis->u4 = apArg1->u4;
+	BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(&apThis->k8, &apArg1->k8);
+	apThis->u20 = apArg1->u20;
+	return apThis;
+}
+}   // namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_ActiveTriggers_TrapTriggerInfo
+
+// @f4 0x140643180
+namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener {
+uint64_t BSPrecisionTimer_GetTimer();
+void BSTArrayBase_ctor(BSTArrayBase* base);
+
+// Small-buffer allocator of a BSTSmallArray with 8 bytes of inline storage (bit 31 of capacity: inline in use).
+struct SmallArrayAllocator
+{
+    uint32_t capacity;
+    union
+    {
+        void* heap;
+        char local[8];
+    };
+
+    void Init() { capacity = 0x80000000; }
+};
+
+struct SmallArray
+{
+    SmallArrayAllocator allocator;
+    BSTArrayBase base;
+};
+
+struct TimedEntry
+{
+    uint32_t key;
+    uint32_t value;
+    SmallArray items;
+    uint64_t start;
+
+    TimedEntry* ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener(const uint32_t& entryKey, const uint32_t& entryValue);
+};
+
+TimedEntry* TimedEntry::ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener(const uint32_t& entryKey, const uint32_t& entryValue)
+{
+    key = entryKey;
+    value = entryValue;
+    uint32_t* slot = &items.allocator.capacity;
+    *slot = 0x80000000;
+    BSTArrayBase_ctor(&items.base);
+    start = BSPrecisionTimer_GetTimer();
+    start = BSPrecisionTimer_GetTimer();
+    return this;
+}
+}   // namespace ns_ActiveTriggers_TrapTriggerInfo_ctor_TESTrapListener
+
+// @f4 0x140643320
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_dtor {
+// src: PC_PDB_2019 0x140643320
+// BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>::~BSTArray() (Shared/Havok/TESTrapListener.cpp):
+// destroys the trigger infos (each frees its small array), frees the heap block, then the BSTArrayBase and
+// BSTArrayHeapAllocator parts.
+
+// BSTArrayBase / BSTArrayHeapAllocator destructors (not declared by the shared header yet).
+void BSTArrayBase_dtor(BSTArrayBase* base);
+void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocatorCore)
+class BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void Deallocate();
+
+    unsigned int uiCapacity : 31;    // 00
+    unsigned int bLocal : 1;
+};
+
+// src: PC_PDB_2019 (BSTSmallArrayHeapAllocator<N>)
+template <unsigned int N>
+class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
+{
+public:
+    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+
+    union
+    {
+        void* pHeap;
+        char Local[N];
+    };                               // 08
+};
+
+// Storage access and allocator teardown for each allocator kind.
+inline void* GetArrayBuffer(const BSTArrayHeapAllocator& arAllocator)
+{
+    return arAllocator.data;
+}
+
+template <unsigned int N>
+inline void* GetArrayBuffer(const BSTSmallArrayHeapAllocator<N>& arAllocator)
+{
+    return arAllocator.GetBuffer();
+}
+
+inline void DestroyAllocator(BSTArrayHeapAllocator* apAllocator)
+{
+    BSTArrayHeapAllocator_dtor(apAllocator);
+}
+
+template <unsigned int N>
+inline void DestroyAllocator(BSTSmallArrayHeapAllocator<N>*)
+{
+}
+
+// src: PC_PDB_2019 (BSTArray<T, Allocator>)
+template <class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase
+{
+public:
+    ~BSTArray()
+    {
+        if (GetArrayBuffer(*this)) {
+            unsigned int count = this->size;
+            T* items = (T*)GetArrayBuffer(*this);
+            for (unsigned int i = 0; i < count; ++i) {
+                items->~T();
+                ++items;
+            }
+            this->Deallocate();
+            this->size = 0;
+        }
+        BSTArrayBase_dtor(this);
+        DestroyAllocator(this);
+    }
+};
+
+// src: PC_PDB_2019 (BSTSmallArray<T, N>)
+template <class T, unsigned int N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * N> >
+{
+};
+
+class ActiveTriggers
+{
+public:
+    // src: PC_PDB_2019 (ActiveTriggers::TrapTriggerInfo, reduced)
+    struct TrapTriggerInfo
+    {
+        void* pTrap;                       // 00
+        BSTSmallArray<void*, 1> TargetsA;  // 08
+        char unk20[0x28 - 0x20];
+    };
+};
+
+template class BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>;
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_dtor
+
+// @f4 0x1406433c0
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor {
+// An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
+struct SmallArray {
+    uint32_t capacity;
+    uint32_t unknown004;
+    union {
+        void* heap;
+        char local[8];
+    } storage;
+    BSTArrayBase base;
+
+    void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor();
+};
+
+void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
+// The count's destructor.  src: BSTArray.h note
+void BSTArrayBase_dtor(BSTArrayBase* base);
+
+// Frees the storage if there is any, empties the array and destroys the count.
+void SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor()
+{
+    void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
+    if (data) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+        base.size = 0;
+    }
+    BSTArrayBase_dtor(&base);
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_dtor
+
+// @f4 0x140643420
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_dtor {
+// One block of the arena: 32 slots, then the link to the next block.
+struct ArenaPage
+{
+    void* slots[32];
+    ArenaPage* next;
+};
+
+struct ObjectArena
+{
+    void* unknown00;
+    ArenaPage* head;        // 08: oldest block
+    ArenaPage** tailLink;   // 10
+    ArenaPage* current;     // 18: block being filled
+    ArenaPage* freePages;   // 20
+    void** writePos;        // 28
+    void** readPos;         // 30
+    uint32_t count;         // 38
+};
+
+void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
+void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
+
+inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
+{
+    if (page == arena->current) {
+        arena->writePos = 0;
+        arena->readPos = 0;
+        arena->tailLink = &arena->head;
+        arena->current = 0;
+    } else {
+        arena->readPos = next->slots;
+    }
+    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
+    arena->head = next;
+}
+
+// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
+void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
+{
+    while (arena->count) {
+        ArenaPage* page = arena->head;
+        ++arena->readPos;
+        if (arena->readPos >= page->slots + 32) {
+            ArenaPage* next = page->next;
+            ReleaseHead(arena, page, next);
+        }
+        --arena->count;
+    }
+    while (arena->head) {
+        ArenaPage* next = arena->head->next;
+        ReleaseHead(arena, arena->head, next);
+    }
+    arena->current = 0;
+    arena->writePos = 0;
+    arena->readPos = 0;
+    arena->tailLink = &arena->head;
+    while (arena->freePages) {
+        ArenaPage* next = arena->freePages->next;
+        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
+        arena->freePages = next;
+    }
+    BSTObjectArenaScrapAllocBase_dtor(arena);
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_dtor
+
+// @f4 0x140643540
+namespace ns_BSTSmallArray_hknpBodyId_1_dtor {
+// An array that keeps a few items inline: the top bit of the first word says which storage is live.  src: modding community (BSTSmallArray)
+struct SmallArray {
+    uint32_t capacity;
+    uint32_t unknown004;
+    union {
+        void* heap;
+        char local[8];
+    } storage;
+    BSTArrayBase base;
+
+    void BSTSmallArray_hknpBodyId_1_dtor();
+};
+
+void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallArray* array);
+// The count's destructor.  src: BSTArray.h note
+void BSTArrayBase_dtor(BSTArrayBase* base);
+
+// Frees the storage if there is any, empties the array and destroys the count.
+void SmallArray::BSTSmallArray_hknpBodyId_1_dtor()
+{
+    void* data = (capacity & 0x80000000) ? storage.local : storage.heap;
+    if (data) {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+        base.size = 0;
+    }
+    BSTArrayBase_dtor(&base);
+}
+}   // namespace ns_BSTSmallArray_hknpBodyId_1_dtor
+
+// @f4 0x140643590
+namespace ns_ActiveTriggers_TrapTriggerInfo_dtor {
+struct Inner
+{
+    uint32_t flags;
+    uint8_t unknown004[0x4];
+    void* pointer;
+    uint32_t value;
+};
+
+struct Object
+{
+    uint8_t unknown000[0x8];
+    Inner inner;
+};
+
+void BSTSmallArrayHeapAllocatorCore_Deallocate(Inner* inner);
+void BSTArrayBase_dtor(uint32_t* value);
+
+void ActiveTriggers_TrapTriggerInfo_dtor(Object* object)
+{
+    Inner* inner = &object->inner;
+    void* target = (inner->flags & 0x80000000) != 0 ? (void*)&inner->pointer : inner->pointer;
+    if (target != NULL)
+    {
+        BSTSmallArrayHeapAllocatorCore_Deallocate(inner);
+        inner->value = 0;
+    }
+    BSTArrayBase_dtor(&inner->value);
+}
+}   // namespace ns_ActiveTriggers_TrapTriggerInfo_dtor
+
+// @f4 0x1406435e0
+namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete {
+// Havok 2014.1 base types, written from the SDK headers (Common/Base: hkBaseTypes.h, hkBaseObject.h,
+// hkReferencedObject.h/.inl, hkMemoryRouter.h, hkMemoryAllocator.h, hkThreadLocalData.h). Only what the game's
+// code needs; offsets as in the x64 build.
+typedef unsigned char hkUint8;
+typedef unsigned short hkUint16;
+typedef unsigned int hkUint32;
+typedef unsigned long long hkUlong;
+typedef unsigned long long hk_size_t;
+
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
+
+template<typename T>
+class hkThreadLocalData
+{
+public:
+    T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
+    unsigned long m_slotID;
+};
+
+class hkBool
+{
+public:
+    hkBool() {}
+    hkBool(bool b) { m_bool = static_cast<char>(b); }
+    char m_bool;
+};
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* blockAlloc(int numBytes) = 0;
+    virtual void blockFree(void* p, int numBytes) = 0;
+};
+
+template<typename T> class hkThreadLocalData;
+class hkMemoryRouter;
+extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
+
+class hkMemoryRouter
+{
+public:
+    typedef hkMemoryAllocator Allocator;
+    static hkMemoryRouter& getInstance() { return *hkMemoryRouter_s_memoryRouter.getData(); }
+    Allocator& heap() { return *m_heap; }
+protected:
+    char m_stack[0x50];         // hkLifoAllocator
+    Allocator* m_temp;          // +0x50
+    Allocator* m_heap;          // +0x58
+    Allocator* m_debug;
+    Allocator* m_solver;
+    void* m_userData;
+    hkUint32 m_refObjLocalStore;
+};
+
+class hkBaseObject
+{
+public:
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual_table_function__() {}
+};
+
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    void operator delete(void* p, hk_size_t nbytes)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
+    }
+    virtual ~hkReferencedObject() {}
+    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
+    virtual const void* getClassType() const;
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    hkUint32 m_memSizeAndRefCount;
+};
+
+// operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
+void ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete(void* p)
+{
+    if (p)
+    {
+        hkMemoryRouter::getInstance().heap().blockFree(p, 0xa0);
+    }
+}
+}   // namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_operator_delete
+
+// @f4 0x140643710
+namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_fcd86065_operator_call {
+// src: PC_PDB_2019 0x140643710
+// BSTScrapSet<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::SetForEachConstShimFunctor<<lambda_fcd86065518896d613a06576ac24d166>>::operator()
+
+namespace BSContainer { enum ForEachResult { kContinue = 1, kBreak = 0 }; }
+
+struct hknpBody {};
+
+struct RefrHandle { unsigned int m_bits; };
+
+struct SmartPtr;
+
+extern "C" {
+    bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(RefrHandle& aHandle, SmartPtr& aOut);
+    void ActiveTriggers_BodyLeftTrigger(hknpBody const& aBody, SmartPtr& aRef);
+}
+
+struct RefCounted
+{
+    void** m_vtable;
+    volatile long m_refCount;
+};
+struct TESObjectREFR_impl
+{
+    char m_pad[0x20];
+    RefCounted m_refCounted;
+};
+struct SmartPtr
+{
+    TESObjectREFR_impl* m_p;
+    SmartPtr() : m_p(0) {}
+    ~SmartPtr();
+};
+inline SmartPtr::~SmartPtr()
+{
+    if (m_p)
+    {
+        RefCounted* rc = &m_p->m_refCounted;
+        long prev = _InterlockedExchangeAdd(&rc->m_refCount, -1);
+        if (((prev - 1) & 0x3ff) == 0)
+            ((void (*)(RefCounted*))rc->m_vtable[1])(rc);
+    }
+}
+
+struct BodyHolder { hknpBody* m_pBody; };
+
+// Named functor type carrying the lambda tag in its decorated name.
+template<class Lambda> struct SetForEachConstShimFunctor
+{
+    BodyHolder* m_pHolder;
+    BSContainer::ForEachResult operator()(RefrHandle const& akKey, RefrHandle const&) const;
+};
+
+struct lambda_fcd86065518896d613a06576ac24d166 {};
+
+template<class Lambda>
+BSContainer::ForEachResult SetForEachConstShimFunctor<Lambda>::operator()(RefrHandle const& akKey, RefrHandle const&) const
+{
+    BodyHolder* holder = m_pHolder;
+    RefrHandle key;
+    key.m_bits = *(unsigned int const*)&akKey;
+    SmartPtr sp;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(key, sp);
+    ActiveTriggers_BodyLeftTrigger(*holder->m_pBody, sp);
+    return BSContainer::kContinue;
+}
+
+// Force instantiation so the decorated name is emitted.
+template struct SetForEachConstShimFunctor<lambda_fcd86065518896d613a06576ac24d166>;
+}   // namespace ns_BSTScrapSet_SetForEachConstShimFunctor_lambda_fcd86065_operator_call
+
+// @f4 0x140643780
+namespace ns_ActiveTriggers_RemoveFoundTrigger_operator_call {
+struct SmartPtr {
+    void* ptr;
+};
+
+struct TrapTriggerInfo {
+    uint32_t hTriggerRef;
+    uint32_t hHitRef;
+    uint8_t pad08[24];
+    uint32_t timer;
+};
+
+struct RefTarget {
+    virtual void unk00();
+    virtual void unk08();
+    long refCount;
+};
+
+void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* key, SmartPtr* result);
+void TESObjectREFR_Events_SendTriggerLeave(const SmartPtr& hit, const SmartPtr& trigger);
+
+namespace ActiveTriggers {
+struct RemoveFoundTrigger {
+    uint32_t hRemoveTrigger;
+
+    // src: PC_PDB_2019 0x140643780
+    int operator()(const TrapTriggerInfo& arOne, bool& arbDelete);
+};
+}
+
+int ActiveTriggers::RemoveFoundTrigger::operator()(const TrapTriggerInfo& arOne, bool& arbDelete)
+{
+    SmartPtr sphitref;
+    SmartPtr sptrigger;
+    bool equal = (arOne.hTriggerRef == hRemoveTrigger);
+    arbDelete = equal;
+    if (equal == true) {
+        sphitref.ptr = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&arOne.hTriggerRef, &sphitref);
+        sptrigger.ptr = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&arOne.hHitRef, &sptrigger);
+
+        if (sphitref.ptr != 0 && sptrigger.ptr != 0)
+            TESObjectREFR_Events_SendTriggerLeave(sphitref, sptrigger);
+
+        if (sptrigger.ptr != 0) {
+            RefTarget* target = (RefTarget*)((uint8_t*)sptrigger.ptr + 0x20);
+            if ((_InterlockedExchangeAdd(&target->refCount, (long)-1) - 1) & 0x3ff)
+                ;
+            else
+                target->unk08();
+        }
+
+        if (sphitref.ptr != 0) {
+            RefTarget* target = (RefTarget*)((uint8_t*)sphitref.ptr + 0x20);
+            if ((_InterlockedExchangeAdd(&target->refCount, (long)-1) - 1) & 0x3ff)
+                ;
+            else
+                target->unk08();
+        }
+    }
+    return 1;
+}
+}   // namespace ns_ActiveTriggers_RemoveFoundTrigger_operator_call
+
+// @f4 0x140643840
+namespace ns_TESTrapListener_scalar_deleting_dtor {
+struct MemoryManager;
+struct ZoneTarget;
+
+struct TESTrapListener
+{
+    const void* zoneListenerVtable;
+    ZoneTarget* activeTargets;
+    const void* trapListenerVtable;
+};
+
+extern const void* TESTrapListener_vftable[];
+extern const void* TESTrapListener_vftable_2[];
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void BGSZoneTargetListener_dtor(TESTrapListener* listener);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
+
+TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener, uint32_t flags)
+{
+    listener->zoneListenerVtable = TESTrapListener_vftable;
+    listener->trapListenerVtable = TESTrapListener_vftable_2;
+    BGSZoneTargetListener_dtor(listener);
+
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, listener, false);
+    }
+    return listener;
+}
+}   // namespace ns_TESTrapListener_scalar_deleting_dtor
+
+// @f4 0x1406438b0
+namespace ns_TrapEntry_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
+void ZoneEntry_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
+
+// Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
+void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
+{
+    ZoneEntry_dtor(object);
+    if (flags & 1)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_TrapEntry_scalar_deleting_dtor
+
+// @f4 0x140643910
+namespace ns_ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor {
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+// Returns memory to the game heap, setting the heap up first if needed.
+inline void GameHeapFree(void* memory)
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+}
+
+// Small-array block: one pointer inline (flag bit 31 set), otherwise on the heap.
+struct SmallPointerAllocator
+{
+    uint32_t capacityAndFlags;
+    uint32_t pad04;
+    union
+    {
+        void** heapItems;
+        void* localItems[1];
+    };  // 0x08
+
+    void** data() { return (capacityAndFlags & 0x80000000) ? localItems : heapItems; }
+};
+
+void BSTSmallArrayHeapAllocatorCore_Deallocate(SmallPointerAllocator* allocator);
+void BSTArrayBase_dtor(uint32_t* arrayBase);
+
+// Small pointer array: the block followed by the element count.
+struct SmallPointerArray
+{
+    SmallPointerAllocator allocator;  // 0x00
+    uint32_t size;                    // 0x10
+
+    ~SmallPointerArray()
+    {
+        if (allocator.data())
+        {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&allocator);
+            size = 0;
+        }
+        BSTArrayBase_dtor(&size);
+    }
+};
+
+// Heap object holding a small pointer array.
+struct PointerListHolder
+{
+    void* owner;
+    SmallPointerArray items;  // 0x08
+
+    PointerListHolder* ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor(uint32_t flags);
+};
+
+// Deleting destructor: frees the array's heap block, then the holder itself when asked to.
+PointerListHolder* PointerListHolder::ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor(uint32_t flags)
+{
+    items.~SmallPointerArray();
+    if (flags & 1)
+        GameHeapFree(this);
+    return this;
+}
+}   // namespace ns_ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor
+
+// @f4 0x1406439a0
+namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor {
+typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
+extern uint8_t hkBaseObject_vftable[];
+extern uint32_t hkMemoryRouter_s_memoryRouter;
+extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
+
+uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
+{
+  int64_t value1;
+
+  *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
+  if ((argument2 & 1) != 0) {
+    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    ((Callback3V)(*(uint64_t *)(**(int64_t **)(value1 + 0x58) + 0x10)))((uint64_t)(*(int64_t **)(value1 + 0x58)), (uint64_t)(argument1), (uint64_t)(0xa0));
+  }
+  return argument1;
+}
+}   // namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor
+
+// @f4 0x1406439e0
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Add {
+extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
+
+struct EntryTail {
+    uint32_t unk00;
+    uint32_t unk04;
+};
+
+struct Entry {
+    uint32_t id;
+    uint32_t value;
+    char unk08[0x18];
+    uint64_t extra;
+};
+
+void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(void* dest, const void* src);
+
+class EntryArray {
+public:
+    uint32_t Add(const Entry& src);
+
+    Entry* items;
+    uint32_t capacity;
+    uint32_t unk0C;
+    BSTArrayBase array;
+};
+
+uint32_t EntryArray::Add(const Entry& src)
+{
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
+    uint32_t index = array.AddUninitialized(functor, capacity, 0x28);
+    *(void**)&functor = (void*)BSTArrayBase_IAllocatorFunctor_vftable;
+    if (index != 0xFFFFFFFF) {
+        Entry* entry = &items[index];
+        if (entry) {
+            entry->id = src.id;
+            entry->value = src.value;
+            BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_ctor_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4(&entry->unk08, &src.unk08);
+            entry->extra = src.extra;
+        }
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Add
+
+// @f4 0x140643a80
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add {
+// The block of a BSTSmallArray: N bytes stored inline while the top bit of capacity is set.  src: RTTI
+template <uint32_t N>
+class BSTSmallArrayHeapAllocator {
+public:
+    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+
+    uint32_t capacity;  // 00
+    uint32_t pad04;
+    union {
+        void* heap;     // 08
+        char local[N];
+    };
+};
+
+// A BSTSmallArray of 4-byte items.
+struct SmallArray {
+    BSTSmallArrayHeapAllocator<4> allocator;  // 00
+    BSTArrayBase base;                        // 10
+
+    uint32_t BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& item);
+};
+
+// BSTSmallArray<T>::push_back: append a copy of `item`; returns its index, or -1 when the array could not grow.
+uint32_t SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add(const uint32_t& item)
+{
+    BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<4> > functor(&allocator);
+    uint32_t index = base.AddUninitialized(functor, allocator.capacity & 0x7fffffff, sizeof(uint32_t));
+    if (index != 0xffffffff)
+    {
+        new (static_cast<uint32_t*>(allocator.GetData()) + index) uint32_t(item);
+    }
+    return index;
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Add
+
+// @f4 0x140643b00
+namespace ns_BSTArray_AddUninitialized_TESTrapListener {
+struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
+
+// BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>
+struct ActiveTriggers_TrapTriggerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
+    uint32_t AddUninitialized();  // BSTArray::AddUninitialized  // src: modding community (Buffout 4 PDB)
+};
+
+// Makes room for one more item at the end (growing the block when needed); returns its index, or -1.
+uint32_t ActiveTriggers_TrapTriggerInfoArray::AddUninitialized()
+{
+    uint32_t currentCapacity = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    return BSTArrayBase::AddUninitialized(allocator, currentCapacity, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
+}
+}   // namespace ns_BSTArray_AddUninitialized_TESTrapListener
+
+// @f4 0x140643b40
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized {
+extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
+
+// src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
+uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+    uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
+    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
+    return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
+        *reinterpret_cast<BSTArrayBase::IAllocatorFunctor*>(callback), capacity, 0x4);
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_AddUninitialized
+
+// @f4 0x140643b80
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin_void {
+struct Cursor {
+    char* position;
+    void* owner;
+
+    Cursor() {}
+    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
+};
+
+struct Container {
+    char pad_00[8];
+    void* field_08;
+    char pad_10[8];
+    char* field_18;
+    char pad_20[8];
+    char* field_28;
+    char* field_30;
+};
+
+inline Cursor EmptyCursor(Container* container)
+{
+    char* begin = container->field_28;
+    if (container->field_18 != 0) {
+        char* limit = container->field_18 + 0x100;
+        if (begin >= limit) {
+            char* target = *reinterpret_cast<char**>(limit);
+            if (target != 0) {
+                begin = target;
+            }
+        }
+    }
+    return Cursor(begin, 0);
+}
+
+inline Cursor FilledCursor(Container* container)
+{
+    void* owner = container->field_08;
+    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+}
+
+// Builds a cursor from the container's two position fields and stores it in the result.
+Cursor* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin_void(Container* container, Cursor* result)
+{
+    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    return result;
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Begin_void
+
+// @f4 0x140643bf0
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Clear {
+struct BSTSmallArrayHeapAllocatorCore {
+    void Deallocate() throw();
+    unsigned int uiAllocSize : 31;
+    unsigned int uiUsingInternalBuffer : 1;
+    unsigned int pad04;
+    void* buffer;                       // heap block, or the inline storage
+};
+
+void BSTArrayBase_dtor(BSTArrayBase* base) throw();          // BSTArrayBase::~BSTArrayBase
+
+struct SmallArray {
+    BSTSmallArrayHeapAllocatorCore core;    // 0x00
+    BSTArrayBase base;                      // 0x10
+    uint32_t pad14;
+
+    ~SmallArray() throw()
+    {
+        void* data = core.uiUsingInternalBuffer ? (void*)&core.buffer : core.buffer;
+        if (data)
+        {
+            core.Deallocate();
+            base.size = 0;
+        }
+        BSTArrayBase_dtor(&base);
+    }
+};
+
+struct TrapTriggerInfo {
+    uint64_t handle;                    // 0x00
+    SmallArray triggers;      // 0x08
+    uint64_t pad20;
+};
+
+struct TrapTriggerArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void Clear(bool abFreeMemory);
+};
+
+// src: PC_PDB_2019 0x140643bf0
+void TrapTriggerArray::Clear(bool abFreeMemory)
+{
+    TrapTriggerInfo* items = (TrapTriggerInfo*)data;
+    if (items)
+    {
+        uint32_t count = size;
+        if (count)
+        {
+            TrapTriggerInfo* it = items;
+            for (size_t remaining = count; remaining; --remaining, ++it)
+                it->triggers.~SmallArray();
+        }
+        if (abFreeMemory)
+            Deallocate();
+        size = 0;
+    }
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Clear
+
+// @f4 0x140643c90
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear {
+// BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear: empties a small array that has a block: frees the block when asked, and zeroes the count.
+// src: reasoned (the shape of BSTArray with a small-array allocator; BSTArrayBase from the shared header)
+
+// The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
+struct SmallArrayAllocator {
+    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
+
+    uint32_t flags;  // 00
+    uint32_t unk04;  // 04
+    union {
+        void*    heap;   // 08
+        uint64_t local;  // 08, the start of the inline buffer
+    };
+};
+
+struct SmallArray {
+    void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory);
+
+    SmallArrayAllocator allocator;  // 00
+    BSTArrayBase              base;       // 10
+};
+
+void SmallArray::BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear(bool a_freeMemory)
+{
+    if (allocator.Data()) {
+        if (a_freeMemory) {
+            allocator.BSTSmallArrayHeapAllocatorCore_Deallocate();
+        }
+        base.size = 0;
+    }
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_Clear
+
+// @f4 0x140643cd0
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear {
+struct Block {
+    void* items[32];
+    Block* next;
+};
+
+struct BlockList {
+    uint64_t field_00;
+    Block* head;
+    Block** headSlot;
+    Block* current;
+    Block* freeList;
+    void** field_28;
+    void** cursor;
+    uint32_t count;
+};
+
+void BSTObjectArenaScrapAlloc_Deallocate(BlockList* list, Block* block);
+
+inline void DiscardBlock(BlockList* list, Block* block, Block* next, bool release)
+{
+    if (block == list->current) {
+        list->field_28 = 0;
+        list->cursor = 0;
+        list->headSlot = &list->head;
+        list->current = 0;
+    } else {
+        list->cursor = reinterpret_cast<void**>(next);
+    }
+    if (release) {
+        BSTObjectArenaScrapAlloc_Deallocate(list, block);
+    } else {
+        block->next = list->freeList;
+        list->freeList = list->head;
+    }
+    list->head = next;
+}
+
+// Releases the chained blocks of a list, optionally freeing them.
+void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear(BlockList* list, bool release)
+{
+    if (list->count != 0) {
+        do {
+            Block* block = list->head;
+            list->cursor += 1;
+            if (list->cursor >= block->items + 32)
+                DiscardBlock(list, block, block->next, release);
+            --list->count;
+        } while (list->count != 0);
+    }
+    if (list->head != 0) {
+        do {
+            DiscardBlock(list, list->head, list->head->next, release);
+        } while (list->head != 0);
+    }
+    list->current = 0;
+    list->field_28 = 0;
+    list->cursor = 0;
+    list->headSlot = &list->head;
+    if (release) {
+        while (list->freeList != 0) {
+            Block* next = list->freeList->next;
+            BSTObjectArenaScrapAlloc_Deallocate(list, list->freeList);
+            list->freeList = next;
+        }
+    }
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_Clear
+
+// @f4 0x140643e20
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront {
+// BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront: drops the oldest slot of a pool that keeps its slots in linked blocks of 32. When the first block is
+// used up it is unlinked and either given back to the allocator or kept on the free list; the pool starts over
+// when that block was also the last. The pool is a private stand-in.
+
+struct SlotBlock
+{
+    void* slots[32];
+    SlotBlock* next;
+};
+
+struct SlotPool
+{
+    void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock);
+
+    uint8_t unknown000[8];
+    SlotBlock* head;
+    SlotBlock** tail;
+    SlotBlock* current;
+    SlotBlock* freeBlocks;
+    void** writeCursor;
+    void** readCursor;
+    uint32_t count;
+};
+
+void BSTObjectArenaScrapAlloc_Deallocate(SlotPool* pool, SlotBlock* block);
+
+void SlotPool::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront(bool releaseBlock)
+{
+    ++readCursor;
+    if (readCursor >= head->slots + 32)
+    {
+        SlotBlock* next = head->next;
+        if (head == current)
+        {
+            tail = &head;
+            writeCursor = 0;
+            readCursor = 0;
+            current = 0;
+        }
+        else
+        {
+            readCursor = next->slots;
+        }
+        if (releaseBlock)
+        {
+            BSTObjectArenaScrapAlloc_Deallocate(this, head);
+        }
+        else
+        {
+            head->next = freeBlocks;
+            freeBlocks = head;
+        }
+        head = next;
+    }
+    --count;
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_ClearFront
+
+// @f4 0x140643eb0
+namespace ns_TESTrapListener_CreateZoneEntry {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
+
+struct Flags { uint32_t value; };
+
+struct Handle {
+    uint32_t value;
+    Handle(const Handle& o) : value(o.value) {}
+};
+
+class TrapBase_ZoneEntry_ctor {
+public:
+    TrapBase_ZoneEntry_ctor(Handle handle, Flags flags) throw();
+    virtual ~TrapBase_ZoneEntry_ctor();
+    char pad08[0x28 - 0x8];
+};
+
+class TrapEntry : public TrapBase_ZoneEntry_ctor {
+public:
+    TrapEntry(Handle handle, Flags flags) throw() : TrapBase_ZoneEntry_ctor(handle, flags) {}
+    virtual ~TrapEntry();
+    static void* operator new(size_t size)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    }
+};
+
+// src: RTTI (TESTrapListener, virtual slot 1)
+class TESTrapListener {
+public:
+    virtual void Unknown000();
+    TrapEntry* CreateZoneEntry(const Handle* handle, Flags flags);
+};
+
+TrapEntry* TESTrapListener::CreateZoneEntry(const Handle* handle, Flags flags)
+{
+    return new TrapEntry(*handle, flags);
+}
+}   // namespace ns_TESTrapListener_CreateZoneEntry
+
+// @f4 0x140643f40
+namespace ns_BSTArray_DestructItems_TESTrapListener {
+template<unsigned N>
+class BSTSmallArrayHeapAllocator {
+public:
+    unsigned capacityAndFlags;
+    union {
+        void* heap;
+        unsigned char local[N];
+    };
+    void* GetData() { return capacityAndFlags & 0x80000000u ? local : heap; }
+};
+
+extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocator<4>*) throw();
+extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void DestructItems(unsigned aiStartIndex, unsigned aiCount);
+public:
+    ~BSTArray() {
+        if (this->GetData()) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+template<class T, unsigned N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<N * sizeof(T)> > {};
+
+typedef BSTSmallArray<unsigned, 1> TriggerValues;
+
+class ActiveTriggers {
+public:
+    struct TrapTriggerInfo {
+        unsigned trap;
+        unsigned trigger;
+        TriggerValues values;
+        void* userData;
+    };
+};
+
+typedef ActiveTriggers::TrapTriggerInfo TrapTriggerInfo;
+
+template<>
+// src: PC_PDB_2019 0x140643f40
+void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
+{
+    TrapTriggerInfo* next = static_cast<TrapTriggerInfo*>(data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++next)
+        next->~TrapTriggerInfo();
+}
+}   // namespace ns_BSTArray_DestructItems_TESTrapListener
+
+// @f4 0x140643fd0
+namespace ns_BSPrecisionTimeStamp_ElapsedTime {
+// src: reasoned name — seconds-per-tick scale factor.
+extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
+
+// src: reasoned name — reads the performance counter.
+extern "C" int64_t BSPrecisionTimer_GetTimer() throw();
+
+struct TimedObject
+{
+    int64_t m_start;                     // 0x00
+};
+
+float BSPrecisionTimeStamp_ElapsedTime(TimedObject* self)
+{
+    float scale = BSPrecisionTimer_fFrequencyMSRecip;
+    int64_t now = BSPrecisionTimer_GetTimer();
+    return (float)(now - self->m_start) * scale;
+}
+}   // namespace ns_BSPrecisionTimeStamp_ElapsedTime
+
+// @f4 0x1406440d0
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve {
+extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable[];
+extern bool BSTArrayBase_InitialReserve(BSTArrayBase*, void*, uint32_t, uint32_t);
+
+// src: REASONED reserves the requested capacity using the allocator identified by RTTI.
+bool ReserveInlineArrayFor4ByteEntries(uint8_t* fields, uint32_t count) {
+    const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_4_vftable, fields};
+    return BSTArrayBase_InitialReserve(reinterpret_cast<BSTArrayBase*>(fields + 0x10), callback, count, 0x4);
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_InitialReserve
+
+// @f4 0x140644110
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems {
+struct ActiveTriggers_TrapTriggerInfo;  // ActiveTriggers::TrapTriggerInfo
+
+// BSTArray<ActiveTriggers::TrapTriggerInfo, BSTArrayHeapAllocator>
+struct ActiveTriggers_TrapTriggerInfoArray : BSTArrayHeapAllocator, BSTArrayBase {
+    void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
+};
+
+// Moves count items from srcIndex to destIndex inside the block.
+void ActiveTriggers_TrapTriggerInfoArray::MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    BSTArrayBase::MoveItems(data, destIndex, srcIndex, count, 40  /* sizeof(ActiveTriggers::TrapTriggerInfo) */);
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_MoveItems
+
+// @f4 0x140644140
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems {
+extern "C" void BSTArrayBase_MoveItems(BSTArrayBase* self, void* items, uint32_t destIndex, uint32_t srcIndex, uint32_t count, uint32_t itemSize);
+
+struct Array {
+    uint32_t flags;
+    uint32_t pad04;
+    void* data;
+    BSTArrayBase base;
+};
+
+extern "C" void BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems(Array* self, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
+{
+    void* items;
+    if ((self->flags & 0x80000000U) != 0) {
+        items = &self->data;
+    } else {
+        items = self->data;
+    }
+    BSTArrayBase_MoveItems(&self->base, items, destIndex, srcIndex, count, 4);
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_MoveItems
+
+// @f4 0x140644210
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove {
+template<unsigned N>
+class BSTSmallArrayHeapAllocator {
+public:
+    unsigned capacityAndFlags;
+    union {
+        void* heap;
+        unsigned char local[N];
+    };
+    void* GetData() { return capacityAndFlags & 0x80000000u ? local : heap; }
+};
+
+extern void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocator<4>*) throw();
+extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
+
+template<class T, class Allocator>
+class BSTArray : public Allocator, public BSTArrayBase {
+    void Remove(unsigned aiIndex, unsigned aiHowMany);
+public:
+    ~BSTArray() {
+        if (this->GetData()) {
+            BSTSmallArrayHeapAllocatorCore_Deallocate(this);
+            size = 0;
+        }
+        BSTArrayBase_dtor(this);
+    }
+};
+
+template<class T, unsigned N>
+class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<N * sizeof(T)> > {};
+
+typedef BSTSmallArray<unsigned, 1> TriggerValues;
+
+class ActiveTriggers {
+public:
+    struct TrapTriggerInfo {
+        unsigned trap;
+        unsigned trigger;
+        TriggerValues values;
+        void* userData;
+    };
+};
+
+typedef ActiveTriggers::TrapTriggerInfo TrapTriggerInfo;
+
+extern void BSTArray_DestructItems_TESTrapListener(void* self, unsigned int aiStartIndex, unsigned int aiCount);
+
+template<>
+// src: PC_PDB_2019 0x140644210
+void BSTArray<TrapTriggerInfo, BSTArrayHeapAllocator>::Remove(unsigned aiIndex, unsigned aiHowMany)
+{
+    if (aiHowMany == size) {
+        TrapTriggerInfo* next = static_cast<TrapTriggerInfo*>(data);
+        if (next) {
+            for (unsigned i = 0, count = size; i < count; ++i, ++next)
+                next->~TrapTriggerInfo();
+            size = 0;
+        }
+    } else {
+        BSTArray_DestructItems_TESTrapListener(this, aiIndex, aiHowMany);
+        MoveItems(data, aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(TrapTriggerInfo));
+        size -= aiHowMany;
+    }
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove
+
+// @f4 0x1406442e0
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt {
+extern void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove(void* self, uint32_t index, uint32_t count);
+
+uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
+{
+    ptrdiff_t idx = (*it - *self) / 40;
+    BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_Remove(self, static_cast<uint32_t>(idx), 1);
+    if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x10) == 0) {
+        *outIt = nullptr;
+    } else {
+        *outIt = *self + static_cast<uint32_t>(idx) * 40ULL;
+    }
+    return outIt;
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveAt
+
+// @f4 0x140644370
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_ActiveTriggers_TrapTriggerInfo {
+extern void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(void* self, uint32_t index, uint32_t count);
+
+uint8_t** BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_ActiveTriggers_TrapTriggerInfo(uint8_t** self, uint8_t** outIt, uint8_t* const* it)
+{
+    ptrdiff_t idx = (*it - *self) / 40;
+    BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(self, static_cast<uint32_t>(idx), 1);
+    if (*reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(self) + 0x10) == 0) {
+        *outIt = nullptr;
+    } else {
+        *outIt = *self + static_cast<uint32_t>(idx) * 40ULL;
+    }
+    return outIt;
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_BSTArrayIterator_ActiveTriggers_TrapTriggerInfo
+
+// @f4 0x140644400
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_u_int_u_int {
+struct StringBuffer;
+struct Record
+{
+    void* key;
+    uint32_t stringFlags;
+    StringBuffer* string;
+    void* values;
+    uint32_t valueCapacity;
+    uint32_t valueCount;
+};
+
+struct RecordArray
+{
+    Record* records;
+    uint32_t capacity;
+    uint32_t allocatorFlags;
+    uint32_t count;
+};
+
+void BSTArray_DestructItems_TESTrapListener(RecordArray* array, uint32_t index, uint32_t count);
+void BSTArrayBase_MoveItems(uint32_t* size, Record* records, uint32_t destination,
+                   uint32_t source, uint32_t moveCount, uint32_t elementSize);
+
+void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_u_int_u_int(RecordArray* array, uint32_t index, uint32_t count)
+{
+    const uint32_t following = array->count - index - count;
+    const uint32_t moveCount = following < count ? following : count;
+    BSTArray_DestructItems_TESTrapListener(array, index, count);
+    BSTArrayBase_MoveItems(&array->count, array->records, index, array->count - moveCount, moveCount, sizeof(Record));
+    array->count -= count;
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_RemoveFast_u_int_u_int
+
+// @f4 0x140644480
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_RemoveFast {
+// src: REASONED chooses inline or heap data, fills the removed range, and updates the element count.
+void EraseInlineRangeByMovingTailOfItemSize4(uint8_t* fields, uint32_t first, uint32_t count) {
+    BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);
+    uint32_t oldCount = entries->size;
+    uint32_t remaining = oldCount - first - count;
+    uint32_t moved = remaining < count ? remaining : count;
+    uint32_t from = oldCount - moved;
+    void* items = (*reinterpret_cast<const uint32_t*>(fields) & 0x80000000u)
+        ? fields + 8 : *reinterpret_cast<void**>(fields + 8);
+    entries->MoveItems(items, first, from, moved, 0x4);
+    entries->size -= count;
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_RemoveFast
+
+// @f4 0x1406444e0
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
+struct QueueNode
+{
+	uint8_t unk00[0x100];
+	QueueNode* next;
+};
+
+struct NodeQueue
+{
+	void* unk00;
+	QueueNode* head;
+	QueueNode** tailLink;
+	QueueNode* tail;
+	QueueNode* freeList;
+	QueueNode* unk28;
+	QueueNode* cursor;
+};
+
+void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
+
+// Removes the head node; frees it, or keeps it on the free list for reuse.
+void BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool release)
+{
+	QueueNode* node = queue->head;
+	QueueNode* next = node->next;
+	if (node == queue->tail)
+	{
+		queue->tailLink = &queue->head;
+		queue->unk28 = NULL;
+		queue->cursor = NULL;
+		queue->tail = NULL;
+	}
+	else
+	{
+		queue->cursor = next;
+	}
+	if (release)
+	{
+		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
+		queue->head = next;
+	}
+	else
+	{
+		node->next = queue->freeList;
+		QueueNode* reused = queue->head;
+		queue->head = next;
+		queue->freeList = reused;
+	}
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+
+// @f4 0x140644560
+namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_addHit {
+struct FormatState {
+    uint8_t unk00[0x90];
+    void* formatter;
+};
+
+struct FormatArg {
+    uint8_t unk00[0x40];
+    uint32_t data;
+};
+
+extern "C" int Find_hknpBody_lambda_3510f43e_BSTObjectArenaScrapAlloc_hknpBodyId_32(void* formatter, void* arg, uint32_t* outCode);
+extern "C" void hknpAnyHitCollector_addHit(FormatState* state, void* arg);
+
+void ActiveTriggers_hknpBSSpecificBodiesCollector_addHit(FormatState* state, void* arg)
+{
+    uint32_t code;
+    if (Find_hknpBody_lambda_3510f43e_BSTObjectArenaScrapAlloc_hknpBodyId_32(state->formatter, (uint8_t*)arg + 0x40, &code) != -1)
+        hknpAnyHitCollector_addHit(state, arg);
+}
+}   // namespace ns_ActiveTriggers_hknpBSSpecificBodiesCollector_addHit
+
+// @f4 0x1406445f0
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin_TESTrapListener {
+struct Cursor {
+    char* position;
+    void* owner;
+
+    Cursor() {}
+    Cursor(char* positionValue, void* ownerValue) : position(positionValue), owner(ownerValue) {}
+};
+
+struct Container {
+    char pad_00[8];
+    void* field_08;
+    char pad_10[8];
+    char* field_18;
+    char pad_20[8];
+    char* field_28;
+    char* field_30;
+};
+
+inline Cursor EmptyCursor(Container* container)
+{
+    char* begin = container->field_28;
+    if (container->field_18 != 0) {
+        char* limit = container->field_18 + 0x100;
+        if (begin >= limit) {
+            char* target = *reinterpret_cast<char**>(limit);
+            if (target != 0) {
+                begin = target;
+            }
+        }
+    }
+    return Cursor(begin, 0);
+}
+
+inline Cursor FilledCursor(Container* container)
+{
+    void* owner = container->field_08;
+    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+}
+
+// Builds a cursor from the container's two position fields and stores it in the result.
+Cursor* BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin_TESTrapListener(Container* container, Cursor* result)
+{
+    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    return result;
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_begin_TESTrapListener
+
+// @f4 0x140644660
+namespace ns_bhkTrapListener_contactPointAddedCallback {
+class bhkTrapListener;
+
+bool bhkTrapListener_contactPointAddedCallback(const bhkTrapListener*)
+{
+    return false;
+}
+}   // namespace ns_bhkTrapListener_contactPointAddedCallback
+
+// @f4 0x140644670
+namespace ns_bhkTrapListener_contactPointRemovedCallback {
+class bhkTrapListener;
+
+bool bhkTrapListener_contactPointRemovedCallback(const bhkTrapListener*)
+{
+    return false;
+}
+}   // namespace ns_bhkTrapListener_contactPointRemovedCallback
+
+// @f4 0x140644680
+namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end {
+struct Object;
+struct Arg1;
+
+struct Object
+{
+	unsigned __int64 u0;
+	char pad08[0x8];
+	unsigned int u10;
+};
+
+struct Arg1
+{
+	unsigned __int64 u0;
+};
+
+Arg1* BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end(Object* apThis, Arg1* apArg1)
+{
+	if (!apThis->u10)
+	{
+	apArg1->u0 = 0;
+	return apArg1;
+	}
+	apArg1->u0 = apThis->u0 + (((unsigned __int64)apThis->u10 * 5) * 8);
+	return apArg1;
+}
+}   // namespace ns_BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_end
+
+// @f4 0x1406446b0
+namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end {
+struct Cls {
+    uint32_t flags;
+    uint8_t unk04[4];
+    void* data;
+    uint32_t size;
+};
+
+extern "C" void** BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end(Cls* self, void** result)
+{
+    uint32_t count = self->size;
+    if (count == 0) {
+        *result = nullptr;
+        return result;
+    }
+    void* target;
+    if (self->flags & 0x80000000U) {
+        target = reinterpret_cast<uint8_t*>(self) + 8;
+    } else {
+        target = self->data;
+    }
+    *result = static_cast<uint8_t*>(target) + (static_cast<uint64_t>(count) << 2);
+    return result;
+}
+}   // namespace ns_BSTArray_hknpBodyId_BSTSmallArrayHeapAllocator_4_end
+
+// @f4 0x1406446f0
+namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end {
+struct Page
+{
+    unsigned char data[0x100];
+    Page* next;
+};
+
+struct Position
+{
+    Position(unsigned char* where, void* owner) : where(where), owner(owner) {}
+
+    unsigned char* where;
+    void* owner;
+};
+
+struct PagedBuffer
+{
+    uint8_t unknown000[0x18];
+    Page* page;
+    uint8_t unknown020[0x8];
+    unsigned char* start;
+
+    Position BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end() const;
+};
+
+Position PagedBuffer::BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end() const
+{
+    unsigned char* where = start;
+    if (page && where >= page->data + 0x100 && page->next)
+        where = page->next->data;
+    return Position(where, 0);
+}
+}   // namespace ns_BSTObjectArena_hknpBody_BSTObjectArenaScrapAlloc_32_end
+
+// @f4 0x140644730
+namespace ns_hknpQueryFilterData_setFromBody {
+struct Arg1;
+struct Object;
+
+struct Arg1
+{
+	char pad00[0x44];
+	unsigned int u44;
+	char pad48[0x28];
+	unsigned short u70;
+	char pad72[0x16];
+	unsigned __int64 u88;
+};
+
+struct Object
+{
+	unsigned short u0;
+	char pad02[0x2];
+	unsigned int u4;
+	unsigned __int64 u8;
+};
+
+void hknpQueryFilterData_setFromBody(Object* apThis, Arg1* apArg1)
+{
+	apThis->u0 = (unsigned short)apArg1->u70;
+	apThis->u4 = apArg1->u44;
+	unsigned __int64 v0 = apArg1->u88;
+	apThis->u8 = v0;
+}
+}   // namespace ns_hknpQueryFilterData_setFromBody
+
+// @f4 0x1429da010
+namespace ns_init_bhkConvert_vBS2HkScaleSC_TESTrapListener {
+extern float fBS2HkScaleSC_TESTrapListener;
+extern float vBS2HkScaleSC_TESTrapListener;
+extern float vBS2HkScaleSC_m128_f32_1_TESTrapListener;
+extern float vBS2HkScaleSC_m128_f32_2_TESTrapListener;
+
+void init_bhkConvert_vBS2HkScaleSC_TESTrapListener()
+{
+	vBS2HkScaleSC_TESTrapListener = fBS2HkScaleSC_TESTrapListener;
+	vBS2HkScaleSC_m128_f32_1_TESTrapListener = fBS2HkScaleSC_TESTrapListener;
+	vBS2HkScaleSC_m128_f32_2_TESTrapListener = fBS2HkScaleSC_TESTrapListener;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_TESTrapListener
+
+// @f4 0x1429da040
+namespace ns_init_bhkConvert_vHk2BSScaleSC_TESTrapListener {
+extern float fHk2BSScaleSC_TESTrapListener;
+extern float vHk2BSScaleSC_TESTrapListener;
+extern float vHk2BSScaleSC_m128_f32_1_TESTrapListener;
+extern float vHk2BSScaleSC_m128_f32_2_TESTrapListener;
+
+void init_bhkConvert_vHk2BSScaleSC_TESTrapListener()
+{
+	vHk2BSScaleSC_TESTrapListener = fHk2BSScaleSC_TESTrapListener;
+	vHk2BSScaleSC_m128_f32_1_TESTrapListener = fHk2BSScaleSC_TESTrapListener;
+	vHk2BSScaleSC_m128_f32_2_TESTrapListener = fHk2BSScaleSC_TESTrapListener;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_TESTrapListener
+
+// @f4 0x142b70690
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener {
+// A refcounted entry: dispatch table in front, the shared count behind it.
+struct TheType {
+    virtual void v0();
+    virtual void Destroy();
+    long field08;
+};
+
+// One slot of the global entry table: the entry pointer plus its padding.
+struct Slot {
+    TheType* node;
+    void* pad08;
+};
+
+// The global entry table; the sweep walks it from the last slot down to the first.
+extern Slot BSTSingletonSDMBase_pinstanceS_3;
+
+// Teardown sweep: drops one reference from every table entry and destroys the entries
+// whose reference count's low ten bits just reached zero.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener() {
+    int i = 0x1fffff;
+    Slot* it = (Slot*)&BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        TheType* node = (--it)->node;
+        if (node != 0) {
+            if ((_InterlockedDecrement(&node->field08) & 0x3ff) == 0) {
+                node->Destroy();
+            }
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTrapListener
+
+// @f4 0x142b706f0
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener
+
+// @f4 0x142b70700
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_2
+
+// @f4 0x142b70710
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_3
+
+// @f4 0x142b70720
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_4
+
+// @f4 0x142b70730
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESTrapListener_5
+
+// @f4 0x142b70740
+namespace ns_atexit_ActiveTriggers_ActiveTriggersA {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char ActiveTriggers_ActiveTriggersA;
+void BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_dtor(void *object);
+
+void atexit_ActiveTriggers_ActiveTriggersA() { BSTArray_ActiveTriggers_TrapTriggerInfo_BSTArrayHeapAllocator_dtor(&ActiveTriggers_ActiveTriggersA); }
+}   // namespace ns_atexit_ActiveTriggers_ActiveTriggersA
+
+// @f4 0x142b70750
+namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char AttachTechniqueM_at_8_TESTrapListener;
+void BSTScatterTableBase_dtor_BGSAttachTechniques_2(void *object);
+
+void atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener() { BSTScatterTableBase_dtor_BGSAttachTechniques_2(&AttachTechniqueM_at_8_TESTrapListener); }
+}   // namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_TESTrapListener

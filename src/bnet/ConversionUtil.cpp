@@ -1,0 +1,119 @@
+// Functions of bnet/ConversionUtil in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <thr/xtimec.h>
+#include <random>
+#include <stdint.h>
+#include <stdexcept>
+#include <new>
+#include <stdlib.h>
+#include <windows.h>
+#include <stdio.h>
+
+// @f4 0x14267fb40
+namespace ns_bnet_ConversionUtil_Base64DecodedSize {
+uint64_t base64_decode_bhvr_2(uint64_t, uint32_t, uint64_t, uint64_t);
+
+uint64_t bnet_ConversionUtil_Base64DecodedSize(uint64_t arg1, uint64_t arg2)
+{
+    uint32_t outputValue1;
+    outputValue1 = 0;
+    const uint64_t callResult1 = base64_decode_bhvr_2(arg1, 0, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
+    return callResult1;
+}
+}   // namespace ns_bnet_ConversionUtil_Base64DecodedSize
+
+// @f4 0x14267fcb0
+namespace ns_bnet_ConversionUtil_DecodeFromBase64 {
+extern "C" void *base64_decode_bhvr_2(void *a1, void *p, void *a2, unsigned int *out);
+extern "C" void bnet_impl_FixedVector_resize_7(void *a3, void *r);
+
+// src: reasoned name - resolves a position via the helper, then reports whether the second lookup found a slot.
+bool LookupFoundSlot(void *a1, void *a2, void *a3)
+{
+    unsigned int local58 = 0;
+    void *r = base64_decode_bhvr_2(a1, 0, a2, &local58);
+    bnet_impl_FixedVector_resize_7(a3, r);
+
+    void *p = *(void **)a3;
+    unsigned int local50 = 0;
+    if (p == *(void **)((char *)a3 + 8))
+        p = (char *)a3 + 0x20;
+
+    base64_decode_bhvr_2(a1, p, a2, &local50);
+    return local50 != 0;
+}
+}   // namespace ns_bnet_ConversionUtil_DecodeFromBase64
+
+// @f4 0x14267fd20
+namespace ns_bnet_ConversionUtil_EncodeToBase64 {
+extern "C" void bnet_impl_detail_FixedString_resize_9(void* obj, size_t count);
+extern "C" bool base64_encode_bhvr_2(void* obj, void* data, size_t size, size_t flags);
+
+struct BufferBlock
+{
+    void* data;
+    void* pad08;
+    void* end;
+    void* pad18;
+    void* inlineData;
+};
+
+bool bnet_ConversionUtil_EncodeToBase64(void* obj, size_t size, BufferBlock* block)
+{
+    size_t value = size;
+    size_t quotient = value / 3;
+    size_t remainder = value - quotient * 3;
+    size_t adjust = remainder == 0 ? 0 : 3 - remainder;
+    size_t padded = value + adjust;
+    bnet_impl_detail_FixedString_resize_9(block, padded / 3 * 4);
+    void* data = block->data;
+    void* target = block->end == data ? (void*)((uint8_t*)block + 0x20) : data;
+    base64_encode_bhvr_2(obj, target, size, 0);
+    return true;
+}
+}   // namespace ns_bnet_ConversionUtil_EncodeToBase64
+
+// @f4 0x14267feb0
+namespace ns_bnet_ConversionUtil_ToInt_char {
+extern void (*imp_atoi)(void);
+
+void bnet_ConversionUtil_ToInt(void)
+{
+    imp_atoi();
+    return;
+}
+}   // namespace ns_bnet_ConversionUtil_ToInt_char
+
+// @f4 0x14267fec0
+namespace ns_bnet_ConversionUtil_ToInt_wchar_t {
+// src: reasoned tail-call wrapper for _wtoi
+int __cdecl WtoiThunk(const wchar_t* str)
+{
+    return _wtoi(str);
+}
+}   // namespace ns_bnet_ConversionUtil_ToInt_wchar_t
+
+// @f4 0x14267fed0
+namespace ns_bnet_ConversionUtil_ToSizeType_char {
+extern const char string_2954[];
+
+uint64_t bnet_ConversionUtil_ToSizeType_char(const char* source)
+{
+    uint64_t value;
+    sscanf_s(source, string_2954, &value);
+    return value;
+}
+}   // namespace ns_bnet_ConversionUtil_ToSizeType_char
+
+// @f4 0x14267fef0
+namespace ns_bnet_ConversionUtil_ToSizeType_wchar_t {
+extern const wchar_t string_2955[];
+
+// Reasoned: parses a 64-bit value from the text.
+uint64_t bnet_ConversionUtil_ToSizeType_wchar_t(const wchar_t* text)
+{
+    uint64_t value;
+    swscanf_s(text, string_2955, &value);
+    return value;
+}
+}   // namespace ns_bnet_ConversionUtil_ToSizeType_wchar_t

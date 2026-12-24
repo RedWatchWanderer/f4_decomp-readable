@@ -1,0 +1,40 @@
+#include "f4_common.h"
+
+typedef int (*NvFunc)(uint64_t, uint32_t, uint32_t, uint64_t);
+
+extern int g_module_numApiInUse[];
+extern NvFunc nvapi_vtbl_215;
+extern NvFunc (*g_nvapi_lpNvAPI_gpuQueryInterface)(int);
+extern void (*g_nvapi_callStart)(int, uint64_t*);
+extern void (*g_nvapi_callReturn)(int, uint64_t, int);
+
+int ValidateModuleHandle_NVAPI_MODULE_ID(int);
+
+int NvAPI_EnumCustomDisplay(uint64_t a1, uint32_t a2, uint32_t a3, uint64_t a4)
+{
+    int s14 = 0;
+    g_module_numApiInUse[s14] = g_module_numApiInUse[s14] + 1;
+    int s18 = ValidateModuleHandle_NVAPI_MODULE_ID(s14);
+    if (s18 != 0) {
+        g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
+        return s18;
+    }
+    if (nvapi_vtbl_215 == 0 && g_nvapi_lpNvAPI_gpuQueryInterface != 0) {
+        nvapi_vtbl_215 = g_nvapi_lpNvAPI_gpuQueryInterface(0x42892957);
+    }
+    if (nvapi_vtbl_215 == 0) {
+        g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
+        return -3;
+    }
+    NvFunc pc1 = nvapi_vtbl_215;
+    uint64_t s20 = 0;
+    if (g_nvapi_callStart != 0) {
+        g_nvapi_callStart(0x42892957, &s20);
+    }
+    s18 = pc1(a1, a2, a3, a4);
+    if (g_nvapi_callReturn != 0) {
+        g_nvapi_callReturn(0x42892957, s20, s18);
+    }
+    g_module_numApiInUse[s14] = g_module_numApiInUse[s14] - 1;
+    return s18;
+}

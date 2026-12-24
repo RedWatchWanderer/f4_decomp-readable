@@ -1,0 +1,40 @@
+// Functions of Umbra/LineSegmentQuery in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <string.h>
+#include <xmmintrin.h>
+#include <emmintrin.h>
+#include <cstdint>
+#include <math.h>
+#include <cmath>
+#include "NiPoint3.h"
+
+// @f4 0x1428a9060
+namespace ns_Umbra_LineSegmentQuery_operator_assign {
+// A 64-byte block kept in 8-byte aligned storage.
+struct Umbra_LineSegmentQuery_operator_assign_Block
+{
+    uint64_t data[8];
+};
+
+inline Umbra_LineSegmentQuery_operator_assign_Block* Umbra_LineSegmentQuery_operator_assign_Align(void* storage)
+{
+    return !storage ? NULL : (Umbra_LineSegmentQuery_operator_assign_Block*)(((uintptr_t)storage + 7) & ~(uintptr_t)7);
+}
+
+// Reasoned: copies the block held in one aligned storage into another; returns the destination storage.
+void* Umbra_LineSegmentQuery_operator_assign(void* destination, void* source)
+{
+    *Umbra_LineSegmentQuery_operator_assign_Align(destination) = *Umbra_LineSegmentQuery_operator_assign_Align(source);
+    return destination;
+}
+}   // namespace ns_Umbra_LineSegmentQuery_operator_assign
+
+// @f4 0x1428b86c0
+namespace ns_Umbra_LineSegmentQuery_setObjectSet {
+// Writes value at +0x20 of the pointer rounded up to 8 bytes.
+void Umbra_LineSegmentQuery_setObjectSet(char* pointer, void* value)
+{
+    char* base = !pointer ? 0 : reinterpret_cast<char*>((reinterpret_cast<uintptr_t>(pointer) + 7) & ~static_cast<uintptr_t>(7));
+    *reinterpret_cast<void**>(base + 0x20) = value;
+}
+}   // namespace ns_Umbra_LineSegmentQuery_setObjectSet

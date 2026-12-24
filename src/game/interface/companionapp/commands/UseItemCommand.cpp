@@ -1,0 +1,930 @@
+// Functions of game/interface/companionapp/commands/UseItemCommand in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+#include "BSTArray.h"
+#include <intrin.h>
+
+// @f4 0x1409fc640
+namespace ns_lambda_3917b636_operator_call_UseItemCommand {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_3917b636_operator_call_UseItemCommand(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_UseItemCommand
+
+// @f4 0x1409fc690
+namespace ns_lambda_4b841932_operator_call_UseItemCommand {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_UseItemCommand(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_UseItemCommand
+
+// @f4 0x1409fc6e0
+namespace ns_UseItemCommand_ctor {
+struct Object
+{
+	void** pVtable;
+	char pad08[0x20];
+	unsigned __int64 u28;
+	unsigned int u30;
+};
+extern void* UseItemCommand_vftable[];
+void PipboyCommand_ctor(Object* apThis);
+
+Object* UseItemCommand_ctor(Object* apThis)
+{
+	PipboyCommand_ctor(apThis);
+	apThis->pVtable = UseItemCommand_vftable;
+	apThis->u28 = 0;
+	apThis->u30 = 0;
+	return apThis;
+}
+}   // namespace ns_UseItemCommand_ctor
+
+// @f4 0x1409fc710
+namespace ns_UseItemCommand_Init {
+uint64_t Json_Value_operator_index_jsoncpp(uint64_t, uint32_t);
+uint64_t Json_Value_asUInt(uint64_t);
+
+uint64_t UseItemCommand_Init(uint64_t arg1, uint64_t arg2)
+{
+    const uint64_t callResult1 = Json_Value_operator_index_jsoncpp(arg2, 0);
+    const uint64_t callResult2 = Json_Value_asUInt(callResult1);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = static_cast<uint32_t>(callResult2);
+    const uint64_t callResult3 = Json_Value_operator_index_jsoncpp(arg2, 1);
+    const uint64_t callResult4 = Json_Value_asUInt(callResult3);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = static_cast<uint32_t>(callResult4);
+    const uint64_t callResult5 = Json_Value_operator_index_jsoncpp(arg2, 2);
+    const uint64_t callResult6 = Json_Value_asUInt(callResult5);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x30) = static_cast<uint32_t>(callResult6);
+    return callResult6;
+}
+}   // namespace ns_UseItemCommand_Init
+
+// @f4 0x1409fc780
+namespace ns_UseItemCommand_DoValidate {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+struct CountTable;
+struct Entry;
+
+struct Request {
+    uint8_t unk00[8];
+    uint32_t id;
+    uint8_t unk0c[0x1c];
+    uint32_t formId;
+    uint32_t required;
+    uint32_t expected;
+};
+
+extern uint8_t* BSTSingletonSDMBase_pinstanceS_40;
+extern CountTable* BSTSingletonSDMBase_pinstanceS_49;
+
+uint32_t PipboyInventoryData_QInventoryVersion(void* source);
+bool BGSInventoryInterface_IsValidHandle(uint32_t* formId);
+Entry* BGSInventoryInterface_RequestInventoryItem(CountTable* table, uint32_t* formId);
+uint32_t BGSInventoryItem_GetStackCount(Entry* entry);
+void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32_t flags);
+
+static __forceinline bool IsSatisfied(Request* request)
+{
+    bool satisfied = request->expected == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_40 + 0x358);
+    if (satisfied) {
+        if (BGSInventoryInterface_IsValidHandle(&request->formId)) {
+            Entry* entry = BGSInventoryInterface_RequestInventoryItem(BSTSingletonSDMBase_pinstanceS_49, &request->formId);
+            satisfied = BGSInventoryItem_GetStackCount(entry) > request->required;
+        } else {
+            satisfied = false;
+        }
+    }
+    return satisfied;
+}
+
+void* UseItemCommand_DoValidate(Request* request)
+{
+    bool satisfied = IsSatisfied(request);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    if (memory)
+        return PipboyCommandResult_ctor(memory, request->id, satisfied, 0);
+    return 0;
+}
+}   // namespace ns_UseItemCommand_DoValidate
+
+// @f4 0x1409fc840
+namespace ns_UseItemCommand_DoExecute {
+struct BSFixedString
+{
+    const char* data;
+    bool operator==(const BSFixedString& other) const { return data == other.data; }
+};
+
+struct TESForm
+{
+    const void* const* vtable;
+    void* sourceFiles;
+    uint32_t flags;
+    uint32_t formID;
+    uint16_t inGameFormFlags;
+    uint8_t formType;
+};
+
+// Pooled heap used for small game objects.
+struct HeapManager;
+extern HeapManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
+void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
+
+struct FormLookup
+{
+    TESForm* BGSInventoryInterface_GetObjectA(const uint32_t* id);
+};
+extern FormLookup* BSTSingletonSDMBase_pinstanceS_49;
+
+struct MenuState
+{
+    int32_t GetUnk1a8() const { return *reinterpret_cast<const int32_t*>(reinterpret_cast<const char*>(this) + 0x1a8); }
+    bool GetUnk1c6() const { return *(reinterpret_cast<const char*>(this) + 0x1c6) != 0; }
+    bool GetUnk1c7() const { return *(reinterpret_cast<const char*>(this) + 0x1c7) != 0; }
+    bool PipboyManager_QPipboyActive();
+    void PipboyManager_PlayPipboyOpenAnim(const BSFixedString& menuName);
+};
+extern MenuState* BSTSingletonSDMBase_pinstanceS_76;
+
+struct ActiveFormManager
+{
+    TESForm*& Unka40() { return *reinterpret_cast<TESForm**>(reinterpret_cast<char*>(this) + 0xa40); }
+    bool PowerArmor_QActorInPowerArmor();
+    bool PlayerCharacter_IsHolotapePlaying(bool value);
+    void PlayerCharacter_PauseHolotape(bool value);
+    void PlayerCharacter_StopHolotape(bool value);
+    void PlayerCharacter_PlayHolotape(bool value);
+};
+extern ActiveFormManager* pPlayer_2;
+
+const BSFixedString& BSFixedString_QEmptyString();
+const BSFixedString& InterfaceStrings_QPipboyMenu();
+const BSFixedString& BGSNote_GetNoteProgram(TESForm* form);
+void* BGSNote_GetNoteTerminal(TESForm* form);
+void PipboyInventoryMenu_UseItem(uint32_t id, uint32_t extra, bool* first, bool* second);
+
+struct Message
+{
+    Message* PipboyCommandResult_ctor(uint32_t value, bool flag, bool extra);
+};
+
+struct Request
+{
+    uint64_t unk00;
+    uint32_t unk08;
+    uint32_t unk0c;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint32_t unk28;
+    uint32_t unk2c;
+    Message* UseItemCommand_DoExecute();
+};
+
+Message* Request::UseItemCommand_DoExecute()
+{
+    bool first = false;
+    bool second = false;
+    MenuState* menus = BSTSingletonSDMBase_pinstanceS_76;
+    if (!menus->GetUnk1c6() && !menus->GetUnk1c7() && menus->GetUnk1a8() == 0)
+    {
+        bool handled = false;
+        TESForm* form = BSTSingletonSDMBase_pinstanceS_49->BGSInventoryInterface_GetObjectA(&unk28);
+        if (form && form->formType == 0x32)
+        {
+            const BSFixedString& empty = BSFixedString_QEmptyString();
+            if (BGSNote_GetNoteProgram(form) == empty && !BGSNote_GetNoteTerminal(form))
+            {
+                if (pPlayer_2->PowerArmor_QActorInPowerArmor() || pPlayer_2->Unka40() == form)
+                {
+                    if (pPlayer_2->Unka40() == form && pPlayer_2->PlayerCharacter_IsHolotapePlaying(false))
+                    {
+                        pPlayer_2->PlayerCharacter_PauseHolotape(false);
+                    }
+                    else
+                    {
+                        if (pPlayer_2->Unka40())
+                            pPlayer_2->PlayerCharacter_StopHolotape(false);
+                        pPlayer_2->Unka40() = form;
+                        pPlayer_2->PlayerCharacter_PlayHolotape(false);
+                    }
+                    handled = true;
+                }
+            }
+            else if (!BSTSingletonSDMBase_pinstanceS_76->PipboyManager_QPipboyActive())
+            {
+                MenuState* state = BSTSingletonSDMBase_pinstanceS_76;
+                state->PipboyManager_PlayPipboyOpenAnim(InterfaceStrings_QPipboyMenu());
+            }
+        }
+        if (!handled)
+            PipboyInventoryMenu_UseItem(unk28, unk2c, &first, &second);
+    }
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    if (memory)
+        return static_cast<Message*>(memory)->PipboyCommandResult_ctor(unk08, first, false);
+    return 0;
+}
+}   // namespace ns_UseItemCommand_DoExecute
+
+// @f4 0x1409fca10
+namespace ns_lambda_9ace8be9_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_2;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_9ace8be9_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_9ace8be9_operator_call
+
+// @f4 0x1409fca90
+namespace ns_lambda_518361f4_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_518361f4_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_518361f4_operator_call
+
+// @f4 0x1409fcb10
+namespace ns_lambda_e27e7903_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_4;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_e27e7903_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_e27e7903_operator_call
+
+// @f4 0x1409fcb90
+namespace ns_lambda_ca37d282_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_23;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_TES_2(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_ca37d282_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_TES_2(BSTSingletonSDMBase_pinstanceS_23->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_ca37d282_operator_call
+
+// @f4 0x1409fcc10
+namespace ns_lambda_26992ee9_operator_call {
+class RegistryItem;
+
+// src: reasoned name. A singleton whose table at +0x200 receives registrations.
+struct RegistryHost {
+    char unk000[0x200];
+    char table[1];  // 200
+};
+
+// src: reasoned name. A functor carrying the id under which items are registered.
+struct RegistryKey {
+    uint32_t id;  // 00
+};
+
+extern RegistryHost* BSTSingletonSDMBase_pinstanceS_16;  // the host singleton
+
+void BSResource_Streamer_RescheduleEntry_TES(void* table, RegistryItem* item, uint32_t id);  // registers item under id
+
+// src: reasoned name (one instance of a registration functor template). Registers a non-null item with the
+// host's table under the functor's id; returns false so the caller's walk goes on.
+bool lambda_26992ee9_operator_call(const RegistryKey* key, RegistryItem* const& item)
+{
+    RegistryItem* entry = item;
+    if (entry) {
+        BSResource_Streamer_RescheduleEntry_TES(BSTSingletonSDMBase_pinstanceS_16->table, entry, key->id);
+    }
+    return false;
+}
+}   // namespace ns_lambda_26992ee9_operator_call
+
+// @f4 0x1409fcca0
+namespace ns_lambda_03fe2511_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_03fe2511_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_03fe2511_operator_call
+
+// @f4 0x1409fccc0
+namespace ns_lambda_03fe2511_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_03fe2511_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, object);
+    return true;
+}
+}   // namespace ns_lambda_03fe2511_helper_func_cdecl
+
+// @f4 0x1409fcd10
+namespace ns_lambda_a6f973bc_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_a6f973bc_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_a6f973bc_operator_call
+
+// @f4 0x1409fcd60
+namespace ns_lambda_a6f973bc_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_a6f973bc_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_a6f973bc_helper_func_cdecl
+
+// @f4 0x1409fcdc0
+namespace ns_lambda_f1d8497a_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_f1d8497a_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_f1d8497a_operator_call
+
+// @f4 0x1409fce10
+namespace ns_lambda_f1d8497a_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_f1d8497a_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_f1d8497a_helper_func_cdecl
+
+// @f4 0x1409fce70
+namespace ns_lambda_59f19ae6_operator_call {
+// The singleton is BSResource::EntryDB for BSTextureDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_23;
+extern void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_59f19ae6_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, handle);
+    return true;
+}
+}   // namespace ns_lambda_59f19ae6_operator_call
+
+// @f4 0x1409fce90
+namespace ns_lambda_59f19ae6_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_23;
+void BSResource_EntryDB_BSTextureDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_59f19ae6_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSTextureDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_23, object);
+    return true;
+}
+}   // namespace ns_lambda_59f19ae6_helper_func_cdecl
+
+// @f4 0x1409fcec0
+namespace ns_lambda_eae61cca_operator_call {
+// The singleton is BSResource::EntryDB for BSMaterialDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_16;
+extern void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_eae61cca_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, handle);
+    return true;
+}
+}   // namespace ns_lambda_eae61cca_operator_call
+
+// @f4 0x1409fcee0
+namespace ns_lambda_eae61cca_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_16;
+void BSResource_EntryDB_BSMaterialDB_DBTraits_Force(void* manager, void* object);
+
+// Hands the object to the global manager and reports success.
+bool lambda_eae61cca_helper_func_cdecl(void* object) {
+    BSResource_EntryDB_BSMaterialDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_16, object);
+    return true;
+}
+}   // namespace ns_lambda_eae61cca_helper_func_cdecl
+
+// @f4 0x1409fcf20
+namespace ns_UseItemCommand_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void PipboyCommand_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
+void* UseItemCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
+{
+    PipboyCommand_dtor(apArg1, apArg2);
+    if ((apArg2 & 1) != 0)
+    {
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+    }
+    return apArg1;
+}
+}   // namespace ns_UseItemCommand_scalar_deleting_dtor
+
+// @f4 0x142a77060
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand
+
+// @f4 0x142a77090
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UseItemCommand {
+void BSReadWriteLock_ctor(void* object);
+extern char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UseItemCommand()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_UseItemCommand
+
+// @f4 0x142a770a0
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UseItemCommand {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UseItemCommand
+
+// @f4 0x142a770f0
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand
+
+// @f4 0x142a77100
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2
+
+// @f4 0x142a77110
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3
+
+// @f4 0x142a77120
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4
+
+// @f4 0x142a77130
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5 {
+void atexit_atonexit(void* object);
+extern char atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5;
+
+void init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5
+
+// @f4 0x142a77140
+namespace ns_init_DEG_15_UseItemCommand {
+extern float DEG_1_UseItemCommand;
+extern float real_41700000;
+extern float DEG_15_UseItemCommand;
+
+void init_DEG_15_UseItemCommand()
+{
+	DEG_15_UseItemCommand = real_41700000 * DEG_1_UseItemCommand;
+}
+}   // namespace ns_init_DEG_15_UseItemCommand
+
+// @f4 0x142a77160
+namespace ns_init_DEG_1_UseItemCommand {
+extern float DEG_TO_RAD_UseItemCommand;
+extern float DEG_1_UseItemCommand;
+
+void init_DEG_1_UseItemCommand()
+{
+    DEG_1_UseItemCommand = DEG_TO_RAD_UseItemCommand;
+}
+}   // namespace ns_init_DEG_1_UseItemCommand
+
+// @f4 0x142a77180
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UseItemCommand {
+extern unsigned char EmptyIdentifierSC_UseItemCommand[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_UseItemCommand()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_UseItemCommand, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_UseItemCommand
+
+// @f4 0x142a77190
+namespace ns_init_bhkConvert_fBS2HkScaleSC_UseItemCommand {
+extern float fHk2BSScaleSC_UseItemCommand;
+extern float fBS2HkScaleSC_UseItemCommand;
+
+float init_bhkConvert_fBS2HkScaleSC_UseItemCommand()
+{
+    fBS2HkScaleSC_UseItemCommand = 1.0f / fHk2BSScaleSC_UseItemCommand;
+    return 1.0f / fHk2BSScaleSC_UseItemCommand;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_UseItemCommand
+
+// @f4 0x142a771b0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_UseItemCommand {
+extern float DEG_15_UseItemCommand;
+extern float fMaxAngleToConsiderForwardC_UseItemCommand;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_UseItemCommand()
+{
+    fMaxAngleToConsiderForwardC_UseItemCommand = DEG_15_UseItemCommand;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_UseItemCommand
+
+// @f4 0x142a771d0
+namespace ns_init_Movement_Constants_fSmallAngleS_UseItemCommand {
+extern float DEG_1_UseItemCommand;
+extern float fSmallAngleS_UseItemCommand;
+
+void init_Movement_Constants_fSmallAngleS_UseItemCommand()
+{
+    fSmallAngleS_UseItemCommand = DEG_1_UseItemCommand;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_UseItemCommand
+
+// @f4 0x142a771f0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UseItemCommand {
+extern float DEG_1_UseItemCommand;
+extern float fSmallAngleSpeedS_UseItemCommand;
+
+void init_Movement_Constants_fSmallAngleSpeedS_UseItemCommand()
+{
+    fSmallAngleSpeedS_UseItemCommand = DEG_1_UseItemCommand;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_UseItemCommand
+
+// @f4 0x142a77210
+namespace ns_init_bhkConvert_vBS2HkScaleSC_UseItemCommand {
+extern float fBS2HkScaleSC_UseItemCommand;
+extern float vBS2HkScaleSC_UseItemCommand;
+extern float vBS2HkScaleSC_m128_f32_1_UseItemCommand;
+extern float vBS2HkScaleSC_m128_f32_2_UseItemCommand;
+
+void init_bhkConvert_vBS2HkScaleSC_UseItemCommand()
+{
+	vBS2HkScaleSC_UseItemCommand = fBS2HkScaleSC_UseItemCommand;
+	vBS2HkScaleSC_m128_f32_1_UseItemCommand = fBS2HkScaleSC_UseItemCommand;
+	vBS2HkScaleSC_m128_f32_2_UseItemCommand = fBS2HkScaleSC_UseItemCommand;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_UseItemCommand
+
+// @f4 0x142a77240
+namespace ns_init_bhkConvert_vHk2BSScaleSC_UseItemCommand {
+extern float fHk2BSScaleSC_UseItemCommand;
+extern float vHk2BSScaleSC_UseItemCommand;
+extern float vHk2BSScaleSC_m128_f32_1_UseItemCommand;
+extern float vHk2BSScaleSC_m128_f32_2_UseItemCommand;
+
+void init_bhkConvert_vHk2BSScaleSC_UseItemCommand()
+{
+	vHk2BSScaleSC_UseItemCommand = fHk2BSScaleSC_UseItemCommand;
+	vHk2BSScaleSC_m128_f32_1_UseItemCommand = fHk2BSScaleSC_UseItemCommand;
+	vHk2BSScaleSC_m128_f32_2_UseItemCommand = fHk2BSScaleSC_UseItemCommand;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_UseItemCommand
+
+// @f4 0x142bc78a0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UseItemCommand
+
+// @f4 0x142bc7900
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand
+
+// @f4 0x142bc7910
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_2
+
+// @f4 0x142bc7920
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_3
+
+// @f4 0x142bc7930
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_4
+
+// @f4 0x142bc7940
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_UseItemCommand_5

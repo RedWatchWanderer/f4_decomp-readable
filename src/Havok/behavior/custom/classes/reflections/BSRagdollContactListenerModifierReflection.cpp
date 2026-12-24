@@ -1,0 +1,104 @@
+// Functions of Havok/behavior/custom/classes/reflections/BSRagdollContactListenerModifierReflection in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <stdint.h>
+
+// @f4 0x141df1fa0
+namespace ns_finishLoadedObjectBSRagdollContactListenerModifier {
+// Same code as 0x1414d8440 (matched). Original name unknown.
+
+void BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(void* apThis);
+
+void finishLoadedObjectBSRagdollContactListenerModifier(void* apThis)
+{
+	if (apThis)
+		BSRagdollContactListenerModifier_ctor_hkFinishLoadedObjectFlag(apThis);
+}
+}   // namespace ns_finishLoadedObjectBSRagdollContactListenerModifier
+
+// @f4 0x141df1fc0
+namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier {
+// Same code as 0x14174c600 (matched). Original name unknown.
+
+struct Object;
+
+struct Object
+{
+    virtual void vf0(int);
+};
+
+void cleanupLoadedObjectBSRagdollContactListenerModifier(Object* apArg1)
+{
+    apArg1->vf0(0);
+}
+}   // namespace ns_cleanupLoadedObjectBSRagdollContactListenerModifier
+
+// @f4 0x141df1fd0
+namespace ns_getVtableBSRagdollContactListenerModifier {
+// src: PC_PDB_2019 0x141df1fd0
+//
+// A generated vtable getter: it builds one default object of the type with the
+// finish-loaded flag clear and reports the first word of it, which is the type's
+// virtual table pointer.
+
+class hkFinishLoadedObjectFlag
+{
+public:
+	int m_flag;
+};
+
+class BSRagdollContactListenerModifier
+{
+public:
+	BSRagdollContactListenerModifier(hkFinishLoadedObjectFlag flag);
+
+	unsigned char m_state[0x78];
+};
+
+void* getVtableBSRagdollContactListenerModifier()
+{
+	hkFinishLoadedObjectFlag flag;
+	flag.m_flag = 0;
+	BSRagdollContactListenerModifier obj(flag);
+	return *(void**)(&obj);
+}
+}   // namespace ns_getVtableBSRagdollContactListenerModifier
+
+// @f4 0x142b08200
+namespace ns_init_BSRagdollContactListenerModifierClass {
+extern unsigned char BSRagdollContactListenerModifierClass_Members[];
+extern unsigned char hkbModifierClass_2[];
+extern unsigned char BSRagdollContactListenerModifierClass[];
+
+void hkClass_ctor(void*, const char*, void*, uint32_t, int64_t, int, int64_t, int, void*, uint32_t, int64_t, int64_t, int, int);
+
+void init_BSRagdollContactListenerModifierClass()
+{
+    hkClass_ctor(BSRagdollContactListenerModifierClass, "BSRagdollContactListenerModifier", hkbModifierClass_2, 120, 0, 0, 0, 0, BSRagdollContactListenerModifierClass_Members, 3, 0, 0, 0, 0);
+}
+}   // namespace ns_init_BSRagdollContactListenerModifierClass
+
+// @f4 0x142b08270
+namespace ns_init_BSRagdollContactListenerModifierTypeInfo {
+extern const void* BSRagdollContactListenerModifierTypeInfo;
+extern const void* BSRagdollContactListenerModifierTypeInfo_m_scopedName;
+extern void (*BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunction)();
+extern void (*BSRagdollContactListenerModifierTypeInfo_m_cleanupLoadedObjectFunction)();
+extern void* BSRagdollContactListenerModifierTypeInfo_m_vtable;
+extern unsigned __int64 BSRagdollContactListenerModifierTypeInfo_m_size;
+extern char string_2153[];
+extern char string_2154[];
+void* getVtableBSRagdollContactListenerModifier_BSRagdollContactListenerModifierReflecti();
+void finishLoadedObjectBSRagdollContactListenerModifier();
+void cleanupLoadedObjectBSRagdollContactListenerModifier();
+
+void init_BSRagdollContactListenerModifierTypeInfo()
+{
+	void* pResult = getVtableBSRagdollContactListenerModifier_BSRagdollContactListenerModifierReflecti();
+	BSRagdollContactListenerModifierTypeInfo = string_2153;
+	BSRagdollContactListenerModifierTypeInfo_m_scopedName = string_2154;
+	BSRagdollContactListenerModifierTypeInfo_m_finishLoadedObjectFunction = finishLoadedObjectBSRagdollContactListenerModifier;
+	BSRagdollContactListenerModifierTypeInfo_m_cleanupLoadedObjectFunction = cleanupLoadedObjectBSRagdollContactListenerModifier;
+	BSRagdollContactListenerModifierTypeInfo_m_vtable = pResult;
+	BSRagdollContactListenerModifierTypeInfo_m_size = 0x78;
+}
+}   // namespace ns_init_BSRagdollContactListenerModifierTypeInfo

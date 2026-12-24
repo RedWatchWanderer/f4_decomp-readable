@@ -1,0 +1,1584 @@
+// Functions of shared/tesforms/world/TESObjectCELL in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "NiPoint3.h"
+#include <float.h>
+#include <math.h>
+#include "BSTArray.h"
+#include <new>
+#include "BSSpinLock.h"
+#include <intrin.h>
+#include "BaseFormComponent.h"
+#include "BSFixedString.h"
+#include "TESForm.h"
+#include <atomic>
+#include <string.h>
+
+// @f4 0x1403ad0e0
+namespace ns_TESObjectCELL_Load {
+// src: RTTI (TESObjectCELL, virtual slot 9 = Load). Reads a cell record from the
+// plugin file chunk by chunk; most extra-data chunks go to the extra data list.
+
+struct TESFile
+{
+    uint64_t unk000[87];
+    uint32_t chunkSize;          // +0x2b8
+    uint32_t unk2bc;
+    uint32_t loadOrderIndex;     // +0x2c0
+};
+
+struct CellGameSettings
+{
+    uint8_t unk0000[0x100a];
+    bool    keepFlag40;          // +0x100a
+};
+
+struct ExteriorData
+{
+    int32_t  cellX;              // +0x00
+    int32_t  cellY;              // +0x04
+    uint8_t* heights;            // +0x08
+    void*    navData;            // +0x10
+    float    maxHeight;          // +0x18
+    float    worldX;             // +0x1c
+    float    worldY;             // +0x20
+    uint8_t  flags;              // +0x24
+};
+
+struct CellGrid
+{
+    int32_t x;
+    int32_t y;
+    uint8_t flags;
+};
+
+struct CellLighting
+{
+    uint32_t unk00[2];
+    uint32_t ambient;            // +0x08
+    uint32_t unk0c[15];
+    uint32_t directional;        // +0x48
+    uint32_t unk4c[3];
+    uint32_t imageSpace;         // +0x58
+    float    fogNear;            // +0x5c
+    float    fogFar;             // +0x60
+    uint32_t fogColorFar;        // +0x64
+    uint32_t fogColorHigh;       // +0x68
+    uint32_t unk6c[5];
+    float    fogHighNear;        // +0x80
+    float    fogHighFar;         // +0x84
+    uint32_t unk88;
+};
+
+extern __declspec(thread) uint32_t etMemContextS_2;
+
+struct ContextSave
+{
+    explicit ContextSave(uint32_t context) : old(etMemContextS_2) { etMemContextS_2 = context; }
+    void Restore() { etMemContextS_2 = old; }
+    uint32_t old;
+};
+
+struct ScrapBuffer
+{
+    char* data;
+};
+
+class ExtraDataList;
+
+class TESForm
+{
+public:
+    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
+    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
+    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
+    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
+    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
+    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
+    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
+    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
+    virtual void V40(); virtual void V41(); virtual void V42(); virtual void LoadBounds(TESFile* file); virtual void V44();
+    virtual void LoadPattern(TESFile* file); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
+    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
+    virtual void V55(); virtual void V56(); virtual void V57(); virtual const char* GetFormEditorID(); virtual bool SetFormEditorID(const char* id);
+    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
+    virtual void V65(); virtual void V66(); virtual void V67(); virtual void* GetObjectTemplate();
+
+    uint64_t unk08[3];
+};
+
+class TESFullName
+{
+public:
+    virtual void Unk00();
+    uint64_t name;
+};
+
+class TESObjectCELL : public TESForm, public TESFullName
+{
+public:
+    bool Load(TESFile* file);
+
+    uint64_t       unk30[2];
+    uint16_t       cellFlags;    // +0x40
+    uint16_t       unk42;
+    uint32_t       unk44;
+    ExtraDataList* extraList;    // +0x48
+    uint64_t       unk50[2];
+    float          waterHeight;  // +0x60
+    uint32_t       unk64;
+    uint64_t       unk68[14];
+    uint64_t       lightingTemplate; // +0xd8
+    uint64_t       unke0;
+    uint32_t       regionVis;    // +0xe8
+    uint16_t       visibility;   // +0xec
+    uint16_t       combinedMesh; // +0xee
+};
+
+uint8_t TESFile_GetTESForm(TESFile* file);
+bool    TESFile_GetMaster(TESFile* file);
+int32_t TESFile_GetTESChunk(TESFile* file);
+bool    TESFile_NextChunk(TESFile* file);
+bool    TESFile_GetChunkData_void_u_int(TESFile* file, void* buffer, uint32_t size);
+void    TESForm_LoadForm(TESObjectCELL* form, TESFile* file);
+void    TESForm_SetInitialized(TESObjectCELL* form, uint32_t value);
+void    TESForm_LoadVMData(TESObjectCELL* form, TESFile* file);
+void    TESForm_LoadSoundTagComponent(TESObjectCELL* form, TESFile* file);
+void    TESObjectCELL_CreateCellData(TESObjectCELL* cell);
+void    TESObjectCELL_SetInteriorOffset(TESObjectCELL* cell, TESFile* file, uint32_t index);
+ExteriorData* TESObjectCELL_GetExteriorData_TESObjectCELL(TESObjectCELL* cell);
+CellLighting* TESObjectCELL_GetInteriorData_TESObjectCELL(TESObjectCELL* cell);
+void    TESFullName_LoadFullNameChunk(TESFullName* fullName, TESFile* file);
+void    BGSMod_Template_Items_Load(void* objectTemplate, TESFile* file);
+void    ExtraDataList_Load(ExtraDataList* list, TESFile* file, TESObjectCELL* owner);
+void    MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(ScrapBuffer* buffer, uint32_t size, uint32_t align);
+void    MemoryManager_AutoScrapBuffer_dtor(ScrapBuffer* buffer);
+uint8_t* operator_new_array(uint32_t size);
+void*   AllocateDefaultAlignedBytes(size_t size);
+void*   BGSTerrainVisibilityData_ctor_BSBitField_BSBitFieldHeapAllocator(void* data, uint32_t value);
+void    BGSTerrainVisibilityData_Load(void* data, TESFile* file);
+extern CellGameSettings* BSTSingletonSDMBase_pinstanceS_17;
+extern bool bAllowPluginPreCalcDataWipe_uValue_str;
+
+bool TESObjectCELL::Load(TESFile* file)
+{
+    ContextSave context(0x67);
+    if (TESFile_GetTESForm(file) != 0x3f) {
+        context.Restore();
+        return false;
+    }
+    uint32_t index = 0;
+    if (TESFile_GetMaster(file))
+        index = file->loadOrderIndex;
+    TESForm_LoadForm(this, file);
+    do {
+        switch (TESFile_GetTESChunk(file)) {
+        case 'ATAD':
+            {
+                uint8_t wasSet = (uint8_t)(cellFlags >> 4) & 1;
+                if (file->chunkSize == 1) {
+                    uint8_t value = 0;
+                    TESFile_GetChunkData_void_u_int(file, &value, 1);
+                    cellFlags = value;
+                } else {
+                    TESFile_GetChunkData_void_u_int(file, &cellFlags, 2);
+                }
+                if (!(cellFlags & 1))
+                    cellFlags |= 2;
+                if (wasSet)
+                    cellFlags |= 0x10;
+                else
+                    cellFlags &= ~0x10;
+                if (!BSTSingletonSDMBase_pinstanceS_17->keepFlag40)
+                    cellFlags &= ~0x40;
+                TESObjectCELL_CreateCellData(this);
+                if ((cellFlags & 1) && index)
+                    TESObjectCELL_SetInteriorOffset(this, file, index);
+            }
+            break;
+        case 'BMCP':
+            if (bAllowPluginPreCalcDataWipe_uValue_str || TESFile_GetMaster(file))
+                TESFile_GetChunkData_void_u_int(file, &combinedMesh, 2);
+            break;
+        case 'ISIV':
+            if (bAllowPluginPreCalcDataWipe_uValue_str || TESFile_GetMaster(file))
+                TESFile_GetChunkData_void_u_int(file, &visibility, 2);
+            break;
+        case 'CLCX':
+            {
+                ExteriorData* data = TESObjectCELL_GetExteriorData_TESObjectCELL(this);
+                if (data) {
+                    CellGrid grid;
+                    grid.x = data->cellX;
+                    grid.y = data->cellY;
+                    grid.flags = data->flags;
+                    TESFile_GetChunkData_void_u_int(file, &grid, 12);
+                    data->cellX = grid.x;
+                    data->cellY = grid.y;
+                    data->worldX = (float)(grid.x << 12);
+                    data->worldY = (float)(grid.y << 12);
+                    data->flags = grid.flags;
+                }
+            }
+            break;
+        case 'DAMV':
+            TESForm_LoadVMData(this, file);
+            break;
+        case 'DIDE':
+            {
+                ContextSave inner(0x62);
+                ScrapBuffer buffer;
+                MemoryManager_AutoScrapBuffer_ctor_u_int64_u_int64(&buffer, file->chunkSize, 8);
+                char* text = buffer.data;
+                TESFile_GetChunkData_void_u_int(file, text, file->chunkSize);
+                SetFormEditorID(text);
+                MemoryManager_AutoScrapBuffer_dtor(&buffer);
+                inner.Restore();
+            }
+            break;
+        case 'DNBO':
+            LoadBounds(file);
+            break;
+        case 'NRTP':
+            LoadPattern(file);
+            break;
+        case 'LLUF':
+            TESFullName_LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+            break;
+        case 'LLCX':
+            {
+                CellLighting* light = TESObjectCELL_GetInteriorData_TESObjectCELL(this);
+                if (light) {
+                    uint32_t size = file->chunkSize;
+                    size = size < 0x8c ? size : 0x8c;
+                    TESFile_GetChunkData_void_u_int(file, light, size);
+                    if (!light->directional)
+                        light->directional = light->ambient;
+                    if (!light->fogColorFar)
+                        light->fogColorFar = light->ambient;
+                    if (!light->fogColorHigh)
+                        light->fogColorHigh = light->directional;
+                    if (light->fogHighNear == 0.0f && light->fogHighFar == 0.0f) {
+                        light->fogHighNear = light->fogNear;
+                        light->fogHighFar = light->fogFar;
+                    }
+                }
+            }
+            break;
+        case 'MANL':
+            if (TESObjectCELL_GetInteriorData_TESObjectCELL(this))
+                TESFile_GetChunkData_void_u_int(file, &TESObjectCELL_GetInteriorData_TESObjectCELL(this)->imageSpace, 4);
+            break;
+        case 'PCTS':
+            TESForm_LoadSoundTagComponent(this, file);
+            break;
+        case 'PMTL':
+            {
+                uint32_t id = 0;
+                TESFile_GetChunkData_void_u_int(file, &id, 4);
+                lightingTemplate = id;
+            }
+            break;
+        case 'SIVR':
+            TESFile_GetChunkData_void_u_int(file, &regionVis, 4);
+            break;
+        case 'TDHM':
+            {
+                uint32_t size = file->chunkSize;
+                TESObjectCELL_GetExteriorData_TESObjectCELL(this)->heights = operator_new_array(size);
+                uint8_t* heights = TESObjectCELL_GetExteriorData_TESObjectCELL(this)->heights;
+                TESFile_GetChunkData_void_u_int(file, heights, size);
+                if (heights) {
+                    uint32_t highest = 0;
+                    for (uint32_t i = 4; i < size; ++i) {
+                        uint32_t h = (uint32_t)heights[i] << 7;
+                        if (h > highest)
+                            highest = h;
+                    }
+                    float height = (float)highest + *(float*)heights;
+                    TESObjectCELL_GetExteriorData_TESObjectCELL(this)->maxHeight = height;
+                }
+            }
+            break;
+        case 'TDVT':
+            if (!(cellFlags & 1)) {
+                if (!TESObjectCELL_GetExteriorData_TESObjectCELL(this)->navData) {
+                    void* mem = AllocateDefaultAlignedBytes(8);
+                    void* nav;
+                    if (mem)
+                        nav = BGSTerrainVisibilityData_ctor_BSBitField_BSBitFieldHeapAllocator(mem, 0);
+                    else
+                        nav = 0;
+                    TESObjectCELL_GetExteriorData_TESObjectCELL(this)->navData = nav;
+                }
+                BGSTerrainVisibilityData_Load(TESObjectCELL_GetExteriorData_TESObjectCELL(this)->navData, file);
+            }
+            break;
+        case 'ETBO':
+        case 'LMBO':
+        case 'TLBO':
+            {
+                void* objectTemplate = GetObjectTemplate();
+                if (objectTemplate)
+                    BGSMod_Template_Items_Load(objectTemplate, file);
+            }
+            break;
+        case 'WLCX':
+            TESFile_GetChunkData_void_u_int(file, &waterHeight, 4);
+            if (waterHeight < 2147483648.0f) {
+                int32_t whole = (int32_t)waterHeight;
+                float part = waterHeight - (float)whole;
+                waterHeight = (float)(whole + (part >= 0.5f));
+            }
+            break;
+        case 'PSIX':
+            break;
+        case '2SIX': case 'APPX': case 'AZCX': case 'BGRX': case 'BILX': case 'BLGX': case 'BMLX': case 'CMAX':
+        case 'CNEX': case 'COLX': case 'CPSX': case 'CRMX': case 'CVFX': case 'CZCX': case 'DARX': case 'DDPX':
+        case 'DESX': case 'DGCX': case 'DGRX': case 'DOLX': case 'DOPX': case 'DPAX': case 'DROX': case 'DRPX':
+        case 'DSBX': case 'DSWX': case 'ESUX': case 'GFRX': case 'GHCX': case 'GILX': case 'GPWX': case 'GVIX':
+        case 'ICPX': case 'IMEX': case 'IRCX': case 'IRPX': case 'IRTX': case 'KLPX': case 'KNRX': case 'KRMX':
+        case 'LDEX': case 'LETX': case 'LLIX': case 'LOSX': case 'LSPX': case 'LTPX': case 'LVCX': case 'MANR':
+        case 'MCCX': case 'MCLX': case 'MEWX': case 'MICX': case 'MITX': case 'MNTX': case 'MRPX': case 'MTRX':
+        case 'NCLX': case 'NCWX': case 'NPWX': case 'NSPX': case 'NWOX': case 'NZEX': case 'OBMX': case 'ODRX':
+        case 'OMCX': case 'OORX': case 'PBMX': case 'PCOX': case 'PDNX': case 'PLAX': case 'PLCX': case 'PLHX':
+        case 'PSAX': case 'PSEX': case 'PSMX': case 'PTAX': case 'PVNX': case 'RBMX': case 'RCAX': case 'RCDX':
+        case 'RDGX': case 'RKLX': case 'RLCX': case 'RMRX': case 'ROHX': case 'RPAX': case 'RTAX': case 'RVCX':
+        case 'RWPX': case 'RYLX': case 'RZCX': case 'SACX': case 'SBIX': case 'SCWX': case 'SDRX': case 'SRHX':
+        case 'TCAX': case 'TECX': case 'TKLX': case 'TLHX': case 'TLWX': case 'TMAX': case 'TNCX': case 'TNWX':
+        case 'TRLX': case 'TWCX': case 'UCWX': case 'WLIX': case 'WTHX': case 'WTLX':
+            ExtraDataList_Load(extraList, file, this);
+            break;
+        }
+    } while (TESFile_NextChunk(file));
+    TESForm_SetInitialized(this, 0);
+    context.Restore();
+    return true;
+}
+}   // namespace ns_TESObjectCELL_Load
+
+// @f4 0x1403afb80
+namespace ns_TESObjectCELL_GetOverlappedCells {
+struct CellBounds {
+  NiPoint3 lo, hi;
+  bool intersects(const CellBounds &b) const {
+    if (lo.x > b.hi.x || hi.x < b.lo.x)
+      return false;
+    if (lo.y > b.hi.y || hi.y < b.lo.y)
+      return false;
+    return !(lo.z > b.hi.z || hi.z < b.lo.z);
+  }
+};
+struct TESObjectCELL {
+  char formState[0x40];
+  unsigned char flags;
+  char cellState[3];
+  unsigned char state;
+};
+struct TESWorldSpace;
+struct CellList;
+struct TES;
+extern TES *tes_2;
+extern TESObjectCELL *TES_GetCurrentCell(TES *);
+extern TESObjectCELL **BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(CellList *);
+extern TESWorldSpace *TESObjectCELL_GetWorldSpace(TESObjectCELL *);
+extern TESObjectCELL *TESWorldSpace_GetCellFromKey(TESWorldSpace *, unsigned);
+extern const float real_3f800000;
+extern const float real_45800000;
+static int cellCoordinate(float world) {
+  float base = static_cast<float>(static_cast<int>(world));
+  if (world - base < 0)
+    base -= real_3f800000;
+  return static_cast<int>(base) >> 12;
+}
+static void append(CellList *output, TESObjectCELL *cell) {
+  TESObjectCELL **slot = BSTObjectArena_TESObjectCELL_BSTObjectArenaScrapAlloc_32_Reserve(output);
+  if (slot)
+    *slot = cell;
+}
+static void cellBounds(CellBounds &result, int x, int y) {
+  float left = static_cast<float>(x * 4096),
+        bottom = static_cast<float>(y * 4096);
+  CellBounds cell = {{left, bottom, -FLT_MAX},
+                     {left + real_45800000, bottom + real_45800000, FLT_MAX}};
+  result = cell;
+}
+void TESObjectCELL_GetOverlappedCells(const NiPoint3 &minimum, const NiPoint3 &maximum,
+                   CellList *output) {
+  TESObjectCELL *current = TES_GetCurrentCell(tes_2);
+  if (!current)
+    return;
+  CellBounds query = {minimum, maximum};
+  const NiPoint3 &lo = query.lo, &hi = query.hi;
+  if (current->flags & 1) {
+    append(output, current);
+  } else {
+    float mx = (hi.x + lo.x) * 0.5f, my = (hi.y + lo.y) * 0.5f;
+    short cx = static_cast<short>(cellCoordinate(mx));
+    short cy = static_cast<short>(cellCoordinate(my));
+    float dx = hi.x - lo.x, dy = hi.y - lo.y;
+    short radius = static_cast<short>(
+        static_cast<int>(ceilf(sqrtf(dy * dy + dx * dx) / 4096.f)));
+    for (short x = cx - radius; x <= cx + radius; ++x) {
+      for (short y = cy - radius; y <= cy + radius; ++y) {
+        TESWorldSpace *world = TESObjectCELL_GetWorldSpace(current);
+        TESObjectCELL *cell =
+            TESWorldSpace_GetCellFromKey(world, (static_cast<unsigned>(x) << 16) |
+                                     static_cast<unsigned short>(y));
+        if (cell && cell->state == 8) {
+          CellBounds bounds = {{0, 0, 0}, {0, 0, 0}};
+          cellBounds(bounds, x, y);
+          if (query.intersects(bounds))
+            append(output, cell);
+        }
+      }
+    }
+  }
+}
+}   // namespace ns_TESObjectCELL_GetOverlappedCells
+
+// @f4 0x1403b58e0
+namespace ns_TESObjectCELL_GetHideLand_NiPoint3A {
+struct NiPoint3A : NiPoint3
+{
+};
+
+class TESObjectCELL
+{
+public:
+    enum QUAD_HIDE_STATE
+    {
+        QUAD_HIDE_NONE = 0
+    };
+
+    QUAD_HIDE_STATE GetHideLand(unsigned int aiQuad) const;
+    QUAD_HIDE_STATE GetHideLand(NiPoint3A const& arPos) const;
+};
+// src: PC_PDB_2019 0x1403b58e0
+TESObjectCELL::QUAD_HIDE_STATE TESObjectCELL::GetHideLand(NiPoint3A const& arPos) const
+{
+    float x = fmodf(arPos.x, 4096.0f);
+    float y = fmodf(arPos.y, 4096.0f);
+    if (!(x > 0.0f)) {
+        x += 4096.0f;
+    }
+    x = fabsf(x);
+    if (!(y > 0.0f)) {
+        y += 4096.0f;
+    }
+    y = fabsf(y);
+    unsigned int quad = !(y >= 2048.0f) ? 0 : 2;
+    quad += (x >= 2048.0f);
+    return GetHideLand(quad);
+}
+}   // namespace ns_TESObjectCELL_GetHideLand_NiPoint3A
+
+// @f4 0x1403b6a10
+namespace ns_TESObjectCELL_FindQualifyingMaxHeightLocationsFromPoint {
+// A point in world space.
+class NiPoint3 {
+public:
+    NiPoint3(float afX, float afY, float afZ) : x(afX), y(afY), z(afZ) {}
+    NiPoint3(const NiPoint3& arPoint) : x(arPoint.x), y(arPoint.y), z(arPoint.z) {}
+
+    float x;
+    float y;
+    float z;
+};
+
+// BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
+extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
+extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
+
+// The scrap heap block of a BSScrapArray.
+class BSScrapArrayAllocator {
+public:
+    void* pScrapHeap;
+    void* data;
+    uint32_t capacity;
+};
+
+// A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
+struct ScrapArrayFunctor {
+    const void* const* pVtable;
+    BSScrapArrayAllocator* pAllocator;
+};
+
+// A dynamic array on the thread's scrap heap.
+template <class T>
+class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
+public:
+    void Add(const T& arItem) {
+        ScrapArrayFunctor kFunctor;
+        kFunctor.pVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+        kFunctor.pAllocator = this;
+        uint32_t uiIndex = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor&>(kFunctor), capacity, sizeof(T));
+        kFunctor.pVtable = BSTArrayBase_IAllocatorFunctor_vftable;
+        if (uiIndex != (uint32_t)-1) {
+            new (&static_cast<T*>(data)[uiIndex]) T(arItem);
+        }
+    }
+};
+
+// The highest point of each 128-unit square of an exterior cell.
+struct OBJ_CELL_MAXHEIGHT {
+    float fOffset;
+    uint8_t cHeights[32 * 32];
+};
+
+// The grid position and max height data of an exterior cell.
+struct EXTERIOR_DATA {
+    int32_t iCellX;
+    int32_t iCellY;
+    OBJ_CELL_MAXHEIGHT* pMaxHeightData;
+};
+
+// A cell: an interior space or one square of a worldspace grid.
+class TESObjectCELL {
+public:
+    int32_t GetDataX() const;
+    int32_t GetDataY() const;
+
+    bool IsInterior() const { return (cCellFlags & 1) != 0; }
+    EXTERIOR_DATA* GetExteriorData() const { return IsInterior() ? nullptr : pCellDataExterior; }
+    bool HasMaxHeightData() const { return !IsInterior() && GetExteriorData()->pMaxHeightData; }
+    const uint8_t* GetMaxHeights() const { return HasMaxHeightData() ? GetExteriorData()->pMaxHeightData->cHeights : nullptr; }
+    float GetMaxHeightOffset() const { return HasMaxHeightData() ? GetExteriorData()->pMaxHeightData->fOffset : 0.0f; }
+
+    void FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3& arPointC, float afRadiusMinC, float afRadiusMaxC,
+                                                   float afHeightMaxC, BSScrapArray<NiPoint3>& arLocationsA) const;
+
+    uint8_t pad00[0x40];
+    uint8_t cCellFlags;                    // +0x40, bit 0: interior
+    uint8_t pad41[0x50 - 0x41];
+    EXTERIOR_DATA* pCellDataExterior;      // +0x50
+};
+
+// Collects the centres of the cell's 128-unit squares whose max height is at most afHeightMaxC and that lie
+// between afRadiusMinC and afRadiusMaxC of the point (in the XY plane).
+// src: PC_PDB_2019 0x1403b6a10
+void TESObjectCELL::FindQualifyingMaxHeightLocationsFromPoint(const NiPoint3& arPointC, float afRadiusMinC,
+                                                              float afRadiusMaxC, float afHeightMaxC,
+                                                              BSScrapArray<NiPoint3>& arLocationsA) const {
+    const uint8_t* pHeights = GetMaxHeights();
+    if (pHeights) {
+        const float fOffset = GetMaxHeightOffset();
+        for (uint32_t i = 0; i < 32; ++i) {
+            const float fX = (float)(GetDataX() << 12) + 64.0f + (float)(i * 128);
+            for (uint32_t j = 0; j < 32; ++j) {
+                const float fY = (float)(GetDataY() << 12) + 64.0f + (float)(j * 128);
+                const float fZ = (float)(uint32_t)(pHeights[i * 32 + j] << 7) + fOffset;
+                if (fZ <= afHeightMaxC) {
+                    const float fDX = fX - arPointC.x;
+                    const float fDY = fY - arPointC.y;
+                    float fDistSq = fDX * fDX;
+                    fDistSq += fDY * fDY;
+                    const float fDistance = sqrtf(fDistSq);
+                    if (fDistance >= afRadiusMinC && fDistance <= afRadiusMaxC) {
+                        arLocationsA.Add(NiPoint3(fX, fY, fZ));
+                    }
+                }
+            }
+        }
+    }
+}
+}   // namespace ns_TESObjectCELL_FindQualifyingMaxHeightLocationsFromPoint
+
+// @f4 0x1403ba850
+namespace ns_TESObjectCELL_EnumReferencesCloseToPoint {
+struct NiPoint3 {
+  float x, y, z;
+  float squaredDistance(const NiPoint3 &other) const {
+    float dx = x - other.x, dy = y - other.y, dz = z - other.z;
+    return dx * dx + dy * dy + dz * dz;
+  }
+};
+extern bool NiPoint3_operator_eq(const NiPoint3 *, const NiPoint3 *);
+struct BSHandleRefObject {
+  virtual ~BSHandleRefObject();
+  virtual void DeleteThis();
+  long refCount;
+  void retain() { _InterlockedIncrement(&refCount); }
+  void release() {
+    if (!(_InterlockedDecrement(&refCount) & 0x3ff))
+      DeleteThis();
+  }
+};
+struct TESObjectREFR {
+  char form[0x20];
+  BSHandleRefObject handle;
+  char referenceData[0xa0];
+  NiPoint3 position;
+};
+struct RefPtr {
+  TESObjectREFR *ref;
+};
+struct CellReferences : BSTArrayHeapAllocator, BSTArrayBase {};
+inline void UnlockCell(BSSpinLock &spinLock) {
+  long count = spinLock.lockCount;
+  long *depth = (long*)&spinLock.lockCount;
+  if (count - 1 == 0) {
+    spinLock.owningThread = 0;
+    _mm_mfence();
+    _InterlockedCompareExchange(depth, 0, count);
+  } else
+    _InterlockedDecrement(depth);
+}
+struct TESObjectCELL {
+  char formData[0x44];
+  unsigned char state;
+  char cellData[0x2b];
+  CellReferences references;
+  char objectLists[0x38];
+  BSSpinLock spinLock;
+};
+extern void TESObjectCELL_CellRefLockEnter(TESObjectCELL *);
+typedef bool (*ReferenceVisitor)(TESObjectREFR *, void *);
+bool TESObjectCELL_EnumReferencesCloseToPoint(TESObjectCELL *cell, const NiPoint3 &first,
+                   float firstRadius, const NiPoint3 &second,
+                   float secondRadius, ReferenceVisitor visit, void *context) {
+  if (!visit)
+    return false;
+  TESObjectCELL_CellRefLockEnter(cell);
+  if (cell->state != 1 && cell->state != 2 && cell->state != 3) {
+    for (int i = int(cell->references.size) - 1; i >= 0; --i) {
+      TESObjectREFR *reference =
+          static_cast<RefPtr *>(cell->references.data)[i].ref;
+      if (!reference)
+        continue;
+      reference->handle.retain();
+      if ((firstRadius == FLT_MAX || reference->position.squaredDistance(
+                                         first) < firstRadius * firstRadius) &&
+          (secondRadius == FLT_MAX ||
+           (firstRadius == secondRadius && NiPoint3_operator_eq(&first, &second)) ||
+           reference->position.squaredDistance(second) <
+               secondRadius * secondRadius) &&
+          visit(reference, context)) {
+        UnlockCell(cell->spinLock);
+        reference->handle.release();
+        return false;
+      }
+      reference->handle.release();
+    }
+  }
+  UnlockCell(cell->spinLock);
+  return true;
+}
+}   // namespace ns_TESObjectCELL_EnumReferencesCloseToPoint
+
+// @f4 0x1403bc730
+namespace ns_TESObjectCELL_LineSegmentIntersectsCell {
+// Integer bounds of a cell in world units.
+struct CellRect {
+    int left;
+    int top;
+    int right;
+    int bottom;
+};
+
+// The grid position of an exterior cell.
+struct ExteriorData {
+    int cellX;
+    int cellY;
+};
+
+bool TES_LineVsRect(const CellRect& rect, const NiPoint3& start, const NiPoint3& end, NiPoint3& hit);
+
+extern const float real_3f800000;
+
+// Rounds down and converts to a cell index (4096 units per cell).
+inline int ToCellIndex(float value)
+{
+    float whole = static_cast<float>(static_cast<int>(value));
+    return static_cast<int>(value - whole >= 0.0f ? whole : whole - real_3f800000) >> 12;
+}
+
+// Tests whether value lies between the two bounds, in either order.
+inline bool IsBetween(float value, float to, float from)
+{
+    if (from < to) {
+        return value >= from && value <= to;
+    }
+    return value <= from && value >= to;
+}
+
+struct Cell {
+    uint8_t unk00[0x40];
+    uint16_t cellFlags;
+    uint8_t unk42[0x0e];
+    ExteriorData* exterior;
+
+    bool TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& start, const NiPoint3& end);
+};
+
+bool Cell::TESObjectCELL_LineSegmentIntersectsCell(const NiPoint3& start, const NiPoint3& end)
+{
+    int cellX;
+    int cellY;
+    if (!(cellFlags & 1) && exterior) {
+        cellX = exterior->cellX;
+        cellY = exterior->cellY;
+    } else {
+        cellX = 0;
+        cellY = 0;
+    }
+    if (ToCellIndex(start.x) == cellX && ToCellIndex(start.y) == cellY) {
+        return true;
+    }
+    if (ToCellIndex(end.x) == cellX && ToCellIndex(end.y) == cellY) {
+        return true;
+    }
+    NiPoint3 hit;
+    CellRect rect;
+    rect.left = cellX << 12;
+    rect.bottom = cellY << 12;
+    rect.right = rect.left + 0x1000;
+    rect.top = rect.bottom + 0x1000;
+    if (!TES_LineVsRect(rect, start, end, hit)) {
+        return false;
+    }
+    if (!IsBetween(hit.x, end.x, start.x)) {
+        return false;
+    }
+    if (!IsBetween(hit.y, end.y, start.y)) {
+        return false;
+    }
+    return true;
+}
+}   // namespace ns_TESObjectCELL_LineSegmentIntersectsCell
+
+// @f4 0x1403bc8e0
+namespace ns_TESObjectCELL_GetDistanceFromPoint {
+// src: PC_PDB_2019 0x1403bc8e0
+
+class ExtraDataList;
+class TESObjectLAND;
+class TESObjectREFR;
+class NavMeshArray;
+class TESWorldSpace;
+class LOADED_CELL_DATA;
+class BGSLightingTemplate;
+
+namespace BGSWaterCollisionManager {
+    class AutoWater;
+    class BGSWaterUpdateI;
+}
+
+class TESFullName : public BaseFormComponent {
+public:
+    virtual ~TESFullName();
+
+    BSFixedString fullName;
+};
+
+struct EXTERIOR_DATA {
+    int32_t iCellX;
+    int32_t iCellY;
+    uint32_t uiLandHideFlags;
+    void* pAttachPoints;
+    uint32_t uiExteriorFlags;
+    float fWorldX;
+    float fWorldY;
+};
+
+struct INTERIOR_DATA;
+
+struct BSTSmartPointerIntrusiveRefCount {
+};
+
+template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
+class BSTSmartPointer {
+public:
+    T* pPtr;
+};
+
+template <class T>
+class NiPointer {
+public:
+    T* m_pObject;
+};
+
+template <class T, class A = BSTArrayHeapAllocator>
+class BSTArray : public A, public BSTArrayBase {
+};
+
+struct BSTScatterTableDefaultKVStorage {};
+
+template <class K>
+struct BSTScatterTableDefaultHashPolicy {};
+
+template <class K, class V, class Storage>
+struct BSTScatterTableEntry {
+    K key;
+    V value;
+    BSTScatterTableEntry* next;
+};
+
+template <class Entry>
+struct BSTScatterTableHeapAllocator {
+    uint64_t m_allocState;
+};
+
+template <class K, class V, class Storage, class HashPolicy, class Allocator, unsigned int MinSize>
+struct BSTScatterTableTraits {
+    typedef K key_type;
+    typedef V mapped_type;
+    typedef BSTScatterTableEntry<K, V, Storage> entry_type;
+};
+
+template <class Traits>
+class BSTScatterTableBase {
+public:
+    uint32_t m_size;
+    uint32_t m_capacity;
+    uint32_t m_freeCount;
+    uint32_t m_freeIdx;
+    typename Traits::entry_type* m_sentinel;
+    uint64_t m_allocator;
+    typename Traits::entry_type* m_entries;
+};
+
+template <class K, class HashPolicy>
+class BSTSet : public BSTScatterTableBase<
+    BSTScatterTableTraits<
+        K,
+        void*,
+        BSTScatterTableDefaultKVStorage,
+        HashPolicy,
+        BSTScatterTableHeapAllocator<BSTScatterTableEntry<K, void*, BSTScatterTableDefaultKVStorage> >,
+        8
+    >
+> {
+};
+
+class TESObjectCELL : public TESForm, public TESFullName {
+public:
+    bool IsInteriorCell() const { return (sCellFlags & 1) != 0; }
+    float GetDistanceFromPoint(const NiPoint3& aPos);
+
+    BSSpinLock GrassCreateLock;
+    BSSpinLock GrassTaskLock;
+    uint16_t sCellFlags;
+    uint16_t sCellGameFlags;
+    uint8_t cCellState;
+    bool bAutoWaterLoaded;
+    bool bCellDetached;
+    BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> spExtraList;
+    union {
+        void* pCellData;
+        EXTERIOR_DATA* pCellDataExterior;
+        INTERIOR_DATA* pCellDataInterior;
+    };
+    TESObjectLAND* pCellLand;
+    float fWaterHeight;
+    NavMeshArray* pNavMeshes;
+    BSTArray<NiPointer<TESObjectREFR>, BSTArrayHeapAllocator> ReferencesA;
+    BSTSmartPointer<BGSWaterCollisionManager::AutoWater, BSTSmartPointerIntrusiveRefCount> spAutoWater;
+    BSTSet<
+        BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, BSTSmartPointerIntrusiveRefCount>,
+        BSTScatterTableDefaultHashPolicy<
+            BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, BSTSmartPointerIntrusiveRefCount>
+        >
+    > WaterSet;
+    BSSpinLock kSpinLock;
+    union {
+        TESWorldSpace* pWorldSpace;
+        uint32_t iTempDataOffset;
+    };
+    LOADED_CELL_DATA* pLoadedData;
+    BGSLightingTemplate* pLightingTemplate;
+    uint64_t hVisibilityData;
+    uint32_t RootVisibilityCellID;
+    uint16_t usVisCalcDate;
+    uint16_t usPreCombineDate;
+};
+
+// src: PC_PDB_2019 0x1403bc8e0
+float TESObjectCELL::GetDistanceFromPoint(const NiPoint3& aPos) {
+    float fMinX;
+    float fMinY;
+    if (!IsInteriorCell() && pCellDataExterior) {
+        fMinX = pCellDataExterior->fWorldX;
+        fMinY = pCellDataExterior->fWorldY;
+    } else {
+        fMinX = 0.0f;
+        fMinY = 0.0f;
+    }
+
+    float fMaxX = fMinX + 4096.0f;
+    float fMaxY = fMinY + 4096.0f;
+    if (aPos.x < fMinX) {
+        if (aPos.y > fMaxY) {
+            float dx = aPos.x - fMinX;
+            float dy = aPos.y - fMaxY;
+            return sqrtf(dx * dx + dy * dy);
+        } else if (aPos.y < fMinY) {
+            float dx = aPos.x - fMinX;
+            float dy = aPos.y - fMinY;
+            return sqrtf(dx * dx + dy * dy);
+        } else {
+            return fMinX - aPos.x;
+        }
+    } else if (aPos.x > fMaxX) {
+        if (aPos.y > fMaxY) {
+            float dx = aPos.x - fMaxX;
+            float dy = aPos.y - fMaxY;
+            return sqrtf(dx * dx + dy * dy);
+        } else if (aPos.y < fMinY) {
+            float dx = aPos.x - fMaxX;
+            float dy = aPos.y - fMinY;
+            return sqrtf(dx * dx + dy * dy);
+        } else {
+            return fMinX - aPos.x;
+        }
+    } else {
+        if (aPos.y > fMaxY) {
+            return aPos.y - fMaxY;
+        } else if (aPos.y < fMinY) {
+            return fMinY - aPos.y;
+        } else {
+            return 0.0f;
+        }
+    }
+}
+}   // namespace ns_TESObjectCELL_GetDistanceFromPoint
+
+// @f4 0x1403bcd10
+namespace ns_TESObjectCELL_IsDefault {
+// addr: 0x1403bcd10
+// src: PC_PDB_2019 0x1403bcd10
+// src: public symbol name, PC_PDB_2019 0x1403bcd10
+
+class SubObj {
+public:
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual int GetValue();
+};
+
+bool ByteAt28HasMaskBitsWith27(const unsigned char* p);
+bool TESWorldSpace_CantTravelFrom(void* world);
+bool TESWorldSpace_GetCantWaitHere(void* world);
+void* ExtraDataList_GetExtraData(void* extraList, unsigned char type);
+
+union CellFlags {
+    unsigned char raw;
+    struct {
+        unsigned char interior : 1;
+        unsigned char unknown1 : 1;
+        unsigned char unknown2 : 1;
+        unsigned char rest : 5;
+    } bits;
+};
+
+class TESObjectCELL {
+public:
+    bool TESObjectCELL_IsDefault();
+    char pad0[0x10];
+    unsigned int formFlags;
+    char pad1[0x20 - 0x14];
+    SubObj sub;
+    char pad2[0x40 - 0x28];
+    CellFlags cellFlags;
+    char pad3[0x48 - 0x41];
+    void* extraList;
+    char pad4[0x58 - 0x50];
+    const unsigned char* pLoaded;
+    float fWait;
+    char pad5[0x80 - 0x64];
+    int loadState;
+    char pad6[0xc8 - 0x84];
+    void* worldSpace;
+};
+
+bool TESObjectCELL::TESObjectCELL_IsDefault()
+{
+    if (loadState != 0)
+        goto fail;
+    if (pLoaded) {
+        if (ByteAt28HasMaskBitsWith27(pLoaded))
+            goto fail;
+    }
+    bool b = false;
+    if (cellFlags.raw & 4)
+        b = true;
+    std::atomic_signal_fence(std::memory_order_seq_cst);
+    bool interior = cellFlags.bits.interior;
+    if (interior)
+        b = !b;
+    if (b)
+        goto fail;
+    if (!interior) {
+        if (worldSpace) {
+            if (TESWorldSpace_CantTravelFrom(worldSpace))
+                goto fail;
+        }
+    }
+    if (cellFlags.bits.interior) {
+        if (formFlags & 0x80000)
+            goto fail;
+    } else if (worldSpace && TESWorldSpace_GetCantWaitHere(worldSpace)) {
+        goto fail;
+    }
+    if (cellFlags.bits.interior) {
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        unsigned char f = cellFlags.raw;
+        unsigned char g = f >> 1;
+        if ((g & 1) && (g & 1))
+            goto fail;
+    }
+    if (sub.GetValue())
+        goto fail;
+    if (ExtraDataList_GetExtraData(extraList, 8))
+        goto fail;
+    if (ExtraDataList_GetExtraData(extraList, 0x56))
+        goto fail;
+    if (ExtraDataList_GetExtraData(extraList, 3))
+        goto fail;
+    if (ExtraDataList_GetExtraData(extraList, 7))
+        goto fail;
+    return 2147483648.0f <= fWait;
+fail:
+    return false;
+}
+}   // namespace ns_TESObjectCELL_IsDefault
+
+// @f4 0x1403c10f0
+namespace ns_TESObjectCELL_UpdateSeenDataForPlayerLoc {
+struct Point2 {
+  float x, y;
+  Point2(float a, float b) : x(a), y(b) {}
+};
+struct TESWorldSpace;
+struct TESObjectCELL {
+  char formAndCellState[0x40];
+  unsigned short cellFlags;
+  char cellData[0x86];
+  TESWorldSpace *worldSpace;
+};
+extern unsigned S41_TESObjectCELL;
+extern NiPoint3 lastcoord;
+extern float TESObjectCELL_fSeenDataUpdateRadius_uValue_str;
+extern void SeenData_ShiftCoordToSeenPos(NiPoint3 &position);
+extern void TESObjectCELL_UpdateSeenData(TESObjectCELL *cell, const NiPoint3 &position);
+extern TESObjectCELL *TESWorldSpace_GetCellFromKey(TESWorldSpace *world, unsigned key);
+
+extern const float real_3f800000;
+static int cellCoordinate(float position) {
+  float base = static_cast<float>(static_cast<int>(position));
+  if (position - base < 0.0f)
+    base -= real_3f800000;
+  return static_cast<int>(base) >> 12;
+}
+
+static unsigned cellKey(int x, unsigned short y) { return (x << 16) | y; }
+void TESObjectCELL_UpdateSeenDataForPlayerLoc(const NiPoint3 &position, TESObjectCELL *cell) {
+  if (!(S41_TESObjectCELL & 1)) {
+    S41_TESObjectCELL |= 1;
+    lastcoord.x = FLT_MAX;
+    lastcoord.y = FLT_MAX;
+    lastcoord.z = FLT_MAX;
+  }
+  NiPoint3 point = position;
+  SeenData_ShiftCoordToSeenPos(point);
+  if (point.x == lastcoord.x && point.y == lastcoord.y &&
+      point.z == lastcoord.z)
+    return;
+  lastcoord = point;
+  if (!cell)
+    return;
+  if (!(cell->cellFlags & 1)) {
+    TESObjectCELL *cells[4];
+    memset(cells, 0, sizeof(cells));
+    cells[0] = cell;
+    TESWorldSpace *world = cell->worldSpace;
+    if (world) {
+      const int column = cellCoordinate(point.x);
+      const int row = cellCoordinate(point.y);
+      const int x = static_cast<short>(column);
+      const int y = static_cast<short>(row);
+      Point2 lower(static_cast<float>(x * 4096), static_cast<float>(y * 4096));
+      Point2 upper(lower.x + 4096.0f, lower.y + 4096.0f);
+      short dx = 0, dy = 0;
+      if (point.x - TESObjectCELL_fSeenDataUpdateRadius_uValue_str <= lower.x)
+        dx = -1;
+      else if (point.x + TESObjectCELL_fSeenDataUpdateRadius_uValue_str >= upper.x)
+        dx = 1;
+      if (point.y - TESObjectCELL_fSeenDataUpdateRadius_uValue_str <= lower.y)
+        dy = -1;
+      else if (point.y + TESObjectCELL_fSeenDataUpdateRadius_uValue_str >= upper.y)
+        dy = 1;
+      int count = 1;
+      if (dx)
+        cells[count++] = TESWorldSpace_GetCellFromKey(
+            world, cellKey(x + dx, static_cast<unsigned short>(row)));
+      if (dy)
+        cells[count++] = TESWorldSpace_GetCellFromKey(
+            world, cellKey(x, static_cast<unsigned short>(y + dy)));
+      if (dx && dy)
+        cells[count++] = TESWorldSpace_GetCellFromKey(
+            world, cellKey(x + dx, static_cast<unsigned short>(y + dy)));
+    }
+    for (int i = 0; i < 4 && cells[i]; ++i)
+      TESObjectCELL_UpdateSeenData(cells[i], point);
+  } else {
+    TESObjectCELL_UpdateSeenData(cell, point);
+  }
+}
+}   // namespace ns_TESObjectCELL_UpdateSeenDataForPlayerLoc
+
+// @f4 0x1403c8a90
+namespace ns_AttachToStaticOrActorNode {
+extern unsigned char fSmallObjectSize_uValue_str[];
+__int64 TESObjectCELL_QueueAttachChild(__int64, __int64, int);
+__int64 TESWorldSpace_GetPortalGraph(__int64);
+__int64 BSPortalGraph_DetachAlwaysRenderChild(__int64, __int64);
+
+__int64 AttachToStaticOrActorNode(__int64 a0, __int64 a1, __int64 a2)
+{
+    __int64 v1004;
+    __int64 v1005;
+    __int64 v1006;
+    __int64 v1007;
+    __int64 v1008;
+    __int64 v1009;
+    __int64 v1010;
+    unsigned int v1011;
+    __int64 v1012;
+    __int64 v1013;
+    __int64 v1014;
+    __int64 v1015;
+    float v1016;
+    unsigned int v1017;
+    __int64 v1018;
+    __int64 v1031;
+    __int64 v1044;
+    __int64 v1045;
+    unsigned char t9;
+    unsigned char t23;
+    v1004 = (__int64)(*(__int64*)((char*)((__int64)(a0)) + 208));
+    v1005 = (__int64)(*(__int64*)((char*)((__int64)(a2)) + 40));
+    v1006 = (__int64)((__int64)(a2));
+    v1007 = (unsigned int)((unsigned int)0);
+    v1008 = (__int64)((__int64)(a1));
+    v1009 = (__int64)((__int64)(a0));
+    if (v1004 != (__int64)0) {
+        v1010 = (__int64)(*(__int64*)((char*)(v1004) + 448));
+        if (v1010 != (__int64)0) {
+            v1011 = (unsigned int)((int)3);
+            if ((unsigned short)(v1011) < (unsigned short)*(unsigned short*)((char*)(v1010) + 306)) {
+                v1012 = (__int64)(*(__int64*)((char*)(v1010) + 296));
+                v1013 = (__int64)(*(__int64*)((char*)(v1012) + 24));
+                goto L1403c8ae5;
+            }
+        }
+    }
+    v1013 = (__int64)(v1007);
+    L1403c8ae5:;
+    v1014 = (__int64)(v1007);
+    v1015 = (__int64)(((unsigned char)*(unsigned char*)((char*)(v1008) + 26) == (unsigned char)65) ? v1008 : v1014);
+    if (v1015 != (__int64)0) {
+        if (v1004 == (__int64)0) goto L1403c8b60;
+        v1015 = (__int64)(*(__int64*)((char*)(v1004) + 448));
+        if (v1015 == (__int64)0) goto L1403c8b60;
+        if ((unsigned short)(v1007) >= (unsigned short)*(unsigned short*)((char*)(v1015) + 306)) goto L1403c8b60;
+        v1015 = (__int64)(*(__int64*)((char*)(v1015) + 296));
+        v1013 = (__int64)(*(__int64*)((char*)(v1015)));
+        goto L1403c8b63;
+    }
+    t9 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1009) + 64) & (unsigned char)1);
+    if (t9 != (unsigned char)0) goto L1403c8b63;
+    v1016 = (float)((float)(*(float*)fSmallObjectSize_uValue_str));
+    if (v1016 <= (float)*(float*)((char*)(v1006) + 188)) goto L1403c8b63;
+    if (v1004 != (__int64)0) {
+        v1015 = (__int64)(*(__int64*)((char*)(v1004) + 448));
+        if (v1015 != (__int64)0) {
+            v1017 = (unsigned int)((int)9);
+            if ((unsigned short)(v1017) < (unsigned short)*(unsigned short*)((char*)(v1015) + 306)) {
+                v1015 = (__int64)(*(__int64*)((char*)(v1015) + 296));
+                v1013 = (__int64)(*(__int64*)((char*)(v1015) + 72));
+                goto L1403c8b63;
+            }
+        }
+    }
+    L1403c8b60:;
+    v1013 = (__int64)(v1007);
+    L1403c8b63:;
+    if (v1005 != v1013) {
+        v1018 = (__int64)(v1008);
+        v1015 = (__int64)TESObjectCELL_QueueAttachChild((__int64)(v1018), (__int64)(v1013), (int)((int)(v1007)));
+    }
+    if (v1005 == (__int64)0) {
+        v1015 = (__int64)(*(__int64*)((char*)(v1009) + 208));
+        if (v1015 != (__int64)0) {
+            v1015 = (__int64)(*(__int64*)((char*)(v1015) + 440));
+            if (v1015 != (__int64)0) goto L1403c8ba9;
+        }
+        t23 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1009) + 64) & (unsigned char)1);
+        if (t23 != (unsigned char)0) goto L1403c8bb4;
+        v1031 = (__int64)(*(__int64*)((char*)(v1009) + 200));
+        if (v1031 == (__int64)0) goto L1403c8bb4;
+        v1015 = (__int64)TESWorldSpace_GetPortalGraph((__int64)(v1031));
+        if (v1015 == (__int64)0) goto L1403c8bb4;
+        L1403c8ba9:;
+        v1044 = (__int64)(v1006);
+        v1045 = (__int64)(v1015);
+        v1015 = (__int64)BSPortalGraph_DetachAlwaysRenderChild((__int64)(v1045), (__int64)(v1044));
+    }
+    L1403c8bb4:;
+    return (__int64)(v1015);
+}
+}   // namespace ns_AttachToStaticOrActorNode
+
+// @f4 0x1403d6de0
+namespace ns_CELLJobs_TransUpdateFunctor_operator_call {
+struct NiNode;
+struct NiAVObject;
+
+// src: PDB 1.10.155 - NiUpdateData carries a flag word at +0x10.
+struct NiUpdateData
+{
+    char pad[0x10];
+    unsigned int Flags;
+};
+
+// src: PDB 1.10.155 - the animated-reference job data read by the functor.
+struct AnimatedRefJobData
+{
+    char pad[0x14];
+    unsigned char bAllowTransformUpdates;
+};
+
+// src: PDB 1.10.155 - NiTransform (rotation matrix, translation, scale).
+struct NiTransform
+{
+    float m_Rotate[12];
+    float m_Translate[3];
+    float m_fScale;
+};
+
+// src: PDB 1.10.155 - NiBound.
+struct NiBound
+{
+    float m_Center[3];
+    float m_fRadius;
+};
+
+// src: PDB 1.10.155 - NiTFlags<unsigned __int64, NiAVObject>.
+struct NiTFlags
+{
+    unsigned __int64 Flags;
+};
+
+// src: PDB 1.10.155 - NiAVObject vtable slots used by the update pass.
+struct NiAVObject
+{
+    virtual void V00() {}
+    virtual void V01() {}
+    virtual void V02() {}
+    virtual void V03() {}
+    virtual NiNode* IsNode_2() { return nullptr; }
+    virtual void V05() {}
+    virtual void V06() {}
+    virtual void V07() {}
+    virtual void V08() {}
+    virtual void V09() {}
+    virtual void V10() {}
+    virtual void V11() {}
+    virtual void V12() {}
+    virtual void V13() {}
+    virtual void V14() {}
+    virtual void V15() {}
+    virtual void V16() {}
+    virtual void IsParticlesGeom() {}
+    virtual NiAVObject* IsParticleSystem() { return nullptr; }
+    virtual void V19() {}
+    virtual void V20() {}
+    virtual void V21() {}
+    virtual void V22() {}
+    virtual void V23() {}
+    virtual void V24() {}
+    virtual void V25() {}
+    virtual void V26() {}
+    virtual void V27() {}
+    virtual void V28() {}
+    virtual void V29() {}
+    virtual void V30() {}
+    virtual void V31() {}
+    virtual void V32() {}
+    virtual void V33() {}
+    virtual void V34() {}
+    virtual void V35() {}
+    virtual void V36() {}
+    virtual void V37() {}
+    virtual void V38() {}
+    virtual void V39() {}
+    virtual void V40() {}
+    virtual void V41() {}
+    virtual void V42() {}
+    virtual void V43() {}
+    virtual void V44() {}
+    virtual void V45() {}
+    virtual void V46() {}
+    virtual void V47() {}
+    virtual void V48() {}
+    virtual void UpdateSelectedDownwardPass(NiUpdateData& kUpdateData, int i) {}
+    virtual void UpdateRigidDownwardPass(NiUpdateData& kUpdateData, int i) {}
+    virtual void UpdateWorldBound() {}
+    virtual void UpdateWorldData(NiUpdateData& kUpdateData) {}
+    virtual void UpdateTransformAndBounds(NiUpdateData& kUpdateData) {}
+
+    char padNET[0x20];
+    NiNode* m_pkParent;
+    NiTransform m_kLocal;
+    NiTransform m_kWorld;
+    NiBound m_kWorldBound;
+    NiTransform m_kPreviousWorld;
+    void* m_spCollisionObject;
+    NiTFlags m_uFlags;
+    unsigned __int64 uiUserData;
+    float fFadeAmount;
+    unsigned char eMultType;
+    unsigned char cMeshLODFadingLevel;
+    unsigned char ucCurrentMeshLODLevel;
+    unsigned char ucPreviousMeshLODLevel;
+};
+
+// src: PDB 1.10.155 - NiNode derives from NiAVObject and adds no data here.
+struct NiNode : NiAVObject {};
+
+// src: PDB 1.10.155 - CELLJobs::TransUpdateFunctor holds two references.
+struct TransUpdateFunctor
+{
+    const AnimatedRefJobData& rData;
+    NiUpdateData& rUpdateData;
+};
+
+// src: PDB 1.10.155 - NiNode::ForEachChild<CELLJobs::TransUpdateFunctor>
+extern "C" void __fastcall NiNode_ForEachChild_CELLJobs_TransUpdateFunctor(NiNode* apNode, const TransUpdateFunctor* apFunctor);
+
+// src: PDB 1.10.155 - BSUtilities::HasMorpherController
+extern "C" bool __fastcall BSUtilities_HasMorpherController(NiAVObject* apObject);
+
+int CELLJobs_TransUpdateFunctor_operator_call(TransUpdateFunctor* this_, NiAVObject* apObject)
+{
+    bool update = this_->rData.bAllowTransformUpdates != 0 &&
+                  (((unsigned char)(apObject->m_uFlags.Flags >> 2)) & 1) != 0;
+
+    NiNode* node = apObject->IsNode_2();
+
+    if (update && apObject->m_kWorld.m_fScale <= 0.0f)
+        update = false;
+
+    if (node != nullptr)
+    {
+        if (update)
+            apObject->UpdateWorldData(this_->rUpdateData);
+        NiNode_ForEachChild_CELLJobs_TransUpdateFunctor(node, this_);
+        if (update)
+            node->UpdateWorldBound();
+    }
+    else
+    {
+        if ((apObject->IsParticleSystem() != nullptr ||
+             (((unsigned char)(this_->rUpdateData.Flags >> 0x11)) & 1) != 0 &&
+                 BSUtilities_HasMorpherController(apObject)) &&
+            apObject->m_kWorld.m_fScale > 0.0f)
+        {
+            unsigned __int64 flags = apObject->m_uFlags.Flags;
+            NiUpdateData& rUpdateData = this_->rUpdateData;
+            if (((unsigned char)(flags >> 1)) & 1)
+            {
+                if (((unsigned char)(flags >> 4)) & 1)
+                {
+                    apObject->UpdateRigidDownwardPass(rUpdateData, 0);
+                    apObject->IsParticlesGeom();
+                    return 1;
+                }
+                apObject->UpdateSelectedDownwardPass(rUpdateData, 0);
+            }
+            apObject->IsParticlesGeom();
+            return 1;
+        }
+        if (update)
+            apObject->UpdateTransformAndBounds(this_->rUpdateData);
+    }
+    return 1;
+}
+}   // namespace ns_CELLJobs_TransUpdateFunctor_operator_call
+
+// @f4 0x1403de740
+namespace ns_ShouldUpdateAnimatedRef {
+class NiRTTI;
+class NiTimeController;
+class BSFadeNode;
+
+class NiObjectNET
+{
+public:
+    NiTimeController* GetController(const NiRTTI* apRTTI) const;
+};
+
+class BSFadeNode : public NiObjectNET
+{
+public:
+    struct FadeUpdateData
+    {
+        NiPoint3 kPos;
+        float fUnk0C;
+    };
+
+    unsigned char pad00[0xbc];
+    unsigned int uiUnkBC;         // +0xbc
+    unsigned char padC0[0x48];
+    unsigned long long ullFlags;  // +0x108
+    unsigned char pad110[0x8];
+    float fUnk118;                // +0x118
+    unsigned char ucFadeType;     // +0x11c
+    unsigned char pad11D[0x83];
+    float fCurrentFade;           // +0x1a0
+
+    bool GetFlag(unsigned int auiBit) const { return ((unsigned char)(ullFlags >> auiBit) & 1) != 0; }
+    bool GetNotFlag(unsigned int auiBit) const { return ((unsigned char)(~(ullFlags >> auiBit)) & 1) != 0; }
+    bool UpdateFadeAmount(float afUnk, const FadeUpdateData& arData);
+};
+
+class TESObjectCELL
+{
+public:
+    unsigned char pad00[0x20];
+    unsigned short usFlags;       // +0x20
+
+    bool GetFlag(unsigned int auiBit) const { return (((unsigned short)(usFlags >> auiBit)) & 1) == 1; }
+};
+
+class TESObjectREFR
+{
+public:
+    virtual void vfn000(); virtual void vfn001(); virtual void vfn002(); virtual void vfn003();
+    virtual void vfn004(); virtual void vfn005(); virtual void vfn006(); virtual void vfn007();
+    virtual void vfn008(); virtual void vfn009(); virtual void vfn010(); virtual void vfn011();
+    virtual void vfn012(); virtual void vfn013(); virtual void vfn014(); virtual void vfn015();
+    virtual void vfn016(); virtual void vfn017(); virtual void vfn018(); virtual void vfn019();
+    virtual void vfn020(); virtual void vfn021(); virtual void vfn022(); virtual void vfn023();
+    virtual void vfn024(); virtual void vfn025(); virtual void vfn026(); virtual void vfn027();
+    virtual void vfn028(); virtual void vfn029(); virtual void vfn030(); virtual void vfn031();
+    virtual void vfn032(); virtual void vfn033(); virtual void vfn034(); virtual void vfn035();
+    virtual void vfn036(); virtual void vfn037(); virtual void vfn038(); virtual void vfn039();
+    virtual void vfn040(); virtual void vfn041(); virtual void vfn042(); virtual void vfn043();
+    virtual void vfn044(); virtual void vfn045(); virtual void vfn046(); virtual void vfn047();
+    virtual void vfn048(); virtual void vfn049(); virtual void vfn050(); virtual void vfn051();
+    virtual void vfn052(); virtual void vfn053(); virtual void vfn054(); virtual void vfn055();
+    virtual void vfn056(); virtual void vfn057(); virtual void vfn058(); virtual void vfn059();
+    virtual void vfn060(); virtual void vfn061(); virtual void vfn062(); virtual void vfn063();
+    virtual void vfn064(); virtual void vfn065(); virtual void vfn066(); virtual void vfn067();
+    virtual void vfn068(); virtual void vfn069(); virtual void vfn070(); virtual void vfn071();
+    virtual void vfn072(); virtual void vfn073(); virtual void vfn074(); virtual void vfn075();
+    virtual void vfn076(); virtual void vfn077(); virtual void vfn078(); virtual void vfn079();
+    virtual void vfn080(); virtual void vfn081(); virtual void vfn082(); virtual void vfn083();
+    virtual void vfn084(); virtual void vfn085(); virtual void vfn086(); virtual void vfn087();
+    virtual void vfn088(); virtual void vfn089(); virtual void vfn090(); virtual void vfn091();
+    virtual void vfn092(); virtual void vfn093(); virtual void vfn094(); virtual void vfn095();
+    virtual void vfn096(); virtual void vfn097(); virtual void vfn098(); virtual void vfn099();
+    virtual void vfn100(); virtual void vfn101(); virtual void vfn102(); virtual void vfn103();
+    virtual void vfn104(); virtual void vfn105(); virtual void vfn106(); virtual void vfn107();
+    virtual void vfn108(); virtual void vfn109(); virtual void vfn110(); virtual void vfn111();
+    virtual void vfn112(); virtual void vfn113(); virtual void vfn114(); virtual void vfn115();
+    virtual void vfn116(); virtual void vfn117(); virtual void vfn118(); virtual void vfn119();
+    virtual void vfn120(); virtual void vfn121(); virtual void vfn122(); virtual void vfn123();
+    virtual void vfn124(); virtual void vfn125(); virtual void vfn126(); virtual void vfn127();
+    virtual void vfn128(); virtual void vfn129(); virtual void vfn130(); virtual void vfn131();
+    virtual void vfn132(); virtual void vfn133(); virtual void vfn134(); virtual void vfn135();
+    virtual void vfn136(); virtual void vfn137(); virtual void vfn138(); virtual void vfn139();
+    virtual BSFadeNode* Get3D() const; // +0x460 (slot 140)
+
+    unsigned char pad08[0xe8];
+    TESObjectCELL* pParentCell; // +0xf0
+};
+
+class NiTimeController
+{
+public:
+    unsigned char pad00[0x90];
+    TESObjectREFR* pRef; // +0x90
+};
+
+struct CameraData
+{
+    unsigned char pad00[0xa0];
+    NiPoint3 kPos;          // +0xa0
+    unsigned char padAC[0xe8];
+    float fUnk194;          // +0x194
+};
+
+extern "C" CameraData* Main_WorldRootCamera();
+extern "C" float BSFadeNode_fFadeDistanceOverride;
+extern "C" unsigned char bUseAttachRefController_uValue_str;
+extern "C" NiRTTI BSAttachRefController_ms_RTTI;
+
+namespace {
+// src: PC_PDB_2019 0x1403de740
+bool ShouldUpdateAnimatedRef(const TESObjectREFR& arRef, BSFadeNode& arNode)
+{
+    bool bResult = false;
+
+    if (arNode.GetFlag(28) || arNode.GetFlag(25))
+    {
+        bResult = true;
+    }
+    else
+    {
+        if (arNode.GetFlag(42))
+        {
+            bResult = arNode.fCurrentFade > 0.0f;
+        }
+        else if (arNode.GetNotFlag(40))
+        {
+            if (arNode.uiUnkBC == 0)
+            {
+                bResult = true;
+            }
+            else
+            {
+                if (arNode.ucFadeType != 6 || BSFadeNode_fFadeDistanceOverride != -1.0f)
+                {
+                    CameraData* pCam = Main_WorldRootCamera();
+                    BSFadeNode::FadeUpdateData kData;
+                    kData.kPos.x = pCam->kPos.x;
+                    kData.kPos.y = pCam->kPos.y;
+                    kData.kPos.z = pCam->kPos.z;
+                    kData.fUnk0C = pCam->fUnk194;
+                    arNode.UpdateFadeAmount(arNode.fUnk118, kData);
+                }
+                bResult = arNode.fCurrentFade > 0.0f;
+            }
+        }
+        else if (arNode.uiUnkBC == 0)
+        {
+            bResult = true;
+        }
+
+        if (!bResult)
+        {
+            TESObjectCELL* pCell = arRef.pParentCell;
+            if ((pCell ? pCell->GetFlag(13) : false) && bUseAttachRefController_uValue_str)
+            {
+                NiTimeController* pCtrl = arNode.GetController(&BSAttachRefController_ms_RTTI);
+                if (pCtrl)
+                {
+                    BSFadeNode* pParent3D = pCtrl->pRef->Get3D();
+                    if (pParent3D)
+                        bResult = ShouldUpdateAnimatedRef(*pCtrl->pRef, *pParent3D);
+                }
+            }
+        }
+    }
+
+    return bResult;
+}
+}
+}   // namespace ns_ShouldUpdateAnimatedRef

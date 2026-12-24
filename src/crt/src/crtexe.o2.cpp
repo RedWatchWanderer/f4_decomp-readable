@@ -1,0 +1,49 @@
+// Functions of crt/src/crtexe in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSTArray.h"
+#include <new>
+
+// @f4 0x142936f90
+namespace ns_pre_cpp_init {
+struct Tag {};
+extern unsigned char RTC_Terminate[];
+extern unsigned char imp_getmainargs[];
+extern unsigned char argc_crtexew[];
+extern unsigned char argret[];
+extern unsigned char argv_crtexew[];
+extern unsigned char envp[];
+extern unsigned char startinfo_crtexew[];
+extern unsigned char dowildcard[];
+extern unsigned char newmode_2[];
+void atexit_atonexit(__int64);
+void amsg_exit(int);
+
+void pre_cpp_init(Tag)
+{
+    __int64 v1001;
+    unsigned int v1015;
+    unsigned int v1016;
+    __int64 v1017;
+    __int64 v1018;
+    __int64 v1019;
+    __int64 v1020;
+    unsigned int v1025;
+    unsigned int v1034;
+    v1001 = (__int64)((__int64)RTC_Terminate);
+    atexit_atonexit((__int64)(v1001));
+    v1015 = (unsigned int)((int)(*(int*)newmode_2));
+    v1016 = (unsigned int)((int)(*(int*)dowildcard));
+    *(int*)startinfo_crtexew = (int)(v1015);
+    v1017 = (__int64)((__int64)startinfo_crtexew);
+    v1018 = (__int64)((__int64)envp);
+    v1019 = (__int64)((__int64)argv_crtexew);
+    v1020 = (__int64)((__int64)argc_crtexew);
+    v1025 = (int)((int (*)(__int64, __int64, __int64, int, __int64))((__int64)(*(__int64*)imp_getmainargs)))((__int64)(v1020), (__int64)(v1019), (__int64)(v1018), (int)((int)(v1016)), (__int64)(v1017));
+    *(int*)argret = (int)(v1025);
+    if ((int)(v1025) < (int)0) {
+        v1034 = (unsigned int)((int)8);
+        amsg_exit((int)((int)(v1034)));
+    }
+    return;
+}
+}   // namespace ns_pre_cpp_init

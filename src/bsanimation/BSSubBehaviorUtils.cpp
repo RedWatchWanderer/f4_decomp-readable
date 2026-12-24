@@ -1,0 +1,87 @@
+// Functions of bsanimation/BSSubBehaviorUtils in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <intrin.h>
+#include <windows.h>
+#include "hkPlanarPrelude.h"
+
+// @f4 0x1414b0010
+namespace ns_BSSubBehaviorUtils_IDValidForSubGraphData {
+// src: reasoned layout: two 32-bit values
+struct Pair {
+    unsigned int first;   // 00
+    unsigned int second;  // 04
+};
+
+// src: reasoned; true when both values are non-zero. Name unknown.
+bool BSSubBehaviorUtils_IDValidForSubGraphData(const Pair* pair)
+{
+    Pair copy = *pair;
+    return copy.first != 0 && copy.second != 0;
+}
+}   // namespace ns_BSSubBehaviorUtils_IDValidForSubGraphData
+
+// @f4 0x1414b0030
+namespace ns_BSSubBehaviorUtils_DoesBehaviorWrap {
+void* BSstristr_BGSModelMaterialSwap(void* object, const char* name);
+
+// src: a string in the executable ("Wrapping"); true when BSstristr_BGSModelMaterialSwap finds that name. Name unknown.
+bool BSSubBehaviorUtils_DoesBehaviorWrap(void* object)
+{
+    return BSstristr_BGSModelMaterialSwap(object, "Wrapping") != 0;
+}
+}   // namespace ns_BSSubBehaviorUtils_DoesBehaviorWrap
+
+// @f4 0x1414b0050
+namespace ns_BSStaticStringT_1024_ctor {
+struct Object;
+
+struct Object
+{
+	char pad00[0x400];
+	unsigned __int64 u400;
+	unsigned int u408;
+};
+
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(Object*, unsigned __int64, unsigned int);
+
+Object* BSStaticStringT_1024_ctor(Object* apThis, unsigned __int64 auiArg1)
+{
+	apThis->u400 = 0;
+	apThis->u408 = 0;
+	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, auiArg1, 0);
+	return apThis;
+}
+}   // namespace ns_BSStaticStringT_1024_ctor
+
+// @f4 0x1414b0080
+namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor {
+struct Object;
+
+struct Object
+{
+	char pad00[0x400];
+	unsigned __int64 u400;
+	unsigned int u408;
+};
+
+void BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(Object*, unsigned __int64, unsigned int);
+
+Object* BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor(Object* apThis, unsigned __int64 auiArg1)
+{
+	apThis->u400 = 0;
+	apThis->u408 = 0;
+	BSStringT_char_1024_FixedLengthMemoryManagementPol_Set(apThis, auiArg1, 0);
+	return apThis;
+}
+}   // namespace ns_BSStringT_char_1024_FixedLengthMemoryManagementPol_ctor
+
+// @f4 0x1414b00b0
+namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode {
+void* BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int(void* a, void* b, void* c, void* d, unsigned int e);
+
+// src: reasoned; BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int with a zero fifth argument. Name unknown.
+void* BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode(void* a, void* b, void* c, void* d)
+{
+    return BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode_u_int(a, b, c, d, 0);
+}
+}   // namespace ns_BSCRC32_GenerateCRC_u_int_char_u_int64_BSCRC32_ForceCaseMode

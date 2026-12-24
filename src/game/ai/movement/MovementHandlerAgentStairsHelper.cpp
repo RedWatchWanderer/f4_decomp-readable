@@ -1,0 +1,1250 @@
+// Functions of game/ai/movement/MovementHandlerAgentStairsHelper in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "MemoryManager.h"
+#include <stdint.h>
+#include <intrin.h>
+#include "BSTArray.h"
+
+// @f4 0x140f3a780
+namespace ns_lambda_3763db3e_ctor_MovementHandlerAgentStairsHelper {
+struct TwoPointers {
+    void* first;
+    void* second;
+};
+
+TwoPointers* lambda_3763db3e_ctor_MovementHandlerAgentStairsHelper(TwoPointers* ptr, void* first, void* second)
+{
+    ptr->first = first;
+    ptr->second = second;
+    return ptr;
+}
+}   // namespace ns_lambda_3763db3e_ctor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3a7a0
+namespace ns_lambda_3763db3e_operator_call_MovementHandlerAgentStairsHelper {
+extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
+
+struct HolderStub
+{
+    void **current;
+    void **slot;
+
+    // src: reasoned name - picks the handler by whether the current entry and the new one are set, and stores the new
+    // entry into the slot when the two picks agree.
+    bool lambda_3763db3e_operator_call_MovementHandlerAgentStairsHelper(void **item);
+};
+
+bool HolderStub::lambda_3763db3e_operator_call_MovementHandlerAgentStairsHelper(void **item)
+{
+    void *existing = (*this->current == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+    void *incoming = (*item == 0) ? 0 : (void *)&BSTSmartPointerPrivate_IfHelperDummy;
+
+    if (incoming == existing)
+        *this->slot = item;
+
+    return *this->slot == 0;
+}
+}   // namespace ns_lambda_3763db3e_operator_call_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3a7e0
+namespace ns_lambda_3917b636_ctor_MovementHandlerAgentStairsHelper {
+// lambda_3917b636_ctor_MovementHandlerAgentStairsHelper: copy dword from arg2 to arg1, return arg1.
+// src: reasoned â€” load/store/return-this shape (L42).
+struct Self { int value; };
+Self* lambda_3917b636_ctor_MovementHandlerAgentStairsHelper(Self* self, Self* other) {
+    self->value = other->value;
+    return self;
+}
+}   // namespace ns_lambda_3917b636_ctor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3a7f0
+namespace ns_lambda_3917b636_operator_call_MovementHandlerAgentStairsHelper {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_MovementHandlerAgentStairsHelper(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3a840
+namespace ns_lambda_4b841932_operator_call_MovementHandlerAgentStairsHelper {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_MovementHandlerAgentStairsHelper(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3a890
+namespace ns_MovementHandlerAgentStairsHelper_ctor {
+// MovementHandlerAgentStairsHelper: primary vtable at +0, IMovementHandlerAgent interface vtable at +0x18.  src: RTTI
+struct MovementHandlerAgentStairsHelper {
+    const void* const* vtable;
+    uint8_t unk08[0x10];
+    const void* const* interfaceVtable;
+    void* unk20;
+};
+
+// vtables of MovementHandlerAgentStairsHelper and of its IMovementHandlerAgent subobject (src: RTTI)
+extern const void* const MovementHandlerAgentStairsHelper_vftable[];
+extern const void* const MovementHandlerAgentStairsHelper_vftable_2[];
+// base-class constructor
+void MovementHandlerAgent_ctor(MovementHandlerAgentStairsHelper* object);
+
+// src: RTTI: constructor of MovementHandlerAgentStairsHelper
+MovementHandlerAgentStairsHelper* ConstructMovementHandlerAgentStairsHelper(MovementHandlerAgentStairsHelper* object)
+{
+    MovementHandlerAgent_ctor(object);
+    object->vtable = MovementHandlerAgentStairsHelper_vftable;
+    object->interfaceVtable = MovementHandlerAgentStairsHelper_vftable_2;
+    object->unk20 = nullptr;
+    return object;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_ctor
+
+// @f4 0x140f3a8f0
+namespace ns_MovementHandlerAgentStairsHelper_GetAgentType {
+extern int S2_MovementHandlerAgentStairsHelper;
+extern unsigned char typeString_MovementHandlerAgentStairsHelper[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString();
+
+void* MovementHandlerAgentStairsHelper_GetAgentType()
+{
+    if ((S2_MovementHandlerAgentStairsHelper & 1) == 0)
+    {
+        S2_MovementHandlerAgentStairsHelper = S2_MovementHandlerAgentStairsHelper | 1;
+        BSFixedString_ctor_char(typeString_MovementHandlerAgentStairsHelper, "Stairs Helper");
+        atexit_atonexit(atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString);
+    }
+    return typeString_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_GetAgentType
+
+// @f4 0x140f3a950
+namespace ns_MovementHandlerAgentStairsHelper_QClassAgentType {
+extern int S2_MovementHandlerAgentStairsHelper;
+extern unsigned char typeString_MovementHandlerAgentStairsHelper[];
+void BSFixedString_ctor_char(void*, const char*);
+void atexit_atonexit(void (*)());
+void atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString();
+
+void* MovementHandlerAgentStairsHelper_QClassAgentType()
+{
+    if ((S2_MovementHandlerAgentStairsHelper & 1) == 0)
+    {
+        S2_MovementHandlerAgentStairsHelper = S2_MovementHandlerAgentStairsHelper | 1;
+        BSFixedString_ctor_char(typeString_MovementHandlerAgentStairsHelper, "Stairs Helper");
+        atexit_atonexit(atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString);
+    }
+    return typeString_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_QClassAgentType
+
+// @f4 0x140f3a9b0
+namespace ns_MovementHandlerAgentStairsHelper_GetAgentSaveType {
+uint8_t MovementHandlerAgentStairsHelper_GetAgentSaveType()
+{
+    return 0x87;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_GetAgentSaveType
+
+// @f4 0x140f3a9c0
+namespace ns_MovementHandlerAgentStairsHelper_QClassAgentSaveType {
+uint8_t MovementHandlerAgentStairsHelper_QClassAgentSaveType()
+{
+    return 0x87;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_QClassAgentSaveType
+
+// @f4 0x140f3a9d0
+namespace ns_MovementHandlerAgentStairsHelper_RegisterWithController {
+struct UnkObject {
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    void* unk28;
+};
+
+void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, void* value) {
+    self->unk28 = value;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_RegisterWithController
+
+// @f4 0x140f3a9e0
+namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController {
+struct Self {
+    void* f000; void* f008; void* f010; void* f018; void* f020;
+    void* value;
+};
+
+// src: reasoned - field accessor at offset 0x28
+void MovementHandlerAgentStairsHelper_UnregisterWithController(Self* self)
+{
+    self->value = nullptr;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController
+
+// @f4 0x140f3a9f0
+namespace ns_MovementHandlerAgentStairsHelper_Activate {
+extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
+
+struct Cls {
+    uint8_t unk00[0x10];
+    void* obj10;
+    uint8_t unk18[0x8];
+    void* result20;
+};
+
+extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
+{
+    void* obj = self->obj10;
+    void** vtable = *reinterpret_cast<void***>(obj);
+    typedef uint32_t(__fastcall* Fn)(void*);
+    uint32_t id = reinterpret_cast<Fn>(vtable[1])(obj);
+    void* result = TESForm_GetFormByNumericID(id);
+    if (result != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x41) {
+        self->result20 = result;
+    } else {
+        self->result20 = nullptr;
+    }
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_Activate
+
+// @f4 0x140f3aa40
+namespace ns_MovementHandlerAgentStairsHelper_UpdateSmallDelta {
+extern char IMovementSetStaticAvoider_TypeString;
+extern char IMovementQueryStaticAvoider_TypeString;
+extern float fMinStairSpeedSC_uValue_str;
+extern float real_40a00000;
+
+class Interface
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual bool Query();               // +0x10
+};
+
+class Interface2
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void SetFlag(bool flag);    // +0x10
+};
+
+class Owner
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void* GetInterface(const char* id);   // +0x18
+};
+
+struct Data
+{
+    char pad00[0x90];
+    float f90;                          // 0x90
+    char pad94[0xb4 - 0x94];
+    float fb4;                          // 0xb4
+};
+
+struct Actor
+{
+    char pad00[0x41c];
+    uint32_t id;                        // 0x41c
+};
+
+struct Target
+{
+    char pad00;
+};
+
+Actor* Actor_GetCharController(Target* target);
+bool bhkUtilFunctions_GetMaterialIsStairs(uint32_t id);
+
+class MovementHandlerAgentStairsHelper
+{
+public:
+    virtual void v00();
+    virtual void v01();
+    virtual void UpdateSmallDelta(Data** data);
+
+    bool IsActive()
+    {
+        if (target)
+        {
+            Actor* actor = Actor_GetCharController(target);
+            if (actor && bhkUtilFunctions_GetMaterialIsStairs(actor->id))
+                return true;
+        }
+        return false;
+    }
+
+    Target* target;           // 0x08
+    Owner* owner;             // 0x10
+};
+
+void MovementHandlerAgentStairsHelper::UpdateSmallDelta(Data** data)
+{
+    bool active = IsActive();
+    if (owner)
+    {
+        Interface2* a = (Interface2*)owner->GetInterface(&IMovementSetStaticAvoider_TypeString);
+        if (a)
+            a->SetFlag(!active);
+    }
+    if (active)
+    {
+        float limit = fMinStairSpeedSC_uValue_str;
+        float v = (*data)->f90;
+        if (v >= real_40a00000 && !(v >= limit))
+            (*data)->f90 = limit;
+        if (owner)
+        {
+            Interface* b = (Interface*)owner->GetInterface(&IMovementQueryStaticAvoider_TypeString);
+            if (b && b->Query())
+            {
+                if (limit > (*data)->fb4)
+                    (*data)->fb4 = limit;
+            }
+        }
+    }
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_UpdateSmallDelta
+
+// @f4 0x140f3ab30
+namespace ns_MovementHandlerAgentStairsHelper_UpdateLargeDelta {
+class MovementHandlerAgentStairsHelper;
+
+// src: RTTI (slot 3 of MovementHandlerAgentStairsHelper's vtable); the function's name is not known. It does nothing (an empty virtual function).
+void MovementHandlerAgentStairsHelper_UpdateLargeDelta(MovementHandlerAgentStairsHelper* object)
+{
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_UpdateLargeDelta
+
+// @f4 0x140f3ab40
+namespace ns_lambda_80a2d7c3_ctor {
+// lambda_80a2d7c3_ctor: copy dword from arg2 to arg1, return arg1.
+// src: reasoned â€” load/store/return-this shape (L42).
+struct Self { int value; };
+Self* lambda_80a2d7c3_ctor(Self* self, Self* other) {
+    self->value = other->value;
+    return self;
+}
+}   // namespace ns_lambda_80a2d7c3_ctor
+
+// @f4 0x140f3ab50
+namespace ns_lambda_80a2d7c3_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_80a2d7c3_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_80a2d7c3_operator_call
+
+// @f4 0x140f3abd0
+namespace ns_lambda_bb48f658_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_bb48f658_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_bb48f658_operator_call
+
+// @f4 0x140f3ac60
+namespace ns_lambda_9fba8c49_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_9fba8c49_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_9fba8c49_operator_call
+
+// @f4 0x140f3ac80
+namespace ns_lambda_9fba8c49_helper_func_cdecl {
+extern void* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* owner, void* entry);
+
+bool lambda_9fba8c49_helper_func_cdecl(void* entry)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, entry);
+    return true;
+}
+}   // namespace ns_lambda_9fba8c49_helper_func_cdecl
+
+// @f4 0x140f3acd0
+namespace ns_lambda_3a13a112_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3a13a112_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3a13a112_operator_call
+
+// @f4 0x140f3ad20
+namespace ns_lambda_3a13a112_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_3a13a112_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_3a13a112_helper_func_cdecl
+
+// @f4 0x140f3ad80
+namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStairsHelper {
+class BSFixedString;
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class MovementAgent;
+class MovementHandlerAgentStairsHelper;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(BSFixedString& key);
+};
+
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent > {
+public:
+    AutoRegisterFactory(BSFixedString& key)
+    {
+        IBSTCreator<MovementAgent>* creator = this;
+        BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+    }
+};
+
+// Registers the creator of T with the factory manager when it is constructed.  src: RTTI
+template <class T, class Manager>
+class AutoRegisterCreator;
+
+template <>
+class AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > : public AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > > {
+public:
+    AutoRegisterCreator(BSFixedString& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterCreator(BSFixedString& key)
+    : AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >(key)
+{
+}
+}   // namespace ns_AutoRegisterCreator_ctor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3add0
+namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStairsHelper {
+class BSFixedString;
+template <class T0, class T1, uint32_t N2>
+class BSTCreateFactoryManager;
+class MovementAgent;
+class MovementHandlerAgentStairsHelper;
+
+// The interface of a factory that creates objects of type T.  src: RTTI
+template <class T>
+class IBSTCreator {
+public:
+    virtual T* Create() = 0;
+};
+
+// Creates a Derived as a Base.  src: RTTI
+template <class Derived, class Base>
+struct BSTDerivedCreator : IBSTCreator<Base> {
+    Base* Create();
+};
+
+// The creators of the factory manager, by key.
+class CreatorMap {
+public:
+    // BSTScatterTableBase<...>::SetAtImpl  // src: modding community (Buffout 4 PDB)
+    bool BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(BSFixedString& key, IBSTCreator<MovementAgent>*& creator);
+};
+
+// The factory manager: its creators follow the first field.
+struct FactoryManager {
+    void* vtable;
+    CreatorMap creators;
+};
+
+// BSTSingletonImplicit<BSTFactoryManager<...>>::QInstance  // src: modding community (Buffout 4 PDB)
+FactoryManager* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven();
+
+// A creator that registers itself with its factory manager when it is constructed.  src: RTTI
+template <class Creator, class Manager>
+class AutoRegisterFactory : public Creator {
+public:
+    AutoRegisterFactory(BSFixedString& key);
+};
+
+// src: modding community (Buffout 4 PDB)
+template <>
+AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent >, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64 > >::AutoRegisterFactory(BSFixedString& key)
+{
+    IBSTCreator<MovementAgent>* creator = this;
+    BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven()->creators.BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(key, creator);
+}
+}   // namespace ns_AutoRegisterFactory_ctor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3ae20
+namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStairsHelper_ctor {
+// Vtables stored into the object during construction.
+extern void* AutoRegisterFactory_vftable_151;
+extern void* AutoRegisterMovementAgentCreator_vftable_9;
+
+struct FactoryBase {
+    void* field_00;
+    void* field_08;
+};
+
+// Auto-registering creator: only the vtable pointer is touched here.
+struct CreatorObject {
+    void* vtable;
+};
+
+FactoryBase* BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(CreatorObject* object);
+void BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(void* subobject, void* manager, CreatorObject** owner);
+void MovementAgent_RegisterSaveType(bool flag, void* manager);
+
+// Constructs the creator: registers it with the factory manager
+// under the factory vtable, then switches to the creator's own vtable and finishes the registration.
+CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentStairsHelper_ctor(CreatorObject* object, void* manager, bool flag)
+{
+    object->vtable = &AutoRegisterFactory_vftable_151;
+    CreatorObject* self = object;
+    FactoryBase* base = BSTSingletonImplicit_QInstance_MovementHandlerAgentAnimationDriven(object);
+    BSTScatterTableBase_SetAtImpl_BSFixedString_IBSTCreator_MovementAgent(&base->field_08, manager, &self);
+    object->vtable = &AutoRegisterMovementAgentCreator_vftable_9;
+    MovementAgent_RegisterSaveType(flag, manager);
+    return object;
+}
+}   // namespace ns_AutoRegisterMovementAgentCreator_MovementHandlerAgentStairsHelper_ctor
+
+// @f4 0x140f3aef0
+namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class BSFixedString;
+
+class MovementAgent;
+
+class MovementHandlerAgentStairsHelper;
+
+template <class TDerived, class TManager> struct AutoRegisterCreator;
+
+template <class TCreator, class TManager> class AutoRegisterFactory;
+
+template <class TKey, class TBase, int N> class BSTCreateFactoryManager;
+
+template <class TDerived, class TBase> struct BSTDerivedCreator;
+
+template <class TBase> struct IBSTCreator;
+
+// src: RTTI (.?AU?$IBSTCreator@VMovementAgent@@@@)
+template <>
+struct IBSTCreator<MovementAgent> {
+public:
+    virtual ~IBSTCreator() {}
+};
+
+// src: RTTI (.?AU?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@@VMovementAgent@@@@)
+template <>
+struct BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent> : public IBSTCreator<MovementAgent> {
+public:
+    virtual ~BSTDerivedCreator() {}
+};
+
+// src: RTTI (.?AV?$AutoRegisterFactory@U?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@@VMovementAgent@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VMovementAgent@@$0EA@@@@@)
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> : public BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent> {
+public:
+    virtual ~AutoRegisterFactory() {}
+};
+
+// src: RTTI (.?AU?$AutoRegisterCreator@VMovementHandlerAgentStairsHelper@@V?$BSTCreateFactoryManager@VBSFixedString@@VMovementAgent@@$0EA@@@@@)
+template <>
+struct AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> : public AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> {
+public:
+    virtual ~AutoRegisterCreator() {}
+};
+
+// src: RTTI (slot 0 of AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>* object, unsigned int flags)
+{
+    object->AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3af40
+namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class BSFixedString;
+
+class MovementAgent;
+
+class MovementHandlerAgentStairsHelper;
+
+template <class TCreator, class TManager> class AutoRegisterFactory;
+
+template <class TKey, class TBase, int N> class BSTCreateFactoryManager;
+
+template <class TDerived, class TBase> struct BSTDerivedCreator;
+
+template <class TBase> struct IBSTCreator;
+
+// src: RTTI (.?AU?$IBSTCreator@VMovementAgent@@@@)
+template <>
+struct IBSTCreator<MovementAgent> {
+public:
+    virtual ~IBSTCreator() {}
+};
+
+// src: RTTI (.?AU?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@@VMovementAgent@@@@)
+template <>
+struct BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent> : public IBSTCreator<MovementAgent> {
+public:
+    virtual ~BSTDerivedCreator() {}
+};
+
+// src: RTTI (.?AV?$AutoRegisterFactory@U?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@@VMovementAgent@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VMovementAgent@@$0EA@@@@@)
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> : public BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent> {
+public:
+    virtual ~AutoRegisterFactory() {}
+};
+
+// src: RTTI (slot 0 of AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>* object, unsigned int flags)
+{
+    object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3af90
+namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class BSFixedString;
+
+class MovementAgent;
+
+class MovementHandlerAgentStairsHelper;
+
+template <class TDerived, class TManager> struct AutoRegisterCreator;
+
+template <class TCreator, class TManager> class AutoRegisterFactory;
+
+template <class T> struct AutoRegisterMovementAgentCreator;
+
+template <class TKey, class TBase, int N> class BSTCreateFactoryManager;
+
+template <class TDerived, class TBase> struct BSTDerivedCreator;
+
+template <class TBase> struct IBSTCreator;
+
+// src: RTTI (.?AU?$IBSTCreator@VMovementAgent@@@@)
+template <>
+struct IBSTCreator<MovementAgent> {
+public:
+    virtual ~IBSTCreator() {}
+};
+
+// src: RTTI (.?AU?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@@VMovementAgent@@@@)
+template <>
+struct BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent> : public IBSTCreator<MovementAgent> {
+public:
+    virtual ~BSTDerivedCreator() {}
+};
+
+// src: RTTI (.?AV?$AutoRegisterFactory@U?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@@VMovementAgent@@@@V?$BSTCreateFactoryManager@VBSFixedString@@VMovementAgent@@$0EA@@@@@)
+template <>
+class AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> : public BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent> {
+public:
+    virtual ~AutoRegisterFactory() {}
+};
+
+// src: RTTI (.?AU?$AutoRegisterCreator@VMovementHandlerAgentStairsHelper@@V?$BSTCreateFactoryManager@VBSFixedString@@VMovementAgent@@$0EA@@@@@)
+template <>
+struct AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> : public AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> {
+public:
+    virtual ~AutoRegisterCreator() {}
+};
+
+// src: RTTI (.?AU?$AutoRegisterMovementAgentCreator@VMovementHandlerAgentStairsHelper@@@@)
+template <>
+struct AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper> : public AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>> {
+public:
+    virtual ~AutoRegisterMovementAgentCreator() {}
+};
+
+// src: RTTI (slot 0 of AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>* object, unsigned int flags)
+{
+    object->AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>::~AutoRegisterMovementAgentCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3afe0
+namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class MovementAgent;
+
+class MovementHandlerAgentStairsHelper;
+
+template <class TDerived, class TBase> struct BSTDerivedCreator;
+
+template <class TBase> struct IBSTCreator;
+
+// src: RTTI (.?AU?$IBSTCreator@VMovementAgent@@@@)
+template <>
+struct IBSTCreator<MovementAgent> {
+public:
+    virtual ~IBSTCreator() {}
+};
+
+// src: RTTI (.?AU?$BSTDerivedCreator@VMovementHandlerAgentStairsHelper@@VMovementAgent@@@@)
+template <>
+struct BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent> : public IBSTCreator<MovementAgent> {
+public:
+    virtual ~BSTDerivedCreator() {}
+};
+
+// src: RTTI (slot 0 of BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>'s vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>* object, unsigned int flags)
+{
+    object->BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>::~BSTDerivedCreator();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper
+
+// @f4 0x140f3b030
+namespace ns_MovementHandlerAgentStairsHelper_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void* pool, int* initFlag);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+// MovementHandlerAgentStairsHelper (src: RTTI)
+struct MovementHandlerAgentStairsHelper {
+    const void* const* vtable;
+    char unknown08[0x10];
+    const void* const* vtableIMovementHandlerAgent;
+};
+
+// src: RTTI vtable ??_7MovementHandlerAgentStairsHelper@@6B@
+extern const void* const MovementHandlerAgentStairsHelper_vftable[];
+// src: RTTI vtable ??_7MovementHandlerAgentStairsHelper@@6BIMovementHandlerAgent@@@
+extern const void* const MovementHandlerAgentStairsHelper_vftable_2[];
+void MovementHandlerAgent_dtor(void* object);
+
+// src: RTTI (scalar deleting destructor, slot 0 of the MovementHandlerAgentStairsHelper vtable)
+MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_ScalarDeletingDestructor(MovementHandlerAgentStairsHelper* object, uint32_t flags)
+{
+    object->vtable = MovementHandlerAgentStairsHelper_vftable;
+    object->vtableIMovementHandlerAgent = MovementHandlerAgentStairsHelper_vftable_2;
+    MovementHandlerAgent_dtor(object);
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+    }
+    return object;
+}
+}   // namespace ns_MovementHandlerAgentStairsHelper_scalar_deleting_dtor
+
+// @f4 0x140f3b0a0
+namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Create {
+struct MemoryManager
+{
+    static MemoryManager& GetSingleton();
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
+
+void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
+void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
+
+inline MemoryManager& MemoryManager::GetSingleton()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
+extern uint8_t MovementHandlerAgentStairsHelper_vftable_2[]; // the helper's default settings
+
+class MovementHandlerAgentStairsHelper;
+void MovementHandlerAgent_ctor(MovementHandlerAgentStairsHelper* helper) throw(); // base class constructor
+
+// src: RTTI
+class MovementHandlerAgentStairsHelper
+{
+public:
+    // The base class constructor has no name to call it by yet, so this constructor installs the vtable and members.
+    MovementHandlerAgentStairsHelper()
+    {
+        stairs = NULL;
+        settings = MovementHandlerAgentStairsHelper_vftable_2;
+    }
+    virtual void unk00();
+
+    uint8_t unk08[0x10];
+    void*   settings; // 0x18
+    void*   stairs;   // 0x20
+    uint64_t unk28;
+};
+
+// src: RTTI (BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>)
+struct StairsHelperCreator
+{
+    virtual void Unk00();
+    virtual MovementHandlerAgentStairsHelper* Create(); // slot 1
+};
+
+// Virtual slot 1: creates a stairs helper.
+MovementHandlerAgentStairsHelper* StairsHelperCreator::Create()
+{
+    MovementHandlerAgentStairsHelper* helper =
+        static_cast<MovementHandlerAgentStairsHelper*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(MovementHandlerAgentStairsHelper), 0, false));
+    if (helper)
+    {
+        MovementHandlerAgent_ctor(helper);
+        helper->MovementHandlerAgentStairsHelper::MovementHandlerAgentStairsHelper();
+        return helper;
+    }
+    return NULL;
+}
+}   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Create
+
+// @f4 0x140f3b120
+namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Destroy {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+class MovementHandlerAgentStairsHelper;
+
+template <class TDerived, class TBase> struct BSTDerivedCreator;
+
+// src: RTTI (.?AUBSIntrusiveRefCounted@@; the intrusive reference count the modding community knows)
+struct BSIntrusiveRefCounted {
+public:
+    uint32_t refCount;  // 00
+};
+
+// src: RTTI (.?AVMovementAgent@@)
+class MovementAgent : public BSIntrusiveRefCounted {
+public:
+    virtual ~MovementAgent() {}
+};
+
+// src: RTTI (slot 2 of BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>'s vtable, shared by the factory classes built on it). Destroys an object
+// this creator made: deletes it through its virtual destructor.
+void Destroy(BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>* creator, MovementAgent* object)
+{
+    delete object;
+}
+}   // namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Destroy
+
+// @f4 0x142aaf330
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf360
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementHandlerAgentStairsHelper {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock[];
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementHandlerAgentStairsHelper()
+{
+    BSReadWriteLock_ctor(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf370
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf380
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2
+
+// @f4 0x142aaf390
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3
+
+// @f4 0x142aaf3a0
+namespace ns_init_DEG_15_MovementHandlerAgentStairsHelper {
+extern float DEG_1_MovementHandlerAgentStairsHelper;
+extern float real_41700000;
+extern float DEG_15_MovementHandlerAgentStairsHelper;
+
+void init_DEG_15_MovementHandlerAgentStairsHelper()
+{
+	DEG_15_MovementHandlerAgentStairsHelper = real_41700000 * DEG_1_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_DEG_15_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf3c0
+namespace ns_init_DEG_1_MovementHandlerAgentStairsHelper {
+extern float DEG_TO_RAD_MovementHandlerAgentStairsHelper;
+extern float DEG_1_MovementHandlerAgentStairsHelper;
+
+void init_DEG_1_MovementHandlerAgentStairsHelper()
+{
+    DEG_1_MovementHandlerAgentStairsHelper = DEG_TO_RAD_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_DEG_1_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf3e0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentStairsHelper {
+extern unsigned char EmptyIdentifierSC_MovementHandlerAgentStairsHelper[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentStairsHelper()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_MovementHandlerAgentStairsHelper, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf510
+namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper {
+extern float fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+extern float fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
+
+float init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper()
+{
+    fBS2HkScaleSC_MovementHandlerAgentStairsHelper = 1.0f / fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+    return 1.0f / fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf530
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper {
+extern float DEG_15_MovementHandlerAgentStairsHelper;
+extern float fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper()
+{
+    fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper = DEG_15_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf5c0
+namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStairsHelper {
+extern float DEG_1_MovementHandlerAgentStairsHelper;
+extern float fSmallAngleS_MovementHandlerAgentStairsHelper;
+
+void init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStairsHelper()
+{
+    fSmallAngleS_MovementHandlerAgentStairsHelper = DEG_1_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf5e0
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStairsHelper {
+extern float DEG_1_MovementHandlerAgentStairsHelper;
+extern float fSmallAngleSpeedS_MovementHandlerAgentStairsHelper;
+
+void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStairsHelper()
+{
+    fSmallAngleSpeedS_MovementHandlerAgentStairsHelper = DEG_1_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf600
+namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentStairsHelper {
+extern float fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
+extern float vBS2HkScaleSC_MovementHandlerAgentStairsHelper;
+extern float vBS2HkScaleSC_m128_f32_1_MovementHandlerAgentStairsHelper;
+extern float vBS2HkScaleSC_m128_f32_2_MovementHandlerAgentStairsHelper;
+
+void init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentStairsHelper()
+{
+	vBS2HkScaleSC_MovementHandlerAgentStairsHelper = fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
+	vBS2HkScaleSC_m128_f32_1_MovementHandlerAgentStairsHelper = fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
+	vBS2HkScaleSC_m128_f32_2_MovementHandlerAgentStairsHelper = fBS2HkScaleSC_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_MovementHandlerAgentStairsHelper
+
+// @f4 0x142aaf630
+namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper {
+extern float fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+extern float vHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+extern float vHk2BSScaleSC_m128_f32_1_MovementHandlerAgentStairsHelper;
+extern float vHk2BSScaleSC_m128_f32_2_MovementHandlerAgentStairsHelper;
+
+void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper()
+{
+	vHk2BSScaleSC_MovementHandlerAgentStairsHelper = fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+	vHk2BSScaleSC_m128_f32_1_MovementHandlerAgentStairsHelper = fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+	vHk2BSScaleSC_m128_f32_2_MovementHandlerAgentStairsHelper = fHk2BSScaleSC_MovementHandlerAgentStairsHelper;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentStairsHelper
+
+// @f4 0x142be53c0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper {
+struct NiRefObj {
+    virtual ~NiRefObj();
+    virtual void DeleteThis();
+    long refCount;
+};
+
+struct NiPtrElem {
+    NiRefObj* ptr;
+    uint64_t unk08;
+};
+
+extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_3[];
+
+// src: reasoned name (atexit NiPointer array destructor)
+void DestroyNiPtrArray() {
+    int i = 0x1fffff;
+    NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_3;
+    for (; i >= 0; --i) {
+        --p;
+        NiRefObj* obj = p->ptr;
+        if (obj && ((_InterlockedExchangeAdd(&obj->refCount, -1) - 1) & 0x3ff) == 0) {
+            obj->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementHandlerAgentStairsHelper
+
+// @f4 0x142be5420
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper
+
+// @f4 0x142be5430
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_2
+
+// @f4 0x142be5440
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_MovementHandlerAgentStairsHelper_3
+
+// @f4 0x142be5450
+namespace ns_atexit_autoRegisterMovementHandlerAgentStairsHelper {
+// Same code as 0x141b0f540 (matched). Original name unknown.
+
+extern char IBSTCreator_MovementAgent_vftable;
+extern void* autoRegisterMovementHandlerAgentStairsHelper;
+
+void atexit_autoRegisterMovementHandlerAgentStairsHelper()
+{
+    autoRegisterMovementHandlerAgentStairsHelper = &IBSTCreator_MovementAgent_vftable;
+}
+}   // namespace ns_atexit_autoRegisterMovementHandlerAgentStairsHelper
+
+// @f4 0x142be54a0
+namespace ns_atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char typeString_MovementHandlerAgentStairsHelper;
+void BSFixedString_dtor(void *object);
+
+void atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString() { BSFixedString_dtor(&typeString_MovementHandlerAgentStairsHelper); }
+}   // namespace ns_atexit_MovementHandlerAgentStairsHelper_QClassAgentType_typeString

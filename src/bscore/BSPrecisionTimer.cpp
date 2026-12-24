@@ -1,0 +1,54 @@
+// Functions of bscore/BSPrecisionTimer in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+
+// @f4 0x141b158a0
+namespace ns_BSPrecisionTimer_Initialize {
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(int64_t* frequency);
+
+extern float BSPrecisionTimer_fFrequencyMS;
+extern float BSPrecisionTimer_fFrequencyMSRecip;
+
+void BSPrecisionTimer_Initialize()
+{
+    int64_t frequency;
+    QueryPerformanceFrequency(&frequency);
+    const float ticksPerMillisecond = static_cast<float>(frequency) * 0.001f;
+    const float millisecondsPerTick = 1.0f / ticksPerMillisecond;
+    BSPrecisionTimer_fFrequencyMS = ticksPerMillisecond;
+    BSPrecisionTimer_fFrequencyMSRecip = millisecondsPerTick;
+}
+}   // namespace ns_BSPrecisionTimer_Initialize
+
+// @f4 0x141b158f0
+namespace ns_BSPrecisionTimer_GetTimer {
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(long long* count);
+
+// src: Windows import (QueryPerformanceCounter); the current performance counter. Name unknown.
+long long BSPrecisionTimer_GetTimer()
+{
+    long long count = 0;
+    QueryPerformanceCounter(&count);
+    return count;
+}
+}   // namespace ns_BSPrecisionTimer_GetTimer
+
+// @f4 0x141b15920
+namespace ns_BSPrecisionTimerInitializer_ctor {
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(long long* freq);
+extern "C" float real_3f800000;
+extern "C" float real_3a83126f;
+extern "C" float BSPrecisionTimer_fFrequencyMS;
+extern "C" float BSPrecisionTimer_fFrequencyMSRecip;
+
+extern "C" void* BSPrecisionTimerInitializer_ctor(void* self)
+{
+    long long freq;
+    QueryPerformanceFrequency(&freq);
+    float xmm1 = static_cast<float>(freq);
+    xmm1 = xmm1 * real_3a83126f;
+    float xmm0 = real_3f800000 / xmm1;
+    BSPrecisionTimer_fFrequencyMS = xmm1;
+    BSPrecisionTimer_fFrequencyMSRecip = xmm0;
+    return self;
+}
+}   // namespace ns_BSPrecisionTimerInitializer_ctor

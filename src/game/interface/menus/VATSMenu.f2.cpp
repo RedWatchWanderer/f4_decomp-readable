@@ -1,0 +1,961 @@
+// Functions of game/interface/menus/VATSMenu in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSFixedString.h"
+#include "BSTArray.h"
+#include <new>
+#include <stdlib.h>
+#include <math.h>
+#include <intrin.h>
+
+// @f4 0x140bd3c90
+namespace ns_VATSMenu_HandleMenuButton {
+enum UI_MESSAGE_TYPE { UI_MESSAGE_TYPE_HIDE = 4 };
+
+class UI
+{
+public:
+    bool GetMenuOpen(const BSFixedString& arMenuName);
+};
+
+extern UI* BSTSingletonSDMBase_pinstanceS_26;
+
+namespace InterfaceStrings
+{
+const BSFixedString& QVATSMenu();
+}
+
+class BSUIMessageData
+{
+public:
+    static void SendUIMessage(const BSFixedString& arMenuName, UI_MESSAGE_TYPE aeType, unsigned int auiValue);
+};
+
+namespace VANS
+{
+void SetShowEffect(bool abShow);
+}
+
+namespace VATSMenuPrivate
+{
+bool CanShowMenu();
+}
+
+class IDEvent
+{
+public:
+    char pad00[0x38];
+};
+
+class ButtonEvent : public IDEvent
+{
+public:
+    float fValue;           // 0x38
+    float fHeldDownSecs;    // 0x3c
+};
+
+extern float fVANSButtonHeldThreshold_uValue_str;
+
+class VATSMenu
+{
+public:
+    static void HandleMenuButton(const ButtonEvent& arButtonEvent);
+
+protected:
+    static void OpenMenu();
+};
+
+// src: PC_PDB_2019 0x140bd3c90
+void VATSMenu::HandleMenuButton(const ButtonEvent& arButtonEvent)
+{
+    UI* ui = BSTSingletonSDMBase_pinstanceS_26;
+    if (!ui->GetMenuOpen(InterfaceStrings::QVATSMenu()) && VATSMenuPrivate::CanShowMenu())
+    {
+        if (arButtonEvent.fValue != 0.0f && arButtonEvent.fHeldDownSecs >= fVANSButtonHeldThreshold_uValue_str)
+        {
+            BSUIMessageData::SendUIMessage(InterfaceStrings::QVATSMenu(), (UI_MESSAGE_TYPE)1, 4);
+            VANS::SetShowEffect(true);
+        }
+        else if (arButtonEvent.fValue == 0.0f && arButtonEvent.fHeldDownSecs >= 0.0f)
+        {
+            OpenMenu();
+        }
+    }
+}
+}   // namespace ns_VATSMenu_HandleMenuButton
+
+// @f4 0x140bd3d50
+namespace ns_VATSMenu_HandleEvent_ButtonEvent {
+// BSFixedString constructor from a C string.
+void BSFixedString_ctor_char(BSFixedString* str, const char* text);
+// Releases the static "ZoomIn" string at exit.
+void atexit_UserEvents_QZoomIn_ZoomInStr();
+int atexit_atonexit(void (*func)());
+
+extern uint32_t UserEvents_QZoomIn_local_static_guard;
+extern BSFixedString UserEvents_QZoomIn_ZoomInStr;
+
+struct MenuStateQuery;
+bool BSInputDeviceManager_QUsingGamepad(MenuStateQuery* query);
+extern MenuStateQuery* BSTSingletonSDMBase_pinstanceS_116;
+
+struct CursorState;
+void MenuCursor_CenterCursor(CursorState* cursor);
+extern CursorState* BSTSingletonSDMBase_pinstanceS_254;
+
+struct InputQueue;
+void UI_RefreshCursor(InputQueue* queue);
+extern InputQueue* BSTSingletonSDMBase_pinstanceS_26;
+
+struct InputEvent {
+    virtual ~InputEvent();
+    virtual void Unk01();
+    virtual const BSFixedString* GetControlID();
+
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    int unk20;
+    int deviceType;
+    void* unk28;
+    void* unk30;
+    float x;
+    float y;
+};
+
+struct ViewNotifier {
+    virtual ~ViewNotifier();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+};
+
+struct ViewOwner {
+    void VATSMenuPrivate_VatsMenuObj_SetMenuState(int mode);
+
+    // Deep fields of an otherwise unknown object.
+    ViewNotifier* Notifier() { return reinterpret_cast<ViewNotifier*>(reinterpret_cast<char*>(this) + 0xb0); }
+    int PendingState() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x230); }
+    int Mode() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x1238); }
+};
+
+struct ZoomHandler {
+    void VATSMenu_HandleEvent_ButtonEvent(InputEvent* event);
+
+    void* unk00;
+    void* unk08;
+    void* unk10;
+    void* unk18;
+    void* unk20;
+    void* unk28;
+    void* unk30;
+    void* unk38;
+    void* unk40;
+    uint32_t flags;
+    uint32_t unk4c;
+    void* unk50;
+    void* unk58;
+    void* unk60;
+    void* unk68;
+    void* unk70;
+    void* unk78;
+    void* unk80;
+    void* unk88;
+    void* unk90;
+    void* unk98;
+    void* unka0;
+    void* unka8;
+    void* unkb0;
+    void* unkb8;
+    void* unkc0;
+    void* unkc8;
+    void* unkd0;
+    ViewOwner* owner;
+};
+
+// Handles the "ZoomIn" control: clears or sets the zoom flags from the event values.
+void ZoomHandler::VATSMenu_HandleEvent_ButtonEvent(InputEvent* event)
+{
+    owner->Notifier()->Unk08();
+    if (event->deviceType == 2)
+        return;
+    if (!(UserEvents_QZoomIn_local_static_guard & 1)) {
+        UserEvents_QZoomIn_local_static_guard |= 1;
+        BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
+        atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
+    }
+    if (event->GetControlID()->pData != UserEvents_QZoomIn_ZoomInStr.pData)
+        return;
+    if (BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_116))
+        return;
+    if (owner->Mode() != 4)
+        return;
+    if (event->x != 0.0f && event->y == 0.0f) {
+        flags &= ~0x10404u;
+    } else if (event->x == 0.0f && event->y >= 0.0f) {
+        flags |= 0x10404;
+        MenuCursor_CenterCursor(BSTSingletonSDMBase_pinstanceS_254);
+        if (owner->PendingState() != 0)
+            owner->VATSMenuPrivate_VatsMenuObj_SetMenuState(3);
+    }
+    UI_RefreshCursor(BSTSingletonSDMBase_pinstanceS_26);
+}
+}   // namespace ns_VATSMenu_HandleEvent_ButtonEvent
+
+// @f4 0x140bd4430
+namespace ns_VANS_SetShowEffect {
+class ActorValueInfo;
+
+struct Block64 {
+    uint64_t f0, f1, f2, f3, f4, f5, f6, f7;
+};
+
+class ActorValue {
+public:
+    Block64 b000, b040, b080, b0C0, b100, b140, b180, b1C0, b200;
+    uint64_t unk240, unk248, unk250, unk258, unk260;
+    ActorValueInfo* pVANS;
+};
+
+template <class T>
+class BSTSingletonImplicit {
+public:
+    static T& QInstance();
+};
+
+class MagicItem;
+class Actor;
+
+class MagicCaster {
+public:
+    virtual ~MagicCaster();
+    virtual void VFunc08();
+    virtual void CastSpellImmediate(MagicItem* apSpell, bool abNoHitEffectArt, Actor* apTarget, float afEffectiveness, bool abHostileEffectivenessOnly, float afMagnitudeOverride, Actor* apCause);
+
+    void InterruptCast(bool abRefund);
+};
+
+class ActorValueOwner {
+public:
+    virtual ~ActorValueOwner();
+    virtual float GetActorValue(const ActorValueInfo& arInfo) const;
+};
+
+class MagicTarget {
+public:
+    bool IsSpellTarget(MagicItem* apSpell);
+};
+
+class ActorBase {
+public:
+    virtual ~ActorBase();
+    virtual void VF001(); virtual void VF002(); virtual void VF003(); virtual void VF004();
+    virtual void VF005(); virtual void VF006(); virtual void VF007(); virtual void VF008();
+    virtual void VF009(); virtual void VF010(); virtual void VF011(); virtual void VF012();
+    virtual void VF013(); virtual void VF014(); virtual void VF015(); virtual void VF016();
+    virtual void VF017(); virtual void VF018(); virtual void VF019(); virtual void VF020();
+    virtual void VF021(); virtual void VF022(); virtual void VF023(); virtual void VF024();
+    virtual void VF025(); virtual void VF026(); virtual void VF027(); virtual void VF028();
+    virtual void VF029(); virtual void VF030(); virtual void VF031(); virtual void VF032();
+    virtual void VF033(); virtual void VF034(); virtual void VF035(); virtual void VF036();
+    virtual void VF037(); virtual void VF038(); virtual void VF039(); virtual void VF040();
+    virtual void VF041(); virtual void VF042(); virtual void VF043(); virtual void VF044();
+    virtual void VF045(); virtual void VF046(); virtual void VF047(); virtual void VF048();
+    virtual void VF049(); virtual void VF050(); virtual void VF051(); virtual void VF052();
+    virtual void VF053(); virtual void VF054(); virtual void VF055(); virtual void VF056();
+    virtual void VF057(); virtual void VF058(); virtual void VF059(); virtual void VF060();
+    virtual void VF061(); virtual void VF062(); virtual void VF063(); virtual void VF064();
+    virtual void VF065(); virtual void VF066(); virtual void VF067(); virtual void VF068();
+    virtual void VF069(); virtual void VF070(); virtual void VF071(); virtual void VF072();
+    virtual void VF073(); virtual void VF074(); virtual void VF075(); virtual void VF076();
+    virtual void VF077(); virtual void VF078(); virtual void VF079(); virtual void VF080();
+    virtual void VF081(); virtual void VF082(); virtual void VF083(); virtual void VF084();
+    virtual void VF085(); virtual void VF086(); virtual void VF087(); virtual void VF088();
+    virtual void VF089(); virtual void VF090(); virtual void VF091(); virtual void VF092();
+    virtual void VF093(); virtual void VF094(); virtual void VF095(); virtual void VF096();
+    virtual void VF097(); virtual void VF098(); virtual void VF099(); virtual void VF100();
+    virtual void VF101(); virtual void VF102(); virtual void VF103(); virtual void VF104();
+    virtual void VF105(); virtual void VF106(); virtual void VF107(); virtual void VF108();
+    virtual void VF109(); virtual void VF110(); virtual void VF111(); virtual void VF112();
+    virtual void VF113(); virtual void VF114(); virtual void VF115(); virtual void VF116();
+    virtual void VF117(); virtual void VF118(); virtual void VF119(); virtual void VF120();
+    virtual void VF121(); virtual void VF122(); virtual void VF123();
+    virtual MagicCaster* GetMagicCaster(int aeSource);
+
+    uint64_t unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50;
+};
+
+class Actor : public ActorBase, public ActorValueOwner {
+public:
+    uint64_t unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98;
+    uint64_t unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8;
+    uint64_t unkE0, unkE8, unkF0, unkF8, unk100, unk108;
+    MagicTarget kMagicTarget;
+};
+
+extern MagicItem* VANSpellObject_pForm;
+extern Actor* pPlayer_2;
+
+namespace VANS {
+
+// src: PC_PDB_2019 0x140bd4430
+void SetShowEffect(bool abShow) {
+    MagicItem* pSpell = VANSpellObject_pForm;
+    MagicCaster* pCaster = pPlayer_2->GetMagicCaster(2);
+    if (pSpell && pCaster) {
+        Actor* pPlayer = pPlayer_2;
+        const ActorValueInfo& rAV = *BSTSingletonImplicit<ActorValue>::QInstance().pVANS;
+        if (pPlayer->GetActorValue(rAV) != 0.0f) {
+            if (!pPlayer_2->kMagicTarget.IsSpellTarget(pSpell) && abShow) {
+                pCaster->CastSpellImmediate(pSpell, false, pPlayer_2, 1.0f, false, 0.0f, 0);
+            } else if (!abShow) {
+                pCaster->InterruptCast(false);
+            }
+        }
+    }
+}
+
+} // namespace VANS
+}   // namespace ns_VANS_SetShowEffect
+
+// @f4 0x140bd9c40
+namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ButtonEvent {
+class BSFixedString {
+public:
+  const char *pString;
+  BSFixedString(const char *) throw();
+  bool operator==(const BSFixedString &arRHS) const throw() { return pString == arRHS.pString; }
+};
+
+namespace UserEvents {
+const BSFixedString &QClick() throw();
+const BSFixedString &QNextTarget() throw();
+const BSFixedString &QPrevTarget() throw();
+const BSFixedString &QZoomIn() throw();
+const BSFixedString &QNextPart() throw();
+const BSFixedString &QPrevPart() throw();
+const BSFixedString &QPick() throw();
+const BSFixedString &QAccept() throw();
+const BSFixedString &QActivate() throw();
+const BSFixedString &QApplyCritical() throw();
+} // namespace UserEvents
+
+extern unsigned UserEvents_QCancel_local_static_guard;
+extern BSFixedString UserEvents_QCancel_CancelStr;
+extern void atexit_UserEvents_QCancel_CancelStr() throw();
+static inline const BSFixedString &QCancel() throw() {
+  if (!(UserEvents_QCancel_local_static_guard & 1)) {
+    UserEvents_QCancel_local_static_guard |= 1;
+    new (&UserEvents_QCancel_CancelStr) BSFixedString("Cancel");
+    atexit(atexit_UserEvents_QCancel_CancelStr);
+  }
+  return UserEvents_QCancel_CancelStr;
+}
+
+class InputEvent {
+public:
+  virtual ~InputEvent() throw();
+  virtual bool HasIDCode() const throw();
+  virtual const BSFixedString &QUserEvent() const throw();
+  int eDeviceType;
+  int pad0c;
+  int eEventType;
+  int pad14;
+  InputEvent *pNext;
+  char pad20[8];
+};
+
+class ButtonEvent : public InputEvent {
+public:
+  BSFixedString strUserEvent;
+  int iIDCode;
+  int pad34;
+  float fValue;
+  float fHeldDownSecs;
+  bool IsDown() const throw() { return fValue != 0.0f && fHeldDownSecs == 0.0f; }
+  bool IsUp() const throw() { return fValue == 0.0f && fHeldDownSecs >= 0.0f; }
+};
+
+class VATS {
+public:
+  void QuitVATSPlayback(bool abForceQuit, bool abFinishCommandPlayback, bool abForceQuitNow) throw();
+};
+extern VATS *BSTSingletonSDMBase_pinstanceS_57;
+
+struct CursorState {
+  char pad[0x28];
+  int iCursorPosY;
+};
+extern CursorState *BSTSingletonSDMBase_pinstanceS_254;
+extern unsigned int BSGraphics_gState_uiBackBufferHeight;
+
+struct MenuStateInfo {
+  int eKind;
+  char pad[20];
+};
+extern MenuStateInfo MenuStates[];
+
+class MenuBase {
+public:
+  virtual void v0() throw();
+  char pad[0xa8];
+};
+
+class BSInputEventUser {
+public:
+  virtual ~BSInputEventUser() throw();
+  virtual bool ShouldHandleEvent(const InputEvent *apEvent) throw();
+  virtual void HandleEvent(const ButtonEvent *apEvent) throw();
+  char pad8[0x8];
+};
+
+struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {};
+namespace VATSMenuPrivate {
+enum MenuStateIndex { STATE_3 = 3, STATE_4 = 4, STATE_5 = 5 };
+class VatsMenuObj : public MenuBase, public BSInputEventUser {
+public:
+  char pad0c0[0x220 - 0xc0];
+  PointerArray TargetsA;
+  char pad238[0x1230 - 0x238];
+  unsigned int uiHeadingTargetIndex;
+  unsigned int uiSelectedPartIndex;
+  int eStateIndex;
+  char pad123c[0x15cd - 0x123c];
+  bool bCancelHeld;
+
+  virtual void HandleEvent(const ButtonEvent *apEvent) throw();
+  void CancelTargetSelect() throw();
+  void QueueAction() throw();
+  void SetMenuState(MenuStateIndex aeState) throw();
+  void ExecuteCritical() throw();
+  void StartPlayback() throw();
+  void CycleBodyPart(bool aDirection) throw();
+  void CycleTarget(bool abDirection) throw();
+
+private:
+  bool MousePickTarget() throw();
+};
+
+// src: PC_PDB_2019 0x140bd9c40
+void VatsMenuObj::HandleEvent(const ButtonEvent *apEvent) throw() {
+  if (MenuStates[eStateIndex].eKind == 1)
+    return;
+  if (!(apEvent->IsDown() || apEvent->IsUp()))
+    return;
+  const BSFixedString &userEvent = apEvent->QUserEvent();
+  bool bDown = apEvent->IsDown();
+  if (userEvent == QCancel()) {
+    if (bCancelHeld) {
+      if (eStateIndex == 5)
+        BSTSingletonSDMBase_pinstanceS_57->QuitVATSPlayback(true, false, false);
+      else if ((unsigned)(eStateIndex - 3) <= 1)
+        CancelTargetSelect();
+    }
+    bCancelHeld = bDown;
+  } else if (apEvent->IsUp() && userEvent == UserEvents::QClick() && (unsigned)(eStateIndex - 3) <= 1) {
+    if (!MousePickTarget()) {
+      float fRatio = (float)BSTSingletonSDMBase_pinstanceS_254->iCursorPosY / (float)BSGraphics_gState_uiBackBufferHeight;
+      if (fRatio < 0.9f)
+        QueueAction();
+    }
+  } else if (bDown) {
+    if (userEvent == UserEvents::QNextTarget() || userEvent == UserEvents::QPrevTarget()) {
+      if (uiHeadingTargetIndex != (unsigned)-1)
+        CycleTarget(userEvent == UserEvents::QNextTarget());
+    } else if (userEvent == UserEvents::QZoomIn()) {
+      if (TargetsA.size != 0 && (unsigned)(eStateIndex - 3) <= 1)
+        SetMenuState((MenuStateIndex)((eStateIndex == 3) + 3));
+    } else if (userEvent == UserEvents::QNextPart() || userEvent == UserEvents::QPrevPart()) {
+      CycleBodyPart(userEvent == UserEvents::QNextPart());
+    } else if (userEvent == UserEvents::QPick()) {
+      if ((unsigned)(eStateIndex - 3) <= 1) {
+        QueueAction();
+        SetMenuState(STATE_3);
+      }
+    } else if (userEvent == UserEvents::QAccept() || apEvent->strUserEvent == UserEvents::QActivate()) {
+      StartPlayback();
+    } else if (userEvent == UserEvents::QApplyCritical()) {
+      ExecuteCritical();
+    }
+  }
+}
+} // namespace VATSMenuPrivate
+}   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ButtonEvent
+
+// @f4 0x140bd9f90
+namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent {
+struct Object;
+struct Object2;
+struct Object3;
+
+struct Object
+{
+    virtual void vf0();
+    virtual void vf1();
+    virtual Object2* vf2();
+    uint8_t pad8[0x1c];
+    int m24; // +0x24
+    uint8_t pad28[0x10];
+    float m38; // +0x38
+    float m3c; // +0x3c
+};
+
+struct Object2
+{
+    void* m0; // +0x0
+};
+
+struct Object3
+{
+    uint8_t pad0[0x1470];
+    unsigned char m1470; // +0x1470
+    uint8_t pad1471[0xf];
+    unsigned char m1480; // +0x1480
+    uint8_t pad1481[0x7];
+    float m1488; // +0x1488
+    uint8_t pad148c[0x90];
+    unsigned char m151c; // +0x151c
+};
+
+extern float fVATSInputFreeLookDelay_uValue_str;
+extern int UserEvents_QLook_local_static_guard;
+extern int UserEvents_QChangePart_local_static_guard;
+extern void* UserEvents_QLook_LookStr;
+extern void* UserEvents_QChangePart_ChangePartStr;
+void* VATSMenuPrivate_ThumbstickInputHandler_Process(void*, float, float);
+void* BSFixedString_ctor_char(void*, const char*);
+void* atexit_atonexit(void (*)());
+void atexit_UserEvents_QLook_LookStr();
+void atexit_UserEvents_QChangePart_ChangePartStr();
+
+void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(Object3* apArg1, Object* apArg2)
+{
+    if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
+    {
+        UserEvents_QChangePart_local_static_guard = UserEvents_QChangePart_local_static_guard | 1;
+        BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
+        atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
+    }
+    Object2* result3 = (Object2*)apArg2->vf2();
+    if ((void*)result3->m0 == (void*)UserEvents_QChangePart_ChangePartStr)
+    {
+        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1470, apArg2->m38, apArg2->m3c);
+        apArg2->m24 = 2;
+        return;
+    }
+    if ((UserEvents_QLook_local_static_guard & 1) == 0)
+    {
+        UserEvents_QLook_local_static_guard = UserEvents_QLook_local_static_guard | 1;
+        BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
+        atexit_atonexit(atexit_UserEvents_QLook_LookStr);
+    }
+    Object2* result7 = (Object2*)apArg2->vf2();
+    if ((void*)result7->m0 == (void*)UserEvents_QLook_LookStr)
+    {
+        VATSMenuPrivate_ThumbstickInputHandler_Process(&apArg1->m1480, apArg2->m38, apArg2->m3c);
+        apArg1->m151c = (fVATSInputFreeLookDelay_uValue_str <= apArg1->m1488);
+        apArg2->m24 = 1;
+    }
+}
+}   // namespace ns_VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent
+
+// @f4 0x140bdb8b0
+namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget {
+class NiAVObject;
+class NiPoint3 {
+public:
+  float x, y, z;
+  float Length() const { return sqrtf(x * x + y * y + z * z); }
+  float Unitize() {
+    float length = Length();
+    if (length > 1e-6f) {
+      float recip = 1.0f / length;
+      x *= recip;
+      y *= recip;
+      z *= recip;
+    } else {
+      x = 0.0f;
+      y = 0.0f;
+      z = 0.0f;
+      length = 0.0f;
+    }
+    return length;
+  }
+};
+class NiTransform {
+public:
+  float rotate[12];
+  NiPoint3 translate;
+  float scale;
+};
+class NiAVObject {
+public:
+  char pad[0x70];
+  NiTransform world;
+};
+class NiCamera {
+public:
+  bool WindowPointToRay(long lWx, long lWy, NiPoint3 &kOrigin, NiPoint3 &kDir, float afWindowWidth, float afWindowHeight) const;
+  bool WorldPtToScreenPt3(const NiPoint3 &kPt, float &fBx, float &fBy, float &fBz, float fZeroTolerance) const;
+};
+class Projectile {
+public:
+  static NiAVObject *PickSceneGraph(NiAVObject *apObject, const NiPoint3 &arPickFrom, const NiPoint3 &arDirection, float &arfPickLength, bool abIgnoreHead);
+};
+class TESObjectREFR {
+public:
+  virtual void v0();
+  virtual void v1();
+  virtual void v2();
+  virtual void v3();
+  virtual void v4();
+  virtual void v5();
+  virtual void v6();
+  virtual void v7();
+  virtual void v8();
+  virtual void v9();
+  virtual void v10();
+  virtual void v11();
+  virtual void v12();
+  virtual void v13();
+  virtual void v14();
+  virtual void v15();
+  virtual void v16();
+  virtual void v17();
+  virtual void v18();
+  virtual void v19();
+  virtual void v20();
+  virtual void v21();
+  virtual void v22();
+  virtual void v23();
+  virtual void v24();
+  virtual void v25();
+  virtual void v26();
+  virtual void v27();
+  virtual void v28();
+  virtual void v29();
+  virtual void v30();
+  virtual void v31();
+  virtual void v32();
+  virtual void v33();
+  virtual void v34();
+  virtual void v35();
+  virtual void v36();
+  virtual void v37();
+  virtual void v38();
+  virtual void v39();
+  virtual void v40();
+  virtual void v41();
+  virtual void v42();
+  virtual void v43();
+  virtual void v44();
+  virtual void v45();
+  virtual void v46();
+  virtual void v47();
+  virtual void v48();
+  virtual void v49();
+  virtual void v50();
+  virtual void v51();
+  virtual void v52();
+  virtual void v53();
+  virtual void v54();
+  virtual void v55();
+  virtual void v56();
+  virtual void v57();
+  virtual void v58();
+  virtual void v59();
+  virtual void v60();
+  virtual void v61();
+  virtual void v62();
+  virtual void v63();
+  virtual void v64();
+  virtual void v65();
+  virtual void v66();
+  virtual void v67();
+  virtual void v68();
+  virtual void v69();
+  virtual void v70();
+  virtual void v71();
+  virtual void v72();
+  virtual void v73();
+  virtual void v74();
+  virtual void v75();
+  virtual void v76();
+  virtual void v77();
+  virtual void v78();
+  virtual void v79();
+  virtual void v80();
+  virtual void v81();
+  virtual void v82();
+  virtual void v83();
+  virtual void v84();
+  virtual void v85();
+  virtual void v86();
+  virtual void v87();
+  virtual void v88();
+  virtual void v89();
+  virtual void v90();
+  virtual void v91();
+  virtual void v92();
+  virtual void v93();
+  virtual void v94();
+  virtual void v95();
+  virtual void v96();
+  virtual void v97();
+  virtual void v98();
+  virtual void v99();
+  virtual void v100();
+  virtual void v101();
+  virtual void v102();
+  virtual void v103();
+  virtual void v104();
+  virtual void v105();
+  virtual void v106();
+  virtual void v107();
+  virtual void v108();
+  virtual void v109();
+  virtual void v110();
+  virtual void v111();
+  virtual void v112();
+  virtual void v113();
+  virtual void v114();
+  virtual void v115();
+  virtual void v116();
+  virtual void v117();
+  virtual void v118();
+  virtual void v119();
+  virtual void v120();
+  virtual void v121();
+  virtual void v122();
+  virtual void v123();
+  virtual void v124();
+  virtual void v125();
+  virtual void v126();
+  virtual void v127();
+  virtual void v128();
+  virtual void v129();
+  virtual void v130();
+  virtual void v131();
+  virtual void v132();
+  virtual void v133();
+  virtual void v134();
+  virtual void v135();
+  virtual void v136();
+  virtual void v137();
+  virtual void v138();
+  virtual void v139();
+  virtual void v140();
+  virtual void v141();
+  virtual void v142();
+  virtual void v143();
+  virtual void v144();
+  virtual void v145();
+  virtual void v146();
+  virtual void v147();
+  virtual void v148();
+  virtual void v149();
+  virtual void v150();
+  virtual void v151();
+  virtual void v152();
+  virtual void v153();
+  virtual void v154();
+  virtual void v155();
+  virtual void v156();
+  virtual void v157();
+  virtual void v158();
+  virtual void v159();
+  virtual void v160();
+  virtual void v161();
+  virtual void v162();
+  virtual void v163();
+  virtual void v164();
+  virtual void v165();
+  virtual void v166();
+  virtual void v167();
+  virtual void v168();
+  virtual void v169();
+  virtual void v170();
+  virtual void v171();
+  virtual void v172();
+  virtual void v173();
+  virtual void v174();
+  virtual void v175();
+  virtual void v176();
+  virtual void v177();
+  virtual NiAVObject *GetCurrent3D() const;
+};
+template <class T> class NiPointer {
+public:
+  T *pObject;
+  T *operator->() const { return pObject; }
+};
+template <class T> class BSTArray {
+public:
+  T *data;
+  unsigned int capacity;
+  unsigned int pad;
+  unsigned int size;
+  unsigned int pad2;
+  T &operator[](unsigned int i) { return data[i]; }
+};
+namespace VATSMenuPrivate {
+struct TargetHeading {
+  unsigned int uiTargetIndex;
+  float fHeading;
+};
+class VatsMenuObj {
+  char pad0[0x220];
+public:
+  BSTArray<NiPointer<TESObjectREFR> > TargetsA;
+  BSTArray<TargetHeading> TargetsByHeadingA;
+  char pad1[0x1230 - 0x250];
+  unsigned int uiHeadingTargetIndex;
+private:
+  bool MousePickTarget();
+  void SelectTarget(unsigned int auiTargetIndex);
+};
+}
+struct CursorState {
+  char pad[0x24];
+  int iCursorPosX, iCursorPosY;
+};
+struct WorldCameraState {
+  char pad[0x140];
+  NiCamera *pCamera;
+};
+extern WorldCameraState *Main_spWorldRoot;
+extern CursorState *BSTSingletonSDMBase_pinstanceS_254;
+extern unsigned int BSGraphics_gState_uiBackBufferWidth, BSGraphics_gState_uiBackBufferHeight;
+using namespace VATSMenuPrivate;
+// src: PC_PDB_2019 0x140bdb8b0
+bool VatsMenuObj::MousePickTarget() {
+  NiCamera *camera = Main_spWorldRoot->pCamera;
+  NiPoint3 dir, origin;
+  camera->WindowPointToRay(BSTSingletonSDMBase_pinstanceS_254->iCursorPosX, BSTSingletonSDMBase_pinstanceS_254->iCursorPosY, origin, dir,
+                           (float)BSGraphics_gState_uiBackBufferWidth, (float)BSGraphics_gState_uiBackBufferHeight);
+  dir.Unitize();
+  float bestZ = 3.402823466e+38f;
+  unsigned int bestIndex = (unsigned int)-1;
+  for (unsigned int i = 0; i < TargetsA.size; ++i) {
+    NiAVObject *p3D = TargetsA[TargetsByHeadingA[i].uiTargetIndex]->GetCurrent3D();
+    float pickLength = 10000.0f;
+    if (Projectile::PickSceneGraph(p3D, origin, dir, pickLength, false)) {
+      float screenZ, screenX, screenY;
+      camera->WorldPtToScreenPt3(p3D->world.translate, screenX, screenY, screenZ, 1e-5f);
+      if (screenZ < bestZ) {
+        bestZ = screenZ;
+        bestIndex = i;
+      }
+    }
+  }
+  if (bestIndex != (unsigned int)-1 && bestIndex != uiHeadingTargetIndex) {
+    SelectTarget(bestIndex);
+    return true;
+  }
+  return false;
+}
+}   // namespace ns_VATSMenuPrivate_VatsMenuObj_MousePickTarget
+
+// @f4 0x140bded20
+namespace ns_VATSMenuPrivate_TargetHeadingComparator {
+namespace VATSMenuPrivate {
+struct TargetHeading
+{
+    uint32_t unk00;
+    float heading;      // 0x04
+};
+}
+
+// Sort comparison of the V.A.T.S. targets: smallest heading first.
+int VATSMenuPrivate_TargetHeadingComparator(const VATSMenuPrivate::TargetHeading& left, const VATSMenuPrivate::TargetHeading& right)
+{
+    int order = 0;
+    if (left.heading < right.heading)
+        order = -1;
+    else if (left.heading > right.heading)
+        order = 1;
+    return order;
+}
+}   // namespace ns_VATSMenuPrivate_TargetHeadingComparator
+
+// @f4 0x140be37c0
+namespace ns_VATSMenuPrivate_ActionInfo_ctor_VATSMenu {
+float BSRandom_Float0To1();
+
+struct NiPointerTESObjectREFR {
+    void* m_pObject;
+};
+
+struct NiPointerNiAVObject {
+    void* m_pObject;
+};
+
+namespace VATSMenuPrivate {
+struct PartInfo {
+    const void* pPart;
+    NiPointerNiAVObject spPartObj;
+    uint8_t pad16[28];
+    unsigned int fChanceToHit;
+};
+
+struct ActionInfo {
+    NiPointerTESObjectREFR spTarget;
+    const void* pPart;
+    NiPointerNiAVObject spAimObj;
+    int eAction;
+    unsigned int uiNumRoundsToFire;
+    unsigned int uiLoadedAmmoCount;
+    float fActionPointCost;
+    unsigned int fChanceToHit;
+    float fDamageMult;
+    bool bAttackSuccess;
+    bool bCritical;
+
+    ActionInfo(int aeAction, NiPointerTESObjectREFR const& aspTarget, PartInfo const& arTargetPart, unsigned int auiNumRoundsToFire, unsigned int auiLoadedAmmoCount, float afCost);
+};
+}
+
+// src: PC_PDB_2019 0x140be37c0
+VATSMenuPrivate::ActionInfo::ActionInfo(int aeAction, NiPointerTESObjectREFR const& aspTarget, VATSMenuPrivate::PartInfo const& arTargetPart, unsigned int auiNumRoundsToFire, unsigned int auiLoadedAmmoCount, float afCost)
+{
+    void* target = aspTarget.m_pObject;
+    spTarget.m_pObject = target;
+    target = aspTarget.m_pObject;
+    if (target != nullptr) {
+        _InterlockedIncrement((long*)((uint8_t*)target + 0x28));
+    }
+    spTarget.m_pObject = target;
+
+    pPart = arTargetPart.pPart;
+
+    void* aim = arTargetPart.spPartObj.m_pObject;
+    spAimObj.m_pObject = aim;
+    aim = arTargetPart.spPartObj.m_pObject;
+    if (aim != nullptr) {
+        _InterlockedIncrement((long*)((uint8_t*)aim + 0x8));
+    }
+    spAimObj.m_pObject = aim;
+
+    eAction = aeAction;
+    uiNumRoundsToFire = auiNumRoundsToFire;
+    uiLoadedAmmoCount = auiLoadedAmmoCount;
+    fActionPointCost = afCost;
+    fChanceToHit = arTargetPart.fChanceToHit;
+    fDamageMult = 1.0f;
+    bCritical = false;
+
+    float chance = *((float*)&fChanceToHit);
+    if (chance > 0.0f) {
+        float roll = BSRandom_Float0To1();
+        if (roll <= chance) {
+            bAttackSuccess = true;
+            return;
+        }
+    }
+    bAttackSuccess = false;
+}
+}   // namespace ns_VATSMenuPrivate_ActionInfo_ctor_VATSMenu

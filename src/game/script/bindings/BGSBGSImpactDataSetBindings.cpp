@@ -1,0 +1,159 @@
+// Functions of game/script/bindings/BGSBGSImpactDataSetBindings in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <stdint.h>
+#include <intrin.h>
+
+// @f4 0x1413a8280
+namespace ns_GameScript_BindBGSImpactDataSetTypeToScript {
+// Receives named entries by id.  src: reasoned name
+struct Sink {
+    virtual void Unknown00();
+    virtual void Unknown01();
+    virtual void Unknown02();
+    virtual void Unknown03();
+    virtual void Unknown04();
+    virtual void Unknown05();
+    virtual void Unknown06();
+    virtual void Report(uint32_t id, const char* name) = 0;  // vtable +0x38
+};
+
+struct Holder {
+    Sink* sink;
+};
+
+// Reports entry 104 as "ImpactDataSet".  src: STRING "ImpactDataSet"
+void GameScript_BindBGSImpactDataSetTypeToScript(Holder* holder)
+{
+    holder->sink->Report(104, "ImpactDataSet");
+}
+}   // namespace ns_GameScript_BindBGSImpactDataSetTypeToScript
+
+// @f4 0x142ad6bf0
+namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings {
+class BSFixedString;
+extern BSFixedString sBaseObjectNameC_BGSBGSImpactDataSetBindings;
+
+void BSFixedString_ctor_char(BSFixedString* string, const char* value);
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings();
+int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings()
+{
+    BSFixedString_ctor_char(&sBaseObjectNameC_BGSBGSImpactDataSetBindings, "ScriptObject");
+    atexit_atonexit(atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142ad6c20
+namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings {
+extern unsigned char string_2[];
+extern unsigned char sEmptyStateNameC_BGSBGSImpactDataSetBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings();
+
+void init_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings()
+{
+    BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSImpactDataSetBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142ad6c50
+namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings {
+class BSFixedString;
+extern BSFixedString sSelfVarNameC_BGSBGSImpactDataSetBindings;
+
+void BSFixedString_ctor_char(BSFixedString* string, const char* value);
+void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings();
+int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings()
+{
+    BSFixedString_ctor_char(&sSelfVarNameC_BGSBGSImpactDataSetBindings, "self");
+    atexit_atonexit(atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142ad6c80
+namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings {
+class BSFixedString;
+extern BSFixedString sStateVarNameC_BGSBGSImpactDataSetBindings;
+
+void BSFixedString_ctor_char(BSFixedString* string, const char* value);
+void atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings();
+int atexit_atonexit(void (*cleanup)());
+
+void init_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings()
+{
+    BSFixedString_ctor_char(&sStateVarNameC_BGSBGSImpactDataSetBindings, "::State");
+    atexit_atonexit(atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142ad6cb0
+namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings {
+extern unsigned char string_2[];
+extern unsigned char sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings[];
+void BSFixedString_ctor_char(void*, void*);
+void atexit_atonexit(void (*)());
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings();
+
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings()
+{
+    BSFixedString_ctor_char(sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings, string_2);
+    atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings);
+}
+}   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142bf8920
+namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sBaseObjectNameC_BGSBGSImpactDataSetBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings() { BSFixedString_dtor(&sBaseObjectNameC_BGSBGSImpactDataSetBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142bf8930
+namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sEmptyStateNameC_BGSBGSImpactDataSetBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings() { BSFixedString_dtor(&sEmptyStateNameC_BGSBGSImpactDataSetBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142bf8940
+namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sSelfVarNameC_BGSBGSImpactDataSetBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings() { BSFixedString_dtor(&sSelfVarNameC_BGSBGSImpactDataSetBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142bf8950
+namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sStateVarNameC_BGSBGSImpactDataSetBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings() { BSFixedString_dtor(&sStateVarNameC_BGSBGSImpactDataSetBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSImpactDataSetBindings
+
+// @f4 0x142bf8960
+namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings {
+// Same code as 0x142a62da0 (matched). Original name unknown.
+
+extern char sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings;
+void BSFixedString_dtor(void *object);
+
+void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings() { BSFixedString_dtor(&sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings); }
+}   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSImpactDataSetBindings

@@ -1,0 +1,268 @@
+// Functions of game/script/bindings/BGSMathBindings in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <math.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <wchar.h>
+
+// @f4 0x1413d4de0
+namespace ns_GameScript_st_Math_acos {
+extern float real_3f800000;
+extern unsigned char BSScript_Internal_CachedErrorMessageImpl_char_vftable[16];
+extern unsigned char string_1173[32];
+extern float RAD_TO_DEG_BGSMathBindings;
+
+void BSScript_ICachedErrorMessage_ctor(void*) throw();
+void BSFixedString_ctor_void(void*);
+void BSFixedString_dtor(void*);
+void BSScript_ICachedErrorMessage_dtor(void*);
+
+struct CachedError {
+    void* mVtable;
+    void* mMsg;
+};
+
+struct FixedString {
+    void* m0;
+    void* m8;
+};
+
+float GameScript_st_Math_acos(void* apVM, unsigned int auiStackID, void* __formal, float arg1)
+{
+    if (fabsf(arg1) > real_3f800000) {
+        CachedError err;
+        FixedString str;
+        BSScript_ICachedErrorMessage_ctor(&err);
+        err.mVtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        err.mMsg = string_1173;
+        BSFixedString_ctor_void(&str);
+        void** vtbl = *(void***)apVM;
+        ((void(__fastcall*)(void*, CachedError*, unsigned int, int))vtbl[60])(apVM, &err, auiStackID, 2);
+        BSFixedString_dtor(&str);
+        BSScript_ICachedErrorMessage_dtor(&err);
+        return 0.0f;
+    }
+    return acosf(arg1) * RAD_TO_DEG_BGSMathBindings;
+}
+}   // namespace ns_GameScript_st_Math_acos
+
+// @f4 0x1413d4e90
+namespace ns_GameScript_st_Math_asin {
+typedef uint64_t vfunc_t(...);
+
+extern uint8_t BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+extern float RAD_TO_DEG_BGSMathBindings;
+uint8_t BSFixedString_ctor_void(uint8_t *);
+void BSFixedString_dtor(uint8_t *);
+uint8_t BSScript_ICachedErrorMessage_ctor(uint8_t *);
+void BSScript_ICachedErrorMessage_dtor(uint8_t *);
+
+float GameScript_st_Math_asin(int64_t *a1,uint32_t a2,uint64_t a3,float a4)
+{
+    float v1;
+    struct { uint8_t **f0; char *f1; } m_s28;
+    uint8_t s18[16];
+
+    if (fabs(a4) > 1.0f) {
+        BSScript_ICachedErrorMessage_ctor((uint8_t *)&m_s28.f0);
+        m_s28.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable);
+        m_s28.f1 = "Argument for asin out of range. Must be between -1 and 1";
+        BSFixedString_ctor_void(s18);
+        (*(vfunc_t *)(*(vfunc_t **)(*a1 + 0x1e0)))(a1,&m_s28.f0,a2,2);
+        BSFixedString_dtor(s18);
+        BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s28.f0);
+        return 0.0f;
+    }
+    v1 = (float)asinf(a4);
+    return v1 * RAD_TO_DEG_BGSMathBindings;
+}
+}   // namespace ns_GameScript_st_Math_asin
+
+// @f4 0x1413d4f60
+namespace ns_GameScript_st_Math_Ceiling {
+namespace BSScript { class IVirtualMachine; }
+
+namespace GameScript {
+
+// src: STRING "Ceiling" (native function of the script class Math)
+int st_Math_Ceiling(BSScript::IVirtualMachine*, unsigned int, void*, float afValue)
+{
+    return static_cast<int>(ceilf(afValue));
+}
+
+}
+}   // namespace ns_GameScript_st_Math_Ceiling
+
+// @f4 0x1413d4fa0
+namespace ns_GameScript_st_Math_cos {
+extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+extern float DEG_TO_RAD_BGSMathBindings;
+extern float real_43838000;
+
+void BSScript_ICachedErrorMessage_ctor(void* object);
+void BSScript_ICachedErrorMessage_dtor(void* object);
+void BSFixedString_ctor_void(void* object);
+void BSFixedString_dtor(void* object);
+
+struct CachedErrorMessageImpl {
+    void* vtable;
+    const char* lambda;
+    void* cachedMessage;
+};
+
+float GameScript_st_Math_cos(void* vm, uint32_t stackId, void* base, float afValue)
+{
+    afValue *= DEG_TO_RAD_BGSMathBindings;
+    if (fabsf(afValue) >= real_43838000) {
+        CachedErrorMessageImpl message;
+        BSScript_ICachedErrorMessage_ctor(&message);
+        message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        message.lambda = "Argument for cos out of range";
+        BSFixedString_ctor_void(&message.cachedMessage);
+
+        void** vmVtable = *(void***)vm;
+        typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
+        ReportFn report = (ReportFn)vmVtable[0x1e0 / 8];
+        report(vm, &message, stackId, 2);
+
+        BSFixedString_dtor(&message.cachedMessage);
+        BSScript_ICachedErrorMessage_dtor(&message);
+        return 0.0f;
+    }
+    return cosf(afValue);
+}
+}   // namespace ns_GameScript_st_Math_cos
+
+// @f4 0x1413d5070
+namespace ns_GameScript_st_Math_Floor {
+namespace BSScript { class IVirtualMachine; }
+
+namespace GameScript {
+
+// src: STRING "Floor" (native function of the script class Math)
+int st_Math_Floor(BSScript::IVirtualMachine*, unsigned int, void*, float afValue)
+{
+    return static_cast<int>(floorf(afValue));
+}
+
+}
+}   // namespace ns_GameScript_st_Math_Floor
+
+// @f4 0x1413d50b0
+namespace ns_GameScript_st_Math_pow {
+extern float real_38d1b717;
+
+void BSScript_IVirtualMachine_PostErrorToLogger_char_35(void*, void*, int, int);
+
+float GameScript_st_Math_pow(void* apArg1, int apArg2, void* apArg3, float apArg4, float apArg5)
+{
+    float result = 0.0f;
+    float exponent = apArg5;
+    float magnitude = apArg4 < 0.0f ? -apArg4 : apArg4;
+    if (magnitude < real_38d1b717 && exponent < 0.0f)
+    {
+        BSScript_IVirtualMachine_PostErrorToLogger_char_35(apArg1, "Cannot raise 0 to a negative power", apArg2, 2);
+    }
+    else
+    {
+        result = powf(apArg4, exponent);
+    }
+    return result;
+}
+}   // namespace ns_GameScript_st_Math_pow
+
+// @f4 0x1413d5140
+namespace ns_GameScript_st_Math_sin {
+extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+extern float DEG_TO_RAD_BGSMathBindings;
+extern float real_43838000;
+
+void BSScript_ICachedErrorMessage_ctor(void* object);
+void BSScript_ICachedErrorMessage_dtor(void* object);
+void BSFixedString_ctor_void(void* object);
+void BSFixedString_dtor(void* object);
+
+struct CachedErrorMessageImpl {
+    void* vtable;
+    const char* lambda;
+    void* cachedMessage;
+};
+
+float GameScript_st_Math_sin(void* vm, uint32_t stackId, void* base, float afValue)
+{
+    afValue *= DEG_TO_RAD_BGSMathBindings;
+    if (fabsf(afValue) >= real_43838000) {
+        CachedErrorMessageImpl message;
+        BSScript_ICachedErrorMessage_ctor(&message);
+        message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        message.lambda = "Argument for cos out of range";
+        BSFixedString_ctor_void(&message.cachedMessage);
+
+        void** vmVtable = *(void***)vm;
+        typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
+        ReportFn report = (ReportFn)vmVtable[0x1e0 / 8];
+        report(vm, &message, stackId, 2);
+
+        BSFixedString_dtor(&message.cachedMessage);
+        BSScript_ICachedErrorMessage_dtor(&message);
+        return 0.0f;
+    }
+    return sinf(afValue);
+}
+}   // namespace ns_GameScript_st_Math_sin
+
+// @f4 0x1413d51f0
+namespace ns_GameScript_st_Math_tan {
+extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+extern float DEG_TO_RAD_BGSMathBindings;
+extern float real_43838000;
+
+void BSScript_ICachedErrorMessage_ctor(void* object);
+void BSScript_ICachedErrorMessage_dtor(void* object);
+void BSFixedString_ctor_void(void* object);
+void BSFixedString_dtor(void* object);
+
+struct CachedErrorMessageImpl {
+    void* vtable;
+    const char* lambda;
+    void* cachedMessage;
+};
+
+float GameScript_st_Math_tan(void* vm, uint32_t stackId, void* base, float afValue)
+{
+    afValue *= DEG_TO_RAD_BGSMathBindings;
+    if (fabsf(afValue) >= real_43838000) {
+        CachedErrorMessageImpl message;
+        BSScript_ICachedErrorMessage_ctor(&message);
+        message.vtable = &BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        message.lambda = "Argument for cos out of range";
+        BSFixedString_ctor_void(&message.cachedMessage);
+
+        void** vmVtable = *(void***)vm;
+        typedef void (*ReportFn)(void*, void*, uint32_t, uint32_t);
+        ReportFn report = (ReportFn)vmVtable[0x1e0 / 8];
+        report(vm, &message, stackId, 2);
+
+        BSFixedString_dtor(&message.cachedMessage);
+        BSScript_ICachedErrorMessage_dtor(&message);
+        return 0.0f;
+    }
+    return tanf(afValue);
+}
+}   // namespace ns_GameScript_st_Math_tan
+
+// @f4 0x1413d5dc0
+namespace ns_GameScript_BindMathToScript_st_Math_abs_Math_abs {
+float GameScript_BindMathToScript_st_Math_abs_Math_abs(void*, void*, void*, float value)
+{
+    return fabsf(value);
+}
+}   // namespace ns_GameScript_BindMathToScript_st_Math_abs_Math_abs
+
+// @f4 0x1413d5de0
+namespace ns_GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt {
+float GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt(void*, void*, void*, float value)
+{
+    return sqrtf(value);
+}
+}   // namespace ns_GameScript_BindMathToScript_st_Math_sqrt_Math_sqrt

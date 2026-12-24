@@ -1,0 +1,788 @@
+// Functions of game/interface/menus/PipboyPerksMenu in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include <string.h>
+#include "BSSpinLock.h"
+#include "BSTArray.h"
+#include <intrin.h>
+#include <new>
+#include "MemoryManager.h"
+
+// @f4 0x140b98700
+namespace ns_lambda_3917b636_operator_call_PipboyPerksMenu {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_4;
+void BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_3917b636_operator_call_PipboyPerksMenu(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSDeferredPathHelper(BSTSingletonSDMBase_pinstanceS_4 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_3917b636_operator_call_PipboyPerksMenu
+
+// @f4 0x140b98750
+namespace ns_lambda_4b841932_operator_call_PipboyPerksMenu {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS_4;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_4b841932_operator_call_PipboyPerksMenu(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS_4);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSDeferredPathHelper(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_4b841932_operator_call_PipboyPerksMenu
+
+// @f4 0x140b987a0
+namespace ns_PipboyPerksMenu_ctor {
+extern char PipboyPerksMenu_vftable;
+
+struct VtableObject {
+    void* vtable;
+};
+
+void PipboySubMenu_ctor(VtableObject* object);
+
+// Initializes the base part, then stores this type's vtable.
+VtableObject* PipboyPerksMenu_ctor(VtableObject* object)
+{
+    PipboySubMenu_ctor(object);
+    object->vtable = &PipboyPerksMenu_vftable;
+    return object;
+}
+}   // namespace ns_PipboyPerksMenu_ctor
+
+// @f4 0x140b987d0
+namespace ns_PipboyPerksMenu_UpdateData {
+namespace Scaleform
+{
+// Reference-counted render object (AddRef/Release are not inlined here).
+class RefCountImpl
+{
+public:
+    void Scaleform_RefCountImpl_AddRef() throw();       // AddRef
+    void Scaleform_GFx_Movie_Release() throw();       // Release
+};
+
+template <class C>
+class Ptr
+{
+public:
+    explicit Ptr(C* object) throw()
+    {
+        if (object)
+            object->Scaleform_RefCountImpl_AddRef();
+        pObject = object;
+    }
+    ~Ptr() throw()
+    {
+        if (pObject)
+            pObject->Scaleform_GFx_Movie_Release();
+    }
+
+    C* pObject;
+};
+
+namespace GFx
+{
+
+// src: Scaleform GFx 4 SDK (layout and type codes)
+class Value
+{
+public:
+    enum ValueType
+    {
+        VT_Undefined = 0x00,
+        VT_Array = 0x09,
+        VT_DisplayObject = 0x0A,
+
+        VTC_ManagedBit = 0x40,
+        VTC_TypeMask = 0x8F
+    };
+
+    class ObjectInterface
+    {
+    public:
+        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const throw();   // GetMember
+        bool RemoveElements(void* data, uint32_t index, int32_t count) throw();                               // RemoveElements
+        void ObjectRelease(Value* value, void* data) throw();                                               // ObjectRelease
+
+        void* vtable;                           // 0x00
+        RefCountImpl* pMovieRoot;     // 0x08
+    };
+
+    Value() throw() : pObjectInterface(0), Type(VT_Undefined) {}
+    ~Value() throw()
+    {
+        if (IsManagedValue())
+            pObjectInterface->ObjectRelease(this, mValue);
+    }
+
+    bool IsManagedValue() const { return ((uint32_t)Type >> 6) & 1; }
+    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
+    bool IsArray() const { return GetType() == VT_Array; }
+    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
+
+    bool GetMember(const char* name, Value* value) const
+    {
+        return pObjectInterface->GetMember(mValue, name, value, IsDisplayObject());
+    }
+    bool ClearElements() { return pObjectInterface->RemoveElements(mValue, 0, -1); }
+
+    ObjectInterface* pObjectInterface;  // 0x00
+    ValueType Type;                     // 0x08
+    void* mValue;                       // 0x10
+};
+
+}
+}
+
+// The player's perk list (src: symbol map name ReadValue28 / ObjectWithValue28).
+struct ObjectWithValue28
+{
+    char pad00[0x18];
+    void** perks;           // 0x18
+};
+
+uint32_t ReadValue28(const ObjectWithValue28* object) throw();     // perk count
+
+struct PlayerCharacter
+{
+    char pad000[0x320];
+    ObjectWithValue28* perkList;        // 0x320
+};
+
+extern PlayerCharacter* BSTSingletonSDMBase_pinstanceS_40;   // the player
+
+struct PerkEntryBuilder
+{
+    Scaleform::Ptr<Scaleform::RefCountImpl>* movie;
+    Scaleform::GFx::Value* list;
+
+    void lambda_9e60007a_operator_call(void* perk) throw();       // appends one perk entry to the list
+};
+
+// src: RTTI (class name)
+class PipboyPerksMenu
+{
+public:
+    void UpdateData();
+
+    void* vtable;                           // 0x00
+    Scaleform::GFx::Value* menuObject;      // 0x08
+};
+
+// Virtual slot 2: rebuilds the menu's "PerksList" array from the player's perks.
+void PipboyPerksMenu::UpdateData()
+{
+    Scaleform::GFx::Value perksList;
+    PlayerCharacter* player = BSTSingletonSDMBase_pinstanceS_40;
+    menuObject->GetMember("PerksList", &perksList);
+    if (perksList.IsArray())
+    {
+        perksList.ClearElements();
+        Scaleform::Ptr<Scaleform::RefCountImpl> movie(perksList.pObjectInterface->pMovieRoot);
+        PerkEntryBuilder builder = { &movie, &perksList };
+        for (uint32_t i = 0; i < ReadValue28(player->perkList); ++i)
+            builder.lambda_9e60007a_operator_call(player->perkList->perks[i]);
+    }
+}
+}   // namespace ns_PipboyPerksMenu_UpdateData
+
+// @f4 0x140b98f60
+namespace ns_lambda_9ab6d898_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_9ab6d898_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation(BSTSingletonSDMBase_pinstanceS_2 + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_9ab6d898_operator_call
+
+// @f4 0x140b98fe0
+namespace ns_lambda_a42429a1_operator_call {
+extern unsigned char* BSTSingletonSDMBase_pinstanceS;
+void BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(void* apList, void* apObject, unsigned int auiValue);
+
+bool lambda_a42429a1_operator_call(unsigned int* apValue, void** appObject)
+{
+	if (*appObject)
+		BSResource_Streamer_RescheduleEntry_BGSAIWorldLocation_2(BSTSingletonSDMBase_pinstanceS + 0x200, *appObject, *apValue);
+	return false;
+}
+}   // namespace ns_lambda_a42429a1_operator_call
+
+// @f4 0x140b99070
+namespace ns_lambda_73022e62_operator_call {
+// The singleton is BSResource::EntryDB for BSStaticTriShapeDB (src: constructor RTTI).
+extern unsigned char* BSTSingletonSDMBase_pinstanceS_2;
+extern void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(void* database, void** handle);
+
+bool lambda_73022e62_operator_call(void*, void** handle)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, handle);
+    return true;
+}
+}   // namespace ns_lambda_73022e62_operator_call
+
+// @f4 0x140b99090
+namespace ns_lambda_73022e62_helper_func_cdecl {
+struct EventSource;
+struct EventSink;
+
+extern EventSource* BSTSingletonSDMBase_pinstanceS_2;
+void BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(EventSource* source, EventSink* sink);
+
+// Hands the sink to the global source; always succeeds.
+bool lambda_73022e62_helper_func_cdecl(EventSink* sink)
+{
+    BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(BSTSingletonSDMBase_pinstanceS_2, sink);
+    return true;
+}
+}   // namespace ns_lambda_73022e62_helper_func_cdecl
+
+// @f4 0x140b990e0
+namespace ns_lambda_263d3ae9_operator_call {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_263d3ae9_operator_call(void* context, ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_263d3ae9_operator_call
+
+// @f4 0x140b99130
+namespace ns_lambda_263d3ae9_helper_func_cdecl {
+// An object with a lock-free state word: bits 28-30 hold its state.  src: reasoned name
+struct ManagedObject {
+    uint64_t unk00;
+    uint32_t unk08;
+    volatile uint32_t flags;
+};
+
+extern void* BSTSingletonSDMBase_pinstanceS;
+
+void BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(void* list, ManagedObject* object);
+
+// Hands the object to the global manager when it is in state 1 or 2; always returns true.
+bool lambda_263d3ae9_helper_func_cdecl(ManagedObject* const& object)
+{
+    char* manager = static_cast<char*>(BSTSingletonSDMBase_pinstanceS);
+    ManagedObject* item = object;
+    uint32_t state = item->flags & 0x70000000;
+    if (state == 0x10000000 || state == 0x20000000) {
+        BSResource_EntryDBBase_ForceLoadEntry_BGSAIWorldLocation(manager + 0x100, item);
+        item->flags;  // the state word is read once more after the hand-over
+    }
+    return true;
+}
+}   // namespace ns_lambda_263d3ae9_helper_func_cdecl
+
+// @f4 0x140b99190
+namespace ns_PipboyPerksData_ForEachPerkChain_lambda_9e60007a {
+extern "C" uint32_t PipboyArray_GetSize(const void* obj);
+extern "C" void lambda_9e60007a_operator_call(void* self, void* item);
+
+struct ObjectWithValue28 {
+    uint64_t unk00[20];
+    void* unkA0;
+};
+
+struct SubObject {
+    uint64_t unk00[3];
+    void** unk18;
+};
+
+extern "C" void PipboyPerksData_ForEachPerkChain_lambda_9e60007a(ObjectWithValue28* self, void* param_rdx)
+{
+    uint32_t count = PipboyArray_GetSize(self->unkA0);
+    uint32_t i = 0;
+    if (count != 0) {
+        do {
+            SubObject* obj = static_cast<SubObject*>(self->unkA0);
+            void* item = obj->unk18[i];
+            lambda_9e60007a_operator_call(param_rdx, item);
+            ++i;
+        } while (i < PipboyArray_GetSize(self->unkA0));
+    }
+}
+}   // namespace ns_PipboyPerksData_ForEachPerkChain_lambda_9e60007a
+
+// @f4 0x140b99210
+namespace ns_PipboyObject_GetMember_PipboyArray_PipboyPerksMenu {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[8];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x20];
+    ScatterTable table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+{
+    void* value = 0;
+    ScatterEntry* e = self->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_PipboyObject_GetMember_PipboyArray_PipboyPerksMenu
+
+// @f4 0x140b992a0
+namespace ns_PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[8];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x20];
+    ScatterTable table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+{
+    void* value = 0;
+    ScatterEntry* e = self->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu
+
+// @f4 0x140b99330
+namespace ns_PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu {
+extern "C" void BSCRC32_GenerateCRC_u_int_u_int64_u_int(uint32_t* hash, uint64_t key, uint32_t seed);
+
+struct ScatterEntry { uint64_t key; void* value; ScatterEntry* next; };
+
+struct ScatterTable {
+    uint32_t pad0;
+    uint32_t capacity;
+    uint8_t pad8[8];
+    ScatterEntry* sentinel;
+    uint8_t pad18[8];
+    ScatterEntry* entries;
+
+    __forceinline ScatterEntry* find(const uint64_t& key)
+    {
+        uint32_t hash;
+        BSCRC32_GenerateCRC_u_int_u_int64_u_int(&hash, key, 0);
+        ScatterEntry* result = 0;
+        if (entries) {
+            ScatterEntry* e = &entries[hash & (capacity - 1)];
+            if (e && e->next) {
+                do {
+                    if (e->key == key) { result = e; break; }
+                    e = e->next;
+                } while (e && e != sentinel);
+            }
+        }
+        return result;
+    }
+};
+
+struct Owner {
+    uint8_t pad0[0x20];
+    ScatterTable table;
+};
+
+// src: reasoned name (hash-table find returning the mapped value, or 0)
+void* ScatterTableFindValue(Owner* self, const uint64_t& key)
+{
+    void* value = 0;
+    ScatterEntry* e = self->table.find(key);
+    if (e)
+        value = e->value;
+    return value;
+}
+}   // namespace ns_PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu
+
+// @f4 0x140b993d0
+namespace ns_PipboyPerksMenu_scalar_deleting_dtor {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+struct PipboyValueChangedEvent;
+
+template <class TEvent> class BSTEventSink;
+
+// src: RTTI (.?AV?$BSTEventSink@UPipboyValueChangedEvent@@@@)
+template <>
+class BSTEventSink<PipboyValueChangedEvent> {
+public:
+    virtual ~BSTEventSink() {}
+};
+
+// src: RTTI (.?AVPipboySubMenu@@)
+class PipboySubMenu : public BSTEventSink<PipboyValueChangedEvent> {
+public:
+    virtual ~PipboySubMenu() {}
+};
+
+// src: RTTI (.?AVPipboyPerksMenu@@)
+class PipboyPerksMenu : public PipboySubMenu {
+public:
+    virtual ~PipboyPerksMenu() {}
+};
+
+// src: RTTI (slot 0 of PipboyPerksMenu's vtable: its scalar deleting destructor, written out). Runs the destructor
+// chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
+void* ScalarDeletingDestructor(PipboyPerksMenu* object, unsigned int flags)
+{
+    object->PipboyPerksMenu::~PipboyPerksMenu();
+    if (flags & 1) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+    }
+    return object;
+}
+}   // namespace ns_PipboyPerksMenu_scalar_deleting_dtor
+
+// @f4 0x142a887a0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu {
+extern unsigned char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu();
+int atexit_atonexit(void (*callback)());
+
+// src: REASONED; clears the entry pointers and registers the exit callback.
+int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu() {
+    struct StaticPointerTableEntry { void* pointer; uint64_t state; };
+    const int entryCount = 0x200000;
+    int remaining = entryCount - 1;
+    auto entry = reinterpret_cast<StaticPointerTableEntry*>(BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject);
+    do {
+        entry->pointer = nullptr;
+        ++entry;
+    } while (--remaining >= 0);
+    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu
+
+// @f4 0x142a887d0
+namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyPerksMenu {
+// src: reasoned - static-init thunk: hands the object at BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock to BSReadWriteLock_ctor.
+extern "C" char BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
+void BSReadWriteLock_ctor(void*);
+
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyPerksMenu()
+{
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+}
+}   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_PipboyPerksMenu
+
+// @f4 0x142a887e0
+namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPerksMenu {
+extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
+
+// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+void InitIdentityMatrix()
+{
+    for (int row = 0; row < 3; ++row)
+        for (int col = 0; col < 4; ++col)
+            Scaleform_Render_Matrix3x4_float_Identity[row][col] = 0.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[0][0] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[1][1] = 1.0f;
+    Scaleform_Render_Matrix3x4_float_Identity[2][2] = 1.0f;
+}
+}   // namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_PipboyPerksMenu
+
+// @f4 0x142a88830
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu {
+// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu to atexit_atonexit.
+extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu;
+void atexit_atonexit(void*);
+
+void init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu
+
+// @f4 0x142a88840
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2 {
+// src: reasoned - static-init thunk: hands the object at atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2 to atexit_atonexit.
+extern "C" char atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2;
+void atexit_atonexit(void*);
+
+void init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2()
+{
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2
+
+// @f4 0x142a88850
+namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3 {
+void atexit_atonexit(void (*)());
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3();
+
+void init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3()
+{
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3);
+}
+}   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3
+
+// @f4 0x142a88860
+namespace ns_init_DEG_15_PipboyPerksMenu {
+extern float DEG_1_PipboyPerksMenu;
+extern float DEG_15_PipboyPerksMenu;
+
+// Derives one global setting from another at startup.
+void init_DEG_15_PipboyPerksMenu()
+{
+    DEG_15_PipboyPerksMenu = DEG_1_PipboyPerksMenu * 15.0f;
+}
+}   // namespace ns_init_DEG_15_PipboyPerksMenu
+
+// @f4 0x142a88880
+namespace ns_init_DEG_1_PipboyPerksMenu {
+extern float DEG_TO_RAD_PipboyPerksMenu;
+extern float DEG_1_PipboyPerksMenu;
+
+void init_DEG_1_PipboyPerksMenu()
+{
+    DEG_1_PipboyPerksMenu = DEG_TO_RAD_PipboyPerksMenu;
+}
+}   // namespace ns_init_DEG_1_PipboyPerksMenu
+
+// @f4 0x142a888a0
+namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksMenu {
+extern unsigned char EmptyIdentifierSC_PipboyPerksMenu[];
+void SubgraphIdentifier_ctor_u_int64(void* apData, int aiValue);
+
+void init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksMenu()
+{
+	SubgraphIdentifier_ctor_u_int64(EmptyIdentifierSC_PipboyPerksMenu, 0);
+}
+}   // namespace ns_init_SubgraphDataUtils_EmptyIdentifierSC_PipboyPerksMenu
+
+// @f4 0x142a888b0
+namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyPerksMenu {
+extern float fHk2BSScaleSC_PipboyPerksMenu;
+extern float fBS2HkScaleSC_PipboyPerksMenu;
+
+// Derives one global setting from another at startup.
+void init_bhkConvert_fBS2HkScaleSC_PipboyPerksMenu()
+{
+    fBS2HkScaleSC_PipboyPerksMenu = 1.0f / fHk2BSScaleSC_PipboyPerksMenu;
+}
+}   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyPerksMenu
+
+// @f4 0x142a888d0
+namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyPerksMenu {
+extern float DEG_15_PipboyPerksMenu;
+extern float fMaxAngleToConsiderForwardC_PipboyPerksMenu;
+
+void init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyPerksMenu()
+{
+    fMaxAngleToConsiderForwardC_PipboyPerksMenu = DEG_15_PipboyPerksMenu;
+}
+}   // namespace ns_init_Movement_Constants_fMaxAngleToConsiderForwardC_PipboyPerksMenu
+
+// @f4 0x142a888f0
+namespace ns_init_Movement_Constants_fSmallAngleS_PipboyPerksMenu {
+extern float DEG_1_PipboyPerksMenu;
+extern float fSmallAngleS_PipboyPerksMenu;
+
+void init_Movement_Constants_fSmallAngleS_PipboyPerksMenu()
+{
+    fSmallAngleS_PipboyPerksMenu = DEG_1_PipboyPerksMenu;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleS_PipboyPerksMenu
+
+// @f4 0x142a88910
+namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyPerksMenu {
+extern float DEG_1_PipboyPerksMenu;
+extern float fSmallAngleSpeedS_PipboyPerksMenu;
+
+void init_Movement_Constants_fSmallAngleSpeedS_PipboyPerksMenu()
+{
+    fSmallAngleSpeedS_PipboyPerksMenu = DEG_1_PipboyPerksMenu;
+}
+}   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PipboyPerksMenu
+
+// @f4 0x142a88930
+namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyPerksMenu {
+extern float fBS2HkScaleSC_PipboyPerksMenu;
+extern float vBS2HkScaleSC_PipboyPerksMenu;
+extern float vBS2HkScaleSC_m128_f32_1_PipboyPerksMenu;
+extern float vBS2HkScaleSC_m128_f32_2_PipboyPerksMenu;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vBS2HkScaleSC_PipboyPerksMenu()
+{
+    vBS2HkScaleSC_PipboyPerksMenu = fBS2HkScaleSC_PipboyPerksMenu;
+    vBS2HkScaleSC_m128_f32_1_PipboyPerksMenu = fBS2HkScaleSC_PipboyPerksMenu;
+    vBS2HkScaleSC_m128_f32_2_PipboyPerksMenu = fBS2HkScaleSC_PipboyPerksMenu;
+}
+}   // namespace ns_init_bhkConvert_vBS2HkScaleSC_PipboyPerksMenu
+
+// @f4 0x142a88960
+namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyPerksMenu {
+extern float fHk2BSScaleSC_PipboyPerksMenu;
+extern float vHk2BSScaleSC_PipboyPerksMenu;
+extern float vHk2BSScaleSC_m128_f32_1_PipboyPerksMenu;
+extern float vHk2BSScaleSC_m128_f32_2_PipboyPerksMenu;
+
+// Fills three global settings from one at startup.
+void init_bhkConvert_vHk2BSScaleSC_PipboyPerksMenu()
+{
+    vHk2BSScaleSC_PipboyPerksMenu = fHk2BSScaleSC_PipboyPerksMenu;
+    vHk2BSScaleSC_m128_f32_1_PipboyPerksMenu = fHk2BSScaleSC_PipboyPerksMenu;
+    vHk2BSScaleSC_m128_f32_2_PipboyPerksMenu = fHk2BSScaleSC_PipboyPerksMenu;
+}
+}   // namespace ns_init_bhkConvert_vHk2BSScaleSC_PipboyPerksMenu
+
+// @f4 0x142bcf3c0
+namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu {
+// A handle-referenced object: the low 10 bits of refCount are the reference count; slot 1 deletes it.
+struct HandleRefObject {
+    virtual void Slot0();
+    virtual void DeleteThis();
+    long refCount;  // 08
+};
+
+// One entry of the global handle table.
+struct HandleEntry {
+    HandleRefObject* object;  // 00
+    uint64_t data;            // 08
+};
+
+// The handle table: 0x200000 entries ending at 0x1458cd038.
+extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
+
+// At exit: release every entry of the handle table, last to first.
+void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu()
+{
+    int32_t i = 0x200000 - 1;
+    HandleEntry* entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject + 0x200000;
+    for (; i >= 0; --i)
+    {
+        --entry;
+        HandleRefObject* object = entry->object;
+        if (object != NULL && (_InterlockedDecrement(&object->refCount) & 0x3ff) == 0)
+        {
+            object->DeleteThis();
+        }
+    }
+}
+}   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPerksMenu
+
+// @f4 0x142bcf420
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu
+
+// @f4 0x142bcf430
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_2
+
+// @f4 0x142bcf440
+namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3 {
+// Same code as 0x140043a30 (matched). Original name unknown.
+
+void atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3()
+{
+}
+}   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_PipboyPerksMenu_3

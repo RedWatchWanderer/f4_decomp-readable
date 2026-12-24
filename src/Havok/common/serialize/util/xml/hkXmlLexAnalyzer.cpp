@@ -1,0 +1,563 @@
+// Functions of Havok/common/serialize/util/xml/hkXmlLexAnalyzer in the original source (src: PDB 1.10.155).
+#include "f4_common.h"
+#include "hkPlanarPrelude.h"
+
+// @f4 0x1419eb9e0
+namespace ns_hkXmlLexAnalyzer_ctor {
+struct Object;
+
+struct Object
+{
+    void* m0; // +0x0
+    unsigned int m8; // +0x8
+    uint8_t padc[0x4];
+    unsigned char m10; // +0x10
+    uint8_t pad11[0x3f];
+    int m50; // +0x50
+};
+
+extern unsigned char hkXmlLexAnalyzer_vftable[];
+void hkParserBuffer_ctor(void*);
+
+void* hkXmlLexAnalyzer_ctor(Object* apArg1)
+{
+    apArg1->m8 = 0xffff0001;
+    apArg1->m0 = hkXmlLexAnalyzer_vftable;
+    hkParserBuffer_ctor(&apArg1->m10);
+    apArg1->m50 = 0;
+    return apArg1;
+}
+}   // namespace ns_hkXmlLexAnalyzer_ctor
+
+// @f4 0x1419eba20
+namespace ns_hkXmlLexAnalyzer_advance {
+struct Object
+{
+    uint64_t unk00;
+    uint64_t unk08;
+    uint64_t unk10;
+    uint64_t unk18;
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    uint64_t unk38;
+    uint64_t unk40;
+    uint64_t unk48;
+    uint8_t flags;
+};
+
+void hkParserBuffer_lexemeCommit(void* sub);
+void hkXmlLexAnalyzer_matchInBrackets(Object* self);
+void hkXmlLexAnalyzer_matchOutsideBrackets(Object* self);
+
+void hkXmlLexAnalyzer_advance(Object* self)
+{
+    hkParserBuffer_lexemeCommit(&self->unk10);
+    if (self->flags & 1)
+        hkXmlLexAnalyzer_matchInBrackets(self);
+    else
+        hkXmlLexAnalyzer_matchOutsideBrackets(self);
+}
+}   // namespace ns_hkXmlLexAnalyzer_advance
+
+// @f4 0x1419eba60
+namespace ns_hkXmlLexAnalyzer_lexComment {
+// Havok 2014.1 hkParserBuffer.h
+class hkParserBuffer : public hkReferencedObject
+{
+	public:
+
+		__forceinline char nextChar()
+		{
+			if (m_pos >= m_buffer.end())
+			{
+				// Try reading
+				read(MIN_READ_SIZE);
+				if (m_pos >= m_buffer.end())
+				{
+					return 0;
+				}
+			}
+			return *m_pos++;
+		}
+
+		int read(int size);
+
+	protected:
+
+		enum { MIN_READ_SIZE = 256 };
+
+		int m_bufferStart;
+		int m_lexemeStart;
+		char* m_pos;
+		hkArray<char> m_buffer;
+};
+
+// Havok 2014.1 hkXmlLexAnalyzer.h
+class hkXmlLexAnalyzer : public hkReferencedObject
+{
+	public:
+
+		enum Token
+		{
+			TOKEN_START_BLOCK = 0,
+			TOKEN_START_QBLOCK,
+			TOKEN_TEXT,
+			TOKEN_WHITESPACE,
+			TOKEN_COMMENT,
+			TOKEN_EOF,
+			TOKEN_END_BLOCK,
+			TOKEN_END_QBLOCK,
+			TOKEN_IDENTIFIER,
+			TOKEN_EQUALS,
+			TOKEN_QUOTED_STRING,
+			TOKEN_SLASH,
+			TOKEN_ERROR,
+			TOKEN_COUNT_OF,
+		};
+
+	protected:
+
+		Token _lexComment();
+		Token _handleError(const char* desc);
+
+		hkParserBuffer m_buffer;
+		int m_state;
+};
+
+// src: PC_PDB_2019 0x1419eba60
+hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexComment()
+{
+	const char endComment[] = "-->";
+	hk_size_t matched = 0;
+	for (;;)
+	{
+		const char c = m_buffer.nextChar();
+		if (c == 0)
+		{
+			break;
+		}
+		if (endComment[matched] == c)
+		{
+			matched++;
+			if (matched == 3)
+			{
+				return TOKEN_COMMENT;
+			}
+		}
+		else
+		{
+			matched = 0;
+		}
+	}
+	return _handleError("Badly formed comment");
+}
+}   // namespace ns_hkXmlLexAnalyzer_lexComment
+
+// @f4 0x1419ebb10
+namespace ns_hkXmlLexAnalyzer_matchInBrackets {
+class hkStreamReader;
+class hkParserBuffer : public hkReferencedObject {
+public:
+  int m_bufferStart, m_lexemeStart;
+  char *m_pos;
+  hkArray<char> m_buffer;
+  hkStreamReader *m_reader;
+  int m_row, m_col;
+  int read(int);
+  void lexemeCommit();
+  char getChar() {
+    if (m_pos >= m_buffer.end()) {
+      read(256);
+      if (m_pos >= m_buffer.end())
+        return 0;
+    }
+    return *m_pos++;
+  }
+  void rewindChar() {
+    if (m_pos > m_buffer.begin() + m_lexemeStart)
+      --m_pos;
+  }
+};
+class hkXmlLexAnalyzer : public hkReferencedObject {
+public:
+  enum Token {
+    TOKEN_EOF = 5,
+    TOKEN_END_BRACKET,
+    TOKEN_END_PROCESSING,
+    TOKEN_EQUALS = 9,
+    TOKEN_SLASH = 11
+  };
+
+protected:
+  hkParserBuffer m_buffer;
+  int m_state;
+  Token _matchInBrackets(), _lexWhiteSpace(), _lexIdentifier(),
+      _lexQuotedString(), _handleError(const char *);
+};
+// src: PC_PDB_2019 0x1419ebb10
+hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_matchInBrackets() {
+  for (;;) {
+    char c = m_buffer.getChar();
+    switch (c) {
+    case ' ':
+    case '\t':
+    case '\r':
+    case '\n':
+      _lexWhiteSpace();
+      m_buffer.lexemeCommit();
+      break;
+    case '?':
+      if (m_state & 2) {
+        if (m_buffer.getChar() == '>') {
+          m_state &= ~3;
+          return TOKEN_END_PROCESSING;
+        }
+        m_buffer.rewindChar();
+      }
+      break;
+    case 0:
+      return TOKEN_EOF;
+    case '=':
+      return TOKEN_EQUALS;
+    case '>':
+      if (m_state & 2)
+        return _handleError("Expecting ?> to close <? section");
+      m_state &= ~1;
+      return TOKEN_END_BRACKET;
+    case '/':
+      return TOKEN_SLASH;
+    case '"':
+      return _lexQuotedString();
+    default:
+      if ((static_cast<unsigned char>(c - 'a') <= 'z' - 'a') ||
+          (static_cast<unsigned char>(c - 'A') <= 'Z' - 'A') || c == '_' ||
+          c == ':')
+        return _lexIdentifier();
+      return _handleError("Unexpected token");
+    }
+  }
+}
+}   // namespace ns_hkXmlLexAnalyzer_matchInBrackets
+
+// @f4 0x1419ebd80
+namespace ns_hkXmlLexAnalyzer_lexText {
+// Havok 2014.1 hkParserBuffer.h
+class hkParserBuffer : public hkReferencedObject
+{
+	public:
+
+		__forceinline char nextChar()
+		{
+			if (m_pos >= m_buffer.end())
+			{
+				// Try reading
+				read(MIN_READ_SIZE);
+				if (m_pos >= m_buffer.end())
+				{
+					return 0;
+				}
+			}
+			return *m_pos++;
+		}
+
+		inline void rewindChar()
+		{
+			if (m_pos > m_buffer.begin() + m_lexemeStart)
+			{
+				m_pos--;
+			}
+		}
+
+		int read(int size);
+
+	protected:
+
+		enum { MIN_READ_SIZE = 256 };
+
+		int m_bufferStart;
+		int m_lexemeStart;
+		char* m_pos;
+		hkArray<char> m_buffer;
+};
+
+// Havok 2014.1 hkXmlLexAnalyzer.h
+class hkXmlLexAnalyzer : public hkReferencedObject
+{
+	public:
+
+		enum Token
+		{
+			TOKEN_START_BLOCK = 0,
+			TOKEN_START_QBLOCK,
+			TOKEN_TEXT,
+			TOKEN_WHITESPACE,
+			TOKEN_COMMENT,
+			TOKEN_EOF,
+			TOKEN_END_BLOCK,
+			TOKEN_END_QBLOCK,
+			TOKEN_IDENTIFIER,
+			TOKEN_EQUALS,
+			TOKEN_QUOTED_STRING,
+			TOKEN_SLASH,
+			TOKEN_ERROR,
+			TOKEN_COUNT_OF,
+		};
+
+	protected:
+
+		__forceinline static hkBool isWhiteSpace(char c) { return c == ' ' || c == '\t' || c == 0xd || c == 0xa; }
+
+		Token _lexText();
+
+		hkParserBuffer m_buffer;
+		int m_state;
+};
+
+// src: PC_PDB_2019 0x1419ebd80
+hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexText()
+{
+	m_buffer.rewindChar();
+	for (;;)
+	{
+		const char c = m_buffer.nextChar();
+		if (c == 0)
+		{
+			break;
+		}
+		if (c == '<' || isWhiteSpace(c))
+		{
+			m_buffer.rewindChar();
+			break;
+		}
+	}
+	return TOKEN_TEXT;
+}
+}   // namespace ns_hkXmlLexAnalyzer_lexText
+
+// @f4 0x1419ebe30
+namespace ns_hkXmlLexAnalyzer_matchOutsideBrackets {
+class hkStreamReader;
+
+// Havok 2014.1 hkParserBuffer.h, hkParserBuffer.inl
+class hkParserBuffer : public hkReferencedObject
+{
+	public:
+
+		hkBool matchAndConsume(const char* text);
+
+		inline char getChar();
+
+		__forceinline char nextChar();
+
+		int read(int size);
+
+	protected:
+
+		enum { MIN_READ_SIZE = 256 };
+
+		int m_bufferStart;
+		int m_lexemeStart;
+		char* m_pos;
+		hkArray<char> m_buffer;
+		hkStreamReader* m_reader;
+		int m_row;
+		int m_col;
+};
+
+inline char hkParserBuffer::getChar()
+{
+	char c = *m_pos;
+	if (c == 0)
+	{
+		read(MIN_READ_SIZE);
+		c = *m_pos;
+	}
+	return c;
+}
+
+__forceinline char hkParserBuffer::nextChar()
+{
+	if (m_pos >= m_buffer.end())
+	{
+		// Try reading
+		read(MIN_READ_SIZE);
+		if (m_pos >= m_buffer.end())
+		{
+			return 0;
+		}
+	}
+	return *m_pos++;
+}
+
+// Havok 2014.1 hkXmlLexAnalyzer.h
+class hkXmlLexAnalyzer : public hkReferencedObject
+{
+	public:
+
+		enum
+		{
+			IN_BRACKETS = 0x1,
+			IN_QBLOCK   = 0x2
+		};
+
+		enum Token
+		{
+			TOKEN_START_BLOCK = 0,
+			TOKEN_START_QBLOCK,
+			TOKEN_TEXT,
+			TOKEN_WHITESPACE,
+			TOKEN_COMMENT,
+			TOKEN_EOF,
+			TOKEN_END_BLOCK,
+			TOKEN_END_QBLOCK,
+			TOKEN_IDENTIFIER,
+			TOKEN_EQUALS,
+			TOKEN_QUOTED_STRING,
+			TOKEN_SLASH,
+			TOKEN_ERROR,
+			TOKEN_COUNT_OF,
+		};
+
+		__forceinline static hkBool __cdecl isWhiteSpace(char c) { return c == ' ' || c == '\t' || c == 0xd || c == 0xa; }
+
+	protected:
+
+		Token _lexComment();
+		Token _lexText();
+		Token _matchOutsideBrackets();
+		Token _lexWhiteSpace();
+
+		hkParserBuffer m_buffer;
+		int m_state;
+};
+
+// src: PC_PDB_2019 0x1419ebe30
+hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_matchOutsideBrackets()
+{
+	const char c = m_buffer.nextChar();
+	switch (c)
+	{
+		case 0:
+		{
+			return TOKEN_EOF;
+		}
+		case '<':
+		{
+			if (m_buffer.getChar() == '?')
+			{
+				m_buffer.nextChar();
+				m_state |= IN_BRACKETS | IN_QBLOCK;
+				return TOKEN_START_QBLOCK;
+			}
+			if (m_buffer.matchAndConsume("!--"))
+			{
+				return _lexComment();
+			}
+			m_state |= IN_BRACKETS;
+			return TOKEN_START_BLOCK;
+		}
+		default:
+		{
+			if (isWhiteSpace(c))
+			{
+				return _lexWhiteSpace();
+			}
+			return _lexText();
+		}
+	}
+}
+}   // namespace ns_hkXmlLexAnalyzer_matchOutsideBrackets
+
+// @f4 0x1419ebf90
+namespace ns_hkXmlLexAnalyzer_lexQuotedString {
+// Havok 2014.1 hkParserBuffer.h
+class hkParserBuffer : public hkReferencedObject
+{
+	public:
+
+		__forceinline char nextChar()
+		{
+			if (m_pos >= m_buffer.end())
+			{
+				// Try reading
+				read(MIN_READ_SIZE);
+				if (m_pos >= m_buffer.end())
+				{
+					return 0;
+				}
+			}
+			return *m_pos++;
+		}
+
+		int read(int size);
+
+	protected:
+
+		enum { MIN_READ_SIZE = 256 };
+
+		int m_bufferStart;
+		int m_lexemeStart;
+		char* m_pos;
+		hkArray<char> m_buffer;
+};
+
+// Havok 2014.1 hkXmlLexAnalyzer.h
+class hkXmlLexAnalyzer : public hkReferencedObject
+{
+	public:
+
+		enum Token
+		{
+			TOKEN_START_BLOCK = 0,
+			TOKEN_START_QBLOCK,
+			TOKEN_TEXT,
+			TOKEN_WHITESPACE,
+			TOKEN_COMMENT,
+			TOKEN_EOF,
+			TOKEN_END_BLOCK,
+			TOKEN_END_QBLOCK,
+			TOKEN_IDENTIFIER,
+			TOKEN_EQUALS,
+			TOKEN_QUOTED_STRING,
+			TOKEN_SLASH,
+			TOKEN_ERROR,
+			TOKEN_COUNT_OF,
+		};
+
+	protected:
+
+		Token _lexQuotedString();
+		Token _handleError(const char* desc);
+
+		hkParserBuffer m_buffer;
+		int m_state;
+};
+
+// src: PC_PDB_2019 0x1419ebf90
+hkXmlLexAnalyzer::Token hkXmlLexAnalyzer::_lexQuotedString()
+{
+	hkBool escaped = false;
+	for (;;)
+	{
+		const char c = m_buffer.nextChar();
+		if (c == 0)
+		{
+			break;
+		}
+		if (escaped)
+		{
+			escaped = false;
+		}
+		else if (c == '\\')
+		{
+			escaped = true;
+		}
+		else if (c == '"')
+		{
+			return TOKEN_QUOTED_STRING;
+		}
+	}
+	return _handleError("Didn't hit terminating \"");
+}
+}   // namespace ns_hkXmlLexAnalyzer_lexQuotedString
